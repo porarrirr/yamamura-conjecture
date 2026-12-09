@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "wolstenholme-trace-input": {
+      "title": "Wolstenholme trace and harmonic pairing input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.WolstenholmeTraceInput",
+      "declaration": "Yamamura.Research.WolstenholmeTraceInput.harmonic_pairing",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

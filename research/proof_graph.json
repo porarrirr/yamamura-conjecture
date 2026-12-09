@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "above-degree-gap-two-exclusion": {
+      "title": "above-degree reciprocal gap-two exclusion",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AboveDegreeReciprocalGap",
+      "declaration": "Yamamura.Research.AboveDegreeReciprocalGap.gap_two_no_reciprocal_zero",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

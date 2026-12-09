@@ -2,6 +2,9 @@
 
 Refs #1 (target/exploration), scope [comment](https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7544299612), #6/#8/#151/#202/#227/#228/#250/#258/#265/#273/#276/#278/#283/#289/#291. Primary role: refutation research. This is a quantitative refinement of the CRT construction in #6, not a new qualitative bounded-prime obstruction. No claim of a global counterexample, finite exceptional-set bound, or universal witness existence.
 
+
+**Concurrent review:** #294 appeared during this work and independently establishes a stronger constant 8 in the same two-scale lower bounds (and a fixed-leading-band extension). The results here with constant 20 are therefore an independent verification, not a novelty claim relative to #294. The standalone checker uses exact binary polynomial remainder arithmetic for every possible small-prime leading digit.
+
 ## Exact claim
 
 For every integer z>=5, put Y=z^3. There is an explicitly constructed odd root s>6001 (if necessary take a larger dyadic window for the finitely many small controls), n=s^2 in the third dyadic quarter, with log n <= 20Y, such that:

@@ -16,7 +16,16 @@
 
 ## 経路外の成果・候補
 
-記録なし。
+| 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
+| --- | --- | --- | --- |
+| 主小行列によるmod 8行列式展開 (`mod-eight-principal-minor-determinant-expansion`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.det_one_add_two_smul_zmod8` | — |
+| 対角ゼロ行列の主小行列と反対成分積の一致 (`zero-diagonal-principal-minor-pair-sum`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.principalMinorSum_eq_neg_offDiagonalPairSum_of_diag_zero` | — |
+| 対角ゼロ行列のdet(I+2M)の二次係数 (`zero-diagonal-quadratic-determinant-coefficient`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.det_one_add_two_smul_zmod8_of_diag_zero` | `mod-eight-principal-minor-determinant-expansion` (参照確認済み), `zero-diagonal-principal-minor-pair-sum` (参照確認済み) |
+| 非零巡回シフト行列の対角成分はゼロ (`nonzero-cyclic-shift-zero-diagonal`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.permMatrix_finCycle_diag_eq_zero` | — |
+| 巡回行列の対角成分は零シフト係数 (`cyclic-matrix-diagonal`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.cyclicMatrix_diag` | `nonzero-cyclic-shift-zero-diagonal` (参照確認済み) |
+| 非零巡回シフト行列の跡はゼロ (`cyclic-shift-zero-trace`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.trace_permMatrix_finCycle_eq_zero` | — |
+| 奇数長の巡回シフト行列式は1 (`odd-cyclic-shift-determinant-one`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.det_permMatrix_finRotate_eq_one_of_odd` | — |
+| 疎な巡回行列のmod 8二次行列式係数 (`sparse-cyclic-mod-eight-determinant-coefficient`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.det_one_add_two_smul_cyclicMatrix_zmod8_of_coeff_zero` | `zero-diagonal-quadratic-determinant-coefficient` (参照確認済み), `cyclic-matrix-diagonal` (参照確認済み) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

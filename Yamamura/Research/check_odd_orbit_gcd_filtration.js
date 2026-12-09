@@ -37,6 +37,7 @@ for(const n of [9,25,49,81,121]){let E=exact(n);if(!E)throw Error("zero norm");f
 let b=filtration(BigInt(n),p,true);if(b){if(b.v%2n!==v%2n)throw Error(`odd n=${n} p=${p}`);counts.odd++;if(n%pp===0)counts.ramifiedOdd++}}
 }
 let big=[];for(const [s,p] of [[1336715n,11n],[22127681535n,11n],[252397257085n,61n],[10131n,11n],[10065n,11n]]){let a=filtration(s*s,p);if(!a)throw Error("unexpected deep example");if(a.v%2n!==1n&&a.sign!==p-1n)throw Error("not witness");big.push({s:String(s),p:String(p),v:String(a.v),sign:String(a.sign),layers:a.layers})}
-return {counts,big};
+let deep=[];for(const [s,p] of [[87n,13n],[115n,11n],[205n,11n],[225n,11n],[325n,11n]]){let n=s*s,a=filtration(n,p);if(!a||a.layers.length<2||n%p===0n)throw Error("deep control");let e=0,q=1n;while(q*p<=n){q*=p;e++}let m=n/q,M=p**BigInt(a.layers.length+1),v=0n,roots=0;for(let x=2n;x<p;x++){let h=0n;for(let i=1n;i<=m;i++)h=mod(h+scalarPow(x,i,p)*inv(i,p),p);if(h||scalarPow(x,n,p)!==1n)continue;roots++;let t=scalarPow(x,p**BigInt(a.layers.length),M),w=q,z=1n;for(let j=1n;j<=n;j++){z=mod(z*t,M);let b=j,d=0;while(b%p===0n){b/=p;d++}w=mod(w+p**BigInt(e-d)*inv(b,M)*z,M)}if(!w)throw Error("direct precision");while(w%p===0n){v++;w/=p}}if(roots!==a.layers[0]||v!==a.v)throw Error("independent deep split control");deep.push({s:String(s),p:String(p),v:String(a.v),sign:String(a.sign),layers:a.layers})}
+return {counts,big,deep};
 }
 console.log(JSON.stringify(replay(),null,2));

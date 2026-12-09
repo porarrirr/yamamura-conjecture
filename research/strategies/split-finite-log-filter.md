@@ -10,7 +10,7 @@ L_p(a) = (1-a^p-(1-a)^p)/p mod p.
 ```
 The numerator is divisible by p, and the polynomial quotient has coefficient (-1)^(j+1) binom(p,j)/p = 1/j mod p, using binom(p-1,j-1)=(-1)^(j-1) mod p. The p is divided out in Z, not in F_p. Thus evaluating the numerator modulo p^2 suffices.
 
-Let H be the subgroup of F_p^* of order k. For y in F_p^*, the finite geometric sum of h^j over H is k for k|j and zero otherwise. Since p does not divide k, it follows that
+The harmonic derivative/geometric-series factorization prerequisite is kernel-checked in `Yamamura.Research.SingularCyclotomicTaylor`. Let H be the subgroup of F_p^* of order k. For y in F_p^*, the finite geometric sum of h^j over H is k for k|j and zero otherwise. Since p does not divide k, it follows that
 ```
 1 + sum_{h in H} L_p(h*y) = 1 + sum_{i=1}^n y^(ki)/i = F_n(y^k) mod p.
 ```
@@ -45,4 +45,4 @@ The assertion that p=2n+1 whenever prime always gives a witness is false (n=9). 
 
 First unresolved mathematical goal: find for every surviving n a split prime with odd valuation or nonsquare normalized unit (or a different global criterion). This claim is not assumed. Restricting to split primes may itself be an obstruction: a quadratic discriminant extension contained in Q(zeta_n) would make all unramified split primes square witnesses in the wrong direction. For n a square, one can separately investigate whether the discriminant squareclass lies in a quadratic subfield of Q(zeta_n). Even exclusion of this possibility alone would not establish nonsquareness without a nontriviality argument.
 
-First formal goal: prove the finite-field root-of-unity filter sum from the geometric sum and identify the finite logarithm coefficient via binomial arithmetic. Then formalize stationary evaluation and connect to the resultant. Lean/lake absent locally; standard tests and verifier NOT RUN. Next commands: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py. Target, proof graph and active route unchanged. No formal status claimed.
+The geometric-series algebra prerequisite is now formalized. First remaining formal goal: prove the finite-field root-of-unity filter sum from it and identify the finite logarithm coefficient via binomial arithmetic. Then formalize stationary evaluation and connect to the resultant. Lean/lake absent locally; standard tests and verifier NOT RUN. Next commands: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py. Target, proof graph and active route unchanged. No formal status claimed.

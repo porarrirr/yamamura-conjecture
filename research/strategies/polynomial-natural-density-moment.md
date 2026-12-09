@@ -97,7 +97,7 @@ Run:
 
 Executed the same source in the available V8 isolate (runtime version not exposed). Exact integer finite-field checks: 20 primes with an exponent prime \(\ell\ge23\) and order factor \(Q>p^{0.55}\), five fixed polynomials of degrees 1–5, three cosets each, 300 complete second moments, 55,705 both-sign checks, 300 polynomial pushforward checks, and 730 independent full reduced-polynomial Euclidean resultants. All passed. Tests include character zeros and collisions; they do not verify the analytic asymptotic theorems or imply pointwise coverage. The bound uses a ceiling for \(\sqrt p\).
 
-Lean candidate `PolynomialNaturalDensity.lean` contains only elementary weighted-collision and sign-count lemmas, not the analytic theorem. Lean 4.36.0/cache/harness NOT RUN: lean, lake, elan absent and git clone/ls-remote fails DNS. First unresolved formal goals are the subgroup twisted-character identity, the Weil bound in the needed form, and the fixed-modulus prime-selection argument. Next:
+The elementary weighted-collision, both-signs and bad-fraction lemmas are kernel-compiled in `Yamamura.Research.PolynomialNaturalDensity`, not the analytic theorem. First remaining formal goals are the subgroup twisted-character identity, the Weil bound in the needed form, and the fixed-modulus prime-selection argument. Next:
     lake exe cache get
     lake env lean Yamamura/Research/PolynomialNaturalDensity.lean
     python3 -m unittest discover -s tests

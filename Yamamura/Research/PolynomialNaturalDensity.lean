@@ -1,8 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Elementary components of the polynomial natural-density candidate.
 The analytic number theory and finite-field character estimates are not formalized here.
-This file is an uncompiled candidate. -/
+Checked elementary components. -/
 
 namespace Yamamura.Research.PolynomialNaturalDensity
 

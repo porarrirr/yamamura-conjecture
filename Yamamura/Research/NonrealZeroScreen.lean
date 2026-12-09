@@ -2,9 +2,11 @@ module
 
 public import Mathlib
 
+@[expose] public section
+
 /-! Elementary sign bookkeeping for the candidate nonreal-zero screen.
 The analytic explicit formula, zero count, and density estimates are
-not asserted here. -/
+not formalized here. -/
 
 namespace Yamamura.Research.NonrealZeroScreen
 

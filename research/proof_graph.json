@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "superlog-covered-offset-not-prime": {
+      "title": "coverされたoffsetは素数でない",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SuperlogNearhalfGap",
+      "declaration": "Yamamura.Research.SuperlogNearhalfGap.covered_offset_not_prime",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

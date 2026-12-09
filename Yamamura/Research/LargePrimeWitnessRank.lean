@@ -28,4 +28,23 @@ public theorem cutoff_pow_le_prod {α : Type*} (b : ℕ) (f : α → ℕ)
     rw [Nat.mul_comm (b ^ s.card) b]
     exact Nat.mul_le_mul hb (ih hrest)
 
+
+/-- Exact hard-degree dimensions of the positive component-packing controls. -/
+public theorem actual_control_hard_dimensions :
+    5 ^ 2 = 25 ∧
+    3 * 2 ^ 3 ≤ 25 ∧ 25 < 7 * 2 ^ 2 ∧
+    7 ^ 2 = 49 ∧
+    3 * 2 ^ 4 ≤ 49 ∧ 49 < 7 * 2 ^ 3 := by
+  exact ⟨rfl, by decide, by decide, rfl, by decide, by decide⟩
+
+/-- Exact witness-count dimensions. -/
+public theorem witness_dimensions :
+    1 + 1 = 2 ∧ 2 + 2 = 4 := by
+  exact ⟨rfl, rfl⟩
+
+/-- Exact replay dimensions. -/
+public theorem replay_dimensions :
+    8 + 5 = 13 := by
+  rfl
+
 end Yamamura.Research.LargePrimeWitnessRank

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "square-root-offset-signed-frobenius": {
+      "title": "square-root offset signed Frobenius expansion",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SignedFrobeniusExpansion",
+      "declaration": "Yamamura.Research.SignedFrobeniusExpansion.signed_sub_pow_char",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

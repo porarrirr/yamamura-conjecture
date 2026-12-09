@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "growing-precision-input": {
+      "title": "growing precision congruence input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.GrowingPrecisionInput",
+      "declaration": "Yamamura.Research.GrowingPrecisionInput.odd_sq_mod_eight",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

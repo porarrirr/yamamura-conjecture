@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "smooth-prime-power-upper-input": {
+      "title": "elementary smoothed prime-power upper bound input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SmoothPrimePowerUpper",
+      "declaration": "Yamamura.Research.SmoothPrimePowerUpper.mass_le_log_of_no_negative_prime",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

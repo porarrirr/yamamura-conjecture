@@ -59,3 +59,7 @@ Lean 4.36.0 now compiles `Yamamura.Research.RamifiedSmithLayerCollision` with no
     lake env lean Yamamura/Research/RamifiedSmithLayerCollision.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.RamifiedSmithLayerCollision` now compiles under Lean 4.36 and is kernel-checked: the weighted first-layer tensor bound `w₁·w₂ ≤ z` from component bounds, and even ramification degree giving even full-layer length `e·f`. Registered as graph node `ramified-smith-layer-input`. Cyclic tensor length, local DVR profiles, the p-primary Smith layer identity `b_d(j)=f_d·Σ_P min(e_d,max(0,k_P−e_d(j−1)))`, and the synchronized index divisibility remain unformalized.

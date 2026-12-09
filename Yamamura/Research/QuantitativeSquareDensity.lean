@@ -1,7 +1,11 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Elementary components of the growing-parameter square-degree sieve.
-This is an uncompiled candidate, not a proof of Yamamura's conjecture.
+These are kernel-checked elementary components, not a proof of Yamamura's conjecture.
 The analytic prime-selection and moment estimates are not formalized here. -/
 
 namespace Yamamura.Research.QuantitativeSquareDensity

@@ -1,6 +1,6 @@
 # Unconditional quantitative square-degree sieve (candidate)
 
-Refs #1 (target/exploration), #49, #59, #61, #68. Primary role: mathematical research. This strengthens the fixed-parameter natural-density argument and explicitly controls growing fields and higher moments. It neither proves pointwise coverage nor claims the conditional GRH rate in #49. Target, Result, proof graph and active route unchanged.
+Refs #1 (target/exploration), #49, #59, #61, #68. Primary role: mathematical research; negative-count and period-budget arithmetic are Lean verified, while analytic/moment arguments are not. This strengthens the fixed-parameter natural-density argument and explicitly controls growing fields and higher moments. It neither proves pointwise coverage nor claims the conditional GRH rate in #49. Target, Result, proof graph and active route unchanged.
 
 **Claim.** There exist absolute c,C>0 and Y0 such that for Y>=Y0, the number of odd integers 3<=s<=Y for which disc(F_(s²)) is a rational square is at most
 
@@ -86,7 +86,7 @@ The first exact V8 run: 24 prime/order pairs, 216 moment tables (orders 2,4,6), 
 
 Classical external inputs: Siegel-Walfisz, Bombieri-Vinogradov, interval Brun-Titchmarsh, prime Mertens estimates; for the uniform effective Chebotarev range and error use https://arxiv.org/pdf/1803.02823 equation (1.2); for the character-sum bound use Iwaniec-Kowalski, Analytic Number Theory, Theorem 11.23 (multiplicative-character Weil bound). The second-band discriminant identity ultimately uses Cullinan–Gajek-Leonard, INTEGERS 25 (2025), A39, https://math.colgate.edu/~integers/z39/z39.pdf.
 
-Lean 4.36.0/lake/elan absent; git ls-remote fails DNS. Lean/cache/unit tests/standard verifier NOT RUN. The Lean candidate isolates the parameter budget, not the analytic theorem. First substantive remaining formal obligation: exact combinatorial pairing bound and the coset character orthogonality identity; then Weil and the uniform analytic estimates. Next:
+Lean 4.36.0/lake/elan absent; git ls-remote fails DNS. Lean/cache/unit tests/standard verifier NOT RUN. `QuantitativeSquareDensity.lean` kernel-checks the elementary negative-count and parameter-budget steps, not the analytic theorem. First substantive remaining formal obligation: exact combinatorial pairing bound and the coset character orthogonality identity; then Weil and the uniform analytic estimates. Next:
     lake exe cache get
     lake env lean Yamamura/Research/QuantitativeSquareDensity.lean
     python3 -m unittest discover -s tests

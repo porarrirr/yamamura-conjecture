@@ -2,6 +2,8 @@ module
 
 public import Mathlib
 
+@[expose] public section
+
 /-! Algebraic identities used by the reciprocal-tail research candidate.
 The finite-field and integer-norm consequences are not formalized here. -/
 

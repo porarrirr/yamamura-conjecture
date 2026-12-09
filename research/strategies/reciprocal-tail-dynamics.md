@@ -1,6 +1,6 @@
 # Reciprocal-tail dynamics and an integral norm obstruction
 
-Refs #1 (target, exploration), #2, #46, #71; distinct from the fixed-small-band exterior determinant in #75. Primary role: mathematical research. No change to Target, Result, proof graph or active route.
+Refs #1 (target, exploration), #2, #46, #71; distinct from the fixed-small-band exterior determinant in #75. Primary role: mathematical research; algebraic factor/trace identities are Lean verified, while norm/dynamics arguments are not. No change to Target, Result, proof graph or active route.
 
 ## 1. Tail reversal for every near-last band
 
@@ -45,7 +45,7 @@ All four residues are nonzero quadratic nonresidues, and each seed has positive 
 
 Run python3 Yamamura/Research/reciprocal_tail_dynamics.py (Python 3.13.5, SymPy 1.14.0). For odd s=3..3001 and primes 5<=p<170, p not dividing s, filter to the band p-3 and the criterion with at least one degree-eligible divisor: 44 pairs, all nonsingular; 23 nonresidue witnesses. 380 independent direct SymPy resultant comparisons (odd d=1..81, primes 5<=p<40, p not dividing d) and five independent geometric-sum compressed seed comparisons passed, including a square-unit control (p,s)=(47,2151). Scanning every prime 5<=p<502 by gcd(B,reverse(B)), factoring and testing the exact multiplicative order of each inverse-stable even-degree factor found no odd-order reciprocal singular factor. This is a finite search only; it is NOT a proof of universal reciprocal exclusion. Combined replay 6.07 s, 131788 KiB peak RSS (local Python).
 
-Lean/lake/elan absent, git ls-remote failed DNS. Lean, cache, repo unit tests and verify.py NOT RUN. The small Lean candidate records only the algebraic factor/trace identities, not the integral norm or full discriminant theorem. First unresolved formal goal: reduction of odd-order cyclotomic roots modulo 2 preserves order, and determinant divisibility by p^f via reduction nullity. Next commands:
+Lean/lake/elan absent, git ls-remote failed DNS. Lean, cache, repo unit tests and verify.py NOT RUN. `Yamamura.Research.ReciprocalTailDynamics` kernel-checks only the algebraic factor/trace identities, not the integral norm or full discriminant theorem. First unresolved formal goal: reduction of odd-order cyclotomic roots modulo 2 preserves order, and determinant divisibility by p^f via reduction nullity. Next commands:
     lake exe cache get
     lake env lean Yamamura/Research/ReciprocalTailDynamics.lean
     python3 -m unittest discover -s tests

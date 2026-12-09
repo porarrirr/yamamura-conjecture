@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "teich-boundary-input": {
+      "title": "Teichmuller small matrix boundary input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TeichSmallMatrixBoundary",
+      "declaration": "Yamamura.Research.TeichSmallMatrixBoundary.boundary_bound",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

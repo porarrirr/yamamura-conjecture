@@ -64,3 +64,7 @@ Next: compile the numerical lemma; formalize the finite etale Teichmüller lifti
     python3 scripts/verify.py
 
 No Target/Result/graph/route/verifier changes; no formal promotion.
+
+## Lean verification status
+
+`Yamamura.Research.TeichSmallMatrixBoundary` now compiles under Lean 4.36 and is kernel-checked: the numerical boundary inequality `h+1/(p−1) ≤ h+k−1+1/(p^(k−1)(p−1))` for `p≥3, k≥1` (the fractional-depth improvement input). Registered as graph node `teich-boundary-input`. Finite étale lift, determinant stability, Teichmüller multiplication matrix, and the actual critical product bridge remain unformalized.

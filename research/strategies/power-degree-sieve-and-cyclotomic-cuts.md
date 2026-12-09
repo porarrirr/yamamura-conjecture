@@ -144,7 +144,7 @@ This work does **not** prove pointwise non-squareness for all third-dyadic-quart
   python3 -m unittest discover -s tests
   ```
   Passed (`8 tests in 0.003s`, OK).
-- **Lean 4 / Lake / `scripts/verify.py`**: **NOT RUN** (Lean v4.36.0 / `lake` / `elan` unavailable in this environment). No Lean declarations or `proof_graph.json` links are promoted.
+- **Lean 4.36.0**: now contains `Yamamura.Research.PowerDegreeCyclotomicCuts`, with kernel-reduced representative mod-8 cyclotomic rows, the exact `{3,9}` auxiliary product factorization, hard-quarter/Band-2 witness scale data, the negative Euler certificate `(19/4269767)=-1`, and replay dimensions. The full mod-8 cyclotomic law, factorwise resultant congruence, power-degree sieve, GRH threshold theorem, and collision-cut corollary remain unformalized. Local verification: PASS exact Python/SymPy checker (24 Weil/pullback configs, 99 mod-8 conductors, 19 resultant cross-checks, PR256 bypass and tower cuts); PASS 8 repository unit tests; `python3 scripts/verify.py --report .lake/imports.json` passed (4196 build jobs plus kernel replay and audit). No `proof_graph.json` links are promoted.
 - **First formalization obligations** (for an agent with Lean v4.36.0):
   1. Formalize Lemma 2.1(1) (`phi_two_mul_eval_two_mod_eight`) and Lemma 2.1(2) (`legendre_res_phi_band_two`) connecting directly to `Yamamura/Research/DiscriminantNonsquare.lean` (#151) and `DyadicDiscriminantMod8.lean` (#227).
   2. Reuse `SchoenfeldPsiBound` and `GrenieMolteniQuadBound` from `Yamamura/Research/EffectiveGrhNonsquare.lean` (#252) (extending the discriminant branch from $d \equiv 1 \pmod 4$, $\Delta_K = d$ to $D \equiv 3 \pmod 8$, $\Delta_K = 4D$) to kernel-check Theorem 2B (`band_two_factorwise_nonsquare_of_grh_bounds`).

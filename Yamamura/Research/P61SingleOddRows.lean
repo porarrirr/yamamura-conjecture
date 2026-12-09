@@ -42,4 +42,17 @@ theorem exceptions34 : exceptions 34 34 = [43] := by decide
 theorem exceptions38 : exceptions 38 58 = [33] := by decide
 theorem exceptions53 : exceptions 53 20 = [21,37] := by decide
 
+
+/-- Exact hard-quarter dimensions of the largest explicit control. -/
+theorem large_hard_dimensions :
+    252397257085 ^ 2 = 63704375384031582697225 ∧
+    3 * 2 ^ 74 ≤ 63704375384031582697225 ∧
+    63704375384031582697225 < 7 * 2 ^ 73 := by
+  exact ⟨rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    93 + 549 + 49 + 9 = 700 := by
+  rfl
+
 end Yamamura.Research.P61SingleOddRows

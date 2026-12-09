@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "cut-rank-input": {
+      "title": "F2 cut-rank and mod-8 input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CutRankInput",
+      "declaration": "Yamamura.Research.CutRankInput.odd_mod_eight_classification",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

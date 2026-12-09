@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "norm-one-coprime-powers": {
+      "title": "norm-one coprime powers",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FixedBandNorm",
+      "declaration": "Yamamura.fixedBand_coprime_powers",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "square-multinorm-transfer-input": {
+      "title": "square multinorm transfer input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SquareMultinormTransfer",
+      "declaration": "Yamamura.Research.SquareMultinormTransfer.transfer_rows",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

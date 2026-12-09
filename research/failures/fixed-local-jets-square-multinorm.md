@@ -263,3 +263,7 @@ does not rule out a uniform moving-prime proof, a global
 valuation argument using the actual coefficients, or an
 arithmetic height argument separating the actual polynomial
 from all square-norm mimics.
+
+## Lean verification status
+
+`Yamamura.Research.SquareMultinormTransfer` compiles under Lean 4.36 and is kernel-checked: normalized Bézout transfer rows `∑(cⱼfⱼvᵢ − cᵢfᵢvⱼ) = vᵢ` routing zero-sum valuation vectors along pairwise norm intersections, transfer antisymmetry and divisibility `fᵢfⱼ ∣ transfer`, and odd-index square multipliers `x^(2a+1) = x·(x^a)²`. Registered as graph node `square-multinorm-transfer-input`. Class-field, weak approximation, and CRT proofs remain unformalized.

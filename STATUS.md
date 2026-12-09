@@ -16,7 +16,10 @@
 
 ## 経路外の成果・候補
 
-記録なし。
+| 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
+| --- | --- | --- | --- |
+| 奇素数法体の全元素和は零 (`finite-field-element-sum-zero`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.zmod_sum_univ_eq_zero_of_odd_prime` | — |
+| 奇素数法体での逆元素の和の消去 (`finite-field-inverse-sum-zero`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.zmod_sum_inv_eq_zero_of_odd_prime` | `finite-field-element-sum-zero` (参照確認済み) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

@@ -1,6 +1,6 @@
 # Exact 13-adic square class in the third leading-digit band
 
-Refs #1, #2, #11, #18, #21, #24. Mathematical research, exploration, target node. No route change. This concerns a repeated root of H3 in characteristic 13, rather than the simple root of H2 in #21 or the nonsingular quadratic in #18.
+Refs #1, #2, #11, #18, #21, #24. Mathematical research, exploration, target node. No route change. The mod-13 cubic factor identity is Lean verified, while resultant/Hensel reduction is not. This concerns a repeated root of H3 in characteristic 13, rather than the simple root of H2 in #21 or the nonsingular quadratic in #18.
 
 ## Claim
 
@@ -12,7 +12,7 @@ Let p=13, e>=1, q=p^e, n=1 mod 4, p not dividing n, and 3q<=n<4q. Let A=q F_n, G
 This is an exact local reduction even for deep singular valuations. It does not assert all degrees in the band have nonsquare discriminant.
 
 Proof: the discriminant identity gives D=n q^{-(n-1)} Res(G,A), with positive sign since n=1 mod 4. The power of q is a square. All coefficients of A are 13-integral, and reduction is
-A mod p = (X+X^2/2+X^3/3)^q = (9 X (X-9)^2)^q.
+A mod p = (X+X^2/2+X^3/3)^q = (9 X (X-9)^2)^q. The base cubic identity is kernel-checked in `Yamamura.Research.ThirteenAdicCubicFactor`; the Frobenius power and resultant reduction remain unformalized.
 The equality follows by reducing the terms with maximal p-adic denominator, then applying Frobenius. G mod p is squarefree because p does not divide n. In an unramified splitting field, all its roots are units, and the product of the roots is 1 since n is odd. The reduced polynomial has just the nonzero root 9, of order 3. If 3 does not divide n, Res(G,A) is a unit whose reduction is a square in F_p: the factor X contributes product 1, 9 is a square, and the product of (root-9)^2 is a square of a base-field resultant. If 3 divides n, G=(X-z)G1 over Z_p, and the mod-p roots of G1 exclude 9. Their product is 1/9, a square. Therefore Res(G1,A) is again a unit with square reduction, hence a square in Q_p by Hensel's lemma. Multiplicativity gives the claimed class. In either case the squared product is in F_p, not merely in its algebraic closure, since the root product and the evaluation of the monic complement at 9 are in F_p. A(z) is nonzero: in the complex embedding sending z to exp(2*pi*i/3), the imaginary part of F_n(z) is proportional to the strictly positive sum of 1/(3j+1)-1/(3j+2) for 0<=j<n/3. Thus its p-adic valuation is finite.
 
 ## Exact scalar computation
@@ -35,4 +35,4 @@ Controls: n=87^2=7569, e=3, gives valuation 2 and unit 6, a nonresidue. n=1125^2
 
 ## Replay and next formal obligation
 
-Run python3 Yamamura/Research/thirteen_adic_double_root.py (Python 3.13.5, SymPy 1.14.0). Independent direct coefficient evaluations at the lifted cube root matched 171/171 for e=1,2,3 and precision k=1,2,3, sampled with step max(1,13^e//21) over the third band. Exact integer resultant tests n=41,45,49 matched predicted parity and unit character (3/3). Exploratory scan of s=3,9,...,19995 with 13∤s and leading digit 3: 451 cases at precision 5, no inference about all n. Lean/lake unavailable; standard harness and kernel verification not run. First formal obligation: the mod-13 polynomial identity and multiplicative resultant with monic G1, then the base-field square reduction and Hensel lifting. Next on Lean 4.36.0 checkout: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py. Target, graph, active route unchanged.
+Run python3 Yamamura/Research/thirteen_adic_double_root.py (Python 3.13.5, SymPy 1.14.0). Independent direct coefficient evaluations at the lifted cube root matched 171/171 for e=1,2,3 and precision k=1,2,3, sampled with step max(1,13^e//21) over the third band. Exact integer resultant tests n=41,45,49 matched predicted parity and unit character (3/3). Exploratory scan of s=3,9,...,19995 with 13∤s and leading digit 3: 451 cases at precision 5, no inference about all n. Lean/lake unavailable; standard harness and kernel verification not run. The mod-13 polynomial identity is now formalized. First remaining formal obligation: multiplicative resultant with monic G1, then the base-field square reduction and Hensel lifting. Next on Lean 4.36.0 checkout: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py. Target, graph, active route unchanged.

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "thirteen-adic-cubic-factorization": {
+      "title": "F13でのH3の二重根分解",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ThirteenAdicCubicFactor",
+      "declaration": "Yamamura.harmonicPoly13_three_factorization",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -15,7 +15,7 @@ variable {A E K Γ : Type*} [CommRing A] [Field E] [CharZero E] [Field K]
   [LinearOrderedCommGroupWithZero Γ]
 
 /-- The normalized critical value of the fixed rational target. -/
-def normalizedTargetValue (p scale N : ℕ) (z : E) : E :=
+@[expose] def normalizedTargetValue (p scale N : ℕ) (z : E) : E :=
   (p : E)^scale * ((Yamamura.truncatedLog N).map (Rat.castHom E)).eval z
 
 /-- Exact fractional valuation for the actual target-polynomial difference,

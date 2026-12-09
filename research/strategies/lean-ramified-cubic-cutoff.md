@@ -67,13 +67,29 @@ the maximum of the two displayed valuations (additive notation
 would use the minimum). All indices and higher remainders are
 included in the formal proof.
 
+## Concrete split p-adic specialization
+
+**valuation_primitive_parameter** works in any valued field in which
+$0<v(p)<1$. The residue field of the valuation subring has characteristic
+$p$, a primitive $p$th root therefore reduces to 1, and the geometric
+quotients are units. Thus $v(p)=v(\mu-1)^{p-1}$ and $0<v(\mu-1)<1$
+are conclusions, not extra assumptions.
+
+**valuation_split_padic_difference** then instantiates the abstract
+root theorem with coefficients in $\mathbb Z_p$, reduction to
+$\mathbb F_p$, and the spectral valuation on Mathlib's algebraic
+closure of $\mathbb Q_p$. It proves both the fractional difference
+and the exact normalized critical value for each nonidentity
+prime-to-$p$ root already in $\mathbb Z_p$ and each primitive
+ramified root in that algebraic closure. The source scalar lies
+in $\mathbb Q_p$, so its integral-valued hypothesis is discharged.
+
 ## Boundary and next obligation
 
-The endpoint is a conditional root-evaluation theorem over an
-abstract valued splitting field and coefficient-reduction maps.
-It does not yet instantiate the unramified and cyclotomic input
-data uniformly or multiply the value through the actual orbit
-resultants and discriminant. The remaining unramified norm and
+The split root case is instantiated over a concrete p-adic field.
+General nonsplit unramified factors still require an extension-ring
+construction. Neither the pure-root orbit nor the actual resultant
+and discriminant assembly have been connected to this endpoint yet. The remaining unramified norm and
 universal pointwise existence of a witness prime are still open.
 
 Reproduction (Lean and Mathlib 4.36.0):
@@ -81,5 +97,5 @@ Reproduction (Lean and Mathlib 4.36.0):
 ~~~sh
 lake exe cache get
 python3 -m unittest discover -s tests
-python3 scripts/verify.py --report .lake/ramified-actual-final.json
+python3 scripts/verify.py --report .lake/ramified-split-padic-final.json
 ~~~

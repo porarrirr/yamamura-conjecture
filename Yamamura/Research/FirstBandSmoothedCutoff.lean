@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
@@ -17,7 +18,7 @@ namespace Yamamura.Research.FirstBandSmoothedCutoff
 open Real
 
 /-- The exact cutoff comparison for the smoothed first-band candidate.
-    This module is a proof candidate until kernel replay. -/
+    This module is kernel-checked with Lean v4.36.0. -/
 theorem cutoff (x : ℝ) (hx : 131072 ≤ x) :
     √x * ((6/7)*(2*log x+16)+4*log x) + 2 < (7/30)*x := by
   let b : ℝ := 131072

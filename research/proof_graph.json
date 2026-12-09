@@ -8,6 +8,112 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "mod-eight-principal-minor-determinant-expansion": {
+      "title": "主小行列によるmod 8行列式展開",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "declaration": "Yamamura.det_one_add_two_smul_zmod8",
+      "module": "Yamamura.Research.Mod8DeterminantExpansion"
+    },
+    "zero-diagonal-principal-minor-pair-sum": {
+      "title": "対角ゼロ行列の主小行列と反対成分積の一致",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "declaration": "Yamamura.principalMinorSum_eq_neg_offDiagonalPairSum_of_diag_zero",
+      "module": "Yamamura.Research.Mod8DeterminantExpansion"
+    },
+    "zero-diagonal-quadratic-determinant-coefficient": {
+      "title": "対角ゼロ行列のdet(I+2M)の二次係数",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [
+        "mod-eight-principal-minor-determinant-expansion",
+        "zero-diagonal-principal-minor-pair-sum"
+      ],
+      "linked": [
+        "mod-eight-principal-minor-determinant-expansion",
+        "zero-diagonal-principal-minor-pair-sum"
+      ],
+      "declaration": "Yamamura.det_one_add_two_smul_zmod8_of_diag_zero",
+      "module": "Yamamura.Research.Mod8DeterminantExpansion"
+    },
+    "nonzero-cyclic-shift-zero-diagonal": {
+      "title": "非零巡回シフト行列の対角成分はゼロ",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "declaration": "Yamamura.permMatrix_finCycle_diag_eq_zero",
+      "module": "Yamamura.Research.CyclicShift"
+    },
+    "cyclic-matrix-diagonal": {
+      "title": "巡回行列の対角成分は零シフト係数",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [
+        "nonzero-cyclic-shift-zero-diagonal"
+      ],
+      "linked": [
+        "nonzero-cyclic-shift-zero-diagonal"
+      ],
+      "declaration": "Yamamura.cyclicMatrix_diag",
+      "module": "Yamamura.Research.CyclicShift"
+    },
+    "cyclic-shift-zero-trace": {
+      "title": "非零巡回シフト行列の跡はゼロ",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "declaration": "Yamamura.trace_permMatrix_finCycle_eq_zero",
+      "module": "Yamamura.Research.CyclicShift"
+    },
+    "odd-cyclic-shift-determinant-one": {
+      "title": "奇数長の巡回シフト行列式は1",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "declaration": "Yamamura.det_permMatrix_finRotate_eq_one_of_odd",
+      "module": "Yamamura.Research.CyclicShift"
+    },
+    "sparse-cyclic-mod-eight-determinant-coefficient": {
+      "title": "疎な巡回行列のmod 8二次行列式係数",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [
+        "zero-diagonal-quadratic-determinant-coefficient",
+        "cyclic-matrix-diagonal"
+      ],
+      "linked": [
+        "zero-diagonal-quadratic-determinant-coefficient",
+        "cyclic-matrix-diagonal"
+      ],
+      "declaration": "Yamamura.det_one_add_two_smul_cyclicMatrix_zmod8_of_coeff_zero",
+      "module": "Yamamura.Research.CyclicShift"
+    },
+    "zmod-eight-unit-square-criterion": {
+      "title": "ZMod 8での奇数平方残余判定",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "declaration": "Yamamura.Research.dyadic_unit_square_iff",
+      "module": "Yamamura.Research.DyadicSquareclass"
+    },
+    "dyadic-witness-residue-exclusion": {
+      "title": "dyadic witness残余の非平方排除",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "declaration": "Yamamura.Research.dyadic_witness_residues",
+      "module": "Yamamura.Research.DyadicSquareclass"
     }
   }
 }

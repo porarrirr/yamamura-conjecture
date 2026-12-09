@@ -117,3 +117,7 @@ The improved precise prime-selection target is now: for every hard odd square n,
     OR U^((p-1)/2) = -1.
 
 This is sufficient, exact for each chosen prime including deep ramification, and uses only actual local harmonic coefficients. It still has no proven universally successful p. The new wild double filtration is a paper derivation from #388's minimum formula with an executable small-control implementation, not Lean verified. The final hosted V8 replay also checks four actual pure-wild norm comparisons at n=225 and 5625, p=3, l=1,2, against independent exact integer multiplication determinants in Z[X]/Phi_(p^l). The wild valuations are respectively (2,6) and (4,12), and all normalized units equal 1. These are identity-fibre controls only, not a test of arbitrary nonsplit wild factors. The implementation is direct Horner for these small controls, with a depth-20 guard, not an efficient large-n implementation. No GRH or global cancellation hypothesis is used, and no extra degree coverage is claimed.
+
+## Lean verification status
+
+`Yamamura.Research.OddOrbitGcdFiltration` now compiles under Lean 4.36 and is kernel-checked: the layer decomposition `Σxs = #(positive) + Σ(pred)` (exact valuation as layer sum), even-orbit parity erasure, and odd-fibre parity preservation. Registered as graph node `odd-orbit-gcd-filtration-input`. Finite étale coefficient division, root-of-unity Newton lifting, and the norm/unit bridge remain unformalized.

@@ -72,6 +72,42 @@ def field_data():
     assert [pow(x,(P-1)//2,P) for x in vals]==[1,P-1]
 
 
+def polylog_formula(p, m, omega, y):
+    # omega lists the m-th roots modulo p^3.
+    m3=p**3
+    binomial=(sum(pow(1-om*y,p,m3) for om in omega)-m)%m3
+    assert binomial%p==0
+    args=[(1-om*y)%p for om in omega]
+    sums=[0]*m
+    for j in range(p-1,0,-1):
+        c=pow(j,-2,p)
+        sums=[(u*x+c)%p for u,x in zip(sums,args)]
+    dl=sum(u*x for u,x in zip(sums,args))%p
+    return (1-binomial//p-p*dl)%(p*p)
+
+
+def polylog_controls():
+    tested=0
+    for p in range(5,80):
+        if not prime(p):
+            continue
+        for d in range(2, min(p,14)):
+            if (p-1)%d:
+                continue
+            n=(p-1)//d
+            base=next(z for z in range(1,p)
+                      if len({pow(z,j*(p-1)//d,p) for j in range(d)})==d)
+            w=pow(base,((p-1)//d)*p*p,p**3)
+            roots=[pow(w,j,p**3) for j in range(d)]
+            assert pow(w,d,p**3)==1
+            for y in (0,1,2,p-2,p-1):
+                expected=(1+sum(pow(j,-1,p*p)*pow(y,d*j,p*p)
+                                for j in range(1,n+1)))%(p*p)
+                assert polylog_formula(p,d,roots,y)==expected
+                tested+=1
+    return tested
+
+
 def polynomial_data():
     assert all(prime(a) for a in (3,Q,P))
     assert N==106929 and P==2*N+1 and N==3*D
@@ -101,6 +137,10 @@ def polynomial_data():
         assert v and v%P==0
         u.append(v//P)
     assert u==[201986,60269]
+    for z,unit_at_z in zip(ROOTS,u):
+        y=pow(z,(P+1)//4,P)
+        assert y*y%P==z
+        assert polylog_formula(P,2,[1,-1],y)==P*unit_at_z
     assert len(set(u))==2
     unit=complement*u[0]*u[1]%P
     assert unit==174388
@@ -131,3 +171,4 @@ def polynomial_data():
 if __name__ == "__main__":
     field_data()
     polynomial_data()
+    print("root-of-unity polylogarithm controls:",polylog_controls())

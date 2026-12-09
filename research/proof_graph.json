@@ -8,6 +8,28 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "cubic-transposition-pair-expand": {
+      "title": "三次Frobenius遷移対の分子展開",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CubicFrobeniusNorm",
+      "declaration": "Yamamura.cubic_transposition_pair_expand",
+      "depends_on": [],
+      "linked": []
+    },
+    "cubic-transposition-pair-norm": {
+      "title": "三次Frobenius遷移対の積和表示",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CubicFrobeniusNorm",
+      "declaration": "Yamamura.cubic_transposition_pair_eq_of_sum_product",
+      "depends_on": [
+        "cubic-transposition-pair-expand"
+      ],
+      "linked": [
+        "cubic-transposition-pair-expand"
+      ]
     }
   }
 }

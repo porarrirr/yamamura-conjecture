@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "degree-adaptive-lifting-input": {
+      "title": "degree adaptive lifting kernel input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.DegreeAdaptiveLiftingKernelCuts",
+      "declaration": "Yamamura.Research.DegreeAdaptiveLiftingKernelCuts.prod_pow_eq_one_of_each",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

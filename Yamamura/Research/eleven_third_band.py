@@ -34,7 +34,7 @@ def units(N,k,zbase=3):
         u = INV[j%p]
         t = 1
         while t < k:
-            u = (u*((2-j*u%M)%M))%M
+            u = (u*((2-(j%M)*u%M)%M))%M
             t *= 2
         ans = (ans+int(np.sum((u*powers[j%5])%M)))%M
     return ans
@@ -147,7 +147,7 @@ def tree(depth):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--tree-depth',type=int,default=0)
+    parser.add_argument('--tree-depth',type=int,default=10)
     args = parser.parse_args()
     print(sys.version, 'NumPy',np.__version__)
     count = 0

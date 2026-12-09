@@ -54,3 +54,7 @@ Lean 4.36.0 now compiles `Yamamura.Research.CutKernelOrderPacking`: kernel-check
     python3 scripts/verify.py
 
 No Target/Result/graph/STATUS/route/workflow/verifier edits.
+
+## Lean verification status
+
+`Yamamura.Research.CutKernelOrderPacking` now compiles under Lean 4.36 and is kernel-checked: budget monotonicity transfer and the elementary mass bound `(B+1)^len ≤ ∏ xs` for large-prime products — the order-packing arithmetic inputs. Registered as graph node `cut-kernel-order-packing-input`. Finite group order divisibility, CRT packing, and actual harmonic norm bridges remain unformalized.

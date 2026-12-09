@@ -56,3 +56,7 @@ Next commands:
     python3 scripts/verify.py
 
 First formal goal: compile the elementary lemmas, then prove the invariant factor suffix identity, the fourth-power quotient, and the actual local DVR layer bridge. First mathematical goal remains the pointwise existence of an odd layer count for some p, or an independent nonsquare proof of J_D.
+
+## Lean verification status
+
+`Yamamura.Research.ActualSmithInvariantQuotient` now compiles under Lean 4.36 and is kernel-checked: even layers are `4t`-squares and odd layers are `1+4t`-squares with nonnegative t (mod-4 layer-class extraction). Registered as graph node `smith-invariant-quotient-input`. The global invariant-factor and DVR bridges remain unformalized.

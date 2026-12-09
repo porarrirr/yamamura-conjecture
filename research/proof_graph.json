@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "fourth-band-trace-zero-norm": {
+      "title": "fourth-band trace-zero norm",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TraceZeroNorm",
+      "declaration": "Yamamura.Research.TraceZeroNorm.frobenius_norm_one_sub_of_conjugate_neg",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

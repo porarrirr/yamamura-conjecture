@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "low-norm-unit-leading-bezout": {
+      "title": "low-norm unit-leading Bézout inputs",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.UnitLeadingBezout",
+      "declaration": "Yamamura.Research.UnitLeadingBezout.monic_scale_of_isUnit_leadingCoeff",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

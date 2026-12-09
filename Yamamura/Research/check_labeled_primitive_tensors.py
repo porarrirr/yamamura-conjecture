@@ -288,7 +288,42 @@ def synthetic():
     print("synthetic depth profiles",count,flush=True)
 
 
+def composite_441():
+    """Both the retained cap and the cross-conductor cap, then a local witness."""
+    n,e,p=441,7,461
+    assert global_test(n,e,3)==1
+    polys=dict(trace_polys(n))
+    U,V=harmonic_jets(n); H=U-V
+    D={d:int(ratio_mod(U,H,q).denom()) for d,q in polys.items()}
+    retained=lcm(*(D[d] for d in D if d%e==0))
+    omitted=lcm(*(D[d] for d in D if d%e))
+    assert (retained.bit_length(),omitted.bit_length())==(274316,5081)
+    assert gcd(remove_support(retained,2*n),remove_support(omitted,2*n))==1
+    def mod(poly):
+        return nmod_poly([int(c)%p for c in poly.coeffs()],p)
+    h=mod(H)
+    roots=sorted(int(r) for r,_ in mod(polys[e]).roots())
+    assert roots==[221,266,434]
+    omitted_res=prod(int(mod(q).resultant(h)) for d,q in polys.items() if d%e)%p
+    vals=[omitted_res]*3
+    for d,q in polys.items():
+        if d%e:continue
+        q=mod(q); E=mod(trace_basis(d//e)[-1])%q
+        factors=[q.gcd(E-r) for r in roots]
+        assert prod(factors,nmod_poly([1],p))==q
+        for j,factor in enumerate(factors):
+            vals[j]=vals[j]*int(factor.resultant(h))%p
+    assert vals==[391,453,277]
+    assert [pow(v,(p-1)//2,p) for v in vals]==[1,460,460]
+    print("actual full composite",n,"cross-cut gcd 1",p,roots,vals,flush=True)
+
+
 if __name__=="__main__":
+    from sys import argv
+    if argv[1:]==["--composite-441"]:
+        composite_441()
+        raise SystemExit(0)
+    assert not argv[1:]
     synthetic()
     for case in ((25,5,2),(49,7,2),(81,9,2)):
         c=global_test(*case)

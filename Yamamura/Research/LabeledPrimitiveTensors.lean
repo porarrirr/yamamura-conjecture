@@ -148,4 +148,38 @@ theorem q953_positive_masks_independent :
     Nat.xor 46 23 ≠ 0 ∧ Nat.xor 46 92 ≠ 0 ∧ Nat.xor 23 92 ≠ 0 ∧
     Nat.xor (Nat.xor 46 23) 92 ≠ 0 := by decide
 
+def q331Mask (a : Nat) : Nat :=
+  ((List.range 11).map fun j =>
+    let parity := ((List.range 330).foldl (fun s k =>
+      let r := 3^k % 331
+      if k % 11 = j && r * 2 < 331 then s + a*r/331 else s) 0) % 2
+    parity * 2^j).sum
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
+set_option exponentiation.threshold 512 in
+/-- Exact signs by Gaussian-period coset for a circular-unit basis
+at conductor 331. The first entry is the constant sign of -1. -/
+theorem q331_circular_sign_masks :
+    2047 :: [3,5,7,9,15,17,19,23,25,29].map q331Mask =
+      [2047,552,46,1036,828,575,588,1097,782,943,200] := by decide
+
+def maskSums : List Nat → List Nat
+  | [] => [0]
+  | v :: vs => let s := maskSums vs; s ++ s.map (Nat.xor v)
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
+/-- No nonempty subset of the eleven displayed masks xors to zero. -/
+theorem q331_circular_sign_rank :
+    ((maskSums [2047,552,46,1036,828,575,588,1097,782,943,200]).filter
+      (fun s => s == 0)).length = 1 := by decide
+
+/-- The full composite control retains a nonzero cubic local sign
+although its rational norm is a unit square at 461. -/
+theorem q441_full_composite_sign :
+    (391^230 : ℕ) % 461 = 1 ∧ (453^230 : ℕ) % 461 = 460 ∧
+    (277^230 : ℕ) % 461 = 460 ∧ (391*453*277 : ℕ)^230 % 461 = 1 :=
+  by decide
+
 end Yamamura.LabeledPrimitiveTensors

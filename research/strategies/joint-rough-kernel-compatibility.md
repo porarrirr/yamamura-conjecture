@@ -95,3 +95,7 @@ Replay:
     lake env lean Yamamura/Research/JointRoughKernelCompatibility.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.JointRoughKernelCompatibility` now compiles under Lean 4.36 and is kernel-checked: rank-two class product identity `(ac)(bc)(ab) = (abc)²`, independent and joint kernel bounds, class caps, and the strict n = 49 control dimensions (joint bound 31.77× the independent one). Registered as graph node `joint-rough-kernel-input`. Finite signatures, class products, and actual complementary tensor bridges remain unformalized.

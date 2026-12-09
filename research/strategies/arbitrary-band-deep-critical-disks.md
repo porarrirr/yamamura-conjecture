@@ -216,12 +216,7 @@ and eight deformation thresholds. These are arithmetic controls,
 not a computation of the splitting fields or a proof of the
 general p-adic assertions. Fresh checkout replay not run.
 
-Lean 4.36.0 / Lake / Elan unavailable; git ls-remote failed
-with Could not resolve host: github.com. Cache, repository
-unit tests and scripts/verify.py NOT RUN. No Lean declarations,
-no sorry or custom axioms, and no change to Target, Result,
-proof_graph, active route, or verification infrastructure.
-First formal goal: Taylor coefficient valuation bound
+Lean 4.36.0 now contains `Yamamura.Research.DeepCriticalDisks`: kernel-reduced exact parameters of the two higher-exponent controls, hard-square scale at `n=49`, and replay dimensions. The Taylor coefficient valuation bound, strict dominance, rescaled Hensel uniqueness, equivariant complementary deformation, odd-degree restriction, and character/precision bridges remain unformalized. Local verification: PASS exact Python checker (three modular critical-depth controls, 79,984 coefficient-bound checks, eight deformation thresholds); PASS 8 repository unit tests; `python3 scripts/verify.py --report .lake/imports.json` passed (4196 build jobs plus kernel replay and audit). No change to Target, Result, proof graph, active route, or verification infrastructure. First remaining formal goal: Taylor coefficient valuation bound
 v(j A_j)>=0 at integral r and strict dominance for
 v(T)>b_z+delta; then rescaled Hensel uniqueness, equivariance,
 odd-degree restriction, and character/precision connections.

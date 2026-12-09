@@ -8,6 +8,28 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "geometric-constant-coefficient": {
+      "title": "幾何多項式の定数項",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.QuadraticGeometricResultant",
+      "declaration": "Yamamura.geomPoly_coeff_zero",
+      "depends_on": [],
+      "linked": []
+    },
+    "quadratic-linear-resultant-factorization": {
+      "title": "X+X²/2との幾何resultant",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.QuadraticGeometricResultant",
+      "declaration": "Yamamura.geomPoly_resultant_X_add_half_X_sq",
+      "depends_on": [
+        "geometric-constant-coefficient"
+      ],
+      "linked": [
+        "geometric-constant-coefficient"
+      ]
     }
   }
 }

@@ -1,0 +1,7 @@
+# Obstruction: growing small-prime cutoffs at genuine prime squares
+
+Rejected auxiliary claim: for any fixed c in (0,1), every sufficiently large odd prime square n=q^2 in dyadic quarter 6 has a nonsquare discriminant in Q_p for some p <= c loglog(n) logloglog(n)/loglogloglog(n), or p=q. The stronger claim allowing either actual norm R_q or R_(q^2) to be individually locally nonsquare at these primes also fails.
+
+See [the quantitative proof candidate](../strategies/growing-local-square-blind-zone.md), Sections 1–4. Simultaneous homogeneous approximation makes the entire growing odd-prime set Band 1 in a fixed-ratio interval of real degrees within quarter 6; PNT in arithmetic progressions supplies genuine prime-square degrees there. Actual norm specialization shows each factor is individually square locally. The dyadic factor formula and ramified Band-1 identity handle p=2 and p=q. This extends the scope of #163 to variable prime roots, not its cutoff scale. The proof does not use RH/GRH and does not imply the rational discriminant is square.
+
+Scope: #1 / target, exploration. Reproducible small controls: python3 Yamamura/Research/check_growing_local_square_blind_zone.py (Python 3.13.5, SymPy 1.14.0); 10 direct modular resultant checks passed, bounded recurrence search at y=7 found no example in 5000 multiples, not a failure of the proved pigeonhole bound. Lean verification not run. Larger adaptive prime pools, high-band and global norm methods remain open.

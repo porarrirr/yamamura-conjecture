@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "m21-frobenius-resultant-compression": {
+      "title": "m21 harmonic reduction用resultant圧縮",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FrobeniusResultantCompression",
+      "declaration": "Yamamura.geomPoly_resultant_frobenius",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

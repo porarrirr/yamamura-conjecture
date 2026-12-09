@@ -164,3 +164,7 @@ The outstanding uniform obstruction is to exclude content
 \(5\bmod8\), or prove nonsquareness of the actual primitive
 part even when that content occurs. A selected pair need
 not itself yield rational nonsquareness.
+
+## Lean verification status
+
+`Yamamura.Research.QuadraticDyadicContent` compiles under Lean 4.36 and is kernel-checked: integral quadratic norm form `N(a+bω) = a²+ab−cb²`, multiplication coefficient form, explicit norm-one square descent `(t+s)² = (t+u+2s)t`, and the mod-8 content condition `g·a² ≡ 5 ⇒ g ≡ 5` by exhaustive `ZMod 8` decide. Registered as graph node `quadratic-dyadic-content-input`. CM, genus, and Hilbert bridges remain unformalized.

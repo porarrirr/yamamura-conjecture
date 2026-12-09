@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "quadratic-dyadic-content-input": {
+      "title": "quadratic dyadic content input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.QuadraticDyadicContent",
+      "declaration": "Yamamura.Research.QuadraticDyadicContent.norm_form",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

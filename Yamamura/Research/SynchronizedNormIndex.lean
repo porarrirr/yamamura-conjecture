@@ -21,4 +21,15 @@ theorem synchronized_pair_bound
     omega
   · exact hh
 
+
+/-- Exact hard prime-square dimensions of the q=29 controls. -/
+theorem hard_prime_square_dimensions :
+    29 ^ 2 = 841 ∧ 3 * 2 ^ 8 ≤ 841 ∧ 841 < 7 * 2 ^ 7 := by
+  exact ⟨rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    7 + 3 + 1 = 11 := by
+  rfl
+
 end Yamamura.Research.SynchronizedNormIndex

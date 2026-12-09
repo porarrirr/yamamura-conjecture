@@ -58,3 +58,7 @@ First remaining formal goal: formalize actual tensor mod-p bound, finite-group w
     python3 scripts/verify.py
 
 First mathematical gap: force at least one violated budget for EVERY residual hard n, or an independent local witness. If K=1, all these distances are trivial; fully split primes can have w=1, and the collision tensor budget may be too large. Neither the condition nor its strict arithmetic comparison excludes these possibilities uniformly. The universal prime-existence obligation remains open. No complete proof, density inference or GRH claim.
+
+## Lean verification status
+
+`Yamamura.Research.WeightedResidueCutBudget` now compiles under Lean 4.36 and is kernel-checked: power monotonicity, componentwise product comparison, power splitting, and the lower excess bound `p·h^(w−1) ≤ p^w` — the weighted residue-path budget arithmetic. Registered as graph node `weighted-residue-cut-input`. Cyclotomic support, Smith tensor, and group-word bridges remain unformalized.

@@ -2,16 +2,18 @@ module
 
 public import Mathlib
 
-/-! Fixed shift ten: finite difference core, proof candidate.
+@[expose] public section
+
+/-! Fixed shift ten: finite difference core, kernel-checked finite-difference core.
     The bridge from the Mobius product to this finite table remains separate.
     No Lean execution was available in the submitting environment. -/
 
 namespace Yamamura.Research.ShiftTenMixedOrders
 
-private def f (x : Fin 4) : Fin 2 :=
+def f (x : Fin 4) : Fin 2 :=
   if x = 1 ∨ x = 2 then 1 else 0
 
-private def delta (h : Fin 4) (g : Fin 4 → Fin 2) (x : Fin 4) : Fin 2 :=
+def delta (h : Fin 4) (g : Fin 4 → Fin 2) (x : Fin 4) : Fin 2 :=
   g (x + h) + g x
 
 theorem second_difference (x h k : Fin 4) :

@@ -109,12 +109,14 @@ theorem support_card_le (n : ℕ) : (support n).card ≤ n.sqrt := by
     · have hpow : p^(a+1) ≤ p^b := by gcongr
       rw [pow_succ,hja,hkb] at hpow
       have htwo : 2 ≤ p := hp.two_le
-      nlinarith [hjdata.2.1, hkdata.1]
-    · simpa [hab,hja] using hkb
+      have hmul : 2*j ≤ j*p := by simpa [Nat.mul_comm] using Nat.mul_le_mul_left j htwo
+      omega
+    · exact hja.symm.trans (by simpa [hab] using hkb)
     · have hpow : p^(b+1) ≤ p^a := by gcongr
       rw [pow_succ,hkb,hja] at hpow
       have htwo : 2 ≤ p := hp.two_le
-      nlinarith [hkdata.2.1, hjdata.1]
+      have hmul : 2*k ≤ k*p := by simpa [Nat.mul_comm] using Nat.mul_le_mul_left k htwo
+      omega
   calc
     _ ≤ (Icc 1 n.sqrt).card := Finset.card_le_card_of_injOn _ hmap hinj
     _ = _ := by simp [Nat.card_Icc]
@@ -181,11 +183,13 @@ private theorem term_le {d n k : ℕ} (hn : 0 < n) (hk : k ∈ support n) :
         (2 * (1 - (jacobiSym (k : ℤ) d : ℝ)) * log (p : ℝ) *
           weight n k) / √(k : ℝ) := by rw [term,hΛ]; ring
     _ ≤ (2 * 2 * log (p : ℝ) * (1/3)) / √(k : ℝ) := by
-      gcongr
-      exact weight_le n k
+      apply div_le_div_of_nonneg_right _ hsrk.le
+      have h1 : 2 * (1 - (jacobiSym (k : ℤ) d : ℝ)) ≤ 2 * 2 := by linarith
+      have h2 := mul_le_mul_of_nonneg_right h1 hlogp
+      exact mul_le_mul h2 (weight_le n k) (weight_nonneg n k) (by positivity)
     _ ≤ log (n : ℝ) / √(n : ℝ) := by
       apply (div_le_div_iff₀ hsrk hsrn).mpr
-      linarith
+      nlinarith only [hmul1,hmul2]
 
 /-- Stronger uniform constant than #303's requested 5/3.
 No squarefree or conductor hypotheses are needed once prime splitting

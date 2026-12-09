@@ -18,4 +18,17 @@ theorem residual_factor_bound (a b p : ℕ) (ha : p ≤ a) (hb : p ≤ b) :
     p^2 ≤ a*b := by
   simpa [pow_two] using Nat.mul_le_mul ha hb
 
+
+/-- Exact strict hard compression dimensions. -/
+theorem strict_hard_compression_dimensions :
+    115 ^ 2 = 13225 ∧
+    3 * 2 ^ 12 ≤ 13225 ∧ 13225 < 7 * 2 ^ 11 ∧
+    1 < 5 ∧ 1 < 2 := by
+  exact ⟨rfl, by decide, by decide, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    4 + 2 = 6 := by
+  rfl
+
 end Yamamura.Research.AlternatingSmithExponent

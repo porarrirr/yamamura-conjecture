@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "power-degree-cyclotomic-mod8-input": {
+      "title": "cyclotomic mod-8 Möbius factor input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CyclotomicMod8Input",
+      "declaration": "Yamamura.Research.CyclotomicMod8Input.two_pow_add_one_mod_eight_of_three_le",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

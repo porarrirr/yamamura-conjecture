@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "arbitrary-band-geometric-reflection": {
+      "title": "arbitrary-band geometric reflection",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.NegativePeriodReflection",
+      "declaration": "Yamamura.Research.NegativePeriodReflection.geometric_reflection",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

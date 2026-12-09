@@ -41,3 +41,7 @@ Replay:
     lake exe cache get
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.CyclotomicCRTDefect` now compiles under Lean 4.36 and is kernel-checked: exact prime-power geometric sums, tame CRT defect valuations `r·(p^a−1)/(p−1) − a`, and per-prime defect valuation tables for the n = 3, 5, 9, 15, 21, 25 CRT Smith controls. Registered as graph node `cyclotomic-crt-defect-input`. Monic division CRT block equivalence, unramified base change, and the snake-lemma annihilator bridge remain unformalized.

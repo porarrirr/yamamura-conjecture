@@ -2,6 +2,8 @@ module
 
 namespace Yamamura.Research.CyclotomicCRTDefect
 
+public section
+
 /-- The prime-power geometric sum `(p^a - 1) / (p - 1)` in exact integer arithmetic. -/
 def primePowerSum (p a : Nat) : Nat := (p ^ a - 1) / (p - 1)
 
@@ -124,5 +126,7 @@ theorem n15_inverse_divides_alternating :
     44770045844915172279229643205639635615865987990884778283325217293575501463 %
       alternatingProductN15 = 0 := by
   rfl
+
+end
 
 end Yamamura.Research.CyclotomicCRTDefect

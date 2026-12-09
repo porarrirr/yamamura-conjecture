@@ -3,7 +3,7 @@
 Refs #1 and #2 (exploration, target node; no selected route). Primary role:
 mathematical research. The monomial special case of #2 is the local input,
 but the degree-dependent prime bands and analytic conclusions are separate.
-This does not prove the full conjecture. No changes to Target or graph.
+This does not prove the full conjecture. The finite arithmetic input that the only positive multiple of q below 2q up to n is q itself is now Lean verified; the local resultant and sieve arguments are not.
 
 ## 1. Local equivalence, including ramified primes
 
@@ -11,6 +11,9 @@ Let n>1, n=1 mod 4, p an odd prime, and q=p^e, e>=1, with q<=n<2q.
 Write G_n=1+X+...+X^(n-1), A=q F_n. All coefficients of A belong to
 Z_(p), and A mod p = X^q: the only positive multiple of q at most n is
 q, and every other coefficient has positive p-adic valuation.
+The arithmetic singleton statement is kernel-checked in
+`Yamamura.Research.PowerBandMultiples` as `filter_dvd_Icc_eq_singleton`;
+the coefficient reduction itself remains unformalized.
 
 Let R=Res(G_n,A). Since G_n is monic, reduction of the resultant commutes
 with reduction of coefficients. Therefore R mod p =

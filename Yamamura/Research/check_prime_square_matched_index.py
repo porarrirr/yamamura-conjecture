@@ -57,13 +57,26 @@ def main():
         print(q,p,actual)
     for a,b,c,d in product(range(12), repeat=4):
         assert sum(min(i,j) for i in (a,b) for j in (c,d)) >= min(a+b,c+d)
+        assert min(a+d,c+b)+min(a+c,d+b) >= min(a+b,c+d)
     for x,u,y,v in product(range(7),repeat=4):
         B1,B2,S1,S2=x*u,y*v,x+u,y+v
         E=(x-y)*(x-v)*(u-y)*(u-v)
         assert E == (B1-B2)**2+(S1-S2)*(S1*B2-S2*B1)
+        assert (x*v-y*u)*(x*y-v*u) == B2*S1**2-B1*S2**2
         if (B1-B2)%7 == E%7 == 0 and (S1-S2)%7 != 0:
             assert B1%7 == B2%7 == 0
-    print('PASS: 8 actual rows, 20736 valuation cells, 2401 algebra cells')
+    x,u,y,v = 1,2,6,42
+    B1,B2,S1,S2 = x*u,y*v,x+u,y+v
+    E = (x-y)*(x-v)*(u-y)*(u-v)
+    P = (x*v-y*u)*(x*y-v*u)
+    def val5(n):
+        k=0
+        while n%5==0:
+            k+=1
+            n//=5
+        return k
+    assert [val5(t) for t in (B1-B2,B1,S1-S2,E,P)] == [3,0,1,2,1]
+    print('PASS: 8 actual rows, 20736 pairs of valuation inequalities, 2401 algebra cells, one synthetic depth cut')
 
 
 if __name__ == '__main__':

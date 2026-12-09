@@ -68,6 +68,19 @@ At k=1 the separate complex/real columns count real pairs with C=0/D=0 (the comp
 
 The first three are composite-root hard-quarter squares; the fourth is #341's existing separate-index example, with new aligned count. At n=441,p=883, the actual upper norm is singular and the lower is a unit (#234 credits a primitive witness at this prime); alignment removes the false-positive cross edge. No new finite degree coverage is claimed. The example n=3579²,p=19,d=3,e=9 from #256 is a positive depth-two control: both actual norm valuations are one and the aligned index valuation is one, so genuine collisions are retained. The checker also repeats n=441 at precisions 1,2,3. All four split controls and the positive control exercise the polynomial identity and valuation inequality at every pair. Nonsplit coverage here is by the prose proof, not a nonsplit numerical experiment.
 
+## Concurrent work and a further all-depth refinement
+
+After the initial submission, concurrent #354–#359 appeared. #356 and #359 independently prove the aligned construction for prime squares; #358 independently proves essentially the same aligned construction, polynomial identity and cut for arbitrary odd conductors. Credit those PRs for the overlap; no priority claim. #357 obtains a different reciprocal-projective index, which may be intersected with this one. #354–#355 concern 11-adic witness classes. The independent composite controls n=3249,13689, the tensor-algebra Smith presentation and character-span interface are recorded here, not as a new universal theorem.
+
+**Linear-trace refinement.** In the same S define J_de=|S/(D,B(X)H)|_{prime-to-n}. This removes one redundant trace factor without assuming the remaining trace a unit. Since (D,B(X)H²) is contained in (D,B(X)H), there is a quotient surjection, hence J_de divides I_de. Both generators belong to (B(X),B(Y)). The same base-change proof therefore gives, for every p∤n,
+
+    v_p(I_de) >= v_p(J_de)
+      = sum_{x,y} min(v_p(D),v_p(B(X))+v_p(H))
+      >= sum_{x,y} min(v_p(B(X)),v_p(B(Y)))
+      >= min(f_e^+ v_p(R_d),f_d^+ v_p(R_e)).
+
+The index is symmetric under interchange of d,e because modulo D, B(X)=B(Y). It has exactly the same prime support as I_de: in each residue field BH²=0 iff BH=0. It retains the full weighted cut bound at every depth, and every use of I_de in the complementary-cut and character-span arguments can be replaced by J_de. It is a genuine stronger ideal/valuation bound, not a stronger mod-p support test. The inequality can be strict algebraically: at an odd p, take a=1,b=2,c=1+p,h=2(1-p). Then B=2, D=-2p², H=p, giving old length 2 and refined length 1. This is a synthetic example, not a harmonic collision. The eight actual controls above yield equal old/refined lengths, including the genuine #256 singular collision. No strict actual deeper example, uniform mass bound, or universal conclusion is claimed. The local Python 3.13.5 updated checker passed the eight actual rows and six synthetic strict-depth rows (0.97 s, 95884 KiB). Lean still not run.
+
 ## 5. Verification and remaining obligation
 
 Local Python 3.13.5 standard-library checker executed successfully (1.13 s, 95768 KiB peak RSS). Lean/lake were absent; the standalone Lean candidate proves the polynomial identity only, not the quotient-length theorem. Lean 4.36.0/Mathlib 4.36.0, cache, clean checkout, full project tests and verifier NOT RUN. No Target/Result/proof graph/active route/status/workflow changes. No new solved infinite family or full proof. #323/#338's neutral-column extensions and #342's growing escape are untouched.

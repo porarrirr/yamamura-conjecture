@@ -16,7 +16,19 @@
 
 ## 経路外の成果・候補
 
-記録なし。
+| 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
+| --- | --- | --- | --- |
+| 正の偶数次数では実根が存在しない (`even-degree-no-real-roots`) | 形式検証済み | `Yamamura.Research.ComplexConjugation.truncatedLog_no_real_roots_of_even` | — |
+| 奇数次数の実根は高々1個 (`odd-degree-at-most-one-real-root`) | 形式検証済み | `Yamamura.Research.ComplexConjugation.truncatedLog_card_real_roots_le_one_of_odd` | — |
+| 次数が 2 または 3 mod 4 の分離的な場合、複素共役は奇置換 (`complex-conjugation-odd`) | 形式検証済み | `Yamamura.Research.ComplexConjugation.exists_odd_gal_of_mod_four` | `odd-degree-at-most-one-real-root` (参照確認済み) |
+| 次数が 2 または 3 mod 4 の場合、分離性と交代群包含から予想を導く (`mod-four-alternating-reduction`) | 形式検証済み | `Yamamura.Research.ComplexConjugation.yamamura_of_mod_four_of_alternating` | `complex-conjugation-odd` (参照確認済み) |
+| 次数 1 で Yamamura 予想が成立 (`yamamura-degree-one`) | 形式検証済み | `Yamamura.Research.ComplexConjugation.yamamura_one` | — |
+| 次数 2 で Yamamura 予想が成立 (`yamamura-degree-two`) | 形式検証済み | `Yamamura.Research.ComplexConjugation.yamamura_two` | — |
+| 次数 3 で Yamamura 予想が成立 (`yamamura-degree-three`) | 形式検証済み | `Yamamura.Research.ComplexConjugation.yamamura_three` | `odd-degree-at-most-one-real-root` (参照確認済み) |
+| 整数係数化した切断対数多項式を有理数上の定義と照合 (`cleared-truncated-log-map-rat`) | 形式検証済み | `Yamamura.Research.PAdicBandReduction.clearedTruncatedLog_map_rat` | — |
+| 整数係数化した切断対数多項式の一般の mod p 合同式 (`cleared-truncated-log-mod-p`) | 形式検証済み | `Yamamura.Research.PAdicBandReduction.clearedTruncatedLog_mod_p` | — |
+| 第1帯での mod p 単項式合同 (`cleared-truncated-log-mod-p-band-one`) | 形式検証済み | `Yamamura.Research.PAdicBandReduction.clearedTruncatedLog_mod_p_band_one` | `cleared-truncated-log-mod-p` (参照確認済み) |
+| 第2帯での mod p 二項式合同 (`cleared-truncated-log-mod-p-band-two`) | 形式検証済み | `Yamamura.Research.PAdicBandReduction.clearedTruncatedLog_mod_p_band_two` | `cleared-truncated-log-mod-p` (参照確認済み) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

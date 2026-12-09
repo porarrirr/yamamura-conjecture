@@ -8,6 +8,114 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "even-degree-no-real-roots": {
+      "title": "正の偶数次数では実根が存在しない",
+      "state": "formal",
+      "declaration": "Yamamura.Research.ComplexConjugation.truncatedLog_no_real_roots_of_even",
+      "module": "Yamamura.Research.ComplexConjugation",
+      "depends_on": [],
+      "linked": []
+    },
+    "odd-degree-at-most-one-real-root": {
+      "title": "奇数次数の実根は高々1個",
+      "state": "formal",
+      "declaration": "Yamamura.Research.ComplexConjugation.truncatedLog_card_real_roots_le_one_of_odd",
+      "module": "Yamamura.Research.ComplexConjugation",
+      "depends_on": [],
+      "linked": []
+    },
+    "complex-conjugation-odd": {
+      "title": "次数が 2 または 3 mod 4 の分離的な場合、複素共役は奇置換",
+      "state": "formal",
+      "declaration": "Yamamura.Research.ComplexConjugation.exists_odd_gal_of_mod_four",
+      "module": "Yamamura.Research.ComplexConjugation",
+      "depends_on": [
+        "odd-degree-at-most-one-real-root"
+      ],
+      "linked": [
+        "odd-degree-at-most-one-real-root"
+      ]
+    },
+    "mod-four-alternating-reduction": {
+      "title": "次数が 2 または 3 mod 4 の場合、分離性と交代群包含から予想を導く",
+      "state": "formal",
+      "declaration": "Yamamura.Research.ComplexConjugation.yamamura_of_mod_four_of_alternating",
+      "module": "Yamamura.Research.ComplexConjugation",
+      "depends_on": [
+        "complex-conjugation-odd"
+      ],
+      "linked": [
+        "complex-conjugation-odd"
+      ]
+    },
+    "yamamura-degree-one": {
+      "title": "次数 1 で Yamamura 予想が成立",
+      "state": "formal",
+      "declaration": "Yamamura.Research.ComplexConjugation.yamamura_one",
+      "module": "Yamamura.Research.ComplexConjugation",
+      "depends_on": [],
+      "linked": []
+    },
+    "yamamura-degree-two": {
+      "title": "次数 2 で Yamamura 予想が成立",
+      "state": "formal",
+      "declaration": "Yamamura.Research.ComplexConjugation.yamamura_two",
+      "module": "Yamamura.Research.ComplexConjugation",
+      "depends_on": [],
+      "linked": []
+    },
+    "yamamura-degree-three": {
+      "title": "次数 3 で Yamamura 予想が成立",
+      "state": "formal",
+      "declaration": "Yamamura.Research.ComplexConjugation.yamamura_three",
+      "module": "Yamamura.Research.ComplexConjugation",
+      "depends_on": [
+        "odd-degree-at-most-one-real-root"
+      ],
+      "linked": [
+        "odd-degree-at-most-one-real-root"
+      ]
+    },
+    "cleared-truncated-log-map-rat": {
+      "title": "整数係数化した切断対数多項式を有理数上の定義と照合",
+      "state": "formal",
+      "declaration": "Yamamura.Research.PAdicBandReduction.clearedTruncatedLog_map_rat",
+      "module": "Yamamura.Research.PAdicBandReduction",
+      "depends_on": [],
+      "linked": []
+    },
+    "cleared-truncated-log-mod-p": {
+      "title": "整数係数化した切断対数多項式の一般の mod p 合同式",
+      "state": "formal",
+      "declaration": "Yamamura.Research.PAdicBandReduction.clearedTruncatedLog_mod_p",
+      "module": "Yamamura.Research.PAdicBandReduction",
+      "depends_on": [],
+      "linked": []
+    },
+    "cleared-truncated-log-mod-p-band-one": {
+      "title": "第1帯での mod p 単項式合同",
+      "state": "formal",
+      "declaration": "Yamamura.Research.PAdicBandReduction.clearedTruncatedLog_mod_p_band_one",
+      "module": "Yamamura.Research.PAdicBandReduction",
+      "depends_on": [
+        "cleared-truncated-log-mod-p"
+      ],
+      "linked": [
+        "cleared-truncated-log-mod-p"
+      ]
+    },
+    "cleared-truncated-log-mod-p-band-two": {
+      "title": "第2帯での mod p 二項式合同",
+      "state": "formal",
+      "declaration": "Yamamura.Research.PAdicBandReduction.clearedTruncatedLog_mod_p_band_two",
+      "module": "Yamamura.Research.PAdicBandReduction",
+      "depends_on": [
+        "cleared-truncated-log-mod-p"
+      ],
+      "linked": [
+        "cleared-truncated-log-mod-p"
+      ]
     }
   }
 }

@@ -133,3 +133,26 @@ python3 -m unittest discover -s tests
 python3 scripts/verify.py --report .lake/imports.json
 python3 Yamamura/Research/check_eleven_fifth_singular.py --full
 ~~~
+
+## Kernel-checked actual split-only endpoint
+
+`ElevenFifthLinearEval.cleared_eval81_eq` identifies the actual integer
+cleared polynomial modulo 121 at the order-five lift 81 with the
+complete checked two-layer prefix, up to a unit. The omitted
+indices vanish by the factorization of the lcm divided by each
+index, not by a heuristic cutoff. In
+`ElevenFifthLinearEnd.discr_nonsquare_fifth_of_five_not_three` the
+reduced cofactor is coprime to all factors of the leading polynomial:
+the root 4 is a simple critical root, and the cube factor does not
+divide the geometric polynomial when 3 does not divide s. The
+prime-square modular criterion gives the true rational discriminant
+nonsquare for every odd root s with 5|s and 3,11 not dividing s in
+this band, including the explicit hard example
+n=10045²=100902025, e=7, k=26. The simultaneous singular cube cases
+and the normalized cube-unit criterion are still at paper level here.
+
+Added exact dependencies: the eight Lean files above this endpoint
+are copied without modification from #353, exact head
+e6f75612d3d9b33ce98bba3976514091c596d53a, with its pinned #347/#350/#202/#106/#124 sources.
+The target's definition is unchanged. Full verification passed with
+6648 Lake jobs and all source checks and kernel replays.

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "global-qadic-high-cut-input": {
+      "title": "global q-adic high conductor cut input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.GlobalQadicHighConductorCut",
+      "declaration": "Yamamura.Research.GlobalQadicHighConductorCut.cutoff_depth",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

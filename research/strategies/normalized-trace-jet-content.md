@@ -140,3 +140,7 @@ work is to control the exact sign of the normalized jet
 index and exclude off-diagonal opposite-label support
 of negative sign, or find another rational witness.
 No such uniform exclusion or complete proof is claimed.
+
+## Lean verification status
+
+`Yamamura.Research.NormalizedTraceJetContent` compiles under Lean 4.36 and is kernel-checked: reciprocal recovery `(a+b∓(b−a)) = (2a,2b)`, min-pair removal `(min+(a−b), min+(b−a)) = (a,b)` — the exact min-of-two-sums residual identity, diagonal shift invariance, and the paired energy-derivative identity reducing `2pp′−2yd²−2(y²−4)dd′` to `4ldq` via the normalized derivative. Registered as graph node `normalized-trace-jet-input`. Number-field proofs remain unformalized.

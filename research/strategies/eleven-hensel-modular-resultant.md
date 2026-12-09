@@ -35,7 +35,17 @@ The independent Python 3 check reproduces all conditions for band 6
 ```sh
 python3 research/experiments/eleven_hensel_orbits.py
 ```
-The concrete Lean tables and endpoint wrappers are follow-up work. The independent Python check is a cross-check, not a Lean proof of the concrete instances.
+The two concrete Lean instances of `Certified` are in
+`ElevenHenselOrbitTables`. The module `ElevenHenselOrbitExamples`
+connects them to the discriminant of every odd square degree under the
+respective band, divisibility and unramified hypotheses.
+`ElevenHenselOrbitGalois` composes with the Jordan/long-prime route to
+obtain the full symmetric group for both families, including the two
+explicit third-quartile examples
+(n=1{,}336{,}715^2) and (n=22{,}127{,}681{,}535^2).
+`PrimePowerTwoLayerPrefix` isolates the two-layer coefficient identity
+for any prime (p) at (p^e\le n<p^{e+1}); it does not assert that
+any other prime's finite orbit conditions have been discharged.
 This route only addresses nonsplit active orbits under its explicit
 hypotheses. It does not cover all square degrees, 11-ramified cases, or
 produce a universal prime witness.
@@ -51,6 +61,7 @@ band infrastructure), #371 (`ElevenOddOrbits`), and #392
 | Band resultant compression, integration, executable certificates, Euclidean resultant, p-adic band reduction, discriminant obstructions | `6bc0bdcbc226bb261d0e5448cb64a53da834badd` |
 | Odd orbit and small inverse arithmetic | `b3e0857fba8a74137c0112c009a08b46b4710665` |
 | Odd-square cancellation | `95439e0808c2d1c9602d492434fa38586552cdea` |
+| Discriminant/Galois bridge and Jordan/long-prime dependencies | `b2db82efeb225adf1dd509b9f7b81ebd8269feea` |
 
 Build with Lean 4.36.0 and Mathlib
 `50810f72af7618bee62fe9800dc26e806c188703`.

@@ -1,4 +1,4 @@
-"""Reproduce a primality certificate and the fixed-multiplier n=19q result.
+"""Verify full F_19 norm primality and correctly scoped harmonic-norm reductions.
 
 Python 3.13.5, SymPy 1.14.0. No probabilistic primality assumption in verify().
 The search uses probable-prime screening only to find candidate certificates.
@@ -202,7 +202,7 @@ def witness(n,p):
     r=int(H.resultant(T))%p*n%p
     return b,r,pow(r,(p-1)//2,p)
 
-def main():
+def check_full_F19_norm():
     L=math.lcm(*range(1,20))
     a=[L+L//19]+[L//k for k in range(1,19)]
     cols=[]
@@ -236,7 +236,59 @@ def main():
             actual=int(G.resultant(A))*n%p
             assert pow(actual,(p-1)//2,p)==p-1
         print('witness:',q,p,b,r)
-    print('exact determinant, all six local witnesses, five full controls verified')
+    print('full F_19 norm certificate and six individual local witnesses verified (NOT a complete fixed-multiplier proof)')
+
+# For the fixed-multiplier theorem, the correct polynomial is H_m=F_m-1.
+# The constant term disappears when multiplying F_(mq) by q.
+C17=3291855217788766371403458060280556940111412747926432915710440592268574534806293525363272708840687106737151
+C19=5942761558389119099738222614496341082845168296500575080811434287831046452970329140954284139920116733022395610793688507947842275746156709289
+
+def check_harmonic_norms():
+    x=s.Symbol('x')
+    for m,Hfact,Pfact,C in [
+        (17,{37:1,1138979:1},{647:1,17443:1},C17),
+        (19,{3:1,37:1,7440427:1},{93788553883:1},C19),
+    ]:
+        L=math.lcm(*range(1,m+1))
+        a=[L//m]+[L//k for k in range(1,m)]
+        cols=[]
+        for j in range(m-1):
+            v=[0]*m
+            for i,c in enumerate(a):
+                v[(i+j)%m]+=c
+            cols.append([v[i]-v[m-1] for i in range(m-1)])
+        expected=C*math.prod(p**e for p,e in Pfact.items())
+        assert bareiss(list(map(list,zip(*cols))))==expected
+        G=s.Poly(sum(x**i for i in range(m)),x)
+        H=s.Poly(sum(L//k*x**k for k in range(1,m+1)),x)
+        assert int(G.resultant(H))==expected
+        assert sum(a)==math.prod(p**e for p,e in Hfact.items())
+        assert all(trial(p) for p in set(Hfact)|set(Pfact))
+        assert pow(2,C-1,C)!=1
+    cases=[(17,5,13,6,5),(17,13,19,11,10),(17,17,7,5,5),(17,37,7,1,6),
+           (19,3,5,2,2),(19,7,5,1,3),(19,11,7,4,5),(19,19,29,12,26),
+           (19,7440427,5,2,3),(19,93788553883,5,2,2)]
+    for m,q,p,b,r in cases:
+        assert trial(q)
+        assert witness(m*q,p)==(b,r,p-1)
+    T=10**8
+    flags=bytearray([1])*(T//2)
+    flags[0]=0
+    for p in range(3,math.isqrt(T)+1,2):
+        if flags[p//2]:
+            i=p*p//2
+            flags[i::p]=bytes((len(flags)-1-i)//p+1)
+    count=1
+    assert C17%2 and C19%2
+    for i,f in enumerate(flags):
+        if f:
+            p=2*i+1
+            count+=1
+            assert C17%p and C19%p
+    assert count==5761455
+    print('harmonic norms and ten witnesses verified; no residual prime factors <=',T)
 
 if __name__=='__main__':
-    main()
+    check_harmonic_norms()
+    check_full_F19_norm()
+

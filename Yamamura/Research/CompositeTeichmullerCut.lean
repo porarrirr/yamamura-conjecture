@@ -26,4 +26,16 @@ theorem product_closure {R : Type*} [CommMonoid R] {a b : R} {h : ℕ}
     (ha : a ^ h = 1) (hb : b ^ h = 1) : (a * b) ^ h = 1 := by
   rw [mul_pow, ha, hb, one_mul]
 
+
+/-- Exact hard mixed-square dimensions. -/
+theorem hard_mixed_dimensions :
+    891 ^ 2 = 793881 ∧
+    3 * 2 ^ 18 ≤ 793881 ∧ 793881 < 7 * 2 ^ 17 := by
+  exact ⟨rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    1242 + 9 + 6 = 1257 ∧ 80 + 1 = 81 := by
+  exact ⟨rfl, rfl⟩
+
 end Yamamura.Research.CompositeTeichmullerCut

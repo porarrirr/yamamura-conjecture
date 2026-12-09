@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "coupled-critical-input": {
+      "title": "coupled critical pair input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CoupledCriticalIndex",
+      "declaration": "Yamamura.Research.CoupledCriticalIndex.pair_resultant_identity",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

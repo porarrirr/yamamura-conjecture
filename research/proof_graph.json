@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "coset-content-input": {
+      "title": "coset product content input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CosetContentInput",
+      "declaration": "Yamamura.Research.CosetContentInput.pow_dvd_pow_of_dvd_input",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

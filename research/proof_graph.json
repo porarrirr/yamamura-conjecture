@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "quintic-dyadic-five-slot-input": {
+      "title": "quintic dyadic five slot input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.QuinticDyadicFiveSlot",
+      "declaration": "Yamamura.Research.QuinticDyadicFiveSlot.cyclic_convolution_rotation",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -56,3 +56,7 @@ The exact lift is the unique q-th root lift mod p²; the checker sums p F_n modu
 ## Verification and handoff
 
 Replay `node Yamamura/Research/check_quintic_dyadic_five_slot.js`. Hosted V8 exact replay passed for five multiplication determinants, dyadic lifts and label rows, all 225 nonzero oriented finite-field product checks, 31,360 actual Band-root evaluations and the two full lifts. Node CLI, Lean 4.36, cache, fresh checkout, project tests and verifier NOT RUN. First formal goals: the cyclic convolution/relabeling property and the exact three F_16 support classes, then connect the dyadic/Hilbert interpretation. The unresolved pointwise obstruction is still cancellation between two or four odd places at a rational prime.
+
+## Lean verification status
+
+`Yamamura.Research.QuinticDyadicFiveSlot` compiles under Lean 4.36 and is kernel-checked: cyclic convolution rotation invariance `∑ f(x−s)g(x) = ∑ f(x)g(x+s)` — the tau rotation invariance core, exact order certificates at 151 (ord 15, cube order 5, fifth order 3 — the C3×C5 type split), and exact Q3 dyadic constants 641²=410881. Registered as graph node `quintic-dyadic-five-slot-input`. Dyadic lifting and Hilbert reciprocity bridges remain unformalized.

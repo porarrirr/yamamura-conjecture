@@ -12,6 +12,9 @@ def check_identity():
             dt,dx=t-u,x-y
             C=(a-c)*(a-d)*(b-c)*(b-d)
             assert C == dx*dx-t*dt*dx+x*dt*dt
+            H=(a*d-c*b)*(a*c-d*b)
+            assert H == y*t*t-x*u*u == x*dt*(t+u)-dx*t*t
+            assert not (dx%p==0 and C%p==0) or H%p==0
             assert ((dx%p==0 and C%p==0) ==
                     (dx%p==0 and (x%p==0 or dt%p==0)))
             count+=1
@@ -46,6 +49,18 @@ def counts(A,B,p):
 
 def main():
     print('algebra controls:',check_identity())
+    for p in (5,7,11,13,17,19):
+        a,b,c,d=1,2,1+p,2-2*p
+        D=a*b-c*d; E=a+b-c-d; T=a+b; B=a*b
+        C=(a-c)*(a-d)*(b-c)*(b-d); H=(a*d-c*b)*(a*c-d*b)
+        def val(x):
+            if not x: return float('inf')
+            v=0
+            while x%p==0: x//=p; v+=1
+            return v
+        assert min(val(D),val(C))==2
+        assert min(val(D),val(C),val(H))==1
+        assert min(val(D),val(C),val(H))==min(val(D),val(B)+val(E)+min(val(E),val(T)))
     for n,p,d,e,expected in [(841,10093,29,841,(1,4,0,0,0)),(841,33641,29,841,(1,1,0,0,0)),(441,883,7,441,(1,1,0,0,0)),(441,883,21,49,(1,1,0,0,0)),(441,883,49,441,(6,9,0,0,0)),(1521,9127,39,507,(1,2,0,0,0)),(1521,9127,117,1521,(2,9,0,0,0)),(3579**2,19,3,9,None)]:
         D=d*e//gcd(d,e)
         a=mod_values(n,p,D); row=counts(a[d],a[e],p)

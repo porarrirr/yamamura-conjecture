@@ -213,3 +213,7 @@ inequality, even-surplus decomposition and dyadic rigidity; the full
 cyclotomic, integral and prime-counting bridges remain prose proofs. The next formal goal is the
 rank bound modulo a band-one prime using the power basis of
 \(\mathbf Z[X]/\Phi_d\), then the ideal-index comparison.
+
+## Lean verification status
+
+`Yamamura.Research.UnpairedNormMass` compiles under Lean 4.36 and is kernel-checked: ideal cancellation via Bézout witnesses, pointwise product bounds without height factors, coefficient-grid collision pigeonhole, and dyadic shift range. Registered as graph node `unpaired-norm-mass-input`. Modular power-basis rank, ideal-index comparison, and PNT bridges remain unformalized.

@@ -2,7 +2,9 @@ module
 
 public import Mathlib.Tactic
 
-/-! Algebraic prerequisites for the odd-order half-shift Jacobi identity.
+@[expose] public section
+
+/-! Kernel-checked algebraic prerequisites for the odd-order half-shift Jacobi identity.
     This does not assert the Jacobi or resultant theorem. -/
 
 namespace Yamamura.Research

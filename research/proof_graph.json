@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "joint-character-cancellation-input": {
+      "title": "joint character cancellation input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.JointCharacterCancellation",
+      "declaration": "Yamamura.Research.JointCharacterCancellation.edge_annihilator",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

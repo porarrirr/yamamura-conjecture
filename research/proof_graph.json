@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "unpaired-norm-mass-input": {
+      "title": "unpaired norm mass input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.UnpairedNormMass",
+      "declaration": "Yamamura.UnpairedNormMass.cancel_multiplier",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

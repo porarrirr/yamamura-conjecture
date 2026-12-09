@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "outer-shell-sign-parity-input": {
+      "title": "outer shell sign parity and class multiplication input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ShellSignParityInput",
+      "declaration": "Yamamura.Research.ShellSignParityInput.neg_one_pow_eq_of_parity",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

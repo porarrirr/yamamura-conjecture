@@ -2,6 +2,8 @@ module
 
 namespace Yamamura.Research.TopBandReciprocal
 
+public section
+
 /-- Modular negation of a coefficient list. -/
 def negMod (p : Nat) (xs : List Nat) : List Nat :=
   xs.map fun x => (p - x % p) % p
@@ -82,5 +84,7 @@ theorem sign_exponent_positive_even (k : Nat) :
   | succ k ih =>
       simp [signExponentPositive]
       omega
+
+end
 
 end Yamamura.Research.TopBandReciprocal

@@ -101,3 +101,7 @@ passed (4196 build jobs plus kernel replay and audit). The first remaining forma
 is the reciprocal-to-centered-trace resultant identity; the global
 remaining goal is a witness in a different band, or analysis of a
 singular one.
+
+## Lean verification status
+
+`Yamamura.Research.TopBandReciprocal` now compiles under Lean 4.36 and is kernel-checked: top-band coefficients are negated reversals, quotient coefficients are reciprocal, and exact Euclidean-resultant trace controls `full = n·smaller² mod p` at p=3,5,7. Registered as graph node `top-band-reciprocal-input`. The exact finite-field identity `Res(P,G_n)=n·Res(B_n,C_p)²` as a polynomial theorem and the half-degree trace polynomials remain unformalized.

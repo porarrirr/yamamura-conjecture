@@ -65,3 +65,7 @@ Lean 4.36.0 now contains `Yamamura.Research.QuotientSignatureCollision`: kernel-
 ## 5. Remaining universal obstruction
 
 No universal nonsquareness, new hard degree beyond #399, or closed proof-graph obligation is asserted. To finish the target with this route one must force a positive residual quotient rank and a violated filtered collision budget for EVERY remaining hard square (or prove an independent witness). If all actual residual signs vanish, (1) is vacuous; rank zero cannot be declared impossible by the finite-prime escape results. Even nonzero rank does not bound the actual eligible mass. The exact local squareclass formulas of #396 do not by themselves prove either missing assertion. No Target/Result/graph/STATUS/route/workflow/verifier edits.
+
+## Lean verification status
+
+`Yamamura.Research.QuotientSignatureCollision` now compiles under Lean 4.36 and is kernel-checked: kernel-reduced Euler-power certificates — the shared prime 2179 has neutral signature at probes 7 and 11, the three least 11-rough integers carry nonzero signatures `(3,2,1)` with filtered product 11687, and both stationary roots have certified exact orders modulo 2179 (non-collapse at every proper divisor). Registered as graph node `quotient-signature-collision-input`. Quotient rank positivity, filtered collision budgets, and Band-1-preserving section bridges remain unformalized.

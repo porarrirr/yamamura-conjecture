@@ -2,6 +2,8 @@ module
 
 namespace Yamamura.Research.QuotientSignatureCollision
 
+public section
+
 set_option maxRecDepth 10000
 
 /-- Sixty-four-bit binary modular exponentiation, reduced by the kernel. -/
@@ -90,5 +92,7 @@ theorem filtered_mass_endgame {mass : Nat}
 theorem least_signature_integer_roughness :
     13 > 11 ∧ 29 > 11 ∧ 31 > 11 := by
   exact ⟨by decide, by decide, by decide⟩
+
+end
 
 end Yamamura.Research.QuotientSignatureCollision

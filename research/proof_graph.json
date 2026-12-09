@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "quotient-signature-collision-input": {
+      "title": "quotient signature collision input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.QuotientSignatureCollision",
+      "declaration": "Yamamura.Research.QuotientSignatureCollision.common_prime_neutral_signature",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -45,8 +45,12 @@ Exact local Python 3/SymPy 1.14 replay: 69,904 synthetic cyclic valuation-vector
 Lean/lake/elan are unavailable in the local environment; git ls-remote failed DNS. Fresh checkout, Lean/Mathlib 4.36.0, cache, repository tests and verifier NOT RUN locally. Standalone Lean candidate only formalizes the elementary min/parity and cyclic matching count, not the number-field bridge. Draft per AGENTS.md. First formal gap: compile candidate, then ideal parity and unramified prime norm enumeration. First mathematical gap: prove sf(W) cannot equal both actual kernels, or prove a uniform sufficiently small eligible odd mass together with an independent actual nonsquare theorem (and no unproved analytic assumptions). D=1 remains open; exact extraction alone cannot exclude it. No Target/Result/proof graph/STATUS/route/verifier changes.
 
 Replay:
-    python3 Yamamura/Research/check_relative_parity_matching.py
+    python3 Yamamura/Research/check_prime_square_parity_threshold.py
     lake exe cache get
     lake env lean Yamamura/Research/PrimeSquareParityMatching.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## 5. Concurrent review through #388
+
+After opening #389, the new PR list showed #377, #381, #382 and #383. Credit #383 for the same exact relative parity ideal and weighted kernel formula, #381 for its stronger direct/relative square-quotient theorem, #377 for Farey ratio parity extraction, and #382 for polarized depth energy. No claim of a new kernel theorem relative to these PRs. The distinct contribution of #389 is the signed two-threshold colon-ideal formula and its independent Hensel factor replay (including nonsplit local rows). Prefer integrating this component with #383 rather than duplicating the shared theorem. Renamed the checker to avoid a path conflict with #383. The replay selects a sufficient precision using exact norm valuations; the mathematical algorithm can instead increase precision adaptively. No additional global proof obligation is discharged.

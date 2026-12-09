@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "square-degree-repeated-index-plus-one-lte": {
+      "title": "square-degree repeated-index plus-one LTE",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SingularOrderLTE",
+      "declaration": "Yamamura.Research.SingularOrderLTE.multiplicity_two_pow_mul_add_one",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "boolean-moebius-input": {
+      "title": "Boolean Moebius collapse input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.BooleanMoebiusInput",
+      "declaration": "Yamamura.Research.BooleanMoebiusInput.alternating_binomial_sum_eq_zero",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

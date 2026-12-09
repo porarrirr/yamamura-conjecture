@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "harmonic-frobenius-compression": {
+      "title": "harmonic reduction用Frobenius resultant圧縮",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FrobeniusResultantCompression",
+      "declaration": "Yamamura.geomPoly_resultant_frobenius",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

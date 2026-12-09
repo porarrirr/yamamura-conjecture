@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "odd-orbit-gcd-filtration-input": {
+      "title": "odd orbit gcd filtration input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.OddOrbitGcdFiltration",
+      "declaration": "Yamamura.Research.OddOrbitGcdFiltration.sum_layer_step",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

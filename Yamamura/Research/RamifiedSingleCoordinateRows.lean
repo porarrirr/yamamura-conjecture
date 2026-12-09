@@ -2,7 +2,7 @@ import Mathlib
 
 /-! Finite arithmetic candidate for the two-digit ramified valuation rows.
 The cyclotomic ideal-norm bridge is a separate paper proof.
-This file has not been compiled locally. -/
+It is now locally compiled; the bridge remains unformalized. -/
 
 namespace Yamamura.Research.RamifiedSingleCoordinateRows
 
@@ -48,5 +48,18 @@ theorem order_checks :
     4^9 % 73 = 1 ∧ 4^3 % 73 ≠ 1 ∧
     46^9 % 73 ≠ 1 ∧
     609^23 % 47 = 46 ∧ 165^33 % 67 = 66 := by decide
+
+
+/-- Exact hard-degree dimensions of the largest explicit 47-adic control. -/
+theorem hard_degree_dimensions :
+    10923505 ^ 2 = 119322961485025 ∧
+    3 * 2 ^ 45 ≤ 119322961485025 ∧
+    119322961485025 < 7 * 2 ^ 44 := by
+  exact ⟨rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    187 + 9 + 3 + 2 = 201 := by
+  rfl
 
 end Yamamura.Research.RamifiedSingleCoordinateRows

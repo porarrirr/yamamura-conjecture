@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "inert-band3-torus-input": {
+      "title": "inert band3 torus input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.InertBand3Torus",
+      "declaration": "Yamamura.Research.InertBand3Torus.admissible_prime_character_certificates",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

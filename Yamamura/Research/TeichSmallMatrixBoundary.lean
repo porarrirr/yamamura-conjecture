@@ -19,4 +19,17 @@ theorem boundary_bound (h k : ℕ) (p : ℚ) (hp : 3 ≤ p) (hk : 1 ≤ k) :
     have hpos : 0 ≤ 1 / (p ^ (k - 1) * (p - 1)) := by positivity
     linarith
 
+
+/-- Exact hard ramified boundary dimensions. -/
+theorem hard_boundary_dimensions :
+    111 ^ 2 = 12321 ∧
+    3 * 2 ^ 12 ≤ 12321 ∧ 12321 < 7 * 2 ^ 11 ∧
+    12321 % 37 = 0 ∧ 2 * 37 < 111 := by
+  exact ⟨rfl, by decide, by decide, rfl, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    8 + 1 + 1 = 10 := by
+  rfl
+
 end Yamamura.Research.TeichSmallMatrixBoundary

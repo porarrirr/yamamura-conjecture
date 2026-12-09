@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "near-half-difference-squares-equiv": {
+      "title": "near-half difference-of-squares parametrization",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.NearHalfOffsetCharacter",
+      "declaration": "Yamamura.Research.exists_differenceOfSquaresEquiv",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

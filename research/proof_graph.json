@@ -8,6 +8,24 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "third-band-eighth-power-congruence": {
+      "title": "八冪差の合同",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ThirdBandRationalShift",
+      "declaration": "Yamamura.Research.ThirdBandRationalShift.eighthPower",
+      "depends_on": [],
+      "linked": []
+    },
+    "third-band-square-shift-congruence": {
+      "title": "third-band平方shift合同",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ThirdBandRationalShift",
+      "declaration": "Yamamura.Research.ThirdBandRationalShift.squareShift",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

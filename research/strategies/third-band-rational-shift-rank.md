@@ -1,6 +1,6 @@
 # Third-band rational shift: ten independent squareclasses
 
-Status: mathematical proof candidate; exact Python checks passed, Lean NOT RUN.
+Status: mathematical proof candidate; exact Python checks passed, elementary congruences Lean verified.
 Scope: target / exploration; extends the shifted square method of #18, #27, #29 to third-band rational slope 7/4. Different from the concurrent second-band slope 3/2. No route selection.
 
 Let F_n=1+sum_{j=1}^n X^j/j, G_n=sum_{j=0}^{n-1} X^j, D_n=disc(F_n).
@@ -73,7 +73,7 @@ off-diagonal valuations; 2325 direct quadratic-algebra norm checks;
 31 full normalized multiplication determinants, including 5 with
 p|n; 930 tower band/congruence/norm checks. All passed.
 Lean/lake/elan unavailable; standard harness NOT RUN.
-Lean candidate: ThirdBandRationalShift.lean contains only elementary
+`ThirdBandRationalShift.lean` now kernel-checks only the elementary
 congruence ingredients, not the discriminant transfer theorem.
 Next: lake exe cache get; lake env lean Yamamura/Research/ThirdBandRationalShift.lean;
 python3 -m unittest discover -s tests; python3 scripts/verify.py.

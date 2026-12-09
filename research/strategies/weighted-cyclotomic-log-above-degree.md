@@ -72,3 +72,7 @@ Lean 4.36.0 now contains `Yamamura.Research.WeightedCyclotomicLog`: kernel-reduc
     python3 scripts/verify.py
 
 The mathematical goal remains a pointwise constraint on the actual *weighted* log sums, strong enough to exclude simultaneous odd support at huge/shallow lift primes or to produce a private odd valuation or a nonsquare unit; in particular the D=1 case and arbitrary composite column sum remain unresolved. #331/#332/#334 rule out growing small-prime cutoffs; #335/#336 address shifts, not the fixed constant. #329's formal tower and #330/#333's additional towers do not settle the target. No new global degree coverage or proof obligation of the fixed target discharged; the eliminated auxiliary inferences are specified above. Target/Result/proof graph/route/STATUS/verifier unchanged.
+
+## Lean weighted log input
+
+`Yamamura.Research.WeightedLogInput` kernel-checks the weighted logarithm inputs: constant-weight extraction from finite sums, additive splitting of weighted sums, reflection reindexing of range sums (the inversion-pair reindexing), and inverse-pair weight constancy `j + (N−j) = N`. The existing `WeightedCyclotomicLog` exact certificates compile and verify. Registered as graph node `weighted-log-input`. The all-depth weighted congruence assembly, nonsplit residue degree extension, and trace identity remain unformalized.

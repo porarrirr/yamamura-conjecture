@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "weighted-log-input": {
+      "title": "weighted cyclotomic log input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.WeightedLogInput",
+      "declaration": "Yamamura.Research.WeightedLogInput.sum_range_reflect_input",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

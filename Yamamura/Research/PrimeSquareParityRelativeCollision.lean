@@ -26,6 +26,19 @@ theorem relative_mod_two (f kA kC : ℕ) :
     (f * f * kA * kC) % 2 =
       (((f * kA) % 2) * ((f * kC) % 2)) % 2 := by
   rw [← Nat.mul_mod]
-  congr 1 <;> ring
+  congr 1
+  ring
+
+
+/-- Exact hard prime-square dimensions of the actual q=5 and q=7 controls. -/
+theorem actual_hard_dimensions :
+    5 ^ 2 = 25 ∧ 3 * 2 ^ 3 ≤ 25 ∧ 25 < 7 * 2 ^ 2 ∧
+    7 ^ 2 = 49 ∧ 3 * 2 ^ 4 ≤ 49 ∧ 49 < 7 * 2 ^ 3 := by
+  exact ⟨rfl, by decide, by decide, rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    26676 + 19392 + 3 + 3 = 46074 := by
+  rfl
 
 end Yamamura.Research.PrimeSquareParityRelativeCollision

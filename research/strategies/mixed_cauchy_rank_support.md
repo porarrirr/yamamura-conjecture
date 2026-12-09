@@ -1,6 +1,6 @@
 # Mixed Cauchy rank: sharper small-prime primitive support
 
-Refs #1, #53, #69, #79; target/exploration. Primary role mathematical research. Candidate only, no selected-route or graph changes.
+Refs #1, #53, #69, #79; target/exploration. Primary role mathematical research; the mixed Cauchy arithmetic endpoint is Lean verified, while block rank/row span are not. Candidate only, no selected-route or graph changes.
 
 ## Claim
 

@@ -2,10 +2,12 @@ module
 
 public import Mathlib.Tactic
 
+@[expose] public section
+
 namespace Yamamura.Research
 
 /-- Arithmetic endpoint of the mixed Cauchy block argument.
-Candidate only; Lean has not been run. -/
+Kernel-checked arithmetic endpoint. -/
 public theorem mixedCauchyBound (Q K s b : ℤ)
     (hQ : 1 ≤ Q) (hs : 0 ≤ s)
     (hK : Q + b - 1 ≤ K)

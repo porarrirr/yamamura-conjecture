@@ -51,4 +51,10 @@ theorem synchronized_zero_iff {R : Type*} [Field R]
       rw [pair_resultant_identity, hD, hE]
       ring
 
+theorem projective_product_identity {R : Type*} [CommRing R]
+    (a b c h : R) :
+    (a*h-c*b)*(a*c-h*b) =
+      a*b*(a+b-c-h)*(a+b+c+h) - (a*b-c*h)*(a+b)^2 := by
+  ring
+
 end Yamamura.Research.SynchronizedCollision

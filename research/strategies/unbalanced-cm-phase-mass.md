@@ -325,3 +325,7 @@ Lean scope: monic quotient disjoint-block injectivity, exponent
 rotation, the two-prime constant and the lcm component compensation. No analytic or number-field
 bridge is claimed kernel-checked. No Target, Result, proof graph,
 route, workflow or verifier edits.
+
+## Lean verification status
+
+`Yamamura.Research.UnbalancedCMPhase` compiles under Lean 4.36 and is kernel-checked: monic power-basis quotient disjoint-shift block injectivity — the coefficient-box injectivity core, inverse-residue phase rotation to exponent `2j`, and totient-fraction mass constants ≥ 8/225. Registered as graph node `unbalanced-cm-phase-input`. Algebraic-number and analytic bridges remain unformalized.

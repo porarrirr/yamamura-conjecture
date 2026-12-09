@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "unbalanced-cm-phase-input": {
+      "title": "unbalanced cm phase input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.UnbalancedCMPhase",
+      "declaration": "Yamamura.Research.UnbalancedCMPhase.disjoint_polynomial_blocks",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

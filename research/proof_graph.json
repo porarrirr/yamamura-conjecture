@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "even-degree-orbit-local-parity": {
+      "title": "偶数degree singular orbit parity算術",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.EvenOrbitParity",
+      "declaration": "Yamamura.Research.EvenOrbitParity.weighted_orbit_valuation_parity",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

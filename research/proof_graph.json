@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "nonreal-zero-positive-signal": {
+      "title": "nonreal-zero screen positive signal bookkeeping",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.NonrealZeroScreen",
+      "declaration": "Yamamura.Research.NonrealZeroScreen.positive_signal_requires_nonreal",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -3,7 +3,7 @@ import Mathlib
 namespace Yamamura.PrimeSquareAlignedCollisionIdeals
 
 /-- Elementary valuation bound for splitting one side into two terms.
-    Candidate: not compiled in the submitting environment. -/
+    The arithmetic core is now locally compiled in Lean 4.36.0. -/
 theorem min_add_le (a b c : ℕ) :
     min (a + b) c ≤ min a c + min b c := by
   by_cases ha : a ≤ c
@@ -27,5 +27,16 @@ theorem pair_min_bound (a b c d : ℕ) :
   rw [min_comm c (a + b), min_comm d (a + b),
       min_comm (c + d) (a + b)] at h₀
   omega
+
+
+/-- Exact hard prime-square dimensions of the q=29 strict control. -/
+theorem hard_prime_square_dimensions :
+    29 ^ 2 = 841 ∧ 3 * 2 ^ 8 ≤ 841 ∧ 841 < 7 * 2 ^ 7 := by
+  exact ⟨rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    3 + 1 + 1 = 5 := by
+  rfl
 
 end Yamamura.PrimeSquareAlignedCollisionIdeals

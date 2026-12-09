@@ -31,4 +31,15 @@ theorem odd_fibre_square_factor {R : Type*} [CommRing R]
     ring
   simpa only [Nat.mul_comm 2 t] using h
 
+
+/-- Exact hard dimensions of the recovered unit-witness degree. -/
+theorem hard_degree_dimensions :
+    7 ^ 2 = 49 ∧ 3 * 2 ^ 4 ≤ 49 ∧ 49 < 7 * 2 ^ 3 := by
+  exact ⟨rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    237 + 204 + 17 + 4 + 1 = 463 := by
+  rfl
+
 end Yamamura.Research.AdaptivePrecisionOrbitStrata

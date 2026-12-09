@@ -1,10 +1,14 @@
 # Square-degree sweep and explicit prime-83 obstruction
 
-Refs #1 (target, exploration), #2, #9, #13, #14, #16. Primary role: refutation research. No complete proof; no changes to target or proof graph.
+Refs #1 (target, exploration), #2, #9, #13, #14, #16. Primary role: refutation research. No complete proof. The generic finite-field Frobenius/resultant compression input is Lean verified; the periodicity and certificates remain unformalized.
 
 ## Exact certificate
 
-Let n=s² with odd s>1, G_n=1+X+...+X^(n-1), p an odd prime, q=p^e the largest p-power <=n, n=p^a d with p not dividing d. Over Z_(p), put R=Res(G_n,q F_n). By the discriminant identity in Cullinan–Gajek-Leonard (2025, eq. 2), disc(F_n)=n q^(-(n-1)) R, hence disc(F_n) and R have the same rational square class. In F_p, q F_n=H^q with H=sum_{i=1}^{floor(n/q)} X^i/i for e>0, and H=F_n mod p for e=0. Since G_n=(X-1)^(p^a-1) G_d^(p^a), the residue of R is Res(G_d,H) except that it is zero when a>0 and H(1)=0. This independently derives the formula used in #2. A nonzero quadratic nonresidue proves nonsquareness; a zero yields no conclusion.
+Let n=s² with odd s>1, G_n=1+X+...+X^(n-1), p an odd prime, q=p^e the largest p-power <=n, n=p^a d with p not dividing d. Over Z_(p), put R=Res(G_n,q F_n). By the discriminant identity in Cullinan–Gajek-Leonard (2025, eq. 2), disc(F_n)=n q^(-(n-1)) R, hence disc(F_n) and R have the same rational square class. In F_p, q F_n=H^q with H=sum_{i=1}^{floor(n/q)} X^i/i for e>0, and H=F_n mod p for e=0. Since G_n=(X-1)^(p^a-1) G_d^(p^a), the residue of R is Res(G_d,H)
+The generic geometric-polynomial Frobenius factorization and resultant
+compression behind this reduction are kernel-checked in
+`Yamamura.Research.FrobeniusResultantCompression`; instantiation to the
+adaptive modulus remains unformalized. except that it is zero when a>0 and H(1)=0. This independently derives the formula used in #2. A nonzero quadratic nonresidue proves nonsquareness; a zero yields no conclusion.
 
 When e>0, remove X from H: Res(G_d,X)=1 for odd d, so only degree <=p-2 remains. Compute (X^d,G_d) modulo h=H/X by binary doubling. If B=G_d mod h is nonzero, Res(G_d,h)=lc(h)^(d-1-deg B) Res(h,B) (sign + because d odd). Constant h and d=1 are handled separately. This gives O(p² log n) field operations with naive multiplication and Euclidean division and needs no degree-n allocation. The direct check uses the matrix of multiplication by q F_n in F_p[X]/(G_n) on powers 0..n-2, with X^n=1 and X^(n-1)=-G_(n-1). It is valid even at p|n. All coefficients are computed exactly; bounds on root and prime ensure unsigned 64-bit n and signed 64-bit intermediate products.
 
@@ -36,4 +40,4 @@ Take P to be odd primes <=83 and M=2*product_{p in P}(p M_p). Let s run through 
 
 ## Handoff
 
-Lean 4.36.0 / mathlib and the prescribed repository harness not run: lean/lake/elan absent and git ls-remote failed with DNS resolution error. No formal declaration claimed. First formal goal: the finite-field Frobenius/resultant identity, then the exact periodicity lemma X^M_p=1 mod (X-1)h and individual modular certificates. Next command on a Lean checkout: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py. The unresolved mathematical obstacle is to prove existence of a degree-dependent witness for every odd square, or find a global nonsquareness theorem. The finite sweep and recurrence do not supply such a bound.
+Lean 4.36.0 / mathlib and the prescribed repository harness not run: lean/lake/elan absent and git ls-remote failed with DNS resolution error. No formal declaration claimed. The finite-field Frobenius/resultant identity is now formalized. Next: the exact periodicity lemma X^M_p=1 mod (X-1)h and individual modular certificates. Next command on a Lean checkout: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py. The unresolved mathematical obstacle is to prove existence of a degree-dependent witness for every odd square, or find a global nonsquareness theorem. The finite sweep and recurrence do not supply such a bound.

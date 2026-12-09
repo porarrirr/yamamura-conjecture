@@ -1,8 +1,11 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Stationary Taylor precision: arithmetic sublemma
-Candidate only. Lean was unavailable when this module was written.
 The eventual consumer is the Taylor coefficient bound for
 A' = p^e G at a root of G.
 -/

@@ -7,15 +7,17 @@ The finite abelian group and local/global bridges are not formalized here. -/
 
 namespace Yamamura.Research.AlternatingSmithLayers
 
-private def actual : List (ℕ × ℕ) → ℕ
+public section
+
+def actual : List (ℕ × ℕ) → ℕ
   | [] => 1
   | (b, r) :: xs => (b * r) * b * actual xs
 
-private def representative : List (ℕ × ℕ) → ℕ
+def representative : List (ℕ × ℕ) → ℕ
   | [] => 1
   | (_, r) :: xs => r * representative xs
 
-private def evenProduct : List (ℕ × ℕ) → ℕ
+def evenProduct : List (ℕ × ℕ) → ℕ
   | [] => 1
   | (b, _) :: xs => b * evenProduct xs
 
@@ -51,5 +53,7 @@ theorem hard_compression_dimensions :
 theorem replay_dimensions :
     8000 + 4 + 5061 = 13065 := by
   rfl
+
+end
 
 end Yamamura.Research.AlternatingSmithLayers

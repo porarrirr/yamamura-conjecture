@@ -78,3 +78,7 @@ Lean 4.36.0 now compiles `Yamamura.Research.AlternatingSmithLayers`: kernel-chec
 ## Concurrent review through #403
 
 #402 and #403 independently derive the same alternating Smith invariant-factor compression, fourth-power comparison and local connection, including the same n=25,p=31 strict control. Credit both; Sections 1–2 are independent corroboration, not a priority claim. The distinct contribution of this PR is Section 3's pointwise unconditional size dichotomy for the actual compressed discriminant character (Burgess plus smooth-number count, and elementary quadratic threshold), and its independent checks. #398 is a fixed-prime harmonic density result, #399 a bounded kernel-checked extension, #400 a fixed band, #401 a highest-band unit obstruction; none discharges the universal selection obligation. No new degree coverage is asserted.
+
+## Lean verification status
+
+`Yamamura.Research.AlternatingSmithLayers` now compiles under Lean 4.36 and is kernel-checked: the pairing identity `actual = representative · evenProduct²` (squareclass extraction) and exact layerwise cancellation `layerPair` (mod-2 count of the (b,j≤a) interval). Registered as graph node `alternating-smith-layers-input`. The finite abelian group bridge and local/global connections remain unformalized.

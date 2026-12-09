@@ -1,6 +1,6 @@
 # Fixed-offset exceptional primes and fourth-band Frobenius norms
 
-Refs #1 (graph node target, exploration), #2, #68, #75, #93. Primary role: mathematical research. Candidate proof, not Lean-verified; no change to Target, graph, or active route. Unlike #75 (exterior norms under gcd(n,p(p-1))=1), the fixed-offset result below allows arbitrary gcd(n,p-1); unlike #93 it works in every fixed leading band.
+Refs #1 (graph node target, exploration), #2, #68, #75, #93. Primary role: mathematical research; the cubic multiplication determinant identity is Lean verified, while finite-field norm instantiation is not. Candidate proof, not Lean-verified; no change to Target, graph, or active route. Unlike #75 (exterior norms under gcd(n,p(p-1))=1), the fixed-offset result below allows arbitrary gcd(n,p-1); unlike #93 it works in every fixed leading band.
 
 ## 1. Nonzero integer certificates for all singular fixed-offset primes
 

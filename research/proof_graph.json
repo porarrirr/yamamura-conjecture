@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "firstband-unique-multiple": {
+      "title": "first-band正倍数一意性",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PowerBandMultiples",
+      "declaration": "Yamamura.eq_of_dvd_of_le_of_lt_two_mul",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

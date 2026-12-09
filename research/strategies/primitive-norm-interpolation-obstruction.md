@@ -1,6 +1,6 @@
 # Primitive norm interpolation obstruction (candidate)
 
-Refs #1, #53, #62; graph node target, exploration. Primary role: mathematical research. Fixed Target and active route unchanged. This strengthens #53 for primes ABOVE the degree, not the split-prime collision investigation #62.
+Refs #1, #53, #62; graph node target, exploration. Primary role: mathematical research; polynomial root cardinality is Lean verified, while interpolation construction and tower/norm arguments are not. Fixed Target and active route unchanged. This strengthens #53 for primes ABOVE the degree, not the split-prime collision investigation #62.
 
 ## 1. Interpolation lemma
 
@@ -44,6 +44,6 @@ The odd unit L_n/Q is raised to the even degree phi(q^j), hence the same mod-8 r
 
 Exact replay: python3 Yamamura/Research/check_primitive_interpolation.py (Python 3.13.5, SymPy 1.14.0). Passed 172 individual dyadic resultant comparisons (all odd n=9..201 and prime-power divisors), 7 exact stripped integer-resultant gcd certificates, 451 finite-field gcd comparisons (4 hits) for prime powers n=9,27,81,25,125,49,121 and n<p<=3n, and 2 split-prime controls from #53. No unbounded empirical inference.
 
-Lean 4.36.0/lake/elan unavailable; git ls-remote DNS failed. Lean, cache, standard harness and verify.py NOT RUN. First formal goal: over a field of characteristic p>LM, construct N(T) above, prove degree <= M-2 from sum_h y^h=0, N(0)!=0, and use the root cardinality bound. Then formalize finite-field tower degrees and the normalization congruence. Next commands: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py.
+Lean 4.36.0/lake/elan unavailable; git ls-remote DNS failed. Lean, cache, standard harness and verify.py NOT RUN. The finite root cardinality bound is kernel-checked in `Yamamura.Research.PrimitiveInterpolationRootBound`. First remaining formal goal: over a field of characteristic p>LM, construct N(T) above, prove degree <= M-2 from sum_h y^h=0, N(0)!=0, and instantiate that bound. Then formalize finite-field tower degrees and the normalization congruence. Next commands: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py.
 
 Core obstacle: even strong congruence support restrictions do not prove an odd valuation or eliminate split-prime cancellation. Next investigate the common-factor gcd of block resultants symbolically for arbitrary q,a,t and, separately, split-prime cross-level parity. No route selection, no formal or linked graph claim, no final theorem.

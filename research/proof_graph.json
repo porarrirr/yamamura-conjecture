@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "stationary-nilpotent-taylor-congruence": {
+      "title": "停留点での冪零一次Taylor合同",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.StationaryTaylorCongruence",
+      "declaration": "Yamamura.eval_eq_eval_of_sub_sq_eq_zero_of_derivative_eval_eq_zero",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

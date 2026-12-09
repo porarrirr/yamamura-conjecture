@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "shift-taylor-input": {
+      "title": "shift stationary Taylor input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ShiftTaylorInput",
+      "declaration": "Yamamura.Research.ShiftTaylorInput.sq_shallow_lift",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

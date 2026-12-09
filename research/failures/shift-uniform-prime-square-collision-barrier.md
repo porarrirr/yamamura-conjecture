@@ -51,3 +51,7 @@ Lean 4.36.0 now contains `Yamamura.Research.ShiftedPrimeSquareCollision`: kernel
 ## Concurrent review through #335
 
 PR #335 (opened during this work) independently proves a stronger Frobenius-constrained shift envelope, the same simple-cross-disk local-square count and finite-precision CRT preservation, and gives two separate shifted cancellation examples. Credit #335 for the overlap: the theorem and CRT here are independent checks, not a novelty claim. The remaining distinct evidence consists of the three explicit shifted certificates in the simultaneous regime p>q^3 and lift depth exactly 2, including q=29. PRs #331/#332/#334 give stronger genuine fixed-target bounded/growing local-pool obstructions; #330/#333 extend ramified witness towers. None of these changes the fixed-target gap. This draft makes no claim to have eliminated an additional fixed-target proof obligation.
+
+## Lean shift Taylor input
+
+`Yamamura.Research.ShiftTaylorInput` kernel-checks the stationary Taylor evaluation inputs: shift-invariance of evaluation differences (the constant term cancels), pure-shift recovery, square-zero truncation `(q)² = 0` in `ZMod q²`, and the first-order shallow-lift square `(x + q·h)² = x² + 2x(q·h)`. Registered as graph node `shift-taylor-input`. The full `ZMod p²` stationary evaluation for the harmonic family, split norm product evaluation, and character count remain unformalized.

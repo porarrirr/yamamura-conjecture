@@ -14,4 +14,15 @@ theorem trace_square_factor {R : Type*} [CommRing R] (r s : R) :
     r * s ^ 2 = (r * s) * s := by
   ring
 
+
+/-- Exact first q-adic stripping dimensions. -/
+theorem qadic_stripping_dimensions :
+    3 * (5 - 1) + 2 = 14 ∧ 5 * (3 * 5 + 1) = 80 := by
+  exact ⟨rfl, rfl⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    296 + 4 = 300 := by
+  rfl
+
 end Yamamura.Research.RelativeLinearTrace

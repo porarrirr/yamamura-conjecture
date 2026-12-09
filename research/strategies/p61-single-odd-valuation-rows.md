@@ -58,3 +58,7 @@ Replay:
     python3 scripts/verify.py
 
 Remaining pointwise obligation: for every prescribed hard composite square outside these hypotheses, find a nonzero all-one row or another squareclass obstruction. In particular no bound excludes common large odd support, D=1 for prime squares, or complementary cancellation in unrestricted growing sign pools of #348. The nine rows are a strict partial result, not a resolution of the conjecture.
+
+## Lean verification status
+
+`Yamamura.Research.P61SingleOddRows` now compiles under Lean 4.36 and is kernel-checked: all nine finite digit-exception tables (`exceptions3` through `exceptions53`, including the exception-free bands 3 and 13) verified by kernel `decide` with the exact Newton-lift inverse and normalized harmonic digit recurrence. Registered as graph node `p61-single-odd-rows-input`. Finite-field gcd certificates, the unramified norm valuation orbit lemma, and the actual valuation matrix row extraction remain unformalized.

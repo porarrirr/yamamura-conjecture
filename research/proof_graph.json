@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "p61-single-odd-rows-input": {
+      "title": "p61 single odd rows digit input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.P61SingleOddRows",
+      "declaration": "Yamamura.Research.P61SingleOddRows.exceptions3",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

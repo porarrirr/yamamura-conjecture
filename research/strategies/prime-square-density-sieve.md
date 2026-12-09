@@ -2,7 +2,7 @@
 
 Refs #1 and #2; exploration, mathematical research. This complements #14,
 whose prime density concerns fixed-base square towers rather than density
-among all integer degrees. Candidate prose proof, not Lean verified.
+among all integer degrees. Candidate prose proof; the unique-multiple arithmetic input is Lean verified, while the resultant and sieve arguments are not.
 No change to target, graph or active route.
 
 ## 1. Exact local square-class lemma
@@ -11,6 +11,9 @@ Let n>1, n=1 mod 4, p an odd prime, and Q=p^e for e>=1 with
 Q<=n<2Q. In Z_(p)[X] put A=Q F_n and G=1+X+...+X^(n-1)=F_n'.
 Since p>=3, Q is the largest p-power <=n. The only index k<=n
 with v_p(k)=e is k=Q, so A reduces exactly to X^Q over F_p.
+The underlying singleton statement for positive multiples of Q in [1,n] is
+kernel-checked in `Yamamura.Research.PowerBandMultiples`; the coefficient
+reduction itself remains unformalized.
 The monic G has constant term 1. Consequently
 R=Res(G,A)=Res(G,X^Q)=1 mod p (the equality is modulo p; sign is
 positive because n-1 is even). This argument works even when G

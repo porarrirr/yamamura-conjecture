@@ -16,7 +16,10 @@
 
 ## 経路外の成果・候補
 
-記録なし。
+| 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
+| --- | --- | --- | --- |
+| 巾帯でのqの倍数の一意性 (`power-band-unique-multiple`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.eq_of_dvd_of_le_of_lt_two_mul` | — |
+| 巾帯での正のq倍数全体は単元 (`power-band-multiples-singleton`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.filter_dvd_Icc_eq_singleton` | `power-band-unique-multiple` (参照確認済み) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

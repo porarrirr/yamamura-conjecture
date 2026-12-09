@@ -1,0 +1,5 @@
+﻿# Restricted singular band-two inertia criterion is not pointwise
+
+Refs #1 (target/exploration), #232. Claim refuted: every odd square in dyadic quarter b=6 has a prime p>=5 with sqrt(n)<p, 2p<n<3p, for which H_2=X+X^2/2 has a common root with G_n=1+...+X^(n-1). Such a prime would be a candidate for the odd-critical-depth inertia criterion, not automatically a witness.
+
+Counterexample n=49=7^2: b=6, and the only admissible primes are 17,19,23. H_2 roots are 0,-2. G_n(0)=1; at -2 a common root requires (-2)^49=1 modulo p. The respective residues of (-2)^49 are 15, 16, 14, none equal 1. Thus no such prime exists. Exact replay: `python3 Yamamura/Research/odd_square_inertia_controls.py` (Python 3.13.5, also tests all odd roots 3..151 in b=6 for the stated band-two condition). The failure is only of this narrow auxiliary construction, not the broader inertia route or Yamamura conjecture: the nonsingular Frobenius criterion of #232 gives an odd permutation at p=19 for the same n. Higher bands and prime powers are not excluded.

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "ramified-cubic-taylor-cutoff-input": {
+      "title": "cubic Taylor cutoff coefficients and small-denominator units",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CubicTaylorCutoffInput",
+      "declaration": "Yamamura.Research.CubicTaylorCutoffInput.cubic_taylor_expansion",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

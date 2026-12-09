@@ -188,3 +188,7 @@ to test the unramified degree-$n$ resultant and shallow valuation
 conditions across hard-quarter squares with a large square prime
 factor. A natural Lean entry point is the weighted block congruence,
 before the Taylor and orbit-norm arguments.
+
+## Lean cutoff input
+
+`Yamamura.Research.CubicTaylorCutoffInput` kernel-checks the exact quadratic/cubic/quartic Taylor expansion identities carrying the coefficient orders `κ = 1, 2, 3`, and that the small block denominators `2`, `3`, `6` are units in `ZMod p` for `p ≥ 5` (indeed every positive `m < p` is nonzero). The weighted reciprocal-block congruence over the unramified valuation ring and the orbit/Frobenius square-class combination remain unformalized.

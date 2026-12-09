@@ -22,8 +22,7 @@ This module formalizes:
    positive-norm Global Collision-Escape Theorem (`global_collision_escape_pos`,
    `composite_odd_square_collision_escape`).
 
-Note: Lean/Lake were unavailable in the authoring environment; this file is a
-zero-`sorry` proof candidate pending `lake env lean Yamamura/Research/SmoothGrhCyclotomicEscape.lean`.
+This file is kernel-checked with Lean v4.36.0.
 -/
 
 namespace Yamamura.Research.SmoothGrhCyclotomicEscape
@@ -37,7 +36,7 @@ public lemma three_dvd_two_pow_add_one {m : ℕ} (hm : Odd m) : 3 ∣ 2 ^ m + 1 
   have hpow : (2 ^ (2 * k + 1) : ℕ) % 3 = 2 := by
     rw [pow_succ, pow_mul, Nat.mul_mod, Nat.pow_mod, h4]
     simp
-  omega
+  rw [Nat.dvd_iff_mod_eq_zero, Nat.add_mod, hpow]
 
 /-- For every odd `m ≥ 3`, `(2^m + 1) / 3 ≡ 3 (mod 8)`. -/
 public theorem two_pow_add_one_div_three_mod_eight {m : ℕ} (hm : Odd m) (h3 : 3 ≤ m) :
@@ -129,7 +128,8 @@ public theorem composite_odd_square_collision_escape
     ¬ IsSquare (Rblock s q₁) ∧ ¬ IsSquare (Rcomp s q₁) ∧ IsSquare (Rblock s q₁ / Rcomp s q₁) := by
   have hbound : 1000 * q₁ + 3500 ≤ 186 * s := by
     nlinarith
-  have hdvd_sq : q₁ ∣ s ^ 2 := dvd_pow_self s (by decide : 2 ≠ 0) |>.trans' hq_dvd
+  have hdvd_sq : q₁ ∣ s ^ 2 :=
+    dvd_trans hq_dvd (dvd_pow_self s (by decide : 2 ≠ 0))
   have hnot_block : ¬ IsSquare (Rblock s q₁) :=
     hgrh.block_not_isSquare s q₁ hs_odd hs_ge hq_odd hq_ge hdvd_sq hbound
   have hesc := global_collision_escape_pos hpos hprod hnot_block

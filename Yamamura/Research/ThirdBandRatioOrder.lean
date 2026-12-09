@@ -2,8 +2,9 @@ module
 
 public import Mathlib
 
-/-! Algebraic core for the third-band ratio criterion. Candidate, not yet
-kernel checked. The Lucas, character and resultant bridges remain separate. -/
+@[expose] public section
+
+/-! Algebraic core for the third-band ratio criterion. The Lucas, character and resultant bridges remain separate. -/
 
 namespace Yamamura.Research.ThirdBandRatioOrder
 

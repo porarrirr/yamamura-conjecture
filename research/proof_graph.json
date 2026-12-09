@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "third-band-ratio-order-core": {
+      "title": "third-band ratio-order algebraic core",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ThirdBandRatioOrder",
+      "declaration": "Yamamura.Research.ThirdBandRatioOrder.nonzero_of_norm_power_ne_one",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

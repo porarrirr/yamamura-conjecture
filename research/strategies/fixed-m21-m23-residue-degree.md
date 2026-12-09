@@ -1,0 +1,36 @@
+# Fixed multipliers 21 and 23: complete 21q and a residue-degree refinement
+
+Refs #1 (target, exploration), #54, #95, #99, #109. Primary role: mathematical research; Frobenius resultant compression algebra is Lean verified, while normalized harmonic reduction is not. No active route, target or graph change. Mathematical proof candidate; exact Python evidence, not Lean-verified.
+
+## Claim and reduction
+
+For every prime q, the discriminant of F_(21q) is nonsquare. For every prime q≤10^8 the same holds for F_(23q); more generally the latter holds unless q divides the 209-digit residual C in the replay and q=3 mod 4, q=1 mod 23. With the published alternating-group containment these give the corresponding S_n cases (literature prerequisite, not formalized here).
+
+Write H_m=F_m-1, L_m=lcm(1,...,m), G_n=(X^n-1)/(X-1). Differentiation gives F_n'=G_n and the rational discriminant identity D_n=(-1)^(n(n-1)/2) n Res(G_n,F_n), as n(n-1) is even. For q>m, n=mq and A=q F_n, coefficientwise reduction A mod q=H_m(X)^q; here q is prime and H_m has q-integral coefficients. Also G_n mod q=G_m(X)^q (X-1)^(q-1). Thus if q does not divide any integer Res(Phi_d,L_m H_m), d|m, then Res(G_n,A) is a q-unit. Scaling gives v_q(D_n)=1-(n-1)=2-n, odd for odd n. The previously published n not congruent to 1 mod 4 cases cover all other congruences. The same unit reduction holds with n=mq^a and odd a>0, using A=q^a F_n, with valuation a(2-n).
+
+The exact complete factor lists for m=21 (multiplicities included) and partial lists for m=23 are in the replay, indexed by d. In particular the primitive d=21 norm has factors 547, 2017, 2662245344180353 and the 79-digit prime
+6460185754139826589425385991562497946311842995880863868165028580447794190018073.
+The d=7 norm includes the previously unresolved factors 2911359469846237082261 and 119788309997399. All factors for m=21 are certified prime; neither factorint nor a probable-prime assertion is needed in their verification. For each elliptic certificate (N,p,A,B,Q), check nonsingular reduction at every prime divisor r of N, the affine point Q, and pQ=O by operations with invertible denominators. Thus over F_r the reduction of Q is nonidentity of order p (p prime by recursion). If N is composite, some r≤sqrt(N), but Hasse gives p≤(sqrt(r)+1)^2≤(N^(1/4)+1)^2, contradicting the checked stronger bound p>(floor(N^(1/4))+2)^2. Pocklington and Lucas nodes and trial-division leaves are also checked.
+
+After using the published congruence cases, the exact remaining q candidates for m=21 are the 11 entries of W with m=21 (including q≤m). All are individually excluded by the following local unit test. The seven explicit exceptions for m=23 are likewise excluded. For an odd prime p not dividing n with n=1 mod 4, let e=floor(log_p n), b=floor(n/p^e), and let M be the monic associate of H_b over F_p. Then p^e F_n mod p=H_b(X)^(p^e); the leading scalar in Res(G_n,H_b) occurs to the even power n-1. Hence
+n Res(M, G_n mod M)
+being a nonzero nonsquare modulo p certifies that D_n is nonsquare: multiplication by p^(e(n-1)) does not alter its squareclass, and raising a nonzero element to p^e preserves its quadratic character. The geometric sum G_n mod M is calculated by binary doubling in F_p[X]/(M); degrees of M are at most 18 in these certificates, even for the 80-digit n. Each residue is checked by Euler's criterion. For m=23 the residual C is composite (base-2 Fermat failure), and none of the 5,761,455 primes up to 10^8 divides it (exact sieve).
+
+## New refinement: ignore even residue degrees and rule out half-degree factors
+
+Let m be odd, q>m prime, a odd positive, n=mq^a. Put A=q^a F_n. For every d>1 dividing m write f_d=ord_d(q). A sufficient criterion for v_q(D_n) odd is:
+* H_m(1) nonzero mod q;
+* for every d>1 dividing m with f_d odd, gcd(Phi_d,H_m)=1 in F_q[X].
+
+Proof: factor G_n as the product of Phi_(dq^j), d|m, 0≤j≤a, excluding (d,j)=(1,0). For each d>1, the field Q_q(mu_d) is unramified of degree f_d. Adjoining a primitive q^j-th root of unity gives a totally ramified extension of degree phi(q^j) (take j=0 as the trivial extension). Each local irreducible cyclotomic factor therefore contributes a norm with valuation a multiple of f_d, by the local norm valuation formula, so all even f_d factors can be ignored even if A vanishes modulo q there. The values are nonzero: F_n has no common roots with G_n by known separability (or the published irreducibility). For odd f_d, the stated gcd condition makes all evaluations q-adic units because the ramified roots reduce to 1 and A mod q=H_m^(q^a). For d=1 the unit condition is H_m(1) != 0. Therefore v_q(Res(G_n,A)) is even; v_q(D_n)=a(2-n)+v_q(Res(G_n,A)) is odd.
+
+In particular suppose m is a safe prime, m=2l+1 with l prime. For q>m and q not congruent to 1 mod m, the odd residue-degree case can only be f=l (if l is odd). It cannot be singular. Indeed an irreducible factor g of Phi_m of degree l dividing H_m must divide H_m with multiplicity at least two, since H_m'=G_m=Phi_m and the roots of Phi_m are simple. Also X divides H_m, so the degrees force H_m=X g^2/m with g monic. The constant term of g is (-1)^l because its roots are zeta^(u q^i) for i=0,...,l-1, and the geometric sum of exponents is zero modulo m (q!=1 mod m). Comparing the coefficient of X gives 1=g(0)^2/m=1/m in F_q, impossible for q>m. All remaining nonsplit residue degrees are even. Thus for safe-prime m, the only possible q-adic exceptions outside primes dividing the numerator of H_m(1) are completely split primes q=1 mod m. In m=23 this reduces any unresolved hard exception to q=47 mod 92, q|C. This is an arithmetic filter, not a proof of nonsquareness for those split primes. For odd a it also applies to the prime-power multiplier family, but the explicit local witnesses here cover a=1 only.
+
+## Verification / handoff
+
+Python 3.13.5, SymPy 1.14.0: local replay passed in 3.52 s, peak RSS 198040 KiB, 54 distinct prime-certificate checks (including small primes), 18 local unit witnesses, full exact resultant products and 10^8 sieve. During assembly the d=1 resultant sign was corrected by evaluating H(1) directly (SymPy returned the opposite sign for the degree-1 first argument), and a miscopied b=2 for q=95819 corrected to b=1. ECM with B1=10000,B2=100000,max_curve=30,seed=42 failed to split C; no claim it is hard or prime. Search tools are not proof steps. The repository script is transcribed from the successful local replay; rerun on checkout for independent confirmation.
+
+Lean/lake/elan unavailable; cache, repository tests and verifier NOT RUN. First unresolved mathematical goal: either factor C or exclude all its prime divisors q=47 mod 92 by local characters. The broader arbitrary-degree obstruction is controlling squareclass contributions when the maximal prime power in n has even exponent or singular odd residue-degree fibers. First formal goal: coefficient reduction and resultant multiplicativity, then finite-field factor multiplicity and local norm parity. For the finite certificates formalize Pocklington/Lucas and the elliptic Hasse-bound criterion (or replace by alternative verified primality certificates).
+
+Replay: python3 Yamamura/Research/check_fixed_21_23.py
+Standard next commands: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py.

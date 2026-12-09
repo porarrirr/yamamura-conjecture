@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "m21-m23-resultant-compression": {
+      "title": "m21/m23 normalized harmonic reduction用圧縮",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FrobeniusResultantCompression",
+      "declaration": "Yamamura.geomPoly_resultant_frobenius",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

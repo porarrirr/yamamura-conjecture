@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "root-period-input": {
+      "title": "root period resultant input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RootPeriodInput",
+      "declaration": "Yamamura.Research.RootPeriodInput.geom_sum_eq_div",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

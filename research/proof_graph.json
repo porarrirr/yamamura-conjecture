@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "segmented-resultant-frobenius-compression": {
+      "title": "segmented sieve Frobenius resultant compression",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FrobeniusResultantCompression",
+      "declaration": "Yamamura.geomPoly_resultant_frobenius",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

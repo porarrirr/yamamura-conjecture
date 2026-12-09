@@ -48,7 +48,7 @@ For a common odd prime, the existing #253/#305 exclusion gives ord_q(p)=ord_(q²
 
 The relative parity index still requires access to the odd prime-ideal parts (not just raw HNF and a norm). This is a structural theorem, not a faster unconditional integer factorization algorithm. In particular (2) gives a precise amount of cancellation under compression, but no uniform O(q) bound on the surviving odd mass. D=1 gives both parity indices square, not a contradiction.
 
-## 4. Unconditional individual-factor nontriviality on a third-band-scale family
+## 4. Unconditional individual-factor nontriviality on a second 3-adic band family
 
 A separate explicit application of the established leading-band method (#283/#301): if q>=5, q=2 mod 3, and 2*3^e <= q² < 3*3^e for some e>=1, then the actual U and V satisfy
 
@@ -56,7 +56,7 @@ A separate explicit application of the established leading-band method (#283/#30
 
 Indeed with t=L/3^e a 3-unit the leading terms of A modulo 3 are t*(X^(3^e) + (1/2)X^(2*3^e)) = t*(X(1-X))^(3^e) over F_3. For d=q,q², the norm of X is 1, the norm of 1-X equals Phi_d(1)=q, and t to the even degree phi(d) is 1 in F_3. Raising to 3^e preserves residues. Both actual norms are 2 mod 3, hence neither is a rational square; this excludes D=1 for this family under UV square, but the product itself is 1 mod 3.
 
-In fact if global cancellation holds, D=2 mod 3 and therefore at least one common odd prime p=2 mod 3 exists. It is not 3 or q, and has the exact odd support and weighted divisibility of sections 2–3. The character (-3/p) is negative there, so #367's negative-character twist can also be applied to this restricted support. The index J_rel is a 3-unit and is 2 mod 3 under cancellation. The analogous statement for J_dir follows from the square quotient. This is a necessary sign certificate, not proof that it fails uniformly.
+In fact if global cancellation holds, D=2 mod 3 and therefore at least one common odd prime p=2 mod 3 exists. It is not 3 or q. It is also odd, since reduction at 2 is a nonzero monomial at the unique largest 2-power denominator, making both actual norms odd. It has the exact odd support and weighted divisibility of sections 2–3. The character (-3/p) is negative there, so #367's negative-character twist can also be applied to this restricted support. The index J_rel is a 3-unit and is 2 mod 3 under cancellation. The analogous statement for J_dir follows from the square quotient. This is a necessary sign certificate, not proof that it fails uniformly.
 
 There are infinitely many hard-quarter primes satisfying the family: irrationality of log_2(3) gives infinitely many e and k with (5/2)*3^e / 2^k in (1.60,1.65). The interval [0.99*(5/2)*3^e,1.01*(5/2)*3^e] lies within both the third dyadic quarter and the second 3-adic band. Its square-root interval has fixed positive relative length, so the classical PNT in the fixed reduced progression 5 mod 6 provides a prime q there for all sufficiently large such e. This is an elementary specialization of #301's band argument at 13, not a claim of priority or new solved degrees. For example q=41, n=1681, e=6 satisfies the hypotheses.
 

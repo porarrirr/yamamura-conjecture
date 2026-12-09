@@ -8,6 +8,41 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "third-band-state-mod8": {
+      "title": "third-band再帰状態mod8",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ThirdBandRecurrence",
+      "declaration": "Yamamura.Research.ThirdBandRecurrence.state_mod8",
+      "depends_on": [],
+      "linked": []
+    },
+    "third-band-u-mod8": {
+      "title": "third-band u_n mod8",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ThirdBandRecurrence",
+      "declaration": "Yamamura.Research.ThirdBandRecurrence.u_mod8",
+      "depends_on": [
+        "third-band-state-mod8"
+      ],
+      "linked": [
+        "third-band-state-mod8"
+      ]
+    },
+    "third-band-resultant-residue-mod8": {
+      "title": "third-band numerator mod8残余",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ThirdBandRecurrence",
+      "declaration": "Yamamura.Research.ThirdBandRecurrence.third_mod8_of_numerator",
+      "depends_on": [
+        "third-band-u-mod8"
+      ],
+      "linked": [
+        "third-band-u-mod8"
+      ]
     }
   }
 }

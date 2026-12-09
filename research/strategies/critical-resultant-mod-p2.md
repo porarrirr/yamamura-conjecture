@@ -49,11 +49,14 @@ unit could also be used; the scan below counts only odd valuations.
   Odd k alone is not a witness: (245,11),(265,11),(345,11) have k=1
   but zero leading unit.
 - Executed in V8 with exact modular integer and BigInt arithmetic.
-  Standalone Node process, Lean 4.36, and project harness not run.
+  The standalone computations are not formal verification.
 
-First formal goal: prove Taylor congruence with stationary derivative
-in a ring modulo I², then use the monic resultant product in an
-unramified splitting setting. Next mathematical question: can degrees
+The first formal goal is now kernel-checked in
+`Yamamura.Research.StationaryTaylorCongruence` as
+`eval_eq_eval_of_sub_sq_eq_zero_of_derivative_eval_eq_zero`: if `(b-a)^2=0`
+and the derivative is stationary at `a`, then `f.eval b=f.eval a`.
+The monic resultant product in an unramified splitting setting remains
+unformalized. Next mathematical question: can degrees
 escaping the dyadic square-class criterion force a prime with an
 odd-degree gcd and nonzero leading unit, or can one force failures
 for growing prime ranges? No claim on all degrees.

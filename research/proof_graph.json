@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "alternating-smith-depth-input": {
+      "title": "alternating Smith depth input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AlternatingSmith",
+      "declaration": "Yamamura.Research.AlternatingSmith.altDepth_bounds",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

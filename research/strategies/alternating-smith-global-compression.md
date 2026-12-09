@@ -80,3 +80,7 @@ Lean 4.36.0 now compiles `Yamamura.Research.AlternatingSmith`: kernel-checked al
     python3 scripts/verify.py
 
 First mathematical gap: prove Q_D nonsquare for every prescribed hard degree (or derive an independent upper/lower square-gap contradiction), especially K=1; a bound on Q_D or its annihilator alone cannot rule out Q_D being a square. The #323/#338/#342 escape mechanisms are not defeated. No universal proof or unconditional reduction of the residual degree set is claimed. First formal goal: compile the elementary list lemma then formalize the actual Smith quotient, Ramanujan projectors, and bridge to #396's unverified local-field argument.
+
+## Lean verification status
+
+`Yamamura.Research.AlternatingSmith` now compiles under Lean 4.36 and is kernel-checked: alternating depth sums are even-correctable (`sum − altDepth = 2k`) and bounded (`0 ≤ altDepth ≤ head`) for descending nonnegative depth lists — the elementary alternating invariant-factor depth algebra. Registered as graph node `alternating-smith-depth-input`. Actual Smith quotients, Ramanujan projectors, and uniform nonsquareness remain unformalized.

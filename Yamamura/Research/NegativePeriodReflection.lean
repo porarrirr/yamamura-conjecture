@@ -5,7 +5,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-! Candidate elementary field identity for signed harmonic-resultant periods.
-No verification is claimed for this module. -/
+This module is kernel-checked with Lean v4.36.0. -/
 
 @[expose] public section
 
@@ -17,6 +17,6 @@ theorem geometric_reflection {K : Type*} [Field K] (z : K) (k : ℕ)
       -(z ^ k)⁻¹ * ((z ^ k - 1) / (z - 1)) := by
   have hp : z ^ k ≠ 0 := pow_ne_zero _ hz
   have hd : z - 1 ≠ 0 := sub_ne_zero.mpr h1
-  field_simp [hp, hd] <;> ring
+  field_simp [hp, hd]; ring
 
 end Yamamura.Research.NegativePeriodReflection

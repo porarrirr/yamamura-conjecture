@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "weighted-residue-cut-input": {
+      "title": "weighted residue cut budget input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.WeightedResidueCutBudget",
+      "declaration": "Yamamura.Research.WeightedResidueCutBudget.lowerExcess",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

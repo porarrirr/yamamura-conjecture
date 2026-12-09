@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "mersenne-cyclotomic-tower-input": {
+      "title": "cyclotomic tower expansion input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CyclotomicTowerInput",
+      "declaration": "Yamamura.Research.CyclotomicTowerInput.cyclotomic_expand_coprime_layer",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

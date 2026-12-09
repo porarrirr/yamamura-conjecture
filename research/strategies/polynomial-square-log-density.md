@@ -27,7 +27,7 @@ sparse polynomial images, e.g. Q(t)=2t^2+1 or Q(t)=2t^3+2t+1.
 Let p>3 prime, p not dividing c, and suppose 2q<=n<3q with q=p^e, e>=1.
 Set G_n=1+X+...+X^(n-1), A=q F_n, and n=p^b m, p not dividing m.
 The coefficients of A are p-integral; reduction gives A=(X+X^2/2)^q in F_p[X].
-Also G_n=(X-1)^(p^b-1) G_m^(p^b). The monic resultant therefore satisfies
+Also G_n=(X-1)^(p^b-1) G_m^(p^b). This geometric Frobenius factorization and the corresponding generic resultant compression are kernel-checked in `Yamamura.Research.FrobeniusResultantCompression`; coefficient reduction of A is not. The monic resultant therefore satisfies
 
     R=Res(G_n,A) = 2^(-(m-1)) (1-(-2)^m)/3 mod p.
 
@@ -180,6 +180,5 @@ prove the Chebotarev/Lang-Weil or weighted-moment inputs.
 Lean/lake/elan absent; git ls-remote fails DNS. Lean v4.36.0, standard cache,
 unit tests, and verifier NOT RUN. On Lean-enabled checkout run
 lake exe cache get; python3 -m unittest discover -s tests;
-python3 scripts/verify.py. First unresolved formal goal: local resultant
-identity above (including p|n) in ZMod p.
+python3 scripts/verify.py. The Frobenius resultant compression input is now formalized. First remaining formal goal: coefficient reduction/instantiation of the local resultant identity above (including p|n) in ZMod p.
 Target, Result, graph, and route unchanged.

@@ -1,7 +1,7 @@
 # Singular second leading digit: a Fermat-quotient valuation certificate
 
 Refs #1, #2, #11. Primary role: mathematical research; target node,
-exploration. Candidate proof, not Lean-checked. No changes to the route.
+exploration. Candidate proof; the stationary first-order nilpotent Taylor congruence is Lean verified, while the explicit coefficient congruence and resultant valuation are not. No changes to the route.
 
 ## Theorem candidate
 
@@ -26,7 +26,9 @@ and -2 != 1 for p>=5. Thus G_n has precisely one linear common factor.
 Hensel gives its unique root alpha in Z_p with alpha=-2 mod p; all
 other factors give a unit resultant. Since A'=q G_n, the Taylor
 congruence A(alpha)=A(-2) mod p^2 holds (higher terms have integral
-coefficients). Therefore the resultant has valuation 1 exactly when
+coefficients). The abstract first-order nilpotent stationary congruence used
+here is kernel-checked in `Yamamura.Research.StationaryTaylorCongruence`;
+its instantiation in the Hensel-factor quotient is not yet formalized. Therefore the resultant has valuation 1 exactly when
 A(-2)/p is nonzero modulo p.
 
 To compute A(-2) mod p^2, write x=-2. Only k with v_p(k)>=e-1

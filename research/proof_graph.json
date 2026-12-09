@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "first-band-centered-resolvent-input": {
+      "title": "centered zero-resolvent pairing input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CenteredResolventInput",
+      "declaration": "Yamamura.Research.CenteredResolventInput.resolvent_pairing_center",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

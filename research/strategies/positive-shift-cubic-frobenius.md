@@ -1,6 +1,6 @@
 # Positive-shift prime-power square degrees: cubic Frobenius square classes
 
-Refs #1, #2, #14, #16, #18; target (exploration). Primary role: mathematical research. Candidate only, not Lean-checked.
+Refs #1, #2, #14, #16, #18; target (exploration). Primary role: mathematical research. Candidate only; the transposition-pair norm algebra is Lean verified, while the resultant/root-permutation argument is not.
 
 ## Exact claim and proof
 
@@ -15,7 +15,7 @@ Let sigma be the p-Frobenius permutation on the roots of P. Then alpha^n = alpha
 
 * If sigma^e is the identity, alpha^n=alpha^9. Thus C_e=A0=203832571/3^8, by Res(P,1+X+...+X^8)=203832571=73*103*27109.
 * If sigma^e is a 3-cycle, alpha^n=256/alpha^3. Thus C_e=B0=1451327/45. Indeed Res(P,256-X^3)=464424640, product alpha^3=-64, product(alpha-1)=-25/3, and B0=(464424640/27)/(1600/3). Its rational square class is 7256635=5*31*46817.
-* If sigma^e is a transposition, its fixed root a lies in F_p. Write t=-4/a and s=-4/3-a, the product and sum of the other two roots b,c. Their two numerators multiply to (b^5 c^4-1)(c^5 b^4-1)=t^9-t^4*s+1. Consequently C_e=(a^9-1)*(t^9-t^4*s+1)/(-25/3).
+* If sigma^e is a transposition, its fixed root a lies in F_p. Write t=-4/a and s=-4/3-a, the product and sum of the other two roots b,c. Their two numerators multiply to (b^5 c^4-1)(c^5 b^4-1)=t^9-t^4*s+1. This exact algebra is kernel-checked in `Yamamura.Research.CubicFrobeniusNorm`; the root permutation and resultant reduction remain unformalized. Consequently C_e=(a^9-1)*(t^9-t^4*s+1)/(-25/3).
 
 All expressions above are in F_p with denominators invertible. In particular the sequence C_e is periodic with period dividing 6. From F_n'=G_n and leading coefficient 1/n we have disc(F_n)=n*q^(-2(n-1))*R, since n is an odd square. The prefactor and 4^(-(n-1)) are squares. If C_e is nonzero, the discriminant is a p-adic unit up to a square, and is nonsquare in Q_p iff C_e has Legendre symbol -1. If C_e=0 the computation does not determine the local square class. In particular do not infer nonsquareness in the singular case.
 
@@ -35,7 +35,7 @@ Replay: node Yamamura/Research/positive_shift_cubic.js 2000
 
 Executed the exact-integer modular checker in V8. For all 298 nonexcluded primes 5<=p<=2000 and e=1,...,6, independently exponentiated X^n in F_p[X]/(P), calculated its numerator norm as the determinant of multiplication, and compared with the three formulas. All 1788 matched, including 6 zero-residue controls; 975 nonsquare residues. Seven full-degree Euclidean resultant checks for e=1 and nonexcluded p<=31 also matched (construct A directly from the surviving original coefficients, not using Frobenius compression). Exact integer resultants and factorization above were computed independently with SymPy. The JS arithmetic is exact within the tested bound; larger inputs are not certified by this implementation. The period is proven, not inferred from six samples.
 
-Lean v4.36.0 / Mathlib and full repository harness NOT RUN (lean/lake/elan unavailable). First unresolved formal goal: for p not dividing n, permutation of nth roots under q^2 and the resultant formula for the reduction of A. Then establish the norm identity from the cubic relation and verify exact constants via rational polynomial remainders; formalize finite-field character criterion. Next commands: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py. No change to Target.lean, proof graph or active route.
+Lean v4.36.0 / Mathlib and full repository harness NOT RUN (lean/lake/elan unavailable). First unresolved formal goal: for p not dividing n, permutation of nth roots under q^2 and the resultant formula for the reduction of A. Then use the now-formalized transposition norm identity, establish the remaining identity/3-cycle norm identities, and verify exact constants via rational polynomial remainders; formalize finite-field character criterion. Next commands: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py. No change to Target.lean, proof graph or active route.
 
 ## Remaining obstruction
 

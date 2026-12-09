@@ -1,6 +1,6 @@
 # Dyadic discriminant square classes
 
-Refs #1 and complements #2 (odd-prime witnesses). Mathematical research; candidate, not Lean-checked. Target and active route unchanged.
+Refs #1 and complements #2 (odd-prime witnesses). Mathematical research. The principal-minor mod-8 determinant expansion and cyclic-shift trace/diagonal/sign foundations are now Lean-checked; the resultant/CRT connection, coefficient reduction, exact opposite-pair count, and simultaneous approximation argument remain candidates. Target and active route unchanged.
 
 ## Claim
 
@@ -26,7 +26,14 @@ V=sum_{j in J} (1/j) T^(jc-a).
 
 Every indicated shift is nonzero modulo n: its absolute value is strictly below n, and jc=a would require j=4. Thus tr(U)=tr(V)=0. Expand determinant via its principal minors modulo 8:
 det(I+2U+4V)=1+2tr(U)+4tr(V)+4 sum_{i<j}(U_ii U_jj-U_ij U_ji).
-All terms of order >=3 vanish. The diagonal of U is zero. When epsilon=0, no two opposite shifts occur (2b=a<n), so the sum is zero. When epsilon=1, each unordered pair {i,i+b} in Z/n occurs exactly once as i varies (2b !=0 modulo n), and these are exactly the pairs giving a nonzero U_ij U_ji, each 1/3. Hence the sum is -n/3. Since n is odd, N is 1 mod 8 for epsilon=0 and 5 mod 8 for epsilon=1.
+All terms of order >=3 vanish. The Lean 4.36 module
+`Yamamura.Research.Mod8DeterminantExpansion` kernel-checks exactly this
+traceless expansion in principal-minor form through
+`det_one_add_two_smul_add_four_smul_zmod8_of_trace_eq_zero`.
+`Yamamura.Research.CyclicShift` kernel-checks that nonzero cyclic shifts
+have zero trace and zero diagonal entries, that cyclic matrices have diagonal
+equal to their zero-shift coefficient, and that the odd-length cyclic shift
+has determinant +1. The diagonal of U is zero. When epsilon=0, no two opposite shifts occur (2b=a<n), so the sum is zero. When epsilon=1, each unordered pair {i,i+b} in Z/n occurs exactly once as i varies (2b !=0 modulo n), and these are exactly the pairs giving a nonzero U_ij U_ji, each 1/3. Hence the sum is -n/3. Since n is odd, N is 1 mod 8 for epsilon=0 and 5 mod 8 for epsilon=1.
 
 Also A(1)=1+2(1+epsilon/3)+4 sum_{j in J}1/j mod 8. Each odd inverse is odd, so the last term is 4|J| mod 8. The four interval cases have (epsilon,|J|)=(0,2),(0,3),(1,3),(1,4); A(1) is respectively 3,7,5,1 mod 8. Each odd residue is its own inverse modulo 8. Divide N by A(1) to obtain R=3,7,1,5 as claimed. A rational square of 2-adic valuation zero is 1 mod 8; conversely every 2-adic unit congruent to 1 mod 8 is a square in Q_2 (standard local square criterion).
 
@@ -46,4 +53,4 @@ This does NOT imply D_n is a rational square: the set of witness primes must dep
 
 ## Verification and handoff
 
-Lean 4.36.0 and repository harness not run: lean/lake absent and direct GitHub clone DNS resolution fails in the execution container. No formal declarations or graph links claimed. First unresolved formal goal: for odd n>=9 prove the four-way mod-8 resultant identity (start with the determinant principal-minor identity over ZMod 8 and the cyclic shift matrix); then connect the square-class lemma and published alternating-group containment. Run the Python checker first; in Lean-enabled checkout run lake exe cache get, python3 -m unittest discover -s tests, and python3 scripts/verify.py. Main mathematical obstruction: odd squares in the middle interval and the corresponding unresolved nonsquare residues of nR; investigate odd prime witnesses with growing bounds or a global norm argument. The finite-prime obstruction shows why any fixed set of completions cannot suffice.
+The original author reported Lean 4.36.0 unavailable in their execution container. The determinant principal-minor identity over ZMod 8 and the cyclic-shift matrix foundations have now been formalized and verified locally; repository test and verifier results are recorded in the PR. The first unresolved formal goal is now the exact cyclic opposite-pair count and coefficient reduction needed for the four-way mod-8 resultant identity, followed by the monic-resultant/CRT connection, the square-class lemma, and published alternating-group containment. Main mathematical obstruction: odd squares in the middle interval and the corresponding unresolved nonsquare residues of nR; investigate odd prime witnesses with growing bounds or a global norm argument. The finite-prime obstruction shows why any fixed set of completions cannot suffice.

@@ -18,13 +18,13 @@ def base (a : Nat) : Nat :=
     (fun acc i => (acc + (z ^ (i+1) % 3481) * inv3481 (i+1)) % 3481) 0
   t / 59
 
-def partial (a r : Nat) : Nat :=
+def partialSum (a r : Nat) : Nat :=
   (List.range r).foldl
     (fun acc i => (acc + (a ^ (i+1) % 59) * inv59 (i+1)) % 59) 0
 
 def unit (r : Nat) : Nat :=
   (roots.zip [33,38,56,40,32,23,6,47]).foldl
-    (fun acc ab => acc * ((ab.2 + partial ab.1 r) % 59) % 59) 1
+    (fun acc ab => acc * ((ab.2 + partialSum ab.1 r) % 59) % 59) 1
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in

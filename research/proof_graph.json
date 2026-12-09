@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "weighted-divisor-triangle-input": {
+      "title": "weighted divisor triangle budget input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.WeightedDivisorTriangleBudget",
+      "declaration": "Yamamura.Research.WeightedDivisorTriangleBudget.strictBudget",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

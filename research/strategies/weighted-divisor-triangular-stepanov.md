@@ -82,3 +82,7 @@ First remaining formal goal: formalize Hermite jets, the weighted basis count, s
     python3 scripts/verify.py
 
 First mathematical gap: for every residual hard square, prove a nonempty actual odd-support cut whose kernel violates the joint constraints (or another local witness). All-even actual kernels and sparse split-prime collisions remain; no uniform existence, no GRH claim, no density inference. No Target, Result, graph, STATUS, route, workflow or verifier changes.
+
+## Lean verification status
+
+`Yamamura.Research.WeightedDivisorTriangleBudget` now compiles under Lean 4.36 and is kernel-checked: twice the strict weighted monomial dimension inequality (the triangular support count), and strict hard exclusion dimensions `636561 < 678777 ≤ 794350` at s = 82343. Registered as graph node `weighted-divisor-triangle-input`. Hermite jets, weighted support, and actual resultant bridges remain unformalized.

@@ -54,3 +54,11 @@ Replay:
     lake env lean Yamamura/Research/TraceCorrectedCollision.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## 5. Concurrent review through #368
+
+#360 independently proves the same quadratic resultant identity and the ideal equality (T,P)=(T,S²B), and sharpens the aligned index by replacing the square of the trace difference with its first power. #362 independently proves the exact all-pair minimum valuation formula via orbitwise pencils, and #366 compresses exact common support by relative matching. #359 has the b² weighted divisibility (as also reported by #364); no novelty claim for these overlaps. #356/#358–#365 address aligned variants. #367 adds quadratic-twist controls. #368 gives conditional local single-coordinate rows; none of these PR descriptions establish universal prime-square coverage.
+
+The separate delta here is the exact **factorization of the excess ideal**, rather than the identity or extraction of shared support alone. In particular the same proof gives J/H=((T)H^(-1)+(S)) for #360's linear trace ideal J=(T,SB), with exact excess min(t-h,s) and I/J dividing (S). This provides a precise relation among the actual support, linear-trace and squared-trace indices at every valuation depth. The full-order content formula and intermediate integer-gcd control are complementary. Prefer integration with the strongest existing module, not redundant copies of their results.
+
+Following #364's modular HNF method, reran the checker with D=norm(a) as a known determinant multiple. q=3 and q=5 exact checks passed; q=7 exceeded the 25-second limit and is not in the committed replay. At q=5 both orbits give H norm 1 and I norm 298023223876953125=5^25, so this correction too is entirely ramified. The committed replay now includes q=3,5. No new prime-to-q strict excess example is claimed.

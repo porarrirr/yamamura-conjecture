@@ -240,4 +240,3 @@ theorem actual_scalar_valuation {m r : ℕ} (hm : m<p) (hsplit : m∣p-1)
     exact hz
 
 end Yamamura.Research.SplitTowerScalar
-

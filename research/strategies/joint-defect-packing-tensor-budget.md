@@ -51,3 +51,7 @@ Replay:
     lake env lean Yamamura/Research/JointDefectPacking.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.JointDefectPacking` now compiles under Lean 4.36 and is kernel-checked: merge-cost arithmetic `a+b ≤ (a+1)(b+1)−1` (the bin-merge inequality), hard packing arithmetic at s = 1003003001 (three bins, cost 549148), and dyadic scale dimensions. Registered as graph node `joint-defect-packing-input`. Product valuations, finite demand assignment, actual tensor and coset bridges remain unformalized.

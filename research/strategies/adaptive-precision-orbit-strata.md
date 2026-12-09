@@ -69,3 +69,7 @@ lake env lean Yamamura/Research/AdaptivePrecisionOrbitStrata.lean
 python3 -m unittest discover -s tests
 python3 scripts/verify.py
 ```
+
+## Lean verification status
+
+`Yamamura.Research.AdaptivePrecisionOrbitStrata` now compiles under Lean 4.36 and is kernel-checked: the torsion-lift algebra `(x^(P·u))^r=1` from `(x^r)^P=1`, exponent-one-mod-period reduction, and odd-fibre square-factor decomposition `b^(2t)·c^(2t+1)=(b^t·c^t)^2·c`. Registered as graph node `adaptive-orbit-strata-input`. The finite quotient torsion-lift, valuation-stratum bridge, resultant descent congruence, and nested gcd strata remain unformalized.

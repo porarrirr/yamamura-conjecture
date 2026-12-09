@@ -17,4 +17,16 @@ theorem depth_energy_mod_two (a b : ZMod 2) :
     (a - b) ^ 2 = a + b := by
   fin_cases a <;> fin_cases b <;> decide
 
+
+/-- Exact hard prime-square dimensions of the actual relative controls. -/
+theorem actual_hard_dimensions :
+    5 ^ 2 = 25 ∧ 3 * 2 ^ 3 ≤ 25 ∧ 25 < 7 * 2 ^ 2 ∧
+    7 ^ 2 = 49 ∧ 3 * 2 ^ 4 ≤ 49 ∧ 49 < 7 * 2 ^ 3 := by
+  exact ⟨rfl, by decide, by decide, rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    4096 + 3 + 3 + 3 = 4105 := by
+  rfl
+
 end Yamamura.Research.RelativeCollisionEnergy

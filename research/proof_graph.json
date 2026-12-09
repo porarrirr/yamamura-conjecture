@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "actual-smith-odd-layer-input": {
+      "title": "actual Smith odd layer input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ActualSmithOddLayer",
+      "declaration": "Yamamura.Research.ActualSmithOddLayer.signed_square_gap",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

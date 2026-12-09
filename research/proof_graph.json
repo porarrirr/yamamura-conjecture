@@ -8,6 +8,39 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "secondband-rational-constant-mod8": {
+      "title": "second-band定数のmod8=3",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SecondBandRationalSlope",
+      "declaration": "Yamamura.Research.SecondBandRationalSlope.constant_mod8",
+      "depends_on": [],
+      "linked": []
+    },
+    "secondband-rational-square-mod8": {
+      "title": "整数平方はmod8で3でない",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SecondBandRationalSlope",
+      "declaration": "Yamamura.Research.SecondBandRationalSlope.integer_square_mod8_ne_three",
+      "depends_on": [],
+      "linked": []
+    },
+    "secondband-rational-constant-nonsquare": {
+      "title": "second-band定数の整数非平方性",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SecondBandRationalSlope",
+      "declaration": "Yamamura.Research.SecondBandRationalSlope.constant_not_integer_square",
+      "depends_on": [
+        "secondband-rational-constant-mod8",
+        "secondband-rational-square-mod8"
+      ],
+      "linked": [
+        "secondband-rational-constant-mod8",
+        "secondband-rational-square-mod8"
+      ]
     }
   }
 }

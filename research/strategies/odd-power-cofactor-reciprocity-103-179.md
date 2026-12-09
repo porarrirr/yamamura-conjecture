@@ -1,6 +1,6 @@
 # Odd-power cofactor reciprocity: four new fixed primes and a uniform extension
 
-Role: mathematical research, target/exploration, refs #1, #40, #42, #113, #116, #121, #125. This is a standalone prose proof candidate with exact arithmetic certificates; no graph state promotion, route selection or Target.lean change. The whole-fiber argument and exponent-one identity formula come from #125 and related parallel work, not a novelty claim.
+Role: mathematical research; orbit valuation parity arithmetic is Lean verified, while wild-fiber valuation integrality is not, target/exploration, refs #1, #40, #42, #113, #116, #121, #125. This is a standalone prose proof candidate with exact arithmetic certificates; no graph state promotion, route selection or Target.lean change. The whole-fiber argument and exponent-one identity formula come from #125 and related parallel work, not a novelty claim.
 
 ## Claims
 

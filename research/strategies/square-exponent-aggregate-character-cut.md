@@ -71,3 +71,7 @@ python3 -m unittest discover -s tests
 python3 scripts/verify.py
 ~~~
 No Target/Result/graph/route/verifier changes or formal status promotion. Candidate only under AGENTS.md.
+
+## Lean verification and nilpotence input
+
+`Yamamura.Research.SquareExponentAggregateCut` compiled and kernel-replayed clean (endpoint telescoping and commuting differences). Additionally `Yamamura.Research.EndpointNilpotenceInput` kernel-checks the cyclic nilpotence inputs: block endpoint telescoping and full-period vanishing when `a^m = 1` (both the aggregate sum and the period endpoint difference collapse to zero). Registered as graph node `endpoint-nilpotence-input`. Finite rectangular sum extension and actual norm bridge instantiation remain unformalized.

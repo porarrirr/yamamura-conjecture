@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "reciprocal-denominator-input": {
+      "title": "reciprocal denominator layer input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ReciprocalDenominatorInput",
+      "declaration": "Yamamura.Research.ReciprocalDenominatorInput.one_sub_mul_geom_of_pow_eq_zero",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

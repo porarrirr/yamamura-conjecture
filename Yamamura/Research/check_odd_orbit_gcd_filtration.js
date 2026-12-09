@@ -38,6 +38,54 @@ let b=filtration(BigInt(n),p,true);if(b){if(b.v%2n!==v%2n)throw Error(`odd n=${n
 }
 let big=[];for(const [s,p] of [[1336715n,11n],[22127681535n,11n],[252397257085n,61n],[10131n,11n],[10065n,11n]]){let a=filtration(s*s,p);if(!a)throw Error("unexpected deep example");if(a.v%2n!==1n&&a.sign!==p-1n)throw Error("not witness");big.push({s:String(s),p:String(p),v:String(a.v),sign:String(a.sign),layers:a.layers})}
 let deep=[];for(const [s,p] of [[87n,13n],[115n,11n],[205n,11n],[225n,11n],[325n,11n]]){let n=s*s,a=filtration(n,p);if(!a||a.layers.length<2||n%p===0n)throw Error("deep control");let e=0,q=1n;while(q*p<=n){q*=p;e++}let m=n/q,M=p**BigInt(a.layers.length+1),v=0n,roots=0;for(let x=2n;x<p;x++){let h=0n;for(let i=1n;i<=m;i++)h=mod(h+scalarPow(x,i,p)*inv(i,p),p);if(h||scalarPow(x,n,p)!==1n)continue;roots++;let t=scalarPow(x,p**BigInt(a.layers.length),M),w=q,z=1n;for(let j=1n;j<=n;j++){z=mod(z*t,M);let b=j,d=0;while(b%p===0n){b/=p;d++}w=mod(w+p**BigInt(e-d)*inv(b,M)*z,M)}if(!w)throw Error("direct precision");while(w%p===0n){v++;w/=p}}if(roots!==a.layers[0]||v!==a.v)throw Error("independent deep split control");deep.push({s:String(s),p:String(p),v:String(a.v),sign:String(a.sign),layers:a.layers})}
-return {counts,big,deep};
+
+// Wild double filtration, direct Horner in two variables for small controls.
+// Coefficients in T are polynomials modulo a tame monic lift.
+function wildLayer(n,p,l){
+ let q=1n,e=0,r=n;while(q*p<=n){q*=p;e++}while(r%p===0n)r/=p;
+ let m=n/q,K=[0n];for(let j=1n;j<=m;j++)K.push(mod(m*inv(j,p),p));
+ let g=gcd(K,sub(pow([0n,1n],r,K,p),[1n],p),p);
+ let E=Number((p-1n)*p**BigInt(l-1)),J=Array(E+1).fill(0n),z0=p**BigInt(l-1);
+ for(let k=0n;k<p;k++){let d=k*z0,b=1n;for(let i=0n;i<=d;i++){J[Number(i)]+=b;b=b*(d-i)/(i+1n)}}
+ if(J[E]!==1n)throw Error("wild monic");let V=0n,exits=[];
+ for(let v=0;g.length>1;v++){
+  if(v>20)throw Error("wild depth limit");
+  let M=p**BigInt(v+1),t=teich(g,r,p,v+1),w=Array.from({length:E},()=>[]);
+  function timesRoot(w){
+   let u=Array.from({length:E+1},()=>[]);
+   for(let i=0;i<E;i++){let a=mm(w[i],t,g,M);u[i]=add(u[i],a,M);u[i+1]=add(u[i+1],a,M)}
+   let top=u[E];for(let i=0;i<E;i++)u[i]=sub(u[i],scale(top,J[i],M),M);return u.slice(0,E)
+  }
+  for(let j=n;j>=1n;j--){let b=j,d=0;while(b%p===0n){b/=p;d++}
+   w[0]=add(w[0],[mod(p**BigInt(e-d)*inv(b,M),M)],M);w=timesRoot(w)}
+  w[0]=add(w[0],[mod(q,M)],M);
+  let pv=p**BigInt(v),next=g;
+  for(let i=0;i<E;i++){
+   if(w[i].some(c=>c%pv))throw Error("wild layer divisibility");
+   let W=red(w[i].map(c=>c/pv),p),g2=gcd(next,W,p),k=next.length-g2.length;
+   if(k){let weight=BigInt(E*v+i);V+=weight*BigInt(k);exits.push({v,i,k,weight:String(weight)})}next=g2
+  }g=next
+ }
+ return {V,exits}
+}
+// Independent exact norm for pure wild order p^l; work in Z[X]/Phi_(p^l).
+function exactPureWild(n,p,l){
+ let d=Number(p**BigInt(l-1)),E=Number((p-1n)*BigInt(d)),phi=Array(E+1).fill(0n);
+ for(let j=0;j<=E;j+=d)phi[j]=1n;
+ let L=1n;for(let j=1n;j<=n;j++)L=L*j/igcd(L,j);
+ function shift(w){let u=[0n,...w],top=u.pop();for(let j=0;j<E;j++)u[j]-=top*phi[j];return u}
+ let w=Array(E).fill(0n);for(let j=n;j>=1n;j--){w[0]+=L/j;w=shift(w)}w[0]+=L;
+ let A=Array.from({length:E},()=>Array(E).fill(0n));for(let j=0;j<E;j++){for(let i=0;i<E;i++)A[i][j]=w[i];w=shift(w)}
+ let z=bareiss(A),v=0n;if(!z)throw Error("wild zero");while(z%p===0n){z/=p;v++}return {v,unit:mod(z,p)}
+}
+let wild=[];for(const [n,p,a] of [[225n,3n,2],[5625n,3n,2]]){ // 75² has a=2, r=625
+ for(let l=1;l<=a;l++){let w=wildLayer(n,p,l),o=exactPureWild(n,p,l);
+ // At p=3, the sole possible nonzero singular root of H_m is 1;
+ // hence every other tame fibre is a unit, and the pure wild norm is the full valuation.
+ if(w.V!==o.v||o.unit!==1n)throw Error("wild norm comparison");
+ wild.push({n:String(n),p:String(p),l,v:String(w.V),exits:w.exits,oracleUnit:String(o.unit)})
+ }}
+
+return {counts,big,deep,wild};
 }
 console.log(JSON.stringify(replay(),null,2));

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "moving-side-modulus-input": {
+      "title": "moving side modulus band two input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.MovingSideModulusBandTwo",
+      "declaration": "Yamamura.Research.MovingSideModulusBandTwo.order_certificate_2131",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

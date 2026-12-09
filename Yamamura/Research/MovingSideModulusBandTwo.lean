@@ -4,6 +4,8 @@ set_option maxRecDepth 10000
 
 namespace Yamamura.Research.MovingSideModulusBandTwo
 
+public section
+
 /-- Fuel-bounded binary modular exponentiation for exact modular certificates. -/
 def modPowAux (x k m : Nat) : Nat → Nat
   | 0 => 1 % m
@@ -43,5 +45,7 @@ theorem frozen_projection_control :
 theorem replay_dimensions :
     12522 + 4893 + 147627 + 1 = 165043 := by
   rfl
+
+end
 
 end Yamamura.Research.MovingSideModulusBandTwo

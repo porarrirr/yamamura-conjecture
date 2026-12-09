@@ -4,6 +4,8 @@ set_option maxRecDepth 10000
 
 namespace Yamamura.Research.ElevenSeventhSingular
 
+public section
+
 /-- Fuel-bounded binary modular exponentiation for exact modular certificates. -/
 def modPowAux (x k m : Nat) : Nat → Nat
   | 0 => 1 % m
@@ -86,5 +88,7 @@ cubic contribution `3` is odd. -/
 theorem large_split_depth_parity :
     (22 + 3) % 2 = 1 := by
   rfl
+
+end
 
 end Yamamura.Research.ElevenSeventhSingular

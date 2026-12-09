@@ -93,3 +93,9 @@ Local Python 3.13.5 / SymPy arithmetic controls PASS: six actual norm pairs thro
     python3 scripts/verify.py
 
 No Target, Result, proof graph, active route, STATUS, workflows or verifier edits; no formal or linked status promotion.
+
+## 6. Concurrent review through #325 (narrowed novelty)
+
+The initial scope preceded #310–#325. #311 proves a stronger depth-seven relative norm congruence for q>=7, and #322 independently proves the relative congruence mod q^6 for q>=5; credit both. #318 independently gives the lower mod-q^4 normalization, the upper mod-q^4 formula and an orbit-weighted excess-square charge (including deeper nonzero charges when the first Fermat quotient vanishes). The q^5 coherence here is therefore an independent low-depth check, not a priority claim. #325 gives a substantially stronger finite-local CRT/Linnik barrier, including exact prescribed small valuations and arbitrary finite precision; the model in section 4 is only an independent simpler special case. #310/#312 prove stronger spectral barriers to closing #283 by absolute-zero-sum test-function optimization; credit these and do not claim that the GRH gap can be removed by such optimization. #312 also gives six-band collision immunity and #315 studies depth filtration at composite square degrees. Other concurrent PRs address ramified transfer, composite-square block signs or nonsquare-degree analytic/formalization tasks.
+
+The distinct proposed contribution is the above-degree joint prime-size/residue-degree count and the consequent conditional pointwise (P)/(BT) cuts, plus the explicit mod-q^3 additive upper lift logarithm and its depth-wise common-odd-versus-upper-even valuation disjunction as an interface complementary to #318's orbit-weighted excess. No claim of novelty for the overlapping higher coherence or model. Neither the stronger relative congruences nor these scale cuts rule out the high split-prime alternative or both kernels being 1.

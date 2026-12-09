@@ -60,3 +60,7 @@ First formal goal: norm of a sum of ideals in a Dedekind domain and Galois prime
     lake env lean Yamamura/Research/PrimeSquareRealRelativeMatching.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.PrimeSquareRealRelativeMatching` now compiles under Lean 4.36 and is kernel-checked: the matching lcm divisibility core `lcm a b ∣ gcd u v` and its list-fold generalization `foldr lcm 1 ∣ gcd u v` (the `M ∣ gcd(U,V)` input). Registered as graph node `real-relative-matching-input`. Ideal sum valuation, Galois prime transitivity, the max-matching valuation formula, and pencil content extraction remain unformalized.

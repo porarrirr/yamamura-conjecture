@@ -24,7 +24,7 @@ def test_algebra():
     for _ in range(250):
         t, k, m = rng.randrange(2, 6), rng.randrange(1, 5), rng.randrange(1, 7)
         rows = [rng.randrange(1 << t) for _ in range(m)]
-        rows = [x ^ (x.bit_count() % 2) for x in rows]
+        rows = [x ^ (bin(x).count("1") % 2) for x in rows]
         chars = [rng.randrange(1 << k) for _ in range(m)]
         b = [0] * k
         for row, c in zip(rows, chars):

@@ -1,6 +1,6 @@
 # Synchronized real/complex collision ideals for actual harmonic norms
 
-Refs #1 (target/exploration; scope comment 7548357449), #231/#234/#235/#253–#256/#283/#284/#289–#291/#300/#302/#306/#315/#319/#320/#323/#338/#340–#342/#348; latest #353 reviewed. Primary role: mathematical research. This is a strict refinement of #341, not a full proof. No graph/Target/Result/route/verifier edits.
+Refs #1 (target/exploration; scope comment 7548357449), #231/#234/#235/#253–#256/#283/#284/#289–#291/#300/#302/#306/#315/#319/#320/#323/#338/#340–#342/#348; concurrent #354–#357 reviewed after initial submission. Credit #356 for the independently derived aligned ideal gcd in the prime-square case, and #357 for the reciprocal-projective index. The distinct contribution here is the trace/constant-term ideal identity, arbitrary composite-conductor cut, exact composite controls and the aligned triple ideal below. Primary role: mathematical research. This is a strict refinement of #341, not a full proof. No graph/Target/Result/route/verifier edits.
 
 ## Actual pairwise index
 
@@ -34,6 +34,19 @@ In particular an edge between odd-valuation columns must occur in the synchroniz
 If the total product is square and a prime-to-n row has odd sum in S, it also has odd sum in H; at least one cross edge has positive j_p. Equivalently an odd row sum on a connected component of the synchronized graph forces the full row sum odd provided all other components have even sum, or if the component is the only component containing any odd entries. In general an odd component alone does NOT exclude cancellation between distinct components at the same prime: two odd components would be possible in an arbitrary overapproximation, but not here, since all positive-valuation columns form a clique by the bound. Hence at most one component contains any positive-valuation columns. This proves the component certificate without assuming independent ranks, inherited witnesses, or neutral-factor nonexistence.
 
 Under global squareness, the prime-to-n common odd kernel of a cut divides the product of the synchronized indices over its cross pairs. It is strictly more selective than the #341 gcd bound; no uniform small-height estimate or guarantee of an odd component is obtained.
+
+## Aligned projective refinement (concurrent #356/#357)
+
+Credit #356 for independently aligning the real and complex cubic ideals for prime-square n, and #357 for the reciprocal-projective cubic determinant on composite conductors. Work away from n, so all cubic denominators are units. In the same real pair, write Q1=a*h-c*b and Q2=a*c-h*b, the two oriented projective determinants. Their product H is orientation-invariant up to sign and satisfies
+    H = B_y T_x^2 - B_x T_y^2
+      = B_x E(T_x+T_y) - D T_x^2.
+Hence the exact triple ideal is
+    (D,C,H)=(D,B_x E^2,B_x E(T_x+T_y)).
+For p odd its exponent equals
+    min(v(D), U+v(E)+min(v(E),v(T_x))),
+because (E,T_x+T_y)=(E,2T_x). This is at least min(U,V) by the following direct bound: with individual valuations alpha,beta,gamma,delta, v(H)>=min(alpha+delta,gamma+beta)+min(alpha+gamma,beta+delta)>=min(alpha+beta,gamma+delta). The final inequality follows by expanding the minimum of the four sums. Consequently replacing j by the sum of triple ideal exponents preserves every cut bound. At p=2 use T_x+T_y in the inner minimum without simplification.
+
+The triple is not a stricter mod-p support filter than the aligned double: D=C=0 implies H=0 by the identities (either B_x=0 or E=0). It can nevertheless be strictly stronger in higher precision. For any prime p>=5, take the synthetic integer tuple a=1,b=2,c=1+p,h=2-2p. Then D=2p²,E=p,T_x=3,B_x=2. The double exponent is 2 but the triple exponent is 1; the true common valuation is 0. This is an algebraic control, not an actual harmonic example. If E is divisible by p and T_x is a unit, the triple exponent is min(v(D),U+v(E)), improving the earlier possible error of 2v(E) to v(E). There is no uniform proof that these synchronized trace collisions cannot carry sufficient common mass for the actual harmonic polynomial.
 
 ## Exact controls
 

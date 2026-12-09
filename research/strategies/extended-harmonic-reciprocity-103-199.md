@@ -1,6 +1,6 @@
 # Extend the harmonic-tree reciprocity criterion to nine additional primes
 
-Primary role: mathematical research. Refs #1 (target/exploration), #54, #117, #121, #125. This independently executable extension uses the whole-wild-fiber argument of #125; it does not claim novelty for that argument. No dependency on an unmerged Lean import; no graph or target modifications.
+Primary role: mathematical research; orbit valuation parity arithmetic is Lean verified, while wild-fiber valuation integrality is not. Refs #1 (target/exploration), #54, #117, #121, #125. This independently executable extension uses the whole-wild-fiber argument of #125; it does not claim novelty for that argument. No dependency on an unmerged Lean import; no graph or target modifications.
 
 ## Exact candidate claims
 

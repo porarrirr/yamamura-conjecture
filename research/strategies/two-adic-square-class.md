@@ -1,6 +1,6 @@
 # A dyadic square-class formula for odd degrees
 
-Refs #1, complementary to #2. Role: mathematical research. Status: prose proof candidate, independently checked on finite cases, not formalized. Base main 00c744462ecc6345bdaab4d24841d3acf07b9029.
+Refs #1, complementary to #2. Role: mathematical research. Status: the abstract mod-8 principal-minor determinant expansion, cyclic-shift trace/diagonal/sign facts, sparse cyclic zero-diagonal expansion, and finite ZMod 8 residue exclusions are now formalized; the geometric-quotient trace formula, exact coefficient truncation, and resultant connection remain proof candidates. Base main 00c744462ecc6345bdaab4d24841d3acf07b9029.
 
 Let n >= 9 be odd, Q=2^e <= n < 2Q, and G_n=1+X+...+X^(n-1). Define A=Q F_n in Z_(2)[X], R=Res(G_n,A). The claim is
 
@@ -29,7 +29,7 @@ For square matrices U=M_b and V=M_c, determinant expansion by principal minors g
 
     det(1+2U+4V) = 1 + 2 tr(U) + 4 (tr(V)+e_2(U)) (mod 8),
 
-where e_2 is the sum of principal two-by-two minors, and 2e_2(U)=tr(U)^2-tr(U^2). Compute the latter identity exactly before reduction modulo 8; no division by 2 modulo 8 is needed.
+where e_2 is the sum of principal two-by-two minors, and 2e_2(U)=tr(U)^2-tr(U^2). Compute the latter identity exactly before reduction modulo 8; no division by 2 modulo 8 is needed. The Lean 4.36 module `Yamamura.Research.Mod8DeterminantExpansion` kernel-checks this principal-minor expansion in `ZMod 8` through `det_one_add_two_smul_add_four_smul_zmod8`; `Yamamura.Research.CyclicShift` verifies cyclic-shift trace/diagonal/sign facts, although not yet the rank `n-1` geometric-quotient trace formula.
 
 If I=0, tr U=-1 and tr U^2=-1, so e_2(U)=1. If I=1, U=M_{-Q/2}+3M_{Q/2}; tr U=-4 and tr U^2=-10+6(n-1), so e_2(U)=16-3n, odd. In both cases e_2(U)=1 mod 2. Thus R = 1+2tr U+4(1-h) mod 8, yielding respectively 3,7,1,5. This proves the formula.
 
@@ -48,4 +48,4 @@ The companion failure note proves that no fixed finite prime set, even allowing 
 
 ## Handoff
 
-First Lean goal: formalize the trace of the multiplication operator by x^j on the monic geometric polynomial quotient, or prove it via its explicit matrix on Fin (n-1). Then formalize the mod 8 determinant truncation and rational square obstruction; the Galois implication still needs the literature containment theorem formalized. Lean 4.36.0 and the repository standard harness were not run: no lean/lake/elan installed and git clone unavailable (DNS failure). Run lake exe cache get, python3 -m unittest discover -s tests, python3 scripts/verify.py on a Lean-equipped checkout. No changes to Target, Result, graph or selected route.
+The mod-8 principal-minor determinant expansion, cyclic-shift foundations, and ZMod 8 residue exclusions have been formalized and verified locally. The first remaining Lean goal is the trace of the multiplication operator by x^j on the monic geometric polynomial quotient, or equivalently its explicit matrix on Fin (n-1). Then formalize the exact coefficient truncation and connect the resultant; the Galois implication still needs the literature containment theorem formalized. Repository test and verifier results are recorded in the PR. No changes to Target, Result, or selected route.

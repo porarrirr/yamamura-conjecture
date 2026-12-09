@@ -1,6 +1,6 @@
 # Obstruction to fixed finite sets of local square tests
 
-Refs #1 and #2; companion to ../strategies/two-adic-square-class.md. Prose proof candidate, not Lean verified. The claim concerns a proof strategy, not a counterexample to Yamamura's conjecture.
+Refs #1 and #2; companion to ../strategies/two-adic-square-class.md. Prose proof candidate; the abstract mod-8 determinant/cyclic-shift foundations are Lean verified, but this obstruction argument is not. The claim concerns a proof strategy, not a counterexample to Yamamura's conjecture.
 
 **Claim.** For every finite set S of rational primes, there are infinitely many odd square degrees n>1 for which disc(F_n) is a nonzero square in Q_p for every p in S. In particular no fixed finite set of primes, even including 2, gives a nonsquare witness for every degree. This is stronger than failure of a fixed set of modular tests.
 

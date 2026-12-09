@@ -56,7 +56,7 @@ Inversion-stable Frobenius orbits cannot contain singular roots at these primes.
 
 ## Handoff
 
-Lean/lake/elan unavailable locally; git ls-remote failed with DNS resolution error. Lean/cache/project tests/verifier NOT RUN. Python exact replay passed as above; committed copy not rerun from a fresh checkout. First formal goal: prove that monic Euclidean gcd computations with unit pivots reduce to the field gcd modulo every prime dividing the modulus and preserve candidate roots under descent. Then formalize prime-support splitting, the finite logarithm identity, quotient-lift evaluation, and resultant certificate. Next:
+Lean/lake/elan unavailable locally; git ls-remote failed with DNS resolution error. Lean/cache/project tests/verifier NOT RUN. Python exact replay passed as above; committed copy not rerun from a fresh checkout. Kernel-checked Euclidean remainder root preservation is in `Yamamura.Research.UnitPivotGcdDescent`. First remaining formal goal: prove that these monic Euclidean gcd computations reduce to the field gcd modulo every prime dividing the modulus. Then formalize prime-support splitting, the finite logarithm identity, quotient-lift evaluation, and resultant certificate. Next:
 
     python3 Yamamura/Research/check_near_degree_reciprocal.py --max-gap 18
     lake exe cache get

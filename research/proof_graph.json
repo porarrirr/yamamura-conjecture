@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "near-degree-unit-pivot-remainder-root": {
+      "title": "near-degree unit-pivot remainder root preservation",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.UnitPivotGcdDescent",
+      "declaration": "Yamamura.Research.UnitPivotGcdDescent.remainder_root_of_common_root",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

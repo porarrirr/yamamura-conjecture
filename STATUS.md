@@ -16,7 +16,11 @@
 
 ## 経路外の成果・候補
 
-記録なし。
+| 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
+| --- | --- | --- | --- |
+| third-band再帰状態mod8 (`third-band-state-mod8`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ThirdBandRecurrence.state_mod8` | — |
+| third-band u_n mod8 (`third-band-u-mod8`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ThirdBandRecurrence.u_mod8` | `third-band-state-mod8` (参照確認済み) |
+| third-band numerator mod8残余 (`third-band-resultant-residue-mod8`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ThirdBandRecurrence.third_mod8_of_numerator` | `third-band-u-mod8` (参照確認済み) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

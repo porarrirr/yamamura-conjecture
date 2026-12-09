@@ -8,6 +8,24 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "prime-power-root-count-bound": {
+      "title": "interpolation分子の根数上界",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimePowerSupport",
+      "declaration": "Yamamura.Research.PrimePowerSupport.degree_bound_of_distinct_roots",
+      "depends_on": [],
+      "linked": []
+    },
+    "prime-power-large-extension-comparison": {
+      "title": "大きな相対拡大の次数比較",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimePowerSupport",
+      "declaration": "Yamamura.Research.PrimePowerSupport.large_extension_obstruction",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

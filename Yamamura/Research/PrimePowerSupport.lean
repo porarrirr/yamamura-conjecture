@@ -1,11 +1,14 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 namespace Yamamura.Research.PrimePowerSupport
 
 open Polynomial
 
-/-- Candidate: finite root-count step of the rational numerator argument.
-    Not yet compiled against the pinned Mathlib. -/
+/-- Kernel-checked finite root-count step of the rational numerator argument. -/
 theorem degree_bound_of_distinct_roots {K : Type*} [Field K]
     (P : K[X]) (hP : P ≠ 0) (s : Finset K)
     (hs : ∀ x ∈ s, P.eval x = 0) : s.card ≤ P.natDegree := by
@@ -16,8 +19,7 @@ theorem degree_bound_of_distinct_roots {K : Type*} [Field K]
   exact (Finset.card_le_card hsub).trans
     ((Multiset.toFinset_card_le _).trans (Polynomial.card_roots' _))
 
-/-- Candidate: the degree obstruction contradicts the large relative
-    extension degree. -/
+/-- Kernel-checked degree comparison used by the large relative extension obstruction. -/
 theorem large_extension_obstruction (D h : ℕ) (hD : 0 < D)
     (hh : 2 ≤ h) (hdegree : D - 1 ≤ h - 2) :
     D * D < D * h := by

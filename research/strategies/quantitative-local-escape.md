@@ -1,6 +1,6 @@
 # Quantitative obstruction to small local witnesses
 
-Refs #1, #2, #5, #14. Primary role: refutation research (exploration). This strengthens the fixed-set obstruction by an adaptive modulus and an effective bound on the degree; it does not refute the target. No route, graph or target changes. All mathematics below is a prose candidate, not Lean-verified.
+Refs #1, #2, #5, #14. Primary role: refutation research (exploration). This strengthens the fixed-set obstruction by an adaptive modulus and an effective bound on the degree; it does not refute the target. No route, graph or target changes. The mod-8 cyclic determinant facts are Lean verified; the resultant/factor-degree criterion and averaging argument remain prose candidates.
 
 ## Statement
 
@@ -23,7 +23,12 @@ At 2 we need only the third dyadic quarter. Let Q=2^k>=8, 3Q/2<=n<7Q/4, n odd. I
 QF_n(T)=T^Q(I+2U+4V),
 U=T^(-Q/2)+3T^(Q/2),
 V=T^(-3Q/4)+T^(-Q/4)+T^(Q/4).
-This follows by retaining exactly those denominators with 2-adic valuation >=k-2. T has determinant 1. All the nonidentity shifts have trace zero. The sum of the order-2 principal minors of U is -3n: the individual shifts have no 2-cycles since Q<n, and the two opposite shifts give n unordered pairs, each contributing -3. Column expansion mod 8 now gives det(I+2U+4V)=1-12n=5. The evaluation at 1 is 1+2+6+3*4=5 mod 8. By multiplicativity for X^n-1=(X-1)G_n, Res(G_n,QF_n)=1 mod 8. This is a unit square in Q_2. In particular the rational resultant is nonzero. For odd n all roots of G_n pair by complex conjugation, so its nonzero resultant with a real polynomial is positive. Thus D_n>0 for odd square n.
+This follows by retaining exactly those denominators with 2-adic valuation >=k-2. T has determinant 1. All the nonidentity shifts have trace zero. The sum of the order-2 principal minors of U is -3n: the individual shifts have no 2-cycles since Q<n, and the two opposite shifts give n unordered pairs, each contributing -3. Column expansion mod 8 now gives det(I+2U+4V)=1-12n=5.
+The underlying principal-minor expansion, zero trace/zero diagonal facts for
+nonidentity cyclic shifts, and sparse cyclic quadratic coefficient formula are
+kernel-checked in `Yamamura.Research.Mod8DeterminantExpansion` and
+`Yamamura.Research.CyclicShift`; their exact application to the multiplication
+operator in the quotient ring remains unformalized. The evaluation at 1 is 1+2+6+3*4=5 mod 8. By multiplicativity for X^n-1=(X-1)G_n, Res(G_n,QF_n)=1 mod 8. This is a unit square in Q_2. In particular the rational resultant is nonzero. For odd n all roots of G_n pair by complex conjugation, so its nonzero resultant with a real polynomial is positive. Thus D_n>0 for odd square n.
 
 ## 2. Adaptive modulus and averaging
 
@@ -49,4 +54,4 @@ Run `python3 Yamamura/Research/check_adaptive_modulus.py` (Python 3.13.5, SymPy 
 23158417848340195027560560059551998664901016841570035910371670355751371628635201.
 It is NOT a counterexample: p=59, m=28, residue 43 is a nonresidue. The dyadic check here uses the proof in section 1, not an enormous determinant. Runtime 5.84 s, peak RSS 130864 KB. This experiment verifies instances, not the general averaging argument.
 
-Lean/lake/elan absent; cache, unit tests and verify.py NOT RUN. No formal declaration claimed. First formal obligations: resultant reduction from q F_n to H_m^q and the factor-degree criterion with multiplicities; then cyclic determinant mod 8; analytic interval averaging and Chebyshev bound separate. Next commands in Lean v4.36.0 checkout: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py. The first positive mathematical obligation remains an n-dependent witness upper bound or a global nonsquare argument, particularly for square degrees. This obstruction rules out a quantitatively wider family of proposed small-prime bounds, not all degree-dependent methods.
+Lean/lake/elan absent; cache, unit tests and verify.py NOT RUN. No formal declaration claimed. First formal obligations: resultant reduction from q F_n to H_m^q and the factor-degree criterion with multiplicities; then the application of the now-formalized cyclic determinant mod 8; analytic interval averaging and Chebyshev bound separate. Next commands in Lean v4.36.0 checkout: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py. The first positive mathematical obligation remains an n-dependent witness upper bound or a global nonsquare argument, particularly for square degrees. This obstruction rules out a quantitatively wider family of proposed small-prime bounds, not all degree-dependent methods.

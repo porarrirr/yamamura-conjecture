@@ -102,3 +102,7 @@ Lean, Mathlib cache, project tests and verifier NOT RUN.
 First formalization: coefficient prefix congruence and the
 quotient-mod-K lemma. Remaining: enforce a useful prefix
 and residue at some prime for each prescribed hard degree.
+
+## Lean verification status
+
+`Yamamura.Research.FiniteDigitTransport` compiles under Lean 4.36 and is kernel-checked: prefix transport `I^(k+1) ⊆ I^k` controlling all shallower digits, nonsingular quotient retention `s·a − s·b → s·(a−b)`, depth factor transport, and exact template dimensions — the stated first formal prefix/quotient goals. Registered as graph node `finite-digit-transport-input`. Pointwise prime selection and the geometric-sum period modulo `K²` remain unformalized.

@@ -139,7 +139,7 @@ def check_linear():
         def T(x, outside=False):
             y=0
             for a,b in zip(masks,signs):
-                if (x&a).bit_count()%2 and (not outside or b not in H):
+                if bin(x&a).count("1")%2 and (not outside or b not in H):
                     y^=b
             return y
         W={T(x) for x in range(1<<r)}
@@ -160,7 +160,7 @@ def check_linear():
         if d:
             for a,b in zip(masks,signs):
                 if b not in H:
-                    count=sum((x&a).bit_count()%2 for x in V)
+                    count=sum(bin(x&a).count("1")%2 for x in V)
                     assert count in (0,1<<(d-1))
         # For band-one-zero W, restriction loses at most dim beta(H).
         bm=(1<<rng.randrange(t+1))-1

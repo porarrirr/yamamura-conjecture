@@ -2,9 +2,11 @@ module
 
 public import Mathlib.Tactic
 
+@[expose] public section
+
 namespace Yamamura.Research
 
-/-- Candidate for the elementary character-sum identity. The hyperbola
+/-- Kernel-checked difference-of-squares parametrization used in character counting. The hyperbola
     x²-y²=k has one point for each nonzero value of x-y. -/
 noncomputable def nearHalfDifferenceOfSquaresEquiv
     {K : Type*} [Field K] (k : K) (hk : k ≠ 0) (h2 : (2 : K) ≠ 0) :
@@ -42,5 +44,11 @@ noncomputable def nearHalfDifferenceOfSquaresEquiv
     apply Subtype.ext
     change (a.val + k / a.val) / 2 - (k / a.val - a.val) / 2 = a.val
     field_simp [a.property, h2]; ring
+
+/-- The hyperbola parametrization exists as a kernel-checked equivalence. -/
+public theorem exists_differenceOfSquaresEquiv
+    {K : Type*} [Field K] (k : K) (hk : k ≠ 0) (h2 : (2 : K) ≠ 0) :
+    Nonempty ({xy : K × K // xy.1 ^ 2 - xy.2 ^ 2 = k} ≃ {a : K // a ≠ 0}) :=
+  ⟨nearHalfDifferenceOfSquaresEquiv k hk h2⟩
 
 end Yamamura.Research

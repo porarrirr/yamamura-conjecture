@@ -1,6 +1,6 @@
 # Full private-prime rank for every fixed integer power
 
-Refs #1 (target/exploration), #141, #150, #156, concurrent #161, #2/#49/#63/#108. Primary role: mathematical research. Candidate, not a target proof. The squarefree h=2 trick was independently submitted in #161 while this task ran; credit that overlap. The new delta is the h>=2 generalization, removal of the #150/#156 dependencies (only the gap lemma of #141 is needed), and a common rational-slope transfer including odd h.
+Refs #1 (target/exploration), #141, #150, #156, concurrent #161, #2/#49/#63/#108. Primary role: mathematical research. Candidate, not a target proof. Candidate; the seed constant mod-8 nonsquare obstruction is Lean verified, while cyclotomic Mobius products are not. The squarefree h=2 trick was independently submitted in #161 while this task ran; credit that overlap. The new delta is the h>=2 generalization, removal of the #150/#156 dependencies (only the gap lemma of #141 is needed), and a common rational-slope transfer including odd h.
 
 ## 1. Exact claim
 

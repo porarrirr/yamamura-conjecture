@@ -32,4 +32,17 @@ theorem two_block_min_le {ι : Type*} (s : Finset ι) (a b : ι → ℤ) :
   · rw [min_eq_right hr]
     omega
 
+
+/-- Exact hard compression dimensions. -/
+theorem hard_compression_dimensions :
+    3579 ^ 2 = 12809241 ∧
+    3 * 2 ^ 22 ≤ 12809241 ∧ 12809241 < 7 * 2 ^ 21 ∧
+    0 < 4 := by
+  exact ⟨rfl, by decide, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    10000 + 160000 + 3 = 170003 := by
+  rfl
+
 end Yamamura.Research.GlobalSmithCutEnergy

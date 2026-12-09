@@ -2,6 +2,9 @@ import math
 import random
 import sympy as S
 
+def bit_count_compat(x):
+    return bin(x).count("1")
+
 
 def bareiss(m):
     a = [row[:] for row in m]
@@ -93,12 +96,12 @@ for _ in range(2000):
         C |= {w^v for w in C}
     k=len(C).bit_length()-1
     if k:
-        d=min(v.bit_count() for v in C if v)
+        d=min(bit_count_compat(v) for v in C if v)
         assert griesmer(k,d)<=length
     keep=rng.randrange(1<<length)
     C0={v for v in C if v&~keep==0}
     k0=len(C0).bit_length()-1
-    assert k0>=k-(length-keep.bit_count())
+    assert k0>=k-(length-bit_count_compat(keep))
 assert griesmer(3,5)==10 and math.ceil(7*5/4)==9
 
 R=actual_norms(49)

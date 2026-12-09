@@ -49,3 +49,7 @@ Replay:
     lake env lean Yamamura/Research/PrimeRowCliqueCharacterSumset.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.PrimeRowCliqueCharacterSumset` now compiles under Lean 4.36 and is kernel-checked: the Minkowski sumset membership necessity `sum_mem_reach` (any feasible row choice belongs to the reach set) and the hard n=1798281 capacity bounds (at most two divisible). Registered as graph node `prime-row-clique-input`. The actual norm character and capacity support bridges remain unformalized.

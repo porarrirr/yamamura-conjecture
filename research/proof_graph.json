@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "prime-row-clique-input": {
+      "title": "prime row clique sumset input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimeRowCliqueCharacterSumset",
+      "declaration": "Yamamura.Research.PrimeRowCliqueCharacterSumset.sum_mem_reach",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

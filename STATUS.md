@@ -16,7 +16,12 @@
 
 ## 経路外の成果・候補
 
-記録なし。
+| 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
+| --- | --- | --- | --- |
+| 幾何多項式のFrobenius分解 (`geometric-factorization`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.geomPoly_factorization` | — |
+| 有限体での幾何resultant圧縮 (`finite-field-resultant-compression`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.geomPoly_resultant_frobenius` | `geometric-factorization` (参照確認済み) |
+| 奇数p進付値の非平方判定 (`odd-padic-valuation-nonsquare`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.not_isSquare_rat_of_odd_padicValRat` | — |
+| 残余非平方による有理非平方判定 (`residue-nonsquare-obstruction`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.not_isSquare_intCast_of_image_notSquare` | — |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "top-band-reciprocal-input": {
+      "title": "top band reciprocal input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TopBandReciprocal",
+      "declaration": "Yamamura.Research.TopBandReciprocal.top_coefficients_are_negated_reversals",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

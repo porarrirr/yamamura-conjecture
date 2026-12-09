@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "p71-two-root-depth-input": {
+      "title": "p71 two-root depth input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.P71TwoRootDepth",
+      "declaration": "Yamamura.Research.P71TwoRootDepth.thirdDigit29",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

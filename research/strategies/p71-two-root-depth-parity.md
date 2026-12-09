@@ -45,3 +45,7 @@ First formal goal: compile the finite digit harmonic-sum candidate; then formali
     lake env lean Yamamura/Research/P71TwoRootDepth.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.P71TwoRootDepth` now compiles under Lean 4.36 and is kernel-checked: the exact 71-adic digit certificates — root orders (order 5 of 5, order 35 of 29), digit5 has no zero cell, digit29 vanishes exactly at t=38, and the depth-two digit vanishes exactly at u=64. Registered as graph node `p71-two-root-depth-input`. The harmonic-prefix and unramified norm bridges remain unformalized.

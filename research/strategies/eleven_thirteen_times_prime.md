@@ -1,6 +1,6 @@
 # Complete two more prime-cofactor families: 11q and 13q
 
-Role: mathematical research; target / exploration (#1). Related #90 (9q), #2 (leading bands). No graph or selected-route change. Lean verification: NOT RUN.
+Role: mathematical research; target / exploration (#1). Related #90 (9q), #2 (leading bands). No graph or selected-route change. Lean verification: normalized valuation parity is now kernel-checked; the resultant reduction itself is not formalized.
 
 ## Claim
 
@@ -60,4 +60,4 @@ The checker establishes p prime, p not dividing n, P<=n<pP, floor(n/P)=b, and Eu
 
 ## Verification and handoff
 
-Run `python3 Yamamura/Research/check_eleven_thirteen_times_prime.py` (standard library, Python >=3.9, exact integers, no factorization library needed). An independent SymPy resultant computation agrees with the exact R values; ECM was used for discovery only. The exact standalone replay passed in the local Python environment. Standard Lean and repository harness were not run (Lean/lake unavailable). First unresolved formal goal: for q>m, n=m q^a, the reduction of the normalized resultant is the displayed R_m/Y_m product; then formalize the two band lemmas and Lucas certificates. Next commands: `lake exe cache get`; `python3 -m unittest discover -s tests`; `python3 scripts/verify.py`. The proof graph remains at candidate/exploration. The pointwise all-degree nonsquare obligation, especially arbitrary odd squares and unbounded cofactors, is not resolved.
+Run `python3 Yamamura/Research/check_eleven_thirteen_times_prime.py` (standard library, Python >=3.9, exact integers, no factorization library needed). An independent SymPy resultant computation agrees with the exact R values; ECM was used for discovery only. The exact standalone replay passed in the local Python environment. Standard Lean and repository harness were not run (Lean/lake unavailable). The oddness of the displayed normalized valuation is kernel-checked in `Yamamura.Research.PrimeCofactorValuation`. First unresolved formal goal: for q>m, n=m q^a, the reduction of the normalized resultant is the displayed R_m/Y_m product; then formalize the two band lemmas and Lucas certificates. Next commands: `lake exe cache get`; `python3 -m unittest discover -s tests`; `python3 scripts/verify.py`. The proof graph remains at candidate/exploration. The pointwise all-degree nonsquare obligation, especially arbitrary odd squares and unbounded cofactors, is not resolved.

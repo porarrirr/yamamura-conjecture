@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "power-subfamily-power-fiber-bound": {
+      "title": "power-subfamily power fiber bound",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PowerFiberBound",
+      "declaration": "Yamamura.Research.PowerFiberBound.power_fiber_card_le",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

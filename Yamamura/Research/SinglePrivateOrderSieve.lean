@@ -2,8 +2,10 @@ module
 
 public import Mathlib
 
+@[expose] public section
+
 /-! Candidate finite-field reindexing identities for the square-multiplier
-moment argument. This module has not been compiled; it does not assert the
+moment argument. This module does not assert the
 Weil, prime-distribution, or large-sieve steps. -/
 
 namespace Yamamura.Research.SinglePrivateOrderSieve

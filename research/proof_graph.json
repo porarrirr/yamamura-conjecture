@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "single-private-order-square-multiplier-reindex": {
+      "title": "single private-order square multiplier reindexing",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SinglePrivateOrderSieve",
+      "declaration": "Yamamura.Research.SinglePrivateOrderSieve.sum_square_mul",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -14,7 +14,7 @@ theorem degree_bound_of_distinct_roots {K : Type*} [Field K]
     intro x hx
     exact Multiset.mem_toFinset.mpr ((Polynomial.mem_roots hP).mpr (hs x hx))
   exact (Finset.card_le_card hsub).trans
-    ((Multiset.toFinset_card_le _).trans (Polynomial.card_roots _))
+    ((Multiset.toFinset_card_le _).trans (Polynomial.card_roots' _))
 
 /-- Candidate: the degree obstruction contradicts the large relative
     extension degree. -/

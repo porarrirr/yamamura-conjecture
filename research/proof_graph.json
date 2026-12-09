@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "small-kernel-first-band-unique-multiple": {
+      "title": "small-kernel first-band unique multiple",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PowerBandMultiples",
+      "declaration": "Yamamura.filter_dvd_Icc_eq_singleton",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -68,7 +68,7 @@ of Q, these conditions force the order modulo ell to contain the
 full r-power of Q−1 for each r, so Q−1 divides ell−1 and ell=Q.
 
 Standalone Node, Lean, cache, standard unit tests and repository
-verifier not run. First formal obligation: coefficientwise first-band
+verifier not run. The unique-positive-multiple arithmetic underlying coefficientwise first-band reduction is kernel-checked in `Yamamura.Research.PowerBandMultiples`. First remaining formal obligation: coefficientwise first-band
 reduction with a p-integral coefficient model; then use #54's
 discriminant identity, the monic resultant and closed modular checks.
 Next: lake exe cache get; python3 -m unittest discover -s tests;

@@ -1,8 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Arithmetic sublemmas for the rational-slope second-band candidate.
 The resultant and density arguments are not formalized by this file.
-Verification status: not run. -/
+Kernel-checked arithmetic components. -/
 
 namespace Yamamura.Research.RationalSlopeSquareclasses
 

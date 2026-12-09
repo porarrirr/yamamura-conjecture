@@ -8,6 +8,24 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "rational-slope-square-shift-congruence": {
+      "title": "rational-slope平方shift合同",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RationalSlopeSquareclasses",
+      "declaration": "Yamamura.Research.RationalSlopeSquareclasses.square_shift_congruence",
+      "depends_on": [],
+      "linked": []
+    },
+    "rational-slope-mod8-obstruction": {
+      "title": "mod8 3x²≠1障害",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RationalSlopeSquareclasses",
+      "declaration": "Yamamura.Research.RationalSlopeSquareclasses.mod8_obstruction",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

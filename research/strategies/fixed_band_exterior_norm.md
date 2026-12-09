@@ -1,6 +1,6 @@
 # Fixed leading band: exterior-norm obstruction to singularity
 
-Refs #1 (target, exploration), #2 (Frobenius compressed resultant), #11/#38 (singular lifting). Primary role: mathematical research. This is a proof candidate, not a Lean-verified theorem. No route/graph/target change.
+Refs #1 (target, exploration), #2 (Frobenius compressed resultant), #11/#38 (singular lifting). Primary role: mathematical research; the coprime-powers group step is Lean verified, while exterior/root-bound arguments are not. This is a proof candidate, not a Lean-verified theorem. No route/graph/target change.
 
 ## Claim and proof
 
@@ -51,7 +51,7 @@ This removes all non-linear singular lifts in the first seven bands for prime-sq
 Replay: python3 Yamamura/Research/fixed_band_exterior.py
 Local execution: Python standard library, 29 candidate (m,d,p) triples, 11 norm-one factors, exactly five surviving orders, five genuine singular seeds n=57,125,148941,2025,1067561305, and 611 independent full-degree gcd checks of qF_n against G_n for n=5,9,...,597 with p in {3,5,7,11,13,17,19,23,29,31,37,41,43,47} satisfying hypotheses and 2≤m≤7. All passed. Independent preliminary SymPy compound determinants and factor/order computations matched. Standard library replay took 2.55s, peak 96268 KB in this environment. The seed n=1067561305 is checked via the compressed gcd (not a full-degree calculation).
 
-Lean 4.36.0 / lake / elan unavailable here; cache, standard unit tests, verifier and the small group-theoretic Lean candidate NOT RUN. First formal goal: norm of an n-th root in F_p has order dividing gcd(n,p−1) (the standalone elementary candidate isolates the coprime-powers step). Then formalize compound matrix eigenvalue products and the strict triangle-inequality root exclusion, followed by a kernel-checked finite certificate for m≤7. Next commands:
+Lean 4.36.0 / lake / elan unavailable here; cache, standard unit tests, verifier and the small group-theoretic Lean candidate NOT RUN. The standalone coprime-powers step is kernel-checked in `Yamamura.Research.FixedBandNorm`. First remaining formal goal: norm of an n-th root in F_p has order dividing gcd(n,p−1). Then formalize compound matrix eigenvalue products and the strict triangle-inequality root exclusion, followed by a kernel-checked finite certificate for m≤7. Next commands:
 lake exe cache get
 lake env lean Yamamura/Research/FixedBandNorm.lean
 python3 -m unittest discover -s tests

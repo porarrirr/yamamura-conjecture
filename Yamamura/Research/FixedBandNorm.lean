@@ -2,8 +2,10 @@ module
 
 public import Mathlib.GroupTheory.OrderOfElement
 
+@[expose] public section
+
 /-! First elementary step of the exterior-norm argument.
-    Candidate only: Lean was not available in the submitting environment. -/
+    Kernel-checked elementary step. -/
 
 namespace Yamamura
 

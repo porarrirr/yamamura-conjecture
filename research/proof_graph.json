@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "periodic-band-two-cover-input": {
+      "title": "periodic band two hard cover input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PeriodicBandTwoHardCover",
+      "declaration": "Yamamura.Research.PeriodicBandTwoHardCover.endpoint_hard_scales",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

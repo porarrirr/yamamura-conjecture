@@ -2,10 +2,12 @@ module
 
 public import Mathlib
 
+@[expose] public section
+
 namespace Yamamura.Research.CubicNormTower
 
-/-- Candidate algebraic identity for the determinant of multiplication
-by a + b*z + c*z² with z³ = y. Not locally Lean checked. -/
+/-- Kernel-checked algebraic identity for the determinant of multiplication
+by a + b*z + c*z² with z³ = y. -/
 public theorem cubic_det {R : Type*} [CommRing R] (a b c y : R) :
     a * (a*a - b*c*y) - c*y * (b*a - c*c*y) +
       b*y * (b*b - a*c) =

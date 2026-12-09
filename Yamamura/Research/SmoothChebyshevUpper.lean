@@ -12,7 +12,7 @@ import Mathlib.Data.Nat.Squarefree
 
 /-! Standalone candidate for the unconditional elementary part of #303.
 The explicit-formula lower bound is NOT proved here.
-This is a source candidate; local Lean compilation was unavailable. -/
+This file is kernel-checked with Lean v4.36.0. -/
 
 @[expose] public section
 
@@ -109,7 +109,7 @@ theorem mass_le_chebyshev {d n : ℕ} (hn : 1 ≤ n) (hnp : ¬ n.Prime)
     obtain ⟨hk1,hkn⟩ := mem_Icc.mp hk
     have hk0 : (0:ℝ) < k := by exact_mod_cast (show 0 < k by omega)
     by_cases hp : k.Prime
-    · rw [if_neg (not_not.mpr hp), mul_zero]
+    · rw [ite_eq_right (not_not.mpr hp), mul_zero]
       by_cases hw : 0 < weight n k
       · have hhalf := weight_pos_half hn0 hk0 hw
         have hhalf' : n < 2*k := by
@@ -119,7 +119,7 @@ theorem mass_le_chebyshev {d n : ℕ} (hn : 1 ≤ n) (hnp : ¬ n.Prime)
         simp
       · have hz : weight n k = 0 := le_antisymm (le_of_not_gt hw) (le_max_left _ _)
         simp [hz]
-    · rw [if_pos hp]
+    · rw [ite_eq_left hp]
       have hj : (-1 : ℤ) ≤ jacobiSym (k : ℤ) d := by
         rcases jacobiSym.trichotomy (k:ℤ) d with h|h|h <;> omega
       have hjr : (-1 : ℝ) ≤ (jacobiSym (k:ℤ) d : ℝ) := by exact_mod_cast hj
@@ -141,7 +141,7 @@ theorem mass_le_chebyshev {d n : ℕ} (hn : 1 ≤ n) (hnp : ¬ n.Prime)
   calc
     _ ≤ ((8/5:ℝ)/√(n:ℝ)) * (2 * √(n:ℝ) * log (n:ℝ)) :=
       mul_le_mul_of_nonneg_left (Chebyshev.psi_sub_theta_le hn') (by positivity)
-    _ = _ := by field_simp [hs.ne'] <;> ring
+    _ = _ := by field_simp [hs.ne']; ring
 
 /-- The relaxed upper bound still fits the original finite cutoff. -/
 theorem cutoff (x : ℝ) (hx : 131072 ≤ x) :

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "matched-index-input": {
+      "title": "matched real complex index input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimeSquareMatchedIndex",
+      "declaration": "Yamamura.Research.PrimeSquareMatchedIndex.four_difference_identity",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

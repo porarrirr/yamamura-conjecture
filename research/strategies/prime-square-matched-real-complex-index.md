@@ -103,3 +103,7 @@ instead of min(v(D0),v(B1)+2v(e)) for the double-matched index. Thus the third g
 Synthetic local control (not actual harmonic values): x=1,u=2,y=6,v=42 at p=5. Then v(D0)=3, v(B1)=0, v(e)=1, v(E)=2, v(P)=1. So the double-matched exponent 2 drops to 1, while the lower bound on actual common valuations is zero. The new exact algebra and min inequality are added to the checker. The strict actual mod-p controls of section 4 remain valid for T'_q, but no actual strict depth-drop example is claimed.
 
 This is the post-concurrent-review delta relative to #356/#357/#358. The unresolved actual mass, D=1, and universal height bounds are unchanged. The standalone Lean candidate adds the polynomial identity and the elementary projective min bound; compilation now passes locally with the whole-project verification recorded above.
+
+## Lean verification status
+
+`Yamamura.Research.PrimeSquareMatchedIndex` now compiles under Lean 4.36 and is kernel-checked: the elementary matched-index algebra including the resultant identity forcing equal unordered conjugate-value pairs for any remaining nonzero matched collision, and the triple-matched depth refinement candidates. Registered as graph node `matched-index-input`. Cubic integrality, ideal valuation/norm enumeration, and the full lower bound `v_p(T_q) ≥ min(f⁺ v_p(U), f⁺ v_p(V))` remain unformalized.

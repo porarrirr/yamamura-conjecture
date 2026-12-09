@@ -1,6 +1,6 @@
 # A 23-adic odd-orbit certificate in bands 7, 13, 17 and 19
 
-Refs #1 (target/exploration), #2, #21, #38, #86. Primary role: mathematical research. No change to Target, graph or active route. All claims are mathematical candidates, not Lean-certified.
+Refs #1 (target/exploration), #2, #21, #38, #86. Primary role: mathematical research; the band-19 finite digit table is Lean verified, while p-adic orbit reduction is not. No change to Target, graph or active route. All claims are mathematical candidates, not Lean-certified.
 
 ## Statement
 

@@ -2,7 +2,9 @@ module
 
 public import Mathlib
 
-/-! Candidate finite arithmetic certificates for the band-19 odd orbit.
+@[expose] public section
+
+/-! Kernel-checked finite arithmetic certificates for the band-19 odd orbit.
 The p-adic connection is not yet formalized. -/
 
 namespace Yamamura.Research.TwentyThreeAdic

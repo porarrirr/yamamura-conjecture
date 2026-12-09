@@ -8,6 +8,28 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "twenty-three-band19-table": {
+      "title": "band 19二桁有限表",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TwentyThreeAdic",
+      "declaration": "Yamamura.Research.TwentyThreeAdic.band19_table",
+      "depends_on": [],
+      "linked": []
+    },
+    "twenty-three-band19-nonzero": {
+      "title": "band 19二桁非零",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TwentyThreeAdic",
+      "declaration": "Yamamura.Research.TwentyThreeAdic.band19_table_nonzero",
+      "depends_on": [
+        "twenty-three-band19-table"
+      ],
+      "linked": [
+        "twenty-three-band19-table"
+      ]
     }
   }
 }

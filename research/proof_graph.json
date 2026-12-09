@@ -8,6 +8,28 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "odd-square-m2-band-resultant": {
+      "title": "奇平方次数のband m=2 resultant congruence",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.OddSquareBandM2",
+      "declaration": "Yamamura.Research.OddSquareBandM2.band_m2_resultant_mod_p_candidate",
+      "depends_on": [
+        "odd-square-m2-second-band-resultant"
+      ],
+      "linked": [
+        "odd-square-m2-second-band-resultant"
+      ]
+    },
+    "odd-square-m2-second-band-resultant": {
+      "title": "second-band二次多項式のresultant評価",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.OddSquareBandM2",
+      "declaration": "Yamamura.Research.OddSquareBandM2.secondBand_resultant",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

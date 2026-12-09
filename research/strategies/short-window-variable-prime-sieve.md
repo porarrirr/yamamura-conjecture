@@ -1,6 +1,6 @@
 # Short-window variable-prime sieve for polynomial degrees
 
-Status: mathematical research candidate, target node, exploration. Refs #1, #2, #48, #49, #50, #52. Distinct from global natural/logarithmic density: the estimate is uniform in moving polynomially short intervals. No GRH or quantitative Chebotarev in growing extensions is assumed.
+Status: mathematical research candidate; the finite-field second-band resultant ingredient is Lean verified, while coefficient reduction and sieve are not. Refs #1, #2, #48, #49, #50, #52. Distinct from global natural/logarithmic density: the estimate is uniform in moving polynomially short intervals. No GRH or quantitative Chebotarev in growing extensions is assumed.
 
 ## Claim
 
@@ -17,7 +17,7 @@ The second statement is an absolute upper bound, not a relative density assertio
 
 ## 1. The local criterion (from #2/#49, independently tested)
 
-Write G_n=1+X+...+X^(n-1). For p>=5, e>=1, 2p^e<=n<3p^e and p not dividing n, reduction of A_n=p^e F_n modulo p is X^(p^e)+(1/2)X^(2p^e). Since G_n is monic, the multiplication determinant reduces modulo p. Its roots are the nonidentity n-th roots and Frobenius permutes them. For odd n,
+Write G_n=1+X+...+X^(n-1). For p>=5, e>=1, 2p^e<=n<3p^e and p not dividing n, reduction of A_n=p^e F_n modulo p is X^(p^e)+(1/2)X^(2p^e). Since G_n is monic, the multiplication determinant reduces modulo p. Its roots are the nonidentity n-th roots and Frobenius permutes them. For odd n, the exact finite-field resultant against the displayed two-term polynomial is kernel-checked in `Yamamura.Research.OddSquareBandM2`; coefficient reduction of `A_n` to that polynomial is not.
 
     Res(G_n,A_n) = (2^n+1)/(3*2^(n-1)) mod p.
 
@@ -84,6 +84,6 @@ All t in the window have the band hypothesis. In ordinary counting, each residue
 
 Finite checks: Python 3.13.5, SymPy 1.14.0. Replay python3 Yamamura/Research/short_window_sieve.py. 410 moment tables over 230990 coset elements, including 16 nonvacuous moment bounds; 76 direct modular resultants (32 negative discriminant characters), 499 period translations, 3 exact window-count checks. Elapsed 5.53 s, peak RSS 128916 KiB. These checks do not certify analytic theorems or the final target.
 
-Lean, Lake, Elan unavailable; git checkout failed due DNS, so cache, repository unit tests and scripts/verify.py were not run. No Lean declaration is claimed. First formal obligation: the unramified second-band monic resultant identity (shared with #49); then formalize the finite CRT / moment-to-two-sign counting argument separately. Next commands on a Lean-enabled checkout: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py.
+Lean, Lake, Elan unavailable; git checkout failed due DNS, so cache, repository unit tests and scripts/verify.py were not run. The exact two-term resultant declaration is now formalized. First remaining formal obligation: coefficient/monic reduction connecting it to `A_n`; then formalize the finite CRT / moment-to-two-sign counting argument separately. Next commands on a Lean-enabled checkout: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py.
 
 This does not prove that the exception set is empty. In particular the lower bound H>=T^delta is essential for the period-counting step, and the fixed-parameter prime selection supplies no control at H=1. It does not establish #49's claimed quantitative GRH bound. The remaining obstacle is a pointwise witness or an independent global nonsquareness argument. Target, Result, route, proof graph unchanged.

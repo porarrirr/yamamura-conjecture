@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "upper-band-order-input": {
+      "title": "upper band order rows input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.UpperBandOrderInput",
+      "declaration": "Yamamura.Research.UpperBandOrderInput.zmod11_order_rows",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

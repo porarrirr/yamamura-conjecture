@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "fourth-band-quadratic-multiplication-norm": {
+      "title": "fourth-band quadratic multiplication norm",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.QuadraticMultiplicationNorm",
+      "declaration": "Yamamura.Research.QuadraticMultiplicationNorm.det_quadraticMulMatrix",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

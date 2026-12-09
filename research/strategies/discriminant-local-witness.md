@@ -45,10 +45,14 @@ witnesses have p≤n. 705 independently computed determinants at
 2≤n≤48 and odd p<55 matched the reduced resultant, including singular
 controls. Output includes (n,p,a,unit) for each degree. This finite
 result gives corresponding instances using the published alternating-group
-containment, not a Lean proof. Node as a separate process, Lean 4.36,
-and the standard repo harness were not run.
+containment, not a Lean proof of the conjecture. The Lean 4.36 module
+`Yamamura.Research.DiscriminantLocalWitness` now kernel-checks the
+characteristic-`p` geometric factorization, the compressed
+Frobenius-resultant identity, the odd-valuation nonsquare obstruction, and
+the residue nonsquare obstruction for integer-valued tests.
 
-Next: formalize the displayed Frobenius-resultant identity and the local
-unit criterion; identify families of n for which a uniformly bounded
-set of primes suffices, or prove a precise obstruction to such a bound.
-A finite search alone supplies no such bound.
+Next: connect the `p`-integral resultant and discriminant formula to these
+finite-field identities, package the full local unit criterion for the
+actual rational polynomials, and identify families of n for which a
+uniformly bounded set of primes suffices, or prove a precise obstruction to
+such a bound. A finite search alone supplies no such bound.

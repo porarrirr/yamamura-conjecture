@@ -1,6 +1,6 @@
 # Four additional complete prime-cofactor families by oriented harmonic certificates
 
-Primary role: mathematical research; #1, graph node target (exploration). Extends #125, with the even-orbit insight in #113/#116/#118/#121. No graph, target or selected-route change. Candidate proof, not Lean-verified. The script is independently runnable from main and does not import unmerged PRs.
+Primary role: mathematical research; orbit valuation parity arithmetic is Lean verified, while wild-fiber valuation integrality is not; #1, graph node target (exploration). Extends #125, with the even-orbit insight in #113/#116/#118/#121. No graph, target or selected-route change. Candidate proof, not Lean-verified. The script is independently runnable from main and does not import unmerged PRs.
 
 ## Claim
 

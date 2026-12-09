@@ -87,7 +87,7 @@ Exact hosted V8 replay of the elementary finite-field and CRT steps: four (p,r,Q
 
     node Yamamura/Research/check_stretched_exponential_square_sieve.js
 
-Standalone Node, repository tests, Lean/Lake/cache/verifier NOT RUN; local lean/lake/elan not installed. First unresolved formal goal: weighted square-residue moment sum_v (# {t:t^2=v})^2=2r-1 for odd prime r, then the fiber inequality and conditional CRT factorization; Weil, BV, interval BT, effective Chebotarev are further analytic formalization prerequisites. Check exact theorem hypotheses and uniform error bounds independently before any promotion. Next commands in a pinned Lean 4.36.0 checkout:
+Standalone Node, repository tests, Lean/Lake/cache/verifier NOT RUN; local lean/lake/elan not installed. The generalized CRT compatibility/uniqueness input is kernel-checked in `Yamamura.Research.ZModCRT`. First remaining formal goal: weighted square-residue moment sum_v (# {t:t^2=v})^2=2r-1 for odd prime r, then the fiber inequality and conditional CRT factorization; Weil, BV, interval BT, effective Chebotarev are further analytic formalization prerequisites. Check exact theorem hypotheses and uniform error bounds independently before any promotion. Next commands in a pinned Lean 4.36.0 checkout:
 
     lake exe cache get
     python3 -m unittest discover -s tests

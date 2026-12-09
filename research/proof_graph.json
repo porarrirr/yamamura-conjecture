@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "stretched-square-sieve-generalized-crt": {
+      "title": "stretched square sieve generalized CRT",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ZModCRT",
+      "declaration": "Yamamura.nat_generalized_crt",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

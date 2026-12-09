@@ -54,9 +54,9 @@ Consequently arbitrary groups of primes whose *product of full prime powers* lie
 At p=2731, r=13, g=2, e=3, both n=(3*75679)^2=51545799369 and n=(3*75703)^2=51578497881 are strict hard-quarter degrees (k=35), in Band 2. Both second factors are prime and neither 3 nor the second factor belongs to the 2-Sylow subgroup modulo 13. Ordered actual tame column bits (i,j)=(0,1),(0,2),(1,0),(1,1),(1,2),(2,0),(2,1),(2,2) for d=3^i ell^j are respectively
 
     11111110
-    10111011
+    10111101
 
-The first has odd total, the second even total. In the second case the lower 3-primary block is negative, but the complement is negative too. Thus persistence of a lower block at this fixed n and p does not imply persistence of the full discriminant witness; the cancellation is in an actual character row, not an abstract auxiliary-prime model. The examples rely on the established modular actual-norm bridge, not computation of the huge integral resultants. This is not a counterexample to the conjecture or a claim about other witness primes.
+The first has odd total, the second even total. In the second case the pure ell-primary block is negative, but the complement is negative too. Thus persistence of a lower block at this fixed n and p does not imply persistence of the full discriminant witness; the cancellation is in an actual character row, not an abstract auxiliary-prime model. The examples rely on the established modular actual-norm bridge, not computation of the huge integral resultants. This is not a counterexample to the conjecture or a claim about other witness primes.
 
 The exact full sum remains f(log_g N), independent of the partition, by telescoping. Hence a regrouping cannot turn an even total character into an odd one at the same p. The remaining mathematical obligation is to show for every prescribed hard-quarter composite square an eligible p (or another actual local witness, possibly singular or outside Band 2) with nonzero total; the new spectral theorem classifies cancellation but does not establish this existence. No general induction on the number of primes follows solely from these identities. No proof graph promotion.
 

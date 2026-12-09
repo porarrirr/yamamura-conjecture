@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "large-order-quadratic-pair-input": {
+      "title": "large order quadratic pair sieve input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.LargeOrderQuadraticPairSieve",
+      "declaration": "Yamamura.Research.LargeOrderQuadraticPairSieve.reflection_control_arithmetic",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -93,3 +93,6 @@ Remaining mathematical goal: bound the actual G_q (or prove it is 1) uniformly, 
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
 
+## Lean coset content input
+
+`Yamamura.Research.CosetContentInput` kernel-checks the coset-content inputs: common divisors pass to gcd and gcd divides each argument, base divisibility raising to powers `a∣b → a^n∣b^n` (the `C^h ∣ R^h` content-power input, in `ℕ` and general commutative monoids), and rotation invariance of periodic range sums (the cyclic convolution input). Registered as graph node `coset-content-input`. Integral-basis content extraction, ideal-norm valuation exactness `v_p(C) = ⌊v_p(R)/h⌋`, and the full cyclic convolution identity remain unformalized.

@@ -27,4 +27,16 @@ theorem four_min_lower (a ai b bi : ℕ) :
       min_comm (b+bi) ai] at h₁
   exact le_trans h₁ (Nat.add_le_add h₂ h₃)
 
+
+/-- Exact hard dimensions of the surviving actual collision control. -/
+theorem collision_hard_dimensions :
+    3579 ^ 2 = 12809241 ∧
+    3 * 2 ^ 22 ≤ 12809241 ∧ 12809241 < 7 * 2 ^ 21 := by
+  exact ⟨rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    10 + 1 + 4096 + 8576 = 12683 := by
+  rfl
+
 end Yamamura.Research.CoupledCriticalIndex

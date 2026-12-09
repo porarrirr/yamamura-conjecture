@@ -121,7 +121,7 @@ satisfies
 
     product_{p|D} p^ord_q(p) divides I.
 
-This is a simultaneous intersection, not a union. For the nontrivial-residue-degree part D_ns, #340 independently gives D_ns|G_q, where G_q is the product of gcds of lower/upper odd-subgroup contents. For the split part D_sp, every p|D_sp is 1 mod q^2. Thus D_sp divides the squarefree part of I supported on this residue class, and D_ns divides rad(gcd(I,G_q)). More strongly the orbit-weighted divisor above divides I. These conditions hold for every q>=5, not only hard-quarter q.
+This is a simultaneous intersection, not a union. For the nontrivial-residue-degree part D_ns, #340 independently gives D_ns|G_q, where G_q is the product of gcds of lower/upper odd-subgroup contents. For the split part D_sp, every p|D_sp is 1 mod q^2. Thus D_sp divides the radical of I restricted to this residue class, and D_ns divides rad(gcd(I,G_q)). More strongly the orbit-weighted divisor above divides I. These conditions hold for every q>=5, not only hard-quarter q.
 
 Under the additional RH/Dirichlet GRH and D>1 assumptions of #301, the log mass of common odd support above q^2 is at least c_1 q-O(q^(2/3) tau(q-1) log q)-O(1), c_1=0.292162488880... . The same mass is bounded above by log I (or by log of its explicitly eligible support, incorporating G_q). A bound on that eligible mass strictly below the #301 lower bound would contradict D>1. No such uniform height bound is proved here; #310/#312's spectral barrier is unchanged.
 

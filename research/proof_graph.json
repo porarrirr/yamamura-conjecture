@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "compound-depth-energy-input": {
+      "title": "compound depth energy input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CompoundDepthEnergy",
+      "declaration": "Yamamura.Research.CompoundDepthEnergy.cross_quadratic_resultant",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

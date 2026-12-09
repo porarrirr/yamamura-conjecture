@@ -1,7 +1,7 @@
 # Ramified harmonic-tower square-class transfer
 
 Refs #1 (target, exploration), #10, #14, #15, #21. Primary role:
-mathematical research. Prose proof candidate, not Lean-checked.
+mathematical research. Prose proof candidate; finite-field complete-block inverse cancellation is Lean verified, while ramified transfer is not.
 This extends #10 beyond p>d and its valuation-one assumption, and #15's
 harmonic-cluster lemma beyond the assumption that every nonidentity
 unramified root is a unit. In particular it handles simultaneous singular
@@ -57,7 +57,7 @@ j=lp+r with 0<=l<d, 1<=r<p. Then
 
 If omega!=1, bar(omega)^q!=1 because the reduction of d-th roots
 is injective and raising to q permutes them. The second factor vanishes.
-If omega=1, the first factor is sum r^(-1)=0 in F_p (p odd).
+If omega=1, the first factor is sum r^(-1)=0 in F_p (p odd). This inverse cancellation is kernel-checked in `Yamamura.Research.HarmonicFiniteField`; the residue-block decomposition is not.
 Thus v_p(S(z))>0, without incorrectly asserting an integral lower
 bound in a ramified field. We have the strict estimate
 

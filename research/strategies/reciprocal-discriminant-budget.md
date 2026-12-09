@@ -210,3 +210,7 @@ half-degree trace discriminant at the eligible marked primes,
 and separately exclude the off-diagonal signed content of #478.
 The norm being square on all finite chosen local tests is not
 a contradiction, and no universal prime witness is claimed.
+
+## Lean verification status
+
+`Yamamura.Research.ReciprocalDiscriminantBudget` compiles under Lean 4.36 and is kernel-checked: root transport denominator clearing `(x+x⁻¹−y−y⁻¹)xy = (x−y)(xy−1)` — the reciprocal diagonal pair identity, unequal-depth budget `a+b+4min = 6min + (max−min)`, and balanced leading-term cubic cancellation. Registered as graph node `reciprocal-discriminant-budget-input`. p-adic cluster and discriminant proofs remain unformalized.

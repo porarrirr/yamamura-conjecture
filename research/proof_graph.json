@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "dyadic-secondband-coefficient-reduction": {
+      "title": "dyadic second-band係数還元",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SecondBandCoefficients",
+      "declaration": "Yamamura.secondBandIntegral_map",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

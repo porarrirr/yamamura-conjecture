@@ -97,4 +97,122 @@ function replay() {
   }
   return {normalized,synthetic,testedNonsquares:[5,9,13,17,21,25,29,33,37,41,45,49],digits:Object.fromEntries(Object.entries(values).map(([k,v])=>[k,v.length]))};
 }
-console.log(JSON.stringify(replay()));
+
+// Polynomials over F_p, low coefficient first.
+const mod=(x,p)=>((x%p)+p)%p;
+function inv(a,p) {
+  let b=p,c=1n,d=0n;
+  while(b) {const q=a/b; [a,b]=[b,a%b]; [c,d]=[d,c-q*d];}
+  if(a!==1n) throw Error("nonunit");
+  return mod(c,p);
+}
+function trim(a){while(a.length&&a.at(-1)===0n)a.pop();return a;}
+function gcdMod(a,b,p) {
+  a=trim(a.map(x=>mod(x,p))); b=trim(b.map(x=>mod(x,p)));
+  while(b.length) {
+    const k=inv(b.at(-1),p);
+    while(a.length>=b.length) {
+      const d=a.length-b.length, c=mod(a.at(-1)*k,p);
+      for(let i=0;i<b.length;i++)a[i+d]=mod(a[i+d]-c*b[i],p);
+      trim(a);
+    }
+    [a,b]=[b,a];
+  }
+  if(!a.length)return a;
+  const k=inv(a.at(-1),p);
+  return a.map(x=>mod(k*x,p));
+}
+function evalMod(a,x,p) {
+  let y=0n;
+  for(let i=a.length-1;i>=0;i--) y=mod(y*x+a[i],p);
+  return y;
+}
+function prime(n){for(let k=2;k*k<=n;k++)if(n%k===0)return false;return n>=2;}
+
+function multMatrix(f,g) {
+  const d=f.length-1;
+  const cols=[];
+  function reduce(h) {
+    for(let k=h.length-1;k>=d;k--) {
+      const t=h[k];
+      for(let j=0;j<d;j++)h[k-d+j]-=t*f[j];
+    }
+    h.length=Math.min(d,h.length);
+    while(h.length<d)h.push(0n);
+    return h;
+  }
+  for(let i=0,v=reduce(g.slice());i<d;i++,v=reduce([0n,...v]))cols.push(v);
+  return cols[0].map((_,j)=>cols.map(v=>v[j]));
+}
+function certificate(n,p,S,R) {
+  if(BigInt(n)%p===0n)return null;
+  const d=gcdMod(S,R,p).length-1;
+  if(d<=0||d%2===0)return null;
+  const p2=p*p,A=multMatrix(S,R).map(row=>row.map(v=>mod(v,p2)));
+  const N=A.length;
+  let k=0;
+  for(;k<N;k++) {
+    let u=-1,v=-1;
+    for(let i=k;i<N&&u<0;i++)for(let j=k;j<N;j++)if(A[i][j]%p!==0n){u=i;v=j;break;}
+    if(u<0)break;
+    [A[k],A[u]]=[A[u],A[k]];
+    for(const row of A)[row[k],row[v]]=[row[v],row[k]];
+    const q=inv(A[k][k],p2);
+    for(let i=k+1;i<N;i++) {
+      const c=mod(A[i][k]*q,p2);
+      for(let j=k+1;j<N;j++)A[i][j]=mod(A[i][j]-c*A[k][j],p2);
+      A[i][k]=0n;
+    }
+  }
+  if(N-k!==d)throw Error("gcd and nullity disagree");
+  const B=A.slice(k).map(row=>row.slice(k).map(v=>{
+    if(v%p!==0n)throw Error("nondivisible block");
+    return v/p;
+  }));
+  const residue=mod(det(B),p);
+  return residue===0n?null:{p:Number(p),valuation:d,scaledResidualDet:Number(residue)};
+}
+function searchRank(maxDegree,maxP) {
+  const result=[];
+  for(let n=5;n<=maxDegree;n+=4) {
+    const [S,R]=realPolys(n);
+    let entry=null;
+    for(let p=2;p<=maxP;p++) if(prime(p)) {
+      entry=certificate(n,BigInt(p),S,R);
+      if(entry)break;
+    }
+    if(entry) {
+      let D=original(n,normal(n)), val=0; const p=BigInt(entry.p);
+      if(D===0n)throw Error("unexpected zero resultant at "+n);
+      while(D%p===0n){D/=p;val++;}
+      if(val!==entry.valuation)throw Error("independent valuation mismatch at "+n);
+    }
+    result.push({n,entry});
+  }
+  return result;
+}
+
+function syntheticRankTests() {
+  const n=21,p=43n,p2=p*p,[S]=realPolys(n);
+  const d=S.slice(1).map((a,i)=>BigInt(i+1)*a), roots=[];
+  for(let r=0n;r<p;r++) if(evalMod(S,r,p)===0n) {
+    roots.push(mod(r-p*(evalMod(S,r,p2)/p)*inv(evalMod(d,r,p),p),p2));
+  }
+  if(roots.length!==10)throw Error("expected ten distinct roots");
+  let R=[1n];
+  for(const r of roots.slice(0,3)) {
+    const a=[0n];addScaled(a,R,-r);addScaled(a,R,1n,1);R=a;
+  }
+  const bad=R.slice();
+  if(certificate(n,p,S,bad)!==null)throw Error("accepted a singular scaled block");
+  R[0]+=p;
+  const good=certificate(n,p,S,R),N=resMonic(S,R);
+  if(good?.valuation!==3||N%(p**3n)!==0n||N%(p**4n)===0n)throw Error("rank-three test failed");
+  return {positive:good,singularScaledBlockRejected:true};
+}
+
+if(process.argv.includes("--valuation")) {
+  console.log(JSON.stringify({synthetic:syntheticRankTests(),cases:searchRank(81,10000)}));
+} else {
+  console.log(JSON.stringify(replay()));
+}

@@ -208,3 +208,7 @@ See the exact artifact and PR body for the signed column outcomes.
 The general remaining obligation is still a pointwise prime
 selection or an independent global obstruction to square
 discriminants. No new verified finite frontier is claimed.
+
+## Lean verification status
+
+`Yamamura.Research.SplitAngularCarry` compiles under Lean 4.36 and is kernel-checked: carry multiplication `(a+pu)(g+pv) = b+p(k+gu+av)+p²uv` — the exact denominator carry core, square-zero digit products and power linearization, inverse carry corrections, and the cubic multiplication determinant `det(a+bX+cX² mod X³−y)` for the nonsplit angular complement. Registered as graph node `split-angular-carry-input`. Finite-field Fourier-free specialization and the full angular bridge remain unformalized.

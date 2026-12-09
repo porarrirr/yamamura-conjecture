@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "split-angular-carry-input": {
+      "title": "split angular carry input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SplitAngularCarry",
+      "declaration": "Yamamura.Research.SplitAngularCarry.carry_product",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

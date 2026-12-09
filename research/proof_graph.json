@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "joint-power-rank-cyclotomic-factor-degree": {
+      "title": "joint-power-rank cyclotomic factor degree",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CyclotomicFactorDegree",
+      "declaration": "Yamamura.natDegree_irreducible_factor_cyclotomic_zmod",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -7,7 +7,7 @@ from flint import ctx, fmpz, fmpz_mod_poly_ctx, fmpz_poly, nmod_poly
 from sympy import factorint, jacobi_symbol, primerange, primitive_root
 
 
-def orbit(poly, d, q, make, h, count):
+def orbit(poly, d, q, make, h, count, project=True, chunk_width=None):
     stride = d // q
     phi = make([int(i % stride == 0) for i in range(d - stride + 1)])
 
@@ -48,6 +48,56 @@ def orbit(poly, d, q, make, h, count):
             C = reduce(C * shift(A, pow(h, 2*t, d)))
         return C
 
+    if project and make is fmpz_poly and count == q and d > q:
+        # Last multiplication in Q[X]/Phi_d(X). For d/q divisible by q,
+        # Phi_d(X)=Phi_(d/q)(X^q). Write Y=X^q and retain only the
+        # coefficient of X^0 in the power basis over Q[Y]/Phi_(d/q).
+        # The full product is the relative norm, hence fixed and
+        # supported entirely in that coefficient. This avoids forming
+        # its dense high-bit expansion in X.
+        assert pow(h,q,d)==1 and h%d!=1
+        t=q//2
+        B=prod(t)
+        if d>=1000:print("last projected norm split",d,"x",q,flush=True)
+        C=shift(B,pow(h,t,d))
+        T=shift(A,pow(h,2*t,d))
+        if d>=6000 and chunk_width is None:
+            chunk_width=512
+        if chunk_width is not None:
+            # The final unprojected narrow multiplication can itself peak
+            # high in FLINT. Stream its convolution into X^d-1 blocks;
+            # use only one short product at a time.
+            width=chunk_width
+            blocks=[(i,make([T[j] for j in range(i,min(i+width,len(T)))]))
+                    for i in range(0,len(T),width)]
+            aa=[fmpz(0)]*d
+            for i in range(0,len(C),width):
+                tail=make([C[j] for j in range(i,min(i+width,len(C)))])
+                for k,short in blocks:
+                    for j,c in enumerate((tail*short).coeffs()):
+                        aa[(i+k+j)%d]+=c
+            del C,T,blocks
+            for j in range(stride):
+                c=aa[d-stride+j]
+                if c:
+                    for i in range(q-1):
+                        aa[i*stride+j]-=c
+            C=make(aa[:d-stride])
+            del aa
+        else:
+            C=reduce(C*T)
+            del T
+        ds=d//q
+        small_phi=make([int(i%(ds//q)==0) for i in range(ds-ds//q+1)])
+        Y=make([0,1])
+        def block(P,r):
+            return make([P[r+i*q] for i in range(ds-ds//q)])
+        result=block(B,0)*block(C,0)%small_phi
+        for r in range(1,q):
+            result=(result+Y*block(B,r)*block(C,q-r))%small_phi
+        a=[0]*(q*len(result))
+        a[::q]=result.coeffs()
+        return make(a)
     return prod(count)
 
 
@@ -166,6 +216,7 @@ def exact(q,e):
     controls = {
         (3, 8): (31009629, 31009630, 62019260),
         (59, 2): (8704581, 8704579, 17409163),
+        (79, 2): (28072321, 28072319, 56144642),
     }
     if (q,e) in controls:
         assert g == 1 and not square
@@ -263,12 +314,18 @@ def below(q,e):
 
 
 if __name__ == "__main__":
-    ctx.threads=4
+    ctx.threads=2
     if len(sys.argv)>1:
         exact(int(sys.argv[1]),int(sys.argv[2]) if len(sys.argv)>2 else 2)
     else:
         for q,e in [(3,8),(7,2),(59,2),(79,2),(83,2),(163,2),(167,2)]:
             print(q,e,dyadic(q,e),flush=True)
+        for q,d in [(3,9),(3,27),(5,25),(7,49)]:
+            pol=fmpz_poly([((37*k+11*k*k+4)%101)-50 for k in range(d)])
+            gen=1+d//q
+            direct=orbit(pol,d,q,fmpz_poly,gen,q,False)
+            assert orbit(pol,d,q,fmpz_poly,gen,q)==direct
+            assert orbit(pol,d,q,fmpz_poly,gen,q,chunk_width=5)==direct
         g, P = exact(7, 2)
         assert g == 1 and P.bit_length() == 3425 and P.isqrt()**2 != P
         cases = [

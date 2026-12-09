@@ -85,3 +85,7 @@ Replay:
     lake exe cache get
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## 6. Concurrent review through #307
+
+#304 independently proves full rank in explicit moving hard-quarter windows, with positive lower relative natural density. Credit that result; full rank on an infinite family alone is not the novelty of this branch. The distinct conclusion here is exact four-way balance at every prime in the #55 pool and the resulting weighted-density-one full rank in every reduced prime progression, uniformly in moving log windows, with arbitrarily many primes of EACH joint sign. #301 gives a more general small-common-support bound and a conditional GRH collision-mass obstruction; the safe-prime cut above is a specialization of its joint-band capacity and is independently also stated in #307. The range q<p<=2q-3 for small odd upper-norm support is the one-sided safe-prime specialization. #305 and #307 derive additional Teichmuller/Fermat quotient constraints; #306 gives finite-difference conductor character cuts for mixed conductors. None proves universal pointwise nonsquareness. No priority claim for overlapping rank-window or safe-prime cut results, and no natural-density-one claim for the present stronger factorwise theorem.

@@ -311,3 +311,7 @@ correlation words, not the class-field bridge. The remaining
 global obligation is to exclude all actual paired rows satisfying
 the joint equations or find an independent odd rational
 valuation. The single-pair case is narrowed, not eliminated.
+
+## Lean verification status
+
+`Yamamura.Research.JointLabelDyadic` compiles under Lean 4.36 and is kernel-checked: the degree-18 repeated faithful-factor identities (`X^6+X^3+1` squared), duplicate-factor product collapse, and the actual conductor-127 dyadic words (gamma word nonzero, ordinary-unit word zero, mixed variants) — the 12-bit recorded filter core. Registered as graph node `joint-label-dyadic-input`. Class-field and actual harmonic links remain written proofs.

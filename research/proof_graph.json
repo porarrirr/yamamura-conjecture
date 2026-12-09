@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "joint-label-dyadic-input": {
+      "title": "joint label dyadic input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.JointLabelDyadic",
+      "declaration": "Yamamura.JointLabelDyadic.faithful_factor_squared",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

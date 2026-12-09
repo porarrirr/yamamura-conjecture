@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "real-quadratic-twist-input": {
+      "title": "real quadratic twist compression input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RealQuadraticTwistCut",
+      "declaration": "Yamamura.Research.RealQuadraticTwistCut.inverse_pair_upper",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

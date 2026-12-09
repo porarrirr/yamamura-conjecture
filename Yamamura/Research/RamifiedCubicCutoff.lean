@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Algebra.CharP.Defs
+public import Mathlib.Algebra.CharP.Reduced
 public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.Data.Nat.Factorial.Cast
 public import Mathlib.Data.Nat.Prime.Factorial
@@ -233,6 +233,83 @@ theorem taylor_cutoff_oddPrime (hp : p.Prime) (h3 : 3 ≤ p) {w : K}
       intro j hj hj'
       omega
     · exact ((by decide : ¬ Nat.Prime 4) hp).elim
+
+/-- The exact index of the first nonconstant Taylor coefficient. -/
+def cutoffIndex (p : ℕ) (w : K) : ℕ := by
+  classical
+  exact if finiteLog p w = 0 then (if w^p = w then 3 else 2) else 1
+
+theorem taylor_cutoff_at_index (hp : p.Prime) (h3 : 3 ≤ p) {w : K}
+    (h0 : w ≠ 0) (h1 : w ≠ 1) :
+    let k := cutoffIndex p w
+    1 ≤ k ∧ k ≤ 3 ∧ k < p-1 ∧
+      (taylor 1 (reciprocalTwo p w)).coeff k ≠ 0 ∧
+      ∀ j : ℕ, 1 ≤ j → j < k → (taylor 1 (reciprocalTwo p w)).coeff j = 0 := by
+  dsimp only
+  obtain ⟨k,hk1,hk3,hkp,hkn,hklow⟩ := taylor_cutoff_oddPrime hp h3 h0 h1
+  have hfirst : (taylor 1 (reciprocalTwo p w)).coeff 1 = finiteLog p w := by
+    rw [taylor_coeff_one,first_derivative]
+  have hsecond := taylor_coeff_eq_zero_iff (q := reciprocalTwo p w) hp (by omega : 2 < p)
+  have hsecond_zero : (taylor 1 (reciprocalTwo p w)).coeff 2 = 0 ↔
+      geomMoment (p-1) w - finiteLog p w = 0 := by
+    rw [hsecond,second_derivative]
+  have he : k = cutoffIndex p w := by
+    by_cases hl : finiteLog p w = 0
+    · have hk1' : k ≠ 1 := by
+        intro hk1'
+        exact hkn (hk1'.symm ▸ hfirst.trans hl)
+      by_cases hw : w^p = w
+      · have h2 : (taylor 1 (reciprocalTwo p w)).coeff 2 = 0 :=
+          hsecond_zero.mpr (by rw [(geomMoment_eq_zero_iff hp.pos h1).2 hw,hl,sub_self])
+        have hk2' : k ≠ 2 := by
+          intro hk2'
+          exact hkn (hk2'.symm ▸ h2)
+        have hk : k = 3 := by omega
+        simp [cutoffIndex,hl,hw,hk]
+      · have h2 : (taylor 1 (reciprocalTwo p w)).coeff 2 ≠ 0 := by
+          intro h
+          have hg := hsecond_zero.mp h
+          rw [hl,sub_zero] at hg
+          exact hw ((geomMoment_eq_zero_iff hp.pos h1).1 hg)
+        have hk2 : k ≤ 2 := by
+          by_contra! hn
+          exact h2 (hklow 2 (by omega) hn)
+        have hk : k = 2 := by omega
+        simp [cutoffIndex,hl,hw,hk]
+    · have hk1' : k ≤ 1 := by
+        by_contra! hn
+        exact hl (hfirst.symm.trans (hklow 1 (by omega) hn))
+      have hk : k = 1 := by omega
+      simp [cutoffIndex,hl,hk]
+  rw [← he]
+  exact ⟨hk1,hk3,hkp,hkn,hklow⟩
+
+theorem cutoffIndex_map (p : ℕ) (σ : K →+* K) (hσ : Function.Injective σ) (w : K) :
+    cutoffIndex p (σ w) = cutoffIndex p w := by
+  have hL : finiteLog p (σ w) = σ (finiteLog p w) := by
+    simp only [finiteLog,map_sum,map_div₀,map_pow,map_natCast]
+  have hz : σ (finiteLog p w) = 0 ↔ finiteLog p w = 0 := by
+    constructor
+    · intro h
+      apply hσ
+      simpa only [map_zero] using h
+    · intro h
+      rw [h,map_zero]
+  have hlog : finiteLog p (σ w) = 0 ↔ finiteLog p w = 0 := by
+    rw [hL]
+    exact hz
+  have hf : (σ w)^p = σ w ↔ w^p=w := by
+    rw [← map_pow,hσ.eq_iff]
+  by_cases hl : finiteLog p w = 0
+  · by_cases hw : w^p = w
+    · simp [cutoffIndex,hl,hlog.mpr hl,hw,hf.mpr hw]
+    · simp [cutoffIndex,hl,hlog.mpr hl,hw,mt hf.mp hw]
+  · simp [cutoffIndex,hl,mt hlog.mp hl]
+
+theorem cutoffIndex_frobenius_pow (hp : p.Prime) (a : ℕ) (w : K) :
+    cutoffIndex p (w^(p^a)) = cutoffIndex p w := by
+  let _ : ExpChar K p := ExpChar.prime hp
+  exact cutoffIndex_map p (iterateFrobenius K p a) (iterateFrobenius_inj K p a) w
 
 scoped instance primeFiftyNine : Fact (Nat.Prime 59) := ⟨by decide⟩
 

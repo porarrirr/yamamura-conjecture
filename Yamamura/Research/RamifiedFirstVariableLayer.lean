@@ -15,7 +15,7 @@ variable {A K E Γ : Type*} [CommRing A] [Field K] [CommRing E]
 
 /-- The polynomial in the ramified factor, before applying the layer's
 external coefficient power. Index i represents the nonzero digit i+1. -/
-def firstLayer (u w : A) (n p d : ℕ) (x : ℕ → ℕ → A) : A[X] :=
+@[expose] def firstLayer (u w : A) (n p d : ℕ) (x : ℕ → ℕ → A) : A[X] :=
   ∑ i ∈ range (p-1), C (∑ a ∈ range (n*p^d), u^a*x i a) *
     (C (w^(i+1))*(X^(i+1)-1))
 
@@ -74,10 +74,12 @@ theorem valuation_first_layer (v : Valuation E Γ) (hp : p.Prime) (h3 : 3 ≤ p)
     (hunit : ∀ a, res a ≠ 0 → v (inc a) = 1) :
     ∃ k : ℕ, 1 ≤ k ∧ k ≤ 3 ∧ k < p-1 ∧
       v (((firstLayer u w n p d x).map inc).eval (1+lam)) =
-        (v (p : E))^(1+d) * (v lam)^k := by
+        (v (p : E))^(1+d) * (v lam)^k ∧
+      k = RamifiedCubicCutoff.cutoffIndex p (res w) := by
   obtain ⟨Q,hQ,hr⟩ := first_layer_lift res u w n d c x hbc hu hu1 hx
   let P := RamifiedCubicCutoff.reciprocalTwo p (res w)
-  obtain ⟨k,hk1,hk3,hkp,hkn,hklow⟩ := RamifiedCubicCutoff.taylor_cutoff_oddPrime hp h3 hw0 hw1
+  let k := RamifiedCubicCutoff.cutoffIndex p (res w)
+  obtain ⟨hk1,hk3,hkp,hkn,hklow⟩ := RamifiedCubicCutoff.taylor_cutoff_at_index hp h3 hw0 hw1
   have hcoef :
       (taylor 1 Q).map res = C (n : K) * (taylor 1 P - C (P.eval 1)) := by
     rw [map_taylor, map_one, hr, taylor_mul, map_sub, taylor_C, taylor_C]
@@ -102,7 +104,7 @@ theorem valuation_first_layer (v : Valuation E Γ) (hp : p.Prime) (h3 : 3 ≤ p)
   rw [Polynomial.map_mul, map_C, eval_mul, eval_C, map_mul, hnorm, one_mul,
     Polynomial.map_mul, map_C, eval_mul, eval_C, map_mul, map_pow, map_natCast,
     map_pow, hval] at hmap
-  exact ⟨k,hk1,hk3,hkp,hmap⟩
+  exact ⟨k,hk1,hk3,hkp,hmap,rfl⟩
 
 private theorem integral_eval_bound (v : Valuation E Γ) (inc : A →+* E)
     (Q : A[X]) {t : E} (ht : v t ≤ 1) (hint : ∀ a, v (inc a) ≤ 1) :

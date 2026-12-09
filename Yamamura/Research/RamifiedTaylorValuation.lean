@@ -85,6 +85,34 @@ theorem valuation_add_integral_fractional {a b x π : E} {k m : ℕ}
       rw [mul_one] at hh
       omega
 
+/-- Integral/fractional noncancellation with an arbitrary integral
+scaling power on the fractional summand. -/
+theorem valuation_add_integral_scaled_fractional {a b x π : E} {k m e : ℕ}
+    (hx0 : 0 < v x) (hx1 : v x < 1) (hk0 : 0 < k) (hkm : k < m)
+    (hπ : v π = (v x)^m)
+    (ha : v a = 0 ∨ ∃ z : ℤ, v a = (v π)^z)
+    (hb : v b = (v π)^e*(v x)^k) :
+    v (a+b) = max (v a) (v b) := by
+  apply v.map_add_of_distinct_val
+  rcases ha with ha | ⟨z,ha⟩
+  · rw [ha,hb,hπ]
+    exact (mul_pos (pow_pos (pow_pos hx0 _) _) (pow_pos hx0 _)).ne
+  · have heq₁ : v a = (v x)^((m : ℤ)*z) := by
+      rw [ha,hπ,zpow_mul,zpow_natCast]
+    have heq₂ : v b = (v x)^((m : ℤ)*(e : ℤ)+(k : ℤ)) := by
+      rw [hb,hπ,zpow_add₀ hx0.ne',zpow_mul,zpow_natCast,zpow_natCast,zpow_natCast]
+    intro he
+    rw [heq₁,heq₂] at he
+    have hz := zpow_right_injective₀ hx0 hx1.ne he
+    have hm : (0 : ℤ) ≤ (m : ℤ) := by omega
+    by_cases he' : z ≤ (e : ℤ)
+    · have hh := mul_le_mul_of_nonneg_left he' hm
+      omega
+    · have hle : (e : ℤ)+1 ≤ z := by omega
+      have hh := mul_le_mul_of_nonneg_left hle hm
+      rw [mul_add,mul_one] at hh
+      omega
+
 variable {A K : Type*} [CommRing A] [Field K]
 
 /-- This packages the lift step for coefficients in an unramified valuation

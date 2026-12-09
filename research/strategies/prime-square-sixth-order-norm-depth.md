@@ -82,3 +82,7 @@ First remaining mathematical goals: (i) prove individual nonsquareness for every
     lake exe cache get
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean valuation input
+
+`Yamamura.Research.PrimeSquareSixthOrderDepth` compiled and kernel-replayed clean (signed even-factor extraction). Additionally `Yamamura.Research.LteValuationInput` kernel-checks the valuation inputs: `lcm(a,b) ∣ e ↔ a ∣ e ∧ b ∣ e` (the residue-degree constraint), even integer extraction `e = 2k`, factorization multiplicativity `(ab).factorization p = a.factorization p + b.factorization p`, and `(p^k).factorization p = k`. The ZMod-unit instantiation, actual LTE congruence, and norm valuation divisibility remain unformalized.

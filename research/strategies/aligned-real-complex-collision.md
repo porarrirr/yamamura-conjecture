@@ -62,3 +62,7 @@ Replay:
     lake env lean Yamamura/Research/AlignedCollisionIndex.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.AlignedCollisionIndex` now compiles under Lean 4.36 and is kernel-checked: the four-min valuation inequality `min(a+b)(c+d) ≤ min a c + min a d + min b c + min b d` for one inversion-class pair, hard prime-square dimensions, and replay dimensions. Registered as graph node `aligned-collision-input`. The ideal gcd construction, embedding-valuation bridge `v_p(I0) ≥ min(f⁺v_p(U), f⁺v_p(V))`, and nonsplit/split divisibility `D_ns³ ∣ gcd(I0, G³)` remain unformalized.

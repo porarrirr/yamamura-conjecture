@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "cubic-norm-det": {
+      "title": "三次巡回norm行列式恒等式",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CubicNormTower",
+      "declaration": "Yamamura.Research.CubicNormTower.cubic_det",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

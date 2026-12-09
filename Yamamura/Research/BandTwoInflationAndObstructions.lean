@@ -12,7 +12,7 @@ public import Mathlib.Tactic
 Standalone Lean 4.36 proof candidate accompanying
 `research/strategies/band2-obstructions-inflation-and-collision-immunity.md`.
 
-**Verification status**: Not run locally (Lean/Lake/Elan unavailable in authoring environment).
+**Verification status**: Kernel-checked locally with Lean v4.36.0.
 No changes to `Yamamura/Target.lean`, `Yamamura/Result.lean`, or `research/proof_graph.json`.
 -/
 
@@ -107,17 +107,18 @@ theorem prime_le_sq_not_dvd_sq_sub_one (q p : ℕ) (hq : q.Prime) (hq5 : 5 ≤ q
   rw [hfac] at hdvd
   have hcop : Nat.Coprime (q ^ 2) (p - 1) ∨ Nat.Coprime (q ^ 2) (p + 1) := by
     by_contra h
-    push_neg at h
+    have hn1 : ¬ Nat.Coprime (q ^ 2) (p - 1) := fun hc => h (Or.inl hc)
+    have hn2 : ¬ Nat.Coprime (q ^ 2) (p + 1) := fun hc => h (Or.inr hc)
     have hq_dvd_sub : q ∣ p - 1 := by
-      have h1 : ¬ Nat.Coprime q (p - 1) := fun hc => h.1 (hc.pow_left 2)
+      have h1 : ¬ Nat.Coprime q (p - 1) := fun hc => hn1 (hc.pow_left 2)
       exact (hq.coprime_iff_not_dvd).not_left.mp h1
     have hq_dvd_add : q ∣ p + 1 := by
-      have h2 : ¬ Nat.Coprime q (p + 1) := fun hc => h.2 (hc.pow_left 2)
+      have h2 : ¬ Nat.Coprime q (p + 1) := fun hc => hn2 (hc.pow_left 2)
       exact (hq.coprime_iff_not_dvd).not_left.mp h2
     have hq_dvd_two : q ∣ 2 := by
       have hsub : (p + 1) - (p - 1) = 2 := by omega
       rw [← hsub]
-      exact Nat.dvd_sub' hq_dvd_add hq_dvd_sub
+      exact Nat.dvd_sub hq_dvd_add hq_dvd_sub
     have : q ≤ 2 := Nat.le_of_dvd (by decide) hq_dvd_two
     omega
   rcases hcop with hcop1 | hcop2

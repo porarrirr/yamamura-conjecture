@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "depth-two-derivative-geometric": {
+      "title": "depth-two harmonic derivative geometric algebra",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SingularCyclotomicTaylor",
+      "declaration": "Yamamura.derivative_harmonicPoly",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

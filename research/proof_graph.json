@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "residual-root-coset-input": {
+      "title": "residual root coset capacity input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ResidualRootCosetCapacity",
+      "declaration": "Yamamura.Research.ResidualRootCosetCapacity.residual_root_power",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

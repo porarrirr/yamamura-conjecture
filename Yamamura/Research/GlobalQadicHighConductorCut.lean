@@ -25,4 +25,17 @@ public theorem square_degree_defect {s J B : ℕ}
       (Nat.mul_le_mul_left (J * (J + 1)) (show 1 ≤ B by omega))
   omega
 
+
+/-- Exact hard fourth-power dimensions of the full row control. -/
+public theorem hard_control_dimensions :
+    101 ^ 4 = 104060401 ∧
+    10201 ^ 2 = 104060401 ∧
+    3 * 2 ^ 25 ≤ 104060401 ∧ 104060401 < 7 * 2 ^ 24 := by
+  exact ⟨rfl, rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+public theorem replay_dimensions :
+    2 + 111 + 3 = 116 := by
+  rfl
+
 end Yamamura.Research.GlobalQadicHighConductorCut

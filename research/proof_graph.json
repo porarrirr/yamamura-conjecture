@@ -8,6 +8,33 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "septadic-odd-order-excluded": {
+      "title": "奇数位数根はz^k=-1を満たさない",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SeptadicOddOrder",
+      "declaration": "Yamamura.Research.Septadic.odd_order_excluded",
+      "depends_on": [],
+      "linked": []
+    },
+    "septadic-quadratic-quotient-certificate": {
+      "title": "7進二次商でのX^24=-1",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SeptadicOddOrder",
+      "declaration": "Yamamura.Research.Septadic.quadratic_certificate",
+      "depends_on": [],
+      "linked": []
+    },
+    "septadic-quartic-quotient-certificate": {
+      "title": "7進四次商でのX^1200=-1",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SeptadicOddOrder",
+      "declaration": "Yamamura.Research.Septadic.quartic_certificate",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

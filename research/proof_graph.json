@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "critical-cross-index-odd-divided-difference": {
+      "title": "critical cross-index odd divided differences",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.OddDividedDifferenceProduct",
+      "declaration": "Yamamura.Research.OddDividedDifferenceProduct.odd_finset_prod_int",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

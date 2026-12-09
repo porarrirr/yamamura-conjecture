@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "diagonal-cubic-dyadic-input": {
+      "title": "diagonal cubic dyadic input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.DiagonalCubicDyadic",
+      "declaration": "Yamamura.Research.DiagonalCubicDyadic.Separating.tensor",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

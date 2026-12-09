@@ -182,3 +182,7 @@ No complete proof or new verified degree frontier is claimed.
 The next obligation is to force an unpaired or angular witness
 from the joint prime- and composite-conductor cuts, or a different
 universal argument.
+
+## Lean verification status
+
+`Yamamura.Research.DiagonalCubicDyadic` compiles under Lean 4.36 and is kernel-checked: separating evaluation families are closed under CRT tensor products and disjoint nonempty fibre sums — the squarefree-conductor tensor independence core, plus exact residue classes and the explicit square root. Registered as graph node `diagonal-cubic-dyadic-input`. Cyclotomic and class-field identifications remain unformalized.

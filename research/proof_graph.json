@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "box-pigeonhole-input": {
+      "title": "finite-box pigeonhole input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.BoxPigeonholeInput",
+      "declaration": "Yamamura.Research.BoxPigeonholeInput.exists_ne_map_eq_of_card_lt",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

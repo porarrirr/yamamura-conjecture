@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "singular-band-rational-difference-root-bound": {
+      "title": "singular band rational-difference root bound",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimitiveInterpolationRootBound",
+      "declaration": "Yamamura.Research.PrimitiveInterpolationRootBound.finite_root_card_le_natDegree",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

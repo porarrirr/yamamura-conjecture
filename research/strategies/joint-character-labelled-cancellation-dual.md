@@ -48,3 +48,7 @@ Lean 4.36.0 now compiles `Yamamura.Research.JointCharacterCancellation`: kernel-
     lake env lean Yamamura/Research/JointCharacterCancellation.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.JointCharacterCancellation` now compiles under Lean 4.36 and is kernel-checked: equal endpoint edge values force the characteristic-two weighted edge sum to vanish (`edge_annihilator`), and a nonzero paired sum therefore contradicts any edge representation (`no_edge_representation`). Registered as graph node `joint-character-cancellation-input`. The pairing/character bridge and converse separation remain unformalized.

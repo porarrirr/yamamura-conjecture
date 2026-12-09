@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "eleven-two-trace-band-input": {
+      "title": "eleven two trace band input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ElevenTwoTraceBand",
+      "declaration": "Yamamura.ElevenTwoTraceBand.sixthFactor_no_odd_torsion",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

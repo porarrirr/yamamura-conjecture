@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "reserved-private-lift-input": {
+      "title": "reserved private lift digits input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ReservedPrivateLiftDigits",
+      "declaration": "Yamamura.Research.ReservedPrivateLiftDigits.order_certificate_37",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

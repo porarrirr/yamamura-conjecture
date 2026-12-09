@@ -24,10 +24,14 @@ def geom_mod(n,b):
 def char(a,p):
     return {0:0,1:1,p-1:-1}[pow(int(a)%p,(p-1)//2,p)]
 
-def norm_char(n,p,m):
-    # n odd, leading coefficient contribution is a square.
+def norm_value(n,p,m):
+    # For odd n the resultant interchange sign is +1.
     b=B(p,m); g=geom_mod(n,b)
-    return char(b.resultant(g) * pow(int(b.LC())%p,-max(0,g.degree()),p),p) if not g.is_zero else 0
+    if g.is_zero:return 0
+    return int(b.resultant(g)*pow(m,g.degree()-(n-1),p))%p
+
+def norm_char(n,p,m):
+    return char(norm_value(n,p,m),p)
 
 def hard(n):
     q=1<<(n.bit_length()-1)
@@ -71,6 +75,8 @@ def main():
                 a,c=norm_char(n,p,m),norm_char(k,p,m)
                 mult=char((-1)**t*m*(pow(n*pow(k,-1,p)%p,t,p) if t else 1),p)
                 assert a==mult*c,(p,m,n,k,t,a,c,mult)
+                exact=(-1)**t*pow(m,-n,p)*(pow(n*pow(k,-1,p)%p,t,p) if t else 1)
+                assert norm_value(n,p,m)==exact*norm_value(k,p,m)%p
                 controls+=1;repeated+=any(a>1 for h,a in factors);identity+=bool(t);singular+=a==0
     # Independently compare full normalized leading coefficients with low-degree resultant.
     direct_count=0

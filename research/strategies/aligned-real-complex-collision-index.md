@@ -94,3 +94,7 @@ Replay:
     lake env lean Yamamura/Research/AlignedRealComplexIndex.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.AlignedRealComplexIndex` now compiles under Lean 4.36 and is kernel-checked: the cross-product identity `(a−c)(a−h)(b−c)(b−h) = (ab−ch)² − (a+b)(a+b−c−h)(ab−ch) + ab(a+b−c−h)²` yielding `(D,C) = (D, B·(T_x−T_y)²)`, plus the equal-products corollary. Registered as graph node `aligned-real-complex-input`. Real cyclotomic separability, unramified tensor splitting, finite quotient length, and the all-depth strengthened index `J` remain unformalized.

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "poly-density-sign-bias": {
+      "title": "小bias符号計数の両側下界",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PolynomialNaturalDensity",
+      "declaration": "Yamamura.Research.PolynomialNaturalDensity.both_signs_of_small_bias",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

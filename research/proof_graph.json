@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "p43-complete-period-geometric-trace": {
+      "title": "p43 complete-period geometric trace",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimePowerTraceNorm",
+      "declaration": "Yamamura.Research.PrimePowerTraceNorm.geometric_trace",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -4,6 +4,8 @@ set_option maxRecDepth 10000
 
 namespace Yamamura.Research.PrimePowerCharacterSelector
 
+public section
+
 /-- Fuel-bounded binary modular exponentiation for exact modular certificates. -/
 def modPowAux (x k m : Nat) : Nat → Nat
   | 0 => 1 % m
@@ -64,5 +66,7 @@ theorem negative_batch_even :
 theorem ramified_control_parameters :
     35 ^ 2 = 1225 ∧ 35 % 7 = 0 := by
   exact ⟨rfl, rfl⟩
+
+end
 
 end Yamamura.Research.PrimePowerCharacterSelector

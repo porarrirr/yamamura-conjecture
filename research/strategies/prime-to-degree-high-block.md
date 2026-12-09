@@ -233,9 +233,69 @@ The positive difference of two exponents of equal parity is even, so
 \(U=X/\gcd(X,Z)\) is square. This step is independent of any equality
 between residue degrees in different conductors.
 
+For implementation, the even surplus has an exact three-mechanism cap
+without any common-residue-degree assumption. At \(p\nmid n\) write the
+upper contribution as \(\sum_i f_i a_i\), where \(i\) runs over the prime-ideal
+coordinates of the unpaired norms in \(B\), \(f_i\) are residue degrees and
+\(a_i>0\) their depths. If \(U\) is square then
+\[
+ \frac{v_p(U)}2 \ \le\
+ \sum_i f_i\left\lfloor a_i/2\right\rfloor+
+ \sum_{i:\,a_i\ {\rm odd}}\left\lfloor f_i/2\right\rfloor+
+ \left\lfloor\frac{\#\{i:\,a_i,\ f_i\ {\rm both\ odd}\}}2\right\rfloor. \tag{7}
+\]
+Indeed the right side is exactly \(\lfloor(\sum_i f_i a_i)/2\rfloor\)
+after splitting each depth and then each odd slot's residue degree into
+its even part and its parity. The three terms measure repeated depths,
+the even part of the residue weights at odd depth, and pairings of the
+remaining odd slots, respectively. For prime-square upper conductors the
+conjugation strip removes even residue degrees and #447 compares the
+two residue degrees directly; neither simplification is assumed here.
+In particular one must not try to close the composite case using a bound
+only for repeated depths and cross-orbit pairings while ignoring the
+middle term.
+
+### A growing excluded prime range
+
+The quotient \(U\) is also prime to every \(p\le\log n/\log\log n\) for
+all sufficiently large \(n\). This is the leading-band order test (cf.
+[#445](https://github.com/porarrirr/yamamura-conjecture/pull/445)), applied
+simultaneously to the complete high block, not a fixed-prime family.
+
+We already stripped \(p\mid n\). For \(p\nmid n,\ p\le n\), put
+\(e=\lfloor\log_p n\rfloor\) and \(m=\lfloor n/p^e\rfloor\le p-1\).
+If \(p\mid R_d\), the reduction of a primitive order-\(d\) root \(\zeta\)
+satisfies \(\sum_{i=1}^{m}(\zeta^{p^e})^i/i=0\). Since it is nonzero,
+this is a root of a polynomial of degree \(m-1\). Its exact order is still
+\(d\), so \(\operatorname{ord}_d(p)\le m-1\le p-2\), giving
+\(d\le p^{p-2}-1\). When \(p=2\) the polynomial is a nonzero constant and
+there is no support at all.
+For \(p\le\log n/H\),
+\[
+ (p-2)\log p\le(\log n)(1-\log H/H)<\log n-\log Y
+\]
+eventually, because \(\log Y=3H\log H\).
+Thus there is no such prime in any \(R_d\) with \(d\in B\), even before
+conjugation stripping. It cannot divide \(U\).
+
+
+The same argument controls simultaneous high-conductor orbits. For fixed
+\(p\nmid n\) all actual singular orbits across \(B\) map, by the same
+Frobenius power \(\zeta\mapsto\zeta^{p^e}\), to disjoint sets of roots of
+that one degree-\((m-1)\) polynomial. Each orbit has degree at least
+\(\log(n/Y)/\log p\). Thus the high block can contain at most
+\(\lfloor(p-2)\log(p)/\log(n/Y)\rfloor\) singular Frobenius orbits at \(p\).
+In particular for every fixed positive integer \(t\) it contains at most
+\(t-1\) orbits simultaneously at every \(p\le t\log n/\log\log n\) with
+\(p\nmid n\), for all sufficiently large \(n\).
+At \(t=2\) this rules out **pairing between different high-conductor
+orbits** in that growing prime range. It does not rule out repeated
+depth, even residue degree, or absorption into the lower block at
+such a prime, and gives no global upper bound on the remaining mass.
+
 **Remaining obstruction.** This is a global mass reduction, not a proof
-of nonsquareness. Repeated ideal depths and odd-depth cancellations entirely
-among high conductors can produce even rational exponents. A route to
+of nonsquareness. Repeated ideal depths, even residue-degree weights and odd-depth cancellations
+entirely among high conductors can produce even rational exponents. A route to
 closure would bound their combined prime-to-degree log mass below (1),
 or independently force an odd total valuation. No such estimate is assumed
 or proved. No fixed Target, Result, graph, workflow, verifier or selected route
@@ -252,7 +312,8 @@ are prose proofs/dependencies, not formal Lean claims.
 - `lake exe cache get`; `python3 -m unittest discover -s tests`;
   `python3 scripts/verify.py` (Lean / Mathlib 4.36.0).
   The Lean module checks arithmetic ingredients: square quotient, finite
-  moment bound and telescoping, geometric identity and fiber total.
+  moment bound and telescoping, geometric identity, fiber total and exact
+  discrete periodic overlap mass, and the exact weighted even-budget identity.
   The first unformalized bridge is the power-basis modular rank argument
   for the actual cyclotomic multiplication map, then the local cap and
   quantitative prime sums.

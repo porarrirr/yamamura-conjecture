@@ -74,4 +74,89 @@ theorem pair_fiber_total {T : Type*} [Fintype T] [DecidableEq T] (k : ℕ)
   have h := Finset.card_eq_sum_card_fiberwise hm
   simpa [s, pow_two] using h.symm
 
+/-- The integer triangular overlap on a single period has mass k². -/
+theorem periodic_weight_single (d k : ℕ) (hk : 2*k ≤ d) :
+    (∑ r ∈ Finset.range d, (k - min r (d-r))) = k^2 := by
+  let b := d - 2*k
+  let f := fun r : ℕ => k - min r (d-r)
+  have hdb : d = k + (b+k) := by dsimp [b]; omega
+  have hl : ∑ r ∈ Finset.range k, f r = ∑ r ∈ Finset.range k, (k-r) := by
+    apply Finset.sum_congr rfl
+    intro r hr
+    have hkr := Finset.mem_range.mp hr
+    dsimp [f]
+    rw [min_eq_left (by omega)]
+  have hz : ∑ r ∈ Finset.range b, f (k+r) = 0 := by
+    apply Finset.sum_eq_zero
+    intro r hr
+    have hbr := Finset.mem_range.mp hr
+    apply Nat.sub_eq_zero_of_le
+    exact le_min (by omega) (by omega)
+  have hright : ∑ r ∈ Finset.range k, f (k+(b+r)) = ∑ r ∈ Finset.range k, r := by
+    apply Finset.sum_congr rfl
+    intro r hr
+    have hkr := Finset.mem_range.mp hr
+    dsimp [f]
+    have hcalc : d - (k+(b+r)) = k-r := by omega
+    rw [hcalc, min_eq_right (by omega)]
+    omega
+  have hsum : (∑ r ∈ Finset.range d, f r) = k^2 := by
+    calc
+      _ = ∑ r ∈ Finset.range (k+(b+k)), f r := by rw [← hdb]
+      _ = (∑ r ∈ Finset.range k, f r) + ∑ r ∈ Finset.range (b+k), f (k+r) :=
+        Finset.sum_range_add f k (b+k)
+      _ = (∑ r ∈ Finset.range k, (k-r)) + ∑ r ∈ Finset.range k, r := by
+        rw [Finset.sum_range_add (fun r => f (k+r)) b k, hl, hz, zero_add, hright]
+      _ = k^2 := by
+        rw [← Finset.sum_add_distrib]
+        calc
+          _ = ∑ _r ∈ Finset.range k, k := by
+            apply Finset.sum_congr rfl
+            intro r hr
+            exact Nat.sub_add_cancel (Finset.mem_range.mp hr).le
+          _ = k^2 := by simp [pow_two]
+  simpa only [f] using hsum
+
+/-- Counting all complete periods multiplies the mass by their number. -/
+theorem periodic_weight_all (d k q : ℕ) (hk : 2*k ≤ d) :
+    (∑ r ∈ Finset.range (q*d), (k - min (r%d) (d-r%d))) = q*k^2 := by
+  let f := fun r : ℕ => k - min (r%d) (d-r%d)
+  have hsum : (∑ r ∈ Finset.range (q*d), f r) = q*k^2 := by
+    induction q with
+    | zero => simp
+    | succ q ih =>
+        rw [Nat.succ_mul, Finset.sum_range_add f (q*d) d, ih, Nat.succ_mul]
+        congr 1
+        calc
+          _ = ∑ r ∈ Finset.range d, (k - min r (d-r)) := by
+            apply Finset.sum_congr rfl
+            intro r hr
+            have hrd := Finset.mem_range.mp hr
+            simp [f, Nat.add_mod, Nat.mod_eq_of_lt hrd]
+          _ = k^2 := periodic_weight_single d k hk
+  simpa only [f] using hsum
+
+/-- The composite-conductor even budget separates repeated depths,
+even residue-degree weight, and remaining pairs of odd coordinates. -/
+theorem weighted_half_sum {ι : Type*} (s : Finset ι) (f a : ι → ℕ) :
+    (∑ i ∈ s, f i * a i) / 2 =
+      (∑ i ∈ s, f i * (a i / 2)) +
+      (∑ i ∈ s, (a i % 2) * (f i / 2)) +
+      (∑ i ∈ s, (a i % 2) * (f i % 2)) / 2 := by
+  have point (i : ι) :
+      f i * a i = 2 * (f i * (a i / 2) + (a i % 2) * (f i / 2)) +
+        (a i % 2) * (f i % 2) := by
+    calc
+      _ = f i * (2*(a i / 2)) + (a i % 2) * f i := by
+        conv_lhs => rw [show a i = 2*(a i / 2) + a i % 2 by omega]
+        ring
+      _ = f i * (2*(a i / 2)) + (a i % 2) * (2*(f i / 2) + f i % 2) := by
+        congr 1
+        exact congrArg ((a i % 2) * ·) (by omega)
+      _ = _ := by ring
+  have htotal :=
+    Finset.sum_congr (s₁ := s) (s₂ := s) rfl (fun i _ => point i)
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_add_distrib] at htotal
+  omega
+
 end Yamamura.HighConductorBlock

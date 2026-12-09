@@ -169,6 +169,48 @@ def check_periodic_and_weight():
     return cells, min(extra)
 
 
+def check_small_prime_cutoff():
+    checks = orbit_rows = active_rows = 0
+    for b in range(3, 32, 2):
+        n = b*b
+        for p in (2, 3, 5, 7, 11):
+            if n % p == 0:
+                continue
+            e = largest_power_exponent(n, p)
+            m = n//p**e
+            # Construct p^e F_n mod p independently from all coefficients,
+            # rather than supplying the predicted leading-band formula.
+            cs = [0]*(n+1)
+            for j in range(1, n+1):
+                v = count_valuations(j, p)
+                cs[j] = (p**(e-v) * pow(j//p**v, -1, p)) % p
+            q = sp.Poly.from_list(cs[::-1], x, modulus=p)
+            profiles = []
+            for d in map(int, sp.divisors(n)[1:]):
+                phi = sp.Poly(sp.cyclotomic_poly(d, x), x, modulus=p)
+                g = sp.gcd(q, phi).degree()
+                if p == 2 or d >= p**(p-2):
+                    assert g == 0, (n, p, d, m)
+                    checks += 1
+                if g:
+                    f = int(sp.n_order(p, d))
+                    assert g % f == 0
+                    profiles.append((d, g, g//f))
+            for y in (2, 4, 8):
+                active = [(g, r) for d, g, r in profiles if n < y*d]
+                assert sum(g for g, _ in active) <= m-1
+                z = sum(r for _, r in active)
+                if z:
+                    assert n**z < y**z * p**(m-1)
+                orbit_rows += 1
+                active_rows += bool(z)
+    # Nontrivial order-five activation in the second band, not excluded
+    # by the cutoff; avoids mistakenly asserting near-band nonsingularity.
+    assert norm_mod_p(25, 5, 11, 12) > 0
+    assert active_rows
+    return checks, orbit_rows, active_rows
+
+
 def check_actual_quotient():
     # For small actual square degrees, compare R, E and their prime-to-n
     # parts with exact index computations in each conductor.
@@ -204,5 +246,6 @@ if __name__ == "__main__":
     print("moment tail cells:", check_moment(), flush=True)
     print("periodic totient cells / strict interior prime:", check_periodic_and_weight(), flush=True)
     print("ramified profiles / positive / p=3:", check_ramified(), flush=True)
+    print("small-prime exclusions / orbit rows / active rows:", check_small_prime_cutoff(), flush=True)
     print("actual quotient cells / true square implications:", check_actual_quotient(), flush=True)
     print("PASS: exact high-conductor block controls")

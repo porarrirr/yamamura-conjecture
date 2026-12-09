@@ -28,4 +28,16 @@ theorem odd_fiber_le (xs : List ℕ) :
     rw [Nat.add_mod]
     exact le_trans (Nat.mod_le _ _) (Nat.add_le_add_left ih _)
 
+
+/-- Exact hard dimensions of the actual q=5 and q=7 controls. -/
+theorem actual_hard_dimensions :
+    5 ^ 2 = 25 ∧ 3 * 2 ^ 3 ≤ 25 ∧ 25 < 7 * 2 ^ 2 ∧
+    7 ^ 2 = 49 ∧ 3 * 2 ^ 4 ≤ 49 ∧ 49 < 7 * 2 ^ 3 := by
+  exact ⟨rfl, by decide, by decide, rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    69904 + 3125 + 3 + 3 = 73035 := by
+  rfl
+
 end Yamamura.Research.RelativeParityMatching

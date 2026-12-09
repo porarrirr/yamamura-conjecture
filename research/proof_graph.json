@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "eleven-seventh-singular-input": {
+      "title": "eleven seventh singular input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ElevenSeventhSingular",
+      "declaration": "Yamamura.Research.ElevenSeventhSingular.seventh_band_factorization_coefficients",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

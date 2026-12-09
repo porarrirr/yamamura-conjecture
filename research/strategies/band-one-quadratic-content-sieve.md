@@ -95,3 +95,7 @@ The first formalization target is the split finite-field
 character criterion from the monomial reduction. The next
 mathematical task is to bound the actual squarefree kernel or
 prove it cannot fit the full character pattern.
+
+## Lean verification status
+
+`Yamamura.Research.BandOneContentSieve` compiles under Lean 4.36 and is kernel-checked: odd-order elements are automatically squares `x^(2k+1)=1 ⇒ x=(x^(k+1))²`, the first-band split criterion `z·c^(2m)` is a square for odd-order `z`, and even-power square transfer back to the odd part. Registered as graph node `band-one-content-sieve-input`. Character sieve, GRH-smoothed prime counts, and quadratic subfield bridges remain unformalized.

@@ -84,3 +84,7 @@ Lean 4.36.0 now compiles `Yamamura.Research.SparseLocalCharacterMass`: kernel-ch
 ## 5. Remaining exact mathematical gap
 
 The new theorem excludes sparse-character actual cut configurations whose compressed collision budgets are below the displayed power thresholds, and gives quantitative lower bounds on the odd valuation radical rather than only a witness count. However no proof is given that each residual hard degree has a nontrivial sparse cut, nor that the actual collision budgets obey the required upper bounds. Rank zero, K_B=1, dense negative signatures and unrestricted above-degree collision mass remain. In particular it does not resolve the case where every K_B is 1, or a square full product with large common support. No newly excluded individual degree or universal proof claimed. No change to Target, Result, graph, route, STATUS, workflows or verifier.
+
+## Lean verification status
+
+`Yamamura.Research.SparseLocalCharacterMass` now compiles under Lean 4.36 and is kernel-checked: finite character minorant `∑ sign ≤ ∑ χ` and cut mass from divisibility `K ∣ W·C ⇒ K ≤ W·C` — the first formal goals. Registered as graph node `sparse-local-character-input`. Actual cut inclusion, odd-multiple counts, and the Burgess/Mertens analytic bridges remain unformalized.

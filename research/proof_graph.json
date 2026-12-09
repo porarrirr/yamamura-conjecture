@@ -8,6 +8,28 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "penultimate-odd-roots-nonzero-sum": {
+      "title": "奇数位数根の和は非零",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PenultimateBand",
+      "declaration": "Yamamura.Research.PenultimateBand.odd_roots_cannot_sum_zero",
+      "depends_on": [],
+      "linked": []
+    },
+    "penultimate-reciprocal-obstruction-core": {
+      "title": "penultimate reciprocal obstruction core",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PenultimateBand",
+      "declaration": "Yamamura.Research.PenultimateBand.reciprocal_obstruction",
+      "depends_on": [
+        "penultimate-odd-roots-nonzero-sum"
+      ],
+      "linked": [
+        "penultimate-odd-roots-nonzero-sum"
+      ]
     }
   }
 }

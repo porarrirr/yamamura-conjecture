@@ -2,8 +2,10 @@ module
 
 public import Mathlib
 
+@[expose] public section
+
 /-! Elementary field sign reductions for shifted second-band witnesses.
-Candidate only: the cyclotomic prime-existence and resultant-transfer obligations
+Kernel-checked sign reductions; cyclotomic prime-existence and resultant-transfer obligations
 are recorded separately in the accompanying research note. -/
 
 namespace Yamamura.Research.ShiftedDivisorBand

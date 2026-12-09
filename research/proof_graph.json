@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "residual-smith-forest-input": {
+      "title": "residual Smith rainbow forest input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ResidualSmithRainbowForest",
+      "declaration": "Yamamura.Research.ResidualSmithRainbowForest.witness_direct_modular_certificates",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

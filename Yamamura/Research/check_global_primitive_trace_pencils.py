@@ -78,6 +78,14 @@ def integer_replay(n):
     correction=1
     for p,k in counts(n,A,L).items():correction*=p**k
     assert b.content()==j.content()**2*correction
+    M=1 << (n.bit_length()-1)
+    d0=gcd(n,2*M-1)
+    assert vp(j.content(),2)==(d0-1)//2
+    assert vp(b(1)//b.content(),2)==n-d0
+    b0=[int(z//b.content()) for z in b.coeffs()]
+    multiplicity=next(k for k in range(len(b0))
+                      if sum(b0[j]*comb(j,k) for j in range(k,len(b0)))%2)
+    assert multiplicity==(n-d0)//2
     # Compare pure conductors to actual integer cyclotomic resultants.
     for p,k in counts(n,A,L).items():
         digs=[]

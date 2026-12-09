@@ -18,4 +18,17 @@ theorem jointDefect_hardArithmetic :
     (16807 : ℕ) + 161051 + 371293 - 3 = 549148 := by
   norm_num
 
+
+/-- Exact hard square and dyadic dimensions for the aggregate packing example. -/
+theorem jointDefect_hardScale :
+    1003003001 ^ 2 = 1006015020015006001 ∧
+    3 * 2 ^ 58 ≤ 1006015020015006001 ∧
+    1006015020015006001 < 7 * 2 ^ 57 := by
+  exact ⟨rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem jointDefect_replay_dimensions :
+    1960 + 1 + 2 = 1963 := by
+  rfl
+
 end Yamamura.Research

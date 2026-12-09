@@ -1,0 +1,17 @@
+#include <bits/stdc++.h>
+using namespace std; using U=uint64_t; using P=vector<int>;
+int p; P inv,chi;
+int mod(int x){x%=p;return x<0?x+p:x;}
+int pw(int a,U n){int r=1;for(;n;n>>=1,a=mod(a*a))if(n&1)r=mod(r*a);return r;}
+void trim(P&a){while(!a.empty()&&!a.back())a.pop_back();}
+P rem(P a,const P&b){assert(!b.empty());int d=(int)b.size()-1;for(int i=(int)a.size()-1;i>=d;--i){int c=mod(a[i]*inv[b.back()]);for(int j=0;j<=d;++j)a[i-d+j]=mod(a[i-d+j]-c*b[j]);}trim(a);return a;}
+P add(P a,const P&b){a.resize(max(a.size(),b.size()));for(size_t i=0;i<b.size();++i)a[i]=mod(a[i]+b[i]);trim(a);return a;}
+P mul(const P&a,const P&b,const P&h){if(a.empty()||b.empty())return {};P c(a.size()+b.size()-1);for(size_t i=0;i<a.size();++i)for(size_t j=0;j<b.size();++j)c[i+j]+=a[i]*b[j];for(int&v:c)v=mod(v);return rem(c,h);}
+int res(P a,P b){int z=1;while(!b.empty()){int m=(int)a.size()-1,n=(int)b.size()-1;if(!n)return mod(z*pw(b[0],m));P r=rem(a,b);if(r.empty())return 0;z=mod(z*pw(b.back(),m+1-r.size())*((m*n&1)?-1:1));a=b;b=r;}return 0;}
+pair<P,P> geom(U d,const P&h){if(!d)return {{1},{}};auto [x,g]=geom(d/2,h);P xx=mul(x,x,h),gg=add(g,mul(x,g,h));if(d&1)return {mul(xx,{0,1},h),add(gg,xx)};return {xx,gg};}
+struct Band{P h;bool singular;U period=0;vector<signed char>cache;};
+Band build(int m,bool scaled){P h(m+1);h[0]=!scaled;for(int j=1;j<=m;++j)h[j]=inv[j];if(scaled)h.erase(h.begin());Band b{h,accumulate(h.begin(),h.end(),0)%p==0,0,{}};if(h.size()>1&&p<=19){P x={1},g;for(U i=1;i<=200000;++i){g=add(g,x);x.insert(x.begin(),0);x=rem(x,h);if(x==P{1}&&g.empty()){b.period=i;b.cache.assign(i,-2);break;}}}return b;}
+int test(U n,Band&b){U d=n;while(d%p==0)d/=p;if(d!=n&&b.singular)return 0;if(d==1||b.h.size()==1)return 1;U k=b.period?d%b.period:d;if(b.period&&b.cache[k]!=-2)return b.cache[k];P g=geom(k,b.h).second;int r=g.empty()?0:chi[res(b.h,g)]*((g.size()%2==0)?chi[b.h.back()]:1);if(b.period)b.cache[k]=r;return r;}
+U power(U n){U q=1;while(q<=n/p)q*=p;return q;}
+int det(int n){U q=power(n);P a(n);a[0]=(q==1);for(int j=1;j<=int(n/q);++j)a[j*q%n]=mod(a[j*q%n]+inv[j]);vector<P>A(n-1,P(n-1));for(int i=0;i<n-1;++i)for(int j=0;j<n-1;++j)A[i][j]=mod(a[(i-j+n)%n]-a[(n-1-j+n)%n]);int z=1;for(int i=0;i<n-1;++i){int k=i;while(k<n-1&&!A[k][i])++k;if(k==n-1)return 0;if(k!=i){swap(A[k],A[i]);z=mod(-z);}z=mod(z*A[i][i]);for(int j=i+1;j<n-1;++j){int c=mod(A[j][i]*inv[A[i][i]]);for(int h=i+1;h<n-1;++h)A[j][h]=mod(A[j][h]-c*A[i][h]);}}return z;}
+int main(int argc,char**argv){assert(argc==3);U lo=stoull(argv[1]),hi=stoull(argv[2]);assert(lo>=3&&lo%2&&hi%2&&lo<=hi&&hi<=100000001);vector<U>s;for(U i=lo;i<=hi;i+=2)s.push_back(i);cout<<"roots "<<s.size()<<endl;int checks=0;for(p=3;p<=257;p+=2){bool prime=true;for(int i=3;i*i<=p;i+=2)if(p%i==0)prime=false;if(!prime)continue;inv.assign(p,0);chi.assign(p,-1);chi[0]=0;for(int i=1;i<p;++i){inv[i]=pw(i,p-2);chi[mod(i*i)]=1;}map<int,Band>b;auto band=[&](int m,bool scaled)->Band&{int k=scaled?m:-m;if(!b.count(k))b.emplace(k,build(m,scaled));return b.at(k);};if(p<=61)for(int n=3;n<=79;n+=2){U q=power(n);assert(test(n,band(n/q,q>1))==chi[det(n)]);++checks;}U q=1,last=0;size_t w=0;for(U t:s){U n=t*t;while(q<=n/p)q*=p;if(test(n,band(n/q,q>1))==-1)last=t;else s[w++]=t;}cout<<p<<" hits "<<s.size()-w<<" remain "<<w<<" last "<<last<<endl;s.resize(w);if(s.empty())break;}cout<<"controls "<<checks<<endl;for(U t:s)cout<<"UNRESOLVED "<<t<<endl;return !s.empty();}

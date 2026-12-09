@@ -1,6 +1,6 @@
 # Singular local resultants: exact 3-adic square class
 
-Refs #1, complements #2. Mathematical research, candidate (Lean not run).
+Refs #1, complements #2. Mathematical research, candidate; the harmonic antiderivative and geometric-series factorizations are Lean verified, but the valuation theorem is not.
 The fixed conjecture and active route are unchanged.
 
 ## Main result
@@ -47,7 +47,11 @@ Using F_n'=G_n, Taylor expansion about 1 gives exactly
 A(z)-A(1)=p^e sum_{k=1}^n binom(n,k) pi^k/k.
 
 The identity follows by integrating G_n(1+T)=((1+T)^n-1)/T
-coefficientwise. From binom(n,k)=(n/k)binom(n-1,k-1) we have
+coefficientwise. The underlying antiderivative identity
+`derivative_harmonicPoly` and the division-free shifted geometric identity
+`shifted_geomPolyQ_mul_X` are kernel-checked in
+`Yamamura.Research.SingularCyclotomicTaylor`; the full Taylor sum with
+binomial coefficients is not yet formalized. From binom(n,k)=(n/k)binom(n-1,k-1) we have
 v_p(binom(n,k))>=a-v_p(k). Thus the kth summand has valuation at least
 e+a-2b+k/phi(p^j), b=v_p(k). For each b this is minimized at k=p^b.
 The sequence f(b)=p^b/phi(p^j)-2b has consecutive difference
@@ -122,12 +126,12 @@ residue test of #2 (not new degrees relative to its combined search).
 
 Run: python3 Yamamura/Research/singular_cyclotomic_valuations.py --check 101 --limit 10001
 
-Lean 4.36 and repository verification: not run (no lean/lake in this
-environment). No formal declarations, dependencies, or route changes.
-First formal obligation: establish the polynomial Taylor identity by
-coefficient calculation and the unique minimum for p-adic valuations
-of its summands; the cyclotomic norm valuation/residue and the finite
-harmonic tree induction remain formal obligations. Start with
+The antiderivative and shifted geometric factorization steps now have formal
+declarations, but the route remains open. First remaining formal obligation:
+establish the full polynomial Taylor identity by coefficient calculation and
+the unique minimum for p-adic valuations of its summands; the cyclotomic norm
+valuation/residue and the finite harmonic tree induction remain formal
+obligations. Start with
 lake exe cache get, then build a module under Yamamura/Research for
 the harmonic recurrence and induction. Generalization to primes
 p>=5 needs control of positive-valuation harmonic nodes and the

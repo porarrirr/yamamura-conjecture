@@ -2,7 +2,7 @@
 
 Refs #1 (target/exploration), #40/#80, #100/#105, #110,
 #113/#116 (depth-independent even-orbit parity).
-Primary role: mathematical research. Target, graph and route unchanged.
+Primary role: mathematical research; the first weighted geometric block cancellation is Lean verified, while arbitrary-layer coefficients are not. Target, graph and route unchanged.
 
 Let p be odd, m prime to p, a>=1, h=floor(log_p m), n=m p^a,
 and A=p^(h+a)F_n. Fix a nonidentity tame m-th root omega. In

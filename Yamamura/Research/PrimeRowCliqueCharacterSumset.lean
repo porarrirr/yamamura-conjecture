@@ -27,4 +27,17 @@ theorem example_capacity (r : ℕ) (h : 826950 * r ≤ 1798281) :
 
 theorem example_pair_passes : 2 * 826950 ≤ 1798281 := by norm_num
 
+
+/-- Exact hard square and simultaneous-capacity dimensions. -/
+theorem hard_capacity_dimensions :
+    1341 ^ 2 = 1798281 ∧
+    3 * 2 ^ 19 ≤ 1798281 ∧ 1798281 < 7 * 2 ^ 18 ∧
+    2 * 826950 ≤ 1798281 ∧ 1798281 < 3 * 826950 := by
+  exact ⟨rfl, by decide, by decide, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    320 + 1 + 1 = 322 := by
+  rfl
+
 end Yamamura.Research.PrimeRowCliqueCharacterSumset

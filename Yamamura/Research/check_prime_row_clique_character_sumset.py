@@ -5,7 +5,7 @@ from math import gcd, prod
 
 def options(v, edges, weights, budget):
     return {mask for mask in range(1 << v)
-            if mask.bit_count() % 2 == 0
+            if bin(mask).count("1") % 2 == 0
             and all((i, j) in edges for i, j in combinations(
                 [i for i in range(v) if mask >> i & 1], 2))
             and sum(weights[i] for i in range(v) if mask >> i & 1) <= budget}
@@ -45,7 +45,7 @@ def main():
             assert direct <= span
             # Nonnegative coordinate weighted coverage necessary for every reachable vector.
             for target in direct:
-                assert target.bit_count() <= sum(max((x & target).bit_count() for x in ss) for ss in sets)
+                assert bin(target).count("1") <= sum(max(bin(x & target).count("1") for x in ss) for ss in sets)
             count += 1
     s, p = 1341, 1798309
     n = s*s

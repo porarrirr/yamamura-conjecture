@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "plus-one-cyclotomic-factor-degree": {
+      "title": "plus-one cyclotomic factor degree",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CyclotomicFactorDegree",
+      "declaration": "Yamamura.natDegree_irreducible_factor_cyclotomic_zmod",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "near-half-38m-short-exponent": {
+      "title": "near-half 38m short exponent",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.NearHalfPrimeWitness",
+      "declaration": "Yamamura.Research.NearHalfPrimeWitness.pow_eq_short_offset",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -71,3 +71,7 @@ Replay:
     lake env lean Yamamura/Research/InvisibleShortenedCode.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.InvisibleShortenedCode` now compiles under Lean 4.36 and is kernel-checked: witness count from shortening `r − (cap+missing) ≤ w`, residual half-distance `(d+1)/2 ≤ b` (the Griesmer shortening arithmetic), and strict distance examples. Registered as graph node `invisible-shortened-code-input`. Binary shortening, Griesmer induction, and actual norm support bridges remain unformalized.

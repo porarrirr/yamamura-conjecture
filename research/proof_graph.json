@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "odd-square-34m-resultant-compression": {
+      "title": "odd-square 34m resultant compression",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FrobeniusResultantCompression",
+      "declaration": "Yamamura.geomPoly_resultant_frobenius",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

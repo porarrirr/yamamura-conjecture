@@ -3,6 +3,8 @@ module
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Tactic.NormNum.Prime
 public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.NumberTheory.DirichletCharacter.GaussSum
 
 public section
 
@@ -112,5 +114,54 @@ theorem q643_silent_group_data :
     Nat.powMod 2 1286 413449 = 121531 ∧
     Nat.powMod 2 214 413449 = 160108 ∧
     Nat.powMod 3 137602 413449 = 1 := by decide
+
+open scoped BigOperators
+
+/-- The additive lift sum in the imprimitive-character calculation.
+The lift is constant on each quotient residue, and cancellation is
+entirely geometric whenever the lift root is nontrivial. -/
+theorem additive_lifts_cancel {R : Type*} [Field R] (z : R)
+    (f r : ℕ) (c : ℕ → R) (hpow : (z^f)^r = 1) (hne : z^f ≠ 1) :
+    (∑ a ∈ Finset.range f, ∑ j ∈ Finset.range r, c a * z^(a + f*j)) = 0 := by
+  have hz : ∑ j ∈ Finset.range r, (z^f)^j = 0 := by
+    have h := geom_sum_mul (z^f) r
+    rw [hpow, sub_self] at h
+    exact (mul_eq_zero.mp h).resolve_right (sub_ne_zero.mpr hne)
+  simp only [pow_add, pow_mul, ← mul_assoc, ← Finset.mul_sum, hz, mul_zero, Finset.sum_const_zero]
+
+/-- Primitive Gauss sums on a residue ring need not assume a prime
+conductor. In characteristic prime to the conductor, the double
+Fourier sum at residue 1 proves nonvanishing. -/
+theorem primitive_residue_gauss_ne_zero {N : ℕ} [NeZero N]
+    {R : Type*} [Field R] (e : AddChar (ZMod N) R) (he : e.IsPrimitive)
+    (χ : DirichletCharacter R N) (hχ : χ.IsPrimitive) (hN : (N : R) ≠ 0) :
+    gaussSum χ e ≠ 0 := by
+  classical
+  intro h
+  have hs (a : ZMod N) : gaussSum χ (e.mulShift a) = 0 := by
+    rw [gaussSum_mulShift_of_isPrimitive e hχ a, h, mul_zero]
+  have hf :
+      (∑ a : ZMod N, gaussSum χ (e.mulShift a) * e (-a)) =
+      ∑ x : ZMod N, χ x * ∑ a : ZMod N, (e.mulShift (x-1)) a := by
+    simp only [gaussSum, Finset.sum_mul]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro x _
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro a _
+    rw [mul_assoc, AddChar.mulShift_apply, AddChar.mulShift_apply, ← e.map_add_eq_mul]
+    congr 2
+    ring
+  have ht :
+      (∑ x : ZMod N, χ x * ∑ a : ZMod N, (e.mulShift (x-1)) a) = (N : R) := by
+    rw [Finset.sum_eq_single 1]
+    · simp [ZMod.card]
+    · intro x _ hx
+      rw [AddChar.sum_eq_zero_of_ne_one (he (sub_ne_zero.mpr hx)), mul_zero]
+    · simp
+  rw [ht] at hf
+  have hz : (0 : R) = (N : R) := by simpa only [hs, zero_mul, Finset.sum_const_zero] using hf
+  exact hN hz.symm
 
 end Yamamura.FullDyadicFourier

@@ -465,8 +465,11 @@ It checks both nonzero and canceled 3-layers, a conductor-157
 case with and without an extra factor 9, the exact conductor-63
 period polynomial, the quartic, the repaired mod-4 mode in both a live and a silent real case,
 the exact oriented mod-8 word and norm probe, and the independent sparse
-mod-\(883^2\) evaluation. Lean checks finite modular consequences,
-not the character sums, field theory, or recurrence argument.
+mod-\(883^2\) evaluation. Lean checks the imprimitive additive-lift cancellation and
+the nonvanishing of primitive Gauss sums for composite residue
+rings in coprime characteristic, as well as finite modular
+consequences. The assembly of the complete group-ring formula,
+the field-theoretic transfer and the recurrence remain written proofs.
 
 The all-Q3 obligation remains to rule out the actual rational
 cancellations at marked primes in all nonzero modes (including
@@ -478,3 +481,5 @@ choice of a different odd 2-split character alone gives a signal.
 ## Lean verification status
 
 `Yamamura.Research.FullDyadicFourier` compiles under Lean 4.36 and is kernel-checked: mod-8 Laurent autocorrelation of the six Q3 harmonic coefficients, characteristic-2 three-layer addition, the p = 883 primality/stationary data with exact quartic factorization over `ZMod 883` and character table, seed windows, and the finite square-symbol/conductor-643 group calculations. Registered as graph node `full-dyadic-fourier-input`. Cyclotomic Fourier and class-field arguments remain written proofs.
+
+The imprimitive additive-lift cancellation and composite primitive Gauss nonvanishing are also kernel-checked; the graph entry still names only the independently verified quartic factorization.

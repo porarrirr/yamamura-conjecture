@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "nonbinary-prime-witness-input": {
+      "title": "nonbinary prime witness input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.NonbinaryPrimeWitness",
+      "declaration": "Yamamura.Research.NonbinaryPrimeWitness.inverse19_check",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

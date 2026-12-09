@@ -2,6 +2,8 @@ module
 
 namespace Yamamura.Research.NonbinaryPrimeWitness
 
+public section
+
 set_option maxRecDepth 10000
 
 /-- Sixty-four-bit binary modular exponentiation, unfolded by kernel reduction.
@@ -106,5 +108,7 @@ theorem strict_control_norm_factorization :
 theorem strict_control_upper_residue :
     modPow64 53 48 97 = 1 := by
   rfl
+
+end
 
 end Yamamura.Research.NonbinaryPrimeWitness

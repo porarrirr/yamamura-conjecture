@@ -68,3 +68,7 @@ Lean 4.36.0 now contains `Yamamura.Research.NonbinaryPrimeWitness`: kernel-reduc
     python3 scripts/verify.py
 
 First mathematical gap: for each prescribed residual hard degree, produce a nonzero actual quotient signature, or a violation of another independent actual kernel constraint. No proof that the signature is nonzero for every degree, no bound excluding all-even kernels, no GRH claim, and no closure of the target or new exhaustive finite frontier. Target/Result/graph/STATUS/route/workflow/verifier unchanged.
+
+## Lean verification status
+
+`Yamamura.Research.NonbinaryPrimeWitness` now compiles under Lean 4.36 and is kernel-checked: binary modular exponentiation with kernel-reduced inverse tables modulo 361 = 19² and 19 for the s = 80265, p = 19 control layer sums. Registered as graph node `nonbinary-prime-witness-input`. Nonbinary edge quotient theory, canonical kernel extraction, and actual witness bridges remain unformalized.

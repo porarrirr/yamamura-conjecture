@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "unramified-witness-banks-input": {
+      "title": "unramified witness banks input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.UnramifiedWitnessBanks",
+      "declaration": "Yamamura.Research.UnramifiedWitnessBanks.simultaneous_period",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

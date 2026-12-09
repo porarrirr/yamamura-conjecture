@@ -115,3 +115,7 @@ tests and verifier NOT RUN. First formalization: period of
 the geometric-sum recurrence and its resultant squareclass
 bridge. Still missing: a witness for each degree rather than
 positive-density families in particular inflations.
+
+## Lean verification status
+
+`Yamamura.Research.UnramifiedWitnessBanks` compiles under Lean 4.36 and is kernel-checked: geometric-sum period cycling `z^(a+ke) = z^a`, simultaneous recurrence closure at coprime period products, template dimensions, and Euler nonsquare seed certificates at 13 and 37 — the stated first formal goals. Registered as graph node `unramified-witness-banks-input`. The resultant bridge, fixed-modulus AP prime distribution, and density arguments remain unformalized.

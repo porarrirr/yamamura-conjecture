@@ -1,6 +1,6 @@
 # Further complete semiprime families and even-order composite cofactors
 
-Refs #1 (target/exploration), #117, #123, #125. Primary role: mathematical research. This extends #125, not an independent claim of its local norm lemma. Candidate only.
+Refs #1 (target/exploration), #117, #123, #125. Primary role: mathematical research; orbit valuation parity arithmetic is Lean verified, while unramified fiber valuation is not. This extends #125, not an independent claim of its local norm lemma. Candidate only.
 
 ## Claims
 

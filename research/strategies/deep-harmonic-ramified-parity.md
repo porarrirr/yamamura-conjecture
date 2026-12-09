@@ -1,6 +1,6 @@
 # Stabilization of ramified harmonic square classes
 
-Refs #1, #12, #15, #2. Primary role: mathematical research (exploration, target). Candidate proof, not Lean checked. The target and proof graph remain unchanged.
+Refs #1, #12, #15, #2. Primary role: mathematical research (exploration, target). Candidate proof; finite-field inverse-sum cancellation is Lean verified, while the mod-p² block identity and harmonic stabilization are not. The target and proof graph remain unchanged.
 
 ## Claim and scope
 
@@ -19,7 +19,7 @@ For an odd square d and even a, k=2 or any k=2,3 mod 4 with k>=2 would certify n
 
 ## Proof of the new harmonic stabilization
 
-For any p>=5 and integer B>=1, U(pB) is divisible by p^2. Indeed for 0<=b<B, expand (bp+r)^(-1) = r^(-1)-bp r^(-2) modulo p^2. The sum of r^(-2) over 1<=r<p vanishes modulo p by the cyclicity of F_p^*. Pairing r and p-r gives sum r^(-1) = -p sum r^(-2)/2 modulo p^2, hence zero. Each complete block contributes zero modulo p^2.
+For any p>=5 and integer B>=1, U(pB) is divisible by p^2. Indeed for 0<=b<B, expand (bp+r)^(-1) = r^(-1)-bp r^(-2) modulo p^2. The sum of r^(-2) over 1<=r<p vanishes modulo p by the cyclicity of F_p^*. Pairing r and p-r gives sum r^(-1) = -p sum r^(-2)/2 modulo p^2, hence zero. The underlying total inverse-sum cancellation in odd-prime finite fields is kernel-checked in `Yamamura.Research.HarmonicFiniteField`; the second-order expansion is not. Each complete block contributes zero modulo p^2.
 
 The exact identity h_(pN)=h_N/p+U(pN) gives
 
@@ -51,4 +51,4 @@ The companion Python script exhausts the positive harmonic tree for primes 5<=p<
 
 Observed: 166 primes, 2539 positive nodes, 189 with v_p(h_d)>=2, zero p-free odd-square d among those 189. This is a finite digit-depth search only, not a universal nonexistence proof. A larger attempted run through p<=10000 and six digits did not finish and no coverage is claimed. Independent checks of the fast harmonic evaluation against direct modular summation and exact gcds are provided by the replay script.
 
-Lean, lake, elan unavailable; standard tests and verifier NOT RUN. First formal goal: U(pB)=0 mod p^2 for p>=5, then harmonic recurrence and the nonintegral Taylor minimum from #12. On a Lean-enabled checkout run lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py. Exact computational replay: python3 Yamamura/Research/deep_harmonic_parity.py. Remaining obstacle: find a square cofactor with deep harmonic valuation and the gcd property, or bypass the harmonic criterion by a degree-dependent witness. No universal theorem, no formal graph link, no route selection.
+Lean, lake, elan unavailable; standard tests and verifier NOT RUN. The finite-field inverse cancellation ingredient is now formalized. First remaining formal goal: U(pB)=0 mod p^2 for p>=5, then harmonic recurrence and the nonintegral Taylor minimum from #12. On a Lean-enabled checkout run lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py. Exact computational replay: python3 Yamamura/Research/deep_harmonic_parity.py. Remaining obstacle: find a square cofactor with deep harmonic valuation and the gcd property, or bypass the harmonic criterion by a degree-dependent witness. No universal theorem, no formal graph link, no route selection.

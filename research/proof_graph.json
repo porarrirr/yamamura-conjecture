@@ -8,6 +8,64 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "jordan-prime-interval": {
+      "title": "n ≥ 8 で n/2 < p ≤ n−3 を満たす素数",
+      "issue": 1,
+      "state": "formal",
+      "declaration": "Yamamura.Research.JordanPrimeInterval.exists_prime_mid",
+      "module": "Yamamura.Research.JordanPrimeInterval",
+      "depends_on": [],
+      "linked": []
+    },
+    "local-degree-gal-order": {
+      "title": "局所最小多項式の次数の約数は大域ガロア群の位数も割る",
+      "issue": 1,
+      "state": "formal",
+      "declaration": "Yamamura.Research.JordanPrimeCycle.dvd_gal_card_of_dvd_local_minpoly_natDegree",
+      "module": "Yamamura.Research.JordanPrimeCycle",
+      "depends_on": [],
+      "linked": []
+    },
+    "logarithmic-irreducibility": {
+      "title": "打ち切り対数多項式の既約性（既知結果の形式化）",
+      "issue": 1,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
+    "logarithmic-local-degree": {
+      "title": "候補素数 p に対する打ち切り対数の局所次数の p による可除性",
+      "issue": 1,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
+    "jordan-local-degree-bridge": {
+      "title": "次数 8 以上で局所次数から交代群包含へ帰着",
+      "issue": 1,
+      "state": "formal",
+      "declaration": "Yamamura.Research.JordanPrimeCycle.gal_alternating_le_of_local_degrees",
+      "module": "Yamamura.Research.JordanPrimeCycle",
+      "depends_on": [
+        "jordan-prime-interval",
+        "local-degree-gal-order",
+        "logarithmic-irreducibility",
+        "logarithmic-local-degree"
+      ],
+      "linked": [
+        "jordan-prime-interval",
+        "local-degree-gal-order"
+      ]
+    },
+    "two-long-prime-window": {
+      "title": "n ≥ 12 で n/2 < p < n を満たす相異なる二素数",
+      "issue": 1,
+      "state": "formal",
+      "declaration": "Yamamura.Research.JordanPrimeInterval.exists_two_primes_mid",
+      "module": "Yamamura.Research.JordanPrimeInterval",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

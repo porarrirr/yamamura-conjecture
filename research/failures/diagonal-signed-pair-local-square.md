@@ -60,10 +60,47 @@ and the band product over the nonidentity \(n\)-th roots is
 The removed power \(7(n-1)\) is even. Thus this is not an actual
 counterexample to the global Yamamura claim.
 
+## It really contributes to the above-degree residual
+
+The complete below-degree vector can also be subtracted here.
+There are 132667 eligible below-degree gcds, after the same residue
+degree and split filters as in the conductor-91 example.
+Only seven depth-one roots in conductors divisible by 793 contribute
+to the cubic labels. Their ratio-bit vectors, ordered by underlying
+prime, are
+\[
+ (0,0,0),\ (0,0,0),\ (1,0,1),\ (0,0,0),\
+ (0,0,0),\ (1,1,0),\ (1,0,1).
+\]
+Thus the below-degree contribution is \((1,1,0)\), and the
+above-degree residual is \((0,1,1)\). The local-square prime
+above contributes \((1,0,1)\), so it contributes to a contrast
+actually needed by that residual (the third one). After taking
+it out, the residual \((1,1,0)\) is still nonzero: reciprocity
+forces **another** above-degree signed column, but does not make
+that column a nonsquare witness.
+
+The exhaustive sieve and residue characters replay with
+the Python flag --below. The seven actual second digits
+independently replay with the C++ flag --below. For these seven
+primes \(p^2>n\), write \(n=mp+r\) and let \(x\ne1\) be the
+residue and \(\widetilde x\) its Teichmüller lift modulo \(p^2\).
+The multiples of \(p\) contribute
+\(\sum_{j=1}^m\widetilde x^j/j\) to \(pF_n(\widetilde x)\).
+For \(p\nmid j\), group \(j\) modulo \(p\) and use geometric
+sums. With \(L_p(x)=\sum_{j=1}^{p-1}x^j/j\) and
+\(P_r(x)=\sum_{j=1}^r x^j/j\), the contribution is \(p\) times
+\[
+ \frac{ (1-x^m)L_p(x)+(x^m-x^{m+1})P_r(x)}{1-x}.
+\]
+This uses all actual terms modulo \(p^2\), with no lift error;
+the constant term contributes \(p\).
+
 ## Exact replay and next goal
 
 - g++ -O3 -std=c++17 -Wall -Wextra Yamamura/Research/check_diagonal_angular_split.cpp -o /tmp/q3diag-angular-split && /tmp/q3diag-angular-split
 - python3 Yamamura/Research/check_diagonal_angular_relative.py --large (python-flint)
+- /tmp/q3diag-angular-split --below ; python3 Yamamura/Research/check_diagonal_angular_relative.py --below
 - python3 Yamamura/Research/check_diagonal_cubic_dyadic.py (python-flint, SymPy)
 - python3 scripts/verify.py
 

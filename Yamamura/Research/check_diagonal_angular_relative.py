@@ -7,6 +7,7 @@ from math import gcd
 import sys
 
 from flint import nmod_poly
+from sympy import primerange, primitive_root
 from check_diagonal_cubic_dyadic import det, local_label, quartile
 
 N,P,G,F=50936769,67915693,5,793
@@ -66,6 +67,69 @@ def class_proof():
     assert 2*11**7<=N<3*11**7 and N%11
     b=(pow(2,N,11)+1)*pow(3*pow(2,N-1,11),-1,11)%11
     assert b==2 and pow(b,5,11)==10
+
+
+def below():
+    lq,lr=local_label(13,2),local_label(61,2)
+    lab={x:(lq[x%13]+2*lr[x%61])%3 for x in range(1,F) if gcd(x,F)==1}
+    C=[tuple(x for x in lab if lab[x]==j) for j in range(3)]
+    assert lab[3]==1
+    tally=[0]*3
+    actual=[]
+    counted=[0]*5
+    qs=(3,13,61)
+    for p0 in primerange(3,N//2+1):
+        p=int(p0)
+        if gcd(p,N)!=1 or lab[p%F]!=0:
+            continue
+        h=p
+        while h*p<=N:h*=p
+        m=N//h
+        if m<=1 or any(pow(p,(q-1)//2,q)!=1 for q in (13,61)):
+            continue
+        counted[0]+=1
+        inv=[0,1]+[0]*(m-1)
+        for j in range(2,m+1):inv[j]=p-(p//j)*inv[p%j]%p
+        x=nmod_poly([0,1],p)
+        H=nmod_poly(inv[1:],p)
+        pol=H.gcd(x.pow_mod(N,H)-1)
+        if not pol.degree():continue
+        counted[1]+=1
+        for g,_ in pol.factor()[1]:
+            counted[2]+=1
+            if g.degree()%2==0:continue
+            counted[3]+=1
+            d=N
+            for q in qs:
+                while d%q==0 and x.pow_mod(d//q,g).is_one():d//=q
+            if d%F:continue
+            counted[4]+=1
+            assert g.degree()==1 and h==p
+            c=int(g[0])
+            z=-c%p
+            w=pow(int(primitive_root(p)),(p-1)//F,p)
+            label=lab[next(i for i in lab if pow(w,i,p)==pow(z,d//F,p))]
+            et=[sum(pow(w,a,p) for a in Cj)%p for Cj in C]
+            gamma=[(-9*et[j]-7*et[(j+1)%3]-8*et[(j+2)%3])%p for j in range(3)]
+            bits=[int(pow(gamma[(i+label)%3]*pow(gamma[(i+label+1)%3],-1,p)%p,
+                          (p-1)//2,p)==p-1) for i in range(3)]
+            actual.append((p,d,c,label,bits))
+            tally=[a^b for a,b in zip(tally,bits)]
+    assert counted==[132667,9,9,9,7]
+    assert actual==[
+        (65027,793,18429,1,[0,0,0]),
+        (128467,64233,363,1,[0,0,0]),
+        (556687,92781,373692,2,[1,0,1]),
+        (7836427,435357,6884435,1,[0,0,0]),
+        (10448569,1306071,7386737,0,[0,0,0]),
+        (12532573,7137,10785675,1,[1,1,0]),
+        (16700581,835029,3627557,0,[1,0,1])]
+    # The seven nonzero second digits are independently checked in C++.
+    assert tally==[1,1,0]
+    residual=[a^b for a,b in zip(tally,[1,0,1])]
+    assert residual==[0,1,1]
+    assert [a^b for a,b in zip(residual,[1,0,1])]==[1,1,0]
+    print("conductor 793: all 132667 eligible below-degree gcds PASS; residual after known local-square prime [1,1,0]")
 
 
 def lift_evaluate(iv):
@@ -138,5 +202,7 @@ def large():
 if __name__=="__main__":
     class_proof()
     print("conductor 793: dyadic contrast, gamma norm, and signed pair PASS")
+    if "--below" in sys.argv:
+        below()
     if "--large" in sys.argv or "--lifts-only" in sys.argv:
         large()

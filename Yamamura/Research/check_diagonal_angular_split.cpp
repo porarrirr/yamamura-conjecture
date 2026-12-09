@@ -2,6 +2,8 @@
 #include <cassert>
 #include <cstdint>
 #include <iostream>
+#include <array>
+#include <string>
 #include <vector>
 
 using u64=std::uint64_t;
@@ -14,7 +16,39 @@ u64 power(u64 x,u64 n,u64 p) {
     for (;n;n>>=1,x=u128(x)*x%p) if (n&1) v=u128(v)*x%p;
     return v;
 }
-int main() {
+u64 below_digit(u64 p,u64 b) {
+    constexpr u64 n=50936769;
+    assert(p*p>n && p<n);
+    const u64 z=p-b,Z=power(z,p,p*p),m=n/p,r=n%p;
+    assert(z!=1 && Z%p==z);
+    const auto cp=[&](u64 a){return ((power(a,p,p*p)+p*p-a)%(p*p))/p;};
+    std::vector<u32> inv(r+1);
+    if (r>=1) inv[1]=1;
+    for (u64 j=2;j<=r;++j) inv[j]=p-(p/j)*inv[p%j]%p;
+    u64 part=0;
+    for(u64 j=1,x=z;j<=r;++j,x=x*z%p) part=(part+x*inv[j])%p;
+    const u64 L=(cp(z-1)+p-cp(z))%p;
+    const u64 S=((p+1-power(z,m,p))*L+(p+power(z,m,p)-power(z,m+1,p))*part)
+                %p*power((1+p-z)%p,p-2,p)%p;
+    u64 R=p+p*S;
+    for (u64 i=1,x=Z;i<=m;++i,x=u128(x)*Z%(p*p)) {
+        u64 u=power(i,p-2,p);
+        u=(u128(u)*(p*p+2-i*u))%(p*p);
+        R=(R+u128(x)*u)%(p*p);
+    }
+    assert(R%p==0);
+    return (R%(p*p))/p;
+}
+int main(int argc,char**argv) {
+    if (argc==2 && std::string(argv[1])=="--below") {
+        const std::array<std::array<u64,3>,7> rows{{
+            {65027,18429,4249}, {128467,363,115457}, {556687,373692,63443},
+            {7836427,6884435,1095627}, {10448569,7386737,2739599},
+            {12532573,10785675,8807145}, {16700581,3627557,12616556}}};
+        for (const auto& a:rows) assert(below_digit(a[0],a[1])==a[2]);
+        std::cout<<"seven below-degree stationary digits PASS"<<std::endl;
+        return 0;
+    }
     constexpr u64 s=7137,n=s*s,k=n/3,p=67915693,g=5;
     assert(p==n+k+1 && k%3==0 && n==50936769);
     assert(6*(1ULL<<25)<=4*n && 4*n<7*(1ULL<<25));

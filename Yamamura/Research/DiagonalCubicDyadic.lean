@@ -83,4 +83,10 @@ theorem second_band_at_eleven :
       50936769 % 10 = 9 := by
   decide
 
+/-- Even after the local-square prime, the remaining signed contrast is nonzero. -/
+theorem residual_beyond_square_column :
+    ((1, 0, 1) : ZMod 2 × ZMod 2 × ZMod 2) - (1, 1, 0) - (1, 0, 1)
+      = (1, 1, 0) := by
+  decide
+
 end Yamamura.Research.DiagonalCubicDyadic

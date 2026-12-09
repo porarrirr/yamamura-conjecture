@@ -9,7 +9,7 @@ namespace Yamamura.Research
 
 public theorem reciprocal_sub_identity {K : Type*} [Field K] {x : K}
     (hx : x ≠ 0) : (1 - x⁻¹) = (-x⁻¹) * (1 - x) := by
-  field_simp [hx] <;> ring
+  field_simp [hx]; ring
 
 public theorem reciprocal_euler_complement {K : Type*} [Field K] {x d : K}
     (hx : x ≠ 0) (m : ℕ) (h : (-x⁻¹)^m = -1) :

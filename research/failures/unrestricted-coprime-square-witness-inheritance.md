@@ -1,0 +1,7 @@
+# Unrestricted coprime-square witness inheritance is false
+
+Refs #1, #291–293, #306, and the sibling strategy all-band-neutral-conductor-blocks.md. Refuted auxiliary claim: if N is an odd composite square in the hard quarter, p is an unramified nonsingular second-band witness for N, and t is an odd prime coprime to Np such that Nt^2 remains in the hard quarter and in a second p-power band, then p remains a witness.
+
+Counterexample: N=3249=57^2, p=11, t=127, Nt^2=52403121. Exact second-band unit residues of ((-2)^n-1)/(-3) modulo 11 are respectively 6 and 1. Both are nonzero and -2 has order 5; neither degree is divisible by 5 or 11. Thus the actual normalized discriminant is a nonsquare in Q_11 at N and square in Q_11 at Nt^2 by the established band-two bridge. Both hard-quarter inequalities are exact. This is not a global square counterexample or a refutation of the p-ramified inflation theorem. In contrast t=131 preserves the negative sign, in the same band and hard quarter, because t^2 is 1 modulo 5.
+
+Replay: python3 Yamamura/Research/check_all_band_neutral_conductor_blocks.py (Python 3.13.5/SymPy 1.14.0, passed). Large resultants not directly evaluated; the controls use the exact Band-2 reduction. A valid restricted induction is the root-permutation and matching-leading-digit criterion in the sibling strategy. The universal selection of a prime and an admissible descent is not established. No change of target or proof graph.

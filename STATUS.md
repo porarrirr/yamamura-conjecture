@@ -16,7 +16,15 @@
 
 ## 経路外の成果・候補
 
-記録なし。
+| 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
+| --- | --- | --- | --- |
+| 奇数幾何多項式resultantのトレース圧縮 (`odd-trace-resultant-compression`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.oddGeom_resultant_eq_trace_of_embedding` | — |
+| 整数係数resultantの半次数トレース圧縮 (`integer-trace-resultant-compression`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.oddGeom_resultant_eq_trace_int` | `odd-trace-resultant-compression` (参照確認済み) |
+| 有理係数resultantの半次数トレース圧縮 (`rational-trace-resultant-compression`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.oddGeom_resultant_eq_trace_rat` | `odd-trace-resultant-compression` (参照確認済み) |
+| 奇数次数判別式の半次数resultantへの接続 (`odd-discriminant-resultant-compression`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.discr_mul_leadingCoeff_eq_trace` | `rational-trace-resultant-compression` (参照確認済み) |
+| スケールした整数行列の行列式付値 (`scaled-determinant-valuation`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.padicValInt_det_smul` | — |
+| 非特異スケール残余ブロックの厳密な付値 (`scaled-residual-exact-valuation`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.padicValInt_det_smul_of_not_dvd` | `scaled-determinant-valuation` (参照確認済み) |
+| ブロック三角行列でのmod-p二乗残余証明 (`block-scaled-residual-certificate`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.padicValInt_det_fromBlocks_scaled_residual` | `scaled-determinant-valuation` (参照確認済み) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

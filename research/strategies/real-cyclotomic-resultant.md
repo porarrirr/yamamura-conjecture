@@ -52,9 +52,47 @@ For the 12 tested degrees 5,9,…,49, the resulting integer was nonsquare.
 At degree 9 the computed resultant agrees with the published factorization.
 No uniform nonsquare claim is made. Lean and repository checks not run.
 
-Next obligation: force a nonsquare uniformly for n ≡ 1 mod 4, especially
-at square degrees. For a prime p not dividing n, if there is just one common
-linear factor of S_m and R modulo p, the mod-p² calculation can be localized:
-lift that root of S_m and test R there, because the complementary resultant
-is a unit. Test and prove this odd-valuation criterion next; no claim is made
-that a suitable p always exists.
+## A mod-$p^2$ certificate even when the resultant vanishes mod $p$
+
+Suppose $n\equiv1\pmod4$, $p\nmid n$ is prime, and $M$ is the integer
+multiplication matrix of $R$ in the power basis modulo $S_m$. Let $d$
+be the nullity of $M$ mod $p$. It is also the degree of
+$\gcd(\overline S_m,\overline R)$: writing $\overline S_m=G S'$ and
+$\overline R=G R'$ with $S',R'$ coprime, the residue class of a polynomial
+lies in the kernel precisely when it is a multiple of $S'$.
+
+Work over $\mathbf Z_{(p)}$ and eliminate all possible unit pivots,
+allowing row and column swaps. After $m-d$ pivots the matrix is block
+upper triangular with units on the leading diagonal and a $d$ by $d$
+lower-right block $B$ divisible by $p$ entrywise. Consequently
+$$
+   v_p(\det M) = d+v_p(\det(B/p)).
+$$
+All operations that produce $B\bmod p^2$ can be performed in
+$\mathbf Z/p^2\mathbf Z$, since only units have been inverted. If $d$ is
+odd and $B/p\bmod p$ is invertible, the resultant has valuation exactly
+$d$. Because $p\nmid n$, and $L^{n-1}$ has even valuation, the
+discriminant is nonsquare. Failure of this test says nothing about the
+square class. This avoids a simple-root hypothesis and does not require
+any roots to be rational over $\mathbf F_p$.
+
+Replay:
+
+```sh
+node Yamamura/Research/real_cyclotomic_resultant.js --valuation
+```
+
+All primes up to 10,000 were eligible for the search, except those
+dividing the degree. It finds witnesses for 15 of the 20 degrees
+5,9,…,81; each reported valuation was checked against the direct exact
+resultant, not only against the compressed matrix. In particular:
+(n,p,v) = (9,1531,1), (25,11,1), (81,109,1). No witness of this type
+was found in range for n=29,37,41,49,73. A synthetic degree-21 matrix
+at p=43 exercises nullity 3, verifies valuation 3 by exact determinant,
+and rejects the companion synthetic case with a singular scaled block.
+
+The test removes the need to factor the full integer resultant for
+an individual witness. It does not supply a prime uniformly. The
+remaining mathematical obligation is to force nonsquareness at all
+remaining degrees, especially square degrees. Do not treat a bounded
+prime search as a uniform result.

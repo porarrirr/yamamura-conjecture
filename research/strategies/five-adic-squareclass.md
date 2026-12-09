@@ -1,7 +1,7 @@
 # Complete 5-adic square classes in degrees 1 mod 4
 
 Refs #1; complements #2, #12 and #15. Primary role: mathematical research.
-Candidate only, not a formal theorem; fixed target and route unchanged.
+Candidate only; the first two `H_m` factor identities over `F_5` are formalized, while the full theorem is not; fixed target and route unchanged.
 
 ## Claim
 
@@ -36,7 +36,10 @@ The published discriminant formula is D=n q^(-(n-1)) Res(G_n,A)
 
 The four factorizations over F_5 are:
 H_1=X; H_2=3X(X+2); H_3=2X(X-2)(X+1);
-H_4=-X(X-1)(X^2-X+1).
+H_4=-X(X-1)(X^2-X+1). The equivalent forms `H_1=X` and
+`H_2=X(1+3X)` are kernel-checked in
+`Yamamura.Research.FiveAdicHarmonicFactors`; the `H_3` and `H_4`
+identities remain unformalized.
 The nonzero roots have orders 4 (H_2), 4 and 2 (H_3),
 and 1 and 6 (H_4). None is a root of G_d: d=1 mod 4 is odd
 and 5 does not divide d, so G_d(1)=d !=0. Hence Res(B,A) is a
@@ -112,8 +115,8 @@ Final replay took 15.19 seconds, peak RSS 136516 KB.
 
 Lean/lake/elan absent; standard harness NOT RUN. First unresolved
 formal obligation: finite harmonic tree induction with rational
-5-valuation; then translation identity, valuation bound and
-cyclotomic norm. Next commands on Lean 4.36.0 checkout:
+5-valuation; then the remaining H_3/H_4 identities, translation identity,
+valuation bound and cyclotomic norm. Next commands on Lean 4.36.0 checkout:
 lake exe cache get; python3 -m unittest discover -s tests;
 python3 scripts/verify.py.
 

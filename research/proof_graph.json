@@ -8,6 +8,24 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "five-adic-harmonic-one": {
+      "title": "F5でのH1=X",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FiveAdicHarmonicFactors",
+      "declaration": "Yamamura.harmonicPoly5_one",
+      "depends_on": [],
+      "linked": []
+    },
+    "five-adic-harmonic-two": {
+      "title": "F5でのH2の線形分解",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FiveAdicHarmonicFactors",
+      "declaration": "Yamamura.harmonicPoly5_two",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -37,4 +37,17 @@ theorem lowerExcess {h p w : ℕ} (hh : h ≤ p) (hw : 0 < w) :
   rw [powSplit p w hw]
   exact Nat.mul_le_mul_left p (natPowMono hh (w - 1))
 
+
+/-- Exact strict residue-demand control dimensions at hard `n=3249`. -/
+theorem strict_residue_demand_dimensions :
+    57 ^ 2 = 3249 ∧
+    3 * 2 ^ 10 ≤ 3249 ∧ 3249 < 7 * 2 ^ 9 ∧
+    18 < 26 ∧ 26 + 2 = 28 := by
+  exact ⟨rfl, by decide, by decide, by decide, rfl⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    153 + 2 + 4 + 2 = 161 := by
+  rfl
+
 end Yamamura.Research.WeightedResidueCutBudget

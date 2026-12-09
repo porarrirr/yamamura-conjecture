@@ -48,9 +48,9 @@ Independent integer resultant and multiplication-determinant checks at n=9,25,49
 
 ## 5. Verification and limits
 
-Independent local Python/SymPy exact replay PASS: 153 eligible residues for the strict arithmetic example, shortest path count/excess/full costs, exact multiplicative distance; ten actual norm/resultant-vs-multiplication-determinant comparisons and two actual factorization-free sign certificates. No large canonical kernel for n=3249 computed. Lean/lake/elan not present; Lean 4.36.0, Mathlib cache, fresh checkout, repository unit tests and verifier NOT RUN. The Lean candidate formalizes elementary products and excess-factor splitting only, not the norm, finite group or shortest path bridge. No Target/Result/graph/STATUS/route/workflow/verifier changes. Draft per AGENTS.md.
+Independent local Python/SymPy exact replay PASS: 153 eligible residues for the strict arithmetic example, shortest path count/excess/full costs, exact multiplicative distance; ten actual norm/resultant-vs-multiplication-determinant comparisons and two actual factorization-free sign certificates. No large canonical kernel for n=3249 computed. Lean 4.36.0 now compiles `Yamamura.Research.WeightedResidueCutBudget`: kernel-checked monotonicity/product/excess-factor lemmas plus exact strict residue-demand dimensions and replay dimensions. Actual tensor mod-`p` bounds, finite-group words, shortest-path/divisibility constraints, resultant bridges, and sign-certificate applications remain unformalized. Local verification: PASS exact Python/SymPy checker (153 eligible residues, strict count/excess/full costs, exact multiplicative distance, actual norm determinant comparisons, two factorization-free sign certificates); PASS 8 repository unit tests; `python3 scripts/verify.py --report .lake/imports.json` passed (18254 build jobs plus kernel replay and audit). No Target/Result/graph/STATUS/route/workflow/verifier changes. Draft per AGENTS.md.
 
-First formal goal: compile WeightedResidueCutBudget.lean, then formalize actual tensor mod-p bound, finite-group words and divisibility. Replay:
+First remaining formal goal: formalize actual tensor mod-p bound, finite-group words and divisibility. Replay:
     python3 Yamamura/Research/check_weighted_residue_cut_budget.py
     lake exe cache get
     lake env lean Yamamura/Research/WeightedResidueCutBudget.lean

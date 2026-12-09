@@ -2,6 +2,8 @@ module
 
 namespace Yamamura.Research.PeriodicBandTwoHardCover
 
+public section
+
 /-- Exact endpoint scales for the periodic hard-cover certificate. -/
 theorem endpoint_hard_scales :
     44000003 ^ 2 = 1936000264000009 ∧
@@ -25,5 +27,7 @@ theorem first_block_endpoints :
 theorem replay_dimensions :
     13 + 26 + 613 + 78 = 730 := by
   rfl
+
+end
 
 end Yamamura.Research.PeriodicBandTwoHardCover

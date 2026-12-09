@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "bounded-index-prime-support-exclusion": {
+      "title": "bounded-index prime-support exclusion",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.BoundedIndexPrimeDivisor",
+      "declaration": "Yamamura.Research.BoundedIndexPrimeDivisor.eq_prime_of_prime_dvd_mul_prime_pow_of_gt",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

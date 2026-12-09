@@ -26,14 +26,13 @@ private theorem resultant_remainder_step (f g q s : ℚ[X]) (m n d : ℕ)
   have h : d+(m-d)=m := Nat.add_sub_of_le hd
   rw [mul_comm d n,← mul_add,add_comm (m-d),h,mul_comm n m,mul_comm]
 
-macro "seed_poly_eq" : tactic => `(tactic|
-  (ext i; by_cases hi : i≤9
-   · interval_cases i <;>
-       norm_num [coeff_add,coeff_mul,coeff_C_mul,coeff_X_pow,coeff_X,coeff_one,Finset.Nat.antidiagonal_succ]
-   · rw [coeff_eq_zero_of_natDegree_lt (show _ < i by
-          exact (show _ ≤ 9 by compute_degree!).trans_lt (by omega)),
-        coeff_eq_zero_of_natDegree_lt (show _ < i by
-          exact (show _ ≤ 9 by compute_degree!).trans_lt (by omega))]))
+private theorem eq_of_coeff_prefix {f g : ℚ[X]} (hf : f.natDegree≤9) (hg : g.natDegree≤9)
+    (h : ∀ i≤9, f.coeff i=g.coeff i) : f=g := by
+  ext i
+  by_cases hi : i≤9
+  · exact h i hi
+  · rw [coeff_eq_zero_of_natDegree_lt (hf.trans_lt (by omega)),
+        coeff_eq_zero_of_natDegree_lt (hg.trans_lt (by omega))]
 
 private def f0 : ℚ[X] := C (1:ℚ) * X^8 + C (1:ℚ) * X^7 + C (1:ℚ) * X^6 + C (1:ℚ) * X^5 + C (1:ℚ) * X^4 + C (1:ℚ) * X^3 + C (1:ℚ) * X^2 + C (1:ℚ) * X^1 + C (1:ℚ) * X^0
 private def raw : ℚ[X] := C (1/9:ℚ) * X^9 + C (1/8:ℚ) * X^8 + C (1/7:ℚ) * X^7 + C (1/6:ℚ) * X^6 + C (1/5:ℚ) * X^5 + C (1/4:ℚ) * X^4 + C (1/3:ℚ) * X^3 + C (1/2:ℚ) * X^2 + C (1:ℚ) * X^1
@@ -48,7 +47,12 @@ private theorem harmonic_seed : seedHarmonicPoly 9 = raw := by
 set_option maxHeartbeats 3000000 in
 private theorem raw_step :
     f0.resultant raw 8 9 = f0.resultant f1 8 7 := by
-  have he : raw=f1+f0*q0 := by unfold raw f1 f0 q0; seed_poly_eq
+  have he : raw=f1+f0*q0 := by
+    unfold raw f1 f0 q0
+    apply eq_of_coeff_prefix (by compute_degree!) (by compute_degree!)
+    intro i hi
+    interval_cases i <;>
+      norm_num [coeff_add,coeff_mul,coeff_C_mul,coeff_X_pow,coeff_X,coeff_one,Finset.Nat.antidiagonal_succ]
   rw [he,resultant_add_mul_right]
   · change f0.resultant f1 8 (7+2) = _
     rw [resultant_add_right_deg]
@@ -68,7 +72,10 @@ private theorem step1 :
     f0.resultant f1 8 7 = (1/56:ℚ)^2 * f1.resultant f2 7 6 := by
   have he : f0=f2+f1*q1 := by
     unfold f0 f2 f1 q1
-    seed_poly_eq
+    apply eq_of_coeff_prefix (by compute_degree!) (by compute_degree!)
+    intro i hi
+    interval_cases i <;>
+      norm_num [coeff_add,coeff_mul,coeff_C_mul,coeff_X_pow,coeff_X,coeff_one,Finset.Nat.antidiagonal_succ]
   have hc : f1.coeff 7 = (1/56:ℚ) := by
     norm_num [f1,coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_one]
   have hq : q1.natDegree ≤ 1 := by unfold q1; compute_degree!
@@ -84,7 +91,10 @@ private theorem step2 :
     f1.resultant f2 7 6 = (-4/45:ℚ)^2 * f2.resultant f3 6 5 := by
   have he : f1=f3+f2*q2 := by
     unfold f1 f3 f2 q2
-    seed_poly_eq
+    apply eq_of_coeff_prefix (by compute_degree!) (by compute_degree!)
+    intro i hi
+    interval_cases i <;>
+      norm_num [coeff_add,coeff_mul,coeff_C_mul,coeff_X_pow,coeff_X,coeff_one,Finset.Nat.antidiagonal_succ]
   have hc : f2.coeff 6 = (-4/45:ℚ) := by
     norm_num [f2,coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_one]
   have hq : q2.natDegree ≤ 1 := by unfold q2; compute_degree!
@@ -100,7 +110,10 @@ private theorem step3 :
     f2.resultant f3 6 5 = (-3/160:ℚ)^2 * f3.resultant f4 5 4 := by
   have he : f2=f4+f3*q3 := by
     unfold f2 f4 f3 q3
-    seed_poly_eq
+    apply eq_of_coeff_prefix (by compute_degree!) (by compute_degree!)
+    intro i hi
+    interval_cases i <;>
+      norm_num [coeff_add,coeff_mul,coeff_C_mul,coeff_X_pow,coeff_X,coeff_one,Finset.Nat.antidiagonal_succ]
   have hc : f3.coeff 5 = (-3/160:ℚ) := by
     norm_num [f3,coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_one]
   have hq : q3.natDegree ≤ 1 := by unfold q3; compute_degree!
@@ -116,7 +129,10 @@ private theorem step4 :
     f3.resultant f4 5 4 = (8/3:ℚ)^2 * f4.resultant f5 4 3 := by
   have he : f3=f5+f4*q4 := by
     unfold f3 f5 f4 q4
-    seed_poly_eq
+    apply eq_of_coeff_prefix (by compute_degree!) (by compute_degree!)
+    intro i hi
+    interval_cases i <;>
+      norm_num [coeff_add,coeff_mul,coeff_C_mul,coeff_X_pow,coeff_X,coeff_one,Finset.Nat.antidiagonal_succ]
   have hc : f4.coeff 4 = (8/3:ℚ) := by
     norm_num [f4,coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_one]
   have hq : q4.natDegree ≤ 1 := by unfold q4; compute_degree!
@@ -132,7 +148,10 @@ private theorem step5 :
     f4.resultant f5 4 3 = (-131251/1728:ℚ)^2 * f5.resultant f6 3 2 := by
   have he : f4=f6+f5*q5 := by
     unfold f4 f6 f5 q5
-    seed_poly_eq
+    apply eq_of_coeff_prefix (by compute_degree!) (by compute_degree!)
+    intro i hi
+    interval_cases i <;>
+      norm_num [coeff_add,coeff_mul,coeff_C_mul,coeff_X_pow,coeff_X,coeff_one,Finset.Nat.antidiagonal_succ]
   have hc : f5.coeff 3 = (-131251/1728:ℚ) := by
     norm_num [f5,coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_one]
   have hq : q5.natDegree ≤ 1 := by unfold q5; compute_degree!
@@ -148,7 +167,10 @@ private theorem step6 :
     f5.resultant f6 3 2 = (-14611321507388/844114425049:ℚ)^2 * f6.resultant f7 2 1 := by
   have he : f5=f7+f6*q6 := by
     unfold f5 f7 f6 q6
-    seed_poly_eq
+    apply eq_of_coeff_prefix (by compute_degree!) (by compute_degree!)
+    intro i hi
+    interval_cases i <;>
+      norm_num [coeff_add,coeff_mul,coeff_C_mul,coeff_X_pow,coeff_X,coeff_one,Finset.Nat.antidiagonal_succ]
   have hc : f6.coeff 2 = (-14611321507388/844114425049:ℚ) := by
     norm_num [f6,coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_one]
   have hq : q6.natDegree ≤ 1 := by unfold q6; compute_degree!
@@ -164,7 +186,10 @@ private theorem step7 :
     f6.resultant f7 2 1 = (1848678911021301047893191948631/96070822286516611442362144800:ℚ)^2 * f7.resultant f8 1 0 := by
   have he : f6=f8+f7*q7 := by
     unfold f6 f8 f7 q7
-    seed_poly_eq
+    apply eq_of_coeff_prefix (by compute_degree!) (by compute_degree!)
+    intro i hi
+    interval_cases i <;>
+      norm_num [coeff_add,coeff_mul,coeff_C_mul,coeff_X_pow,coeff_X,coeff_one,Finset.Nat.antidiagonal_succ]
   have hc : f7.coeff 1 = (1848678911021301047893191948631/96070822286516611442362144800:ℚ) := by
     norm_num [f7,coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_one]
   have hq : q7.natDegree ≤ 1 := by unfold q7; compute_degree!

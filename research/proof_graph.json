@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "gap20-reciprocal-trace-alternative": {
+      "title": "gap20 reciprocal trace equality alternative",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TraceEquality",
+      "declaration": "Yamamura.Research.TraceEquality.eq_or_eq_inv_of_reciprocal_trace_eq",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

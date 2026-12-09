@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "common-root-resultant-zero": {
+      "title": "共通根ならresultant零",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CommonRootResultant",
+      "declaration": "Yamamura.Research.CommonRootResultant.resultant_eq_zero_of_common_root",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

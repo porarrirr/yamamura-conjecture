@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "adaptive-orbit-strata-input": {
+      "title": "adaptive precision orbit strata input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AdaptivePrecisionOrbitStrata",
+      "declaration": "Yamamura.Research.AdaptivePrecisionOrbitStrata.torsion_of_power",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

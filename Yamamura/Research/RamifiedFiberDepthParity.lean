@@ -21,4 +21,17 @@ theorem even_orbit (f v : ℕ) (hf : f % 2 = 0) :
     (f * v) % 2 = 0 := by
   simp [Nat.mul_mod, hf]
 
+
+/-- Exact hard critical-fibre dimensions. -/
+theorem hard_fibre_dimensions :
+    21 ^ 2 = 441 ∧
+    3 * 2 ^ 7 ≤ 441 ∧ 441 < 7 * 2 ^ 6 ∧
+    441 % 3 = 0 ∧ 441 % 7 = 0 := by
+  exact ⟨rfl, by decide, by decide, rfl, rfl⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    56 + 56 + 1 = 113 := by
+  rfl
+
 end Yamamura.Research.RamifiedFiberDepthParity

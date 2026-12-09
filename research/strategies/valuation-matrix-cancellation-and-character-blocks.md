@@ -212,3 +212,7 @@ This work does **not** prove Yamamura's conjecture for all odd composite squares
   python3 -m unittest discover -s tests
   lake exe cache get && python3 scripts/verify.py
   ```
+
+## Lean cut-rank input
+
+`Yamamura.Research.ValuationMatrixCancellation` compiled and kernel-replayed clean (sharpness certificates). Additionally `Yamamura.Research.CutRankInput` kernel-checks the first formalization target inputs: odd residues modulo 8 are exactly `1,3,5,7` (the mod-8 quarter-law classification), every `ZMod 2` element is self-inverse (`x+x = 0`, the `𝔽₂` matrix algebra input) and idempotent (`x² = x`), and bipartite double counting `∑ᵢ∑ⱼ = ∑ⱼ∑ᵢ` (the cancellation-graph incidence counting input). The cut-rank theorem itself, the Wieferich-depth filtration, and the character-block decomposition remain unformalized.

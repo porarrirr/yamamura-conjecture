@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "seed-constant-mod8": {
+      "title": "seed定数mod 8非平方",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SecondBandRationalSlope",
+      "declaration": "Yamamura.Research.SecondBandRationalSlope.constant_not_integer_square",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

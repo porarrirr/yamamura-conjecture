@@ -70,7 +70,7 @@ Standalone exact Python 3.13.5 / SymPy 1.14.0 replay: 14 lower norm congruences,
 
 First formal goals: Fermat quotient multiplicativity and the q-local norm congruences in monic cyclotomic quotients, followed by #251's fiber proof and norm residue-degree divisibility. First unresolved mathematical goal: prove a universal contradiction to the forced private repeated valuations, or prove the sufficient hypotheses of section 3 on a new unconditional family; also treat lambda_q(u)=0. No proof of the full prime-square case or removal of the #283 5.346x analytic constant gap is claimed. This route avoids the analytic gap only when its independent arithmetic hypotheses hold.
 
-Lean/Lake/Elan unavailable; fresh checkout, cache, repository unit tests and verifier NOT RUN. Draft PR under AGENTS.md. Replay:
+Lean 4.36.0 now contains `Yamamura.Research.PrimeSquareFermatQuotientCut`: kernel-reduced exact private-valuation controls, nonlifting modular exponent certificates, representative safe-root Wieferich certificates and capacity inequalities, safe-prime factorizations, and replay dimensions. Fermat-quotient multiplicativity, q-local cyclotomic norm congruences, the fiber support proof, and norm residue-degree divisibility remain unformalized. Local verification: PASS exact Python/SymPy replay (14 lower and 4 upper norm congruences, 11 nonzero lcm quotients, 88 safe-root capacity controls, one actual private valuation); PASS 8 repository unit tests; `python3 scripts/verify.py --report .lake/imports.json` passed (4196 build jobs plus kernel replay and audit). Draft PR under AGENTS.md. Replay:
     python3 Yamamura/Research/check_prime_square_fermat_cut.py
     lake exe cache get
     python3 -m unittest discover -s tests

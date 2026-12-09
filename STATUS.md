@@ -16,7 +16,12 @@
 
 ## 経路外の成果・候補
 
-記録なし。
+| 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
+| --- | --- | --- | --- |
+| 長素数帯で打ち切り対数に局所次数 p の根がある (`logarithmic-local-degree`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.LongPrimeLocalDegree.exists_long_band_local_degree_eq` | — |
+| 長素数帯の局所既約因子は次数 p と n−p の二つ (`logarithmic-two-local-factors`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.LongPrimeLocalDegree.long_band_two_factors` | — |
+| 対象次数の半分より大きく対象次数より小さい相異なる二素数 (`two-long-prime-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | — |
+| 相異なる二長素数の局所因子次数から大域既約性へ帰着 (`logarithmic-two-prime-irreducibility`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み・依存未解消 | `Yamamura.Research.LongPrimeLocalDegree.truncation_irreducible_of_two_long_primes` | `logarithmic-two-local-factors` (参照確認済み), `two-long-prime-witness` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

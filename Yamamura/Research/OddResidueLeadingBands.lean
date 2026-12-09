@@ -133,4 +133,15 @@ theorem spaced_child_count (s : Finset ℕ) (p f : ℕ)
     _ ≤ (Finset.range (1+(p-1)/(f+1))).card := Finset.card_le_card hsub
     _ = _ := Finset.card_range _
 
+/-- In a prime-square scale, the short log at a smaller prime has a
+leading digit with cubic size below the degree. -/
+theorem digit_cubic_bound (D p q : ℕ) (hD : 0 < D) (hDp : D < p)
+    (hscale : D * p ^ 2 ≤ q ^ 2) :
+    D ^ 3 < q ^ 2 := by
+  have hs : D ^ 2 < p ^ 2 := Nat.pow_lt_pow_left hDp (by decide)
+  calc
+    D^3 = D * D^2 := by simp [pow_succ, mul_comm]
+    _ < D * p^2 := Nat.mul_lt_mul_of_pos_left hs hD
+    _ ≤ q^2 := hscale
+
 end Yamamura.OddResidueLeadingBands

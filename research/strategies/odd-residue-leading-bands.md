@@ -122,6 +122,34 @@ in the primitive pencil (at its test value). A rule that discards
 every prime with more than two active roots therefore discards
 these valid witnesses. Other primes may still witness those degrees.
 
+## Restriction on a degree-dependent valuation selector for prime squares
+
+For \(n=q^2\), let \(\ell\) be the least odd prime factor of \(q-1\)
+(or regard \(\ell\) as infinite if there is none). Suppose
+\(p\ne q\) is a prime at most \(q^2\), and let \(D\) be its leading
+digit as above. If \(p\not\equiv1\pmod q\) and \(D\le\ell\), the
+primitive trace norm has **zero** valuation at \(p\), not merely
+even valuation. Indeed, a nonzero primitive trace depth requires
+that the two reciprocal roots lie in distinct Frobenius orbits;
+if the multiplicative order of \(p\) modulo \(q^j\) is even for
+\(j=1,2\), cyclicity implies that its generated subgroup contains
+\(-1\), and the two depths are equal. If the order is odd and
+\(p\not\equiv1\pmod q\), already the order modulo \(q\) is at
+least \(\ell\). Such an orbit cannot occur in the leading log
+after removing its zero root, since its degree is \(D-1<\ell\).
+Only the valuation is excluded; a nonsquare local unit can still
+witness the target.
+
+For \(p<q\), since \(a\ge2\) we have \(D<p\) and
+\(Dp^2\le q^2\), hence \(D^3<q^2\). Thus whenever
+\(\ell^3\ge q^2\), **all** smaller primes are silent for the
+odd-valuation route (including the dyadic prime in Q3 by earlier
+work). This holds in particular for a prime \(q\ge11\) for which
+\((q-1)/2\) is prime. In this safe-prime case, for
+\(q^2/(\ell+1)<p\le q^2\) only primes \(p\equiv1\pmod q\) can
+contribute a primitive valuation. The statements are per degree;
+no infinitude of safe primes is assumed.
+
 ## Consequences for Q3 odd squares
 
 For an odd square the target squareclass is the squareclass of

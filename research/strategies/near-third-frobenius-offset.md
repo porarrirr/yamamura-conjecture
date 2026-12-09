@@ -1,6 +1,6 @@
 # Near-third short-offset certificates
 
-Target #1, exploration, mathematical research. Complements #68 (second band) and #72 (third-band recurrence); no selected route or graph change. Lean verification **not run**.
+Target #1, exploration, mathematical research; Lucas recurrence mod-8 algebra is Lean verified, while quadratic Frobenius/resultant arguments are not. Complements #68 (second band) and #72 (third-band recurrence); no selected route or graph change. Lean verification **not run**.
 
 ## Candidate theorem
 
@@ -34,7 +34,7 @@ Enumerates odd roots 9..200001, descending eligible primes p in (n/4,n/3), stopp
 
 ## Handoff
 
-First formal obligation: prove Lucas trace recurrence and Frobenius power reduction in the quadratic quotient, then connect to normalized resultant and finite-field character. Lean/lake not present in execution environment; cache, tests, standard verifier not run. Next:
+The Lucas recurrence congruence component is kernel-checked in `Yamamura.Research.ThirdBandRecurrence`. First remaining formal obligation: prove the trace representation and Frobenius power reduction in the quadratic quotient, then connect to normalized resultant and finite-field character. Lean/lake not present in execution environment; cache, tests, standard verifier not run. Next:
     lake exe cache get
     python3 -m unittest discover -s tests
     python3 scripts/verify.py

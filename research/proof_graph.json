@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "involution-projection-mass-input": {
+      "title": "involution projection mass input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.InvolutionProjectionMass",
+      "declaration": "Yamamura.Research.InvolutionProjectionMass.balanced_monomial",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "negative-half-quadratic-identity": {
+      "title": "negative half-shift quadratic identity",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.NegativeHalfShift",
+      "declaration": "Yamamura.Research.NegativeHalfShift.negative_half_shift_scaled_identity",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "square-degree-subfield-norm-power": {
+      "title": "square-degree subfield norm power",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SubfieldNormPower",
+      "declaration": "Yamamura.Research.SubfieldNormPower.algebraMap_norm_eq_pow",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

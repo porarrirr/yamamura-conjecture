@@ -2,6 +2,8 @@ module
 
 namespace Yamamura.Research.ElevenTenthSingular
 
+public section
+
 /-- Linear modular exponentiation for small quadratic-character certificates. -/
 def modPowLinear (x k m : Nat) : Nat :=
   match k with
@@ -63,5 +65,7 @@ the positive-unit value `1`. -/
 theorem nonresidue_separates_positive_unit :
     (10 : Nat) ≠ 1 := by
   decide
+
+end
 
 end Yamamura.Research.ElevenTenthSingular

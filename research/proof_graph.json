@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "eleven-tenth-singular-input": {
+      "title": "eleven tenth singular input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ElevenTenthSingular",
+      "declaration": "Yamamura.Research.ElevenTenthSingular.cubic_residue_characters",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

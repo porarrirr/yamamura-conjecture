@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "second-band-singular-plus-one-lte": {
+      "title": "second-band singular plus-one LTE",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SingularOrderLTE",
+      "declaration": "Yamamura.Research.SingularOrderLTE.multiplicity_two_pow_mul_add_one",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

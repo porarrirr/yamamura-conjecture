@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "gap20-halfway-inversion": {
+      "title": "gap20 halfway inversion algebra",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.InversionOrbit",
+      "declaration": "Yamamura.Research.InversionOrbit.halfway_power_self_inverse",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

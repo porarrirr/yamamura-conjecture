@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "wild-smith-prefix-input": {
+      "title": "wild Smith prefix input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.WildSmithPrefix",
+      "declaration": "Yamamura.Research.WildSmithPrefix.deep_budget",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

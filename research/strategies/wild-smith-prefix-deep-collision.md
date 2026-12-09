@@ -39,3 +39,7 @@ Replay:
     lake env lean Yamamura/Research/WildSmithPrefix.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.WildSmithPrefix` now compiles under Lean 4.36 and is kernel-checked: even-prefix tail parity `(h·pre+tail)%2=tail%2` and the deep-tail budget inequality `f(h·t+1) ≤ h·pre+tail`. Registered as graph node `wild-smith-prefix-input`. The integral tensor and truncated quotient bridge `C_(mp^j)/p^k ≅ (C_m/p^k)^φ(p^j)` remains unformalized.

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "oriented-orlando-content-input": {
+      "title": "oriented orlando content input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.OrientedOrlandoContent",
+      "declaration": "Yamamura.Research.OrientedOrlandoContent.cross_min_budget",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

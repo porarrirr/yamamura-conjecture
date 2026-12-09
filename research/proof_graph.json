@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "mod4-return-path-handshaking-parity": {
+      "title": "mod4 return-path handshaking parity",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.Mod4ReturnPath",
+      "declaration": "Yamamura.Research.Mod4ReturnPath.even_card_odd_degree_vertices",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

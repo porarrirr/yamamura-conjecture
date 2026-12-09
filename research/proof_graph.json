@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "cubic-multiplication-determinant": {
+      "title": "三次乗法行列式恒等式",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CubicNormTower",
+      "declaration": "Yamamura.Research.CubicNormTower.cubic_det",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

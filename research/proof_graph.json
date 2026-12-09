@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "relative-kummer-band-two-resultant": {
+      "title": "relative Kummer band-two resultant",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.OddSquareBandM2",
+      "declaration": "Yamamura.Research.OddSquareBandM2.band_m2_resultant_mod_p_candidate",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

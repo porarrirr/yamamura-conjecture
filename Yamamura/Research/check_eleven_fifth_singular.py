@@ -199,7 +199,7 @@ if __name__ == '__main__':
                     total+=1
                     seen.add(cls)
     print('independent complementary resultants',total)
-    for s in (10035,10041,10227,10037):
+    for s in (10035,10041,10227,10037,10045):
         n=s*s
         assert 6*2**26<=4*n<7*2**26
         v,u=check_root(7,s)

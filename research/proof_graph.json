@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "character-fiber-input": {
+      "title": "character fiber count input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CharacterFiberInput",
+      "declaration": "Yamamura.Research.CharacterFiberInput.exists_fiber_lt_of_sum_lt",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

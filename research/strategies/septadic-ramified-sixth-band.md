@@ -27,7 +27,13 @@ there are no other positive nodes. In particular v_7(h_d)<=1 for odd d.
 For r=0 the unit sum is zero mod 7 by complete residue blocks.
 Hence if v_7(h_k)<=1, h_k/7 has valuation <=0 and strictly dominates.
 Repeated application gives v_7(h_n)=v_7(h_d)-a for odd d, and
-t=e+v_7(h_d)-a<=e-a+1 (also t>=0 as A is 7-integral).
+if a>=2 or v_7(h_d)<=0 then v_7(h_n)<0, so t=e+v_7(h_d)-a.
+For a=1 and v_7(h_d)=1, the only odd d are
+295,299,337,341,14675,16731,16735. The modular certificate also gives
+h_d/7 mod 7 respectively 3,4,5,4,4,5,5. None is -1, so
+1+h_{7d} is a unit and t=e. Thus in all cases a>=1,
+t<=e-a+1 (also t>=0 as A is 7-integral). No bound on t is needed
+when a=0. The unit check matters because F_n(1)=1+h_n, not h_n.
 
 ## Ramified cluster
 

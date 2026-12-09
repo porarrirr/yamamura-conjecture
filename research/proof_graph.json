@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "joint-invisible-height-input": {
+      "title": "joint invisible height input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.JointInvisibleHeight",
+      "declaration": "Yamamura.Research.JointInvisibleHeight.smooth_count_le_character_mass",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -40,3 +40,7 @@ Replay:
     lake env lean Yamamura/Research/JointInvisibleHeight.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.JointInvisibleHeight` now compiles under Lean 4.36 and is kernel-checked: smooth count versus character mass `S.card·c ≤ ∑ mass` for the finite counting input, independent hard certificate dimensions. Registered as graph node `joint-invisible-height-input`. Subgroup sign identity, character positivity, and the analytic/actual bridges remain unformalized.

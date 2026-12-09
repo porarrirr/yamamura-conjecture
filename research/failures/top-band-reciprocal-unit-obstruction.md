@@ -86,7 +86,18 @@ python3 Yamamura/Research/check_top_band_reciprocal.py
 ~~~
 
 This is a mathematical obstruction with exact finite-arithmetic
-controls, not a Lean declaration or a refutation of Yamamura.
-The first formal goal is the reciprocal-to-centered-trace
-resultant identity; the global remaining goal is a witness
-in a different band, or analysis of a singular one.
+controls, not a refutation of Yamamura. Lean 4.36.0 now contains
+`Yamamura.Research.TopBandReciprocal`: kernel-reduced exact
+coefficient-list controls for the negated-reversal and reciprocal
+quotient properties at `p=3,5,7`, twenty modular trace-identity
+output controls at `p=3,5,7,11`, and the arithmetic proof that the
+relevant sign exponent is even for `n=4k+1`. The polynomial
+reciprocal-to-centered-trace resultant identity, Euclidean
+resultant construction, and local-field bridge remain unformalized.
+Local verification: PASS 1968 exact resultant versus half-degree
+trace checks (141 zeros, 106 ramified); PASS 8 repository unit
+tests; `python3 scripts/verify.py --report .lake/imports.json`
+passed (4196 build jobs plus kernel replay and audit). The first remaining formal goal
+is the reciprocal-to-centered-trace resultant identity; the global
+remaining goal is a witness in a different band, or analysis of a
+singular one.

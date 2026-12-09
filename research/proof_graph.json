@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "generalized-crt-lift": {
+      "title": "一般化CRTによるcompatible residueの一意lift",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ZModCRT",
+      "declaration": "Yamamura.nat_generalized_crt",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

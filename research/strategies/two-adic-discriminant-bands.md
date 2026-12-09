@@ -1,8 +1,9 @@
 # Exact 2-adic unit of the truncated logarithm discriminant
 
 Refs #1. Independent of the odd-prime method in #2. Primary role:
-mathematical research. Status: prose proof candidate, not Lean-verified.
-The final target and active route are unchanged.
+mathematical research. Status: the core mod-8 determinant expansion is
+Lean-verified; the cyclic-matrix and CRT specialization remains a prose
+proof candidate. The final target and active route are unchanged.
 
 ## Claim
 
@@ -88,8 +89,14 @@ For matrices over R, expand the determinant by principal minors:
 The division by 2 in the identity for e2 occurs over R before
 reduction, or equivalently e2 is the sum of all principal
 two-by-two minors. This is not division by 2 modulo 8.
-Therefore det(h) is 1 if delta=0 and 5 if delta=1 modulo 8
-(since n is odd).
+The Lean 4.36 module `Yamamura.Research.Mod8DeterminantExpansion`
+kernel-checks this principal-minor formulation:
+`det_one_add_two_smul_add_four_smul_zmod8` gives
+`det(I+2B+4C) = 1+2 tr(B)+4 tr(C)+4 e2(B)` in `ZMod 8`,
+and `det_one_add_two_smul_add_four_smul_zmod8_of_trace_eq_zero`
+is the traceless form used here. Therefore det(h) is 1 if delta=0
+and 5 if delta=1 modulo 8 (since n is odd), once the cyclic-shift
+trace calculation is connected.
 
 The number of terms in C is respectively 2,3,3,4 in the four
 intervals. Evaluating h at 1 gives residues respectively
@@ -117,21 +124,21 @@ Square-degree negative controls n=25 and n=49 give residue 1;
 the local criterion cannot prove their nonsquareness. It is not
 a complete refutation or proof of the target.
 
-Lean/lake absent from PATH and git ls-remote failed DNS resolution.
-The required Lean 4.36.0 and standard repository checks were not run.
-No formal declarations or proof-graph dependencies are claimed.
+The original author reported Lean/lake absent from PATH and DNS failure.
+The determinant-expansion module has now been compiled locally with the
+prescribed Lean 4.36.0 toolchain; the full standard repository checks are
+recorded in the PR. Only the determinant-expansion declarations in
+`Yamamura.Research.Mod8DeterminantExpansion` are claimed as formal.
 
 ## Next obligation
 
-Formalize the core mod-8 determinant expansion for matrices over
-a commutative ring, using principal minors rather than division
-in ZMod 8, then specialize to the cyclic multiplication matrix
-and the CRT quotient. This is the first unresolved formal goal.
-An agent with the prescribed Lean environment should first run
-lake exe cache get, then inspect the Mathlib matrix determinant
-expansion and resultant/norm APIs and run lake env lean on its
-new candidate module. Run the standard tests and scripts/verify.py
-before any formal status changes.
+Specialize the now-formalized mod-8 determinant expansion to the cyclic
+multiplication matrix and the CRT quotient. Concretely, define the
+finite cyclic multiplication model, prove the trace and `B^2` principal
+minor calculations, connect the CRT determinant factorization, and then
+combine them with `det_one_add_two_smul_add_four_smul_zmod8`. Run the
+standard tests and scripts/verify.py before any further formal status
+changes.
 
 The remaining arithmetic obstruction is now precisely the two
 residual bands with their indicated congruences. A uniform

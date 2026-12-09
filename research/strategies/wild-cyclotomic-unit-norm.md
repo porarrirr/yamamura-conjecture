@@ -59,3 +59,7 @@ Exact Python arithmetic (standard library, no floating point) checks the hard qu
     python3 scripts/verify.py
 
 No Target/Result/route/graph/STATUS/workflow changes.
+
+## Lean verification status
+
+`Yamamura.Research.WildCyclotomicUnitNorm` now compiles under Lean 4.36 and is kernel-checked: the wild-unit exponent core `u^d=1, d∣e → u^e=1`, and the exact hard control certificate — tame resultant digits product `2860` in `ZMod 7129` with Euler residue `-1` (`hard_residue_arithmetic`). Registered as graph node `wild-unit-norm-input`. Shifted cyclotomic uniformizer norm, unit norm reduction, and the actual discriminant bridge remain unformalized.

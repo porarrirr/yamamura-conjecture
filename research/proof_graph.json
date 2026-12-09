@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "two-fixed-prime-finite-pigeonhole": {
+      "title": "two-fixed-prime finite simultaneous pigeonhole",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FinitePigeonhole",
+      "declaration": "Yamamura.Research.FinitePigeonhole.exists_collision_of_card_lt",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

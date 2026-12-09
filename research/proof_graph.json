@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "triangular-stepanov-capacity-input": {
+      "title": "triangular Stepanov capacity input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TriangularStepanovCapacity",
+      "declaration": "Yamamura.Research.TriangularStepanovCapacity.strict_budget",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

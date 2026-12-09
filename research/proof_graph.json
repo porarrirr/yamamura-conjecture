@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "structural-inertia-affine-order-core": {
+      "title": "structural inertia affine order core",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AffineMultiplierOrder",
+      "declaration": "Yamamura.Research.AffineMultiplierOrder.affineIter_sub_center",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

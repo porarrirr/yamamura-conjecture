@@ -65,3 +65,7 @@ python3 -m unittest discover -s tests
 python3 scripts/verify.py
 ```
 No unconditional completion claim; draft per AGENTS.md.
+
+## Lean verification and proof graph integration
+
+`Yamamura.Research.SmoothChebyshevUpper` compiled and kernel-replayed clean under Lean v4.36.0: `weight_div_sqrt_le` (the piecewise-linear majorant `w(n,k)/√k ≤ 2/(5√n)` via the exponential tangent), `weight_pos_half` (positive weight forces `x/2 < y`), and `mass_le_chebyshev` (the unconditional mass bound `≤ (16/5) log n` when all first-band primes split, using `psi_sub_theta_eq_sum_not_prime`). Registered as graph node `smooth-chebyshev-upper-input`. The actual #303 lower-bound connection, #223 character conversion, and the explicit-formula input remain unformalized.

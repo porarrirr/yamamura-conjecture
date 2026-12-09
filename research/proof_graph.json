@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "smooth-chebyshev-upper-input": {
+      "title": "elementary smoothed Chebyshev upper bound input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SmoothChebyshevUpper",
+      "declaration": "Yamamura.Research.SmoothChebyshevUpper.mass_le_chebyshev",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

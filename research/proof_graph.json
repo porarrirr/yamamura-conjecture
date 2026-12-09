@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "fixed-band-coprime-powers": {
+      "title": "互いに素な冪を持つ元は自明",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FixedBandNorm",
+      "declaration": "Yamamura.fixedBand_coprime_powers",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

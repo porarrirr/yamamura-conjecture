@@ -45,6 +45,23 @@ let checks=0,singular=0,deep=0,zeros=0,comparisons=0;
 for(const p of [3n,5n,7n,11n,13n,17n,19n])for(let n=p;n<=69n;n+=1n){if(n%p===0n||n%4n!==1n)continue;for(const M of [1,2,3,5]){let a=compressed(n,p,M),b=compressed(n,p,M,false),c=direct(n,p,M);if(a.v!==b.v||a.u!==b.u||a.v!==c.v||a.u!==c.u)throw Error(JSON.stringify({n:String(n),p:String(p),M,a:String(a.u),b:String(b.u),c:String(c.u)}));checks++;singular+=Number(a.d>0);deep+=Number(a.v!==null&&a.v>=2);zeros+=Number(a.v===null)}}
 for(const p of [3n,5n,7n,11n,13n,17n,19n])for(const n of [945n,1165n,1205n,1989n,1000000000001n,100000000000000000001n])if(n>=p&&n%p){for(const M of [2,3,4]){let a=compressed(n,p,M),b=compressed(n,p,M,false);if(a.v!==b.v||a.u!==b.u)throw Error("large mismatch");comparisons++}}
 let examples=[];for(const [n,p] of [[945n,11n],[1165n,11n],[1205n,11n],[1989n,19n]]){let r=compressed(n,p,4);examples.push([String(n),String(p),r.v,String(r.u),r.d])}
-return {checks,singular,deep,zeros,comparisons,examples}
+
+function igcd(a,b){while(b)[a,b]=[b,a%b];return a}
+function isqrt(a){let lo=0n,hi=1n;while(hi*hi<=a)hi*=2n;while(hi-lo>1n){let x=(hi+lo)/2n;if(x*x<=a)lo=x;else hi=x}return lo}
+function leg(a,p){let x=1n,k=(p-1n)/2n;while(k){if(k&1n)x=mod(x*a,p);a=mod(a*a,p);k>>=1n}return x}
+let prefixChecks=0,prefixSingular=0,prefixUnresolved=0,prefixOdd=0;
+for(const p of [3n,5n,7n,11n,13n,17n,19n])for(const M of [2,3])for(let m=1n;m<=3n&&m<p;m++){
+ let T=p-1n;for(let j=2n;j<=m;j++){let x=p**j-1n;T=T/igcd(T,x)*x}
+ let step=2n*T*p, a=2;while(p**BigInt(a)<100n*p**BigInt(M)*step*step)a++;
+ for(const digit of [0n,1n,p-1n])for(const res of [1n,3n,5n,7n,11n]){
+  let B=m*p**BigInt(M-1)+digit;
+  function makeSquare(k,want){let low=B*p**BigInt(k),high=(B+1n)*p**BigInt(k);let s=isqrt(low);if(s*s<low)s++;let y=res+2n*T*mod((want-res)*inv(2n*T,p),p);s+=mod(y-s,step);if(s*s>=high)throw Error("prefix interval");return s*s}
+  let n=makeSquare(a,1n),n2=makeSquare(a+2,2n),x=compressed(n,p,M,false),y=compressed(n2,p,M,false);
+  if(mod(n-n2,T)!==0n||n%p===0n||n2%p===0n||n%4n!==1n||n2%4n!==1n)throw Error("bad test");
+  if(x.d!==y.d||x.v!==y.v||(x.v!==null&&leg(x.u,p)!==leg(y.u,p)))throw Error("prefix invariance");
+  prefixChecks++;prefixSingular+=Number(x.d>0);prefixUnresolved+=Number(x.v===null);prefixOdd+=Number(x.v!==null&&x.v%2===1);
+ }
+}
+return {checks,singular,deep,zeros,comparisons,examples,prefixChecks,prefixSingular,prefixUnresolved,prefixOdd}
 }
 console.log(replay());

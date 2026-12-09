@@ -3,6 +3,8 @@ module
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Tactic
 
+@[expose] public section
+
 /-! Candidate: elementary consumer of the bounded primary-part CRT certificate.
 No analytic or discriminant conclusions are claimed formal. -/
 

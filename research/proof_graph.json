@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "all-band-bounded-primary-part": {
+      "title": "all-band bounded primary-part exclusion",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AllBandPowerGap",
+      "declaration": "Yamamura.Research.AllBandPowerGap.excluded_of_bounded_primary_part",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

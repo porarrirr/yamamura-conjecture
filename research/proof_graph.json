@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "projective-reciprocal-input": {
+      "title": "projective reciprocal orbit valuation input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ProjectiveReciprocalCollision",
+      "declaration": "Yamamura.Research.ProjectiveReciprocalCollision.real_pair_bound",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

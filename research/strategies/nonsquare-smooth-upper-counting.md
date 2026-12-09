@@ -65,3 +65,7 @@ python3 -m unittest discover -s tests
 python3 scripts/verify.py
 ```
 No claim of an unconditional nonsquare-degree endpoint.
+
+## Lean verification and proof graph integration
+
+`Yamamura.Research.NonsquareSmoothUpper` compiled and kernel-replayed clean under Lean v4.36.0: the parity-free smoothed mass bound `mass(d,n) ≤ log n` when all open first-band primes have Jacobi value `+1`, with support injection of nonprime prime powers. Registered as graph node `nonsquare-smooth-upper-input`. The #303 `SmoothUpperBound`/`SmoothLowerBound` linkage and Weil explicit-formula inputs remain unformalized.

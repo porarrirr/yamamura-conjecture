@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "nonsquare-smooth-upper-input": {
+      "title": "parity-free smoothed upper bound input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.NonsquareSmoothUpper",
+      "declaration": "Yamamura.Research.NonsquareSmoothUpper.mass_le_log",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "near-third-short-exponent-congruence": {
+      "title": "near-third short exponent congruence",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.NearThirdShortExponent",
+      "declaration": "Yamamura.Research.NearThirdShortExponent.scaled_short_exponent_congruence",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

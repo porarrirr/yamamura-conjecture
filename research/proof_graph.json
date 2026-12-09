@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "stationary-mixed-angular-input": {
+      "title": "stationary mixed angular input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.StationaryMixedAngular",
+      "declaration": "Yamamura.Research.StationaryMixedAngular.actual_angular_unit_nonsquare",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

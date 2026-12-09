@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "high-conductor-block-input": {
+      "title": "high conductor block input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.HighConductorBlock",
+      "declaration": "Yamamura.HighConductorBlock.quotient_gcd_isSquare",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "split-fermat-even-term-collapse": {
+      "title": "split-prime Fermat even-term collapse",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FermatEvenTerm",
+      "declaration": "Yamamura.Research.FermatEvenTerm.one_add_pow_add_one_sub_pow_char",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

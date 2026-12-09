@@ -8,6 +8,24 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "transposition-power-sum-recurrence": {
+      "title": "transposition冪和再帰",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TranspositionPowerSum",
+      "declaration": "Yamamura.Research.TranspositionPowerSum.pow_sum_recurrence",
+      "depends_on": [],
+      "linked": []
+    },
+    "transposition-pair-expansion": {
+      "title": "transposition pair展開",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TranspositionPowerSum",
+      "declaration": "Yamamura.Research.TranspositionPowerSum.transposed_pair_expansion",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

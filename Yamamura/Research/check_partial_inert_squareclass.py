@@ -2,7 +2,7 @@
 """Two exact Q3 partial-inert squareclasses; no large degree-n polynomial."""
 from flint import nmod_poly, fmpz_mod_poly_ctx
 from math import gcd
-from sympy import Poly, isprime, resultant, symbols
+from sympy import Poly, Rational, isprime, resultant, symbols
 
 p=36847
 p2=p*p
@@ -103,15 +103,25 @@ if __name__=="__main__":
     assert S.factor()[1]==[(S,1)]
     assert pow(X,441,S)==1 and all(pow(X,441//q,S)!=1 for q in (3,7))
     z=pow(X,7,S)
-    eta=[sum((pow(z,j*h%63,S) for h in hs),nmod_poly([],p)) for j in (1,5)]
+    eta=[sum((pow(z,j*h%63,S) for h in hs),nmod_poly([],p)) for j in (1,5,25)]
     assert all(x.degree()==0 for x in eta)
     vals=[int(x[0]) for x in eta]
     b=[(435+411*x+80*x*x)%p for x in vals]
-    assert vals==[22410,31817] and b==[4887,25980] and leg(b[0]*b[1])==p-1
+    assert vals==[22410,31817,19467] and b==[4887,25980,10645]
+    assert [leg(k) for k in b]==[1,p-1,p-1]
+    assert leg(b[0]*b[1])==p-1
     x,t=symbols("x t")
     cb=Poly(resultant(x**3-21*x-28,t-(435+411*x+80*x*x),x),t)
     assert cb.all_coeffs()==[1,-4665,4014,-8]
     assert (2*4665)**2-16*4014==86984676
+    f0=x**3-21*x-28
+    assert resultant(f0,3+2*x,x)==-1
+    assert resultant(f0,1+x,x)==8
+    assert all(q not in hs for q in (5,11,13))
+    assert all(q in hs for q in (1,2,4,8))
+    assert all((int(f0.subs(x,a))*int(f0.subs(x,c)) < 0)
+               for a,c in ((-4,-3),(5,6)))
+    assert f0.subs(x,-Rational(3,2))>0 and f0.subs(x,-1)<0
     Q=nmod_poly([86984676,-64,-18660,0,1],p)
     fac=Q.factor()[1]
     assert [(f.degree(),k) for f,k in fac]==[(2,1),(2,1)]

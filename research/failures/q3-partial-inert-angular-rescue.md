@@ -111,3 +111,72 @@ does not see the parity of \(e-1\), because the two
 power choices at the orbit are Frobenius conjugate.
 This is failure of a **local shortcut**, not a square
 rational discriminant.
+
+## At 36847 changing the dyadic-unit probe cannot remove the obstruction
+
+This example saturates the whole available **2-unit,
+square-rational-norm** probe space, not just the particular
+contrast used to find it. Let \(E\) be the real cubic of
+conductor 63, \(L=E(\sqrt{-7})\), and \(b_i=\sigma^i b_2\)
+as in #496. First, \(E\) has odd narrow class number:
+
+* The conductor-discriminant formula gives discriminant
+  \(63^2\), so the cubic totally real [Minkowski bound](https://www.jmilne.org/math/CourseNotes/ANT301.pdf#page=71) is
+  14. The only prime ideals of norm at most 14 are the
+  three split places over 2 and the totally ramified places
+  over 3 and 7: 5, 11 and 13 are inert by the conductor
+  characters. The ramified ideal classes have order
+  dividing 3. The element \(1+\eta\) of norm 8 has
+  dyadic valuation pattern \(1,2,0\) up to order, so its
+  principal-ideal relation kills the depth-one prime
+  in the ordinary class group modulo 2; its conjugates
+  kill the other dyadic prime classes. Thus the ordinary
+  class group has odd order.
+* The unit \(3+2\eta\) has norm \(-1\). The roots of
+  \(X^3-21X-28\) lie in the three disjoint intervals
+  \((-4,-3),(-3/2,-1),(5,6)\); their signs under
+  \(3+2X\) are \(-,+,+\). Its rotations give every
+  sign vector, so narrow and ordinary class numbers
+  agree.
+
+The valuation-parity map from totally positive 2-units of
+\(E\), modulo squares in \(E\), to the three binary dyadic
+coordinates is injective. Indeed an even ideal is the
+square of an ideal that is narrow-principal by oddness;
+after dividing by the square of a positive generator one
+has a totally positive unit, which is square by full
+signatures. The \(b_i\) realize a basis of these three
+parities (each has one odd valuation, at a different
+dyadic place). A totally positive 2-unit with square
+rational norm has even parity word, so its class is a
+product \(\prod_i b_i^{c_i}\) with \(\sum_i c_i=0\bmod2\).
+In particular **every** 2-unit probe \(\delta\) in \(L\)
+of square rational norm has its \(\beta=N_{L/E}\delta\)
+in this two-dimensional space.
+
+The paired dyadic classes of the actual oriented norm
+are equal for the real-silent family. As a result, its
+total dyadic Hilbert bit for \(\delta\) only depends on
+\([\beta]\); in the \(b_i\) coordinates the bit vector is
+\((1,0,0)\) from the exact dyadic calculation of #496.
+At the unique active inert \(E\)-label over 36847 the
+three residues of the conjugate \(b_i\) are
+\((4887,25980,10645)\); their negative-character bits are
+\((0,1,1)\). These two vectors differ by \((1,1,1)\) and
+therefore give **the same functional** on even parity
+classes. Finite-field norm transfer and depth one give
+the latter vector as the local signed column of the
+actual oriented norm at 36847.
+
+Consequently for every such probe the whole dyadic
+contrast is already matched by this single inert column,
+even in the seed where the rational local discriminant
+is square. All other signed columns together have zero
+total for this probe space. This does not assert that
+they are individually trivial, or that no other prime
+could witness the rational nonsquare. It rules out
+escaping this obstruction merely by choosing another
+2-unit of square rational norm in the same oriented
+field; a route using probes with controlled odd-place
+support or independent rational angular information
+would need a new argument.

@@ -130,6 +130,9 @@ theorem silent883_stationary_digit :
 /-- Actual partial-inert controls with the same negative probe
 but opposite rational unit symbols. -/
 theorem partial36847_symbols :
+    Nat.powMod 4887 18423 36847 = 1 ∧
+    Nat.powMod 25980 18423 36847 = 36846 ∧
+    Nat.powMod 10645 18423 36847 = 36846 ∧
     Nat.powMod (4887*25980) 18423 36847 = 36846 ∧
     Nat.powMod 12561 18423 36847 = 1 ∧
     Nat.powMod 6977 18423 36847 = 1 ∧

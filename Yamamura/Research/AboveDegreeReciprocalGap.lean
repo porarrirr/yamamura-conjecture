@@ -1,15 +1,19 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Candidate elementary endpoint for the above-degree reciprocal identity.
-Not compiled in the authoring environment. The finite logarithm identity and
+Kernel-checked elementary endpoint. The finite logarithm identity and
 general odd-torsion statement remain separate mathematical obligations. -/
 namespace Yamamura.Research.AboveDegreeReciprocalGap
 
-theorem gap_two_identity {K : Type*} [Field K] (z : K) :
+public theorem gap_two_identity {K : Type*} [Field K] (z : K) :
     1 + z ^ 2 + (z + z) = (1 + z) ^ 2 := by
   ring
 
-theorem gap_two_no_reciprocal_zero {K : Type*} [Field K]
+public theorem gap_two_no_reciprocal_zero {K : Type*} [Field K]
     (h2 : (2 : K) ≠ 0) (n : ℕ) (k : ℕ) (hn : n = 2 * k + 1)
     (z : K) (hz : z ^ n = 1)
     (hrecip : 1 + z ^ 2 + (z + z) = 0) : False := by

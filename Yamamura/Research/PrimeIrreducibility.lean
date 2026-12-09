@@ -1,0 +1,212 @@
+import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
+import Mathlib.RingTheory.Polynomial.GaussLemma
+import Yamamura.Research.Core
+
+/-!
+# Unconditional irreducibility of `truncatedLog p` for all prime degrees `p`
+
+We prove:
+1. `scaledTruncatedLog_isPrimitive`: for every `n ≥ 1`, the cleared-denominator polynomial
+   `scaledTruncatedLog n ∈ ℤ[X]` is primitive (its coefficients have gcd `1`).
+2. `scaledTruncatedLog_irreducible_of_prime`: for every prime `p`, `scaledTruncatedLog p`
+   satisfies Eisenstein's criterion at the prime ideal `(p) ⊆ ℤ`, hence is irreducible in `ℤ[X]`.
+3. `truncatedLog_irreducible_of_prime`: by Gauss's lemma, `Yamamura.truncatedLog p` is
+   irreducible over `ℚ` for every prime `p`.
+-/
+
+namespace Yamamura.Research
+
+open Polynomial
+
+/-- `scaledTruncatedLog n` has degree `n`. -/
+theorem scaledTruncatedLog_natDegree (n : ℕ) : (scaledTruncatedLog n).natDegree = n := by
+  have hmap := scaledTruncatedLog_map_rat n
+  have hdeg_map : ((scaledTruncatedLog n).map (Int.castRingHom ℚ)).natDegree =
+      (scaledTruncatedLog n).natDegree :=
+    Polynomial.natDegree_map_eq_of_injective Int.cast_injective _
+  rw [← hdeg_map, hmap, Polynomial.natDegree_C_mul (Nat.cast_ne_zero.mpr (Nat.ne_of_gt (lcmRange_pos n))),
+    truncatedLog_natDegree]
+
+theorem scaledTruncatedLog_leadingCoeff {n : ℕ} (hn : 0 < n) :
+    (scaledTruncatedLog n).leadingCoeff = ((lcmRange n / n : ℕ) : ℤ) := by
+  rw [leadingCoeff, scaledTruncatedLog_natDegree, scaledTruncatedLog_coeff]
+  have hn0 : n ≠ 0 := Nat.ne_of_gt hn
+  simp [hn0]
+
+/-- For every `n ≥ 1`, `scaledTruncatedLog n` is primitive in `ℤ[X]`. -/
+theorem scaledTruncatedLog_isPrimitive (n : ℕ) :
+    (scaledTruncatedLog n).IsPrimitive := by
+  rw [Polynomial.isPrimitive_iff_isUnit_of_C_dvd]
+  intro r hr
+  by_contra hnu
+  -- r is a non-unit in ℤ dividing every coefficient of scaledTruncatedLog n;
+  -- since r ∣ coeff 0 = lcmRange n > 0, r ≠ 0, so r has a prime factor q : ℕ.
+  have hr_dvd_coeff : ∀ k, r ∣ (scaledTruncatedLog n).coeff k := by
+    intro k
+    rcases hr with ⟨w, hw⟩
+    have := congrArg (fun f => f.coeff k) hw
+    rw [coeff_C_mul] at this
+    exact ⟨w.coeff k, this⟩
+  have hr0 : r ∣ (lcmRange n : ℤ) := by
+    simpa [scaledTruncatedLog_coeff] using hr_dvd_coeff 0
+  have hr_ne : r ≠ 0 := by
+    intro h0
+    rw [h0, zero_dvd_iff] at hr0
+    have := lcmRange_pos n
+    omega
+  have hr_nat_ne1 : r.natAbs ≠ 1 := by
+    intro h1
+    exact hnu (Int.isUnit_iff_natAbs_eq.mpr h1)
+  obtain ⟨q, hq_prime, hq_dvd_r⟩ := Nat.exists_prime_and_dvd hr_nat_ne1
+  have hq_dvd_int : (q : ℤ) ∣ r := Int.ofNat_dvd_left.mpr hq_dvd_r
+  have hq_dvd_L : q ∣ lcmRange n := Int.ofNat_dvd.mp (dvd_trans hq_dvd_int hr0)
+  -- Since q ∣ lcmRange n, let e = (lcmRange n).factorization q ≥ 1.
+  -- Then q ^ e ≤ n (otherwise ¬ q ^ e ∣ lcmRange n).
+  set e := (lcmRange n).factorization q
+  have hL_ne : lcmRange n ≠ 0 := Nat.ne_of_gt (lcmRange_pos n)
+  have he_pos : 1 ≤ e := by
+    have := (hq_prime.pow_dvd_iff_le_factorization hL_ne).mp (by rwa [pow_one])
+    exact this
+  -- There exists k ∈ Icc 1 n with q ^ e ∣ k (otherwise ¬ q ^ e ∣ lcmRange n)
+  have hex_k : ∃ k ∈ Finset.Icc 1 n, q ^ e ∣ k := by
+    by_contra hno
+    push Not at hno
+    -- Show q ^ e does not divide lcm of Icc 1 n by checking factorization of each element
+    have hnot_dvd : ¬ q ^ e ∣ lcmRange n := by
+      unfold lcmRange
+      -- Reuse the same induction on Finset
+      have hgen : ∀ s : Finset ℕ, (∀ k ∈ s, 0 < k ∧ ¬ q ^ e ∣ k) → ¬ q ^ e ∣ s.lcm id := by
+        intro s
+        induction s using Finset.induction_on with
+        | empty =>
+          intro _ h
+          have h1 : q ^ e ≤ 1 := Nat.le_of_dvd Nat.one_pos h
+          have h2 : 2 ≤ q ^ e := calc
+            2 ≤ q := hq_prime.two_le
+            _ = q ^ 1 := (pow_one q).symm
+            _ ≤ q ^ e := Nat.pow_le_pow_right hq_prime.pos he_pos
+          omega
+        | @insert a s ha ih =>
+          intro hall hdiv
+          rw [Finset.lcm_insert] at hdiv
+          have ha_prop := hall a (Finset.mem_insert_self a s)
+          have hs_prop : ∀ k ∈ s, 0 < k ∧ ¬ q ^ e ∣ k :=
+            fun k hk => hall k (Finset.mem_insert_of_mem hk)
+          have ha_ne : a ≠ 0 := Nat.ne_of_gt ha_prop.1
+          have hs_ne : s.lcm id ≠ 0 := by
+            rw [Finset.lcm_ne_zero_iff]
+            intro k hk
+            exact Nat.ne_of_gt (hs_prop k hk).1
+          have hfp : (Nat.lcm a (s.lcm id)).factorization q =
+              max (a.factorization q) ((s.lcm id).factorization q) := by
+            rw [Nat.factorization_lcm ha_ne hs_ne]
+            rfl
+          have hge : e ≤ (Nat.lcm a (s.lcm id)).factorization q :=
+            (hq_prime.pow_dvd_iff_le_factorization (Nat.lcm_ne_zero ha_ne hs_ne)).mp hdiv
+          have hlt_a : a.factorization q < e := by
+            by_contra h
+            exact ha_prop.2 ((hq_prime.pow_dvd_iff_le_factorization ha_ne).mpr (by omega))
+          have hlt_s : (s.lcm id).factorization q < e := by
+            by_contra h
+            exact ih hs_prop ((hq_prime.pow_dvd_iff_le_factorization hs_ne).mpr (by omega))
+          omega
+      exact hgen (Finset.Icc 1 n) (fun k hk => ⟨by rw [Finset.mem_Icc] at hk; omega, hno k hk⟩)
+    exact hnot_dvd ((hq_prime.pow_dvd_iff_le_factorization hL_ne).mpr le_rfl)
+  rcases hex_k with ⟨k, hk_mem, hqe_dvd_k⟩
+  rw [Finset.mem_Icc] at hk_mem
+  have hk_ne0 : k ≠ 0 := by omega
+  have hq_dvd_coeff_k : q ∣ lcmRange n / k := by
+    have hdvd_int := dvd_trans hq_dvd_int (hr_dvd_coeff k)
+    rw [scaledTruncatedLog_coeff] at hdvd_int
+    simp only [hk_ne0, ↓reduceIte, hk_mem.2] at hdvd_int
+    exact Int.ofNat_dvd.mp hdvd_int
+  have hk_dvd_L : k ∣ lcmRange n := dvd_lcmRange hk_mem.1 hk_mem.2
+  have hk_fac : e ≤ k.factorization q :=
+    (hq_prime.pow_dvd_iff_le_factorization hk_ne0).mp hqe_dvd_k
+  have hdiv_ne : lcmRange n / k ≠ 0 :=
+    Nat.ne_of_gt (Nat.div_pos (Nat.le_of_dvd (lcmRange_pos n) hk_dvd_L) (by omega))
+  have hdiv_fac : (lcmRange n / k).factorization q = e - k.factorization q := by
+    rw [Nat.factorization_div hk_dvd_L]
+    rfl
+  have hdiv_ge1 : 1 ≤ (lcmRange n / k).factorization q :=
+    (hq_prime.pow_dvd_iff_le_factorization hdiv_ne).mp (by simpa using hq_dvd_coeff_k)
+  omega
+
+/-- For every prime `p`, `scaledTruncatedLog p` is irreducible in `ℤ[X]` by Eisenstein's
+criterion at `(p)`. -/
+theorem scaledTruncatedLog_irreducible_of_prime {p : ℕ} (hp : p.Prime) :
+    Irreducible (scaledTruncatedLog p) := by
+  have hp_lt_sq : p < p ^ (1 + 1) := by
+    rw [pow_succ, pow_one]
+    exact lt_mul_of_one_lt_right hp.pos hp.one_lt
+  have hpow := pow_dvd_lcmRange_and_not_succ (p := p) (e := 1) (n := p) hp (by simp) hp_lt_sq
+  have hP_prime : (Ideal.span {(p : ℤ)}).IsPrime := by
+    rw [Ideal.span_singleton_prime (Nat.cast_ne_zero.mpr hp.ne_zero)]
+    exact Nat.prime_iff_prime_int.mp hp
+  apply Polynomial.irreducible_of_eisenstein_criterion hP_prime
+  · -- leadingCoeff ∉ (p)
+    rw [scaledTruncatedLog_leadingCoeff hp.pos, Ideal.mem_span_singleton]
+    intro hdvd
+    have hdvd_nat : p ∣ lcmRange p / p := Int.ofNat_dvd.mp hdvd
+    apply hpow.2
+    rw [pow_succ, pow_one]
+    exact Nat.mul_dvd_of_dvd_div (by simpa using hpow.1) hdvd_nat
+  · -- ∀ k < deg, coeff k ∈ (p)
+    intro k hk
+    rw [Polynomial.degree_eq_natDegree (by
+      intro h0
+      have := congrArg (fun f => f.coeff 0) h0
+      rw [scaledTruncatedLog_coeff] at this
+      simp at this
+      exact Nat.ne_of_gt (lcmRange_pos p) this), scaledTruncatedLog_natDegree] at hk
+    have hkp : k < p := by exact_mod_cast hk
+    rw [Ideal.mem_span_singleton]
+    by_cases hk0 : k = 0
+    · subst hk0
+      rw [scaledTruncatedLog_coeff]
+      simp only [↓reduceIte]
+      exact Int.ofNat_dvd.mpr (by simpa using hpow.1)
+    · have hndvd : ¬ p ^ 1 ∣ k := by
+        rw [pow_one]
+        intro hd
+        have := Nat.le_of_dvd (by omega) hd
+        omega
+      have hzero := scaledTruncatedLog_coeff_mod_prime_eq_zero (p := p) (e := 1) (n := p) (k := k)
+        hp le_rfl (by simp) hp_lt_sq hndvd
+      rw [scaledTruncatedLog_coeff] at hzero ⊢
+      simp only [hk0, ↓reduceIte, hkp.le] at hzero ⊢
+      rw [Int.cast_natCast, ZMod.natCast_eq_zero_iff] at hzero
+      exact Int.ofNat_dvd.mpr hzero
+  · -- 0 < degree
+    rw [Polynomial.degree_eq_natDegree (by
+      intro h0
+      have := congrArg (fun f => f.coeff 0) h0
+      rw [scaledTruncatedLog_coeff] at this
+      simp at this
+      exact Nat.ne_of_gt (lcmRange_pos p) this), scaledTruncatedLog_natDegree]
+    exact_mod_cast hp.pos
+  · -- coeff 0 ∉ (p)^2
+    rw [scaledTruncatedLog_coeff, Ideal.span_singleton_pow, Ideal.mem_span_singleton]
+    simp only [↓reduceIte]
+    intro hdvd
+    have hdvd_nat : p ^ 2 ∣ lcmRange p := by
+      have : ((p ^ 2 : ℕ) : ℤ) ∣ (lcmRange p : ℤ) := by simpa using hdvd
+      exact Int.ofNat_dvd.mp this
+    exact hpow.2 hdvd_nat
+  · exact scaledTruncatedLog_isPrimitive p
+
+/-- Unconditional irreducibility of `Yamamura.truncatedLog p` over `ℚ` for every prime `p`. -/
+theorem truncatedLog_irreducible_of_prime {p : ℕ} (hp : p.Prime) :
+    Irreducible (truncatedLog p) := by
+  have hirr_int := scaledTruncatedLog_irreducible_of_prime hp
+  have hirr_rat : Irreducible ((scaledTruncatedLog p).map (algebraMap ℤ ℚ)) :=
+    (Polynomial.IsPrimitive.irreducible_iff_irreducible_map_fraction_map
+      (scaledTruncatedLog_isPrimitive p)).mp hirr_int
+  have hmap : (scaledTruncatedLog p).map (algebraMap ℤ ℚ) =
+      C (lcmRange p : ℚ) * truncatedLog p := scaledTruncatedLog_map_rat p
+  rw [hmap] at hirr_rat
+  have hu : IsUnit (C (lcmRange p : ℚ)) :=
+    isUnit_C.mpr (Nat.cast_ne_zero.mpr (Nat.ne_of_gt (lcmRange_pos p))).isUnit
+  exact (associated_unit_mul_left (truncatedLog p) (C (lcmRange p : ℚ)) hu).irreducible_iff.mp hirr_rat
+
+end Yamamura.Research

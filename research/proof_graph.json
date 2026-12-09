@@ -8,6 +8,26 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "secondband-integral-map": {
+      "title": "second-band係数mod p還元",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SecondBandCoefficients",
+      "declaration": "Yamamura.secondBandIntegral_map",
+      "depends_on": [],
+      "linked": []
+    },
+    "secondband-resultant-mod": {
+      "title": "second-band resultant mod p",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SecondBandCoefficients",
+      "declaration": "Yamamura.secondBandIntegral_resultant_mod",
+      "depends_on": [
+        "secondband-integral-map"
+      ],
+      "linked": []
     }
   }
 }

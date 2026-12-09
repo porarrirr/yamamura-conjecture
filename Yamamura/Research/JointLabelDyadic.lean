@@ -64,4 +64,29 @@ theorem actual_unit_word_zero :
     word (List.replicate 18 0) (realUnitSign ++ realUnitSign) alphaSign alphaUnram =
       List.replicate 18 0 := by decide
 
+/-- Add the conjugate by the inverse of the extra prime 5, whose
+class in the joint field is 3 (modulo 18). -/
+def addShiftThree (a : List ℕ) : List ℕ :=
+  (List.range 18).map fun j => (a[j]! + a[(j+3)%18]!) % 2
+
+theorem actual_mixed_gamma_word :
+    word gammaVal gammaSign (addShiftThree alphaSign) (addShiftThree alphaUnram) =
+      [0,0,1,1,0,0,1,0,0,1,0,0,0,0,0,1,0,1] := by decide
+
+theorem actual_mixed_unit_word_zero :
+    word (List.replicate 18 0) (realUnitSign ++ realUnitSign)
+      (addShiftThree alphaSign) (addShiftThree alphaUnram) =
+      List.replicate 18 0 := by decide
+
+/-- The extra period at the two surviving 3-power levels. -/
+def threeCorrection : List ℕ := [1,1,0,1,0,0,0,0,1,0,0,0,1,1,0,1,1,1]
+
+def addShiftInverseOne (a : List ℕ) : List ℕ :=
+  (List.range 18).map fun j => (a[j]! + a[(j+17)%18]!) % 2
+
+theorem actual_three_gamma_word :
+    word gammaVal gammaSign (addShiftInverseOne alphaSign)
+      (addShiftInverseOne (List.zipWith (fun a b => (a+b)%2) alphaUnram threeCorrection)) =
+      [0,0,1,0,1,0,0,0,0,1,0,1,0,1,0,0,0,1] := by decide
+
 end Yamamura.JointLabelDyadic

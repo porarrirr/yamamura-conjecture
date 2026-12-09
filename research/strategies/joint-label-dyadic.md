@@ -173,6 +173,136 @@ If there are additional gamma contributions modulo \(f^2\),
 even ones invisible modulo \(f\), the one-prime division
 formula must not be used.
 
+## 4. Mixed two-prime degrees retain the repeated-mode test
+
+For \(n=(127r)^2\) in Q3 with a prime \(r>3, r\ne127\),
+define \(\alpha_{q\mid d}\) by the same oriented norm but
+only over the conductors divisible by \(q=127\).
+The omitted rational factor is
+\(R_{\rm low}=R_r R_{r^2}\), so the actual discriminant
+squareclass is
+\(R_{\rm low}N_{L'/\mathbb Q}\alpha_{q\mid d}\).
+If that product is a square, the omitted rational factor
+is a norm from \(F=\mathbb Q(\sqrt{-127})\): the retained
+factor is already such a norm, and rational squares are norms.
+At a selected split prime, either its omitted valuation is
+odd (an actual cross-cut cancellation under the square
+hypothesis), or the parity column in the retained block is
+even. In the latter case the exact pair criterion of §3
+applies to that column. The omitted factor is not silently
+discarded when asserting even parity.
+
+The mixed dyadic digit has a simple exact formula. Write
+\(\beta\) for the oriented bottom-conductor normalized norm,
+and \(h_0=(q-1)/18=7\) for its relative degree. For
+\(d=q r\), the CRT traces of \(f_1,u_1\) are
+\(-\sigma_{r^{-1}}\operatorname{Tr}(f_1),
+-\sigma_{r^{-1}}\operatorname{Tr}(u_1)\), respectively,
+since the nonzero exponents are coprime to \(r\).
+The trace of \(f_1^2\) is the negative of the shifted base
+trace minus \(2h_0 r\): its two nonconstant exponents
+contribute a Ramanujan factor \(-1\), while its constant
+coefficient \(-2\) is multiplied by \(h_0(r-1)\).
+Consequently, the elementary second symmetric sum of \(f_1\)
+differs from that in the expansion of the inverse shifted
+norm by \(h_0r\). The factor at \(qr\) is therefore
+\(5(\sigma_{r^{-1}}\beta)^{-1}\pmod8\).
+At \(qr^2\) the nontrivial trace exponents vanish and the
+relative degree is even, giving 1. The factors at
+\(q^2r\) and \(q^2r^2\) are also 1 by the last
+\(q\)-layer and even relative degree. The pure factor at
+\(q^2\) is 5. The odd scalar disappears because its total
+exponent \((q^2-1)r^2/18\) is even. Multiplying all six
+factors gives
+\[
+ \alpha_{q\mid d}\equiv
+ \beta/(\sigma_{r^{-1}}\beta)\pmod8.
+\]
+Both binary local unit coordinates are additive under products.
+If the class of \(r\) in the degree-18 group is \(c\), the
+joint reciprocity word is multiplied by \(1+X^{-c}\).
+In particular every nonidentity class of \(r\) in the
+degree-9 quotient preserves the repeated faithful condition,
+and the ordinary real unit equation remains zero.
+
+For the actual composite \(635^2\), the class of 5 is
+15 in degree 18 (6 in degree 9). The mixed word is
+\(X^{11}+X^6+X^5+X^2\bmod f^2\), a unit. Its reduced cubic
+mode is zero, but the repeated degree-nine mode remains.
+The exact CRT check independently multiplies the full orbits
+at \(127\cdot5\) and \(127\cdot25\) in a common unramified
+dyadic ring. More generally each nonidentity class provides
+this joint condition for all Q3 \((127r)^2\) in the class;
+no assertion is made that the cross-cut alternative cannot
+occur.
+
+### Any number of extra prime factors away from 3
+
+The same calculation applies to **every** odd-square Q3
+degree \(n=q^{2h}N\), with \(q=127\), \((N,3q)=1\) and
+\(N>1\), retaining the factors containing \(q\).
+For \(d=qm\) with \(m\mid N\), all nonzero trace exponents
+in the mod-8 calculation are coprime to \(m\). Their Ramanujan
+multipliers are uniformly \(\mu(m)\). If \(s_2\) denotes
+the shifted bottom trace of \(f_1^2\), the mixed trace is
+\(\mu(m)s_2+2h_0(\mu(m)-\varphi(m))\); this follows from
+the constant term \(-2\), which is multiplied by the actual
+relative degree. For \(m>1\), \(\varphi(m)\) is even.
+Thus the factor at \(qm\) is 1 if \(m\) is not squarefree,
+and \(5(\sigma_{m^{-1}}\beta)^{\mu(m)}\) otherwise.
+All factors at \(q^j m\), \(j\ge2, m>1\), are 1; the
+pure higher factors again multiply to 5. There are
+\(2^{\omega(N)}-1\) nonidentity squarefree divisors of
+\(N\), so their factors of 5 cancel that last 5.
+The actual scalar exponent \((q^{2h}-1)N/18\) is even.
+
+In unit squareclass bits, inversion does not change the
+word, so for every such composite degree the exact joint signal
+is the prime-power signal multiplied by
+\[
+ \prod_{r\mid N,\ r\ {\rm prime}}(1+X^{-[r]}).
+\]
+Here \([r]\) is the exponent class in degree 18. The scalar
+5 in the prime-power signal makes no difference because any
+factor \(1+X^{-[r]}\) kills the constant vector. The faithful
+modulo-\(f^2\) obstruction survives whenever each additional
+prime has nonidentity class in degree 9; this need not hold
+in degree 3. For \(3\mid N\) the trace exponents are not all
+coprime, and this formula does not assert that case.
+As in the two-prime case, retain the parity of the product of
+omitted factors (those without 127) when using the equations
+to test a square.
+
+### The 3-power correction
+
+When \(3\mid N\), the preceding Ramanujan computation
+changes only the exponent \(-3\) in \(u_1\). Write
+\(m=3^b t\), \((3,t)=1\). The difference
+\(c_m(3)-\mu(m)\) is odd exactly for squarefree \(t\)
+and \(b=1,2\): use \(c_3(3)=2\), \(c_9(3)=-3\),
+and \(c_{3^b}(3)=0\) for \(b\ge3\).
+These two layers actually exist because \(N\) is square.
+At the corresponding two bottom-q conductors the
+extra terms in the second unit bit are the period with
+exponent \(-t^{-1}\) and the period with exponent
+\(-(3t)^{-1}\), respectively. Higher q layers still kill
+these traces. Therefore the same product of operators
+\(\prod_{r\mid N}(1+X^{-[r]})\) applies, now to the
+prime-power word with the second unit bit first
+**modified by the dyadic period** \(\eta_{[-1]}\).
+No change to the sign bit is needed.
+
+The modified base word for the gamma probe is 1 modulo
+the faithful factor \(f\); for the ordinary unit probe the
+word is still zero. The exact CRT checks at \(127\cdot3\)
+and \(127\cdot9\) give the two correction terms separately.
+Consequently the full repeated-mode conclusion extends to
+**all** odd-square Q3 degrees divisible by 127 in which
+every other prime has nonidentity class in the degree-9
+field, including those divisible by 3. In the consequent
+square test the parity from omitted conductors is still
+required, as in §4.
+
 Run `python3 Yamamura/Research/check_joint_label_dyadic.py` with
 python-flint 0.9.0. It checks the period norm, the actual dyadic
 word, both probes' independent bits and the full list of residues.

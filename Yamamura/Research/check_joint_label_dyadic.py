@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Exact repeated-mode and ordinary-unit certificates for conductor 127."""
 from collections import Counter
-from math import comb
-from flint import fmpz_mat, fmpz_mod_poly_ctx, nmod_poly
+from math import comb,gcd
+from flint import fmpz_mat, fmpz_mod_poly_ctx, nmod_poly, fq_default_ctx
 
 q=127
 f_exponents=(0,1,7)
@@ -140,6 +140,73 @@ def candidates(x,f,S):
           len(nums),"full conjugacy classes after the unit screen",flush=True)
 
 
+def mixed_crt(root):
+    """Independent exact CRT orbit norms at q*r and q*r², modulo 8."""
+    C=cosets(COMPLEX)
+    degrees={3:(14,42),5:(28,140)}
+    for b,deg in enumerate(degrees[root],1):
+        k=root**b
+        F0=fq_default_ctx(2,deg,"Z")
+        R=fmpz_mod_poly_ctx(8);X=R([0,1])
+        F=R([int(c) for c in F0.modulus().coeffs()])
+        z=pow(X,((2**deg-1)//q)*4*pow(4,-1,q),F)
+        w=pow(X,((2**deg-1)//k)*4*pow(4,-1,k),F)
+        assert z!=1 and pow(z,q,F)==1
+        assert pow(w,k,F)==1 and pow(w,k//root,F)!=1
+        zp=[pow(z,j,F) for j in range(q)]
+        wp=[pow(w,j,F) for j in range(k)]
+        def word(t,y):
+            return (1+2*(zp[-2*t%q]*wp[-2*y%k]+3*zp[2*t%q]*wp[2*y%k])+
+                    4*(zp[-3*t%q]*wp[-3*y%k]+zp[-t%q]*wp[-y%k]+zp[t%q]*wp[y%k]))%F
+        for I in C:
+            B=R([1]);M=R([1])
+            for i in I:
+                t=i*pow(k,-1,q)%q
+                B=(B*word(t,0))%F
+                for j in range(1,k):
+                    if gcd(j,k)==1:
+                        M=(M*word(t,j*pow(q,-1,k)%k))%F
+            correction=R([1])
+            if root==3:
+                eta=sum((zp[-i*pow(3**(b-1),-1,q)%q] for i in I),R([]))
+                correction+=4*eta
+            if b==1:
+                assert M*B%F==5*correction%F
+            else:
+                assert M==correction%F
+
+
+def mixed_127_5():
+    assert pow(g,87,q)==5 and 87%COMPLEX==15
+    mixed_crt(5)
+    x,f,S=joint_signal()
+    Scom=(S*(1+x**3))%(x**COMPLEX-1)
+    assert Scom%f!=0 and Scom%(x*x+x+1)==0
+    a,r=gamma_bits();u,v=alpha_bits()
+    u=[(u[j]+u[(j+3)%18])%2 for j in range(18)]
+    v=[(v[j]+v[(j+3)%18])%2 for j in range(18)]
+    rev=lambda a:[a[-j%18] for j in range(18)]
+    P=lambda a:nmod_poly(a,2)
+    assert (P(a)*P(rev(v))+P(r)*P(rev(u)))%(x**18-1)==Scom
+    print("mixed joint conductor 127*5 mod f²",Scom%(f*f),flush=True)
+
+
 if __name__=="__main__":
     x,f,S=joint_signal()
     candidates(x,f,S)
+    mixed_127_5()
+    mixed_crt(3)
+    a,r=gamma_bits();u,v=alpha_bits()
+    R,z,F=local_root(3)
+    eta=[]
+    for I in cosets(18):
+        E=sum((pow(z,-i%q,F) for i in I),R([]))
+        assert E.degree()<=0
+        eta.append(int(E[0])%2)
+    P=lambda a:nmod_poly(a,2)
+    rev=lambda a:[a[-j%18] for j in range(18)]
+    modified=(P(a)*P(rev([(b+c)%2 for b,c in zip(v,eta)]))+P(r)*P(rev(u)))%(x**18-1)
+    assert modified%f==1
+    split=(modified*(1+x**17))%(f*f)
+    assert split==x**9+x**7+x**5+x**4+x**2+x
+    print("joint 3-layer corrected word mod f²",split,flush=True)

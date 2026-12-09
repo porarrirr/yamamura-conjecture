@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "sparse-local-character-input": {
+      "title": "sparse local character mass input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SparseLocalCharacterMass",
+      "declaration": "Yamamura.Research.SparseLocalCharacterMass.finite_character_minorant",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

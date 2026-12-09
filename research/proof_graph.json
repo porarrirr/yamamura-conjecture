@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "smooth-power-injection-input": {
+      "title": "smoothed power injection upper bound input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SmoothPowerInjection",
+      "declaration": "Yamamura.Research.SmoothPowerInjection.mass_le_log",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

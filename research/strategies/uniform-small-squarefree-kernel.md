@@ -1,6 +1,6 @@
 # Uniform exclusion of small nonsquare kernels and a power saving for nonsquare exceptions
 
-Refs #1 (target, exploration), #2, #16, #19. Primary role: mathematical research. Candidate prose proof; no change to Target, active route or graph. The new point is uniformity in the squarefree kernel, not the already known leading-digit-one lemma or density-one conclusion.
+Refs #1 (target, exploration), #2, #16, #19. Primary role: mathematical research. Candidate prose proof; the even-sign monomial resultant step is Lean verified, while coefficient reduction and analytic inputs are not; no change to Target, active route or graph. The new point is uniformity in the squarefree kernel, not the already known leading-digit-one lemma or density-one conclusion.
 
 ## Exact statement
 
@@ -8,7 +8,7 @@ Write n=d t^2 with d positive squarefree. There exist absolute constants delta>0
 
 ## 1. Local lemma (independent verification of #19 specialization)
 
-For n=1 mod 4, let p be an odd prime with n/2<p<n. Over Z_(p), set A=pF_n and G=1+X+...+X^(n-1)=F_n'. The only coefficient index divisible by p is p, so A reduces to X^p. As G is monic of even degree with constant 1, Res(G,A)=1 mod p, even without any separability hypothesis. The discriminant identity gives D_n=n p^(-(n-1)) Res(G,A). Thus D_n and n have exactly the same local square class in Q_p, since 1 mod p is a square by Hensel and n-1 is even. A prime p with (n/p)=-1 certifies nonsquareness.
+For n=1 mod 4, let p be an odd prime with n/2<p<n. Over Z_(p), set A=pF_n and G=1+X+...+X^(n-1)=F_n'. The only coefficient index divisible by p is p, so A reduces to X^p. As G is monic of even degree with constant 1, Res(G,A)=1 mod p, even without any separability hypothesis. The resultant computation `Res(f,X^q)=1` for constant coefficient 1 and even degree product is kernel-checked in `Yamamura.Research.MonomialResultant`; reduction of `pF_n` to `X^p` remains unformalized. The discriminant identity gives D_n=n p^(-(n-1)) Res(G,A). Thus D_n and n have exactly the same local square class in Q_p, since 1 mod p is a square by Hensel and n-1 is even. A prime p with (n/p)=-1 certifies nonsquareness.
 
 When n=1 mod 4, t is odd and d=1 mod 4. If d>1 is squarefree then chi_d(a)=(a/d) is a nonprincipal primitive quadratic character modulo d; for odd p, quadratic reciprocity gives chi_d(p)=(d/p). If p is in (n/2,n), p cannot divide n or t, hence (n/p)=chi_d(p). Other residue classes are covered by the published result (Cullinan–Gajek-Leonard, INTEGERS 25 (2025), A39, Proposition 1 and introduction, https://math.colgate.edu/~integers/z39/z39.pdf).
 
@@ -51,7 +51,7 @@ See Yamamura/Research/check_uniform_kernel.py, using exact modular exponentiatio
 
 ## 5. Handoff
 
-Lean 4.36/Mathlib and repository harness NOT RUN: lean/lake/elan absent; git ls-remote failed DNS (Could not resolve host: github.com). No formal state asserted. First unresolved formal goal: coefficient reduction p F_n -> X^p over Z_(p)/p and resultant identity; then formalize the character-orthogonality subtraction with quantitative Linnik and quadratic large sieve as explicit dependencies (not new axioms in the target). Check Mathlib availability independently.
+Lean 4.36/Mathlib and repository harness NOT RUN: lean/lake/elan absent; git ls-remote failed DNS (Could not resolve host: github.com). No formal state asserted. First unresolved formal goal: coefficient reduction p F_n -> X^p over Z_(p)/p and combination with the now-formalized monomial resultant; then formalize the character-orthogonality subtraction with quantitative Linnik and quadratic large sieve as explicit dependencies (not new axioms in the target). Check Mathlib availability independently.
 
 Replay: python3 Yamamura/Research/check_uniform_kernel.py
 On a Lean checkout:

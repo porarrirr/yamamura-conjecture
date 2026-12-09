@@ -8,7 +8,7 @@ import Mathlib.Tactic
 
 /-! Independent proof candidate for the elementary upper bound in PR #303.
 No RH, GRH, zero-count or explicit-formula hypothesis occurs here.
-This source has not been compiled. -/
+This file is kernel-checked with Lean v4.36.0. -/
 
 @[expose] public section
 
@@ -32,8 +32,7 @@ noncomputable def mass (d n : ℕ) : ℝ :=
 
 private theorem weight_le (n k : ℕ) : weight n k ≤ 1/3 := by
   unfold weight
-  exact max_le (by norm_num) (by linarith [abs_nonneg
-    (log (k : ℝ) - (log (n : ℝ) - 1/3))])
+  exact max_le (by norm_num) (by linarith [abs_nonneg (log (k : ℝ) - (log (n : ℝ) - 1/3))])
 
 private theorem weight_zero_left {n k : ℕ} (hk : 0 < k)
     (h : 2*k ≤ n) : weight n k = 0 := by
@@ -75,7 +74,7 @@ private theorem equal_of_same_base {p a b k l n : ℕ}
     calc
       2 * p^i ≤ p * p^i := Nat.mul_le_mul_right _ hp.two_le
       _ = p^(i+1) := by rw [pow_succ, mul_comm]
-      _ ≤ p^j := by gcongr <;> omega
+      _ ≤ p^j := Nat.pow_le_pow_right hp.pos (by omega)
   rcases lt_trichotomy a b with hab | hab | hab
   · have h := hstep a b hab
     rw [hk, hl] at h
@@ -106,7 +105,7 @@ private theorem support_card (n : ℕ) : (support n).card ≤ n.sqrt := by
       apply Finset.mem_Icc.mpr
       refine ⟨hp.one_lt.le, Nat.le_sqrt'.mpr ?_⟩
       calc
-        k.minFac^2 ≤ k.minFac^a := by gcongr
+        k.minFac^2 ≤ k.minFac^a := Nat.pow_le_pow_right hp.pos (by omega)
         _ = k := he
         _ ≤ n := hs.2.1)
     (by
@@ -125,7 +124,7 @@ private theorem term_le {d n k : ℕ} (hk : k ∈ support n) :
   have hs := support_spec hk
   obtain ⟨a, hp, ha, he⟩ := base_rep hs.2.2.2.2.2 hs.2.2.2.2.1
   have hp2 : k.minFac^2 ≤ n := calc
-    _ ≤ k.minFac^a := by gcongr
+    _ ≤ k.minFac^a := Nat.pow_le_pow_right hp.pos (by omega)
     _ = k := he
     _ ≤ n := hs.2.1
   have hpR : 0 < (k.minFac : ℝ) := by exact_mod_cast hp.pos
@@ -133,7 +132,7 @@ private theorem term_le {d n k : ℕ} (hk : k ∈ support n) :
   have hlog := Real.log_le_log (show 0 < (k.minFac : ℝ)^2 by positivity) hp2R
   rw [Real.log_pow] at hlog
   have hΛ : ArithmeticFunction.vonMangoldt k ≤ log (n : ℝ)/2 := by
-    rw [ArithmeticFunction.vonMangoldt_apply, if_pos hs.2.2.2.2.2]
+    rw [ArithmeticFunction.vonMangoldt_apply, ite_eq_left hs.2.2.2.2.2]
     norm_num at hlog
     linarith
   have hχ : 1 - (jacobiSym (k : ℤ) d : ℝ) ≤ 2 := by
@@ -156,7 +155,7 @@ private theorem term_le {d n k : ℕ} (hk : k ∈ support n) :
       unfold term
       have hw : 0 ≤ weight n k := le_max_left _ _
       have hΛ0 := ArithmeticFunction.vonMangoldt_nonneg (n := k)
-      gcongr <;> try exact weight_le n k
+      gcongr; exact weight_le n k
     _ = ((2/3)*log (n : ℝ)) / √(k : ℝ) := by ring
     _ ≤ log (n : ℝ) / √(n : ℝ) := by
       apply (div_le_div_iff₀ hsk hsn).2
@@ -190,7 +189,9 @@ theorem mass_le_log_of_no_negative_prime {d n : ℕ} (hn : 1 ≤ n)
         · have he : k = n := by omega
           subst k
           simp [term, weight_zero_right]
-      · simp [term, weight_zero_left (show 0 < k by omega) (by omega)]
+      · have hle : 2*k ≤ n := by omega
+        have hkpos : 0 < k := by omega
+        simp [term, weight_zero_left hkpos hle]
   have hnR : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
   have hsn : 0 < √(n : ℝ) := Real.sqrt_pos.2 hnR
   have hln : 0 ≤ log (n : ℝ) := Real.log_nonneg (by exact_mod_cast hn)

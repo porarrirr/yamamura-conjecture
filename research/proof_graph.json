@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "effective-grh-squarefree-part": {
+      "title": "effective GRH squarefree part reduction",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.EffectiveGrhNonsquare",
+      "declaration": "Yamamura.Research.EffectiveGrhNonsquare.exists_squarefree_part_mod_four",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

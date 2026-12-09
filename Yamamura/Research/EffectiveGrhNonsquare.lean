@@ -5,6 +5,8 @@ public import Mathlib.NumberTheory.LegendreSymbol.Basic
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Nat
 public import Yamamura.Target
 
+@[expose] public section
+
 /-!
 # Effective GRH Reduction for All Nonsquare Degrees
 

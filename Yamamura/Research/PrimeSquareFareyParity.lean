@@ -52,4 +52,16 @@ theorem center_region (k s r b a d c t : ℕ)
     _ = (a * s + 1 + d * r) * t := by rw [Nat.add_mul, h₁]
     _ = a * (s * t) + d * (r * t) + t := by ring
 
+
+/-- Exact hard prime-square dimensions of the actual q=5 and q=7 controls. -/
+theorem actual_hard_dimensions :
+    5 ^ 2 = 25 ∧ 3 * 2 ^ 3 ≤ 25 ∧ 25 < 7 * 2 ^ 2 ∧
+    7 ^ 2 = 49 ∧ 3 * 2 ^ 4 ≤ 49 ∧ 49 < 7 * 2 ^ 3 := by
+  exact ⟨rfl, by decide, by decide, rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    3603057 + 200 + 2 + 3 = 3603262 := by
+  rfl
+
 end Yamamura.Research.PrimeSquareFareyParity

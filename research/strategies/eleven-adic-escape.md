@@ -1,6 +1,6 @@
 # An infinite square-degree family escaping 2, 3, 5, 7 but detected by 11
 
-Refs #1 (target, exploration), #2 (general compressed resultant), #4–#9 (dyadic bands). Primary role: mathematical research. Candidate proof, not Lean-verified. No route or graph change.
+Refs #1 (target, exploration), #2 (general compressed resultant), #4–#9 (dyadic bands). Primary role: mathematical research. Candidate proof; the algebraic resultant factorization for X+X²/2 is Lean verified, but the local family theorem is not.
 
 ## Claim
 
@@ -14,7 +14,7 @@ For odd square n, the prefactor is a nonzero rational square, even when p divide
 
 For a>=1 and q<=n<2q, A mod p is X^q, hence R=1 mod p: the product of roots of G_n is 1 since n is odd. For odd p this guarantees a local square. For 2q<=n<3q and odd p>3, A mod p is X^q+(X^(2q))/2. Frobenius and the root multiset of G_n give
 R mod p = Res(G_n, X+X^2/2) = (2^n+1)/(3*2^(n-1)) mod p.
-Indeed X^q+X^(2q)/2=(X+X²/2)^q in characteristic p and R is in F_p; the q-power fixes F_p. The product of X over roots is 1, and the product of 2+X over roots of G_n is G_n(-2)=(2^n+1)/3 for odd n. This works for repeated roots too, including p|n.
+Indeed X^q+X^(2q)/2=(X+X²/2)^q in characteristic p and R is in F_p; the q-power fixes F_p. The product of X over roots is 1, and the product of 2+X over roots of G_n is G_n(-2)=(2^n+1)/3 for odd n. The exact algebraic factorization of Res(G_n,X+X²/2) as 2^(-(n-1))G_n(-2) is kernel-checked in `Yamamura.Research.ElevenAdicQuadraticResultant`; the Frobenius power step and numerical evaluation are not yet formalized. This works for repeated roots too, including p|n.
 
 At p=11, odd square n=s² gives n mod 10 in {1,5,9}. The three normalized residues are respectively 1,0,2. Since 2 is a nonsquare modulo 11, the second 11-adic band and s=3 or 7 mod 10 give a witness. Zero in the middle residue class is inconclusive, not a local square assertion.
 
@@ -43,4 +43,4 @@ Python direct finite-field Euclidean resultants use the original normalized coef
 `python3 Yamamura/Research/eleven_adic_escape.py 10001`
 9 second-band odd squares <=10001 checked, 4 witnesses (289,2809,3249,3969); 15 third-band odd degrees <=129 matched. Base n=3249: R=1 mod 3,5,7 and R=2 mod 11. The first attempt at the closed formula omitted the square factor 2^(n-1); the direct test at n=289 caught it (2 vs 6), and the corrected formula passed. Checks are scoped and do not prove the infinite family.
 
-Lean 4.36 and standard repository checks not run (lean, lake, elan unavailable in execution environment). First unresolved formal obligation: resultant of G_n with X+X²/2 over ZMod 11, including multiplicities, and the normalization identity. Then formalize cyclic mod-8 determinant and simultaneous approximation, followed by the unbounded square-root interval argument. Start with `lake exe cache get`, then `python3 -m unittest discover -s tests` and `python3 scripts/verify.py`. No formal declaration or linked graph edge claimed. Remaining obstacle: choosing degree-dependent witnesses for every surviving square degree, rather than particular infinite families.
+Lean 4.36 and standard repository checks not run (lean, lake, elan unavailable in execution environment). The resultant of G_n with X+X²/2 is now formalized algebraically. First remaining formal obligation: instantiate it over ZMod 11 and prove the normalization identity. Then formalize cyclic mod-8 determinant and simultaneous approximation, followed by the unbounded square-root interval argument. Start with `lake exe cache get`, then `python3 -m unittest discover -s tests` and `python3 scripts/verify.py`. No formal declaration or linked graph edge claimed. Remaining obstacle: choosing degree-dependent witnesses for every surviving square degree, rather than particular infinite families.

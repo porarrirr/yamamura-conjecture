@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "odd-order-half-shift-algebra": {
+      "title": "odd-order half-shift algebra",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.OddOrderHalfShift",
+      "declaration": "Yamamura.Research.oddOrderHalfShift_squareclass",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

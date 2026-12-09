@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "quantitative-geometric-divisibility-input": {
+      "title": "geometric divisibility and Frobenius inflation input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.GeometricDivisibilityInput",
+      "declaration": "Yamamura.Research.GeometricDivisibilityInput.dvd_geom_succ_sub_one",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

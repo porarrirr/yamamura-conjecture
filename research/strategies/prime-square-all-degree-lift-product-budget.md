@@ -53,3 +53,7 @@ Replay:
     lake exe cache get
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean monomial injection input
+
+`Yamamura.Research.PrimeSquareAllDegreeBudget` compiled and kernel-replayed clean (controlled certificates). Additionally `Yamamura.Research.MonomialInjectionInput` kernel-checks the first formal goal inputs: single-prime exponent injectivity `p^a = p^b → a = b` via factorization (the unique-factorization input), binomial symmetry `choose(t+k, k) = choose(t+k, t)` (the stars-and-bars index symmetry), and even spacing of odd residues. The full exponent-vector product injection, odd representative counting modulo `q^m`, and Hensel lifting of the `h` roots remain unformalized.

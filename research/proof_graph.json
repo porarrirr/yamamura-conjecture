@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "monomial-injection-input": {
+      "title": "monomial injection input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.MonomialInjectionInput",
+      "declaration": "Yamamura.Research.MonomialInjectionInput.pow_inj_of_prime_base",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

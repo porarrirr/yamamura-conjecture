@@ -53,3 +53,7 @@ Hard square n=49=7²; partition {7},{49}; X=n; choose ell=11. Exact integer resu
 ## Remaining mathematical obligation
 
 For arbitrary hard n, it is still necessary to prove that some residual nonzero minor violates an actual large-prime collision budget, or find an independent witness. In particular rank zero (all tested residual signatures zero) is not excluded, and the actual overlap bounds may be enormous even when a nonzero minor exists. #323/#338/#342 preclude naive fixed-pool strategies. Neither Cauchy–Binet, maximum-cut compression, nor the known local formulas imply the existence of a nonzero minor or a budget violation for every n. No GRH, full proof, or new degree coverage claim. Fixed Target, Result, graph, STATUS, route, workflow and verifier untouched.
+
+## Lean verification status
+
+`Yamamura.Research.ResidualSmithRainbowForest` now compiles under Lean 4.36 and is kernel-checked: the exact n=49 resultant factorization certificate — prime 88725463 divides `resultant7N49` exactly once (nonzero residue mod p²) and is absent from `resultant49N49`, the actual nonresidue Euler controls at 11, and the singleton lcm budget obstruction. Registered as graph node `residual-smith-forest-input`. Binary minor Cauchy–Binet, multilinearity, and the rooted incidence lemma remain unformalized.

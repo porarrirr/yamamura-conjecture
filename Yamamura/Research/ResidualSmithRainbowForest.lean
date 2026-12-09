@@ -2,6 +2,8 @@ module
 
 namespace Yamamura.Research.ResidualSmithRainbowForest
 
+public section
+
 /-- Linear modular exponentiation for the small Legendre control. -/
 def modPowLinear (x k m : Nat) : Nat :=
   match k with
@@ -50,5 +52,7 @@ theorem singleton_budget_endgame {lcmG : Nat}
     (hlcm : lcmG = 1) : lcmG < 53 := by
   rw [hlcm]
   decide
+
+end
 
 end Yamamura.Research.ResidualSmithRainbowForest

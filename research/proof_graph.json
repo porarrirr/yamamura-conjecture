@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "relative-collision-energy-input": {
+      "title": "relative collision depth energy input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RelativeCollisionEnergy",
+      "declaration": "Yamamura.Research.RelativeCollisionEnergy.depth_energy_identity",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

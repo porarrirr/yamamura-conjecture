@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "endpoint-nilpotence-input": {
+      "title": "cyclic endpoint nilpotence input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.EndpointNilpotenceInput",
+      "declaration": "Yamamura.Research.EndpointNilpotenceInput.sum_endpointDiff_periodic",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

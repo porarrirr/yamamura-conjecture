@@ -115,3 +115,7 @@ Next: look for the additional actual constraint on the
 surviving cubic-crossing odd support, or an independent
 rational witness. A general multiple-support exclusion
 remains open.
+
+## Lean verification status
+
+`Yamamura.Research.CubicCutSinglePair` compiles under Lean 4.36 and is kernel-checked: the cyclic cubic norm factorization `x³+y³+z³−3xyz = (x+y+z)(x²+y²+z²−xy−yz−zx)`, its second factor as a half sum of squares hence nonnegative over ℝ — the total positivity input, pair partition arithmetic, and dyadic word parity. Registered as graph node `cubic-cut-single-pair-input`. Class number one, full real unit signatures, and actual cubic-crossing control remain unformalized.

@@ -1,0 +1,3 @@
+# Near-half O(log n) windows plus fixed primes do not suffice
+
+Ref #1 (target/exploration), #68, #5. The stronger auxiliary claim rejected is that every sufficiently large odd square n has either a witness in a fixed finite prime set or a prime p<n/2 with n-2p <= C log n for a fixed C. The quantitative CRT construction in [the strategy](../strategies/superlogarithmic-nearhalf-gap.md) gives arbitrarily large odd squares locally square at the prescribed finite set (and 2) and with no eligible odd prime in a window of size Omega(log n log_3 n/log_4 n). It is not a refutation of the fixed conjecture. Lean not run; replay the Python certificate script and inspect the explicit use of Brun–Titchmarsh and Linnik. Unbounded/other-band witness searches remain open.

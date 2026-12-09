@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "finite-ring-periodicity-input": {
+      "title": "finite-ring periodicity input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FiniteRingPeriodicityInput",
+      "declaration": "Yamamura.Research.FiniteRingPeriodicityInput.pow_periodic_iterated",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

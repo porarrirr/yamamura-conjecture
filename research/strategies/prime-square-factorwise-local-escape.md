@@ -69,3 +69,7 @@ Local Python 3.13.5/SymPy exact resultant controls: 20 actual mod-p factor check
 
 
 **Concurrent review through #331:** #330 gives another certified ramified tower. #331 independently proves factorwise local escape for genuine prime squares at a much stronger growing cutoff along an unbounded sequence, including arbitrary reduced root progressions. Credit #331 for the overlapping growing-pool obstruction; Theorem B here does not improve its cutoff. The distinct features here are eventual coverage of *every* dyadic root window via Siegel-Walfisz and Theorem A's exact upper norm congruence to 1 at arbitrary fixed precision, together with the explicit lower norm residue constants. No global progress claim.
+
+## Lean periodicity input
+
+`Yamamura.Research.FiniteRingPeriodicityInput` kernel-checks the finite-ring inputs: power periodicity `x^(a + k·e) = x^a` when `x^e = 1` (the finite-ring exponent-window reduction), resultant root-product permutation invariance, and exact exponent reduction through a period. Registered as graph node `finite-ring-periodicity-input`. The reciprocal resultant relation, coefficient truncation assembly, and Siegel–Walfisz interface remain unformalized.

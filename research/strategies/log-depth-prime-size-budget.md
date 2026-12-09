@@ -282,3 +282,7 @@ No Target, Result, proof graph, workflow, verifier or route changes.
   goal is connecting these rows to the cyclotomic Frobenius fibre, then
   verifying the geometric rank and global prime sums. The prime-field
   Stepanov argument and #449 asymptotic lower bound remain prose inputs.
+
+## Lean verification status
+
+`Yamamura.Research.DepthPrimeSize` compiles under Lean 4.36 and is kernel-checked: clipped depth budgets `∑ f·a ≤ D·∑f + ∑ f·(a−D)`, odd-slot first-layer mass bounds `∑ f·(a%2) ≤ ∑ f` regardless of depth, even-budget non-repetition splits, and residue-window cardinality. Registered as graph node `depth-prime-size-input`. Cyclotomic fibre bridges, Stepanov capacity, and prime-sum estimates remain unformalized.

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "gcd-free-product-measure-decrease": {
+      "title": "gcd-free product measure decrease",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.GcdFreeSplitting",
+      "declaration": "Yamamura.Research.GcdFreeSplitting.gcd_split_product_decreases",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

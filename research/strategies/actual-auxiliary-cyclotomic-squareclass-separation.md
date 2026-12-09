@@ -47,7 +47,7 @@ Standalone Python 3 / SymPy 1.14.0 replay: two full exact norm pairs, nine degre
 
     python3 Yamamura/Research/check_actual_auxiliary_squareclasses.py
 
-Lean/lake/elan absent in this environment; cache, repository tests and verify.py NOT RUN. No formal or linked declarations. First formal goal: gcd-free splitting preserves the relation kernel and the product measure strictly decreases; then actual norm character evaluation, stationary lifting and connection to the fixed target. Next:
+Lean/lake/elan absent in this environment; cache, repository tests and verify.py NOT RUN. No formal or linked declarations. The gcd-splitting factorization and strict product-measure decrease are kernel-checked in `Yamamura.Research.GcdFreeSplitting`. First remaining formal goal: preservation of the full relation kernel, then actual norm character evaluation, stationary lifting and connection to the fixed target. Next:
     lake exe cache get
     python3 -m unittest discover -s tests
     python3 scripts/verify.py

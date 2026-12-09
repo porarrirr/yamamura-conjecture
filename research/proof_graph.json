@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "ramified-smith-layer-input": {
+      "title": "ramified Smith layer input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RamifiedSmithLayerCollision",
+      "declaration": "Yamamura.Research.RamifiedSmithLayerCollision.weighted_first_layer_bound",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

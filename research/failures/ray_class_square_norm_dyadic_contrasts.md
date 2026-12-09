@@ -108,3 +108,7 @@ These are finite checks, not verification of the ray-class theorem.
 Lean, Mathlib cache, project tests and verifier were not run.
 Formalization entry point: the odd-cycle image criterion, first over
 finite unit groups, without the external ray class theorem.
+
+## Lean verification status
+
+`Yamamura.Research.RayClassSquareNorm` compiles under Lean 4.36 and is kernel-checked: the odd-cycle image necessity `∏(uᵢ·u_{σi}) = (∏uᵢ)²` over any full cyclic reindexing — the square-product constraint at every dyadic precision, the alternating recursion collapse `y₂(y₁u₀⁻¹)⁻¹ = y₂y₁⁻¹u₀`, and the closing-equation solution `(z/w)² = z²/w²`. Registered as graph node `ray-class-square-norm-input`. Global class field theory and Chebotarev density remain unformalized.

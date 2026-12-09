@@ -8,6 +8,41 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "fast-sieve-geometric-add": {
+      "title": "幾何和の加法分割",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FastSquareSievePeriod",
+      "declaration": "Yamamura.Research.FastSquareSieve.geometricSum_add",
+      "depends_on": [],
+      "linked": []
+    },
+    "fast-sieve-geometric-period": {
+      "title": "幾何和の周期進行",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FastSquareSievePeriod",
+      "declaration": "Yamamura.Research.FastSquareSieve.geometricSum_period",
+      "depends_on": [
+        "fast-sieve-geometric-add"
+      ],
+      "linked": [
+        "fast-sieve-geometric-add"
+      ]
+    },
+    "fast-sieve-geometric-mod-period": {
+      "title": "幾何和のmod周期不変性",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FastSquareSievePeriod",
+      "declaration": "Yamamura.Research.FastSquareSieve.geometricSum_mod_period",
+      "depends_on": [
+        "fast-sieve-geometric-period"
+      ],
+      "linked": [
+        "fast-sieve-geometric-period"
+      ]
     }
   }
 }

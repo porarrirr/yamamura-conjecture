@@ -182,3 +182,7 @@ lake exe cache get
 python3 -m unittest discover -s tests
 python3 scripts/verify.py
 ```
+
+## Lean Wieferich lift input
+
+`Yamamura.Research.WieferichLiftInput` kernel-checks the algebraic core of the Wieferich-splitting support analysis: the ideal `(q)` in `ZMod q²` has square zero, principal units multiply by the first-order addition law `(1+qa)(1+qb) = 1+q(a+b)`, exponentiate linearly `(1+qw)^n = 1+q(nw)`, and every principal unit has order dividing `q` since `(1+qw)^q = 1`. The q-adic Wolstenholme congruence derivation for the actual norms, the full support classification, Bands 1–6 collision immunity, and the spectral barrier analysis remain unformalized.

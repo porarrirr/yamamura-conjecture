@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "triangular-stepanov-input": {
+      "title": "triangular Stepanov budget input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TriangularStepanovBudget",
+      "declaration": "Yamamura.Research.TriangularStepanov.triangular_budget",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

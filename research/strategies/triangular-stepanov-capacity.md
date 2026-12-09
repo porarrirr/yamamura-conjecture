@@ -63,3 +63,7 @@ Lean 4.36.0 now compiles `Yamamura.Research.TriangularStepanovBudget`: kernel-ch
     python3 scripts/verify.py
 
 First remaining mathematical goal: prove that for EACH prescribed residual hard degree a prime has an odd actual total valuation or negative normalized unit. The improved capacity excludes additional actual support possibilities and tightens the cancellation feasible set, but permits all-even profiles and pairs of completely split roots. It supplies no uniform upper bound on the total eligible prime mass and no universal witness existence. No GRH, no density-to-pointwise inference, no complete proof, no formal/linked promotion. Fixed Target/Result/graph/STATUS/route/workflow/verifier unchanged.
+
+## Lean verification status
+
+`Yamamura.Research.TriangularStepanov` now compiles under Lean 4.36 and is kernel-checked: triangular dimension-budget inequality `k(4A²−A) < A·U` from the capacity hypotheses, strict above-degree exclusion dimensions, nonexact-band comparisons. Registered as graph node `triangular-stepanov-input`. Hermite jets, triangular support, power-image projection, and actual-norm bridges remain unformalized.

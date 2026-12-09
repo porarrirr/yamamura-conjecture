@@ -1,11 +1,15 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 namespace Yamamura.Research.HermiteDegree
 
 open scoped BigOperators
 
 /-- Algebraic cancellation in the Euler-derivative recurrence.
-    Candidate, not locally kernel-checked. -/
+    Kernel-checked algebraic cancellation. -/
 theorem weighted_iterate
     {K : Type*} [Field K] {ι : Type*} [Fintype ι]
     (w x : ι → K) (a : ℕ → ι → K) (s : ℕ → K)

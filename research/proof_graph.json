@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "hermite-weighted-iterate": {
+      "title": "重み付きEuler反復の消去",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.HermiteDegree",
+      "declaration": "Yamamura.Research.HermiteDegree.weighted_iterate",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -26,4 +26,16 @@ theorem strict_configuration :
     2 * (22 : ℕ) ≤ 49 ∧ ¬ (2 + 1) * (21 : ℕ) ≤ 49 := by
   decide
 
+
+/-- Exact hard-square dimensions of the positive `n=25` common-root control. -/
+theorem hard25_common_root_dimensions :
+    25 = 5 ^ 2 ∧ 3 * 2 ^ 3 ≤ 25 ∧ 25 < 7 * 2 ^ 2 ∧
+    (2 + 1) * 1 ≤ 25 := by
+  exact ⟨rfl, by decide, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    491 + 31 + 4 = 526 := by
+  rfl
+
 end Yamamura.Research.ArbitraryRotationCapacity

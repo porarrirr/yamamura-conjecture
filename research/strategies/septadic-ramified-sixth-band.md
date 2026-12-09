@@ -9,7 +9,7 @@ and the normalized unit of D is a nonzero square mod 7.
 Hence D is a square in Q_7 iff a is even. In particular the omitted
 ramified sixth band in #13 provides no witness for odd square degrees.
 Moreover for every m=1,...,6 odd a gives a nonsquare D (n>=9).
-This is independent of assuming the finite harmonic tree conjecture.
+The finite-field inverse-block cancellation input is Lean verified, but the harmonic tree and ramified norm remain unformalized. This is independent of assuming the finite harmonic tree conjecture.
 
 ## Finite harmonic tree
 
@@ -24,7 +24,7 @@ using 7^6 h_k modulo 7^9 (all indices <7^7). The normalized sum is nonzero
 modulo 7^9 at every tested node. Induction on base-7 length proves
 there are no other positive nodes. In particular v_7(h_d)<=1 for odd d.
 
-For r=0 the unit sum is zero mod 7 by complete residue blocks.
+For r=0 the unit sum is zero mod 7 by complete residue blocks. The underlying cancellation of all finite-field inverse elements is kernel-checked in `Yamamura.Research.HarmonicFiniteField`; its blockwise instantiation is not.
 Hence if v_7(h_k)<=1, h_k/7 has valuation <=0 and strictly dominates.
 Repeated application gives v_7(h_n)=v_7(h_d)-a for odd d, and
 if a>=2 or v_7(h_d)<=0 then v_7(h_n)<0, so t=e+v_7(h_d)-a.

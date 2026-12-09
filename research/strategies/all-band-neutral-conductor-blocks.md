@@ -75,3 +75,7 @@ Replay:
     python3 scripts/verify.py
 
 First formal goal: check the finite permutation product identity, then the multiplicity-preserving power substitution and first nonzero Taylor-coefficient quotient, including repeated roots; then actual resultant scaling. First mathematical goal remains pointwise existence of a negative row or another witness for arbitrary prescribed hard-quarter composite squares, not a new density family. Neither #306's cyclic row nor this all-band generalization yields that existential quantifier. No claim of universal proof or new finite degree coverage.
+
+## Lean verification and square exponent input
+
+`Yamamura.Research.NeutralConductorBlock` compiled and kernel-replayed clean (permutation-product cancellation). Additionally `Yamamura.Research.SquareExponentInput` kernel-checks the automatic-squareness inputs: `t² − 1` is even for odd `t`, evenness propagates to weighted exponents `φ(d)·(t²−1)`, and every even power is a square. Registered as graph node `square-exponent-input`. The local Taylor quotient with multiplicities and exact resultant reduction remain unformalized.

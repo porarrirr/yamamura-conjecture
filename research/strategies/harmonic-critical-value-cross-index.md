@@ -2,6 +2,10 @@
 
 Refs #1 (target/exploration; scope https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7542565523), #231/#234/#235/#238/#239/#247/#251/#253/#254/#255/#256, latest #257–#259. Primary role: mathematical research. Candidate prose proof, not a complete proof or a new finite degree frontier.
 
+## Concurrent review and narrowed delta
+
+At the initial latest-PR snapshot the latest was #259. After opening this PR, #260–#269 were listed. In particular #262 independently established the ordinary cross-index, the same global cut and a stronger depth-population estimate (and oddness via mod-2 injection). #268 independently gives the sharper, exact valuation content of the scalar-twisted product; it can remove false positives of the ordinary cross-index. Credit #262 for the overlap in sections 1–2 and #268 for the stronger collision-content refinement. The distinct contributions here are the harmonic integral proof of archimedean injectivity and divided-difference bound, ratio-order denominator stripping and explicit height estimate (5), the good-index Frobenius uniqueness consequence, and the exact n=441,p=434827 certificate. The latter is not new degree coverage, and no priority claim is made for the overlapping index theorem. The quantitative estimate still does not settle the universal nondivisibility obligation.
+
 ## 1. Notation and a global critical-value index
 
 Let n>1 be odd, L=lcm(1,...,n), F_n(X)=1+sum_{k=1}^n X^k/k, A=L F_n, Q=(X^n-1)/(X-1). For d>1 dividing n let Z_d be the primitive dth roots, R_d=prod_{z in Z_d} A(z). For odd square n, disc(F_n)=n L^(1-n) prod_d R_d; the scalar is a rational square. The R_d are positive and nonzero (conjugation and monomial reduction at 2). Define the integral harmonic polynomial H=A-L. For every integer shift t put

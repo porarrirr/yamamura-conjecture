@@ -2,7 +2,7 @@
 
 Refs #1 (target, exploration), #40/#45 (ramified transfer), #70 (finite
 disjoint support), #73 (counterexample to global disjoint support).
-Primary role: mathematical research. No target, graph, or active route edits.
+Primary role: mathematical research; finite-field inverse cancellation is Lean verified, while strict coefficient congruence and layer transfer are not. No target, graph, or active route edits.
 
 ## Claim: each wild cyclotomic layer is locally square
 
@@ -80,7 +80,7 @@ Two of the determinant controls had positive valuations.
 Number multiplications/sums in the transform are exact because
 7*p^2<2^53; p² Horner is BigInt. Primality of the specific p is
 checked by trial division. No Lean, cache, standard unit tests or
-repository verifier run. First formal goal: strict coefficient
+repository verifier run. The inverse-cancellation ingredient of #40 is kernel-checked in `Yamamura.Research.HarmonicFiniteField`. First remaining formal goal: strict coefficient
 comparison of #40, then restrict the root product to exact-order
 fibers. Next: lake exe cache get; python3 -m unittest discover -s tests;
 python3 scripts/verify.py.

@@ -44,4 +44,17 @@ theorem altDepth_bounds (l : List ℤ) (h : descendingNonneg l) :
       simp only [altDepth]
       linarith
 
+
+/-- Exact strict compression dimensions at hard `n = 13225`. -/
+theorem strict_compression_dimensions :
+    115 ^ 2 = 13225 ∧
+    3 * 2 ^ 12 ≤ 13225 ∧ 13225 < 7 * 2 ^ 11 ∧
+    1 < 5 := by
+  exact ⟨rfl, by decide, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    8000 + 2 + 1 = 8003 := by
+  rfl
+
 end Yamamura.Research.AlternatingSmith

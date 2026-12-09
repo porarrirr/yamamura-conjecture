@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "geom-frobenius-factorization": {
+      "title": "幾和多項式Frobenius分解",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FrobeniusResultantCompression",
+      "declaration": "Yamamura.geomPoly_factorization",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

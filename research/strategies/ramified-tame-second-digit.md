@@ -2,7 +2,7 @@
 
 Refs #1 (target, exploration), #40/#45 (ramified transfer), #80
 (exact-order layer transfer), #90/#95 (fixed-multiplier families).
-Primary role: mathematical research. No target, graph or route changes.
+Primary role: mathematical research; characteristic-p Frobenius multiplicity algebra is Lean verified, while the Taylor coefficient is not. No target, graph or route changes.
 
 ## Claim and application
 
@@ -99,9 +99,7 @@ norm valuation is 44 rather than 42. This checks the strict branch
 of the criterion. It is not an example of a deep singular A(eta).
 Standalone Node was not run.
 
-Lean, cache, standard unit tests and repo verifier not run. First
-formal obligation: the characteristic-p multiplicity of the
-geometric sum at eta and the explicit j=p coefficient. Next:
+Lean, cache, standard unit tests and repo verifier not run. The characteristic-p Frobenius factorization underlying the multiplicity of the geometric sum is kernel-checked in `Yamamura.Research.FrobeniusResultantCompression`. First remaining formal obligation: the explicit j=p Taylor coefficient and its finite-logarithm reduction. Next:
 lake exe cache get; python3 -m unittest discover -s tests;
 python3 scripts/verify.py.
 

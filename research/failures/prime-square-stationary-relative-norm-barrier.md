@@ -37,3 +37,7 @@ q=5, n=25, p=601 (601=1 mod 25), U mod 601=475, V mod 601=474, both quadratic no
 The actual A has degree n and derivative exactly L Q_n, not merely divisible by Q_n. A successful next step must exploit the rigid coefficient vector or exact derivative/degree relation in an essential way to bound the common odd-valuation support, or rule out the D=1 branch. In particular, the construction does not satisfy #301's quantitative common-kernel lower bound by design, nor #328's residual-mass budget as an added independent hypothesis; it instead identifies a precise limitation of norm/critical-root/local-jet data. No GRH constant improvement is claimed.
 
 Lean candidate formalizes only the elementary norm-one twist identity; local norm-image, weak approximation and Hermite interpolation remain prose. Lean/lake/elan unavailable; git DNS failure; cache, repository tests, verifier and fresh-checkout replay NOT RUN. Replay checker, then the Lean command and project verifier in the PR body.
+
+## Lean verification status
+
+`Yamamura.Research.PrimeSquareStationaryBarrier.norm_one_twist_product_square` now compiles under Lean 4.36 and is kernel-checked: the norm-one twist identity preserving squareclass of the norm product. Registered as graph node `norm-one-twist-input`. Local split Hilbert 90, norm images, weak approximation, and integral Hermite CRT remain unformalized.

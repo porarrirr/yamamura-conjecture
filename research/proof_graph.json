@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "norm-one-twist-input": {
+      "title": "norm-one twist squareclass input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimeSquareStationaryBarrier",
+      "declaration": "Yamamura.Research.PrimeSquareStationaryBarrier.norm_one_twist_product_square",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

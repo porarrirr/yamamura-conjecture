@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "eleven-prime-root-density-input": {
+      "title": "eleven prime root density input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ElevenPrimeRootDensity",
+      "declaration": "Yamamura.Research.ElevenPrimeRootDensity.census_covers_reduced_groups",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "composite-seed-mod8-nonsquare": {
+      "title": "composite seed mod8 nonsquare obstruction",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SecondBandRationalSlope",
+      "declaration": "Yamamura.Research.SecondBandRationalSlope.constant_not_integer_square",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

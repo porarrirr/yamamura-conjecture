@@ -4,6 +4,8 @@ Refs #1 (node target, exploration), #5/#8/#87/#163 (fixed-prime escapes), #151/#
 
 **Status:** unconditional elementary prose proof candidate, not kernel checked. The quantitative result is for the actual truncated logarithm, not an artificial substitute for its quadratic character. It does not prove universal witness existence or refute Yamamura.
 
+**Concurrent review (through #296):** #294 independently proves the same two-scale obstruction, with stronger explicit constant 8 and a more general factor-degree formulation; #296 independently checks it. Credit both. The present contribution is an independent stdlib Python replay (full exponents, 641 seed checks, no floating point), an explicit elementary proof, and the PNT asymptotic constant 7/3 for this construction, not a novelty claim for the shared theorem. #292/#293 extend ramified inflation families and #295 audits nonsquare-degree analytic interfaces. None eliminates isolated hard-square exceptions.
+
 ## 1. Exact simultaneous congruence lemma
 
 Write F_n=1+sum_(i=1)^n X^i/i, Q_n=F_n', and D_n=disc(F_n). Let n=s²>1 with s odd. For an odd prime p<=n, write e=floor(log_p n), q=p^e, m=floor(n/q), so e>=1 and 1<=m<=p-1. In F_p[X] set

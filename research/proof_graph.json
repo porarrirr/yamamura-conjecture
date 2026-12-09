@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "alternating-smith-input": {
+      "title": "alternating Smith compression input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AlternatingSmithCompression",
+      "declaration": "Yamamura.Research.AlternatingSmithCompression.pow_split",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

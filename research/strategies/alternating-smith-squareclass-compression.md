@@ -60,3 +60,7 @@ Replay:
     lake env lean Yamamura/Research/AlternatingSmithCompression.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.AlternatingSmithCompression` now compiles under Lean 4.36 and is kernel-checked: parity power decomposition `a^k = a^(k%2)·(a^(k/2))²` (squareclass extraction core), pair compression `a(ab)=b·a²`, and quotient divisibility. Registered as graph node `alternating-smith-input`. The integral cyclotomic Smith-module bridge and layer counting remain unformalized.

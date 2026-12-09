@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "annihilator-transport-input": {
+      "title": "spectral annihilator transport input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AnnihilatorTransportInput",
+      "declaration": "Yamamura.Research.AnnihilatorTransportInput.annihilator_transport",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

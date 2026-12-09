@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "relative-height-input": {
+      "title": "relative norm height cut input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RelativeHeightInput",
+      "declaration": "Yamamura.Research.RelativeHeightInput.le_abs_sub_of_modEq_ne",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

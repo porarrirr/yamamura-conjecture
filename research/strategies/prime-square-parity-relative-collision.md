@@ -71,3 +71,7 @@ Remaining mathematical obligations: bound the true surviving odd mass uniformly 
     lake env lean Yamamura/Research/PrimeSquareParityRelativeCollision.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.PrimeSquareParityRelativeCollision` now compiles under Lean 4.36 and is kernel-checked: the direct-to-relative decomposition `f(f(2u+1))kA(kC+2t) = f²kA·kC + 2f²kA(ukC+(2u+1)t)` (exact even nonnegative excess), the relative index bound, and parity preservation `J_dir%2 = J_rel%2`. Registered as graph node `parity-relative-collision-input`. Odd ideal parts, relative ideal norms, and decomposition counting remain unformalized.

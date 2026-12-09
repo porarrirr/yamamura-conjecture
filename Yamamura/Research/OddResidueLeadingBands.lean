@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Tactic.NormNum
+public import Mathlib.Data.Finset.Card
 
 /-!
 # Small quotient-ring certificates for odd-degree residue bands
@@ -101,5 +102,35 @@ theorem quintic_square_q3 :
     6 * 1099511627776 ≤ 4 * (1336715 ^ 2) ∧
     4 * (1336715 ^ 2) < 7 * 1099511627776 ∧
     (1336715 ^ 2) % 80525 = 0 := by norm_num
+
+/-- A gap of f+1 between successive surviving children gives the claimed
+uniform cap on the number of children. -/
+theorem spaced_child_count (s : Finset ℕ) (p f : ℕ)
+    (hp : ∀ i ∈ s, i < p)
+    (hgap : ∀ i ∈ s, ∀ j ∈ s, i < j → i + (f+1) ≤ j) :
+    s.card ≤ 1 + (p-1)/(f+1) := by
+  have small (i j : ℕ) (hs : i/(f+1) = j/(f+1)) : j < i+(f+1) := by
+    have hj : j % (f+1) < f+1 := Nat.mod_lt j (Nat.succ_pos f)
+    have hji := Nat.mod_add_div j (f+1)
+    have hii := Nat.mod_add_div i (f+1)
+    rw [← hs] at hji
+    omega
+  have hinj : Set.InjOn (fun i : ℕ => i/(f+1)) (s : Set ℕ) := by
+    intro i hi j hj h
+    by_contra e
+    rcases lt_or_gt_of_ne e with e | e
+    · exact (Nat.not_le_of_gt (small i j h)) (hgap i hi j hj e)
+    · exact (Nat.not_le_of_gt (small j i h.symm)) (hgap j hj i hi e)
+  have hsub : s.image (fun i => i/(f+1)) ⊆ Finset.range (1+(p-1)/(f+1)) := by
+    intro k hk
+    obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hk
+    rw [Finset.mem_range]
+    have hle : i ≤ p-1 := by have := hp i hi; omega
+    have := Nat.div_le_div_right (c := f+1) hle
+    omega
+  calc
+    s.card = (s.image (fun i => i/(f+1))).card := (Finset.card_image_of_injOn hinj).symm
+    _ ≤ (Finset.range (1+(p-1)/(f+1))).card := Finset.card_le_card hsub
+    _ = _ := Finset.card_range _
 
 end Yamamura.OddResidueLeadingBands

@@ -48,6 +48,47 @@ One gets a nonzero polynomial of degree \(C_2-C_1-1\) over
 argument is general but does not produce a prime for a given
 degree.
 
+## All-depth branching bound and an aggregate multi-orbit criterion
+
+Fix a tame root \(z\) whose reduction has degree \(f\) and is a
+root of the short log in leading digit \(D\). Write
+\(T_{k,C}=p^{k-1}\sum_{j\le C}X^j/j\) for the general
+\(k\)-digit polynomial, with \(Dp^{k-1}\le C<(D+1)p^{k-1}\).
+Its \(p\) children are labelled \(pC+t\) for \(0\le t<p\).
+There is an exact compatibility
+\[
+ T_{k+1,pC+t}(z)\equiv T_{k,C}(z^p)\pmod{p^k},
+\]
+since only the indices divisible by \(p\) contribute. Frobenius
+preserves vanishing, so a child vanishing modulo \(p^{k+1}\)
+can only descend from a parent vanishing modulo \(p^k\).
+For two surviving children the difference again has only
+unit denominators after division by \(p^k\); factoring the
+least power of \(z\) gives a nonzero polynomial of degree
+one less than the gap in the child labels. So the same spacing
+\(f+1\) applies **at every depth**.
+
+In particular, with \(b_f=1+\lfloor(p-1)/(f+1)\rfloor\), at most
+\(b_f^{k-1}\) of the \(p^{k-1}\) cutoff intervals in a fixed
+leading digit can have this one orbit of depth at least \(k\).
+Equivalently, for normalized leading ratios in \([D,D+1)\),
+the union of depth-\(k\) intervals has relative length at most
+\((b_f/p)^{k-1}\). This is a bound on leading ratios, not on the
+number of prime squares with a specified leading ratio.
+
+For a fixed modulus class of \(n\) selecting tame orbits of
+degrees \(f_1,\dots,f_t\), the union bound shows that at least
+\[
+ p-\sum_{i=1}^{t} b_{f_i}
+\]
+second cutoffs have depth exactly one in **every** active orbit
+when this number is positive. If the sum of the \(f_i\) is odd,
+all those cutoffs give an exact odd witness. This extends the
+one-orbit spacing to a multiple-orbit sufficient criterion without a
+second-digit resultant computation; it still requires the actual
+degree to land in one of the successful cutoffs. No independence
+of the local events, or of the selected degrees, is assumed.
+
 ## Two entire leading-digit bands
 
 The following exact cases have **no** failing cutoffs:

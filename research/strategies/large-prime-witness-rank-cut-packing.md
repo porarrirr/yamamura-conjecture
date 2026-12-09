@@ -69,3 +69,7 @@ Replay:
     python3 scripts/verify.py
 
 No fixed Target, Result, route, graph, STATUS, workflow or verifier changes.
+
+## Lean verification status
+
+`Yamamura.Research.LargePrimeWitnessRank` now compiles under Lean 4.36 and is kernel-checked: rank deficit `r−c≤w`, cutoff power product bound `b^card ≤ ∏ f` (the `cutoff_pow_le_prod` first formal goal), hard-degree and witness dimensions. Registered as graph node `large-prime-witness-rank-input`. Finite-span rank, cyclotomic and actual prime-factor bridges remain unformalized.

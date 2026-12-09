@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "fermat-quotient-modcube-input": {
+      "title": "mod-q3 Fermat quotient correction input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FermatQuotientModCubeInput",
+      "declaration": "Yamamura.Research.FermatQuotientModCubeInput.unit_mul_correction",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

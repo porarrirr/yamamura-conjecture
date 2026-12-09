@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "torsion-cyclotomic-factor-degree": {
+      "title": "torsion packing cyclotomic factor degree",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CyclotomicFactorDegree",
+      "declaration": "Yamamura.natDegree_irreducible_factor_cyclotomic_zmod",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

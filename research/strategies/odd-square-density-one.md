@@ -2,7 +2,7 @@
 
 ## Status and Scope
 
-- **Role**: Mathematical research (exploration; target and `active_route` unchanged).
+- **Role**: Mathematical research (exploration; target and `active_route` unchanged); the finite-field band resultant ingredient is Lean verified, while the analytic proof is not.
 - **Main theorem (unconditional)**: Asymptotically $100\%$ of odd square degrees $n = s^2$ (natural density $1$, i.e. $o(\sqrt{X})$ exceptions $s^2 \le X$) satisfy $\operatorname{disc}(F_{s^2}) \notin (\mathbb{Q}^\times)^2$. Combined with the published containment $\operatorname{Gal}_{\mathbb{Q}}(F_n) \supseteq A_n$ (Shokri–Shaffaf–Taleb 2019), this establishes Yamamura's conjecture for natural density $1$ of all odd square degrees.
 - **Secondary theorem (conditional on GRH)**: Under GRH, all sufficiently large non-square degrees $n \equiv 1 \pmod 4$ satisfy $\operatorname{disc}(F_n) \notin (\mathbb{Q}^\times)^2$ (via Band $m = 1$), and our Band $m = 2$ method eliminates all but $O(\sqrt{X} \exp(-c \sqrt{\log X}))$ odd square degrees $n \le X$.
 - **Why this overcomes prior obstructions**:
@@ -14,7 +14,7 @@
 
 ## 1. Band $m = 2$ Quadratic Character Identity
 
-**Lemma 1 (Band $m = 2$ resultant formula).**
+**Lemma 1 (Band $m = 2$ resultant formula).** The exact finite-field resultant against the displayed two-term polynomial is kernel-checked in `Yamamura.Research.OddSquareBandM2`; coefficient reduction of `p^eF_n` to that polynomial remains unformalized.
 Let $n \equiv 1 \pmod 4$ be a positive integer, let $p \ge 5$ be a prime with $p \nmid n$, and let $e \ge 1$ be an integer such that $2p^e \le n < 3p^e$. Let $G_n(X) = \frac{X^n - 1}{X - 1} = \sum_{j=0}^{n-1} X^j$. Then in $\mathbb{Z}_{(p)}$,
 $$\operatorname{Res}(G_n, p^e F_n) \equiv \frac{2^n + 1}{3 \cdot 2^{n-1}} \pmod{p}.$$
 Consequently, if $p \nmid (2^n + 1)$, then $v_p(\operatorname{disc}(F_n)) = -e(n-1) \equiv 0 \pmod 2$ and

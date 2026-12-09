@@ -12,6 +12,8 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+@[expose] public section
+
 /-!
 # Band `m = 2` resultant congruence
 

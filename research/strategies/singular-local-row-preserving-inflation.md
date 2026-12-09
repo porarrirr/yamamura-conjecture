@@ -66,3 +66,7 @@ Replay:
     python3 scripts/verify.py
 
 No modifications to Target, Result, proof graph, STATUS, route, workflows or verifier.
+
+## Lean Frobenius substitution input
+
+`Yamamura.Research.FrobeniusSubstitutionInput` kernel-checks the first formal goal inputs: composition evaluation `eval x (P.comp Q) = eval (eval x Q) P`, Frobenius substitution `eval x (P.comp X^p) = eval (x^p) P` (the resultant-under-Frobenius input), pointwise sum congruence, and coefficientwise `ZMod m` congruence transport for evaluations (the harmonic prefix congruence input). Registered as graph node `frobenius-substitution-input`. Local squareclass equality, singular cyclotomic quotient evaluation, and fixed-modulus PNT interface remain unformalized.

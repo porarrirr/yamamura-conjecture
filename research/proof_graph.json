@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "frobenius-substitution-input": {
+      "title": "Frobenius substitution input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FrobeniusSubstitutionInput",
+      "declaration": "Yamamura.Research.FrobeniusSubstitutionInput.eval_comp_pow_input",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

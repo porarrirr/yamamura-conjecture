@@ -169,7 +169,16 @@ does not assert coverage of every hard quarter or degree.
 
 The finite arithmetic is independently executable; the analytic
 argument and the census connection are mathematical proofs in
-this note, not new Lean declarations. No Target or proof-graph
+this note. Lean 4.36.0 now contains
+`Yamamura.Research.ElevenPrimeRootDensity`: kernel-reduced exact
+census rows, arithmetic confirming that square plus nonsquare
+counts exhaust the displayed reduced-residue-group sizes, and
+least-common-multiple controls for the factor-order data. The
+finite-field sign enumeration, prime-harmonic measure asymptotic,
+PNT transfer, and discriminant bridge remain unformalized. Local
+verification: PASS exact C++ finite-field census; PASS 8
+repository unit tests; `python3 scripts/verify.py --report
+.lake/imports.json` passed (4196 build jobs plus kernel replay and audit). No Target or proof-graph
 changes. Fixed-prime escape results such as #331 still apply;
 neither the 24.16% measure nor the positive lower proportion
 selects a witness for each remaining hard prime square.

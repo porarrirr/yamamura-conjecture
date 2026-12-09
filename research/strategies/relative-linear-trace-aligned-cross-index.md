@@ -66,3 +66,7 @@ Local Python checker (standard library) passed 296 complex-pair modular checks f
     lake env lean Yamamura/Research/RelativeLinearTrace.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.RelativeLinearTrace` now compiles under Lean 4.36 and is kernel-checked: the synchronized four-factor cross-resultant identity and trace-square factor containment. Registered as graph node `relative-linear-trace-input`. q-adic trace expansion `v_pi(S)=3(q−1)+2`, the ideal valuation bridge, and exact q stripping remain unformalized.

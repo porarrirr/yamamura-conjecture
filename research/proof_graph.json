@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "relative-linear-trace-input": {
+      "title": "relative linear trace input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RelativeLinearTrace",
+      "declaration": "Yamamura.Research.RelativeLinearTrace.four_factor_identity",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

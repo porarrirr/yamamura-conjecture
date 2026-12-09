@@ -35,4 +35,10 @@ theorem hard_residue_arithmetic :
     (7077 : ZMod 7129)*889*2463*7122*2154*5856*5436*4649 = 2860 ∧
     (2860 : ZMod 7129)^3564 = -1 := by decide
 
+
+/-- Exact replay dimensions for the hard-control certificate. -/
+theorem replay_dimensions :
+    1 + 8 + 1 + 1 + 1 = 12 := by
+  rfl
+
 end Yamamura.Research.WildCyclotomicUnitNorm

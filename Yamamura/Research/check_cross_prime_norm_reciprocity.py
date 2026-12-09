@@ -70,6 +70,17 @@ def main():
         R.append(r)
         print(f'd={d}: bits={r.bit_length()}, R mod 19={r%q}, H norm={h}, chi=-1')
     assert gcd(*R)==1
+    assert all(gcd(r,L)==1 for r in R)
+    # Both witness primes are above n, not just distinct.
+    print("gcd(R_3,L)=gcd(R_9,L)=1")
+    # Abstract strict joint cut: separate columns are feasible, but not together.
+    ab=(1,1,1,1,0,0)
+    bc=(0,0,1,1,1,1)
+    u=(1,0,1,1,0,1)
+    t=(1,1,0,0,0,0)
+    dot=lambda x,y: sum(a*b for a,b in zip(x,y))%2
+    assert tuple(u[::2])==tuple(ab[::2]) and tuple(u[1::2])==tuple(bc[1::2])
+    assert dot(t,ab)==dot(t,bc)==0 and dot(t,u)==1
     assert leg(R[0]*R[1],q)==1
     print('gcd(R_3,R_9)=1; all wild factors units by Phi_(19^a*d) mod 19; full local class square at 19')
     print('PASS: distinct-prime odd-valuation witness follows from the proved norm filtration')

@@ -62,3 +62,7 @@ Replay:
 The separate delta here is the exact **factorization of the excess ideal**, rather than the identity or extraction of shared support alone. In particular the same proof gives J/H=((T)H^(-1)+(S)) for #360's linear trace ideal J=(T,SB), with exact excess min(t-h,s) and I/J dividing (S). This provides a precise relation among the actual support, linear-trace and squared-trace indices at every valuation depth. The full-order content formula and intermediate integer-gcd control are complementary. Prefer integration with the strongest existing module, not redundant copies of their results.
 
 Following #364's modular HNF method, reran the checker with D=norm(a) as a known determinant multiple. q=3 and q=5 exact checks passed; q=7 exceeded the 25-second limit and is not in the committed replay. At q=5 both orbits give H norm 1 and I norm 298023223876953125=5^25, so this correction too is entirely ramified. The committed replay now includes q=3,5. No new prime-to-q strict excess example is claimed.
+
+## Lean verification status
+
+`Yamamura.Research.TraceCorrectedCollision` now compiles under Lean 4.36 and is kernel-checked: the quadratic cross-resultant identity and the exact trace-charge excess formula `min t (2s+b) = min t b + min(t − min t b) (2s)` (the numerical core of `min(v(T)−v(H), 2v(S))`). Registered as graph node `trace-corrected-collision-input`. Dedekind ideal valuation factorization, the embedding sum, and exact ideal factorization `I = H·((T)H⁻¹+(S)²)` remain unformalized.

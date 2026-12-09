@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "trace-corrected-collision-input": {
+      "title": "trace corrected collision input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TraceCorrectedCollision",
+      "declaration": "Yamamura.Research.TraceCorrectedCollision.trace_charge",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

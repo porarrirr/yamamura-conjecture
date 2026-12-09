@@ -1,6 +1,6 @@
 # Uniform small squarefree kernels and a power saving for nonsquare degrees
 
-Refs #1, #2, #16; target node, exploration. Primary role: mathematical research. This is a proof candidate using published analytic theorems, not a Lean-verified theorem or a complete resolution. No change to Target or active route.
+Refs #1, #2, #16; target node, exploration. Primary role: mathematical research. This is a proof candidate using published analytic theorems, with the monomial resultant computation Lean verified but the analytic theorem not formalized or completely resolved. No change to Target or active route.
 
 ## Claim
 
@@ -8,7 +8,7 @@ There are absolute effective constants delta>0 and N0 such that if n>=N0, n=1 mo
 
 ## Local input (independent derivation)
 
-For an odd prime n/2<p<=n, let G=F_n'=1+X+...+X^(n-1). The polynomial pF_n is p-integral, and modulo p is exactly X^p: the only denominator divisible by p is k=p. Since G is monic with constant 1, Res(G,pF_n) is a unit congruent to Res(G,X^p)=1 for odd n (including if p|n). For n=1 mod4,
+For an odd prime n/2<p<=n, let G=F_n'=1+X+...+X^(n-1). The polynomial pF_n is p-integral, and modulo p is exactly X^p: the only denominator divisible by p is k=p. Since G is monic with constant 1, Res(G,pF_n) is a unit congruent to Res(G,X^p)=1 for odd n (including if p|n). The even-sign monomial resultant step is kernel-checked in `Yamamura.Research.MonomialResultant`; coefficient reduction of `pF_n` is not. For n=1 mod4,
 D_n=disc(F_n)=n p^(-(n-1)) Res(G,pF_n).
 The resultant unit is a square in Q_p by Hensel, so D_n and n have the same square class there. This is the e=1 monomial case of #16. If n=d t^2, p>t for n>=5, so for p not dividing d, (d/p)=-1 gives a local nonsquare. The sign in the discriminant formula is + and the power of p is even.
 
@@ -44,4 +44,4 @@ In particular all exceptions up to Y number at most the odd-square count (at mos
 
 Run python3 Yamamura/Research/uniform_small_kernel.py (Python 3.13.5, SymPy 1.14.0). Actual run: 272 character pairs for all squarefree d=1 mod4, 5<=d<=401 and every real character indexed by a divisor of d, 78 exact rational discriminant local comparisons (41 nonsquare), 164 nonsquare degrees 5<=n<=20000, n=1 mod4, 1<d<=sqrt(n), each with an odd prime witness in (n/2,n]. Elapsed 3.17 seconds, peak RSS 131772 KiB. The finite tests do not prove the analytic estimates, do not assert the larger empirical kernel range for all n, and are not Lean certificates.
 
-Lean/lake/elan unavailable and git clone failed with DNS resolution; standard repository harness not run. First formal goal: for monic G=F_n' and n/2<p<=n, show pF_n reduces to X^p over ZMod p and prove the resulting unit square criterion. This is shared with #16; the new finite group lemma (two nontrivial real characters simultaneously negative) is elementary and separable, but Thorner–Zaman and the quadratic large sieve are substantial formalization obligations. Next run lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py. The main mathematical obstruction is still square degrees (where the monomial local input is always square), and nonsquare kernels comparable to n remain not uniformly eliminated. A further avenue is improving the prime nonresidue interval range, not merely rerunning bounded-prime checks. No claim of full proof or refutation.
+Lean/lake/elan unavailable and git clone failed with DNS resolution; standard repository harness not run. First formal goal: for monic G=F_n' and n/2<p<=n, show pF_n reduces to X^p over ZMod p and combine the now-formalized monomial resultant with the resulting unit square criterion. This is shared with #16; the new finite group lemma (two nontrivial real characters simultaneously negative) is elementary and separable, but Thorner–Zaman and the quadratic large sieve are substantial formalization obligations. Next run lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py. The main mathematical obstruction is still square degrees (where the monomial local input is always square), and nonsquare kernels comparable to n remain not uniformly eliminated. A further avenue is improving the prime nonresidue interval range, not merely rerunning bounded-prime checks. No claim of full proof or refutation.

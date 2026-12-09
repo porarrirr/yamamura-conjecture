@@ -8,6 +8,24 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "quantitative-negative-count": {
+      "title": "符号偏りからの負項計数",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.QuantitativeSquareDensity",
+      "declaration": "Yamamura.Research.QuantitativeSquareDensity.negative_count",
+      "depends_on": [],
+      "linked": []
+    },
+    "quantitative-period-power-budget": {
+      "title": "private-prime周期の冪budget",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.QuantitativeSquareDensity",
+      "declaration": "Yamamura.Research.QuantitativeSquareDensity.period_power_budget",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

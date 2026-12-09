@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "thirteen-cubic-odd-valuation-endpoint": {
+      "title": "13進cubic bandの奇数valuation endpoint",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ThirteenAdicCubicBands",
+      "declaration": "Yamamura.Research.ThirteenAdicCubicBands.odd_valuation_of_formula",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

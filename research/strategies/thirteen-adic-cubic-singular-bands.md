@@ -54,7 +54,7 @@ For any e sufficiently large the interval [sqrt(m 13^e), sqrt((m+1)13^e)) contai
 Python 3.13 / SymPy 1.14: 4 cubic irreducibility/order checks, 52 digit evaluations (including the artificial e=1 constant case), all nonzero; full-degree direct evaluation at n=301401 and 1640961 matched the compressed formula up to the specified Frobenius conjugation. Initial slow full-degree loop timed out; the replay precomputes powers of the order-549 root, then checks two complete sums. No numerical approximations. Replay:
     python3 Yamamura/Research/check_cubic13.py
 
-Lean/cache/standard harness not run: lean/lake/elan unavailable in the execution environment. The candidate arithmetic parity lemma is provided independently; first substantive formal goal is to prove the two H_m factorizations and the finite table over ZMod 169, then connect unramified root-of-unity lifts and the resultant product. Next:
+Lean/cache/standard harness not run: lean/lake/elan unavailable in the execution environment. The arithmetic parity lemma is kernel-checked in `Yamamura.Research.ThirteenAdicCubicBands`; first remaining substantive formal goal is to prove the two H_m factorizations and the finite table over ZMod 169, then connect unramified root-of-unity lifts and the resultant product. Next:
     lake exe cache get
     lake env lean Yamamura/Research/ThirteenAdicCubicBands.lean
     python3 -m unittest discover -s tests

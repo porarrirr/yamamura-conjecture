@@ -2,8 +2,9 @@ module
 
 public import Mathlib
 
-/-! Candidate arithmetic endpoint of the cubic singular band argument.
-Lean has not been run. The valuation identity is an explicit hypothesis,
+@[expose] public section
+
+/-! Kernel-checked arithmetic endpoint of the cubic singular band argument. The valuation identity is an explicit hypothesis,
 not an axiom or a claim to have formalized the local field proof. -/
 
 namespace Yamamura.Research.ThirteenAdicCubicBands

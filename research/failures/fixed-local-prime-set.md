@@ -20,4 +20,6 @@ python3 Yamamura/Research/dyadic_squareclass_check.py 257
 
 This is not a counterexample to the target: a prime outside S can
 still witness nonsquareness. A bound depending on n or a genuinely
-global proof remains possible. Lean verification not run.
+global proof remains possible. The abstract mod-8 determinant and
+cyclic-shift foundations are Lean-verified; the finite-field/root and
+simultaneous-construction parts of this obstruction are not yet formalized.

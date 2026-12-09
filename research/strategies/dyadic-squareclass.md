@@ -1,9 +1,12 @@
 # Dyadic square-class formula and an obstruction to fixed local prime sets
 
 Refs #1 and draft #2 (9620edb44d05d1750d8f2257e9f8c5342f6ffd96).
-Primary role: mathematical research. The following is a proof candidate in
-ordinary mathematics, not yet a Lean-checked theorem. No change to target,
-proof graph or active route (exploration).
+Primary role: mathematical research. The mod-8 principal-minor determinant
+expansion, cyclic-shift trace/diagonal/sign facts, sparse cyclic zero-diagonal
+expansion, and finite ZMod 8 residue exclusions are now Lean-checked. The
+exact cyclic pair count, CRT/resultant connection, coefficient reduction,
+and local-field obstruction remain proof candidates. No change to target
+or active route (exploration).
 
 ## Dyadic theorem
 
@@ -27,6 +30,12 @@ All powers appearing in U,V have nonzero exponent mod n; their traces
 in the rank n algebra vanish. Write e2(U) for the sum of principal
 2x2 minors. Expanding the determinant by column multilinearity yields
 det(I+2U+4V)=1+2 tr(U)+4 tr(V)+4 e2(U) mod 8.
+The kernel-checked Lean 4.36 form of this expansion is
+`Yamamura.det_one_add_two_smul_add_four_smul_zmod8_of_trace_eq_zero` in
+`Yamamura.Research.Mod8DeterminantExpansion`, where `e2` is represented
+directly as a sum of principal two-by-two minors rather than by division
+in `ZMod 8`. `Yamamura.Research.CyclicShift` verifies the cyclic-shift
+trace, diagonal, and odd-length determinant-sign facts used here.
 
 For any nonzero shift a used in U, tr(T^a)=tr(T^(2a))=0, since
 0<|2a|=q<n. Hence e2(T^a)=0 by the integral identity
@@ -109,14 +118,15 @@ n=2160436449877868794186900801, e=90.
 
 ## Formalization obligations and handoff
 
-Lean 4.36/lake absent, git access unavailable in this runtime.
-Standard repository tests and verify.py not run. The small Lean
-candidate DyadicSquareclass.lean checks only the residue implication;
-it does not formalize the determinant calculation or local field facts.
-First substantive goal: prove the determinant expansion modulo 8 in
-the cyclic permutation representation, then connect it to the
-monic quotient resultant using CRT. Then formalize the reduction and
-Hensel criterion above, with the fixed Target.lean unchanged.
+The original runtime lacked Lean 4.36/lake and git access. The small Lean
+module `DyadicSquareclass.lean` now kernel-checks the residue implications
+in module form; `Mod8DeterminantExpansion.lean` and `CyclicShift.lean`
+formalize the abstract determinant expansion and cyclic permutation facts.
+Repository test and verifier results are recorded in the PR. The first
+remaining substantive goal is the exact cyclic opposite-pair count and
+coefficient reduction, then connection to the monic quotient resultant
+using CRT. After that formalize the reduction and Hensel criterion above,
+with the fixed Target.lean unchanged.
 Next commands after checkout:
 ```sh
 lake exe cache get

@@ -1,8 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib.Data.ZMod.Basic
 
 /-! Arithmetic endpoint of the candidate dyadic resultant formula.
-The actual norm formula, local square criterion, and link to Target
-are not established by this module. Lean verification not run. -/
+The resultant formula, determinant calculation, local square criterion,
+and link to `Yamamura.Target` are not established by this module. -/
+
+@[expose] public section
 
 namespace Yamamura.Research
 
@@ -12,7 +16,7 @@ theorem dyadic_unit_square_iff :
       ((∃ b : ZMod 8, b * b = a) ↔ a = 1) := by
   decide
 
-/-- Given the proposed resultant residue and n mod eight, the
+/-- Given the proposed resultant residue and `n` modulo eight, the
 indicated cases exclude square residues of their product. -/
 theorem dyadic_witness_residues :
     ∀ n r : ZMod 8, (n = 1 ∨ n = 5) →

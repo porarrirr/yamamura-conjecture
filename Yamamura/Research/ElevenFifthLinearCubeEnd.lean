@@ -22,7 +22,7 @@ open BandResultantCompression ElevenFullQuarter
 
 local instance : Fact (Nat.Prime 11) := ⟨by decide⟩
 
-private noncomputable def cubeComp (R : Type*) [CommRing R] (m : ℕ) : R[X] :=
+noncomputable def cubeComp (R : Type*) [CommRing R] (m : ℕ) : R[X] :=
   (geomSum m).comp (X^3)
 
 private theorem cubeComp_sum (R : Type*) [CommRing R] (m : ℕ) :

@@ -37,8 +37,9 @@ theorem resultant_cube_linear (a b : ℤ) :
   simp [A,cubeNorm]
   ring
 
-theorem resultant_cube_as_norm (P : ℤ[X]) (hP : 2≤P.natDegree) :
-    ∃ a b : ℤ, (cubePoly ℤ).resultant P 2 P.natDegree=cubeNorm a b := by
+theorem resultant_cube_as_norm_with_rem (P : ℤ[X]) (hP : 2≤P.natDegree) :
+    ∃ a b : ℤ, P %ₘ cubePoly ℤ = C a+C b*X ∧
+      (cubePoly ℤ).resultant P 2 P.natDegree=cubeNorm a b := by
   obtain ⟨hd,hm⟩ := cube_degree_monic ℤ
   let r := P %ₘ cubePoly ℤ
   have hred := BandResultantCompression.resultant_modByMonic_small (cubePoly ℤ) P hm
@@ -55,8 +56,13 @@ theorem resultant_cube_as_norm (P : ℤ[X]) (hP : 2≤P.natDegree) :
     have hc : (cubePoly ℤ).coeff 2=1 := by rw [← hd]; exact hm.coeff_natDegree
     rw [hc,one_pow,one_mul] at hp
     exact hp
-  refine ⟨a,b,?_⟩
+  refine ⟨a,b,by simpa [r,add_comm] using hr,?_⟩
   rw [hred,hR,hr,add_comm,resultant_cube_linear]
+
+theorem resultant_cube_as_norm (P : ℤ[X]) (hP : 2≤P.natDegree) :
+    ∃ a b : ℤ, (cubePoly ℤ).resultant P 2 P.natDegree=cubeNorm a b := by
+  obtain ⟨a,b,_,h⟩ := resultant_cube_as_norm_with_rem P hP
+  exact ⟨a,b,h⟩
 
 private local instance : Fact (Nat.Prime 11) := ⟨by decide⟩
 

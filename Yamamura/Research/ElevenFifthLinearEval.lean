@@ -170,4 +170,91 @@ theorem cleared_eval81_eq (e n : ℕ) (he : 1≤e)
       (by omega) (by omega),mul_comm (j+1) Q,pow_mul,lift81_pow]
     ring
 
+/-- Actual two-layer polynomial modulo 11², without specializing the evaluation point. -/
+theorem cleared_prefix_poly (e n : ℕ) (he : 1≤e)
+    (hlo : 5*11^e≤n) (hhi : n<6*11^e) :
+    let Q := 11^(e-1)
+    (clearedTruncatedLog n).map (Int.castRingHom (ZMod 121)) =
+      C ((lcmRange n/11^e : ℕ) : ZMod 121) *
+        (C ((if decide (e=1) then (11:ℕ) else 0):ZMod 121) +
+          ∑ j ∈ range (n/Q), C (↑(activeCoeff (j+1)) : ZMod 121) * X^((j+1)*Q)) := by
+  dsimp only
+  let Q := 11^(e-1)
+  let u := lcmRange n/11^e
+  have hQ : 0<Q := by dsimp [Q]; positivity
+  have heQ : 11^e=11*Q := by dsimp [Q]; rw [← pow_succ',Nat.sub_add_cancel he]
+  have hLo : 11^e≤n := by omega
+  have hL : lcmRange n=u*11*Q := by
+    rw [mul_assoc,← heQ]
+    exact (Nat.div_mul_cancel (prime_pow_dvd_lcmRange prime11 hLo)).symm
+  have hLoM : 55≤n/Q := (Nat.le_div_iff_mul_le hQ).2 (by rw [heQ] at hlo; omega)
+  have hHiM : n/Q<66 := (Nat.div_lt_iff_lt_mul hQ).2 (by rw [heQ] at hhi; omega)
+  change _ = C (u : ZMod 121) *
+    (C ((if decide (e=1) then (11:ℕ) else 0):ZMod 121) +
+       ∑ j ∈ range (n/Q), C (↑(activeCoeff (j+1)) : ZMod 121) * X^((j+1)*Q))
+  rw [mul_add,Finset.mul_sum,← C_mul]
+  unfold clearedTruncatedLog
+  simp only [Polynomial.map_add,Polynomial.map_sum,Polynomial.map_C,Polynomial.map_mul,
+    Polynomial.map_pow,Polynomial.map_X,Int.coe_castRingHom,Int.cast_natCast]
+  have hconst : (lcmRange n : ZMod 121) =
+      (u : ZMod 121)*((if decide (e=1) then (11:ℕ) else 0):ZMod 121) := by
+    rw [hL,Nat.cast_mul,Nat.cast_mul]
+    by_cases h : e=1
+    · subst e
+      simp [Q]
+    · have hzero : ((11 : ℕ) : ZMod 121)*(Q : ZMod 121)=0 := by
+        rw [← Nat.cast_mul,← heQ,ZMod.natCast_eq_zero_iff]
+        exact pow_dvd_pow 11 (by omega : 2≤e)
+      rw [mul_assoc,hzero]
+      simp [h]
+  rw [hconst]
+  congr 1
+  have hfilter :
+      ∑ k ∈ range n, C (↑(lcmRange n/(k+1)) : ZMod 121)*(X:(ZMod 121)[X])^(k+1) =
+        ∑ k ∈ (range n).filter (fun k => Q∣k+1),
+          C (↑(lcmRange n/(k+1)) : ZMod 121)*(X:(ZMod 121)[X])^(k+1) := by
+    rw [Finset.sum_filter]
+    apply Finset.sum_congr rfl
+    intro k hk
+    have hk' := mem_range.mp hk
+    split_ifs with hd
+    · rfl
+    · have hz : (↑(lcmRange n/(k+1)) : ZMod 121)=0 :=
+        (ZMod.natCast_eq_zero_iff _ _).2 (coeff_off e n (k+1) he hLo (by omega) (by omega) hd)
+      rw [hz,C_0,zero_mul]
+  rw [hfilter]
+  symm
+  refine Finset.sum_bij (fun j _ => (j+1)*Q-1) ?_ ?_ ?_ ?_
+  · intro j hj
+    have hj' := mem_range.mp hj
+    have hle : (j+1)*Q≤n := (Nat.le_div_iff_mul_le hQ).1 hj'
+    have hp : 1≤(j+1)*Q := Nat.mul_pos (by omega) hQ
+    refine mem_filter.mpr ⟨mem_range.mpr (by omega),?_⟩
+    rw [Nat.sub_add_cancel hp]
+    exact dvd_mul_left Q (j+1)
+  · intro j1 _ j2 _ heq
+    have h1 : 1≤(j1+1)*Q := Nat.mul_pos (by omega) hQ
+    have h2 : 1≤(j2+1)*Q := Nat.mul_pos (by omega) hQ
+    have hm : (j1+1)*Q=(j2+1)*Q := by omega
+    have hh := Nat.eq_of_mul_eq_mul_right hQ hm
+    omega
+  · intro k hk
+    obtain ⟨hk',⟨c,hc⟩⟩ := mem_filter.mp hk
+    have hk'' := mem_range.mp hk'
+    have hcp : 0<c := Nat.pos_of_ne_zero (fun hz => by
+      rw [hz,mul_zero] at hc
+      omega)
+    have hcl : c≤n/Q := (Nat.le_div_iff_mul_le hQ).2 (by rw [mul_comm,← hc]; omega)
+    refine ⟨c-1,mem_range.mpr (by omega),?_⟩
+    rw [Nat.sub_add_cancel hcp,mul_comm,← hc]
+    omega
+  · intro j hj
+    have hj' := mem_range.mp hj
+    have hle : (j+1)*Q≤n := (Nat.le_div_iff_mul_le hQ).1 hj'
+    have hp : 1≤(j+1)*Q := Nat.mul_pos (by omega) hQ
+    rw [Nat.sub_add_cancel hp,coeff_active Q _ u (j+1) hQ hL (dvd_lcmRange hp hle)
+      (by omega) (by omega),C_mul]
+    ring
+
+
 end Yamamura.Research.ElevenFifthLinearEval

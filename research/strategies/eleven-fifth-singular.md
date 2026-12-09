@@ -233,3 +233,28 @@ theorem yamamura_fifth_band_of_five (s e : ℕ)
 
 #print axioms yamamura_fifth_band_of_five
 ~~~
+
+## Kernel-checked nonsquare unit for a singular cube pair
+
+`ElevenFifthCubeEnd.discr_nonsquare_fifth_cube_unit` now proves the
+actual rational discriminant nonsquare for (3\mid s), (5\nmid s),
+(11\nmid s), odd s in band five, with
+`b ∈ {0,1,2,3,5,6,9,10}` and `e ≥ 2`.
+The proof does not infer the divided unit from a zero resultant
+modulo 121. It first evaluates the true cleared polynomial as a
+linear remainder modulo the monic cube-root polynomial, then
+divides **both integral coordinates** by 11 before computing their
+norm. The complementary resultant reduces to the nonzero square
+`c^(n-3) · J(4)^2 · (n/3)^2` modulo 11; here
+`J=G_(n/3)(X³)`. A square rational discriminant would then
+force a square residue after removing the integer square factor
+121, contradicting the finite checked table.
+
+`ElevenFifthCubeEnd.hard_example_10041` proves nonsquareness at
+`n=10041²=100821681`, which is in the third dyadic quarter above
+the finite range of #250. Together with the existing 5-divisible
+endpoint, the nonsquare cases in the unramified classification now
+all concern kernel-checked statements of the true discriminant.
+The converse local-square cases remain paper calculations and
+give no global conclusion. Ramified degrees are addressed
+separately in #372.

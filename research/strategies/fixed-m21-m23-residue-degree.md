@@ -1,6 +1,6 @@
 # Fixed multipliers 21 and 23: complete 21q and a residue-degree refinement
 
-Refs #1 (target, exploration), #54, #95, #99, #109. Primary role: mathematical research. No active route, target or graph change. Mathematical proof candidate; exact Python evidence, not Lean-verified.
+Refs #1 (target, exploration), #54, #95, #99, #109. Primary role: mathematical research; Frobenius resultant compression algebra is Lean verified, while normalized harmonic reduction is not. No active route, target or graph change. Mathematical proof candidate; exact Python evidence, not Lean-verified.
 
 ## Claim and reduction
 

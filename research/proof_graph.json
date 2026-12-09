@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "cubic-critical-value-divided-difference-input": {
+      "title": "cubic critical-value divided-difference input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CubicDividedDifference",
+      "declaration": "Yamamura.Research.CubicDividedDifference.cube_sub_factor",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -65,3 +65,7 @@ Replay:
     lake env lean Yamamura/Research/SynchronizedNormIndex.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Concurrent review after opening (through #363)
+
+PRs #356, #358–#361 and #363 independently derive the same synchronized ideal construction (some give additional trace identities). #362 derives a stronger exact common-support content extraction. Credit these overlapping results; this PR is an independent reproduction, not a claim of mathematical novelty relative to them. The distinct verification delta over #363 is the modular HNF implementation passing exact q=5 and q=7 lattice calculations in addition to q=3, plus the q=29,p=10093 synchronized exclusion. Under the lift filter, since norm valuations are positive multiples of the odd B_p, assertion 2 actually gives v_p(I)>=B_p² for p|D; credit #359 for explicitly noting this improvement. No universal residual-mass bound or elimination of D=1 follows. Integration should prefer the strongest compatible theorem rather than merging duplicate modules.

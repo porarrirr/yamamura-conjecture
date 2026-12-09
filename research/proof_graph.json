@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "arbitrary-band-geometric-period": {
+      "title": "arbitrary-band geometric sum period",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ArbitraryBandDyadicTransfer",
+      "declaration": "Yamamura.Research.ArbitraryBandDyadicTransfer.geometricSum_add_period",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

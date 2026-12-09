@@ -2,8 +2,10 @@ module
 
 public import Mathlib
 
+@[expose] public section
+
 /-! Candidate for the rootwise geometric-sum transfer in the arbitrary-band route.
-Local Lean 4.36 execution was unavailable. This module is not promoted to formal status. -/
+Kernel-checked rootwise geometric-sum transfer. Cyclic-quotient mod-8 trace expansion and Möbius inversion are not formalized here. -/
 
 namespace Yamamura.Research.ArbitraryBandDyadicTransfer
 

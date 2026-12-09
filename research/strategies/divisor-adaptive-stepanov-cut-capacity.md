@@ -75,3 +75,7 @@ First formal goal: adapt #266/#279 Hermite jet injectivity with t<=n, then prove
     python3 scripts/verify.py
 
 First mathematical gap: for every fixed residual hard square, force a prime with nonzero total odd valuation or negative normalized unit. The new constraints eliminate a strictly larger set of above-degree support possibilities, including at a degree beyond #399, but still allow fully split primes, even total rows, and the all-even kernel. They cannot be used as a proof of universal witness existence. No unconditional proof of the target.
+
+## Lean verification status
+
+`Yamamura.Research.DivisorAdaptiveStepanov` now compiles under Lean 4.36 and is kernel-checked: strict capacity exclusion logic, exact capacity bounds for both strict separation rows (`114410 < 128775` at n = 108222409 and `1229665 < 1757103` at hard n = 6519109081), parameter admissibility, and the exclusion endgames. Registered as graph node `divisor-adaptive-stepanov-input`. Hermite jet injectivity, differential intertwining, and actual multiplicity bridges remain unformalized.

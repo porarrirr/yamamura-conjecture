@@ -2,6 +2,8 @@ module
 
 namespace Yamamura.Research.DivisorAdaptiveStepanov
 
+public section
+
 /-- Numerator of the divisor-adaptive Stepanov degree bound. -/
 def capacityNumerator (n t A B C : Nat) : Nat :=
   A - 1 + t * (B - 1) + n * (C - 1)
@@ -70,5 +72,7 @@ theorem strict_row_divisor_data :
     1050703 = 101 ^ 2 * 103 ∧ 21234883 = 263 ^ 2 * 307 ∧
     108222409 = 10403 ^ 2 ∧ 6519109081 = 80741 ^ 2 := by
   exact ⟨rfl, rfl, rfl, rfl⟩
+
+end
 
 end Yamamura.Research.DivisorAdaptiveStepanov

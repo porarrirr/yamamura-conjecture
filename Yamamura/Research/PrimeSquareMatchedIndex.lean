@@ -26,4 +26,15 @@ theorem projective_identity {R : Type*} [CommRing R] (x u y v : R) :
     (x*v-y*u)*(x*y-v*u) = y*v*(x+u)^2-x*u*(y+v)^2 := by
   ring
 
+
+/-- Exact hard prime-square dimensions of the q=29 controls. -/
+theorem hard_prime_square_dimensions :
+    29 ^ 2 = 841 ∧ 3 * 2 ^ 8 ≤ 841 ∧ 841 < 7 * 2 ^ 7 := by
+  exact ⟨rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    8 + 20736 + 2401 + 1 = 23146 := by
+  rfl
+
 end Yamamura.Research.PrimeSquareMatchedIndex

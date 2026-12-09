@@ -317,3 +317,7 @@ are prose proofs/dependencies, not formal Lean claims.
   The first unformalized bridge is the power-basis modular rank argument
   for the actual cyclotomic multiplication map, then the local cap and
   quantitative prime sums.
+
+## Lean verification status
+
+`Yamamura.Research.HighConductorBlock` compiles under Lean 4.36 and is kernel-checked: gcd-quotient squareness `IsSquare (x/gcd x y)` from `IsSquare (x·y)` — the exact prime-to-degree surplus core, weighted moment-tail bounds, weighted geometric totient identity, and survival moments. Registered as graph node `high-conductor-block-input`. Wild conductor caps and analytic mass bridges remain unformalized.

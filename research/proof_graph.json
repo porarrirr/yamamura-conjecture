@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "quadratic-euler-factor-input": {
+      "title": "real-quadratic Euler factor coefficient case input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.QuadraticEulerFactorInput",
+      "declaration": "Yamamura.Research.QuadraticEulerFactorInput.euler_factor_inert_dichotomy",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

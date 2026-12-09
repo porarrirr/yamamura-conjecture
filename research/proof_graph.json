@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "truncated-harmonic-shifted-euler-coeff": {
+      "title": "truncated harmonic shifted Euler coefficient action",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ShiftedEulerOperator",
+      "declaration": "Yamamura.Research.ShiftedEulerOperator.coeff_shiftedEuler_succ",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

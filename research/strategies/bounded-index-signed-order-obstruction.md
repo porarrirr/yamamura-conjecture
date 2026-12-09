@@ -1,0 +1,38 @@
+# Bounded-index signed order obstruction across all bands
+
+Refs #1 (target, exploration; scope comment 7541952585), #6/#52/#142 (fixed local squares and short windows), #151/#174/#202 (local formulas), #212/#215/#219/#225 (signed-shift and inverse-order constructions), #228 (exception counts). Primary role: mathematical research. This is a candidate proof of an obstruction to a restricted *degree-dependent* prime-selection strategy, not a proof or counterexample to Yamamura.
+
+## Exact statement
+
+Fix any finite nonempty set C of integer shifts and K >= 1. There exist a progression a mod M of odd roots and a finite set S of odd primes, determined by C,K, such that for every sufficiently large s in that progression, n=s^2, the following holds. If c in C, 1 <= k <= K, d=(n+c)/k is a positive integer, p is any prime, f>=1, p^f<=n, and d divides one of p^f-1, p^f, p^f+1, then p belongs to S. Neither f nor the band index is bounded.
+
+Moreover there are infinitely many complete third-quarter dyadic root intervals whose every odd root has nonzero square discriminant at every p in S and at 2. Their intersection with the progression contains arbitrarily large odd roots (indeed a positive lower relative natural density depending on C,K). Thus on those roots none of the primes specified above is a local witness, whether the relevant local formula is singular or nonsingular.
+
+## Proof of the arithmetic obstruction
+
+Put B=max |c|. Take n>B+K(B+1). If p^f=j*d+eps with eps in {-1,0,1}, then j>=1 (since p^f>=2) and j <= k(n+1)/(n-B)<k+1, hence 1<=j<=k. In particular
+    k*p^f = j*(s^2+c) + eps*k.
+For every tuple (c,k,j,eps) in this fixed finite list, choose a different odd prime q>K dividing a value of the nonconstant integer polynomial P(T)=j*(T^2+c)+eps*k, and a root r mod q. This choice always terminates: a nonconstant integer polynomial has infinitely many prime divisors of nonzero values (elementary Schur argument). For completeness, given a finite forbidden set, choose an integer t0 with A=P(t0)!=0, let L be the product of forbidden primes, and consider P(t0+A*L*t)/A. It is an integer polynomial congruent to 1 modulo L, is nonconstant, and has absolute value greater than 1 for some integer t, giving a prime divisor outside the forbidden set. Include all primes <=max(K,2) and all previously chosen q in the forbidden set.
+
+The Chinese remainder theorem gives s congruent to 1 mod 2 and to r mod q for each tuple. Put S equal to the set of chosen q and M=2*product(S). For any admissible tuple and s in the progression, q divides k*p^f. Since q>K>=k, q does not divide k. Hence p=q in S. This argument simultaneously covers every f; no assumption on prime gaps, characters or factorization of a large cyclotomic integer enters it.
+
+To make S harmless, use the exact band-one reduction and the mod-8 dyadic theorem (#151/#227; thick-block argument #52). Here is the recurrence argument independently: choose delta=1/10, and arbitrarily large integers b such that every b*log(2)/log(q), q in S, is within delta/log(q) of some integer e_q. Such b exist with bounded gaps by partitioning the finite product torus into sufficiently small boxes and subtracting the earliest visit to each visited box from a later visit in the same box. With Q=2^b, exp(-delta)*Q < q^e_q < exp(delta)*Q; consequently for all n in [3Q/2,7Q/4), q^e_q<=n<2*q^e_q. This puts every q in band one. The reduction q^e_q*F_n mod q = X^(q^e_q) gives resultant 1 against G_n, even for ramified q|n. Because n=s^2, n and q^(e_q*(n-1)) are rational squares, so the discriminant is a nonzero local square at q. At 2 the mod-8 formula gives unit 1. Positivity and nonzero follow from the critical-root pairing / nonvanishing in #124/#151. The root interval length tends to infinity, so eventually it contains members of a mod M. Since good b are syndetic, any sufficiently large cutoff X has a good full root block below X with upper endpoint >=c_S X for a fixed c_S>0; each such block contains its length/M+O(1) members of the progression. This proves positive lower relative natural density among odd roots of the simultaneous obstruction.
+
+## Consequences for degree-adaptive constructions
+
+* Primitive prime factors of Phi_d(A) or Phi_(2d)(A), for fixed integer base A, with d=(n+c)/k, k bounded, satisfy d|p-1 whenever their order is d or 2d. For p<=n they fall into S on the progression. In particular no choice of Legendre or Jacobi sign in this restricted pool repairs admissibility. Primes p>n are not covered by the leading-band formula and need a separate argument about the actual discriminant.
+* Prime-power factors of n+c with bounded complementary index (including c=0, G_n(1)=n) are covered by eps=0. This is not an obstruction to arbitrary prime factors or arbitrary harmonic numerators.
+* In the m-th leading band, p^e<=n and the nonzero roots of h_m have residue degree f<=m-1. If e>=f and a proposed large order d=(n+c)/k divides p^f-1, the obstruction applies. It therefore includes all split roots, every second-band exponent, and every third-band exponent >=2. In band three with e=1 it still applies to inert roots whose order divides p+1 (norm-one). More generally, if an order divides p^u±1 for any u<=e, it applies regardless of f. This is a genuine restriction on adaptive prime pools beyond #142's short additive windows: d can be comparable to n even when p^e is far from n/m.
+* Complementary cases are not excluded: k growing with n, orders not dividing the prescribed shifts, extension degree f>e with order not captured by p^u±1 for u<=e, primes >n with actual discriminant analysis, and singular valuations outside S. These are the precise remaining options for this route, not sufficient conditions for a witness.
+
+## Independent positive candidate existence (not a discriminant certificate)
+
+For every odd square n>=9, C_n=(2^n+1)/3 is 3 mod 8. By LTE v_3(C_n)=v_3(n), which is even. Factorization therefore guarantees an odd prime p!=3 of odd valuation in C_n with p=3 mod 4. Since 2^n=-1 mod p, ord_p(2)=2d for an odd divisor d of n. For p=3 mod 4 the order has the full 2-part of p-1, giving (2/p)=-1, hence p=3 mod 8. This produces a degree-adaptive prime with a negative character and odd valuation in the auxiliary integer, but if p is in band two it is *singular*, since 2^n+1=0 mod p. An odd valuation of C_n does not imply odd valuation of the actual resultant; #218 is relevant for local lifting. Also p>n is possible. Thus this existence statement cannot replace the desired pointwise theorem. The essential next obligation is a noncircular transfer from such singular or non-band primes to the actual rational discriminant, or a proof selecting primes outside the bounded-index obstruction.
+
+## Reproduction and status
+
+Python 3.13.5; exact standard-library controls:
+    python3 Yamamura/Research/check_bounded_index_order.py
+Expected: 210 distinct prime constraints, 1826-bit modulus, 792 integrality controls; one independently verified 7387-bit hard-quarter degree with s=199 mod 546 and p=3,7,13 simultaneously in band one. This is a small check of the arithmetic construction and the recurrence block, not an exhaustive verification or a new finite coverage bound. The exact CRT proof above is independent of the experiment.
+
+Lean/lake/elan absent; git ls-remote failed DNS. Lean 4.36.0 cache, repository tests and verifier NOT RUN. No Target, Result, graph, active route or verifier changes. First formal goal: from q|j*(s^2+c)+eps*k and q>K>=k, prove q|p^f and q=p; then Schur/CRT and the band-one/dyadic composition. Next commands in Lean checkout: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py. Full pointwise witness existence remains open.

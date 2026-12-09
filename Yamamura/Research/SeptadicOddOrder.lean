@@ -39,7 +39,7 @@ set_option maxHeartbeats 0 in
 theorem quadratic_certificate :
     xPower [3, 5] 24 = [6, 0] := by decide
 
-set_option maxRecDepth 10000 in
+set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem quartic_certificate :
     xPower [5, 6, 4, 3] 1200 = [6, 0, 0, 0] := by decide

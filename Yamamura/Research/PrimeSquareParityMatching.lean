@@ -27,8 +27,8 @@ theorem matchingCount {G : Type*} [Group G] [Fintype G]
     let e : G ≃ G :=
       { toFun := fun s => s⁻¹ * x
         invFun := fun t => x * t⁻¹
-        left_inv := by intro s; simp [mul_assoc]
-        right_inv := by intro t; simp [mul_assoc] }
+        left_inv := by intro s; simp
+        right_inv := by intro t; simp }
     exact Fintype.sum_equiv e _ _ (by intro s; rfl)
   calc
     (∑ s : G, ∑ x : G, a (s⁻¹ * x) * b x) =
@@ -43,5 +43,19 @@ theorem weightedParity (f r s : ℕ) :
   rw [← Nat.mul_mod]
   congr 1
   ac_rfl
+
+
+/-- Exact hard prime-square dimensions of the actual rows. -/
+theorem actual_hard_dimensions :
+    5 ^ 2 = 25 ∧
+    3 * 2 ^ 3 ≤ 25 ∧ 25 < 7 * 2 ^ 2 ∧
+    7 ^ 2 = 49 ∧
+    3 * 2 ^ 4 ≤ 49 ∧ 49 < 7 * 2 ^ 3 := by
+  exact ⟨rfl, by decide, by decide, rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    69904 + 135 + 57 + 2 + 6 = 70104 := by
+  rfl
 
 end Yamamura.Research.PrimeSquareParityMatching

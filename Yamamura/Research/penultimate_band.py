@@ -116,7 +116,33 @@ def crosscheck():
     assert count==173
     print('independent SymPy resultants',count)
 
+def full_reduced_crosscheck():
+    x=symbols('x')
+    count=ramified=0
+    for p in primerange(5,20):
+        for n in range(5,151,4):
+            q=p
+            if q>n:
+                continue
+            while q*p<=n:
+                q*=p
+            if n//q!=p-2:
+                continue
+            d=n
+            a=0
+            while d%p==0:
+                d//=p
+                a+=1
+            g=Poly(sum(x**j for j in range(n)),x,modulus=p)
+            aa=Poly(sum(pow(j,-1,p)*x**(j*q) for j in range(1,p-1)),x,modulus=p)
+            assert int(resultant(g,aa))%p==data(p,d),(p,n)
+            count+=1
+            ramified+=int(a>0)
+    assert (count,ramified)==(14,1)
+    print('full reduced resultants',count,'ramified',ramified)
+
 if __name__=='__main__':
+    full_reduced_crosscheck()
     crosscheck()
     check()
     assert data(7,289)==6

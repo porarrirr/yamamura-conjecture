@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "modular-remainder-input": {
+      "title": "modular remainder identity input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ModularRemainderInput",
+      "declaration": "Yamamura.Research.ModularRemainderInput.eval_mod_at_root",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

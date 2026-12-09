@@ -73,3 +73,7 @@ unformalized. Local verification: PASS exact C++ replay (28 direct small resulta
 cross-checks; 33 hard prime roots; only exception q=7; q=7103 certificate);
 PASS 8 repository unit tests; `python3 scripts/verify.py --report .lake/imports.json`
 passed (4196 build jobs plus kernel replay and audit). This PR does not modify the target, graph or route.
+
+## Lean modular remainder input
+
+`Yamamura.Research.ModularRemainderInput` kernel-checks the next formal goal inputs: the Euclidean conductor decomposition `n = p·⌊n/p⌋ + n mod p`, remainder bounding, the checked remainder identity `eval x (P mod Q) = eval x P` at roots of `Q` (the modular remainder route avoiding degree-`n` construction), remainder gcd-descent, and the root-scale window `q < p < 2q`. Registered as graph node `modular-remainder-input`. The geometric resultant reduction, norm residue certificates 902/6221/2865, and bounded certificate assembly remain unformalized.

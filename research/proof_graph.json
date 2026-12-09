@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "smith-invariant-quotient-input": {
+      "title": "actual Smith invariant quotient input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ActualSmithInvariantQuotient",
+      "declaration": "ActualSmithInvariantQuotient.odd_layer_square",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

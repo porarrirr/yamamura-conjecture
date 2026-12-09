@@ -3,7 +3,7 @@ module
 public import Mathlib
 
 /-! Elementary sign-count step of the polynomial natural-density candidate.
-Not compiled. This is not a formal proof of the finite-field or analytic lemmas. -/
+Kernel-checked. This is not a formal proof of the finite-field or analytic lemmas. -/
 
 namespace Yamamura.Research.PolynomialNaturalDensity
 

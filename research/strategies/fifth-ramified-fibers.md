@@ -140,3 +140,34 @@ tame degree, but its cleared numerator still uses the true degree.
 Remaining formal work: the ramified order-five branch and the
 positive local-square cases in the initial paper classification;
 no arbitrary-degree conclusion is asserted.
+
+## All nonsquare branches now connected
+
+`ElevenFifthActualFull.discr_nonsquare_fifth` has no unramified
+hypothesis. For any odd root `s` in band five, it proves the
+actual rational discriminant nonsquare when `5 | s), or when
+`3 | s` and the next digit belongs to one of the eight listed
+classes. It explicitly obtains the 11-free square part and
+rules out an endpoint `s²=5·11^e`; this ensures adequate
+precision at every ramified scale. This also removes the
+redundant lower bound `e ≥ 2` by proving no candidate exists
+in the first scale.
+
+The split-only branch `RamifiedFifthSplitEnd` proves the actual
+tame resultant has odd valuation one by using the lifted order-five
+root modulo 121. That valuation alone excludes any tame evaluation
+of depth two. In the simultaneous branch
+`RamifiedFifthBothEnd`, the tame cofactor has valuation one and
+the exact norm of the cube orbit has valuation two; both cube
+values individually have valuation one. This rules out depth
+two at all other tame roots as well. The resulting valuation
+three is nonsquare in ℚ₁₁. Both branches use the general ramified
+fibre transfer rather than incorrectly testing only the tame
+part of the original polynomial.
+
+The formal hard examples now include the ramified degrees
+`10065²=101304225` (both orbits), `10131²=102637161` (only
+the cube orbit, even valuation), and `10175²=103530625` (only the
+order-five orbit). The complementary local-square cases and the
+quantitative universal selection of a witnessing prime in other
+bands are not part of this Lean theorem.

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "denominator-layer-input": {
+      "title": "denominator layer cancellation input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.DenominatorLayerInput",
+      "declaration": "Yamamura.Research.DenominatorLayerInput.prod_ratio_telescope",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

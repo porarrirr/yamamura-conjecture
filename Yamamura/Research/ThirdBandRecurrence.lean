@@ -2,8 +2,10 @@ module
 
 public import Mathlib
 
-/-! Candidate: the integral recurrence behind the third leading digit band.
-    Not locally checked. The resultant identity is a separate obligation. -/
+@[expose] public section
+
+/-! Kernel-checked recurrence congruences behind the third leading digit band.
+    The resultant identity is a separate obligation. -/
 
 namespace Yamamura.Research.ThirdBandRecurrence
 

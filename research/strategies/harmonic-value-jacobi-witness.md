@@ -4,7 +4,7 @@ Refs #1 (target/exploration), #151, #174, #202, #213, #227, #228 and #87. Role: 
 
 ## Exact reduction
 
-Write n=s²>1, s odd, L=lcm(1,...,n), F=1+sum X^j/j, G=L F, Q=1+X+...+X^(n-1), P=Res(Q,G). The discriminant identity (cf. #151) is disc(F)=n L^(-(n-1)) P, hence [disc(F)]=[P] in every local squareclass group. P is nonzero: at a nontrivial nth root z, (1-z)F(z) has real part >0 (expand the differences of the decreasing coefficients, with strictly positive coefficient at z). For all integer a let A=G(a) and B=(G(X)-A)/(X-a) in Z[X]. Put V=Q(a) Res(Q,B). If A != 0, then
+Write n=s²>1, s odd, L=lcm(1,...,n), F=1+sum X^j/j, G=L F, Q=1+X+...+X^(n-1), P=Res(Q,G). The discriminant identity (cf. #151) is disc(F)=n L^(-(n-1)) P, hence [disc(F)]=[P] in every local squareclass group. P is nonzero: at a nontrivial nth root z, Re((1-z)F(z)) = sum_{k=2}^n (1/(k-1)-1/k)(1-Re(z^k)) + (1/n)(1-Re(z)) > 0. For all integer a let A=G(a) and B=(G(X)-A)/(X-a) in Z[X]. Put V=Q(a) Res(Q,B). If A != 0, then
 
     P = V mod A.
 

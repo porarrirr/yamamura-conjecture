@@ -1,6 +1,6 @@
 # Discard even Frobenius orbits from ramified valuation parity
 
-Refs #1, #12, #40, #45, #54, #58. Primary role: mathematical research. Graph node target, exploration. Candidate, not Lean-verified.
+Refs #1, #12, #40, #45, #54, #58. Primary role: mathematical research; even-orbit valuation parity arithmetic is Lean verified, while unramified norm/ramified product invariance is not. Graph node target, exploration. Candidate, not Lean-verified.
 
 ## Exact claim
 

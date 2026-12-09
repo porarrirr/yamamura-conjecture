@@ -156,7 +156,7 @@ private theorem term_le {d n k : ℕ} (hk : k ∈ active n) :
       2*log (p:ℝ) / √(k:ℝ) := by
     exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hj.2 hpLog) hks.le
   have hprod := mul_le_mul hdiv (weight_le n k) (weight_nonneg n k)
-    (show 0 ≤ 2*log (p:ℝ) / √(k:ℝ) by positivity)
+    (div_nonneg (mul_nonneg (by norm_num) hpLog) hks.le)
   calc
     term d n k = 2 * ((1 - (jacobiSym (k:ℤ) d : ℝ))*log (p:ℝ) / √(k:ℝ) * weight n k) := by
       rw [term,hΛ]
@@ -166,7 +166,7 @@ private theorem term_le {d n k : ℕ} (hk : k ∈ active n) :
       apply (le_div_iff₀ hns).mpr
       calc
         _ ≤ (2 * (2*log (p:ℝ) / √(k:ℝ) * (1/3))) * ((3/2)*√(k:ℝ)) :=
-          mul_le_mul_of_nonneg_left hss (by positivity)
+          mul_le_mul_of_nonneg_left hss (by exact mul_nonneg (by norm_num) (mul_nonneg (div_nonneg (mul_nonneg (by norm_num) hpLog) hks.le) (by norm_num)))
         _ = 2*log (p:ℝ) := by field_simp [hks.ne'] <;> ring
         _ ≤ _ := hlog
 
@@ -188,19 +188,19 @@ theorem mass_le_log (d n : ℕ) (hn : 0 < n)
     · rw [if_neg h]
       exact term_of_not_active hk hsplit (by simpa [active,hk] using h)
   rw [hsum]
-  have hcardN := (active_card n).trans (le_refl (Nat.sqrt n))
+  have hcardN := active_card n
   have hsqN := Nat.sqrt_le' n
   have hsqR : ((Nat.sqrt n : ℕ) : ℝ)^2 ≤ (n:ℝ) := by exact_mod_cast hsqN
   have hcard : ((active n).card : ℝ) ≤ √(n:ℝ) :=
     (show ((active n).card:ℝ) ≤ (Nat.sqrt n:ℝ) by exact_mod_cast hcardN).trans
       (Real.le_sqrt_of_sq_le hsqR)
   have hns : 0 < √(n:ℝ) := sqrt_pos.mpr (by exact_mod_cast hn)
-  have hlog : 0 ≤ log (n:ℝ) := log_nonneg (by exact_mod_cast hn)
+  have hlog : 0 ≤ log (n:ℝ) := log_nonneg (by exact_mod_cast (show 1 ≤ n by omega))
   calc
     _ ≤ ∑ k ∈ active n, log (n:ℝ) / √(n:ℝ) := Finset.sum_le_sum fun k hk => term_le hk
     _ = ((active n).card:ℝ) * (log (n:ℝ) / √(n:ℝ)) := by simp
     _ ≤ √(n:ℝ) * (log (n:ℝ) / √(n:ℝ)) :=
-      mul_le_mul_of_nonneg_right hcard (by positivity)
+      mul_le_mul_of_nonneg_right hcard (div_nonneg hlog hns.le)
     _ = _ := by field_simp [hns.ne']
 
 /-- This declaration has precisely the interface of #303 SmoothUpperBound,

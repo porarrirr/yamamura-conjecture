@@ -41,14 +41,15 @@ modulo 31. They imply exact valuation 11 at degrees satisfying
 (12cdot31^ele n<13cdot31^e), (ege1), (Tmid n) and
 (31
 mid n). For example (s=88,929,669,137,416,905) gives
-a third-quartile (n=s^2) at (e=22). The concrete 31-adic Lean
-data is **not** claimed in this revision.
+a third-quartile (n=s^2) at (e=22). The concrete 31-adic table is still **not** formalized as a full lifted orbit table. Lean 4.36.0 now contains `Yamamura.Research.PrimePower31Band12Controls` with kernel-reduced exact orbit factorization, example square/divisibility data, hard-quarter scale, exponent-22 band comparisons, and replay dimensions.
 
 Replay both independent arithmetic checks using Python 3:
 ```sh
 python3 research/experiments/prime_power_cubic_orbits.py
 python3 research/experiments/p31_band12_odd_orbit.py
 ```
+
+Local verification after the added arithmetic module: PASS `python3 research/experiments/p31_band12_odd_orbit.py` (682 normalized remainder cells and the displayed third-quartile example); PASS 8 repository unit tests; PASS `python3 scripts/verify.py --report .lake/imports.json`: 6802 Lake jobs completed successfully, all kernel replays passed, and the forbidden-construct/import audit exited successfully. The full Euclidean-division remainder table, lifted orbit certificate, and generic active-orbit hypotheses remain unformalized for the 31-adic row.
 
 The active-orbit result does not cover all odd squares: in particular,
 these orders with multiple distinct prime divisors cannot divide any

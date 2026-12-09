@@ -8,6 +8,28 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "power-band-unique-multiple": {
+      "title": "巾帯でのqの倍数の一意性",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PowerBandMultiples",
+      "declaration": "Yamamura.eq_of_dvd_of_le_of_lt_two_mul",
+      "depends_on": [],
+      "linked": []
+    },
+    "power-band-multiples-singleton": {
+      "title": "巾帯での正のq倍数全体は単元",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PowerBandMultiples",
+      "declaration": "Yamamura.filter_dvd_Icc_eq_singleton",
+      "depends_on": [
+        "power-band-unique-multiple"
+      ],
+      "linked": [
+        "power-band-unique-multiple"
+      ]
     }
   }
 }

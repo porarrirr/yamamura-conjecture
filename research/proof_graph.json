@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "relative-norm-cross-input": {
+      "title": "relative norm cross fiber input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RelativeNormCrossIndex",
+      "declaration": "RelativeNormCrossIndex.sum_min_le_min_length_mul_sum",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

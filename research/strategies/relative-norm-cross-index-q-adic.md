@@ -167,3 +167,7 @@ First mathematical gap: derive a uniform bound or exclusion for the actual eligi
     lake env lean Yamamura/Research/RelativeNormCrossIndex.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura/Research/RelativeNormCrossIndex.lean` now compiles under Lean 4.36 and is kernel-checked: the elementary fiber inequality `∑ min a b ≤ min(len·a)(∑ l)` (the pair-minimum transportation input). Registered as graph node `relative-norm-cross-input`. Relative norm projection, uniformizer expansions, exact q-adic valuations `e(2e+1)`/`m(3m+1)`, and weighted collision valuation remain unformalized.

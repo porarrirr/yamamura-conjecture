@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "ramified-deep-unique-dominant-valuation": {
+      "title": "ramified-deep unique dominant valuation",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.UniqueValuationSum",
+      "declaration": "Yamamura.Research.UniqueValuationSum.sum_ne_zero_of_unique_dominant_valuation",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

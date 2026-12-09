@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "tame-idempotent-projection": {
+      "title": "tame idempotent projection decomposition",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.IdempotentProjection",
+      "declaration": "Yamamura.Research.IdempotentProjection.idempotent_decomposition",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

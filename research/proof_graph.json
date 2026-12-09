@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "arbitrary-band-universal-fermat-cancellation": {
+      "title": "arbitrary-band universal Fermat cancellation",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ArbitraryBandSingularValuation",
+      "declaration": "Yamamura.Research.ArbitraryBandSingularValuation.universal_fermat_quotient_cancellation",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

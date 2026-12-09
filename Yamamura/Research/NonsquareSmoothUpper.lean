@@ -4,7 +4,7 @@ public import Mathlib
 
 /-! Independent candidate for the elementary upper bound in PR #303.
 The identical mass definition permits a definitional-equality bridge.
-Not compiled in the submitting environment. No analytic hypotheses are
+Kernel-checked locally with Lean v4.36.0. No analytic hypotheses are
 needed for this upper bound. -/
 
 @[expose] public section
@@ -90,7 +90,7 @@ theorem support_card_le (n : ℕ) : (support n).card ≤ n.sqrt := by
     intro k hk
     have hk' : k ∈ support n := hk
     obtain ⟨p,a,hp,ha,he,hm⟩ := support_rep hk'
-    have hpow : p^2 ≤ p^a := by gcongr
+    have hpow : p^2 ≤ p^a := Nat.pow_le_pow_right hp.pos (by omega)
     have hn : k ≤ n := (support_data hk').1
     change k.minFac ∈ Icc 1 n.sqrt
     rw [← hm, mem_Icc]
@@ -102,17 +102,17 @@ theorem support_card_le (n : ℕ) : (support n).card ≤ n.sqrt := by
     obtain ⟨p,a,hp,ha,hja,hjp⟩ := support_rep hj'
     obtain ⟨q,b,hq,hb,hkb,hkq⟩ := support_rep hk'
     have hpq : p = q := hjp.trans (heq.trans hkq.symm)
-    subst q
+    rw [← hpq] at hq hkb
     have hjdata := support_data hj'
     have hkdata := support_data hk'
     rcases lt_trichotomy a b with hab | hab | hab
-    · have hpow : p^(a+1) ≤ p^b := by gcongr
+    · have hpow : p^(a+1) ≤ p^b := Nat.pow_le_pow_right hp.pos (by omega)
       rw [pow_succ,hja,hkb] at hpow
       have htwo : 2 ≤ p := hp.two_le
       have hmul : 2*j ≤ j*p := by simpa [Nat.mul_comm] using Nat.mul_le_mul_left j htwo
       omega
     · exact hja.symm.trans (by simpa [hab] using hkb)
-    · have hpow : p^(b+1) ≤ p^a := by gcongr
+    · have hpow : p^(b+1) ≤ p^a := Nat.pow_le_pow_right hp.pos (by omega)
       rw [pow_succ,hkb,hja] at hpow
       have htwo : 2 ≤ p := hp.two_le
       have hmul : 2*k ≤ k*p := by simpa [Nat.mul_comm] using Nat.mul_le_mul_left k htwo
@@ -150,7 +150,7 @@ private theorem term_le {d n k : ℕ} (hn : 0 < n) (hk : k ∈ support n) :
   have hpR : 0 < (p : ℝ) := by exact_mod_cast hp.pos
   have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast hp.one_lt.le
   have hlogp : 0 ≤ log (p : ℝ) := log_nonneg hp1
-  have hpow : p^2 ≤ p^a := by gcongr
+  have hpow : p^2 ≤ p^a := Nat.pow_le_pow_right hp.pos (by omega)
   have hpn : p^2 ≤ n := by omega
   have hpnR : (p : ℝ)^2 ≤ (n : ℝ) := by exact_mod_cast hpn
   have hlogs : 2 * log (p : ℝ) ≤ log (n : ℝ) := by

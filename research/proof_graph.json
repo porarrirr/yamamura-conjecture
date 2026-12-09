@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "smooth-first-band-support-input": {
+      "title": "shifted-triangle smoothing support input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SmoothMassSupportInput",
+      "declaration": "Yamamura.Research.SmoothMassSupportInput.tent_window",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

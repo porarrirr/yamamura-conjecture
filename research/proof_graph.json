@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "ramified-third-digit-input": {
+      "title": "ramified third digit input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RamifiedThirdDigit",
+      "declaration": "Yamamura.Research.RamifiedThirdDigit.third_digit",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

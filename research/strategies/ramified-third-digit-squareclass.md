@@ -71,3 +71,7 @@ Lean 4.36.0 now compiles `Yamamura.Research.RamifiedThirdDigit`: kernel-checked 
     python3 scripts/verify.py
 
 No fixed Target, Result, graph, STATUS, route, workflow or verifier edits.
+
+## Lean verification status
+
+`Yamamura.Research.RamifiedThirdDigit` now compiles under Lean 4.36 and is kernel-checked: second/third fractional digit coefficient identities `C(b,2)/b²=(1−1/b)/2`, `C(b,3)/b²=(b−3+2/b)/6`, their nonvanishing under nonzero finite-logarithm residues, and wild deep-layer parity `(f(φT+λq))%2=(fλ)%2`. Registered as graph node `ramified-third-digit-input`. The top-block expansion, wild norm unit comparison, and exact local class formula remain unformalized.

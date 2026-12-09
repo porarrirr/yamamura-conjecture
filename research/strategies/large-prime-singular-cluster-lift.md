@@ -1,6 +1,6 @@
 # Singular large-prime clusters: a valuation lift
 
-Refs #1; mathematical research, complementary to #2. Candidate (Lean not run).
+Refs #1; mathematical research, complementary to #2. Candidate; the finite-field inverse-sum cancellation used in the reduction is Lean verified, but the cluster valuation lift is not.
 This treats n=m p^a, p an odd prime, 1<=m<p, a>=1, m odd. In contrast to
 the mod-p unit test, it can certify nonsquareness when the normalized
 resultant is divisible by p. See Cullinan–Gajek-Leonard (2025), equations
@@ -55,6 +55,8 @@ If omega=1, reduction modulo the maximal ideal gives
       -> m * sum_{r=1}^{p-1} 1/r = 0 in F_p.
 
 (The inverses permute F_p^*, whose sum is zero for odd p.)
+The Lean 4.36 module `Yamamura.Research.HarmonicFiniteField` kernel-checks this inversion-reindexing cancellation in the form
+`zmod_sum_inv_eq_zero_of_odd_prime`; the embedding of this fact into the p-adic reduction is not yet formalized.
 Thus v_p(A(z)-B(1))>1. If w<=1, all p^a-1 nontrivial xi
 have valuation w, giving c=(p^a-1)w.
 
@@ -113,8 +115,7 @@ route to all degrees. Next goal is to formalize the cluster congruence
 and the resultant-valuation identity; then extend the lift beyond
 valuation 1 by explicit higher-order Taylor expansions. The first
 formal obligation is: for p>m, omega^m=1, omega!=1, and p^a-power xi,
-v_p(A(omega*xi)-B(omega^(p^a)))>=2. Lean 4.36 / Mathlib 4.36 unavailable
-locally (no elan/lean/lake; git DNS also unavailable). Standard commands
-not run: lake exe cache get; python3 -m unittest discover -s tests;
-python3 scripts/verify.py. Target and active route unchanged; no
-formal declaration or linked graph edge claimed.
+v_p(A(omega*xi)-B(omega^(p^a)))>=2. The finite-field inverse-sum lemma is
+formally verified in `Yamamura.Research.HarmonicFiniteField`; the cluster
+congruence, resultant-valuation identity, and full lift remain unformalized.
+Target and active route unchanged.

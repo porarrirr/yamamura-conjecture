@@ -74,3 +74,7 @@ First unresolved formal goal: compile SmoothPrimePowerUpper.lean, fix the suppor
     python3 scripts/verify.py
 
 No unconditional general nonsquare theorem or verified conditional Galois endpoint claimed.
+
+## Lean verification and proof graph integration
+
+`Yamamura.Research.SmoothPrimePowerUpper` compiled and kernel-replayed clean under Lean v4.36.0: `mass_le_log_of_no_negative_prime` (the elementary mass bound `M(d,n) ≤ log n` when every first-band prime has `χ(p) = 1`, using minFac injection of proper prime powers into `[1, ⌊√n⌋]`). Registered as graph node `smooth-prime-power-upper-input`. The #303 `SmoothUpperBound` linkage, normalized Weil lower bound with audited RH/GRH, and small-degree Frobenius lifts remain unformalized.

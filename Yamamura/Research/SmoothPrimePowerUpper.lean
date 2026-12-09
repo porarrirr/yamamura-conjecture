@@ -80,7 +80,8 @@ private theorem equal_of_same_base {p a b k l n : ℕ}
   · have h := hstep a b hab
     rw [hk, hl] at h
     omega
-  · exact hk.symm.trans (hab ▸ hl)
+  · subst b
+    exact hk.symm.trans hl
   · have h := hstep b a hab
     rw [hl, hk] at h
     omega

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "multi-shell-outer-discriminant-parity": {
+      "title": "multi-shell outer discriminant parity",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.MultiShellParity",
+      "declaration": "Yamamura.Research.MultiShellParity.outer_shell_discriminant_valuation_even",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

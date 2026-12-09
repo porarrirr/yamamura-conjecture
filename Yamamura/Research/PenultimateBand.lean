@@ -2,6 +2,8 @@ module
 
 public import Mathlib
 
+@[expose] public section
+
 namespace Yamamura.Research.PenultimateBand
 
 /-- An odd-order element cannot be the negative of another odd-order element

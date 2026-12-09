@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "normalized-trace-jet-input": {
+      "title": "normalized trace jet content input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.NormalizedTraceJetContent",
+      "declaration": "Yamamura.Research.NormalizedTraceJetContent.paired_energy_derivative",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

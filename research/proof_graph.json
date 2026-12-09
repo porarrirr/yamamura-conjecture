@@ -8,6 +8,24 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "p29-weighted-orbit-parity": {
+      "title": "29進orbit valuation parity",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.P29OrbitParity",
+      "declaration": "Yamamura.Research.P29OrbitParity.weightedOrbitParity",
+      "depends_on": [],
+      "linked": []
+    },
+    "p29-second-digit-zero": {
+      "title": "29進second-digit zero certificate",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.P29OrbitParity",
+      "declaration": "Yamamura.Research.P29OrbitParity.example_secondDigit_zero",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

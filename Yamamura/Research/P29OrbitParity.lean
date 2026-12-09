@@ -2,6 +2,8 @@ module
 
 public import Mathlib
 
+@[expose] public section
+
 namespace Yamamura.Research.P29OrbitParity
 
 /-- An orbit of even degree contributes an even valuation; an odd

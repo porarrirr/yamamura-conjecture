@@ -1,6 +1,6 @@
 # Odd-degree singular orbits at 29: complete leading-band classification and valuation parity
 
-Refs #1, #2, #11, #86; graph node target (exploration). Primary role mathematical research. No graph/route/Target changes. This is a candidate mathematical proof with exact finite arithmetic, not a Lean-verified theorem.
+Refs #1, #2, #11, #86; graph node target (exploration). Primary role mathematical research; weighted orbit parity and selected finite digit certificates are Lean verified, while full inverse-Frobenius digit classification is not. No graph/route/Target changes. This is a candidate mathematical proof with exact finite arithmetic, not a Lean-verified theorem.
 
 ## Claim
 

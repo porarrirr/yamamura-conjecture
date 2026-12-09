@@ -90,3 +90,7 @@ Replay:
     lake env lean Yamamura/Research/RealCriticalProductIndex.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.RealCriticalProductIndex` now compiles under Lean 4.36: the cubic doubling identity `2δ = −h³·dq`, the real-coordinate kernel difference `(b−a)(1−t²)/(D_a·D_b)`, and the inverse kernel difference are kernel-checked. Registered as graph node `real-critical-product-input`. The symmetric Laurent expression in `z + z⁻¹`, derivative vanishing at real critical coordinates, cubic integrality of the cross-index, and the weighted orbit bound remain unformalized.

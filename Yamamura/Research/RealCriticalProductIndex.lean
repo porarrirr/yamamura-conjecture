@@ -22,7 +22,9 @@ theorem kernel_difference (a b t : ℝ)
         (a - t) / (1 - 2 * t * a + t ^ 2) =
       (b - a) * (1 - t ^ 2) /
         ((1 - 2 * t * a + t ^ 2) * (1 - 2 * t * b + t ^ 2)) := by
-  field_simp [ha, hb] <;> ring
+  rw [div_sub_div _ _ hb ha, mul_comm (1 - 2 * t * a + t ^ 2) (1 - 2 * t * b + t ^ 2)]
+  congr 1
+  ring
 
 theorem inverse_kernel_difference (a b t : ℝ)
     (ha : 1 - 2 * t * a + t ^ 2 ≠ 0)
@@ -31,6 +33,8 @@ theorem inverse_kernel_difference (a b t : ℝ)
         (1 - t * a) / (1 - 2 * t * a + t ^ 2) =
       t * (b - a) * (1 - t ^ 2) /
         ((1 - 2 * t * a + t ^ 2) * (1 - 2 * t * b + t ^ 2)) := by
-  field_simp [ha, hb] <;> ring
+  rw [div_sub_div _ _ hb ha, mul_comm (1 - 2 * t * a + t ^ 2) (1 - 2 * t * b + t ^ 2)]
+  congr 1
+  ring
 
 end Yamamura.Research.RealCriticalProductIndex

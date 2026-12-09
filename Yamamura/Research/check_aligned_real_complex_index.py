@@ -48,7 +48,7 @@ def values(n, p, d, k):
 def check(n,p,d,f,k):
     X,Y=values(n,p,d,k),values(n,p,f,k)
     v=lambda a:vp_cut(a,p,k)
-    cx=cy=al=bound=0
+    cx=cy=al=refined=bound=0
     for (a,b),(c,h) in product(X,Y):
         B=a*b; D=c*h; delta=a+b-c-h
         diffs=(a-c,a-h,b-c,b-h)
@@ -57,12 +57,14 @@ def check(n,p,d,f,k):
         u,w=v(C),v(B-D)
         t=min(u,w)
         assert t==min(w,v(B*delta**2))
-        assert t>=min(v(B),v(D))
-        cx+=u; cy+=w; al+=t; bound+=min(v(B),v(D))
+        t1=min(w,v(B*delta))
+        assert t>=t1>=min(v(B),v(D))
+        assert (t==0)==(t1==0)
+        cx+=u; cy+=w; al+=t; refined+=t1; bound+=min(v(B),v(D))
     vx=sum(v(a*b) for a,b in X); vy=sum(v(a*b) for a,b in Y)
     # For truncated root valuations the sum-of-mins inequality is still exact.
-    assert al>=bound>=min(vx,vy)
-    print(n,p,d,f,k,'complex/real/aligned/bound',cx,cy,al,bound,'norms',vx,vy)
+    assert al>=refined>=bound>=min(vx,vy)
+    print(n,p,d,f,k,'complex/real/aligned/refined/bound',cx,cy,al,refined,bound,'norms',vx,vy)
     return cx,cy,al,vx,vy
 
 
@@ -75,4 +77,11 @@ if __name__=='__main__':
     assert x==y==1 and c>=1
     for k in (1,2,3):
         check(441,883,7,441,k)
+    # Synthetic strict all-depth control, not claimed to be harmonic.
+    for p in (3,5,7,11,19,101):
+        a,b,c,h=1,2,1+p,2*(1-p)
+        D=c*h-a*b; H=a+b-c-h; B=a*b
+        v=lambda x:vp_cut(x,p,4)
+        assert min(v(D),v(B*H**2))==2
+        assert min(v(D),v(B*H))==1
     print('PASS')

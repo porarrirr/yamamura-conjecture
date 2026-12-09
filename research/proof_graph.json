@@ -8,6 +8,89 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "odd-trace-resultant-compression": {
+      "title": "奇数幾何多項式resultantのトレース圧縮",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "declaration": "Yamamura.oddGeom_resultant_eq_trace_of_embedding",
+      "module": "Yamamura.Research.TraceResultant"
+    },
+    "integer-trace-resultant-compression": {
+      "title": "整数係数resultantの半次数トレース圧縮",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [
+        "odd-trace-resultant-compression"
+      ],
+      "linked": [
+        "odd-trace-resultant-compression"
+      ],
+      "declaration": "Yamamura.oddGeom_resultant_eq_trace_int",
+      "module": "Yamamura.Research.TraceResultant"
+    },
+    "rational-trace-resultant-compression": {
+      "title": "有理係数resultantの半次数トレース圧縮",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [
+        "odd-trace-resultant-compression"
+      ],
+      "linked": [
+        "odd-trace-resultant-compression"
+      ],
+      "declaration": "Yamamura.oddGeom_resultant_eq_trace_rat",
+      "module": "Yamamura.Research.TraceResultant"
+    },
+    "odd-discriminant-resultant-compression": {
+      "title": "奇数次数判別式の半次数resultantへの接続",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [
+        "rational-trace-resultant-compression"
+      ],
+      "linked": [
+        "rational-trace-resultant-compression"
+      ],
+      "declaration": "Yamamura.discr_mul_leadingCoeff_eq_trace",
+      "module": "Yamamura.Research.TraceResultant"
+    },
+    "scaled-determinant-valuation": {
+      "title": "スケールした整数行列の行列式付値",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "declaration": "Yamamura.padicValInt_det_smul",
+      "module": "Yamamura.Research.ModP2Certificate"
+    },
+    "scaled-residual-exact-valuation": {
+      "title": "非特異スケール残余ブロックの厳密な付値",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [
+        "scaled-determinant-valuation"
+      ],
+      "linked": [
+        "scaled-determinant-valuation"
+      ],
+      "declaration": "Yamamura.padicValInt_det_smul_of_not_dvd",
+      "module": "Yamamura.Research.ModP2Certificate"
+    },
+    "block-scaled-residual-certificate": {
+      "title": "ブロック三角行列でのmod-p二乗残余証明",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [
+        "scaled-determinant-valuation"
+      ],
+      "linked": [
+        "scaled-determinant-valuation"
+      ],
+      "declaration": "Yamamura.padicValInt_det_fromBlocks_scaled_residual",
+      "module": "Yamamura.Research.ModP2Certificate"
     }
   }
 }

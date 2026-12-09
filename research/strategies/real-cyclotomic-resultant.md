@@ -1,6 +1,6 @@
 # A half-degree integer resultant for odd Yamamura degrees
 
-Ref. #1. Mathematical reduction with exact cross-checks; no Lean proof is claimed.
+Ref. #1. Mathematical reduction with exact cross-checks. The compression and the post-elimination valuation step now have kernel-checked Lean 4.36 modules.
 
 Put $n=2m+1>1$, $L=\operatorname{lcm}(1,\ldots,n)$, and
 $A(X)=L F_n(X)=\sum_{i=0}^n a_iX^i$. The identity below works for every
@@ -50,7 +50,7 @@ determinant routine is shared. V8 replay passed for all 25 odd degrees 3
 through 51, 200 signed synthetic inputs, and 10 common-root cases.
 For the 12 tested degrees 5,9,…,49, the resulting integer was nonsquare.
 At degree 9 the computed resultant agrees with the published factorization.
-No uniform nonsquare claim is made. Lean and repository checks not run.
+No uniform nonsquare claim is made. `Yamamura.Research.TraceCyclotomic`, `Yamamura.Research.TraceNorm`, and `Yamamura.Research.TraceResultant` formalize the trace compression, including shared roots; `discr_mul_leadingCoeff_eq_trace` connects the signed odd-degree discriminant with the compressed resultant.
 
 ## A mod-$p^2$ certificate even when the resultant vanishes mod $p$
 
@@ -74,7 +74,13 @@ odd and $B/p\bmod p$ is invertible, the resultant has valuation exactly
 $d$. Because $p\nmid n$, and $L^{n-1}$ has even valuation, the
 discriminant is nonsquare. Failure of this test says nothing about the
 square class. This avoids a simple-root hypothesis and does not require
-any roots to be rational over $\mathbf F_p$.
+any roots to be rational over $\mathbf F_p$. The Lean module
+`Yamamura.Research.ModP2Certificate` kernel-checks the valuation calculation
+after the unit-pivot elimination: scaling a residual $d\times d$ block by $p$
+adds exactly $d$ to the determinant valuation, and a block upper-triangular
+matrix with unit pivot determinant and nonsingular scaled residual block has
+valuation $d$. Formalizing the constructive elimination and nullity calculation
+is still separate work.
 
 Replay:
 

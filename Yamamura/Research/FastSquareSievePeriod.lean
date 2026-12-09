@@ -13,7 +13,8 @@ theorem geometricSum_add {R : Type*} [Semiring R] (x : R) (m n : ℕ) :
   induction n with
   | zero => simp [geometricSum]
   | succ n ih =>
-    simp only [Nat.add_succ, geometricSum, ih, pow_add, mul_add, add_assoc]
+    rw [Nat.add_succ, geometricSum, ih, geometricSum, pow_add, mul_add]
+    exact add_assoc _ _ _
 
 theorem geometricSum_period {R : Type*} [Semiring R] (x : R) (L n : ℕ)
     (hp : x ^ L = 1) (hg : geometricSum x L = 0) :

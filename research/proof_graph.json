@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "band-two-cyclic-difference-input": {
+      "title": "cyclic finite-difference antipodal and nilpotence input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CyclicDifferenceInput",
+      "declaration": "Yamamura.Research.CyclicDifferenceInput.pow_half_order_eq_neg_one",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

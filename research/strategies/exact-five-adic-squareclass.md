@@ -1,6 +1,6 @@
 # Exact 5-adic square classes of truncated logarithmic discriminants
 
-Refs #1, complements #2 and #12. Mathematical research; candidate, not Lean-verified. The target and active route are unchanged.
+Refs #1, complements #2 and #12. Mathematical research; candidate. The first two `H_m` factor identities over `F_5` are Lean verified, while the harmonic tree, remaining factors, and resultant valuation arguments are not. The target and active route are unchanged.
 
 ## Theorem (prose)
 
@@ -24,6 +24,10 @@ The four H_m factor as follows in F_5[X]:
     H_2 = X(1+3X)
     H_3 = X(1+X)(1+2X)
     H_4 = X(1-X)(1-X+X^2).
+
+The first two identities are kernel-checked in
+`Yamamura.Research.FiveAdicHarmonicFactors`; the `H_3` and `H_4` identities
+remain unformalized.
 
 The nonzero roots of the linear factors other than 1 have order 2 or 4; those of X^2-X+1 have order 6 (they satisfy X^3=-1 and are not -1). Since d is odd, 5 does not divide d, and G_d(1)=d is nonzero mod 5, every H_m is coprime to G_d. Consequently Res(B,A) is a 5-adic unit with residue Res(G_d,H_m) (Frobenius exponents act trivially on F_5).
 
@@ -62,6 +66,6 @@ Multiplying the two resultant factors gives the displayed formula for D. Since n
 
 Run `python3 Yamamura/Research/five_adic_squareclass.py`. Python 3.13.5 / SymPy 1.14.0: 11 direct rational discriminants (n=5,9,...,45), 30 independent multiplication determinants modulo 5^8 (n=5,9,...,121; includes singular n=105), all matched. Finite formula sweep 249999 degrees 5<=n<=1000000, n=1 mod 4; 135668 local witnesses, 4881 singular cases m=4,a>0, 499 odd square degrees and no witness among them. Replay took 2.04 s, peak 130728 KB. An initial direct rational check through n=125 exceeded the execution timeout; modular determinants avoid that cost. The finite sweep checks predicted classifications, not independent discriminants for all degrees.
 
-Lean 4.36 and standard repository verification NOT RUN: lean/lake/elan unavailable; git ls-remote failed DNS. First unresolved formal obligation: prove the finite harmonic tree valuation recurrence (and exact node valuations) and the four H_m factor/resultant identities; then integrate the cyclotomic Taylor bound. Next command on Lean checkout: `lake exe cache get`; `python3 -m unittest discover -s tests`; `python3 scripts/verify.py`. No formal declarations or linked graph edges claimed.
+Lean 4.36 and standard repository verification NOT RUN: lean/lake/elan unavailable; git ls-remote failed DNS. First unresolved formal obligation: prove the finite harmonic tree valuation recurrence (and exact node valuations) and the remaining H_3/H_4 factor/resultant identities; then integrate the cyclotomic Taylor bound. Next command on Lean checkout: `lake exe cache get`; `python3 -m unittest discover -s tests`; `python3 scripts/verify.py`. No formal declarations or linked graph edges claimed.
 
 Remaining obstruction: the 5-adic criterion cannot touch odd square degrees, and for the other degrees may be locally square. A degree-dependent prime or a genuinely global nonsquare argument is required. Use the classification to remove all odd-v_5(n) cases from that remaining obligation rather than spend time lifting 5-adic singular square cases.

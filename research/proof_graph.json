@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "square-exponent-geometric-reflection": {
+      "title": "square exponent geometric reflection",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.NegativePeriodReflection",
+      "declaration": "Yamamura.Research.NegativePeriodReflection.geometric_reflection",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

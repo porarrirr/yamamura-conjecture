@@ -16,7 +16,11 @@
 
 ## 経路外の成果・候補
 
-記録なし。
+| 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
+| --- | --- | --- | --- |
+| 主小行列によるmod 8行列式展開 (`mod-eight-principal-minor-determinant-expansion`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.det_one_add_two_smul_zmod8` | — |
+| 対角ゼロ行列の主小行列と反対成分積の一致 (`zero-diagonal-principal-minor-pair-sum`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.principalMinorSum_eq_neg_offDiagonalPairSum_of_diag_zero` | — |
+| 対角ゼロ行列のdet(I+2M)の二次係数 (`zero-diagonal-quadratic-determinant-coefficient`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.det_one_add_two_smul_zmod8_of_diag_zero` | `mod-eight-principal-minor-determinant-expansion` (参照確認済み), `zero-diagonal-principal-minor-pair-sum` (参照確認済み) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

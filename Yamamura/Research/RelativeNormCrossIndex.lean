@@ -2,7 +2,7 @@ import Mathlib
 
 /-!
 Elementary fiber inequality for the relative-norm cross-index proof.
-Candidate only: Lean 4.36.0 not run in the authoring environment.
+The arithmetic core is now locally compiled in Lean 4.36.0.
 The cyclotomic, valuation, and norm bridges are not formalized here.
 -/
 
@@ -21,5 +21,16 @@ theorem sum_min_le_min_length_mul_sum (a : ℕ) (l : List ℕ) :
     apply le_min
     · omega
     · omega
+
+
+/-- Exact hard prime-square dimensions of the q=29 control. -/
+theorem hard_prime_square_dimensions :
+    29 ^ 2 = 841 ∧ 3 * 2 ^ 8 ≤ 841 ∧ 841 < 7 * 2 ^ 7 := by
+  exact ⟨rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    552 + 552 + 2 + 7 = 1113 := by
+  rfl
 
 end RelativeNormCrossIndex

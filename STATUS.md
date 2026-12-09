@@ -16,7 +16,9 @@
 
 ## 経路外の成果・候補
 
-記録なし。
+| 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
+| --- | --- | --- | --- |
+| 11進third band調和多項式H3の分解 (`third-band11-h3-factorization`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.harmonicPoly11_three_factorization` | — |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

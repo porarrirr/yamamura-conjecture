@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "third-band11-h3-factorization": {
+      "title": "11進third band調和多項式H3の分解",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ThirdBand11",
+      "declaration": "Yamamura.harmonicPoly11_three_factorization",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

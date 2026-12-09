@@ -1,7 +1,7 @@
 # Third 11-adic band: exact local square classes and singular digit tree
 
 Refs #1, #2, #11, #17, #30, #38, #40. Graph node target, exploration.
-Primary role: mathematical research. Prose candidate, not Lean-verified.
+Primary role: mathematical research. Prose candidate; the finite-field H₃ factorization is Lean verified, while valuation grouping and cluster comparisons are not.
 
 ## Statement
 
@@ -20,7 +20,7 @@ All statements use n≡1 mod 4 so the discriminant sign is positive in the resul
 ## Proof
 
 F'=G_n is monic, and D=n q^(-(n-1)) Res(G_n,A), since the sign is (-1)^(n(n-1)/2)=+1. The factor q^(-(n-1)) is a square. Modulo 11 only indices q,2q,3q survive, hence
-A mod 11 = H_3(X)^q, H_3(X)=X+X²/2+X³/3 = X(X-1)(X-3)/3.
+A mod 11 = H_3(X)^q, H_3(X)=X+X²/2+X³/3 = X(X-1)(X-3)/3. This H₃ factorization is kernel-checked in `Yamamura.Research.ThirdBand11`; the reduction of A by valuation grouping is not.
 The equality uses Frobenius and 1/2=6, 1/3=4 in F_11.
 
 Let r=floor(n/11^(e-1))-33 (0<=r<=10). Partition indices by 11-adic valuation. For A(1) mod 121 only the largest two valuations matter. H_3(1)=11/6, and the sum of inverses of all ten nonzero residues is zero. Therefore
@@ -69,6 +69,6 @@ At depth 15 the remaining prefixes are 1491005417799364 and 1491005417799369. Th
 
 Python 3.13.5, NumPy (see replay output for version). 2024 direct scalar evaluation comparisons (e=1,2,3; n stepped as in script; precision 1..4; w=1,z) and 33 independent full quotient multiplication determinants (all n=1 mod4 in third bands e=1,2 satisfying the prediction, precision 4) passed, including ramified n=385 with resultant valuation 21. The determinant routine eliminates unit pivots and extracts factors of 11 from the residual block; it does not use the digit formula. Tree search separately enumerated all children, with period sums reduced exactly. No floating-point arithmetic in these tests.
 
-Lean 4.36/Mathlib unavailable in this environment (lean, lake, elan absent); standard harness not run. First formal obligation: H_3 factorization in ZMod 11[X] and the reduction of A by valuation grouping. Then formalize the cluster comparison and finite product identities. Candidate only; do not link or change Target or active_route. Replay: python3 Yamamura/Research/eleven_third_band.py; optional --tree-depth 10. Next checkout: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py.
+Lean 4.36/Mathlib unavailable in this environment (lean, lake, elan absent); standard harness not run. H₃ factorization is now formalized. First remaining formal obligation: the reduction of A by valuation grouping. Then formalize the cluster comparison and finite product identities. Candidate only; do not link or change Target or active_route. Replay: python3 Yamamura/Research/eleven_third_band.py; optional --tree-depth 10. Next checkout: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py.
 
 Remaining obstacles: deep ramified cancellations b>e-a+1, all other prime bands, and most importantly a proof that every remaining degree has some local nonsquare witness. This local classification alone cannot bridge the fixed-prime obstruction (#5/#23).

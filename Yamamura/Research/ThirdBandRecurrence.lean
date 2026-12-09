@@ -34,10 +34,10 @@ theorem third_mod8_of_numerator (n : ℕ) (hn : 3 ≤ n) (r : ℤ)
   obtain ⟨k, rfl⟩ : ∃ k : ℕ, n = k + 3 := ⟨n-3, by omega⟩
   have h2 : (2:ℤ)^(k+3) % 8 = 0 := by
     rw [pow_add]
-    norm_num <;> omega
+    norm_num
   have h6 : (6:ℤ)^(k+3) % 8 = 0 := by
     rw [pow_add]
-    norm_num <;> omega
+    exact (Int.dvd_iff_emod_eq_zero).mp ⟨27 * 6^k, by ring⟩
   omega
 
 end Yamamura.Research.ThirdBandRecurrence

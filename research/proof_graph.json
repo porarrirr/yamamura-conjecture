@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "p37-periodic-harmonic-inverse-sum": {
+      "title": "p37 periodic harmonic inverse-sum cancellation",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.HarmonicFiniteField",
+      "declaration": "Yamamura.zmod_sum_inv_eq_zero_of_odd_prime",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

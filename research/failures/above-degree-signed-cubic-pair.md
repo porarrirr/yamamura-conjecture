@@ -114,3 +114,7 @@ discriminant endpoint. The next essential obligation is to exploit
 the actual normalized complementary unit (or a simultaneous global
 relation excluding cancellation), not to prove universal absence of
 signed odd pairs even above degree. No new degree frontier is claimed.
+
+## Lean verification status
+
+`Yamamura.Research.AboveDegreeSignedPair` compiles under Lean 4.36 and is kernel-checked: stationary evaluation vanishing of first-order nilpotent displacement, fuel-bounded binary modular powering with a proved correctness theorem `modpow = a^e` in `ZMod m`, and the exact signed-pair Euler computation `172932^106929 · 184846^106929 = −1` in `ZMod 213859` — the opposite-sign certificate core. Registered as graph node `above-degree-signed-pair-input`. Exhaustive root product and cyclotomic place identification remain unformalized.

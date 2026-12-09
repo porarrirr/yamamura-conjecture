@@ -122,6 +122,25 @@ is even. The remaining square problem is precisely cancellation
 of the primitive **imbalances**, not the common reciprocal
 depth, with the small permitted ramified kernel \(R\).
 
+There is also an exact dyadic refinement. Put
+\(M=2^{\lfloor\log_2 n\rfloor}\) and \(d_0=\gcd(n,2M-1)\).
+The two reciprocal inputs reduce at an \(n\)-th root to
+\(X^M\) and \(X^{1-M}\). Thus \(P,D\) both vanish modulo 2
+exactly at trace conductors \(d\mid 2M-1\), because
+\(X-X^{-1}\) is a unit. Their minimum valuation is then
+exactly 1 by \(P-UD=2X^{-m}A\). At each other conductor,
+the two jet entries are units and \(S_Z\) modulo 2 is a
+unit times \(1-Z\). At a conductor \(d\mid 2M-1\), division
+by 4 first produces a primitive pencil whose value at \(Z=1\)
+is a unit. Multiplicativity of Gauss valuation therefore gives
+\[
+ v_2(\operatorname{cont} C)=(d_0-1)/2,\qquad
+ v_2(B_0(1))=n-d_0,\qquad
+ \operatorname{ord}_{Z=1}(B_0\bmod2)=(n-d_0)/2 .
+\]
+This last multiplicity describes the entire primitive dyadic
+root at \(Z=1\), not just its parity.
+
 As a consequence if some \(\nu_p\) is odd and
 \(\operatorname{ord}_\ell(p)\) is even for every other prime
 \(\ell\mid n\), then \(p\) is an odd rational valuation witness:

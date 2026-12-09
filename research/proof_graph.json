@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "mixed-conductor-trace-cyclotomic-input": {
+      "title": "mixed-conductor cyclotomic trace input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TraceCyclotomic",
+      "declaration": "Yamamura.traceSum_root",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

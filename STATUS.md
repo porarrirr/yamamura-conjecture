@@ -16,7 +16,11 @@
 
 ## 経路外の成果・候補
 
-記録なし。
+| 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
+| --- | --- | --- | --- |
+| 二次ノルム形式の乗法性 (`quadratic-norm-multiplication`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.quadraticNorm_mul_eq` | — |
+| 二次商でのX^9剰余 (`quadratic-power-nine-remainder`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.quadratic_power_nine_remainder` | — |
+| 二次ノルム比61/256 (`quadratic-norm-ratio-61-256`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.quadratic_norm_ratio` | — |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

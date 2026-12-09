@@ -1,6 +1,6 @@
 # Shifted prime-power square degrees: an exact quadratic norm
 
-Refs #1, #2, #14, #16; graph node target (exploration). Primary role: mathematical research. Candidate, not Lean-verified. No route change.
+Refs #1, #2, #14, #16; graph node target (exploration). Primary role: mathematical research. Candidate; the exact quadratic remainder and norm arithmetic are Lean verified, but the resultant/local theorem is not. No route change.
 
 ## Claim
 
@@ -32,6 +32,11 @@ For u,v rational, the norm of u+v alpha is u^2-(3/2)uv+3v^2. Thus
 
     Norm(alpha^9/81 - 1) / Norm(alpha-1) = 61/256,
 
+The quotient remainder, multiplicative norm form, and this exact rational ratio
+are kernel-checked in `Yamamura.Research.ShiftedQuadraticNorm`; their reduction
+to residues modulo p and the preceding resultant permutation argument remain
+unformalized.
+
 where Norm(alpha-1)=11/2. These identities reduce modulo p under the stated exclusions. The irreducible case is exactly the Legendre condition (-39/p)=-1, from the discriminant of Q.
 
 Both residues are nonzero. The discriminant identity disc(F_n)=n * p^(-2e(n-1)) R has positive sign since n is an odd square. The prefactor is a rational square, and 3^(-(n-1)) and 256 are squares mod p. For odd p a p-integral unit is a square in Q_p iff its residue is a square. This proves the criterion. The published reduction from nonsquareness to the conjecture is in Cullinan–Gajek-Leonard, INTEGERS 25 (2025), #A39, introduction and (2); this reduction is not yet checked in this repository.
@@ -48,6 +53,6 @@ Replay: python3 Yamamura/Research/shifted_square.py
 
 The independent full-degree modular polynomial Euclidean resultant uses all normalized coefficients (no Frobenius compression) for all nonexcluded primes <=31, e=1. Seven matches. The quadratic-algebra test exponentiates X to n modulo Q, without using the claimed simplified exponent, for all 1224 nonexcluded primes <=10000, e=1,2,3: 3672 matches, 596 nonsquare residues. Exact rational coefficient and norm identities were also checked. Python 3.13.5, local replay 0.299 s, peak RSS 96152 KiB.
 
-Lean v4.36.0 / Mathlib and repository harness NOT RUN: lean, lake, elan absent; git ls-remote failed DNS. First unresolved formal goal: establish the normalized polynomial reduction and resultant invariance under the power permutation of roots. Then formalize the quadratic norm identity and finite-field character criterion; start with lake exe cache get, followed by python3 -m unittest discover -s tests and python3 scripts/verify.py.
+Lean v4.36.0 / Mathlib and repository harness NOT RUN: lean, lake, elan absent; git ls-remote failed DNS. The quadratic norm identity is now formalized. First remaining formal goal: establish the normalized polynomial reduction and resultant invariance under the power permutation of roots, then the finite-field character criterion; start with lake exe cache get, followed by python3 -m unittest discover -s tests and python3 scripts/verify.py.
 
 This proves a scoped family mathematically, subject to review, not the full conjecture. Other square degrees, excluded primes, even exponents, and cases with square local residue are not covered. In particular the fixed-prime obstruction is not circumvented for all n. A possible next route is n=(2p^e-b)^2 for fixed odd b, which yields a different constant norm in the inert case once 3p^(2e)<=n<4p^(2e); investigate whether these constants and variable shifts can give a uniform witness. No coverage claim is made. No graph or target changes.

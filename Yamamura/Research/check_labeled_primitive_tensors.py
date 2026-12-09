@@ -310,7 +310,7 @@ def composite_441():
         if d%e:continue
         q=mod(q); E=mod(trace_basis(d//e)[-1])%q
         factors=[q.gcd(E-r) for r in roots]
-        assert prod(factors,nmod_poly([1],p))==q
+        assert prod(factors,start=nmod_poly([1],p))==q
         for j,factor in enumerate(factors):
             vals[j]=vals[j]*int(factor.resultant(h))%p
     assert vals==[391,453,277]

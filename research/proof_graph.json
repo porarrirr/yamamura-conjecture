@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "divisor-adaptive-stepanov-input": {
+      "title": "divisor adaptive Stepanov input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.DivisorAdaptiveStepanov",
+      "declaration": "Yamamura.Research.DivisorAdaptiveStepanov.strict_capacity_excludes_orbit",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

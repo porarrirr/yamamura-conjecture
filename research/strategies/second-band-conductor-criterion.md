@@ -114,7 +114,8 @@ and no even-valuation singular pair in scope. 248 roots have a
 second-band witness there; 3 and 5 do not. This tests the local input only, not the analytic
 inequality, actual conductors in general, or the abc prediction.
 Standalone Node, Lean, cache, standard tests and verifier not run.
-First formal goal: multiplicative order implication and LTE match
+The odd-prime plus-one LTE lift is kernel-checked in `Yamamura.Research.SingularOrderLTE`.
+First remaining formal goal: the multiplicative order implication and exact Wieferich match
 for singular p, followed by the existing band-two bridge.
 Next: lake exe cache get; python3 -m unittest discover -s tests;
 python3 scripts/verify.py.

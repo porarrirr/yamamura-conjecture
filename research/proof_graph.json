@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "critical-precision-gain-input": {
+      "title": "critical precision gain input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CriticalPrecisionGain",
+      "declaration": "Yamamura.Research.CriticalPrecisionGain.quadratic_correction",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

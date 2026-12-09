@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "harmonic-common-root-resultant": {
+      "title": "harmonic norm共通根resultant障害",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CommonRootResultant",
+      "declaration": "Yamamura.Research.CommonRootResultant.resultant_eq_zero_of_common_root",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

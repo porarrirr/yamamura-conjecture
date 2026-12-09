@@ -2,6 +2,8 @@ module
 
 namespace Yamamura.Research.WeightedComplementaryWitness
 
+public section
+
 /-- Auxiliary kernel proof that one raised to any natural power is one. -/
 theorem one_pow_nat (W : Nat) : (1 : Nat) ^ W = 1 := by
   induction W with
@@ -39,5 +41,7 @@ the binary example are `(2,1,0)`. -/
 theorem actual99_weight_data :
     2 + 1 + 0 = 3 ∧ (2 : Nat) ≠ 0 := by
   exact ⟨rfl, by decide⟩
+
+end
 
 end Yamamura.Research.WeightedComplementaryWitness

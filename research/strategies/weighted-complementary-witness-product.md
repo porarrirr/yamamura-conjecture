@@ -50,3 +50,7 @@ Replay the companion checker. Lean 4.36.0 now contains `Yamamura.Research.Weight
     python3 scripts/verify.py
 
 No Target/Result/graph/STATUS/route/workflow/verifier changes.
+
+## Lean verification status
+
+`Yamamura.Research.WeightedComplementaryWitness` now compiles under Lean 4.36 and is kernel-checked: primewise complementary-pair bit identity, the weighted witness endgame (strict violation impossible when K = 1), hard n = 49 lower-bound arithmetic `919² = 844561` and `67999·170101 = 11566697899`, and the n = 99 weighted budget comparison `19 < 19³`. Registered as graph node `weighted-complementary-witness-input`. The finite primewise identity, lcm divisibility, and actual norm bridges remain unformalized.

@@ -56,3 +56,7 @@ Replay:
     python3 scripts/verify.py
 
 First formal obligation: check the elementary Lean candidate, then formalize the finite Boolean inversion and band-to-resultant bridge. First remaining mathematical obligation: prove a pointwise detector-selection theorem (including non-Band-2 alternatives) for every prescribed remaining composite square, not merely unbounded subfamilies. No formal status promotion.
+
+## Lean verification and Moebius input
+
+`Yamamura.Research.CompositeSquareSupportBlocks` compiled and kernel-replayed clean (telescoping and antipodal differences). Additionally `Yamamura.Research.BooleanMoebiusInput` kernel-checks the Boolean Möbius inversion kernel: the alternating binomial collapse `∑ C(n,k)(-1)^k = 0` for `n ≥ 1` (and `= 1` at `n = 0`), plus the parity sign flip under insertion. Registered as graph node `boolean-moebius-input`. Full Boolean Möbius inversion over exact-support blocks and the actual norm bridge remain unformalized.

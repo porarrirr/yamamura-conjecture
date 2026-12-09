@@ -44,3 +44,7 @@ Replay:
     lake env lean Yamamura/Research/PairedBandInverse.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.PairedBandInverse` now compiles under Lean 4.36 and is kernel-checked: inverse-root ratio `(r⁻¹−1)/(r−1)=−r⁻¹` and the paired residue product cancellation `(a²ts)(b²t/s)=(abt)²`. Registered as graph node `paired-band-inverse-input`. The root-multiset resultant identity including root 1, exact norm residue formulas, and negative-character collision cuts remain unformalized.

@@ -282,3 +282,7 @@ or an independent rational witness. In particular a
 nonzero determinant is **not** a squarefree or
 character-sign assertion; even if its eligible support is
 finite for each degree, this is not a uniform exclusion.
+
+## Lean verification status
+
+`Yamamura.Research.OrientedOrlandoContent` compiles under Lean 4.36 and is kernel-checked: dyadic cubic collapse in characteristic 2, pair wedge `2(bd−ac)`, dyadic budget doubling `binom` algebra, finite cross-min budget `min(Σf,Σg) ≤ ΣΣmin` — the opposite-depth support inequality, synchronized pair identity, and Möbius pair identity. Registered as graph node `oriented-orlando-content-input`. Number-field norm proofs, exact v2, and sign control remain unformalized.

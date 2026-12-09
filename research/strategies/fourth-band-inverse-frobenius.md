@@ -25,7 +25,7 @@ For the discriminant bridge, in this band p^e F_n reduces to H_4(X)^(p^e) where 
 | p | a | v | A | B | accepted r | root s | e | degree n | Res(U,G_n) mod p |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1231 | 99 | 87 | 615 | 45920 | 409 | 2633 | 2 | 6932689 | 1062 |
-| 5647 | 2916 | 2564 | 2823 | 10629536 | 940 | 941097 | 3 | 885663563409 | 5071 |
+| 5647 | 2916 | 2564 | 2823 | 10629536 | 1881 | 941097 | 3 | 885663563409 | 5071 |
 
 Both rows satisfy 3*2^k/2 < n < 7*2^k/4 with k=floor(log_2 n), and both residues are nonsquares. At p=1231 there are 64 acceptable root residues modulo 137760, and at p=5647 there are 48 modulo 31888608. For each row fix the displayed s progression modulo p*lcm(A,B), retaining parity and p∤s. At the listed e there is an open overlap between the band and the hard dyadic quarter. Irrational rotation by log_2(p) revisits that overlap phase with a fixed margin infinitely often, even when restricting e to either parity. More explicitly, with the displayed anchor (e0,k0), take infinitely many e with (e-e0)log_2(p) arbitrarily close to an integer k-k0. After division by 2^k, the two band endpoints are then arbitrarily close to their anchor values. The overlap in n has length bounded below by a positive multiple of p^e, so the corresponding s interval has length tending to infinity. It contains a member of the fixed progression. This proves infinitely many hard-quarter square degrees for each prime, not simultaneous coverage or new finite-range records.
 

@@ -61,3 +61,7 @@ Replay:
     lake env lean Yamamura/Research/GlobalQadicHighConductorCut.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.GlobalQadicHighConductorCut` now compiles under Lean 4.36 and is kernel-checked: cutoff depth arithmetic `j−C≤v`, square degree defect `J(J+1)B≤s² ⇒ J<s`, hard control and replay dimensions. Registered as graph node `global-qadic-high-cut-input`. Cyclotomic support, LTE, #253 capacity bridges remain unformalized.

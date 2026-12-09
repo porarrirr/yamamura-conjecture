@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "primitive-interpolation-root-bound": {
+      "title": "interpolation分子の有限根数上界",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimitiveInterpolationRootBound",
+      "declaration": "Yamamura.Research.PrimitiveInterpolationRootBound.finite_root_card_le_natDegree",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

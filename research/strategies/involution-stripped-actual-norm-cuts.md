@@ -40,3 +40,7 @@ Replay:
     lake env lean Yamamura/Research/InvolutionStrippedNorms.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.InvolutionStrippedNorms` now compiles under Lean 4.36 and is kernel-checked: pair stripping arithmetic `(a−b)+(b−a)+2min(a,b) = a+b`, pair disjointness (one side vanishes), and even-Frobenius weight elimination `(f·a)%2 = 0` for even f. Registered as graph node `involution-stripped-norm-input`. Ideal norm quotients, the permutation argument, and number-field bridges remain unformalized.

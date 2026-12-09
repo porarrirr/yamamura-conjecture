@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "involution-stripped-norm-input": {
+      "title": "involution stripped norm input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.InvolutionStrippedNorms",
+      "declaration": "Yamamura.Research.InvolutionStrippedNorms.pair_stripping",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

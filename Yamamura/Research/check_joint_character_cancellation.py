@@ -7,7 +7,7 @@ def span(gs):
     for g in gs:s |= {a^g for a in s}
     return s
 
-def dot(x,y):return (x&y).bit_count()%2
+def dot(x,y):return bin(x&y).count("1")%2
 def col(a,b,v,k):return (v<<(k*a))^(v<<(k*b))
 
 k=2; edges=[(0,1,1),(1,2,2),(0,2,3)]

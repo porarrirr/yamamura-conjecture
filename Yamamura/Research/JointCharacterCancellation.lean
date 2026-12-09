@@ -30,4 +30,15 @@ theorem no_edge_representation {E : Type*} (s : Finset E)
   rw [edge_annihilator s w left right h, hy]
   decide
 
+
+/-- Exact hard dimensions of the largest actual modular control. -/
+theorem hard_degree_dimensions :
+    21 ^ 2 = 441 ∧ 3 * 2 ^ 7 ≤ 441 ∧ 441 < 7 * 2 ^ 6 := by
+  exact ⟨rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    64 + 4096 + 1 + 3 + 30 = 4194 := by
+  rfl
+
 end Yamamura.Research.JointCharacterCancellation

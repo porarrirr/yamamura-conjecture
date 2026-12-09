@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "optimized-stepanov-taylor-factorial-units": {
+      "title": "optimized Stepanov Taylor factorial units",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TaylorFactorialUnit",
+      "declaration": "Yamamura.Research.TaylorFactorialUnit.factorial_isUnit_zmod",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

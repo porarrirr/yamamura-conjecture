@@ -1,6 +1,7 @@
 module
 
 import Mathlib.Tactic.NormNum
+import Lean.Elab.Tactic.Omega
 public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Data.Fintype.BigOperators
@@ -102,5 +103,27 @@ theorem binary_rigidity {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRi
       (hmem y hy n).1, (hmem y hy n).2]
   rw [hdist, abs_mul, abs_of_nonneg (by positivity : (0 : K) ≤ 2 ^ n)] at hsmall
   exact (not_lt_of_ge hlarge.le) hsmall
+
+/-- The even mass in an orbit-weight sum consists of repeated depth at a
+single coordinate and pairings of the coordinates at odd depth. -/
+theorem half_sum_decomposition {ι : Type*} (s : Finset ι) (a : ι → ℕ) :
+    (∑ i ∈ s, a i) / 2 =
+      (∑ i ∈ s, a i / 2) + (∑ i ∈ s, a i % 2) / 2 := by
+  have hpoint (i : ι) : a i = 2 * (a i / 2) + a i % 2 := by
+    omega
+  have htotal : (∑ i ∈ s, a i) =
+      2 * (∑ i ∈ s, a i / 2) + (∑ i ∈ s, a i % 2) := by
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun i _ => hpoint i
+  omega
+
+/-- After removal of any complementary mass, an even surplus fits within
+the repeated-depth plus distinct-coordinate pairing budget. -/
+theorem even_surplus_le {ι : Type*} (s : Finset ι) (a : ι → ℕ) (b : ℕ)
+    (hs : ((∑ i ∈ s, a i) - b) % 2 = 0) :
+    (∑ i ∈ s, a i) - b ≤
+      2 * ((∑ i ∈ s, a i / 2) + (∑ i ∈ s, a i % 2) / 2) := by
+  rw [← half_sum_decomposition]
+  omega
 
 end Yamamura.UnpairedNormMass

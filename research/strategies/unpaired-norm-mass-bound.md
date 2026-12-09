@@ -152,6 +152,36 @@ large prime square in the third dyadic quartile. For composite roots
 (1)–(3) and the \(p\nmid n\) implication still hold, but lower conductors
 can account for more mass.
 
+**The prime-square even-surplus budget splits into two specific mechanisms.**
+Use the primitive-support exclusion of
+[#69](https://github.com/porarrirr/yamamura-conjecture/pull/69) or
+[#253](https://github.com/porarrirr/yamamura-conjecture/pull/253):
+for \(p\mid R_{q^2}\), \(p\ne q\), and
+\(f=\operatorname{ord}_{q^2}(p)=\operatorname{ord}_{q}(p)\).
+Indeed the defect \(J\) in #253 would be \(q\) if the orders differed,
+violating \(J(J+1)\operatorname{ord}_{q}(p)\le q^2\).
+For this sentence \(J\) denotes the integer lifting defect of #253, not the
+pair ideal above. If \(f\) is even, complex conjugation lies in the cyclic
+Frobenius group in \((\mathbf Z/q^2)^\times\), so the unpaired upper
+valuation is zero. For odd \(f\), let \(a_1,\ldots,a_t\) be the positive
+prime-ideal exponents in the unpaired upper ideal over \(p\). Then
+\(v_p(E_{q^2})=f\sum_i a_i\), and \(v_p(E_q)=fb_p\) for some \(b_p\ge0\)
+because the residue degree is the same in both conductors.
+If the discriminant is square, \((\sum_i a_i-b_p)_+\) is even, and
+\[
+ \frac{v_p(U_{q^2})}{2f}
+ \ \le\ \sum_i \left\lfloor a_i/2\right\rfloor
+     + \left\lfloor\frac{\#\{i:\ a_i\text{ odd}\}}2\right\rfloor .
+\]
+The first summand is repeated depth in a single coordinate; the second
+pairs the leftover odd depths at distinct nonconjugate prime ideals.
+This identifies two exact budgets, not merely two possibilities. In
+particular an upper bound on the sum of both log-weighted budgets
+(including the factor \(2f\log p\)) below \((1/8-o(1))q^4\)
+would contradict squareness. No estimate of the required strength is given.
+For composite roots the two residue degrees need not agree, and one must
+not use this coordinate-count identity to compare complementary blocks.
+
 More generally,
 \(\log U_n\ge \log E_n-(n-1-\varphi(n))\log(L(1+H_n))\) by
 \(\sum_{d\mid n}\varphi(d)=n\). Since \(\log L\sim n\), this gives
@@ -169,7 +199,6 @@ two nonconjugate ideals above one rational prime. Neither has been bounded
 sufficiently here. In the composite case one must additionally control lower
 blocks and ramification. No final theorem, new finite coverage or graph promotion.
 
-
 For clarity, the logical obstruction is real even in cyclotomic fields:
 in \(\mathbf Q(\zeta_3)\), \(2-\zeta_3\) generates one prime above \(7\),
 and its conjugate generates the other. Replacing \(A\) by
@@ -180,7 +209,7 @@ algebraic check on the inference, not a model for the actual harmonic values.
 **Verification.** Run the committed Python checker with SymPy and
 the project verifier with Lean/Mathlib 4.36. The Lean module checks the
 generic coefficient-grid pigeonhole step, Bézout cancellation, the product
-inequality and dyadic rigidity; the full cyclotomic, integral and
-prime-counting bridges remain prose proofs. The next formal goal is the
+inequality, even-surplus decomposition and dyadic rigidity; the full
+cyclotomic, integral and prime-counting bridges remain prose proofs. The next formal goal is the
 rank bound modulo a band-one prime using the power basis of
 \(\mathbf Z[X]/\Phi_d\), then the ideal-index comparison.

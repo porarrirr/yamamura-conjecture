@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "mixed-conductor-lift-kernel-input": {
+      "title": "mixed conductor lift kernel input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.MixedConductorLiftKernel",
+      "declaration": "Yamamura.Research.MixedConductorLiftKernel.exists_factor_pow_ne_one",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

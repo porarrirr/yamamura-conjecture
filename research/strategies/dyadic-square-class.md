@@ -1,8 +1,10 @@
 # Dyadic square class of the truncated logarithmic discriminant
 
 Refs #1 (target; exploration, mathematical research). Complementary to PR #2.
-Verification: mathematical proof candidate; Lean not run. No selected route or
-formal graph edge is asserted.
+Verification: the mod-8 principal-minor expansion and its sparse cyclic
+zero-diagonal form are now Lean-verified. The exact opposite-pair count,
+resultant/CRT identity, coefficient reduction, and finite-field arguments
+remain mathematical proof candidates. No selected route is asserted.
 
 ## Claim
 
@@ -43,6 +45,12 @@ Here I is 0 or 1. In the cyclic basis 1,X,...,X^(n-1) multiplication
 by X^j is a cyclic shift. All listed shifts are nonzero mod n.
 The determinant of multiplication by U is therefore 1 mod 8 unless
 both shifts in V occur, in which case it is 1-4*3*n=5 mod 8.
+The abstract matrix part of this expansion is kernel-checked in Lean 4.36:
+`Yamamura.Research.Mod8DeterminantExpansion` proves the zero-diagonal
+quadratic coefficient, and `Yamamura.Research.CyclicShift` proves that a
+cyclic matrix with zero zero-shift coefficient satisfies the same sparse
+mod-8 expansion. It also proves zero trace/diagonal entries for nonzero
+cyclic shifts and determinant +1 for the one-step shift at odd length.
 Indeed, in the Leibniz expansion, any term with at least three
 off-diagonal entries vanishes mod 8; one off-diagonal entry cannot
 occur; two can contribute only as a transposition of opposite
@@ -92,15 +100,12 @@ not independent determinant checks for all one million degrees.
 
 ## Remaining obligations and handoff
 
-No claim of literature priority. Formalize the monic multiplication
-determinant/resultant identity, CRT splitting, sparse cyclic matrix
-determinant mod 8, and coefficient reduction. First mathematical
-formalization goal: for odd n and 0<4b<n, establish the determinant
-of I+2(P^(-2b)+3tP^(2b))+4W over ZMod 8 as 1 if t=0 and 5 if t=1
-for the stated sparse W, with P the cyclic permutation matrix.
-Then connect to disc(F_n). Lean v4.36.0/Mathlib v4.36.0 and standard
-repo checks were not run (lean/lake unavailable in this environment).
-Next commands in a configured checkout: lake exe cache get;
-python3 -m unittest discover -s tests; python3 scripts/verify.py.
-The fixed target and proof graph are unchanged; no active route
+No claim of literature priority. The sparse cyclic zero-diagonal determinant
+expansion, cyclic-shift trace/diagonal facts, and odd-length cyclic-shift
+determinant sign have been formalized in Lean 4.36. The remaining formal
+obligations are the monic multiplication determinant/resultant identity,
+CRT splitting, coefficient reduction, and the exact opposite-pair count
+showing that the determinant is 1 if t=0 and 5 if t=1 for the stated sparse
+V and W. Then connect to disc(F_n). Repository test and verifier results
+are recorded in the PR. The fixed target is unchanged and no active route
 has yet been agreed. See the separate fixed-prime obstruction note.

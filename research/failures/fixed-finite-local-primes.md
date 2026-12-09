@@ -59,8 +59,9 @@ maximum witness prime 73 is not a uniform bound. A complete
 proof must use additional global structure or degree-dependent
 local witnesses.
 
-**Verification:** algebraic proof candidate only; Lean and standard
-repo checks not run. First formal obligation is the resultant
-identity with H/X roots in finite extensions, followed by the
-dyadic matrix identity in the strategy note. No graph edge or
-selected route is changed.
+**Verification:** algebraic proof candidate only. The abstract sparse
+cyclic mod-8 matrix expansion in the strategy note is now Lean-verified,
+but the exact opposite-pair count is not. The first remaining formal
+obligation here is the resultant identity with H/X roots in finite
+extensions, followed by the monic-resultant multiplication determinant
+and CRT connection. No selected route is changed.

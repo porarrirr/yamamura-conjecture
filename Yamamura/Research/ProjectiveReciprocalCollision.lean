@@ -29,4 +29,16 @@ theorem real_pair_bound (a ai b bi : ℕ) :
     · rw [min_eq_right (by omega : ai + bi ≤ a + b)]
       omega
 
+
+/-- Exact hard dimensions of the retained genuine collision control. -/
+theorem collision_hard_dimensions :
+    3579 ^ 2 = 12809241 ∧
+    3 * 2 ^ 22 ≤ 12809241 ∧ 12809241 < 7 * 2 ^ 21 := by
+  exact ⟨rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    4096 + 4 + 3 + 1 = 4104 := by
+  rfl
+
 end Yamamura.Research.ProjectiveReciprocalCollision

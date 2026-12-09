@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "two-prime-block-sign-cancellation-input": {
+      "title": "two-prime block sign cancellation obstruction input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.BlockSignCancellationInput",
+      "declaration": "Yamamura.Research.BlockSignCancellationInput.block_sign_ne_one_zmod",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

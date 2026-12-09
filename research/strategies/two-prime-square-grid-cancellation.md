@@ -66,3 +66,7 @@ Lean 4.36.0 now contains `Yamamura.Research.TwoPrimeSquareGrid`: kernel-reduced 
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
 No fixed Target, Result, proof graph, route or verifier edits. Draft candidate, no formal/linked promotion.
+
+## Lean sign input
+
+`Yamamura.Research.BlockSignCancellationInput` kernel-checks the block-sign algebra: `(-1)^a·(-1)^b = (-1)^(a+b)`, its collapse to `-1` for odd `a+b` and `1` for even, and the cancellation obstruction that odd `a+b` makes the combined sign distinct from `1` both in `ℤ` and in `ZMod p` for odd primes. The second-band bridge, cyclotomic factor multiplication, reciprocal prime construction and Fourier equidistribution remain unformalized.

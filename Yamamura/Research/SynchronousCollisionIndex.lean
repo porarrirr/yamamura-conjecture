@@ -35,4 +35,15 @@ theorem residual_min (u h y b : ℕ) (hu : u ≤ h) (hb : u ≤ b)
       have hle : u + y ≤ h := by omega
       rw [min_eq_right hle, min_eq_right hy']
 
+
+/-- Exact hard dimensions of the strict n=441 controls. -/
+theorem hard_control_dimensions :
+    21 ^ 2 = 441 ∧ 3 * 2 ^ 7 ≤ 441 ∧ 441 < 7 * 2 ^ 6 := by
+  exact ⟨rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    59960 + 4 + 2 + 1 = 59967 := by
+  rfl
+
 end Yamamura.Research.SynchronousCollisionIndex

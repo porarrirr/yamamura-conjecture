@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "ramified-fiber-depth-input": {
+      "title": "ramified fiber depth parity input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RamifiedFiberDepthParity",
+      "declaration": "Yamamura.Research.RamifiedFiberDepthParity.deep_layer",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

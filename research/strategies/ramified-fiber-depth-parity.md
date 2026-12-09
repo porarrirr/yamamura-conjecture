@@ -52,3 +52,7 @@ Independent Python checker directly sums every coefficient of A(ζξ)-A(ζ) in t
     python3 scripts/verify.py
 
 No changes to Target/Result/graph/STATUS/workflow. Draft as required by AGENTS.md.
+
+## Lean verification status
+
+`Yamamura.Research.RamifiedFiberDepthParity` now compiles under Lean 4.36 and is kernel-checked: shallow layers contribute even parity `u(p−1)c%2=0`, deep layers odd `u(p−1)t+u ≡ 1 mod 2` for odd u, and even-degree orbits erase contributions. Registered as graph node `ramified-fiber-depth-input`. Twisted-sum recurrence, local valuation comparison, and the depth-sensitive discriminant parity formula remain unformalized.

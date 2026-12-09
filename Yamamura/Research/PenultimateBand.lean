@@ -14,8 +14,7 @@ public theorem odd_roots_cannot_sum_zero {K : Type*} [Field K]
   have hyx : y = -x := by linear_combination h
   rw [hyx] at hy
   have hneg : (-x) ^ (2*k+1) = -(x ^ (2*k+1)) := by
-    simp only [pow_add, pow_mul, pow_one, neg_sq]
-    ring
+    simp only [pow_add, pow_mul, pow_one, neg_sq] <;> ring
   rw [hneg, hx] at hy
   apply h2
   linear_combination -hy

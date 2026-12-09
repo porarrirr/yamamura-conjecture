@@ -20,4 +20,17 @@ theorem pascal_error_nonneg (F : ℕ → ℕ → ℤ)
       have h2 := ih r
       linarith
 
+
+/-- Exact hard degree and compression dimensions. -/
+theorem hard_compression_dimensions :
+    21615 ^ 2 = 467208225 ∧
+    3 * 2 ^ 27 ≤ 467208225 ∧ 467208225 < 7 * 2 ^ 26 ∧
+    0 < 4 := by
+  exact ⟨rfl, by decide, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    16641 + 2 + 1 = 16644 := by
+  rfl
+
 end Yamamura.Research.ExteriorSmithTruncation

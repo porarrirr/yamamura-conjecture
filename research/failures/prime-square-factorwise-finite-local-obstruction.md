@@ -1,0 +1,7 @@
+# Fixed precision and growing small-prime tests cannot exclude both actual norms being squares
+
+Refs #1, #14, #55, #96, #172, #294, #325, #328. See [factorwise local escape strategy](../strategies/prime-square-factorwise-local-escape.md).
+
+Rejected auxiliary inference: one fixed finite modulus (even with arbitrary fixed precision), together with the local square condition at the moving ramified degree prime q, always detects a nonsquare among the two actual prime-square cyclotomic norms. Theorem A/B prove that for every prescribed modulus T there are arbitrarily large hard-quarter prime squares q² at which both actual norms are local squares at all primes dividing T and at q, and the upper actual norm is 1 modulo T. In fact one can simultaneously include every prime up to floor((log log X)^(1/3)) on every sufficiently large dyadic root window of scale X, by the explicit root-order modulus and unconditional Siegel-Walfisz theorem.
+
+This is stronger in the factorwise and precision dimensions than the total-discriminant finite local obstruction (#14/#55); it does not improve #294's general-square quantitative scale. Unlike #325's abstract models, it concerns actual harmonic norms. It does not assert that the actual norms are global squares or rule out degree-adaptive tests beyond the stated scale, q-dependent precision, or genuine global arguments. Thus D=1 remains open. Proof in the strategy note; local exact controls passed as stated there; Lean/verifier not run. Replay python3 Yamamura/Research/check_prime_square_factorwise_local_escape.py.

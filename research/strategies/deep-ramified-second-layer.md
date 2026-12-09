@@ -1,7 +1,7 @@
 # Deep nonidentity ramified fibers: second harmonic layer
 
 Refs #1 (target/exploration), #40, #45, #80. Primary role: mathematical
-research. Prose proof candidate, Lean verification not run. New delta:
+research. Partially formalized: the weighted geometric-block identity underlying `sum_b b*t^b=-m/(1-t)` is kernel-checked; the valuation/Taylor argument is not. New delta:
 an integral second-layer expansion and a derivative-controlled fractional
 valuation when that layer cancels. It certifies two explicit infinite
 degree families beyond the depth hypothesis of #40.

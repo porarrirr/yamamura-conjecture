@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "composite-teichmuller-cut-input": {
+      "title": "composite Teichmuller cut input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CompositeTeichmullerCut",
+      "declaration": "Yamamura.Research.CompositeTeichmullerCut.lifting_capacity",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

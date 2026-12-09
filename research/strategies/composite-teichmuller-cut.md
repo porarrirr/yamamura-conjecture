@@ -63,3 +63,7 @@ Remaining gap: force a violation of (1)/(2)/(3) for some cut, or an independent 
     lake env lean Yamamura/Research/CompositeTeichmullerCut.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.CompositeTeichmullerCut` now compiles under Lean 4.36 and is kernel-checked: lifting capacity `q^u(q^(u−t)+1) ≤ n` from coset hypotheses, its impossibility contrapositive, and multiplicative closure of the kernel residue subgroup. Registered as graph node `composite-teichmuller-cut-input`. LTE/order bridges, actual coset multiplicity, and CRT budget assembly remain unformalized.

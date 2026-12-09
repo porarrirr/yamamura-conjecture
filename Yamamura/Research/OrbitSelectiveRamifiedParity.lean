@@ -23,4 +23,18 @@ theorem even_fibre_weight (f multiplicity depth : ℕ)
   rw [Nat.mul_mod (f * multiplicity) depth 2]
   simp [hfm]
 
+
+/-- Exact hard-band certificates of the two ramified controls. -/
+theorem hard_control_bands :
+    6 * 2 ^ 47 ≤ 4 * 14703865 ^ 2 ∧ 4 * 14703865 ^ 2 < 7 * 2 ^ 47 ∧
+    6 * 11 ^ 13 ≤ 14703865 ^ 2 ∧ 14703865 ^ 2 < 7 * 11 ^ 13 ∧
+    6 * 2 ^ 68 ≤ 4 * 22186143045 ^ 2 ∧ 4 * 22186143045 ^ 2 < 7 * 2 ^ 68 ∧
+    8 * 11 ^ 19 ≤ 22186143045 ^ 2 ∧ 22186143045 ^ 2 < 9 * 11 ^ 19 := by
+  exact ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    2 + 2 + 1 = 5 := by
+  rfl
+
 end Yamamura.Research.OrbitSelectiveRamifiedParity

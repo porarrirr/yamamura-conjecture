@@ -18,4 +18,23 @@ theorem prod_pow_eq_one_of_each {ι G : Type*} [CommMonoid G]
       simp only [Finset.prod_pow]
     _ = 1 := Finset.prod_eq_one ha
 
+
+/-- Exact hard and residual degree dimensions. -/
+theorem control_hard_dimensions :
+    117 ^ 2 = 13689 ∧
+    3 * 2 ^ 12 ≤ 13689 ∧ 13689 < 7 * 2 ^ 11 ∧
+    85293 ^ 2 = 7274895849 ∧
+    3 * 2 ^ 31 ≤ 7274895849 ∧ 7274895849 < 7 * 2 ^ 30 := by
+  exact ⟨rfl, by decide, by decide, rfl, by decide, by decide⟩
+
+/-- Exact modular dimensions of the residual cut. -/
+theorem residual_cut_dimensions :
+    3 ^ 6 = 729 ∧ 7274895849 % 729 = 0 := by
+  exact ⟨rfl, rfl⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    2 + 1 + 1 = 4 := by
+  rfl
+
 end Yamamura.Research.DegreeAdaptiveLiftingKernelCuts

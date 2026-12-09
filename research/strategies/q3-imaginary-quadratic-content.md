@@ -302,3 +302,7 @@ it controls the common content across both labels and the
 inert contributions together. Composite degrees require new
 work because the omitted conductor factors would no longer
 all contain the same quadratic field.
+
+## Lean verification status
+
+`Yamamura.Research.ImaginaryQuadraticContent` compiles under Lean 4.36 and is kernel-checked: the exceptional conductor-3/9 dyadic layer collapse `(3+4z)(1−4z) = 3` in `ZMod 8`, doubled Gauss digits `4(2w−1) = 4`, the integral norm form `(2a+b)²+qb² = 4(a²+ab)+(q+1)b²` — the content-sign algebra, and square-one-mod-four. Registered as graph node `imaginary-quadratic-content-input`. Genus theory and cyclotomic bridges remain unformalized.

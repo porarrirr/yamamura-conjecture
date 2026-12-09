@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "large-prime-witness-rank-input": {
+      "title": "large prime witness rank input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.LargePrimeWitnessRank",
+      "declaration": "Yamamura.Research.LargePrimeWitnessRank.cutoff_pow_le_prod",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

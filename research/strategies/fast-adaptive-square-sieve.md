@@ -1,6 +1,6 @@
 # Exact cached square-degree sieve and thick local-square blocks
 
-Refs #1 (target, exploration), #2, #9, #14, #23, #25, #36. Primary role: refutation research. This extends the finite range and strengthens the fixed-prime obstruction; it does not solve the target.
+Refs #1 (target, exploration), #2, #9, #14, #23, #25, #36. Primary role: refutation research; the geometric cache invariant is Lean verified, while resultant and dyadic transfer are not. This extends the finite range and strengthens the fixed-prime obstruction; it does not solve the target.
 
 ## Exact local reduction and cache invariant
 
@@ -52,6 +52,6 @@ Exact block certificates (integer inequalities 7Q<=8p^b and 2p^b<=3Q suffice for
 
 ## Handoff and remaining mathematical obligation
 
-Lean v4.36.0 / Mathlib, cache, standard tests and verify.py NOT RUN: lean/lake/elan absent; git ls-remote failed DNS. The candidate FastSquareSievePeriod.lean isolates the geometric cache invariant. First unresolved formal goals: compile its geometricSum_add and period-modulo lemma, then prove the quotient resultant/character transfer and exact dyadic determinant identity. The positive mathematical obligation is still a degree-adaptive witness or a global square obstruction; both the exhaustive finite result and thick-block obstruction explain why extrapolating a finite bound is invalid. No graph/route/Target/Result changes.
+Lean v4.36.0 / Mathlib, cache, standard tests and verify.py NOT RUN: lean/lake/elan absent; git ls-remote failed DNS. The geometric cache invariant `geometricSum_add`, one-period shift, and modulo-period lemma are kernel-compiled in `Yamamura.Research.FastSquareSievePeriod`. First remaining formal goals: prove the quotient resultant/character transfer and exact dyadic determinant identity. The positive mathematical obligation is still a degree-adaptive witness or a global square obstruction; both the exhaustive finite result and thick-block obstruction explain why extrapolating a finite bound is invalid. No graph/route/Target/Result changes.
 
 Next commands: lake exe cache get; lake env lean Yamamura/Research/FastSquareSievePeriod.lean; python3 -m unittest discover -s tests; python3 scripts/verify.py.

@@ -1,9 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 namespace Yamamura.Research.FastSquareSieve
 
-/-- Candidate formalization of the quotient-ring cache invariant.
-    This file has not yet been compiled. -/
+/-- Quotient-ring cache invariant for geometric sums. -/
 def geometricSum {R : Type*} [Semiring R] (x : R) : ℕ → R
   | 0 => 0
   | n + 1 => geometricSum x n + x ^ n

@@ -8,6 +8,28 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "geometric-factorization": {
+      "title": "幾何多項式のFrobenius分解",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SeptadicFrobeniusResultant",
+      "declaration": "Yamamura.geomPoly_factorization",
+      "depends_on": [],
+      "linked": []
+    },
+    "finite-field-resultant-compression": {
+      "title": "有限体での幾何resultant圧縮",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SeptadicFrobeniusResultant",
+      "declaration": "Yamamura.geomPoly_resultant_frobenius",
+      "depends_on": [
+        "geometric-factorization"
+      ],
+      "linked": [
+        "geometric-factorization"
+      ]
     }
   }
 }

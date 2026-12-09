@@ -1,7 +1,7 @@
 # Septadic bands for odd square degrees
 
 Refs #1; builds on #2's Frobenius resultant reduction, complements the dyadic
-candidates #4–#9. Primary role: mathematical research. Candidate only.
+candidates #4–#9. Primary role: mathematical research. Candidate; the geometric-polynomial Frobenius resultant compression is Lean verified, but the septadic band theorem is not.
 Target and proof graph unchanged (exploration).
 
 ## Statement
@@ -37,6 +37,10 @@ Writing n=7^a*d, reduction of G_n equals
 (X-1)^(7^a-1) G_d^(7^a).
 Multiplicativity of resultants therefore gives
 R mod 7 = H_m(1)^((7^a-1)q) Res(G_d,H_m)^(7^a*q).
+The general finite-field Frobenius factorization and resultant compression
+underlying this reduction are kernel-checked in
+`Yamamura.Research.SeptadicFrobeniusResultant`; lifting the statement to the
+exact septadic hypotheses and evaluating the linear-factor bands remains unformalized.
 For m<=5, H_m(1)=(1,5,3,5,1) respectively, all nonzero;
 the first factor is 1, and Frobenius fixes the second. For m=6 it is
 zero if a>0; otherwise R mod 7=Res(G_d,H_m).
@@ -115,9 +119,9 @@ Python 3.13.5: python3 Yamamura/Research/septadic_square_bands.py
 This includes nonsquare and ramified controls. Finite period checks
 and all odd-square residue classes in m=2,3,5 were exercised.
 The m=4 and unramified m=6 character claims also have finite controls.
-Lean/lake/elan absent locally; standard repo harness not run.
-First unresolved formal goal: prove the Frobenius-resultant reduction
-over Z_(7) and F_7, then formalize the two linear-factor bands.
+The finite-field Frobenius-resultant reduction is now formalized generally.
+First remaining formal goal: instantiate it at the septadic reduction data
+and formalize the two linear-factor bands.
 The m=5 certificate should be checked via ordinary kernel-checked
 finite-field arithmetic, not native_decide or axioms.
 Next commands: python3 Yamamura/Research/septadic_square_bands.py;

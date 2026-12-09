@@ -57,3 +57,7 @@ Replay:
     lake env lean Yamamura/Research/RelativeCollisionEnergy.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.RelativeCollisionEnergy` now compiles under Lean 4.36 and is kernel-checked: polarization `a²+b²−2ab=(a−b)²` with nonnegativity, and its mod-2 collapse `(a−b)²=a+b` in `ZMod 2`. Registered as graph node `relative-collision-energy-input`. Finite depth expansion, prime stabilizer count, ideal norms, and the exact squareclass energy theorem remain unformalized.

@@ -100,3 +100,7 @@ First formal target: the within-cluster squareclass and the
 finite-field Vandermonde parity; first research gap: prove a
 useful sign restriction on the actual B/curvature data in a
 degree-dependent collision sector, or find a different witness.
+
+## Lean verification status
+
+`Yamamura.Research.MorseSquareclassDeflation` compiles under Lean 4.36 and is kernel-checked: division-free quadratic completion `4a·q(x) = (2ax+b)² + (4ac−b²)`, exact second-order remainder, critical-value collapse to the discriminant term — the Morse local model input — and even-degree factor sign parity. Registered as graph node `morse-squareclass-deflation-input`. The full `S²B` discriminant factorization, distinct-degree parity, and uniform rescue of paired columns remain unformalized.

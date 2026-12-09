@@ -59,3 +59,7 @@ Replay:
     lake env lean Yamamura/Research/RelativeParityMatching.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.RelativeParityMatching` now compiles under Lean 4.36 and is kernel-checked: product parity `(a·b)%2=1 ↔ both odd`, odd-pair min bound, and odd-fiber sum bound. Registered as graph node `relative-parity-matching-input`. The ideal-norm and Smith profile bridge, exact squarefree kernel identity `sf(J2)=gcd(sf(U),sf(V))`, and decomposition counting remain unformalized.

@@ -16,7 +16,11 @@
 
 ## 経路外の成果・候補
 
-記録なし。
+| 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
+| --- | --- | --- | --- |
+| 次数 n > 1 における交代群の包含（既知結果の形式化） (`alternating-containment`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | — |
+| すべての n > 1 について判別式が有理平方でない (`pointwise-discriminant-nonsquare`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | — |
+| 判別式の非平方性と交代群の包含から固定目標への帰着 (`discriminant-galois-bridge`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み・依存未解消 | `Yamamura.Research.DiscriminantGaloisBridge.conjecture_of_alternating_and_nonsquare` | `alternating-containment` (予定), `pointwise-discriminant-nonsquare` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

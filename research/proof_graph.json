@@ -8,6 +8,32 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "alternating-containment": {
+      "title": "次数 n > 1 における交代群の包含（既知結果の形式化）",
+      "issue": 1,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
+    "pointwise-discriminant-nonsquare": {
+      "title": "すべての n > 1 について判別式が有理平方でない",
+      "issue": 1,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
+    "discriminant-galois-bridge": {
+      "title": "判別式の非平方性と交代群の包含から固定目標への帰着",
+      "issue": 1,
+      "state": "formal",
+      "declaration": "Yamamura.Research.DiscriminantGaloisBridge.conjecture_of_alternating_and_nonsquare",
+      "module": "Yamamura.Research.DiscriminantGaloisBridge",
+      "depends_on": [
+        "alternating-containment",
+        "pointwise-discriminant-nonsquare"
+      ],
+      "linked": []
     }
   }
 }

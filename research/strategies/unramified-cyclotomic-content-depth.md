@@ -177,9 +177,9 @@ valuation and p-free unit comparisons (all valuation zero);
 three synthetic positive-depth tests with depths 1,2,3 in one
 fiber, actual norm valuations 5,10,15; four nontrivial exact
 resultant composition checks. Synthetic examples are explicitly
-not truncated-log evidence. Lean/lake unavailable; Lean,
-cache, repository tests and verify.py NOT RUN; draft candidate.
-First formal goal: prove the residue power-basis content identity
+not truncated-log evidence. Lean 4.36.0 now contains
+`Yamamura.Research.JointCyclotomicFiberCapacity`: kernel-reduced exact hard-quarter joint obstruction, order/prime comparisons, synthetic-depth rows, and replay dimensions. The residue power-basis content identity, unramified ideal-length and norm valuation identities, disjoint projected Frobenius orbits, incomplete-block multiplicity budget, and resultant-composition bridges remain unformalized. Local verification: PASS exact Python/SymPy checker; PASS 8 repository unit tests; `python3 scripts/verify.py --report .lake/imports.json` passed (4196 build jobs plus kernel replay and audit). Draft candidate.
+First remaining formal goal: prove the residue power-basis content identity
 in an unramified extension, then ideal length and norm valuation.
 For (3), formalize joint disjointness of projected Frobenius orbits
 and the #76 multiplicity budget. For (4) use the last coefficient row.

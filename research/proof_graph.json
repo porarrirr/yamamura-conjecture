@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "dual-band-quadratic-multiplication-norm": {
+      "title": "dual-band quadratic multiplication norm",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.QuadraticMultiplicationNorm",
+      "declaration": "Yamamura.Research.QuadraticMultiplicationNorm.det_quadraticMulMatrix",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

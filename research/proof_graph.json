@@ -8,6 +8,28 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "power-progression-reciprocal-sub": {
+      "title": "反転指数の差恒等式",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PowerProgressionWitness",
+      "declaration": "Yamamura.Research.reciprocal_sub_identity",
+      "depends_on": [],
+      "linked": []
+    },
+    "power-progression-reciprocal-complement": {
+      "title": "反転Euler補完符号",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PowerProgressionWitness",
+      "declaration": "Yamamura.Research.reciprocal_euler_complement",
+      "depends_on": [
+        "power-progression-reciprocal-sub"
+      ],
+      "linked": [
+        "power-progression-reciprocal-sub"
+      ]
     }
   }
 }

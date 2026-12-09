@@ -1,0 +1,202 @@
+# Signed imaginary-quadratic content for Q3 prime powers
+
+Refs #1 ([scope](https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7563414056)),
+#465, #472, #474, #475. Mathematical research, exploration.
+
+For \(n=q^{2h}\) with \(q\equiv3\bmod4\) prime, \(h\ge1\), in
+\((3/2)2^k\le n<(7/4)2^k\), there is an exact content reduction
+in the **imaginary** quadratic subfield. The actual content
+has to satisfy a new Jacobi sign if the discriminant is square.
+The proof covers \(q=3\) as well as every larger \(q\equiv3\bmod4\).
+
+## Actual quadratic norm and its primitive part
+
+Put \(M=2^{\lfloor\log_2n\rfloor}\),
+\(L=\operatorname{lcm}(1,\ldots,n)\),
+\(E=\mathbb Q(\sqrt{-q})\), and set
+\[
+T=\prod_{j=1}^{2h}
+ N_{\mathbb Q(\zeta_{q^j})/E}\big(\zeta_{q^j}^{-M} L F_n(\zeta_{q^j})\big).
+\]
+Each root-of-unity twist has odd order and is a square;
+in fact its absolute norm is 1. No rational scalar factor has
+been omitted. Since \(F_n'=(X^n-1)/(X-1)\), its critical-value
+resultant gives
+\(\mathrm{disc}(F_n)=n L^{1-n}N_{E/\mathbb Q}(T)\)
+for odd square \(n\), which has the same squareclass.
+Write \(\omega=(1+\sqrt{-q})/2,\ T=a+b\omega,\ g=\gcd(a,b)>0\).
+We use the **actual** integral coefficients; the content is
+the maximal positive rational integer dividing \(T\) in
+\(\mathcal O_E\). The norm of \(a+b\omega\) is
+\(a^2+ab+(q+1)b^2/4\).
+
+There is an equivalence
+\[
+ N_{E/\mathbb Q}(T)\in\mathbb Q^{\times2}
+ \quad\Longleftrightarrow\quad T/g=\epsilon U^2
+ \quad(\epsilon=\pm1,\ U\in\mathcal O_E).
+\]
+For a proof, \(T/g\) is primitive. No inert prime divides it
+because that prime ideal is the rational prime ideal; over a
+split prime, at most one of the two places divides it. Thus a
+square norm forces each valuation even at split and ramified
+places (residue degree one). Its ideal is a square. Gauss
+genus theory gives odd class number for negative prime
+discriminant \(-q\) (one prime-discriminant factor; see the
+genus-theory discussion in
+[Stevenhagen](https://doi.org/10.1017/S0305004121000335)).
+The square root ideal is principal, and the unit squareclasses
+are represented by \(\pm1\): the exceptional units at \(q=3\)
+form the group of sixth roots of unity, whose odd-order
+subgroup is squares. Conversely the norm of a sign is 1.
+
+## Modulo 8: an exact rational digit despite the imaginary push
+
+Observe \(M\ge 8\) in the stated prime-power Q3 setting.
+Write \(z=\zeta_{q^j}^{M/4}\), a primitive \(q^j\)-th root.
+After factoring out the odd scalar \(L/M\), the twisted
+harmonic value is, modulo 8,
+\[
+ 1+2f(z)+4u(z),\quad
+ f(z)=z^{-2}-z^2,\qquad u(z)=z^{-3}+z^{-1}+z .
+\]
+These are exactly the terms with exponents \(M/4,M/2,
+3M/4,M,5M/4,3M/2\); all other denominators contribute zero
+modulo 8 to \(M F_n\). The scalar \(L/M\) has total relative
+exponent \(\sum_{j=1}^{2h}\varphi(q^j)/2=(n-1)/2\), which is
+even, so its total contribution is 1 modulo 8.
+
+Let \(H_j\) be the subgroup of quadratic residues modulo \(q\)
+pulled back to \((\mathbb Z/q^j)^\times\). In the relative
+norm of \(1+2f+4u\), write \(S_f,S_u,S_{f^2}\) for the exact
+traces under \(H_j\). Then modulo 8 the norm is
+\[
+ 1+2S_f+4(S_u+B),\qquad
+ B=\sum_{i<l} f(z^{h_i})f(z^{h_l})
+   =(S_f^2-S_{f^2})/2 .
+\]
+The division by 2 here is an identity in characteristic zero,
+before taking any residues.
+
+For \(q>3\) and \(j\ge2\), the last order-\(q\) layer
+kills every exponent \(\pm1,\pm2,\pm3,\pm4\), so
+\(S_f=S_u=0,\ S_{f^2}=-2|H_j|\). Since \(|H_j|\) is odd,
+the norm contributes 5. For \(j=1\), write
+\(\delta_z=\sum_{v\bmod q}(\frac{v}{q})z^v\), so
+\(\delta_z^2=-q\) and
+\[
+ \sum_{v\in H_1}z^{ev}
+   =(-1+(\tfrac{e}{q})\delta_z)/2 \quad(q\nmid e).
+\]
+Here \(S_f=-(\frac{2}{q})\delta_z\), \(S_{f^2}=-q\), so \(B=0\).
+Also \(S_u=(-3-(\frac{3}{q})\delta_z)/2\). Consequently the
+first factor is
+\(-5-2((\frac2q)+(\frac3q))\delta_z\) modulo 8. There are
+\(2h-1\) higher factors equal to 5. Since
+\(\delta_z=\pm(2\omega-1)\), \(4\delta_z\equiv4\bmod8\).
+Therefore \(T\equiv3\bmod8\) if the two symbols agree
+(\(q\equiv19,23\bmod24\)), and \(T\equiv7\bmod8\) otherwise
+(\(q\equiv7,11\bmod24\)).
+
+For \(q=3\), the trace of \(z^e\) under \(H_j\) is zero unless
+\(3^{j-1}\mid e\), in which case it is \(3^{j-1}z^e\). For
+\(j\ge3\) the same norm argument contributes 5, now with an
+even number of such factors. At \(j=2\) exactly the exponent
+\(-3\) in \(u\) survives; putting
+\(\xi=\zeta_3^{M/4}\), the factor is \(5+4\xi^{-1}\).
+At \(j=1\), \(u(\xi)=0\) and
+\(1+2f(\xi)=3+4\xi\), since
+\(\xi^{-1}=-1-\xi\). Multiplying the two gives
+\((3+4\xi)(1-4\xi)\equiv3\bmod8\).
+Thus also for \(q=3\), \(T\equiv3\bmod8\).
+In every case \(T\equiv3\bmod4\) in \(\mathcal O_E\).
+
+## Sign at the unique prime over q
+
+All \(L F_n(\zeta_{q^j})\) are \(q\)-units with residue
+\(L/n\bmod q\) at their unique prime over \(q\): only the
+last denominator \(n=q^{2h}\) attains the maximal
+\(q\)-valuation; each twist has residue 1. Each relative
+conjugate shares this residue, so
+\(T\bmod\mathfrak q=(L/n)^{(n-1)/2}\) is a nonzero **square**
+in \(\mathbb F_q\). Hence \(q\nmid g\). Also \(2\nmid g\).
+
+Suppose the discriminant is square, so \(T=\epsilon g U^2\).
+At \(\mathfrak q\), the square unit condition and \(q\equiv3\bmod4\)
+give \(\epsilon=(\frac gq)\). At 2, reduction gives \(U^2=1\)
+in \(\mathcal O_E/2\), which is reduced since the field
+discriminant is odd. Thus \(U\equiv1\bmod2\), \(U^2\equiv1\bmod4\),
+and \(\epsilon g\equiv3\bmod4\). Quadratic reciprocity now gives
+\[
+ \boxed{\qquad
+ \left(\frac qg\right)
+  =\left(\frac gq\right)\left(\frac{-1}{g}\right)
+  =\epsilon\left(\frac{-1}{g}\right)=-1 .
+ \qquad}
+\]
+This is a Jacobi symbol for positive odd \(g\) prime to \(q\), set
+to 1 when \(g=1\). In particular **primitive actual content
+\(g=1\) proves nonsquareness for the entire \(q\equiv3\bmod4\)
+prime-power Q3 regime**, as does any \(g\) with symbol \(+1\).
+For \(q\equiv23\bmod24\), 2 splits, an odd square is 1 modulo 8
+in each factor, and \(T\equiv3\bmod8\); hence independently
+\((\frac2g)=-1\). For \(q\equiv7\bmod24\) the same argument
+gives \((\frac2g)=+1\).
+
+Equivalently a square hypothesis demands some \(p\mid g\) to
+odd exponent with \((\frac qp)=-1\). If \(p\equiv3\bmod4\),
+it splits in \(E\), and the two actual place valuations have
+odd minimum and equal parity, so **both are odd**. If
+\(p\equiv1\bmod4\), it is inert in \(E\), with odd valuation
+at its unique place and even rational norm valuation. These
+are two different possible sources of content. Neither type
+can be dismissed without arithmetic of the actual harmonic
+values; in particular an inert source cannot be treated as
+an odd rational valuation.
+
+## Exact replay and first remaining obligation
+
+The included python-flint 0.9.0 / SymPy 1.14.0 replay recomputes
+the digits from the original coefficients for \(n=3^8\) and
+\(q^2,\ q=7,59,79,83,163,167\), via exact modular
+cyclotomic orbit products. It independently compares the
+actual \(n=49\) relative norm to the integer resultant:
+\(g=1\), coefficient bit sizes 1711/1712 and norm bit size 3425.
+This is a check of the mechanism, not a newly resolved degree.
+For a signed support check the script also exhausts all
+\(p\le n/2\) with \((q/p)=-1\) in ten Q3 examples, including
+\(n=3^8\) and \(q=167,239\) (the split-2 negative-\((2/g)\)
+regime). For \(n/2<p\le n,\ p\ne q\), the first band is a
+monomial and cannot contribute. In the lower band the first
+reduction uses \(\sum_{j=1}^{\lfloor n/p^\alpha\rfloor}Y^{j-1}/j\)
+at \(Y=X^{p^\alpha}\), \(\alpha=\lfloor\log_p n\rfloor\),
+and a gcd with \(Y^n-1\). Nonidentity factors lift uniquely
+to \(n\)-th roots in their unramified algebras, allowing exact
+valuation and quadratic-label recovery. A degree-\(f\)
+factor contributes with relative residue degree \(f/2\)
+in the inert case, \(f\) in the split case. For the split
+case the common content is the minimum over both labels.
+The four nonempty marked rows \(p=487,827,167,479\) each
+have just one split label of depth one and hence give a
+rational odd valuation, not a content contribution. No
+marked below-degree prime contributes odd content in
+these ten examples. Any marked prime that the hypothetical
+square condition requires in these examples must therefore
+be above degree. This does not bound or locate those primes
+uniformly.
+
+The script accepts an optional prime \(q\) to run the more
+expensive exact integral \(q^2\) computation.
+
+Commands: `python3 Yamamura/Research/check_imaginary_quadratic_content.py`,
+`python3 scripts/verify.py`. Lean checks the norm-form
+identity and modular algebra, not genus theory, relative
+cyclotomic norms or the Jacobi-symbol conclusion.
+
+The first remaining obligation is to show that the **actual**
+content has Jacobi sign \(+1\), or to rule out \(T/g=\pm U^2\)
+even for contents of sign \(-1\). This requirement is global:
+it controls the common content across both labels and the
+inert contributions together. Composite degrees require new
+work because the omitted conductor factors would no longer
+all contain the same quadratic field.

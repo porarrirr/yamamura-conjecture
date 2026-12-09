@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "faithful-dyadic-modes-input": {
+      "title": "faithful dyadic modes input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FaithfulDyadicModes",
+      "declaration": "Yamamura.FaithfulDyadicModes.moment_vanishes",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

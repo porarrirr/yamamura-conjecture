@@ -311,3 +311,7 @@ extraction; the Hilbert identity and its actual cyclotomic
 application are written proofs. A complete proof still needs
 a uniform exclusion of the marked paired columns inside the
 exact Smith support, or an independent odd rational witness.
+
+## Lean verification status
+
+`Yamamura.Research.FaithfulDyadicModes` compiles under Lean 4.36 and is kernel-checked: character moment correlation, fixed-column moment vanishing under a nontrivial decomposition element, surviving-column extraction, and exact degree-seven/nine/eleven signal certificates — the Fourier-mode elimination core of the signed Hilbert reciprocity identity. Registered as graph node `faithful-dyadic-modes-input`. Class-field input and Kummer residue functionals remain unformalized.

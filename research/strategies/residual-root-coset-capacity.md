@@ -60,3 +60,7 @@ Replay:
     python3 scripts/verify.py
 
 First formal goal: compile elementary candidate; then polynomial finite differences, multiplicity, residual factor and the arithmetic bridge. First mathematical gap: force failure of **all** even cancellation possibilities or prove a nonzero odd row/negative unit for every hard degree. The refined saturated-case restriction does not provide that existence or exclude a previously unresolved degree. In particular #396's exact local formula and #397/#402's compressed global squareclass do not resolve this gap.
+
+## Lean verification status
+
+`Yamamura.Research.ResidualRootCosetCapacity` now compiles under Lean 4.36 and is kernel-checked: saturated/strict coset capacity `b ≤ t` / `b ≤ t−1` under the `(J+1)` measure, and the residual linear-factor constant-term power identity `a^M = (−c⁻¹)^M` in a field. Registered as graph node `residual-root-coset-input`. Polynomial multiplicity, residual root bridges, and resultant nonvanishing remain unformalized.

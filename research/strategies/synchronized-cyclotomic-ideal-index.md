@@ -69,3 +69,7 @@ Replay:
 ## Concurrent review after opening (through #363)
 
 PRs #356, #358–#361 and #363 independently derive the same synchronized ideal construction (some give additional trace identities). #362 derives a stronger exact common-support content extraction. Credit these overlapping results; this PR is an independent reproduction, not a claim of mathematical novelty relative to them. The distinct verification delta over #363 is the modular HNF implementation passing exact q=5 and q=7 lattice calculations in addition to q=3, plus the q=29,p=10093 synchronized exclusion. Under the lift filter, since norm valuations are positive multiples of the odd B_p, assertion 2 actually gives v_p(I)>=B_p² for p|D; credit #359 for explicitly noting this improvement. No universal residual-mass bound or elimination of D=1 follows. Integration should prefer the strongest compatible theorem rather than merging duplicate modules.
+
+## Lean verification status
+
+`Yamamura.Research.SynchronizedNormIndex` now compiles under Lean 4.36 and is kernel-checked: the four-min valuation inequality and the synchronized pair bound transporting componentwise min bounds to the joint minimum. Registered as graph node `synchronized-norm-input`. Ideal norm valuation, orbit enumeration, and the all-depth weighted bound `v_p(I) ≥ min(g v_p(U), f v_p(V))` remain unformalized.

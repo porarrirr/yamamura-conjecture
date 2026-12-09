@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "synchronized-norm-input": {
+      "title": "synchronized norm index input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SynchronizedNormIndex",
+      "declaration": "Yamamura.Research.SynchronizedNormIndex.synchronized_pair_bound",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

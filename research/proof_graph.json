@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "alternating-smith-global-input": {
+      "title": "alternating Smith global compression input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AlternatingSmithGlobal",
+      "declaration": "Yamamura.Research.AlternatingSmithGlobal.n25_fourth_power_compression",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

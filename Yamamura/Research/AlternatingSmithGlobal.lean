@@ -2,6 +2,8 @@ module
 
 namespace Yamamura.Research.AlternatingSmithGlobal
 
+public section
+
 /-- Actual compressed controls for `n = 9`. -/
 def energyN9 : Nat := 545477892155962965656209531
 def alternatingN9 : Nat := 545477892155962965656209531
@@ -79,5 +81,7 @@ theorem n25_large_valuation_one_endgame :
 theorem n25_total_valuation_one_endgame :
     totalProductN25 % 751 = 0 ∧ totalQuotient751 % 751 ≠ 0 := by
   exact valuation_one_endgame n25_total_751_factorization (by decide)
+
+end
 
 end Yamamura.Research.AlternatingSmithGlobal

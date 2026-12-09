@@ -62,3 +62,7 @@ Replay:
     python3 scripts/verify.py
 
 The fourth-power compression is strictly stronger than the previous integer size bound. It does not close the universal witness existence obligation, exclude any previously unresolved degree, or solve the conjecture.
+
+## Lean verification status
+
+`Yamamura.Research.AlternatingSmithGlobal` now compiles under Lean 4.36 and is kernel-checked: exact fourth-power compression certificates `E = O·k⁴` at n = 9, 15 and hard n = 25 (`31⁴`), and exact one-time divisibility certificates at the witness prime 751 for the large and total products. Registered as graph node `alternating-smith-global-input`. The invariant-factor alternating interval identity, gcd/lcm sorting, finite-module bridge, and uniform nonsquareness remain unformalized.

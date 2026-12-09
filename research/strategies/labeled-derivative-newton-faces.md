@@ -180,3 +180,7 @@ then the Newton-disk and isolated complementary vertex comparisons.
 The mathematical gap is **pointwise**: force a candidate prime for each
 residual third-quarter odd square whose recovered valuation or unit sign
 is nontrivial. These results do not prove existence or add degree coverage.
+
+## Lean verification status
+
+`Yamamura.Research.LabeledDerivativeFaces` compiles under Lean 4.36 and is kernel-checked: specialized face first-coefficient extraction, center polynomial derivative at a label as the erase-product, and label recovery `b_i = −c·(deriv h)(z_i)²/D` — the labeled Newton-face recovery core, with moment invertibility. Registered as graph node `labeled-derivative-faces-input`. Local-field and Newton-face bridges remain unformalized.

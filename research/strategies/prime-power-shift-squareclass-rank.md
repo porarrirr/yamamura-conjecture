@@ -1,6 +1,6 @@
 # Independent second-band characters from all odd prime-power shifts
 
-Refs #1 (target/exploration), #2, #63, #72. Primary role: mathematical research. Candidate prose proof, not Lean-verified. No change to Target, graph, or active route. Unlike #63 (distinct prime shifts), the shifts here can be nested powers of one fixed prime.
+Refs #1 (target/exploration), #2, #63, #72. Primary role: mathematical research; finite-field cyclotomic factor degree/order is Lean verified, while private-prime and rank arguments are not. Candidate prose proof, not Lean-verified. No change to Target, graph, or active route. Unlike #63 (distinct prime shifts), the shifts here can be nested powers of one fixed prime.
 
 ## 1. Exact primitive odd valuations in the cyclotomic layers
 

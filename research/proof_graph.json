@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "primitive-pencil-collision-discriminant-input": {
+      "title": "primitive pencil collision discriminant input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimitivePencilCollisionDiscriminant",
+      "declaration": "Yamamura.Research.PrimitivePencilCollisionDiscriminant.primitive_pair_wedge",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

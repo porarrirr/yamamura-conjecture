@@ -262,3 +262,7 @@ This gives one global primitive collision budget and a
 cut criterion without imaginary-field labels. It does not
 bound the odd square part of the actual collision discriminant,
 force a cut with the needed odd support.
+
+## Lean verification status
+
+`Yamamura.Research.PrimitivePencilCollisionDiscriminant` compiles under Lean 4.36 and is kernel-checked: primitive pair wedge `((x−1)(y+1))²−((y−1)(x+1))² = 4(x−y)(xy−1)` — the cross trace-ratio discriminant input, same-target wedge, valuation budget, and quadratic eliminant annihilation for the mod-32 certificate. Registered as graph node `primitive-pencil-collision-discriminant-input`. Field proofs, exact dyadic discriminant exponents, and squareclass exclusion remain unformalized.

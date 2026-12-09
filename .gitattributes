@@ -1,0 +1,2 @@
+# Keep externally vendored proof sources out of review diff-size limits.
+vendor/grh/** linguist-generated

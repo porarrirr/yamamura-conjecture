@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "multiband-extension-period-input": {
+      "title": "extension-field period and seed character input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ExtensionPeriodInput",
+      "declaration": "Yamamura.Research.ExtensionPeriodInput.pow_eq_one_of_dvd",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

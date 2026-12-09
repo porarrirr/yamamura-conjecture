@@ -68,7 +68,7 @@ def exact_ideals(q):
             a=mul(a,xpoly)
         return Matrix(cols).T
     def ideal_norm(a,b):
-        H=hermite_normal_form(mat(a).row_join(mat(b)))
+        H=hermite_normal_form(mat(a).row_join(mat(b)), D=norm(a))
         N=abs(int(H.det())); r=isqrt(N); assert r*r==N
         return r
     c,d=ev(1),ev(-1); result=[]
@@ -89,5 +89,5 @@ if __name__=='__main__':
         assert r[1:]==(0,0,0)
         if row[0]==11: assert r[0]==[3]
         if row[0]==29: assert not r[0]
-    for q in (3,):
+    for q in (3,5):
         print('exact real ideal norms',q,exact_ideals(q))

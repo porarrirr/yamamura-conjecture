@@ -124,3 +124,7 @@ and the two depths by direct iteration through the actual degree
 13225. The ordinary proof above is not claimed fully formalized.
 The remaining target is an all-degree odd witness or another global
 obstruction, including prime squares that this fixed prime cannot see.
+
+## Lean verification status
+
+`Yamamura.Research.ElevenTwoTraceBand` compiles under Lean 4.36 and is kernel-checked: the complete 121-row depth-three valuation table (`profile_checked`), the characteristic-11 marked order-5 root classification including the no-odd-torsion converse for the sixth-degree residual factor, and the binary band arithmetic at n = 115². Registered as graph node `eleven-two-trace-band-input`. General normalization and infinite-family arguments remain paper proofs.

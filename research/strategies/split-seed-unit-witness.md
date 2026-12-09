@@ -127,3 +127,7 @@ distinct, the unique exceptional row (index 56), and the normalized
 unit and Euler exponent. The full verifier passed 4,200 jobs and
 kernel replay of that source. This certifies the finite input, not
 the uniform analytic argument in the displayed p-adic formula.
+
+## Lean geometric layer input
+
+`Yamamura.Research.GeometricLayerVanishInput` kernel-checks the algebraic core of the denominator-layer vanishing behind the paper-level unit theorem: `(p·t)·(p·t) = 0` in `ZMod p²` and first-order linearization `(1 + p·t)^j = 1 + j·(p·t)`, so the first lower layer is linear in the exponent on nonidentity fibers. The geometric-sum collapse assembly, normalized-unit constancy across the full ramified fiber, and the uniform valuation formula remain unformalized.

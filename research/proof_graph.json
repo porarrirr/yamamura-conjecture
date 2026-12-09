@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "geometric-layer-vanish-input": {
+      "title": "geometric layer vanishing input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.GeometricLayerVanishInput",
+      "declaration": "Yamamura.Research.GeometricLayerVanishInput.one_add_pow_linearize",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

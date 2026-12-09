@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "aligned-ideal-pair-input": {
+      "title": "aligned ideal pair valuation input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimeSquareAlignedCollisionIdeals",
+      "declaration": "Yamamura.PrimeSquareAlignedCollisionIdeals.pair_min_bound",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

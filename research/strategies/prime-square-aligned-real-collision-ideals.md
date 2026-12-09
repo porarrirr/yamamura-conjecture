@@ -68,3 +68,7 @@ Replay:
     lake env lean Yamamura/Research/PrimeSquareAlignedCollisionIdeals.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.PrimeSquareAlignedCollisionIdeals` now compiles under Lean 4.36 and is kernel-checked: the elementary pair valuation inequality controlling the aligned ideal valuation sum, plus hard prime-square dimensions. Registered as graph node `aligned-ideal-pair-input`. Conjugation invariance, ideal norm divisibility, the unramified orbit sum, and the weighted bound `v_p(M) ≥ min(f⁺ v_p(U), f⁺ v_p(V))` remain unformalized.

@@ -16,7 +16,11 @@
 
 ## 経路外の成果・候補
 
-記録なし。
+| 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
+| --- | --- | --- | --- |
+| second-band定数のmod8=3 (`secondband-rational-constant-mod8`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.SecondBandRationalSlope.constant_mod8` | — |
+| 整数平方はmod8で3でない (`secondband-rational-square-mod8`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.SecondBandRationalSlope.integer_square_mod8_ne_three` | — |
+| second-band定数の整数非平方性 (`secondband-rational-constant-nonsquare`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.SecondBandRationalSlope.constant_not_integer_square` | `secondband-rational-constant-mod8` (参照確認済み), `secondband-rational-square-mod8` (参照確認済み) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

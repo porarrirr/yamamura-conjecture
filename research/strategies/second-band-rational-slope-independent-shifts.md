@@ -1,7 +1,7 @@
 # Infinitely many independent second-band shifted-square characters
 
 Refs #1, #2, #27, #52, #55, #58. Graph node target, exploration.
-Primary role: mathematical research. Candidate proof, not Lean-checked.
+Primary role: mathematical research; mod-8 nonsquare arithmetic is Lean verified, while gcd/resultant/density arguments are not. Candidate proof, not Lean-checked.
 No change to Target, graph or active route.
 
 ## 1. Exact local transfer
@@ -140,8 +140,7 @@ node Yamamura/Research/second_band_rational_slope.js
 
 Lean/lake/elan unavailable in the container; git ls-remote failed with
 "Could not resolve host: github.com". Lean, cache, standard unit tests and
-verify.py NOT RUN. This is a prose candidate and reproducible arithmetic
-module, not a verified Lean declaration. First formal goal: prove
+verify.py NOT RUN. The mod-8 residue obstruction and integer nonsquareness of `(2^m+1)/3` are kernel-compiled in `Yamamura.Research.SecondBandRationalSlope`. First remaining formal goal: prove
 gcd(2^(d^2)+1,2^(l^2)+1)=3 for distinct odd primes via Bezout
 in ZMod g (or the standard odd-exponent gcd formula), then derive
 squareclass independence and connect the band resultant lemma to

@@ -1,8 +1,11 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Candidate elementary arithmetic lemmas supporting the second-band
-rational-slope argument. This file has not been compiled in the authoring
-environment; it does not assert the local resultant or density theorem. -/
+rational-slope argument. Kernel-checked elementary arithmetic; it does not assert the local resultant or density theorem. -/
 
 namespace Yamamura.Research.SecondBandRationalSlope
 

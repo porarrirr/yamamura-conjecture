@@ -2,7 +2,7 @@
 
 Refs #1 (target node, exploration), #13 (unresolved ramified sixth band),
 #12/#20 (harmonic/Taylor technique). Primary role: mathematical research.
-Candidate, not Lean-checked. No route selection or target changes.
+Candidate; finite-field full-period inverse cancellation is Lean verified, while the harmonic tree/Taylor classification is not. No route selection or target changes.
 
 ## Theorem
 
@@ -85,7 +85,7 @@ For k>=1, 0<=r<7, write
     h_(7k+r) = h_k/7 + U(7k+r),
     U(j) = sum_{i<=j, 7 not dividing i} 1/i.
 
-U(j) is 7-integral. If v_7(h_k)<=0, then every child has
+U(j) is 7-integral. The full-period inverse cancellation input over odd-prime finite fields is kernel-checked in `Yamamura.Research.HarmonicFiniteField`; the block decomposition using it remains unformalized. If v_7(h_k)<=0, then every child has
 valuation v_7(h_k)-1<0. Therefore to enumerate all positive
 valuation indices it suffices to start at 1..6 and recursively
 expand only the positive nodes. The following exact residues

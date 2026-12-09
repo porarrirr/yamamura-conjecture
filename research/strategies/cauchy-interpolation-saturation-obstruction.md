@@ -100,3 +100,7 @@ Replay:
     lake exe cache get
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.CauchySaturation` now compiles under Lean 4.36 and is kernel-checked: the exact four-resultant Bézout certificate `∑ bezout·resultant = 2^378·3^80` (kernel-reduced integer arithmetic) and the prime incompatibility `p prime, p > 3 ⇒ p ∤ 2^378·3^80` — the fixed integer certificate of the saturation obstruction. Registered as graph node `cauchy-saturation-input`. Reciprocal-complement interpolation and the actual Smith bridge remain unformalized.

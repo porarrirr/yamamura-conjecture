@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "cauchy-saturation-input": {
+      "title": "cauchy saturation obstruction input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CauchySaturation",
+      "declaration": "Yamamura.Research.CauchySaturation.prime_not_dvd_resultant_gcd",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

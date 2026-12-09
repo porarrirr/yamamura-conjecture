@@ -202,3 +202,7 @@ lake exe cache get
 lake build Yamamura.Research.BandTwoInflationAndObstructions
 python3 scripts/verify.py
 ```
+
+## Lean verification and proof graph integration
+
+`Yamamura.Research.BandTwoInflationAndObstructions` compiled and kernel-replayed clean under Lean v4.36.0: `two_pow_prime_pow_even_zmod` (Fermat iteration `2^(p^(2k)) = 2` in `ZMod p`), `bandTwo_witness_inflation` (Band-2 witness persistence across prime-power towers), `odd_sq_mod_eight`, `bandTwo_never_witness_5/17` (zero-witness primes), and `prime_le_sq_not_dvd_sq_sub_one` (the `q² ∤ p²−1` input to six-band collision immunity). Registered as graph node `band-two-inflation-obstructions-input`. The full six-band order bound `ord_q(p) + ord_{q²}(p) ≥ 6`, universal non-Wieferich parity of `C_n`, Mahler-measure/Cauchy–Schwarz obstruction analysis, and large-sieve floor remain unformalized.

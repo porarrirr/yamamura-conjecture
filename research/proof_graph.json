@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "band-two-inflation-obstructions-input": {
+      "title": "Band-2 prime-power inflation and collision order obstruction input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.BandTwoInflationAndObstructions",
+      "declaration": "Yamamura.Research.BandTwoInflationAndObstructions.bandTwo_witness_inflation",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

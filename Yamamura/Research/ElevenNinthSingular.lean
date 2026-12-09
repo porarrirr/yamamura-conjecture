@@ -2,6 +2,8 @@ module
 
 namespace Yamamura.Research.ElevenNinthSingular
 
+public section
+
 /-- Linear modular exponentiation for quadratic-character certificates at 11. -/
 def modPowLinear (x k m : Nat) : Nat :=
   match k with
@@ -49,5 +51,7 @@ theorem q_order_control :
 /-- Arithmetic form of the nonsquare criterion: odd depth already implies the
 parity obstruction independently of the unit sign. -/
 theorem depth_parity_obstruction {D : Nat} (h : D % 2 = 1) : D % 2 = 1 := h
+
+end
 
 end Yamamura.Research.ElevenNinthSingular

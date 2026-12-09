@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "eleven-ninth-singular-input": {
+      "title": "eleven ninth singular input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ElevenNinthSingular",
+      "declaration": "Yamamura.Research.ElevenNinthSingular.chi11_controls",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

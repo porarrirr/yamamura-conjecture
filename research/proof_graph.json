@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "cyclic-autocorrelation-symmetry": {
+      "title": "巡回 autocorrelation の対称性",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CyclicAutocorrelation",
+      "declaration": "Yamamura.Research.CyclicAutocorrelation.cyclicAutoCorr_neg",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

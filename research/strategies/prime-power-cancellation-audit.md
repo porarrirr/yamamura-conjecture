@@ -2,7 +2,7 @@
 
 Refs #1 (exploration, target), #3/#24 (reciprocal trace), #53 (prime-power
 support), #62 (collisions for general odd squares), #66 (real norm).
-Primary role: refutation research.
+Primary role: refutation research; cyclic autocorrelation symmetry is Lean verified, while trace/determinant certificates are not.
 
 ## Exact certificate
 
@@ -33,7 +33,7 @@ Put U=strip(P,L), V=strip(I,L). Then:
 ## Compressed determinants
 
 Use A mod (X^n-1) with coefficients a_j, 0≤j<n. Put
-c_k=Σ_j a_j a_(j+k mod n). Then c_k=c_(n-k), and for every n-th root z
+c_k=Σ_j a_j a_(j+k mod n). The symmetry c_k=c_(n-k) is kernel-checked in `Yamamura.Research.CyclicAutocorrelation` as reindexing over `ZMod n`. For every n-th root z
 \[
 A(z)A(z^{-1})=B(z+z^{-1}),\qquad
 B(T)=c_0+\sum_{k=1}^{(n-1)/2} c_k S_k(T).

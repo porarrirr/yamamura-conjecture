@@ -78,3 +78,7 @@ lake env lean Yamamura/Research/RamifiedOddOrbitStrata.lean
 python3 -m unittest discover -s tests
 python3 scripts/verify.py
 ```
+
+## Lean verification status
+
+`Yamamura.Research.RamifiedOddOrbitStrata` now compiles under Lean 4.36 and is kernel-checked: layer telescoping `layers f k = f·k`, even-degree/even-shell valuation parity vanishing, and the exact band-six/eight hard-square certificates with odd valuation parities. Registered as graph node `ramified-odd-orbit-strata-input`. The Hensel component, wild-shell norm parity bridge, and finite parity test strata remain unformalized.

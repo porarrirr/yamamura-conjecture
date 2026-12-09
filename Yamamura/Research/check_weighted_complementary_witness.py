@@ -31,7 +31,7 @@ def minimum(a,b,cap):
     ps=list(S.primerange(3,b+1)); M=prod(S.primerange(2,b+1)); target=sig(a,ps)
     return next(i for i in range(1,cap+1,2) if gcd(i,M)==1 and sig(i,ps)==target)
 
-def parity(x): return x.bit_count()%2
+def parity(x): return bin(x).count("1")%2
 
 def test_profiles():
     rng=Random(19373); primes=[3,5,7,11,13,17,19]

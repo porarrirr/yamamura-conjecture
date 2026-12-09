@@ -19,4 +19,15 @@ theorem full_layer_even (e f k : ℕ) (he : e = 2 * k) :
   refine ⟨k * f, ?_⟩
   rw [he, Nat.mul_assoc]
 
+
+/-- Exact hard dimensions of the ramified n=441 control. -/
+theorem hard_control_dimensions :
+    21 ^ 2 = 441 ∧ 3 * 2 ^ 7 ≤ 441 ∧ 441 < 7 * 2 ^ 6 := by
+  exact ⟨rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    7 + 2 + 1 = 10 := by
+  rfl
+
 end Yamamura.Research.RamifiedSmithLayerCollision

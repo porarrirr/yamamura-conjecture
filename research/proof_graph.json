@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "ultrametric-center-input": {
+      "title": "nearest-center ultrametric input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.UltrametricCenterInput",
+      "declaration": "Yamamura.Research.UltrametricCenterInput.not_dvd_sub_of_left_dvd",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

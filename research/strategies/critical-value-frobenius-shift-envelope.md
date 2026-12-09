@@ -58,3 +58,7 @@ Standalone standard-library Python 3.13.5 exact run: two full stationary residue
 First formal goal: ultrametric nearest-center equality, followed by Frobenius-fixed residue descent in a finite unramified extension, finite maximum attainment and CRT. First remaining mathematical goal: prove an upper bound on the *actual* above-degree squarefree common support using the center formula at c=1, strong enough to contradict #301/#328's conditional lower bound, or force a nonsquare actual norm without assuming D>1. The formula does not itself give either estimate. #310/#312 spectral obstruction remains; #329/#330 are tower results and #331 excludes a growing small-prime witness cutoff. No general solution claimed.
 
 Replay: python3 Yamamura/Research/check_critical_value_shift_envelope.py; lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py.
+
+## Lean ultrametric center input
+
+`Yamamura.Research.UltrametricCenterInput` kernel-checks the first formal goal inputs: finite-depth nearest-center ultrametric transitivity and both strictness directions (depth failure propagates to the endpoint leg), the `ZMod p` Frobenius-fixed base layer, and characteristic-`p` Frobenius difference exactness. Registered as graph node `ultrametric-center-input`. The full shift-envelope valuation formula, Frobenius truncation depth, and CRT attainment assembly remain unformalized.

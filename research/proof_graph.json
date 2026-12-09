@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "even-orbit-valuation-parity": {
+      "title": "偶数residue-degree orbit valuation parity",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.EvenOrbitParity",
+      "declaration": "Yamamura.Research.EvenOrbitParity.weighted_orbit_valuation_parity",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

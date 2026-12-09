@@ -1,6 +1,6 @@
 # Even residue-degree ramified singularities: exact parity without a depth bound
 
-Refs #1 (target, exploration), #40, #42, #45, #80, #105 and #109. Primary role: mathematical research. Candidate, not Lean-verified. No target, graph, or route changes.
+Refs #1 (target, exploration), #40, #42, #45, #80, #105 and #109. Primary role: mathematical research; the even-residue-degree valuation parity arithmetic is Lean verified, while wild-fiber norms are not. Candidate, not Lean-verified. No target, graph, or route changes.
 
 ## Claim
 

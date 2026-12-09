@@ -85,3 +85,35 @@ First unresolved formal goals: compile the elementary core; then prove coefficie
     lake env lean Yamamura/Research/OddOrbitGcdFiltration.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## 8. Concurrent work through #390: exact wild parity by a second GCD filtration
+
+After the independent initial construction, review of the concurrently opened PRs through #390 revealed substantial overlap. Credit #378 for adaptive factorization-free tame strata, #374/#380 for conductor-wise shallow parity, #387 for small Teichmüller matrices, complement deflation and a stronger ramified cutoff, #384 for fractional-depth estimates, and #388 for the all-depth wild normalized-unit theorem and Eisenstein weighted minimum. The initial Sections 1–6 are an independent replay/alternative formulation, not a separate priority claim. The following composition gives a factorization-free **all-depth wild** minimum filter, without requiring individual tame irreducible factors.
+
+For p|n let g=gcd(X^r-1,K), including identity if singular. Every nonsingular tame root has B(z xi) a unit for every wild root xi, as their reductions coincide. For each wild order p^l (1<=l<=a), put E=phi(p^l), J(T)=Phi_(p^l)(1+T). It is monic Eisenstein of degree E. For a tame root z define c_i(z) by the remainder
+
+    B(z(1+T)) mod J(T) = sum_(0<=i<E) c_i(z) T^i.
+
+By #388, w(z)=min_i(E*v_p(c_i(z))+i) is the valuation of the wild norm over the unramified field; the minimum is unique since the weights have distinct residues modulo E. In particular it is an integer. It is not in general even.
+
+Compute all w(z) simultaneously by the following double filtration, starting with the squarefree g. At stage v>=0, let g_v contain exactly the roots for which all E coefficients are divisible by p^v. In the finite etale quotient modulo p^(v+1) of any monic lift of g_v, Newton-lift the class X to its unique rth root t. Reduce the actual polynomial B(t(1+T)) modulo J(T) at this precision, divide each coefficient by p^v and reduce mod p, obtaining W_(v,i)(X). Division is well defined since all component coefficients vanish modulo p^v on the surviving etale quotient.
+
+Put g_(v,0)=g_v and sequentially
+
+    g_(v,i+1)=gcd(g_(v,i), W_(v,i)), i=0,...,E-1
+    g_(v+1)=g_(v,E).
+
+A root removed at step (v,i) has c_i of valuation exactly v, all earlier coefficients of valuation >=v+1, and all later coefficients of valuation >=v. Its unique minimum weight is therefore E v+i. Every remaining root has all coefficients of valuation >=v+1. Induction proves the filtration. As B(z xi) is nonzero, a nonzero remainder coefficient exists for each root and every root eventually exits. Consequently the exact full wild valuation of layer l is
+
+    V_l = sum_(v>=0) sum_(0<=i<E) (E v+i) * (deg g_(v,i)-deg g_(v,i+1)).
+
+This already counts each Frobenius conjugate, so no explicit degree weights or factorization are needed. Since E is even, for parity only odd indices i contribute. Even-degree tame factors may be removed in advance by Section 4's odd filter (with identity retained if singular). Restriction to primitive tame order d is obtained by replacing each degree difference by the difference of gcd degrees with Phi_d mod p, including d=1 for the identity wild fibre. The maximum tame quotient degree is deg g<=m; the wild polynomial quotient degree E can be large, so no polynomial-in-log(n) running-time claim is made. Sparse coefficient evaluation remains valid at each precision, with the same proof as Section 2 in the two-variable quotient.
+
+The normalized wild unit is 1 modulo p: over the unramified tame field the uniformizer xi-1 has norm p; the remaining unit reduces under the totally ramified norm to its E-th power, and the further residue-field norm to F_p makes that power 1 because p-1 divides E. This is #388, including identity and arbitrarily deep wild roots. The tame filtration of Sections 2–3 can therefore run to completion even if a>0, **without** a shallow condition, to determine the normalized rational unit of the whole critical product. Its valuation is V_tame+sum_l V_l, and its unit residue is exactly U from Section 3. Both bits determine the actual discriminant squareclass; the scalar n*p^(-e(n-1)) is a square.
+
+The improved precise prime-selection target is now: for every hard odd square n, some odd p<=n has
+
+    (V_tame + sum_l V_l) mod 2 = 1
+    OR U^((p-1)/2) = -1.
+
+This is sufficient, exact for each chosen prime including deep ramification, and uses only actual local harmonic coefficients. It still has no proven universally successful p. The new wild double filtration is a paper derivation from #388's minimum formula, not implemented or Lean verified by the present PR. The existing replay checks only the earlier tame/all-shallow/odd-shallow implementation. No GRH or global cancellation hypothesis is used, and no extra degree coverage is claimed.

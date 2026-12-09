@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "primitive-inversion-alternating-mod12": {
+      "title": "primitive inversion alternating mod 12",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AlternatingCyclotomicMod12",
+      "declaration": "Yamamura.Research.AlternatingCyclotomicMod12.alternating_geom_sum_mod12_odd",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

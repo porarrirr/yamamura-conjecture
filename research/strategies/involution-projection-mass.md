@@ -280,3 +280,7 @@ parity, exact admitted two-block totient mass, and strict positivity
 of the uniform real and grouped CM constants. The number-field and
 analytic bridges, including the raw caps, remain prose.
 No Target, Result, proof graph, route, workflow or verifier edits.
+
+## Lean verification status
+
+`Yamamura.Research.InvolutionProjectionMass` compiles under Lean 4.36 and is kernel-checked: balanced monomial projection collapse `∏ c·z^e = c^card` when conductor divides exponent sum, disjoint zero-product separation — the subfield-projection cancellation core, projected split-pair depth-parity, and positivity `10/π² > 1`. Registered as graph node `involution-projection-mass-input`. Number-field and analytic estimates remain unformalized.

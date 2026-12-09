@@ -7,6 +7,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Data.Nat.Squarefree
 
 /-! Standalone candidate for the unconditional elementary part of #303.
 The explicit-formula lower bound is NOT proved here.

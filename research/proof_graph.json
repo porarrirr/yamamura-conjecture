@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "mixed-rank-triangular-support": {
+      "title": "mixed-rank triangular support criterion",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TriangularSupport",
+      "declaration": "Yamamura.Research.TriangularSupport.upperTriangular_det_ne_zero_iff",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

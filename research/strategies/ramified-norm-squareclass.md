@@ -1,6 +1,6 @@
 # Ramified cyclotomic norm square classes and a harmonic-cluster family
 
-Refs #1, target (exploration); extends the scope of #2 and #10, complementary to #11 (unramified primes). Primary role: mathematical research. Candidate, not Lean-checked.
+Refs #1, target (exploration); extends the scope of #2 and #10, complementary to #11 (unramified primes). Primary role: mathematical research. Candidate; small finite endpoint certificates are Lean verified, while the valuation theory is not.
 
 ## Exact local decomposition
 
@@ -51,7 +51,7 @@ Python 3.13.5, SymPy 1.14.0. Run:
 
 The published reference is Cullinan–Gajek-Leonard, INTEGERS 25 (2025) A39, https://math.colgate.edu/~integers/z39/z39.pdf, especially sections 4–5 for limitations of the large-prime approach. Not claiming novelty relative to unpublished external work.
 
-Lean 4.36 / Mathlib and standard harness NOT RUN (lean/lake unavailable, git DNS failure). No Lean declaration is marked formal. First formal obligation: prove the Eisenstein-basis valuation equality for the unique minimum, then norm of uniformizer and residue norm of units. For the infinite family, first formalize the sum of inverses of all nonzero residues as zero and split the rational polynomial evaluation by p-divisibility; this is a smaller independent formalization task. Next commands: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py. Remaining mathematical obstruction: a degree-dependent local witness or global norm nonsquareness for odd square n, in particular prime-power squares.
+Small finite endpoint certificates now have Lean declarations. First remaining formal obligation: prove the Eisenstein-basis valuation equality for the unique minimum, then norm of uniformizer and residue norm of units. For the infinite family, first formalize the sum of inverses of all nonzero residues as zero and split the rational polynomial evaluation by p-divisibility; this is a smaller independent formalization task. Next commands: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py. Remaining mathematical obstruction: a degree-dependent local witness or global norm nonsquareness for odd square n, in particular prime-power squares.
 
 ## A singular-prime witness for infinitely many square degrees
 
@@ -64,6 +64,6 @@ Thus for n=4489·11^(2k), V=v_11(R_n)=11^(2k)−1, even but positive. The normal
     =4^(m−1) · 1 · m · G_m(3).
 Indeed raising ω to 11^(b+c) permutes the roots, their product is 1, and m−1 is even. Since 3^m≡3^4≡4 mod11,
     G_m(3)=(3^m−1)/2 ≡7 mod11,
-a quadratic nonresidue (7^5≡−1 mod11). The factor m is a square. Hence the normalized unit of R_n is a nonsquare. The factor n/L_n^(n−1) is itself a rational square, so disc(F_n) is not a square in Q_11, and therefore not in Q.
+a quadratic nonresidue (7^5≡−1 mod11). The nonresidue of 7 modulo 11, the evenness of 11^(2k)-1, and the base identity 67^2=4489 are kernel-checked in `Yamamura.Research.RamifiedSquareFamily`; the harmonic certificate modulo 121 and the norm theorem are not yet formalized. The factor m is a square. Hence the normalized unit of R_n is a nonsquare. The factor n/L_n^(n−1) is itself a rational square, so disc(F_n) is not a square in Q_11, and therefore not in Q.
 
 Conclusion: Yamamura's conjecture holds (conditional only on the published alternating-group containment) for every degree n=(67·11^k)^2, k>=1. The smallest degree is 543169. This lies in the singular resultant case (V>0), where the unit-reduction test of #2 cannot directly apply, and the hypothesis p>m of #10 fails. This is an infinite family of odd square degrees. No claim that it is disjoint from all other local witnesses or that it covers all odd squares. First formal obligation for this family: the harmonic sum certificate modulo 121, followed by the norm squareclass theorem.

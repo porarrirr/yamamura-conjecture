@@ -44,6 +44,20 @@ differentiating the displayed identity gives
 the inversion pairs. At \(p\mid m\) use the normalized jet
 \((P,D)\), not the usual derivative criterion.
 
+There is a related exact check on the actual paired norm
+polynomial \(S=P^2-(Y^2-4)D^2\): the two differential
+identities cancel the cross terms and give
+\[
+             S'=4L D Q .
+\]
+Here \(S(X+X^{-1})=4A(X)A(X^{-1})\).
+At \(p>n\), in a trace root of \(Q\), a root of just one of the
+reciprocal factors gives a double root of \(S\) (since \(D\)
+is nonzero); roots of both factors give a **quadruple**
+root of \(S\) (since \(D\) has order exactly two, as proved
+above). The control \(n=21,p=41\) checks that the same trace
+root is triple in \(P\) and exactly quadruple in \(S\).
+
 ## 2. Exact diagonal and residual parts of actual imaginary content
 
 Take Q3 \(n=q^{2h}\) with prime \(q\equiv3\bmod4\), \(E=\mathbb Q(\sqrt{-q})\).

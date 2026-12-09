@@ -38,6 +38,13 @@ def direct_polynomial(n,p):
     x=C([0,1]);a=coeffs(n,p,1);m=(n+1)//2
     P,D=trace_jet(a,C)
     assert P.derivative()==m*D
+    Q=C([1])
+    t0,t1=C([2]),x
+    for _ in range(1,m):
+        Q+=t1
+        t0,t1=t1,x*t1-t0
+    S=P**2-(x**2-4)*D**2
+    assert S.derivative()==4*a[0]*D*Q
     psi=C([1]*n)
     xinv=C([-1]*(n-1))
     y=(x+xinv)%psi
@@ -56,6 +63,7 @@ def direct_polynomial(n,p):
             t=C([11,1])
             assert P%t==D%t==D.derivative()%t==0
             assert D.derivative().derivative()%t!=0
+            assert S%(t**4)==0 and S%(t**5)!=0
         return g.degree()
     return None
 

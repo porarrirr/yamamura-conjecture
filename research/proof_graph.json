@@ -8,6 +8,46 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "geometric-factorization": {
+      "title": "特性pでの幾何多項式のFrobenius分解",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "declaration": "Yamamura.geomPoly_factorization",
+      "module": "Yamamura.Research.DiscriminantLocalWitness"
+    },
+    "finite-field-resultant-compression": {
+      "title": "有限体でのFrobenius-resultant圧縮",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [
+        "geometric-factorization"
+      ],
+      "linked": [
+        "geometric-factorization"
+      ],
+      "declaration": "Yamamura.geomPoly_resultant_frobenius",
+      "module": "Yamamura.Research.DiscriminantLocalWitness"
+    },
+    "odd-padic-valuation-nonsquare": {
+      "title": "奇数のp進付値による有理数の非平方障害",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "declaration": "Yamamura.not_isSquare_rat_of_odd_padicValRat",
+      "module": "Yamamura.Research.DiscriminantLocalWitness"
+    },
+    "residue-nonsquare-obstruction": {
+      "title": "剰余環での非平方性による整数の非平方障害",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "declaration": "Yamamura.not_isSquare_intCast_of_image_notSquare",
+      "module": "Yamamura.Research.DiscriminantLocalWitness"
     }
   }
 }

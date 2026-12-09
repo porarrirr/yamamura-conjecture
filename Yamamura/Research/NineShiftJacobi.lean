@@ -2,9 +2,11 @@ module
 
 public import Mathlib
 
+@[expose] public section
+
 /-! Finite arithmetic core for the signed nine-shift candidate.
     The Jacobi reciprocity, cyclotomic extraction and discriminant bridge
-    remain separate mathematical obligations. Not compiled locally. -/
+    remain separate mathematical obligations. -/
 
 namespace Yamamura.Research.NineShiftJacobi
 
@@ -24,13 +26,13 @@ theorem plus_euler_table (d : Fin 9) :
        then 18 else 1) := by
   fin_cases d <;> decide
 
-private def f3 (x : Fin 3) : Fin 2 := if x = 0 then 1 else 0
-private def f6 (x : Fin 6) : Fin 2 := if x.val ≤ 2 then 1 else 0
+def f3 (x : Fin 3) : Fin 2 := if x = 0 then 1 else 0
+def f6 (x : Fin 6) : Fin 2 := if x.val ≤ 2 then 1 else 0
 
-private def delta3 (h : Fin 3) (f : Fin 3 → Fin 2) (x : Fin 3) : Fin 2 :=
+def delta3 (h : Fin 3) (f : Fin 3 → Fin 2) (x : Fin 3) : Fin 2 :=
   f (x + h) + f x
 
-private def delta6 (h : Fin 6) (f : Fin 6 → Fin 2) (x : Fin 6) : Fin 2 :=
+def delta6 (h : Fin 6) (f : Fin 6 → Fin 2) (x : Fin 6) : Fin 2 :=
   f (x + h) + f x
 
 /-- Two distinct primes in classes 1 and 2 modulo the cyclic group of order 6. -/

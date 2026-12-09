@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "nine-shift-finite-jacobi-tables": {
+      "title": "nine-shift finite Jacobi tables",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.NineShiftJacobi",
+      "declaration": "Yamamura.Research.NineShiftJacobi.minus_euler_table",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

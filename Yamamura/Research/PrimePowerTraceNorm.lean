@@ -1,7 +1,11 @@
-import Mathlib
+module
 
-/-! Candidate geometric-trace lemma for arbitrary prime-power cyclotomic
-tower norms. Not compiled in the submitting environment. -/
+public import Mathlib
+
+@[expose] public section
+
+/-! Kernel-checked geometric-trace lemma for arbitrary prime-power cyclotomic
+tower norms. -/
 
 namespace Yamamura.Research.PrimePowerTraceNorm
 

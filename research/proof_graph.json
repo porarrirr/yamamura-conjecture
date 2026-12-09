@@ -8,6 +8,28 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "prime-power-geometric-mul": {
+      "title": "幾何和乗法恒等式",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimePowerTraceNorm",
+      "declaration": "Yamamura.Research.PrimePowerTraceNorm.geometric_mul",
+      "depends_on": [],
+      "linked": []
+    },
+    "prime-power-geometric-trace": {
+      "title": "prime-power幾何trace",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimePowerTraceNorm",
+      "declaration": "Yamamura.Research.PrimePowerTraceNorm.geometric_trace",
+      "depends_on": [
+        "prime-power-geometric-mul"
+      ],
+      "linked": [
+        "prime-power-geometric-mul"
+      ]
     }
   }
 }

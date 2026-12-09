@@ -1,6 +1,6 @@
 # General prime-power cyclotomic trace norm (candidate)
 
-Refs #1, #69, #70, #73, #81, #83. Target/exploration, mathematical research. This extends #81 beyond q=3 and the full cross-level audit beyond the degrees already checked in #70/#81. No change to the fixed target, selected route or proof graph.
+Refs #1, #69, #70, #73, #81, #83. Target/exploration, mathematical research; geometric trace algebra is Lean verified, while norm recursion/certificates are not. This extends #81 beyond q=3 and the full cross-level audit beyond the degrees already checked in #70/#81. No change to the fixed target, selected route or proof graph.
 
 ## 1. Exact trace recursion for any odd prime q
 
@@ -39,6 +39,6 @@ Command: python3 Yamamura/Research/prime_power_trace_norm.py 5,4 17,2 19,2 23,2
 
 Python 3.13.5, SymPy 1.14.0. 32 independent signed random polynomial norm comparisons with SymPy resultants and 32 direct cyclic convolution controls, ten nonsquare tests, nine pairwise gcds, one block-resultant gcd all passed. Wall time 51.76 s; peak RSS 151192 KiB. The code checks the exact divisibility by k in every relative step. No probabilistic inference.
 
-Lean/lake/elan absent; git ls-remote failed DNS. Cache, Lean candidate, standard unit tests and verifier NOT RUN. Candidate PrimePowerTraceNorm.lean isolates the geometric sum, not the field-norm theorem. First unresolved formal goal: compile geometric_trace, then establish the trace of monomials and linearity, the integral power basis, Newton identities and norm transitivity; the finite certificates must also be independently kernel-checked if incorporated in the selected proof. Next: lake exe cache get; lake env lean Yamamura/Research/PrimePowerTraceNorm.lean; python3 -m unittest discover -s tests; python3 scripts/verify.py.
+Lean/lake/elan absent; git ls-remote failed DNS. Cache, Lean candidate, standard unit tests and verifier NOT RUN. `PrimePowerTraceNorm.lean` kernel-checks the geometric sum and trace alternative, not the field-norm theorem. First unresolved formal goal: establish the trace of monomials and linearity, the integral power basis, Newton identities and norm transitivity; the finite certificates must also be independently kernel-checked if incorporated in the selected proof. Next: lake exe cache get; lake env lean Yamamura/Research/PrimePowerTraceNorm.lean; python3 -m unittest discover -s tests; python3 scripts/verify.py.
 
 Remaining obstacle: prove pointwise nonsquareness for unbounded n, including the split-prime overlaps in #73. A generalized norm algorithm removes a computational obstruction to exact audits, not this mathematical obstruction. Next use faster packed integer multiplication for higher exponents and seek an actual uniform inequality or congruence forcing a private odd valuation or preserving the unit when cancellation occurs. Do not promote candidate results to formal or linked graph status.

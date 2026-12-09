@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "arbitrary-band-inverse-exponent-identity": {
+      "title": "arbitrary-band inverse exponent identity",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ArbitraryBandNegativeExponent",
+      "declaration": "Yamamura.Research.inverseExponentGeom",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

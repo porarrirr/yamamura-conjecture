@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Candidate only: the finite quotient certificates are not yet linked to
 the polynomial resultant. Use kernel reduction, not native_decide. -/

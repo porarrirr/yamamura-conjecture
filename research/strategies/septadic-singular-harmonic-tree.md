@@ -1,8 +1,9 @@
 # Complete 7-adic square classes in odd degrees
 
 Refs #1, #12, #13, #15; target node (exploration). Primary role:
-mathematical research. Candidate only, not Lean-checked. The fixed target
-and active route remain unchanged.
+mathematical research. Candidate only; the odd-order obstruction and two
+finite quotient power certificates are Lean verified, while the harmonic-tree
+and norm arguments are not. The fixed target and active route remain unchanged.
 
 ## Claim
 
@@ -130,13 +131,11 @@ No external novelty claim. Related: Cullinan–Gajek-Leonard,
 INTEGERS 25 (2025), A39, eq. (2),
 https://math.colgate.edu/~integers/z39/z39.pdf.
 
-Lean 4.36 / standard harness NOT RUN: lean/lake/elan not installed;
-git ls-remote failed DNS. A small Lean candidate records the
-root-order obstruction and quotient recurrence certificates; not
-marked formal. First unresolved goal is the interpretation of
-the list recurrence as multiplication by X modulo a monic
-polynomial in F_7[X], followed by the harmonic recurrence and
-norm theorem. Next commands:
+The root-order obstruction and quotient recurrence certificates are
+kernel-compiled in `Yamamura.Research.SeptadicOddOrder` and marked formal.
+First remaining goal is the interpretation of the list recurrence as
+multiplication by X modulo a monic polynomial in F_7[X], followed by the
+harmonic recurrence and norm theorem. Next commands:
     lake exe cache get
     lake env lean Yamamura/Research/SeptadicOddOrder.lean
     python3 -m unittest discover -s tests

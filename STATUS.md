@@ -16,7 +16,11 @@
 
 ## 経路外の成果・候補
 
-記録なし。
+| 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
+| --- | --- | --- | --- |
+| 奇数位数根はz^k=-1を満たさない (`septadic-odd-order-excluded`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.Septadic.odd_order_excluded` | — |
+| 7進二次商でのX^24=-1 (`septadic-quadratic-quotient-certificate`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.Septadic.quadratic_certificate` | — |
+| 7進四次商でのX^1200=-1 (`septadic-quartic-quotient-certificate`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.Septadic.quartic_certificate` | — |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

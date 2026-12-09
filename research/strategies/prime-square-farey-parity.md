@@ -53,3 +53,7 @@ First formal goal: check the elementary min lemmas, then prove bounded rational 
     python3 scripts/verify.py
 
 Reviewed main AGENTS/STATUS/graph/root issue/literature/failure directory and latest PR metadata through #372; focused full notes #311/#322/#328/#366/#370 plus descriptions of #340/#341/#345/#346/#348/#352/#356/#359/#360/#362/#363/#364/#365/#367/#369. Not an exhaustive line-by-line audit of every related branch.
+
+## Lean verification status
+
+`Yamamura.Research.PrimeSquareFareyParity` now compiles under Lean 4.36 and is kernel-checked: the three min-region identities (`left_region`, `right_region`, `center_region` — the exact Farey-neighbor decomposition `k·min(sx,ry) = min(bx,ay)+min(dx,cy) (+t at the center)` underlying valuation-ratio isolation). Registered as graph node `farey-parity-input`. Bounded ratio isolation, the ideal norm formula, and the parity bridge remain unformalized.

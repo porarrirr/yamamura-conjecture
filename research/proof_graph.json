@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "farey-parity-input": {
+      "title": "prime square Farey parity input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimeSquareFareyParity",
+      "declaration": "Yamamura.Research.PrimeSquareFareyParity.center_region",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -1,6 +1,6 @@
 # Factorwise dyadic squareclasses for all odd composite degrees
 
-Role: mathematical research; target / exploration, issue #1. Extends the prime-power factorwise analysis in #69; the total four-band formula is already in #4/#5/#9 and is not a new result. Related collision obstruction #73. No change to target or selected route.
+Role: mathematical research; mod-8 principal-minor expansion is Lean verified, while Möbius/norm parity are not; target / exploration, issue #1. Extends the prime-power factorwise analysis in #69; the total four-band formula is already in #4/#5/#9 and is not a new result. Related collision obstruction #73. No change to target or selected route.
 
 ## Claim and proof candidate
 

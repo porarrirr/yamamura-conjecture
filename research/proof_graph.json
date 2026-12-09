@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "mod8-principal-minor-expansion": {
+      "title": "mod 8 principal-minor行列式展開",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.Mod8DeterminantExpansion",
+      "declaration": "Yamamura.det_one_add_two_smul_zmod8",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

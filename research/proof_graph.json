@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "dyadic-class-field-cut-input": {
+      "title": "dyadic class field cut input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.DyadicClassFieldCut",
+      "declaration": "Yamamura.Research.DyadicClassFieldCut.q3_norm_digit",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -203,3 +203,7 @@ then lake exe cache get, python3 -m unittest discover -s tests,
 and python3 scripts/verify.py. Lean covers the dyadic norm digit,
 product linearization, and factor at 3. Cyclotomic arithmetic and
 global reciprocity are prose arguments, not formal Lean consequences.
+
+## Lean verification status
+
+`Yamamura.Research.DyadicClassFieldCut` compiles under Lean 4.36 and is kernel-checked: the real Q3 norm digit `q3Value x y·q3Value y x = 1+4(x³+y³+x⁴+y⁴)` mod 8 — the hidden dyadic digit at 4, dyadic trace transport `∏(1+4f)=1+4∑f` — the Gaussian-period product linearization, and the 3-local factor collapse `(1+y)+x(1+y²)=1+x` in characteristic 2. Registered as graph node `dyadic-class-field-cut-input`. Cyclotomic and class-field bridges remain unformalized.

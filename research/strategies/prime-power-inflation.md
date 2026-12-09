@@ -278,3 +278,7 @@ listed $k$ is the first hard-quarter term.
 | 49 | 53 | 26 | 7 |
 | 81 | 97 | 20 | 2 |
 | 121 | 131 | 54 | 10 |
+
+## Lean pairing input
+
+`Yamamura.Research.InflationReciprocalPairing` kernel-checks the exact reciprocal-pairing identity `j⁻¹ + (N - j)⁻¹ = N·(j(N-j))⁻¹` carrying the layer valuation, the pair symmetry/involution arithmetic, and the stabilization arithmetic `min r ((v-e)/2)` both below and at the threshold. The p-adic valuation inequality deriving `J` from the pairing, the limit existence, and the hard-quarter descendant transfer remain unformalized.

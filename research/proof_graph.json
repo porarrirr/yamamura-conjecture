@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "local-inertia-affine-cluster-order": {
+      "title": "local inertia affine cluster order",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AffineMultiplierOrder",
+      "declaration": "Yamamura.Research.AffineMultiplierOrder.affineIter_sub_center",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

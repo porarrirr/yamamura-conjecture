@@ -47,3 +47,7 @@ Standalone checker Python 3.13.5 / SymPy 1.14.0: PASS, exact two rows, interval 
     python3 scripts/verify.py
 
 No Target, Result, graph, route, workflow or verifier changes, no formal/linked promotion.
+
+## Lean window input
+
+`Yamamura.Research.WindowHardQuarterInput` kernel-checks the sliding-window implication: a moving prime in `[113·2^k, 119·2^k]` has its square in the hard third dyadic quarter `3·2^(2k+12) ≤ 2q²`, `4q² < 7·2^(2k+13)`, together with the exact endpoint dyadic constants. The factorwise band-two resultant identity, Euler rows, compact recurrence, and fixed-AP PNT remain unformalized.

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "rank-two-window-hard-quarter-input": {
+      "title": "sliding-window hard-quarter implication input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.WindowHardQuarterInput",
+      "declaration": "Yamamura.Research.WindowHardQuarterInput.window_implies_hard_quarter",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

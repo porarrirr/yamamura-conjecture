@@ -1,6 +1,6 @@
 # Compressed-band full-fiber multiplicity and primitive prime support (candidate)
 
-Refs #1 (target, exploration), #2, #53, #69, #75, #76. Primary role: mathematical research. No target, route, or graph changes. This extends the full-fiber obstruction to primes at most the degree, where the leading band rather than F_n is the relevant polynomial.
+Refs #1 (target, exploration), #2, #53, #69, #75, #76. Primary role: mathematical research; shifted Euler coefficient action is Lean verified, while compressed fiber/multiplicity/rank arguments are not. No target, route, or graph changes. This extends the full-fiber obstruction to primes at most the degree, where the leading band rather than F_n is the relevant polynomial.
 
 ## 1. Uniform fiber lemma
 

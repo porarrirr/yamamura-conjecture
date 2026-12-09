@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "shifted-euler-coefficient": {
+      "title": "shifted Euler作用素の係数恒等式",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ShiftedEulerOperator",
+      "declaration": "Yamamura.Research.ShiftedEulerOperator.coeff_shiftedEuler_succ",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

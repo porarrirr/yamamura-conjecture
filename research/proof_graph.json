@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "ramified-odd-orbit-strata-input": {
+      "title": "ramified odd orbit strata input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RamifiedOddOrbitStrata",
+      "declaration": "Yamamura.Research.RamifiedOddOrbitStrata.even_degree_contribution",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -76,3 +76,9 @@ Replay:
     lake env lean Yamamura/Research/PrimeSquareRealCrossPencil.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## 6. Concurrent review through #361
+
+After submission, #356–#361 were reviewed at PR-description level. Credit #356/#359 for independently aligning the real and complex cubic ideals on each inversion-class pair, and #358/#360/#361 for the same-pair trace/product identity. #356 independently excludes q=29,p=33641, so this control is no longer a novelty claim relative to the latest work. #353–#355 concern 11-adic bands; #357 gives a reciprocal-projective index.
+
+The distinct delta of this pencil method is the **exact** shared-valuation sum, not merely an aligned lower bound. In the notation D=B(x)-B(y), E=trace(x)-trace(y), the aligned ideal is (D,B(x)E²) away from q. The pencil's pair ideal is (D,B(y))=(B(x),B(y)). The former ideal is contained in the latter, since B(x)E² belongs to (B(x),B(y)); normalization by cubic differences changes nothing away from q. Taking ideal norms orbitwise shows C divides the aligned index (prime-to-q). This removes the possible excess from equal nonzero trace/product pairs, even when both aligned indices vanish. The powered-pencil saturation formula also extracts both individual valuations on the shared sector rather than only bounding them. No example strictly separating the latest aligned index from C is asserted; no new degree coverage or uniform small-height bound is claimed.

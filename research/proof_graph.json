@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "invisible-shortened-code-input": {
+      "title": "invisible shortened code input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.InvisibleShortenedCode",
+      "declaration": "Yamamura.Research.InvisibleShortenedCode.residual_half_distance",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -1,6 +1,6 @@
 # Ramified discriminant parity without even-orbit depth bounds
 
-Refs #1 (target/exploration), #12, #40, #42, #80, #109. Primary role: mathematical research. Candidate, not Lean-verified; no target/graph/route change.
+Refs #1 (target/exploration), #12, #40, #42, #80, #109. Primary role: mathematical research; orbit-degree valuation parity arithmetic is Lean verified, while unramified norm valuation is not. Candidate, not Lean-verified; no target/graph/route change.
 
 ## Exact claim
 

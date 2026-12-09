@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "odd-residue-leading-bands-input": {
+      "title": "odd residue leading bands input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.OddResidueLeadingBands",
+      "declaration": "Yamamura.OddResidueLeadingBands.spaced_child_count",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -175,3 +175,7 @@ infinite-family argument are written proofs. These fixed-prime
 families do not settle arbitrary Q3 prime squares or composites.
 The global unresolved obligation is to force an odd valuation
 for a prime selected from the degree, or bypass such a selection.
+
+## Lean verification status
+
+`Yamamura.Research.OddResidueLeadingBands` compiles under Lean 4.36 and is kernel-checked: cubic and quintic order/band certificates at 13 and 11, Q3 square controls, and the finite cutoff-spacing count `spaced_child_count` — at most `b_f^(k−1)` cutoffs sustain a fixed degree-f orbit to depth k. Registered as graph node `odd-residue-leading-bands-input`. Global p-adic and infinite-family arguments remain paper proofs.

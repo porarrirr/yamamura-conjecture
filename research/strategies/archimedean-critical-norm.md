@@ -2,7 +2,7 @@
 
 Refs #1 (exploration, target), #3/#24 (cyclotomic reductions), #53/#62
 (primitive norm prime support and cancellation).
-Primary role: mathematical research. Target, proof graph, and active route unchanged.
+Primary role: mathematical research; finite root-filter algebra is Lean verified, while interpolation/integral/asymptotic arguments are not. Target, proof graph, and active route unchanged.
 
 ## Claims
 
@@ -30,6 +30,8 @@ In particular, the primitive inequality is not an isolation or
 odd-valuation statement.
 
 ## Proof candidate: holomorphic interpolation and root filter
+
+The finite sum facts that a nontrivial `n`th root has zero geometric sum and that the sum at `1` is `n` are kernel-checked in `Yamamura.Research.ArchimedeanRootFilter`.
 
 Use
 \[

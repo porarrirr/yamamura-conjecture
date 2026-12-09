@@ -74,3 +74,7 @@ Replay:
     lake env lean Yamamura/Research/ProjectiveReciprocalCollision.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.ProjectiveReciprocalCollision` now compiles under Lean 4.36 and is kernel-checked: the inversion-orbit complex pair bound `min a b + min ai bi ≤ min(a+bi)(b+ai)` and the real-product pair bound `min(a+ai)(b+bi) ≤ min(a+bi)(b+ai) + min(a+b)(ai+bi)`, plus hard dimensions. Registered as graph node `projective-reciprocal-input`. Laurent divisibility, orbit product integrality of `W_de`, and the complementary cut/quadratic-sign graph test remain unformalized.

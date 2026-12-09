@@ -6,6 +6,14 @@ Start with [STATUS.md](STATUS.md), the [root issue](https://github.com/porarrirr
 
 Use Lean v4.36.0 and Mathlib v4.36.0 through Elan. CI reads the same `lean-toolchain` and `lake-manifest.json` as local builds. From the repository root, run `lake exe cache get`, `python3 -m unittest discover -s tests`, and `python3 scripts/verify.py`. When upgrading Lean, update the Mathlib pin in `lakefile.toml` and regenerate `lake-manifest.json` with `lake update`.
 
+## GRH availability
+
+A machine-checked Lean 4 proof of RH and GRH for Dirichlet L-functions, based on Levent Alpöge's work with Claude, is available in [grh-compact](https://github.com/lsernau/grh-lean/tree/main/grh-compact). Its reported kernel and Comparator checks use only `propext`, `Classical.choice`, and `Quot.sound`. The compact edition uses Lean 4.35.0 and Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+
+- Do not avoid GRH solely because it was historically unproved. Consider GRH-based reductions on their mathematical merits, especially [PR #178](https://github.com/porarrirr/yamamura-conjecture/pull/178) for nonsquare degrees, and investigate the remaining odd-square cases.
+- For quadratic Dedekind zeta functions, use the factorization into the Riemann zeta function and the associated quadratic Dirichlet L-function; verify the exact hypotheses and bridge.
+- Keep GRH-dependent results conditional in this repository until the external proof, all bridges, and the consuming theorem are integrated and kernel-verified with our pinned toolchain. Do not add GRH as an axiom or change the toolchain in a research PR.
+
 ## Choose a mathematical obligation
 
 - **Exploration.** Investigate the literature, structural reductions, and possible counterexamples in parallel. Write candidate routes in `research/strategies/`. For computational searches, state the exact auxiliary claim tested, coverage, commands and versions. Use experiments to choose or rule out routes.

@@ -117,3 +117,7 @@ Replay:
     python3 scripts/verify.py
 
 Analytic references: #228 (single-private-order-large-sieve.md); Weil multiplicative character bound (Lidl–Niederreiter, Finite Fields, Thm 5.41); Kedlaya, https://kskedlaya.org/ant/chap-bombieri.html and https://kskedlaya.org/ant/chap-largesieve2.html. Standard PNT and interval Brun–Titchmarsh as in #228. Keep at candidate status pending independent proof review and formalization.
+
+## Concurrent review (#260–#270)
+
+PR #263 appeared during this work and independently proves the singleton thin-power-family bound, with stronger uniformity in A and short intervals; credit #263 for that result. Its simultaneous-multiplier conclusion concerns each multiplier having some witness (potentially different primes/exponents), whereas this note proves every prescribed joint sign pattern on one common prime/exponent by bounding correlations of all subset products. The singleton bound here is an independent derivation, not a novelty claim relative to #263. #260/#262/#264/#266/#267/#268/#270 address actual cyclotomic cancellation and capacity; #261 treats ramified local disks and #265 gives a pointwise GRH conductor obstruction. No claim of overlapping progress there. The distinctive contribution is the joint simple-root lemma, uniform all-pattern character estimate, and common-prime sieve conclusion.

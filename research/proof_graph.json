@@ -8,6 +8,24 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "reciprocal-third-tail-factor": {
+      "title": "reciprocal third-tail factorization",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ReciprocalTailDynamics",
+      "declaration": "Yamamura.Research.reciprocalThirdTailFactor",
+      "depends_on": [],
+      "linked": []
+    },
+    "reciprocal-third-tail-trace-identity": {
+      "title": "reciprocal third-tail trace恒等式",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ReciprocalTailDynamics",
+      "declaration": "Yamamura.Research.reciprocalThirdTailTraceIdentity",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

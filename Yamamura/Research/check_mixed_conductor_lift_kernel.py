@@ -106,3 +106,28 @@ assert T.eval(1)%q==4 and sp.gcd(T,G9).degree()==0
 assert int(sp.resultant(G9,T))%q==1
 print(f'PASS {count} small support cells, {hits} actual incidences, {odd_f_hits} odd-degree incidences ({ramified_hits} ramified)')
 print(f'PASS hard n={n}, q={q}, p={p}: low gcd X+57, value {v}, upper defect {defect(q**h,p,H)}, q-local low unit 1')
+
+# Strict simultaneous defect vs separate prime-power congruences.
+# Full proper-conductor root census and direct complete p^2 evaluation.
+n=119**2; p=44269; H=H_for(n)
+assert sp.isprime(p) and p>n and H==3
+assert 6*2**(n.bit_length()-1)<=4*n<7*2**(n.bit_length()-1)
+assert p%7==p%17==1
+assert pow(p,H,49)==15 and pow(p,H,289)==154
+assert defect(n,p,H)==119>118
+assert defect(49,p,H)==7 and defect(289,p,H)==17
+inv=[0]*(n+1);inv[1]=1
+for i in range(2,n+1):
+    inv[i]=-(p//i)*inv[p%i]%p
+for d0 in sp.divisors(n)[1:-1]:
+    d=int(d0);coeff=[0]*d;coeff[0]=1
+    for i in range(1,n+1):
+        coeff[i%d]=(coeff[i%d]+inv[i])%p
+    g=sp.gcd(sp.Poly.from_list(coeff[::-1],X,modulus=p),
+             sp.Poly(sp.cyclotomic_poly(d,X),X,modulus=p))
+    assert g.monic()==sp.Poly(X-10078 if d==119 else 1,X,modulus=p)
+z=10078;M=p*p;Z=pow(z,p,M)
+assert sp.n_order(z,p)==119 and Z==1540349933 and pow(Z,n,M)==1
+v=(1+sum(pow(Z,i,M)*pow(i,-1,M) for i in range(1,n+1)))%M
+assert v==1802323797==40713*p
+print(f'PASS above-degree joint witness n={n}, p={p}, primitive defect {defect(n,p,H)}, lifted value {v}')

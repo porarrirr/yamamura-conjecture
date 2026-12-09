@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "wieferich-lift-input": {
+      "title": "Wieferich principal-unit lift input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.WieferichLiftInput",
+      "declaration": "Yamamura.Research.WieferichLiftInput.principal_unit_pow_q_eq_one",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

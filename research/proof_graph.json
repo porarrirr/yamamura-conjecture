@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "orbit-selective-parity-input": {
+      "title": "orbit selective ramified parity input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.OrbitSelectiveRamifiedParity",
+      "declaration": "Yamamura.Research.OrbitSelectiveRamifiedParity.weight_mod_two",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

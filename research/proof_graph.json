@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "relative-parity-matching-input": {
+      "title": "relative parity matching input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RelativeParityMatching",
+      "declaration": "Yamamura.Research.RelativeParityMatching.mul_odd_iff",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

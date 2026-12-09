@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "split-collision-stationary-taylor": {
+      "title": "split-collision stationary Taylor congruence",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.StationaryTaylorCongruence",
+      "declaration": "Yamamura.eval_eq_eval_of_sub_sq_eq_zero_of_derivative_eval_eq_zero",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

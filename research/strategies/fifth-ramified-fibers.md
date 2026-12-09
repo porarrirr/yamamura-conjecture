@@ -103,3 +103,40 @@ python3 -m unittest discover -s tests
 python3 scripts/verify.py --report .lake/imports.json
 python3 Yamamura/Research/check_fifth_ramified_fibers.py
 ~~~
+
+## Kernel-checked transfer and actual ramified cube-only endpoint
+
+`RamifiedFiberTransfer.eval_difference_le` proves the valued-field
+inequality directly from the coefficients, not from an assumed
+splitting or a rational harmonic seed. The result
+`resultant_squareClass_on_fibers` enumerates all root pairs with
+primitive roots in the p-adic algebraic closure, groups the product
+with the correct multiplicities, descends its relative norm bound
+to ℚ_p, and applies the odd-prime square criterion there. This
+generalizes the comparison step of #345 to evaluations of the
+**actual same degree-n polynomial** on both sides. Existing
+root-indexing, product perturbation and p-adic close-quotient
+lemmas come from the exact #345 head
+`e1664526b3aef1b3a1f50834f22a70518329a125`. The theorem
+`RamifiedActualFiberDiscr.discr_nonsquare_of_tame_fiber`
+then transfers nonsquareness to the actual rational discriminant.
+
+`RamifiedFifthCubeEnd.discr_nonsquare_fifth_ramified_cube` verifies
+all eight nonsquare digits for the ramified cube-only case.
+The tame resultant has valuation exactly two. Both distinct
+primitive cube roots reduce the actual evaluation by at least one
+power of 11; any root of valuation two or higher would force a
+third power in the tame resultant. This proves the strict depth
+hypothesis uniformly, without factoring the large polynomial.
+The normalized tame resultant is nonsquare modulo 11, hence
+nonsquare in ℚ₁₁. The ramified degree `10131²=102637161` is
+kernel-checked by `hard_example_10131`.
+
+The cube-prefix and norm artifacts are copied unchanged from exact
+#354 head `be794c1c3d616ef9b69c2ac6da8415104d302a8f`.
+The complement proof is separately generalized in
+`RamifiedCubeComplement`: its geometric polynomial uses the
+tame degree, but its cleared numerator still uses the true degree.
+Remaining formal work: the ramified order-five branch and the
+positive local-square cases in the initial paper classification;
+no arbitrary-degree conclusion is asserted.

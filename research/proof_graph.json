@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "square-exponent-centered-dickson-trace": {
+      "title": "square-exponent centered Dickson trace",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TraceCyclotomic",
+      "declaration": "Yamamura.traceSum_root",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

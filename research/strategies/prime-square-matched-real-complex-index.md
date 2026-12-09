@@ -74,3 +74,32 @@ Replay:
     lake env lean Yamamura/Research/PrimeSquareMatchedIndex.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## 6. Concurrent review through #358: triple-matched refinement
+
+After this PR was opened, #356 and #358 were found to independently derive the matched real/complex ideal theorem above (including the q=29 controls); credit them explicitly. Sections 1–4 are independent checks, not a novelty claim relative to those PRs. #357 supplies an additional reciprocal-projective cubic index. Combine all three **inside the same real pair**, not just by a gcd of rational indices, as follows.
+
+With x,u,y,v, B1,B2,S1,S2 as in section 3, write D0=B1-B2 and e=S1-S2. Introduce the raw integral invariant
+
+    P=(xv-yu)(xy-vu)=B2 S1²-B1 S2².
+
+The product is invariant under simultaneous inversion, and also under reversing the chosen lower representative. Replace I_a by I'_a=(gamma_a,E_a,P_a) in the real integer ring, and let T'_q be the corresponding product of ideal norms prime to q. At p!=q all cubic denominators are units, so the raw values suffice. Then T'_q divides T_q and the prime-to-q reciprocal-projective index of #357 (its normalization factors are units away from q). Indeed the two determinants per real pair enumerate the two simultaneous-inversion classes of complex orientations. The new ideal preserves (1) and (2): for the same four nonnegative valuations a,b,c,d,
+
+    v(P) >= min(a+d,c+b)+min(a+c,d+b) >= min(a+b,c+d).
+
+The latter sum is the minimum of four sums, each at least min(a+b,c+d), since they are 2a+c+d, a+b+2d, a+b+2c, 2b+c+d. Therefore adding P as a third generator loses none of the full common-valuation lower bound.
+
+More precisely, at each prime ideal above p!=q, the local ideal is **exactly**
+
+    (D0,E,P) = (D0,B1 e²,B1 e(S1+S2))
+             = (D0,B1 e (e,S1+S2)),
+
+where E denotes the raw four-difference numerator. This follows from the identities E=D0²−S1 e D0+B1 e² and P=B1 e(S1+S2)−D0 S1². In particular at an odd p with S1 a unit, (e,S1+S2) is the unit ideal (their sum is 2S1). The exact local exponent is then
+
+    min(v(D0), v(B1)+v(e)),
+
+instead of min(v(D0),v(B1)+2v(e)) for the double-matched index. Thus the third generator removes one full trace-collision depth at unit-trace nonzero-product false positives whenever v(D0)>v(e)>0 and B1 is a unit. This is an all-depth reduction of the nuisance valuation, not a claim that these collisions never occur for the actual harmonic polynomial. If S1 is not a unit the displayed ideal formula retains the exact extra minimum. At p=2 retain the full ideal formula without dividing by 2.
+
+Synthetic local control (not actual harmonic values): x=1,u=2,y=6,v=42 at p=5. Then v(D0)=3, v(B1)=0, v(e)=1, v(E)=2, v(P)=1. So the double-matched exponent 2 drops to 1, while the lower bound on actual common valuations is zero. The new exact algebra and min inequality are added to the checker. The strict actual mod-p controls of section 4 remain valid for T'_q, but no actual strict depth-drop example is claimed.
+
+This is the post-concurrent-review delta relative to #356/#357/#358. The unresolved actual mass, D=1, and universal height bounds are unchanged. The standalone Lean candidate adds the polynomial identity and the elementary projective min bound; compilation remains NOT RUN.

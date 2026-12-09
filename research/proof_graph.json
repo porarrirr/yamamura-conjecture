@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "frobenius-cauchy-band-bound": {
+      "title": "Frobenius–Cauchy band arithmetic bound",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CauchyBandBound",
+      "declaration": "Yamamura.Research.cauchyBandBound",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

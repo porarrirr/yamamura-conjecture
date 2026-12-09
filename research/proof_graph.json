@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "twisted-norm-input": {
+      "title": "twisted norm trace input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TwistedNormInput",
+      "declaration": "Yamamura.Research.TwistedNormInput.twistedNorm_apply_of_order_three",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

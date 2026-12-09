@@ -54,3 +54,7 @@ Replay:
 ## 5. Concurrent review through #388
 
 After opening #389, the new PR list showed #377, #381, #382 and #383. Credit #383 for the same exact relative parity ideal and weighted kernel formula, #381 for its stronger direct/relative square-quotient theorem, #377 for Farey ratio parity extraction, and #382 for polarized depth energy. No claim of a new kernel theorem relative to these PRs. The distinct contribution of #389 is the signed two-threshold colon-ideal formula and its independent Hensel factor replay (including nonsplit local rows). Prefer integrating this component with #383 rather than duplicating the shared theorem. Renamed the checker to avoid a path conflict with #383. The replay selects a sufficient precision using exact norm valuations; the mathematical algorithm can instead increase precision adaptively. No additional global proof obligation is discharged.
+
+## Lean verification status
+
+`Yamamura.Research.PrimeSquareParityMatching` now compiles under Lean 4.36 and is kernel-checked: parity overlap bound `(a%2)(b%2) ≤ min a b`, the group convolution identity `Σ_s Σ_x a(s⁻¹x)b(x) = (Σa)(Σb)` (`matchingCount`, the Galois-matched norm-counting input), and weighted parity `(f²rs)%2`. Registered as graph node `parity-threshold-matching-input`. The cyclotomic ideal and absolute norm bridge, signed double-threshold colon-ideal extraction remain unformalized.

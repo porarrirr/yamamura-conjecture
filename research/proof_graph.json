@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "parity-threshold-matching-input": {
+      "title": "prime square parity threshold matching input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimeSquareParityMatching",
+      "declaration": "Yamamura.Research.PrimeSquareParityMatching.matchingCount",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

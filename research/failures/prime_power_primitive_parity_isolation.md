@@ -40,7 +40,7 @@ Measured scanner 20.33 s / 21776 KiB peak RSS; independent certificate 2.08 s / 
 
 The collision is in the square-degree class, so future prime-power proof routes must either find a private odd-valuation prime or account for the normalized local unit / global squareclass; merely finding an odd primitive valuation is insufficient. The new example does not disprove the weaker existential claim that some private prime always exists. It is consistent with #69's congruence restriction (p=1 mod n). A next targeted experiment is to search for odd/odd collisions whose normalized unit is a square, and to compare the squarefree parts of primitive/imprimitive norms without factoring.
 
-Lean/lake/elan absent, git ls-remote failed DNS. Lean 4.36.0, cache, repo unit tests and verifier NOT RUN. First formal goal: stationary Taylor congruence for a p-integral polynomial at congruent roots, then the explicit finite-field transform identity and checked evaluation certificate (or a kernel-checked polynomial gcd certificate of degree two). Next command on a Lean-equipped checkout:
+Lean/lake/elan absent, git ls-remote failed DNS. Lean 4.36.0, cache, repo unit tests and verifier NOT RUN. The stationary Taylor congruence is kernel-checked in `Yamamura.Research.StationaryTaylorCongruence`. First remaining formal goal: the explicit finite-field transform identity and checked evaluation certificate (or a kernel-checked polynomial gcd certificate of degree two). Next command on a Lean-equipped checkout:
     lake exe cache get
     python3 -m unittest discover -s tests
     python3 scripts/verify.py

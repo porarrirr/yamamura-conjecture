@@ -685,3 +685,7 @@ are written proofs. The outstanding universal step is
 to bound or exclude the **actual** marked cross-label caps
 (or to prove the required pair congruences) on all
 remaining odd squares, not merely to recover their support.
+
+## Lean verification status
+
+`Yamamura.Research.LabeledPrimitiveTensors` compiles under Lean 4.36 and is kernel-checked: pointwise min caps `min x Σys ≤ Σ min`, Fitting and annihilator caps no larger than the tensor cap, tensor length comparisons, and even-total unlike-label extraction — the relative label-collision cap algebra. Registered as graph node `labeled-primitive-tensors-input`. Number-field, class group, and narrow-class proofs remain unformalized.

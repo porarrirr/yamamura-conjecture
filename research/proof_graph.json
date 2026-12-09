@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "actual-private-jacobi-input": {
+      "title": "actual private Jacobi witness input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ActualPrivateJacobiWitness",
+      "declaration": "Yamamura.Research.ActualPrivateJacobiWitness.n9_reciprocal_jacobi_forward",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

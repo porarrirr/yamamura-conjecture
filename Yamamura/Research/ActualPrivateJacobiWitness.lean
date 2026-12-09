@@ -5,6 +5,8 @@ set_option maxRecDepth 100000
 
 namespace Yamamura.Research.ActualPrivateJacobiWitness
 
+public section
+
 /-- Exact algebraic invariant of one gcd-free replacement step. -/
 theorem gcd_free_replacement_reconstruction (g x y : Nat) :
     (g * x) * (g * y) = g * (x * y * g) := by
@@ -81,5 +83,7 @@ theorem n9_reciprocal_jacobi_backward :
 theorem n9_two_atoms_are_active :
     (1 + 0) % 2 = 1 ∧ (0 + 1) % 2 = 1 := by
   exact ⟨rfl, rfl⟩
+
+end
 
 end Yamamura.Research.ActualPrivateJacobiWitness

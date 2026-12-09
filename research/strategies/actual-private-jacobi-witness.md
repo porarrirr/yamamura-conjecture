@@ -35,3 +35,7 @@ Replay:
     lake exe cache get
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.ActualPrivateJacobiWitness` now compiles under Lean 4.36 and is kernel-checked: gcd-free replacement reconstruction/decrease algebra, kernel-reduced Euclidean Jacobi certificates of the two stripped n = B = 9 controls — reciprocal witnesses −1 in both directions, Bézout coprimality, small-prime residuals, odd-total activity bits. Registered as graph node `actual-private-jacobi-input`. Jacobi nonsquare/odd-valuation transfer and gcd-free splitting theory remain unformalized.

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "simultaneous-power-root-capacity-input": {
+      "title": "simultaneous-power root capacity input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PowerFiberBound",
+      "declaration": "Yamamura.Research.PowerFiberBound.power_fiber_card_le",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

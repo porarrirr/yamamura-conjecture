@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Exact repeated-mode and ordinary-unit certificates for conductor 127."""
+from collections import Counter
+from math import comb
+from flint import fmpz_mat, fmpz_mod_poly_ctx, nmod_poly
+
+q=127
+f_exponents=(0,1,7)
+g=3
+REAL=9
+COMPLEX=18
+
+
+def cosets(m):
+    assert all(pow(g,(q-1)//p,q)!=1 for p in (2,3,7))
+    return [[pow(g,j,q) for j in range(i,q-1,m)] for i in range(m)]
+
+
+def local_root(k):
+    R=fmpz_mod_poly_ctx(2**k)
+    x=R([0,1])
+    F=R([int(j in f_exponents) for j in range(8)])
+    u=2**(k-1)
+    z=pow(x,u*pow(u,-1,q),F) # 2^7-1=q
+    assert pow(z,q,F)==1 and z!=1
+    return R,z,F
+
+
+def period_norm(m):
+    C=cosets(m)
+    M=[]
+    for j,T in enumerate(C):
+        cnt=[0]*q
+        for u in C[0]:
+            for v in T:
+                cnt[(u+v)%q]+=1
+        M.append([cnt[S[0]]-cnt[0] for S in C])
+    return int(fmpz_mat(M).det())
+
+
+def gamma_bits():
+    R,z,F=local_root(12)
+    d=[];r=[]
+    for C in cosets(COMPLEX):
+        U=sum((pow(z,j,F) for j in C),R([]))
+        assert U.degree()<=0
+        s=int(U[0])
+        assert s
+        k=(s&-s).bit_length()-1
+        d.append(k)
+        r.append(((s//2**k-1)//2)%2)
+    assert d==[6,1,1,0,0,4,0,0,0,0,0,2,0,1,2,2,1,0]
+    assert r==[0,1,1,1,1,1,1,1,0,0,0,1,1,0,0,0,1,0]
+    assert period_norm(COMPLEX)==2**sum(d)==2**20
+    return [e%2 for e in d],r
+
+
+def unit_bits():
+    R,z,F=local_root(2)
+    b=[]
+    for C in cosets(REAL):
+        U=R([1])
+        for r in C:
+            if r<q-r:
+                U=U*(1+pow(z,r,F)+pow(z,q-r,F))%F
+        assert U.degree()<=0 and int(U[0])%2==1
+        b.append((int(U[0])-1)//2)
+    assert b==[0,1,0,1,1,1,1,0,0]
+    return b
+
+
+def alpha_bits():
+    R,z,F=local_root(3)
+    pw=[pow(z,j,F) for j in range(q)]
+    out=[]
+    for C in cosets(COMPLEX):
+        # Higher q-conductor layers contribute 5 in total.
+        U=R([5])
+        for j in C:
+            U=U*(1+2*(pw[-2*j%q]+3*pw[2*j%q])+
+                 4*(pw[-3*j%q]+pw[-j%q]+pw[j]))%F
+        assert U.degree()<=0 and int(U[0])%2==1
+        out.append(int(U[0]))
+    assert out==[3,7,5,5,3,1,3,7,5,3,3,5,1,7,5,3,3,1]
+    u=[((x-1)//2)%2 for x in out]
+    v=[((x*x-1)//8)%2 for x in out]
+    assert u[:REAL]==u[REAL:]
+    return u,v
+
+
+def joint_signal():
+    x=nmod_poly([0,1],2)
+    D=x**COMPLEX-1
+    f=x**6+x**3+1
+    assert f.factor()[1]==[(f,1)]
+    assert pow(x,9,f)==1 and pow(x,3,f)!=1
+    a,r=gamma_bits()
+    u,v=alpha_bits()
+    pb=nmod_poly(unit_bits(),2)
+    P=lambda arr:nmod_poly(arr,2)
+    rev=lambda arr:[arr[-i%COMPLEX] for i in range(COMPLEX)]
+    Sv=(P(a)*P(rev(v))+P(r)*P(rev(u)))%D
+    assert Sv==1+x**6+x**15+x**17
+    assert Sv%f!=0 and P(a)%f!=0 and pb%f!=0 and Sv%(x+1)**2==0
+    unit=unit_bits()
+    assert P(unit+unit)*P(rev(u))%D==0
+    print("joint dyadic signal",Sv,"mod f²",Sv%(f*f),flush=True)
+    return x,f,Sv
+
+
+def candidates(x,f,S):
+    D=f*f
+    B=set()
+    base=Counter()
+    for i in range(COMPLEX):
+        for j in range(i+1,COMPLEX):
+            col=(x**(-i%COMPLEX)+x**(-j%COMPLEX))%D
+            if j-i==REAL:
+                assert col%f==0
+                continue
+            h,v,_=col.xgcd(D)
+            assert h==1
+            b=(S*v)%D
+            assert b%f!=0 and (b*col)%D==S%D
+            B.add(tuple(map(int,b.coeffs())))
+            base[tuple(map(int,(b%f).coeffs()))]+=1
+    assert len(B)==comb(18,2)-9==144
+    assert len(base)==comb(9,2)==36 and set(base.values())=={4}
+    unseen=set(B)
+    nums=[]
+    while unseen:
+        b=nmod_poly(list(next(iter(unseen))),2)
+        O={tuple(map(int,((x**i*b)%D).coeffs())) for i in range(18)}
+        assert len(O)==18 and O<=unseen
+        unseen-=O
+        nums.append(len(O))
+    assert len(nums)==8
+    print("single two-label collision:",len(B),"gamma functionals,",
+          len(base),"first-layer choices with four lifts each;",
+          len(nums),"full conjugacy classes after the unit screen",flush=True)
+
+
+if __name__=="__main__":
+    x,f,S=joint_signal()
+    candidates(x,f,S)

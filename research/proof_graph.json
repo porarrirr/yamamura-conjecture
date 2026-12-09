@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "cyclotomic-crt-defect-input": {
+      "title": "cyclotomic CRT defect input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CyclotomicCRTDefect",
+      "declaration": "Yamamura.Research.CyclotomicCRTDefect.defect_valuation_controls",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

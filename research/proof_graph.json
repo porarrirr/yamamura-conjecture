@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "power-trace-mod-input": {
+      "title": "power trace Frobenius invariance input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PowerTraceModInput",
+      "declaration": "Yamamura.Research.PowerTraceModInput.sum_pow_card_eq_sum",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

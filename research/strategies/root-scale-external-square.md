@@ -64,5 +64,12 @@ The test involves a degree roughly q harmonic resultant with varying
 coefficients and modulus; a fixed-polynomial quadratic-character
 estimate does not supply that statement. A useful formalization is
 the degree-O(q) geometric remainder and resultant identity before
-building a resumable verified certificate checker. This PR does
-not add a formal declaration or modify the target, graph or route.
+building a resumable verified certificate checker. Lean 4.36.0 now contains `Yamamura.Research.RootScaleExternalWitness`:
+kernel-reduced exact square degree, external-prime interval, harmonic-band
+quotient, hard-quarter inequalities, Euler certificates for the total/lower/upper
+residues, and the exact `q=7` small exception residues. The geometric remainder,
+resultant identity, independent finite census, and witness theorem remain
+unformalized. Local verification: PASS exact C++ replay (28 direct small resultant
+cross-checks; 33 hard prime roots; only exception q=7; q=7103 certificate);
+PASS 8 repository unit tests; `python3 scripts/verify.py --report .lake/imports.json`
+passed (4196 build jobs plus kernel replay and audit). This PR does not modify the target, graph or route.

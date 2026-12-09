@@ -1,6 +1,7 @@
 module
 
-public import Yamamura.Research.StructuralOdd
+public import Yamamura.Research.StructuralOddAction
+public import Yamamura.Research.StructuralOddFactor
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Group.Ultra

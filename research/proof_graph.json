@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "global-smith-cut-input": {
+      "title": "global Smith cut energy input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.GlobalSmithCutEnergy",
+      "declaration": "Yamamura.Research.GlobalSmithCutEnergy.two_block_min_le",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

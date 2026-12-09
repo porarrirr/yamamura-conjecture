@@ -71,3 +71,7 @@ Replay:
     lake env lean Yamamura/Research/GlobalSmithCutEnergy.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.GlobalSmithCutEnergy` now compiles under Lean 4.36 and is kernel-checked: cut polarization `(a+b)²=(a−b)²+4ab`, square parity, the two-block sign-averaging identity `Σ(a+b)²+Σ(a−b)²=2Σ(a²+b²)`, and the min-cut bound `min(Σ(a+b)²,Σ(a−b)²) ≤ Σ(a²+b²)` (the compressed block-energy divisibility core). Registered as graph node `global-smith-cut-input`. Smith tensors, lcm, and the mod-4 layer-count congruence remain unformalized.

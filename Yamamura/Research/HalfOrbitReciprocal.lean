@@ -2,10 +2,12 @@ module
 
 public import Mathlib.Tactic
 
+@[expose] public section
+
 namespace Yamamura.Research
 
 /-- Arithmetic contradiction at the endpoint of the reciprocal harmonic
-coefficient argument. Candidate: Lean has not been run. -/
+coefficient argument. Kernel-checked arithmetic endpoint of the reciprocal harmonic coefficient argument. -/
 public theorem halfOrbitCentralPlateauFalse {K : Type*} [Field K] (x : K)
     (h2 : (2 : K) ≠ 0)
     (ha : x^2 - x + 2 = 0)

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "prime-cofactor-valuation-odd": {
+      "title": "prime-cofactor正規化valuation奇数性",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimeCofactorValuation",
+      "declaration": "Yamamura.Research.PrimeCofactorValuation.normalized_valuation_odd",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

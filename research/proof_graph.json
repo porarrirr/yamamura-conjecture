@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "imaginary-quadratic-content-input": {
+      "title": "imaginary quadratic content input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ImaginaryQuadraticContent",
+      "declaration": "Yamamura.Research.ImaginaryQuadraticContent.integral_norm_form",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

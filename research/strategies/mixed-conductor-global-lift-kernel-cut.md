@@ -70,3 +70,17 @@ Replay:
     lake env lean Yamamura/Research/MixedConductorLiftKernel.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+
+## 6. Concurrent review and strict simultaneous-defect control above the degree
+
+Concurrent review through #420 identified #413/#414/#417, which independently establish the global q-adic cut/kernel mechanism, with sharper individual conductor/order-dependent depth bounds and a direct large-prime tail criterion. Credit these PRs explicitly. Theorem B as originally stated is a simpler, generally weaker consequence of their individual lifting restrictions; it is not a stronger result or a priority claim over those PRs. The actual delta retained here is the **simultaneous defect projection** of Theorem A, which can rule out a prime that passes every individual congruence of #413/#414, and the following actual independent above-degree control. This uses the already known #253 capacity; it is not a new proof of that capacity.
+
+Take the hard mixed square n=119^2=14161=7^2*17^2, c=n, C={n}, B all proper nonidentity divisors. Here H=3, p=44269>n is prime, p=1 mod 7 and mod 17, p^3=15 mod 49 and 154 mod 289. Thus p satisfies the individual upper-kernel congruences of #413/#414 (their individual depth levels are both 1), but the simultaneous defect is exactly 119>s-1=118. Hence p has even valuation in the primitive norm R_n; in fact the original #253 inequality excludes all support since B0=1, J=119. The genuine full **proper-conductor** gcd census, independently grouping every one of the n harmonic terms modulo each d, is
+
+    d:       7  17  49  119       289  833  2023
+    deg gcd: 0   0   0    1         0    0     0
+
+The sole gcd is X-10078 at d=119; its root has exact order 119. Its Teichmueller lift mod p^2 is 1540349933 and the direct complete normalized evaluation F_n(lift)=1802323797=40713*p mod p^2. Therefore the actual lower block has odd valuation, and Theorem A yields v_p(disc F_n) odd at p>n. This is a strict actual witness of the difference between individual subgroup tests and the joint defect test, not new overall degree coverage (#250 already covers s=119). The witness came from a bounded exploratory search; its proof uses only the displayed exact certificate and the general theorem. The full simultaneous test does not require an actual upper resultant or any assumed distribution of primes.
+
+A standalone independent replay of this control passed (seven full proper-conductor gcds and the full n-term p^2 evaluation). The initial scan found the example at its 27th eligible prime, after checking primes below 1,500,000 until the first hit; no universal coverage follows. The committed checker now includes this control. The universal nontriviality of the projected low kernels remains open. Consolidate with #413/#414/#417 rather than duplicating their stronger individual q-adic restrictions.

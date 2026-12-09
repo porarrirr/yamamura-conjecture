@@ -1,10 +1,10 @@
 # Natural density one on arbitrary polynomial degree sequences, uniformly in short intervals
 
-**Status:** mathematical proof candidate; no Lean verification. Refs #1 (target, exploration), #2 (local resultant), #48 (logarithmic density), #49 (natural density for odd squares and private exponent primes). This is a strictly stronger density conclusion than #48, not an individual-degree theorem. The proof below independently reconstructs the fixed-parameter prime selection in #49; it does not rely on #49's quantitative GRH claim.
+**Status:** mathematical proof candidate; no Lean verification. Refs #1 (target, exploration), #2 (local resultant), #48 (logarithmic density), #49 (natural density for odd squares and private exponent primes). This is a stronger density conclusion than #48, not an individual-degree theorem. **Concurrent overlap:** PR #57 was submitted while this work was in progress and independently derives essentially the same moment/CRT proof (also explicitly bounding witness primes by any fixed positive power of the degree). We retain #59 as an independent audit/replay and elementary Lean candidate, not a separate mathematical breakthrough. The proof below also gives the small-prime bound by taking e > 1/eta for any fixed eta > 0. The proof below independently reconstructs the fixed-parameter prime selection in #49; it does not rely on #49's quantitative GRH claim.
 
 ## Exact statement
 
-Let \(P\in\mathbb Z[T]\) have degree \(d\ge1\) and positive leading coefficient, and let \(a\bmod4\) satisfy \(P(a)\equiv1\pmod4\). Fix \(0<\delta\le1\) and an integer \(r\ge1\). There is \(c=c(P)>0\) such that, uniformly for \(T^\delta\le H\le cT\), as \(T\to\infty\), the fraction of integers \(t\in[T,T+H]\), \(t\equiv a\bmod4\), for which \(F_{P(t)}\) has fewer than \(r\) distinct prime-local discriminant nonsquare witnesses tends to zero. For \(\delta=1\) the interval assertion is interpreted with \(cT\le H\le T\) via subdivision into proportional blocks (or simply take any \(\delta'<1\)). More precisely the proof gives the displayed uniform assertion for every \(0<\delta<1\) and all sufficiently large \(T\).
+Let \(P\in\mathbb Z[T]\) have degree \(d\ge1\) and positive leading coefficient, and let \(a\bmod4\) satisfy \(P(a)\equiv1\pmod4\). Fix \(0<\delta<1\) and an integer \(r\ge1\). There is \(c=c(P)>0\) such that, uniformly for \(T^\delta\le H\le cT\), as \(T\to\infty\), the fraction of integers \(t\in[T,T+H]\), \(t\equiv a\bmod4\), for which \(F_{P(t)}\) has fewer than \(r\) distinct prime-local discriminant nonsquare witnesses tends to zero. For larger proportional windows one can subdivide into a bounded number of proportional blocks.
 
 Here a witness means a prime \(p\ge5\), \(p\nmid P(t)\), an integer \(e\ge1\) with \(2p^e\le P(t)<3p^e\), and
 \[
@@ -97,7 +97,7 @@ Run:
 
 Executed the same source in the available V8 isolate (runtime version not exposed). Exact integer finite-field checks: 20 primes with an exponent prime \(\ell\ge23\) and order factor \(Q>p^{0.55}\), five fixed polynomials of degrees 1–5, three cosets each, 300 complete second moments, 55,705 both-sign checks, 300 polynomial pushforward checks, and 730 independent full reduced-polynomial Euclidean resultants. All passed. Tests include character zeros and collisions; they do not verify the analytic asymptotic theorems or imply pointwise coverage. The bound uses a ceiling for \(\sqrt p\).
 
-Lean candidate \`PolynomialNaturalDensity.lean\` contains only elementary weighted-collision and sign-count lemmas, not the analytic theorem. Lean 4.36.0/cache/harness NOT RUN: lean, lake, elan absent and git clone/ls-remote fails DNS. First unresolved formal goals are the subgroup twisted-character identity, the Weil bound in the needed form, and the fixed-modulus prime-selection argument. Next:
+Lean candidate `PolynomialNaturalDensity.lean` contains only elementary weighted-collision and sign-count lemmas, not the analytic theorem. Lean 4.36.0/cache/harness NOT RUN: lean, lake, elan absent and git clone/ls-remote fails DNS. First unresolved formal goals are the subgroup twisted-character identity, the Weil bound in the needed form, and the fixed-modulus prime-selection argument. Next:
     lake exe cache get
     lake env lean Yamamura/Research/PolynomialNaturalDensity.lean
     python3 -m unittest discover -s tests

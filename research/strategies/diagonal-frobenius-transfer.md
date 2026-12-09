@@ -345,3 +345,7 @@ through specialization of a splitting-field root and the actual band.
 First mathematical gap: for every residual degree, find a useful prime
 not confined to a prescribed polynomial diagonal or its neighbor set.
 Nothing here proves the universal odd-square case.
+
+## Lean verification status
+
+`Yamamura.Research.DiagonalFrobeniusTransfer` compiles under Lean 4.36 and is kernel-checked: signed exponent transfer `∏(x^{p_j})^{a_j}=x^{Σp·a}` in commutative groups and orbit norm transfer — if every twisted orbit product is 1 then `(∏x_i)^{Σa}=1` — the orbit-product singularity finiteness core, plus Kummer root choice and rational denominator divisibility. Registered as graph node `diagonal-frobenius-transfer-input`. Splitting-field, Chebotarev, and integration bridges remain unformalized.

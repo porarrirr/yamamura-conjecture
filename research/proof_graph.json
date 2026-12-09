@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "harmonic-value-monic-remainder-roots": {
+      "title": "harmonic-value monic remainder roots",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.UnitPivotGcdDescent",
+      "declaration": "Yamamura.Research.UnitPivotGcdDescent.remainder_root_of_common_root",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

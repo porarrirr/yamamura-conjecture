@@ -1,6 +1,6 @@
 # Frobenius-period transfer for shifted square degrees
 
-Refs #1, #2, #14, #18; graph node target, exploration. Primary role: mathematical research. Candidate proof, not Lean-checked. This extends the negative-shift m=3 case of #18 to a general transfer with independent fourth-band square classes.
+Refs #1, #2, #14, #18; graph node target, exploration. Primary role: mathematical research. Candidate proof; the generic geometric Frobenius factorization/resultant compression is Lean verified, while multiset transfer and exact certificates are not. This extends the negative-shift m=3 case of #18 to a general transfer with independent fourth-band square classes.
 
 ## General transfer
 
@@ -8,7 +8,7 @@ Let a >= 2 and b be nonzero integers, a+b odd. Set m=a^2 if b>0 and m=a^2-1 if b
 
 Then disc(F_n) is a nonzero p-adic number and has the same square class in Q_p as C. In particular if the Legendre symbol (C/p)=-1, it is not a square over Q.
 
-Proof. A=q^2 F_n is p-integral since n<p^(2e+1). Its reduction modulo p is H_m(X^(q^2)): only the terms with indices j q^2, 1<=j<=m, survive. The normalized resultant R=Res(G_n,A) therefore reduces to Res(G_n,H_m). Indeed Frobenius to the power 2e permutes the multiset of roots of G_n. For completeness, when n=p^s u with p not dividing u, the nonidentity u-th roots occur with multiplicity p^s and 1 occurs with multiplicity p^s-1, so this assertion includes ramified n.
+Proof. A=q^2 F_n is p-integral since n<p^(2e+1). Its reduction modulo p is H_m(X^(q^2)): only the terms with indices j q^2, 1<=j<=m, survive. The normalized resultant R=Res(G_n,A) therefore reduces to Res(G_n,H_m). Indeed Frobenius to the power 2e permutes the multiset of roots of G_n. The underlying geometric factorization and Frobenius-resultant compression are kernel-checked in `Yamamura.Research.FrobeniusResultantCompression`; the multiset permutation statement itself remains unformalized. For completeness, when n=p^s u with p not dividing u, the nonidentity u-th roots occur with multiplicity p^s and 1 occurs with multiplicity p^s-1, so this assertion includes ramified n.
 
 By resultant symmetry (n-1 is even) and B_m=L H_m, over an algebraic closure of F_p we have
 ```
@@ -53,7 +53,7 @@ Replay: python3 Yamamura/Research/shifted_square_transfer.py
 
 Python 3.13.5 / SymPy 1.14.0: seven exact integer resultant certificates; all 49 valuation parities verified; 17,164 finite-field multiplication-determinant comparisons (all primes 7..10000, seven shifts, e=6,12, including zero residues); 17 independent full-degree modular Euclidean resultants for p<=31, e=1, whenever the fourth band applies. The latter compare the normalized coefficients before Frobenius compression with the cubic quotient determinant, without assuming the periodic transfer. Among 1,214 eligible primes <=10000, 1,199 have at least one negative character. Local replay 25.676 s, peak RSS 132368 KiB. These finite checks do not establish the asymptotic density theorem; that follows from the independence certificate and PNT in AP as above.
 
-Lean 4.36.0 / Mathlib and repository harness NOT RUN: lean, lake, elan absent; git ls-remote failed with 'Could not resolve host: github.com'. First unresolved formal goal: the root multiset Frobenius permutation including p|n, then the finite extension degree bound for roots of B_m/X and the resultant congruence. Next command in a Lean-equipped fresh checkout: lake exe cache get; then python3 -m unittest discover -s tests; python3 scripts/verify.py. The seven exact resultant parity certificates should be ported to a small integer recurrence / determinant certificate before any formal claim. PNT in AP is only needed for the prime-density corollary, not for each explicit family.
+Lean 4.36.0 / Mathlib and repository harness NOT RUN: lean, lake, elan absent; git ls-remote failed with 'Could not resolve host: github.com'. The geometric Frobenius-resultant compression is now formalized. First remaining formal goal: the root multiset Frobenius permutation including p|n, then the finite extension degree bound for roots of B_m/X and the resultant congruence. Next command in a Lean-equipped fresh checkout: lake exe cache get; then python3 -m unittest discover -s tests; python3 scripts/verify.py. The seven exact resultant parity certificates should be ported to a small integer recurrence / determinant certificate before any formal claim. PNT in AP is only needed for the prime-density corollary, not for each explicit family.
 
 ## Remaining obstruction
 

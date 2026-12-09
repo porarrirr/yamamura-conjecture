@@ -44,4 +44,19 @@ theorem diff_const_zero (a : Fin 4) :
   funext x
   fin_cases a <;> fin_cases x <;> decide
 
+
+/-- Exact hard square dimensions of the small and 24-digit support-box controls. -/
+theorem support_box_hard_dimensions :
+    663 ^ 2 = 439569 ∧
+    3 * 2 ^ 17 ≤ 439569 ∧ 439569 < 7 * 2 ^ 16 ∧
+    683928379597 ^ 2 = 467758028418178125882409 ∧
+    3 * 2 ^ 77 ≤ 467758028418178125882409 ∧
+    467758028418178125882409 < 7 * 2 ^ 76 := by
+  exact ⟨rfl, by decide, by decide, rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    40960 + 536 + 31 + 4 = 41531 := by
+  rfl
+
 end Yamamura.Research.AllActiveSupportBoxes

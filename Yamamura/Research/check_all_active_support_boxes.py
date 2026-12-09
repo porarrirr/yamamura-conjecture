@@ -28,8 +28,8 @@ def signs(xs, r, p):
 
 
 def expected(mask, j):
-    return int(mask.bit_count() == 1 or
-               (mask.bit_count() == 2 and mask < 1 << j))
+    return int(bin(mask).count("1") == 1 or
+               (bin(mask).count("1") == 2 and mask < 1 << j))
 
 
 def test():
@@ -74,7 +74,7 @@ def test():
                 m=d//prod(qs[i] for h,i in enumerate(support) if sub>>h&1)
                 w=(pow(-2,m,p)-1)%p
                 assert w
-                v=v*(pow(w,-1,p) if sub.bit_count()%2 else w)%p
+                v=v*(pow(w,-1,p) if bin(sub).count("1")%2 else w)%p
             acc[mask]^=bit(v,p)
             norm_count+=1
             if d<=1200:

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "dyadic-interval-length-input": {
+      "title": "dyadic interval square-root length input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.DyadicIntervalInput",
+      "declaration": "Yamamura.Research.DyadicIntervalInput.dyadic_interval_length_lower",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

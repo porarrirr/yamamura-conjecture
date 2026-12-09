@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "local-inertia-affine-multiplier-order": {
+      "title": "local inertia affine multiplier order",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AffineMultiplierOrder",
+      "declaration": "Yamamura.Research.AffineMultiplierOrder.affineIter_sub_center",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -1,7 +1,7 @@
 # All degrees 21q, and a depth-independent odd-orbit filter
 
 Refs #1 (target/exploration), #54, #90, #95, #98, #100, #109.
-Primary role: mathematical research. Prose proof candidate; not Lean verified.
+Primary role: mathematical research; Frobenius resultant compression is Lean verified, while normalized harmonic reduction is not. Prose proof candidate; not Lean verified.
 No target, graph or active route changes.
 
 ## Theorem candidate

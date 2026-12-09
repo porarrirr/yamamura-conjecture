@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "square-exponent-input": {
+      "title": "even-exponent squareness input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SquareExponentInput",
+      "declaration": "Yamamura.Research.SquareExponentInput.isSquare_pow_of_even_exponent",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

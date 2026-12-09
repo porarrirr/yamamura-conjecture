@@ -259,4 +259,53 @@ theorem sixthFactor_no_odd_torsion {R : Type*} [Field R] [CharP R 11]
   have : Fact (2 < 11) := ⟨by decide⟩
   exact CharP.neg_one_ne_one R 11 (by simpa only [hn.neg_one_pow] using e)
 
+/-- The two marked points exhaust the odd-order zero set of the leading log. -/
+theorem ninthLog_odd_torsion_roots {R : Type*} [Field R] [CharP R 11]
+    {x : R} {n : ℕ} (hn : Odd n) (hxn : x ^ n = 1) (hr : ninthLog x = 0) :
+    x = 3 ∨ x = 9 := by
+  have hc : (11 : R) = 0 := CharP.cast_eq_zero R 11
+  have h5 : (5 : R) ≠ 0 := by
+    intro H
+    exact (by decide : ¬11 ∣ 5) ((CharP.cast_eq_zero_iff R 11 5).1 H)
+  have hx : x ≠ 0 := by
+    intro H
+    have hn0 : n ≠ 0 := by
+      rintro rfl
+      exact (by decide : ¬ Odd (0 : ℕ)) hn
+    rw [H, zero_pow hn0] at hxn
+    exact zero_ne_one hxn
+  rw [ninthLog_factorization] at hr
+  have h' := (mul_eq_zero.mp hr)
+  rcases h' with h' | hg
+  · rcases mul_eq_zero.mp h' with h' | h8
+    · rcases mul_eq_zero.mp h' with h' | h2
+      · exact ((mul_ne_zero h5 hx) h').elim
+      · right
+        calc
+          x = (x + 2) - 2 := by ring
+          _ = 9 - 11 := by rw [h2]; ring
+          _ = 9 := by rw [hc, sub_zero]
+    · left
+      calc
+        x = (x + 8) - 8 := by ring
+        _ = 3 - 11 := by rw [h8]; ring
+        _ = 3 := by rw [hc, sub_zero]
+  · exact (sixthFactor_no_odd_torsion hg hn hxn).elim
+
+theorem marked_odd_roots {R : Type*} [CommRing R] [CharP R 11] :
+    ninthLog (3 : R) = 0 ∧ ninthLog (9 : R) = 0 ∧
+    (3 : R) ^ 5 = 1 ∧ (9 : R) ^ 5 = 1 := by
+  have hc : (11 : R) = 0 := CharP.cast_eq_zero R 11
+  have h3 : (3 : R) + 8 = 11 := by ring
+  have h9 : (9 : R) + 2 = 11 := by ring
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [ninthLog_factorization, h3, hc, mul_zero, zero_mul]
+  · rw [ninthLog_factorization, h9, hc, mul_zero, zero_mul, zero_mul]
+  · calc
+      (3 : R) ^ 5 = 1 + 22 * 11 := by ring
+      _ = 1 := by rw [hc, mul_zero, add_zero]
+  · calc
+      (9 : R) ^ 5 = 1 + 5368 * 11 := by ring
+      _ = 1 := by rw [hc, mul_zero, add_zero]
+
 end Yamamura.ElevenTwoTraceBand

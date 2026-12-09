@@ -107,7 +107,7 @@ def main():
     # Overlapping synthetic bases: rank cannot be inferred from separate nonsquareness.
     assert rank2([v for _,v in gcd_basis([6,10,15])])==2
     assert rank2([v for _,v in gcd_basis([12,18,50])])==2
-    print('PASS: two exact norm pairs, eight auxiliary-prime signatures, split norm and valuation controls, gcd-free rank')
+    print('PASS: two exact norm pairs, nine auxiliary-prime signatures, split norm and valuation controls, gcd-free rank')
 
 if __name__=='__main__':
     main()

@@ -266,6 +266,31 @@ neither case has any paired or inert content, even at
 unexamined large primes; the already-known individual
 rational witnesses are not claimed as new degree results.
 
+### Last-product projection (optional larger exact replay)
+
+For the order-\(q\) step at \(d=q^j,\ j\ge2\), put
+\(Y=X^q\). The minimal polynomial is \(\Phi_d(X)=\Phi_{d/q}(Y)\);
+over the smaller coefficient field write each factor as
+\(\sum_{r=0}^{q-1}X^r B_r(Y)\). Split the \(q\) conjugates as
+\(B\) on one side and \(C\) on the other (multiply the extra
+conjugate into \(C\) first). The full product is invariant
+and hence belongs to \(X^0\). Its exact coefficient is just
+\[
+ B_0 C_0+Y\sum_{r=1}^{q-1}B_r C_{q-r}
+      \pmod{\Phi_{d/q}(Y)} .
+\]
+It is unnecessary to expand the large final product in
+the top field. For a large degree the shorter unprojected
+multiplication is streamed in blocks modulo \(X^d-1\) and
+then reduced modulo \(\Phi_d\). Small controls check direct,
+projected, and forced-streaming products independently.
+With the projected multiplication an isolated exact run
+for \(n=79^2\) completed in about 203 seconds; it gave
+actual \(g=1\) and norm bit length 56144642. This is a test
+of the global content criterion on an actual height where
+the earlier full final convolution was killed, not a new
+degree frontier.
+
 The first remaining obligation is to show that the **actual**
 content has Jacobi sign \(+1\), or to rule out \(T/g=\pm U^2\)
 even for contents of sign \(-1\). This requirement is global:

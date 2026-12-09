@@ -1,6 +1,6 @@
 # Frobenius orbit parity and safe-prime multipliers (candidate)
 
-Refs #1, #54, #40, #109 and concurrent #111. Graph node target, exploration. Primary role: mathematical research. #111 supplies stronger finite split-only certificates for five specific multipliers, including 23. The new scope here is a factorization-free **general** parity theorem for arbitrary odd multipliers, a uniform safe-prime corollary (not limited to five m), identity-fiber cancellation checks for odd powers, and exact new finite coverage for 23 and 47. No target, graph or selected route changes.
+Refs #1, #54, #40, #109 and concurrent #111. Graph node target, exploration. Primary role: mathematical research; orbit-length valuation parity arithmetic is Lean verified, while ramified-fiber base-field membership is not. #111 supplies stronger finite split-only certificates for five specific multipliers, including 23. The new scope here is a factorization-free **general** parity theorem for arbitrary odd multipliers, a uniform safe-prime corollary (not limited to five m), identity-fiber cancellation checks for odd powers, and exact new finite coverage for 23 and 47. No target, graph or selected route changes.
 
 ## 1. General ramified orbit parity
 

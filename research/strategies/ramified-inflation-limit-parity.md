@@ -79,3 +79,7 @@ First formal goal: the residue-class bijection and inverse-pair sum in ZMod (p^(
     python3 scripts/verify.py
 
 First remaining mathematical goal: rule out a squareclass-zero outcome for every candidate prime at a prescribed hard-quarter composite square, or construct an unramified witness; periodicity alone cannot provide it.
+
+## Lean inverse-pairing input
+
+`Yamamura.Research.RamifiedInflationLimit` compiled and kernel-replayed clean (cutoff count arithmetic). Additionally `Yamamura.Research.InversePairingInput` kernel-checks the first formal goal inputs: multiplication bijections on residue classes, inversion involution, the inverse fixed-point dichotomy `x⁻¹ = x ↔ x² = 1`, inverse-pair sum symmetry, and the period-four power iteration `x^(4k) = (x⁴)^k`. The group-algebra congruence, harmonic coefficient stabilization proof, and actual resultant assembly remain unformalized.

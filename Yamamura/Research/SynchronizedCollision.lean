@@ -57,4 +57,16 @@ theorem projective_product_identity {R : Type*} [CommRing R]
       a*b*(a+b-c-h)*(a+b+c+h) - (a*b-c*h)*(a+b)^2 := by
   ring
 
+
+/-- Exact hard dimensions of the surviving actual collision control. -/
+theorem collision_hard_dimensions :
+    3579 ^ 2 = 12809241 ∧
+    3 * 2 ^ 22 ≤ 12809241 ∧ 12809241 < 7 * 2 ^ 21 := by
+  exact ⟨rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    17764 + 8 + 6 + 17764 = 35542 := by
+  rfl
+
 end Yamamura.Research.SynchronizedCollision

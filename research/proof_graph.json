@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "cut-kernel-order-packing-input": {
+      "title": "cut kernel order packing input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CutKernelOrderPacking",
+      "declaration": "Yamamura.Research.CutKernelOrderPacking.mass_bound",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

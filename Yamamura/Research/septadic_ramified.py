@@ -16,6 +16,9 @@ def harmonic_tree():
             assert total
             v=vp(total)-6
             if v>0: found[k]=v
+            if v==1 and k%2:
+                expected={295:3,299:4,337:5,341:4,14675:4,16731:5,16735:5}
+                assert total//7**7%7==expected[k] != 6
     assert found==POS
     print('harmonic nodes checked:',len(nodes),'positive:',found)
 

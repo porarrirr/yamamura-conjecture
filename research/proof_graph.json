@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "joint-rough-kernel-input": {
+      "title": "joint rough kernel compatibility input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.JointRoughKernelCompatibility",
+      "declaration": "Yamamura.Research.JointRoughKernelCompatibility.independent_bound",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

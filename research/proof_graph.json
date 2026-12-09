@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "residual-character-prime-basis-input": {
+      "title": "residual character prime basis input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ResidualCharacterPrimeBasis",
+      "declaration": "Yamamura.Research.ResidualCharacterPrimeBasis.actual_n49_probe11_nonresidues",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

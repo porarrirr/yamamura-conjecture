@@ -56,3 +56,7 @@ Verification: Python standard-library standalone replay PASS, independent SymPy 
 ## 6. What remains open
 
 No proof that for every residual hard n there is a partition, cutoff B, and character list with r>0 and the strict collision budget inequality. In particular all actual V_i can have zero character signatures at the chosen probes (r=0), and the collision mass can exceed the bound even for r>0. The exact factored sumset of #395 is not replaced by a stronger universally decisive test. No uniform upper bound on the large actual collision budget, nor all-even exclusion, has been established. This is a quantitative sufficient selector and a new global constraint, not a complete proof, a new infinite-family theorem, or a claim that the final proof obligation is discharged. No Target/Result/graph/STATUS/route/workflow/verifier changes.
+
+## Lean verification status
+
+`Yamamura.Research.ResidualCharacterPrimeBasis` now compiles under Lean 4.36 and is kernel-checked: exact n=49 mod-11 residues, Legendre nonresidue controls at 11 for both actual resultants, character-vector controls, and xor-rank certificates. Registered as graph node `residual-character-prime-basis-input`. Quotient binary character rank, private-prime count, the greedy bound, and the actual Smith bridge remain unformalized.

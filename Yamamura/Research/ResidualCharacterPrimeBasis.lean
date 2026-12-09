@@ -2,6 +2,8 @@ module
 
 namespace Yamamura.Research.ResidualCharacterPrimeBasis
 
+public section
+
 /-- Linear modular exponentiation for the small exact character certificates. -/
 def modPowLinear (x k m : Nat) : Nat :=
   match k with
@@ -69,5 +71,7 @@ theorem n49_two_nonzero_private_columns :
     legendreBit resultant7N49 11 = 1 ∧ legendreBit resultant49N49 11 = 1 ∧
     (1 : Nat) ≠ 0 := by
   exact ⟨rfl, rfl, by decide⟩
+
+end
 
 end Yamamura.Research.ResidualCharacterPrimeBasis

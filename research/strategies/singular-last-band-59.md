@@ -1,6 +1,6 @@
 # Singular last-band 59-adic witnesses for odd square degrees
 
-Refs #1 (target, exploration), #2, #9, #11, #17, #23. Primary role: mathematical research. Candidate proof; Lean not run. Concurrent last-band p=11 scope is distinct: this note treats eight double roots of H_58 over F_59 and their collective first-order norm. No target, graph or active-route changes.
+Refs #1 (target, exploration), #2, #9, #11, #17, #23. Primary role: mathematical research. Candidate proof; the finite base/digit tables are Lean verified, while gcd, lifting and norm arguments are not. Concurrent last-band p=11 scope is distinct: this note treats eight double roots of H_58 over F_59 and their collective first-order norm. No target, graph or active-route changes.
 
 ## Statement
 Let p=59, L=p^8-1, n=s² with s positive odd, p∤s and gcd(s,L)=29. Suppose q=p^e, e≥2, 58q≤n<59q. Set r=floor(n/p^(e-1))-58p (0≤r≤58).
@@ -41,7 +41,7 @@ The interval of square roots has length tending to infinity. In particular for a
 
 Run python3 Yamamura/Research/last_band_59.py (Python 3.13.5, SymPy 1.14.0). Exact replay: all 59 digits, 472 direct surviving-coefficient root values, six independent polynomial gcd and complementary resultant checks across square, nonsquare and zero controls, and two additional dyadic-unresolved examples. It computes E mod H by binary geometric sum modulo D*H followed by exact division by D, avoiding division by zero at a common root. It computes first-order root values directly from all surviving coefficients, independently of the full-block cancellation. 11.92 s, 129912 KiB peak RSS. An initial run attempting 59 full complementary checks timed out at 30 s; the reported replay uses six such checks and retains all 59 direct digit checks. No full rational discriminant or degree-n matrix was evaluated for these large n.
 
-Lean/lake/elan absent; git ls-remote failed DNS. Lean v4.36.0, cache, repository tests and verifier NOT RUN. LastBand59.lean is an uncompiled finite-arithmetic candidate with kernel decide, not a verified declaration. First unresolved Lean goal: check the eight base residues and digit table; next formalize the finite gcd and splitting bound, reciprocal complement, and the stationary root evaluation. Next commands:
+The eight base residues and the nonsquare/zero digit tables are kernel-compiled in `Yamamura.Research.LastBand59` and marked formal. First remaining Lean goal: formalize the finite gcd and splitting bound, reciprocal complement, and the stationary root evaluation. Next commands:
  lake exe cache get
  lake env lean Yamamura/Research/LastBand59.lean
  python3 Yamamura/Research/last_band_59.py

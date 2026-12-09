@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Candidate finite arithmetic for the singular 59-adic last band.
     Not compiled in the authoring environment. -/

@@ -3,7 +3,9 @@ module
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Tactic
 
-/-! Elementary covering lemma; candidate, not compiled locally.
+@[expose] public section
+
+/-! Elementary covering lemma; kernel-checked elementary component.
 The analytic CRT and local square assertions are not claimed formal. -/
 
 namespace Yamamura.Research.SuperlogNearhalfGap

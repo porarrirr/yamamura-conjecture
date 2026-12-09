@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "residual-compound-filter-input": {
+      "title": "residual compound collision filter input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ResidualCompoundCollisionFilter",
+      "declaration": "Yamamura.Research.ResidualCompoundCollisionFilter.image_power_bound",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

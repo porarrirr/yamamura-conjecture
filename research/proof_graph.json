@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "aligned-collision-input": {
+      "title": "aligned collision index input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AlignedCollisionIndex",
+      "declaration": "Yamamura.Research.AlignedCollisionIndex.four_min_bound",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -156,13 +156,18 @@ def log_derivative(a):
     return (n-1+n*rho[0]-rho(1))/4
 
 
-def raw_singletons(a):
+def raw_singletons(a, use_annihilator=False):
     # Strip every prime where content or geometric collision could contribute.
     # No matrix reduction, target resultant factorization, or content recovery.
     n=len(a)-1
     A=fmpz_poly(a)
     raw=2**(n-1)*int(fmpz_poly([1]*n).resultant(A))
-    den=int(log_derivative(a).denominator)
+    if use_annihilator:
+        U,V,_=jets(a)
+        den=lcm(*(int(ratio_mod(U,U-V,q).denom())
+                  for _,q in cyclotomic_trace_polys(n)))
+    else:
+        den=int(log_derivative(a).denominator)
     assert raw>0 and raw%den==0
     return remove_support(raw,2*n*(raw//den)), raw
 
@@ -249,7 +254,7 @@ def check(a,control=None, full=True):
             remove_support(val,2*n*(val//ds_fast))==
             remove_support(val,2*n*(val//trace_denom)))
     fast=remove_support(val*c,2*n*(val*c//trace_denom))
-    assert fast==remove_support(clean,c)
+    assert fast==remove_support(clean,c)==remove_support(val*c,2*n*(val*c//ds_fast))
     pair_mass=prod(d**(N-1-j) for j,d in enumerate(ds))
     if full:
         disc=abs(int(e.resultant(e.derivative()))//int(e.leading_coefficient()))
@@ -267,12 +272,14 @@ def check(a,control=None, full=True):
 if __name__=="__main__":
     ap=ArgumentParser()
     ap.add_argument("--raw", nargs="+", type=int, default=[])
+    ap.add_argument("--annihilator", action="store_true",
+                    help="use real-conductor half-degree inversions with --raw")
     args=ap.parse_args()
     start=monotonic()
     if args.raw:
         for n in args.raw:
             t=monotonic()
-            x,r=raw_singletons(actual(n))
+            x,r=raw_singletons(actual(n),args.annihilator)
             print("raw singleton",n,"raw bits",r.bit_length(),"singleton bits",x.bit_length(),
                   "singleton square",isqrt(x)**2==x,"elapsed",round(monotonic()-t,2),flush=True)
         raise SystemExit(0)

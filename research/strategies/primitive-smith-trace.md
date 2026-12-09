@@ -139,7 +139,15 @@ integers. Taking the part of \(W\) prime to \(2n(W/b)\)
 therefore returns precisely the singleton component with
 content primes deleted. Its nonsquareness again proves the target
 nonsquare. It requires just one ordinary resultant and one rational
-inversion. If one strips the support of \(L\) too, any witness has
+inversion. Alternatively replace \(b\) by \(d_N\) itself:
+the resulting singleton part away \(2n\) is unchanged, although
+the two denominators need not agree at a multi-trace prime.
+The latter variant uses rational inversions in the separate real
+conductor fields; for example invoke it with `--raw 441 --annihilator`.
+At degree 441 both methods produce the same nonsquare 279393-bit
+singleton component. In a representative local replay the
+product real-field inversion path took about 15 seconds,
+compared with about 109 seconds for the full complex inversion. If one strips the support of \(L\) too, any witness has
 \(p>n\), where the original polynomial is integral; exactly one
 simple root of its derivative is also a root of the polynomial.
 The corresponding repeated root of the reduction is double.

@@ -1,0 +1,5 @@
+# Fixed local sets plus the prime root cannot cover prime even powers
+
+Refs #1, #14, #23, #36. Candidate refutation of auxiliary claim: for any fixed h>=1 and reduced prime progression a mod M, a finite set S of rational primes together with the varying root ell suffices to witness discriminant nonsquareness at every n=ell^(2h) in that progression.
+
+[Claim B of the accompanying argument](../strategies/prime-root-log-density.md) proves the opposite: for each S there are arbitrarily large intervals of a common positive multiplicative width in which every progression prime ell gives a local square at every prime in S union {ell}. The intervals contain arbitrarily many progression primes. The proof uses simultaneous recurrence of the finitely many leading-digit phases, the first odd-prime band and an independent third-dyadic-quarter trace computation. This is stronger than mere infinitude and also gives positive upper relative natural density for the escape set. No claim of rational squareness is made. A varying auxiliary prime distinct from ell, or a global arithmetic argument, remains necessary. Lean NOT RUN; analytic and algebraic argument remains a candidate.

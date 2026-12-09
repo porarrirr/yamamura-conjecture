@@ -31,7 +31,25 @@ theorem pairing (xs : List (ℕ × ℕ)) :
 theorem layerPair (a b j : ℕ) (h : b ≤ a) :
     (((if j ≤ a then 1 else 0) + (if j ≤ b then 1 else 0)) : ℕ) % 2 =
       (if b < j ∧ j ≤ a then 1 else 0) := by
-  by_cases ha : j ≤ a <;> by_cases hb : j ≤ b <;>
-    simp [ha, hb] <;> omega
+  by_cases hb : j ≤ b
+  · have ha : j ≤ a := le_trans hb h
+    simp [ha, hb, not_lt_of_ge hb]
+  · by_cases ha : j ≤ a
+    · have hbj : b < j := Nat.lt_of_not_ge hb
+      simp [ha, hb, hbj]
+    · simp [ha, hb, Nat.lt_of_not_ge hb]
+
+
+/-- Exact hard-degree compression dimensions. -/
+theorem hard_compression_dimensions :
+    5 ^ 2 = 25 ∧
+    3 * 2 ^ 3 ≤ 25 ∧ 25 < 7 * 2 ^ 2 ∧
+    0 < 4 := by
+  exact ⟨rfl, by decide, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    8000 + 4 + 5061 = 13065 := by
+  rfl
 
 end Yamamura.Research.AlternatingSmithLayers

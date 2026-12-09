@@ -2,7 +2,7 @@ import Mathlib
 
 /-! Finite arithmetic candidate for the p=71 third-band two-root depth
 certificate. The harmonic-prefix and norm bridges remain prose obligations.
-This file has not been compiled. -/
+It is now locally compiled; those bridges remain unformalized. -/
 
 namespace Yamamura.Research.P71TwoRootDepth
 
@@ -37,5 +37,18 @@ theorem thirdDigit29 :
     (List.range 71).filter (fun u => depthTwo29 u == 0) = [64] := by decide
 
 theorem oddTotal : (1 + 2 : Nat) % 2 = 1 := by decide
+
+
+/-- Exact hard-quarter dimensions of the larger explicit control. -/
+theorem large_hard_dimensions :
+    240856171465 ^ 2 = 58011695332777480246225 ∧
+    3 * 2 ^ 74 ≤ 58011695332777480246225 ∧
+    58011695332777480246225 < 7 * 2 ^ 73 := by
+  exact ⟨rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    10082 + 18 + 2 = 10102 := by
+  rfl
 
 end Yamamura.Research.P71TwoRootDepth

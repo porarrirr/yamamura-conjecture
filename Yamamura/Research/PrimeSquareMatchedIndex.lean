@@ -16,4 +16,14 @@ theorem four_difference_identity {R : Type*} [CommRing R] (x u y v : R) :
       (x*u-y*v)^2 + (x+u-y-v)*((x+u)*y*v-(y+v)*x*u) := by
   ring
 
+/-- The additional reciprocal-projective generator preserves the lower bound. -/
+theorem projective_min_bound (a b c d : ℕ) :
+    min (a + b) (c + d) ≤ min (a+d) (c+b) + min (a+c) (d+b) := by
+  by_cases h₁ : a+d ≤ c+b <;> by_cases h₂ : a+c ≤ d+b <;>
+    by_cases h₃ : a+b ≤ c+d <;> simp [min_def, *] <;> omega
+
+theorem projective_identity {R : Type*} [CommRing R] (x u y v : R) :
+    (x*v-y*u)*(x*y-v*u) = y*v*(x+u)^2-x*u*(y+v)^2 := by
+  ring
+
 end Yamamura.Research.PrimeSquareMatchedIndex

@@ -138,6 +138,21 @@ of the nonzero zero-extended character on \(\mathbb Z/f\) would be
 identically zero. Here the Fourier transform is invertible since
 \(f\) is odd; this proof works directly in characteristic 2.
 
+For \(n=q^{2h}\) and \(q>3\), (2) also gives a short
+necessary-and-sufficient test: the full odd real word is
+nontrivial exactly when \(3\notin H_{q^{2h}}\). Any
+nontrivial character has conductor a positive power of \(q\),
+so no factor from an omitted prime occurs; the surviving
+characters are exactly those nontrivial on the image of 3.
+When 2 generates the whole odd part of \(G_{q^{2h}}\), the
+word is identically square. This is a restriction on this
+proof route, not on the actual discriminant at odd primes. An actual illustration is
+\(643^2=413449\) in Q3: the order of \(2\bmod643^2\)
+is \(137602=2\cdot107\cdot643\), so \(E_n\) is a nontrivial
+cubic field, but \(3^{137602}\equiv1\bmod643^2\). The ambient
+unit group is cyclic and its 2-Sylow is already in \(\langle2\rangle\),
+so 3 lies in \(H_n\) and the entire mode vanishes.
+
 This calculation both explains the extra-factor losses seen in #490
 and supplies composite **diagonal** characters invisible in each
 prime-power field by itself. It is also explicit about the full
@@ -424,6 +439,21 @@ cross-conductor cancellation and the separate \(3\)-only
 rational factor. Thus this forces an actual marked prime
 for all real-silent degrees in this family, **not** an odd
 rational valuation or a complete proof for them.
+
+## 7. The inert alternative is a genuine obstacle
+
+It cannot be disposed of by claiming that an actual marked
+inert prime must be rescued by its rational angular unit.
+[Two exact controls at 503](../failures/q3-oriented-inert-mark-not-local-witness.md)
+give \(n=3^{280}7^{136}\) and \(n=3^{148}7^{332}\), both in
+Q3. Each has a unique singular orbit, of order 63, relative
+depth one and negative probe symbol. The rational squareclass
+at 503 is nonetheless trivial, once because both angular
+factors are squares and once because both are nonsquares.
+They recur in two infinite subfamilies. These counterexamples
+are to **local rescue at a below-degree oriented-inert
+prime**, not to the Yamamura conjecture or to a stricter
+above-degree or fully split rescue assertion.
 
 ## Replay and boundary
 

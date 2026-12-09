@@ -349,10 +349,22 @@ def compressed_37_control():
     print("actual compressed silent Q3 degree",n,"has repaired mod-4 period",flush=True)
 
 
+def silent_prime_square():
+    q=643
+    n=q*q
+    harmonic_digit(n)
+    o=137602
+    assert isprime(q) and pow(2,o,n)==1 and pow(3,o,n)==1
+    assert [pow(2,o//f,n) for f in (2,107,643)] == [413448,121531,160108]
+    assert q*(q-1)//o==3
+    print("actual silent prime-square quotient",n,3,flush=True)
+
+
 if __name__ == "__main__":
     diagonal_field()
     genuine_below_degree_control()
     oriented_probe()
+    silent_prime_square()
     compressed_37_control()
     test(441, [(1,63),(2,63)])
     test(3249, [(1,171),(2,171)])

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "alternating-smith-exponent-input": {
+      "title": "alternating Smith exponent input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AlternatingSmithExponent",
+      "declaration": "Yamamura.Research.AlternatingSmithExponent.square_mod_four_bit",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

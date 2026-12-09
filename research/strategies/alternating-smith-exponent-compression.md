@@ -66,3 +66,7 @@ First formal goal: compile the elementary pair factorization, then Smith invaria
 ## Concurrent review through #404
 
 #402 and #403 independently obtained the alternating Smith quotient, exponent divisibility, fourth-power comparison, and the same n=115²,p=11 control. #404 independently extends that compression to an actual-character size dichotomy using Burgess, including a stronger small-prime witness threshold for a nontrivial squarefree kernel. Credit these results explicitly; the core compression and hard control here are independent corroboration, not a new theorem relative to those PRs. The distinct component in this note is the above-degree CRT identification with the single harmonic multiplication matrix and the exact interpretation of its exponent as the minimal rational inverse denominator, with its elementary residual gap criterion. No novelty claim beyond this connection; the gap is conditional and #404 provides stronger character thresholds. No new degree exclusion or universal proof.
+
+## Lean verification status
+
+`Yamamura.Research.AlternatingSmithExponent` now compiles under Lean 4.36 and is kernel-checked: pair factorization `u(uk)=k·u²`, adjacent-pair compression `(bd)(ac)²`, square mod-four bit `z²%4=z%2` (layer parity extraction), and residual factor bound. Registered as graph node `alternating-smith-exponent-input`. Smith invariant factor layer parity, the single-matrix CRT, and the harmonic inverse denominator bridge remain unformalized.

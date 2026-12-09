@@ -109,6 +109,100 @@ discriminant over $\mathbb Q_{11}$ despite a vanishing leading
 residue. The first hard-quarter term is $k=5$ ($n=116433099033889$).
 This extension is not Lean-formalized in this submission.
 
+## All-depth parity of the pure-root part (paper proof)
+
+The bound $w\le e$ is unnecessary if one keeps a scalar at each
+cyclotomic height. Still assume $p\nmid n$ and $\rho\ne0$. For
+$0\le d<r$, set
+$$
+ A_d=T+p^{e+r}
+    +\sum_{\ell=1}^{d}p^{e+\ell}
+      \sum_{\substack{1\le j\le np^\ell\\p\nmid j}}\frac1j,
+ \qquad E_d=e+2d+1.
+$$
+Then the exact valuation contribution of roots of order $p^{r-d}$ is
+$$
+ \varphi(p^{r-d})\,\min\!\left(v_p(A_d),E_d+\frac1{p-1}\right)
+ \quad(v_p(0)=+\infty).
+$$
+After removing its valuation, the pure-root orbit product is $1\bmod p$.
+Thus its square class is a single $p$ exactly when
+$A_d\equiv0\bmod p^{E_d+1}$, and otherwise is trivial.
+In particular, writing $J$ for the number of such heights,
+$$
+ [\Delta(F_{np^r})]/[\Delta(F_n)]
+   =[(-1)^{(p^r-1)/2}p^{r+J}].
+$$
+For $r$ even and odd-square $n$, an odd $J$ is a witness at $p$
+by itself since the old normalized resultant is a unit.
+
+Here is the block calculation proving the formula. For $j\ge1$, $p\nmid b$,
+and $d\ge0$,
+$$
+ \sum_{a=0}^{np^d-1}\frac1{b+p^j a}\equiv\frac{np^d}{b}\pmod{p^{d+1}}.
+$$
+For one block of length $p^d$, induct on $d$ and replace
+$a=a_0+kp^{d-1}$ with $0\le a_0<p^{d-1}$, $0\le k<p$.
+The quadratic remainder of the reciprocal expansion is divisible by
+$p^{d+1}$ since $2(j+d-1)\ge d+1$. The linear terms sum to zero
+modulo $p^{d+1}$ because $p\mid\sum_{k=0}^{p-1}k$. The constant
+terms give $p$ times the length-$p^{d-1}$ sum with the same base
+denominator, to which induction applies. For $n$ consecutive
+blocks the shifts in $b$ are multiples of $p$, so the displayed
+residue follows.
+
+For a primitive $p^{r-d}$-th root $\eta$, separate the terms in
+$B_{np^r}(\eta)$ by the valuation of their denominator. Its constant
+part from indices of valuation at least $r-d$ and the coefficient of
+$X^0$ is precisely $A_d$. At the first variable layer $\ell=d+1$,
+put $t=\eta^{p^{r-d-1}}$ (primitive $p$-th root). The block
+congruence shows that this layer is
+$$
+ p^{E_d}\left(n\sum_{b=1}^{p-1}t^b/b+O(p)\right).
+$$
+For $\ell>d+1$, $\eta^{p^{r-\ell}}$ has order $p^{\ell-d}$.
+Grouping indices by their residue class modulo $p^{\ell-d}$
+again gives blocks of length $np^d$, so these layers have
+valuation at least $e+\ell+d\ge E_d+1$.
+The finite logarithm $\sum_{b=1}^{p-1}t^b/b$ has valuation
+$1/(p-1)$: its constant at $t=1$ is zero modulo $p$ and its
+linear coefficient is $p-1\not\equiv0\bmod p$. The value of
+$(t-1)$ has valuation $1/(p-1)$ and higher Taylor terms have
+strictly larger valuation. The integer valuation of $A_d$ cannot
+equal this fractional valuation after multiplying by $p^{E_d}$.
+
+If the scalar dominates, the normalized orbit product has residue
+$(A_d/p^{v_p(A_d)})^{\varphi(p^{r-d})}=1$. If the variable layer
+dominates, divide each factor by $p^{E_d}(t-1)$. The remaining
+units all reduce to $-n$, whose orbit product is $1$. The
+product of the $t-1$ over the orbit equals $p^{p^{r-d-1}}$ exactly,
+of odd valuation. These products are rational, so the unit
+residue computed in the splitting field is the ordinary prime-field
+residue. The nonidentity prime-to-$p$ part stays unchanged as above,
+which proves the displayed square-class transfer.
+
+There is also a one-scalar version. Put $W=B_{np^r}(1)$.
+The difference $W-A_d$ is divisible by $p^{e+2d+2}$: for every
+$\ell>d$, pair $j$ with $np^\ell-j$ in the unit-denominator sum.
+Their reciprocal sum has valuation at least $\ell$, so the layer
+contributes valuation at least $e+2\ell$. Therefore
+$$
+ J=\min\!\left(r,\max\!\left(0,\left\lfloor
+   \frac{v_p(W)-e}{2}\right\rfloor\right)\right).
+$$
+Equivalently the switches form an initial segment of depths.
+The scalar $W$ is a $p$-integral rational number; only its
+residue modulo $p^{e+2r}$ is needed for $J$.
+
+For a fixed base, the limit
+$\mathcal L=\lim_{a\to\infty}p^{e+a}\mathcal H_{np^a}$ exists by
+the same pairing, and the formula may use
+$v_p(\mathcal L+p^{e+r})$ instead of $v_p(W)$, with the same truncation.
+If $\mathcal L\ne0$ and $r>v_p(\mathcal L)-e$, the count stabilizes
+at $\max(0,\lfloor(v_p(\mathcal L)-e)/2\rfloor)$.
+If $\mathcal L=0$, the count is $\lfloor r/2\rfloor$.
+This does not assert that either behavior occurs for all square bases.
+
 ## Every non-hard odd-square seed has infinitely many hard-quarter descendants
 
 Let $m=a^2\ge9$ be an odd-square seed outside the third dyadic quarter.
@@ -172,7 +266,9 @@ five explicit prime choices, including two hard-quarter seeds,
 plus the separate Lean certificate for $(9,163)$ (monic harmonic residue
 154, first hard-quarter $k=5$). It also checks the two-leading-digit
 identity for $p=3,5,7,11$ and $e=1,2$, the pure-root congruence at
-$(n,p)=(4489,11)$ for $r=1,2$, and the $w>e$ valuation counterexample. The
+$(n,p)=(4489,11)$ for $r=1,2$, and the $w>e$ valuation counterexample.
+The all-depth formula is compared with independent exact multiplication
+matrix determinants for eight $(n,p,e,r)$ cases. The
 listed $k$ is the first hard-quarter term.
 
 | seed $m$ | prime | harmonic residue | first hard-quarter $k$ |

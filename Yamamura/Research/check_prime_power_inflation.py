@@ -174,6 +174,64 @@ def check_singular_tower():
     print(f"singular tower: T/p ≡ 5 mod 11; exact pure-root reductions for r=1,2; hard k={k}")
 
 
+def val(x, p):
+    if not x:
+        return float("inf")
+    v = 0
+    while x % p == 0:
+        x //= p
+        v += 1
+    return v
+
+
+def pure_orbit_norm_data(a, p, h, precision):
+    """Extract valuation and unit of an actual order-p**h orbit determinant."""
+    mod = p**precision
+    ph, lo = p**h, p**(h-1)
+    cyclo = [int(i % lo == 0) for i in range(ph-lo+1)]
+    red = rem(a, cyclo, mod)
+    u = min(val(x, p) for x in red)
+    assert u < precision
+    mod1 = p**(precision-u)
+    norm = bareiss(multiplication_matrix([x//p**u for x in red], cyclo, mod1)) % mod1
+    assert norm != 0, "insufficient precision in the orbit determinant"
+    v = val(norm, p)
+    return (ph-lo)*u + v, norm//p**v % p
+
+
+def check_all_depth():
+    cases = ((7,3,1,1), (7,3,1,2), (7,3,1,3),
+             (4489,11,3,1), (4489,11,3,2),
+             (10591,11,3,1), (10591,11,3,2),
+             (10583,11,3,2))
+    for n,p,e,r in cases:
+        precision = 24
+        mod = p**precision
+        a = pure_root_coeffs(n,p,e,r,mod)
+        t = (pure_root_coeffs(n,p,e,0,mod)[0] - p**e) % mod
+        scalar = (t + p**(e+r)) % mod
+        predicted = []
+        switches = 0
+        for d in range(r):
+            h = r-d
+            exp = e+2*d+1
+            phi = p**h-p**(h-1)
+            use_fractional = val(scalar,p) > exp
+            switches += use_fractional
+            expected = exp*phi+p**(h-1) if use_fractional else val(scalar,p)*phi
+            actual = pure_orbit_norm_data(a,p,h,precision)
+            assert actual == (expected, 1), (n,p,e,r,d,expected,actual)
+            predicted.append(expected)
+            if d+1 < r:
+                ell = d+1
+                add = sum(pow(j,-1,mod) for j in range(1,n*p**ell+1) if j%p)
+                scalar = (scalar + p**(e+ell)*add) % mod
+        w = val(sum(a) % mod, p)
+        from_one_scalar = min(r, max(0, (w-e)//2)) if w != float("inf") else r
+        assert switches == from_one_scalar
+        print(f"all-depth n={n}, p={p}, r={r}: orbit valuations {predicted}; J={switches}")
+
+
 def main():
     tested, direct, singular, nonsingular = 0, 0, 0, 0
     for p in filter(is_prime, range(3, 44, 2)):
@@ -227,6 +285,7 @@ def main():
     assert band_residue(m, n*p*p, p) == 0
     print(f"singularity control n={n}, p={p}, unit residue before={orig}, after=0")
     check_singular_tower()
+    check_all_depth()
     assert (band_residue(9, 9, 163) * pow(9, 8, 163)) % 163 == 154 and pow(154,81,163) == 162
     assert next(k for k in range(1,201) if quarter(9*163**(2*k)) == 6) == 5
     print(f"PASS {tested} inflation cases ({nonsingular} stable, {singular} singular), "

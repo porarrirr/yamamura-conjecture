@@ -1,7 +1,7 @@
 # Two harmonic moments and a new deep ramified family
 
 Refs #1 (target, exploration), #40, #80, #100, #105.
-Primary role: mathematical research. No target, graph or route changes.
+Primary role: mathematical research; the first harmonic moment cancellation is Lean verified, while second moments/valuation comparison are not. No target, graph or route changes.
 
 ## New family
 

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "first-harmonic-moment-cancellation": {
+      "title": "第一harmonic moment消去",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.GeometricWeightedSum",
+      "declaration": "Yamamura.Research.GeometricWeightedSum.weighted_geom_sum_mul_one_sub",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

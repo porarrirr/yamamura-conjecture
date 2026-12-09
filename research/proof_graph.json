@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "diagonal-frobenius-transfer-input": {
+      "title": "diagonal frobenius transfer input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.DiagonalFrobeniusTransfer",
+      "declaration": "Yamamura.Research.DiagonalFrobeniusTransfer.orbit_norm_transfer",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "mixed-orbit-signed-power-symmetry": {
+      "title": "mixed-orbit signed power symmetry",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.MixedOrbitSymmetry",
+      "declaration": "Yamamura.Research.MixedOrbitSymmetry.signed_power_norm_eq_unsigned",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

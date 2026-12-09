@@ -1,6 +1,6 @@
 # Fixed multipliers 25 and 27: cyclotomic-layer exceptions and square towers
 
-Refs #1 (target, exploration), #54, #99, #109, #40. Primary role: mathematical research. Candidate only; no Lean verification or route selection.
+Refs #1 (target, exploration), #54, #99, #109, #40. Primary role: mathematical research; Frobenius/resultant compression algebra is Lean verified, while full normalized harmonic reduction is not. Candidate only; no Lean verification or route selection.
 
 ## Exact claims
 

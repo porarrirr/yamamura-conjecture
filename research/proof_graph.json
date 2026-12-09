@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "ray-class-square-norm-input": {
+      "title": "ray class square norm input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RayClassSquareNorm",
+      "declaration": "Yamamura.Research.RayClassSquareNorm.odd_cycle_product_square",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

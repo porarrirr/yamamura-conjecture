@@ -34,4 +34,15 @@ theorem inverse_pair_upper (a b c d : ℕ) :
   simp only [min_def]
   split_ifs <;> omega
 
+
+/-- Exact hard dimensions of the n=441 obstruction control. -/
+theorem hard_control_dimensions :
+    21 ^ 2 = 441 ∧ 3 * 2 ^ 7 ≤ 441 ∧ 441 < 7 * 2 ^ 6 := by
+  exact ⟨rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    2401 + 3 + 1 + 2 = 2407 := by
+  rfl
+
 end Yamamura.Research.RealQuadraticTwistCut

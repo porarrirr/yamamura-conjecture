@@ -84,7 +84,7 @@ For every odd square $n = s^2$, every prime $p \ge 5$ with $2p^e \le n < 3p^e$ (
 
 ## 4. First Unresolved Formal Goal & Next Commands
 
-- **First unresolved formal goal**: Compile `universal_fermat_quotient_cancellation` and `bandTwoSingularCoeff_zero_tail` in `Yamamura/Research/ArbitraryBandSingularValuation.lean`, then discharge `bandTwo_singular_odd_valuation_witness_candidate` by formalizing the Hensel lift $\omega(-2) \in \mathbb{Z}_p$ and connecting $v_p(p^e F_n(\omega(-2))) = 1$ to `¬ IsSquare (Yamamura.truncatedLog n).discr` via the #151 / #202 resultant bridge.
+- **First unresolved formal goal**: `universal_fermat_quotient_cancellation` and `bandTwoSingularCoeff_zero_tail` are now kernel-checked in `Yamamura/Research/ArbitraryBandSingularValuation.lean`; next discharge `bandTwo_singular_odd_valuation_witness_candidate` by formalizing the Hensel lift $\omega(-2) \in \mathbb{Z}_p$ and connecting $v_p(p^e F_n(\omega(-2))) = 1$ to `¬ IsSquare (Yamamura.truncatedLog n).discr` via the #151 / #202 resultant bridge.
 - **Next commands (in an environment with Lean 4.36.0)**:
   ```sh
   lake exe cache get

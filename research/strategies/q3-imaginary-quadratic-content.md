@@ -255,6 +255,17 @@ Commands: `python3 Yamamura/Research/check_imaginary_quadratic_content.py`,
 identity and modular algebra, not genus theory, relative
 cyclotomic norms or the Jacobi-symbol conclusion.
 
+Optional full integer replays completed at \(n=3^8\) and
+\(n=59^2\), each in about 40–44 seconds in this environment
+with the sparse tower implementation. Both have **actual
+content 1**. The respective rational norm bit lengths are
+62019260 and 17409163. For each norm, the checker additionally
+compares three independent direct modular resultants at
+1000000007, 1000000009 and 2147483647. This verifies that
+neither case has any paired or inert content, even at
+unexamined large primes; the already-known individual
+rational witnesses are not claimed as new degree results.
+
 The first remaining obligation is to show that the **actual**
 content has Jacobi sign \(+1\), or to rule out \(T/g=\pm U^2\)
 even for contents of sign \(-1\). This requirement is global:

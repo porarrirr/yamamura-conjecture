@@ -163,6 +163,18 @@ def exact(q,e):
     if q == 7 and e == 2:
         psi = fmpz_poly([1]*n)
         assert psi.resultant(fmpz_poly(folded)) == P
+    controls = {
+        (3, 8): (31009629, 31009630, 62019260),
+        (59, 2): (8704581, 8704579, 17409163),
+    }
+    if (q,e) in controls:
+        assert g == 1 and not square
+        assert (abs(a).bit_length(),abs(b).bit_length(),P.bit_length()) == controls[q,e]
+        for p in (1000000007, 1000000009, 2147483647):
+            psi_p = nmod_poly([1]*n,p)
+            direct_p = psi_p.resultant(nmod_poly([int(z%p) for z in folded],p))
+            assert int(direct_p) == int(P%p)
+        print("three independent direct modular resultants PASS",flush=True)
     return g,P
 
 

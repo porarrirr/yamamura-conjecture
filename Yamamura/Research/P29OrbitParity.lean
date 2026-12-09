@@ -24,7 +24,7 @@ def harmonic (n a m phi : ℕ) : ℕ :=
     if i % 29 = 0 then (st.1,z)
     else ((st.1 + z * powMod i m (phi-1)) % m,z)) (0,1)).1
 
-def secondDigit (m a r c : ℕ) : ℕ :=
+public def secondDigit (m a r c : ℕ) : ℕ :=
   (harmonic m a 841 812 / 29 + c + harmonic (29*m+r) (a%29) 29 28) % 29
 
 set_option maxRecDepth 100000 in

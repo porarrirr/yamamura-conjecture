@@ -119,4 +119,16 @@ theorem degree_seven_signal :
     bits 7 [1,0,0,1,1,0,1] [0,1,0,0,0,1,0] =
       [0,1,0,1,0,0,0] := by decide
 
+/-- Add the class of the extra prime 5 at conductor 127. The full
+cubic push is zero, but the degree-nine word is not. -/
+theorem composite_degree_nine_word :
+    bits 9 [0,0,1,1,0,0,0,0,1] [1,0,1,1,0,0,0,0,1] =
+      [1,1,1,0,1,1,1,0,0] := by decide
+
+def foldModThree (a : List ℕ) : List ℕ :=
+  (List.range 3).map fun j => (a[j]! + a[j+3]! + a[j+6]!) % 2
+
+theorem composite_cubic_digit_zero :
+    foldModThree [1,0,1,1,0,0,0,0,1] = [0,0,0] := by decide
+
 end Yamamura.FaithfulDyadicModes

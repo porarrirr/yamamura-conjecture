@@ -191,6 +191,117 @@ These restrictions on actual support follow from reciprocity,
 not from a search for a likely prime. They do not yet exclude
 even rational cancellation above degree.
 
+## 4. Neutral bad primes and residual signed pools
+
+The dyadic probe need not be an S-unit globally. It is sufficient
+that at every odd prime where the probe might not be a unit,
+the actual \(T\) be a local square at all places of \(E\).
+Such primes have Hilbert symbol 1 for every translate and are
+simply omitted from the equation. Two elementary sources of
+neutrality for \(n=q^2\) are useful:
+
+* At the degree prime \(q\), the unique maximal denominator
+  makes each normalized harmonic value a unit; its real
+  product has a square residue. The pushed \(T\) is a square
+  by Hensel at every place over \(q\).
+* At an odd prime of leading digit 1, the normalized
+  harmonic residue is a nonzero monomial. In its real product
+  the monomial cancels and only a square scalar remains. Again
+  the pushed \(T\) is locally square. This concerns the
+  values at each place, not merely their rational norm.
+
+These permit \(\gamma=\eta_0-\eta_1\) at conductor 631
+of degree 7 (norm \(-2^{11}631\)), and
+\(\eta_0-\eta_2\) at conductors 911 and 953 of degrees
+5 and 7 (norms \(2^6 911\), \(2^{11}953\)). Their only
+odd bad prime is the neutral degree prime; all three retain
+faithful signals also for arbitrary Q3 powers by the same
+maximal-denominator argument, though the finite below-degree
+pool check here is only for their squares. At conductor 641
+of degree 5 the period \(\eta_0\) has norm \(2^{10}5\).
+At the actual Q3 degree \(641^2\), the prime 5 is in leading
+digit 1 (\(5^8\le641^2<2\cdot5^8\)), so this otherwise
+split bad prime is neutral. No uniform leading-digit statement
+over all powers at 5 is used.
+
+An above-degree conclusion also follows when there **are**
+singular below-degree rows but their sum vanishes in the
+selected modes. The extended exact results are:
+
+| prime root \(q\) | split odd primes through \(q^2\) | odd order | nonconstant logs | signed residual |
+|---:|---:|---:|---:|---|
+| 631 | 4823 | 2410 | 1298 | no singular row |
+| 641 | 6939 | 49 | 27 | two depth-one singleton rows, cancel in the faithful component |
+| 911 | 13254 | 6611 | 3477 | no singular row |
+| 953 | 10245 | 1292 | 675 | one two-root row, both depth one in the same E label |
+
+At \(q=641\), the two rows are at \(p=3847,139739\);
+both binary products reduce to \(X^2\bmod\Phi_5\),
+so they cancel in that mode. Each is independently an odd
+**rational** valuation witness at that particular degree.
+The faithful signal still forces above-degree projected
+support at a prime \(p\equiv1\pmod{641}\). At \(q=953\),
+the sole row is at \(p=1907\): roots 1461 and 1094 both
+have depth one and collapse to the same real E label,
+so its projected binary row is zero. Both faithful cubic
+modes therefore retain above-degree support. The pair is
+also **locally square** rationally: the normalized critical
+units are 551 and 404, and the remaining resultant is 1662
+modulo 1907. Their product is the square unit 313. The
+compressed resultant before leading-coefficient correction
+is 1114; omitting that correction would give the wrong
+quadratic character. If the nonsingular root polynomial
+is Q and its remainder mod the short log H is C, the
+correction is lc(H)^(deg Q - deg C) times
+(-1)^((deg Q - deg C) deg H). The result is independently checked
+against the full nonidentity root polynomial with the two
+factors removed. These examples
+distinguish global signature cancellation from rational local
+squareness. The depth checks use two modulo-\(p^2\) evaluations
+at exact root lifts, plus independent degree-layer gcds.
+
+## 5. A mixed conductor where the unmodified cubic push is silent
+
+The exact real dyadic digit of #465, using all conductor
+factors for an odd square, multiplies the prime-power vector by
+\(1+[r^{-1}]\) for each extra prime \(r\ne3,q\). With the
+labels of §1 the associated \(S\) is consequently multiplied
+by \(1+X^{[r]}\). For the degree-9 field at 127, this retains
+a faithful mode whenever each extra class is nonidentity.
+An extra prime of class **order 3** in the degree-9 quotient
+kills the full unmodified cubic push, but does not kill the
+faithful degree-9 cut. In particular this gives actual split-prime
+support for all Q3 degrees \(n=(127r)^2\) with \(r\ne3,127\)
+prime in either of those two classes. There are infinitely many
+such prime \(r\) in Q3 intervals by the prime number theorem
+in fixed progressions (each interval for \(r\) has fixed
+positive relative length). This does not preclude an adaptive
+cubic cutoff of the kind studied in #472.
+
+For the actual composite Q3 degree \(635^2=403225\) the extra
+prime 5 has class 6 (with primitive root 3). The faithful
+signal is \(X^5+X^4+X^3+X^2+X\) modulo \(\Phi_9\).
+The full below-degree split-pool check has 3753 primes, of
+which 1873 have odd bottom order and 1011 nonconstant leading
+logs. Rational norm factors with no order-127 component are
+constant across the labels (so invisible to the faithful
+mode). At the actual degree primes, 127 has full decomposition
+group and 5 has nontrivial decomposition group, so neither
+contributes to the faithful component.
+
+After removing order-dividing-25 factors, the four nonzero
+critical gcds are at \(p=2287,15241,31751,146051\), with
+single roots of orders \(127,635,3175,3175\) respectively.
+Their exact stationary depths are one; the independent full
+nonidentity gcd is a singleton in each case, so each is also
+a rational valuation witness at this degree. The below-degree
+sum in the faithful component is
+\(X^5+X^4+X^3+X^2+1\), leaving the nonzero residual
+\(X+1\). Thus **in addition** there is actual above-degree
+odd projected support in the degree-9 field, despite the
+vanishing of the full cubic digit. The resulting above-degree existence statement follows from
+the residual reciprocity equation, not a search above degree.
+
 ## Replay and the remaining obligation
 
 Run `python3 Yamamura/Research/check_faithful_dyadic_modes.py`

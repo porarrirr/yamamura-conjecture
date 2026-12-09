@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "parity-relative-collision-input": {
+      "title": "prime square parity relative collision input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimeSquareParityRelativeCollision",
+      "declaration": "Yamamura.Research.PrimeSquareParityRelativeCollision.direct_mod_two",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

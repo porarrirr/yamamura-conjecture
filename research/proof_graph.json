@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "prime-order-common-root-resultant": {
+      "title": "prime-order subgroup共通根resultant",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CommonRootResultant",
+      "declaration": "Yamamura.Research.CommonRootResultant.resultant_eq_zero_of_common_root",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

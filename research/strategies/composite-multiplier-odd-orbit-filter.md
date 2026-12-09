@@ -1,6 +1,6 @@
 # Composite multipliers: prime-order subgroup filters
 
-Refs #1 (graph node target, exploration), #109, #119, #118, #121. Primary role: mathematical research. This is a candidate argument, not a Lean-verified result. The fixed target and graph are unchanged.
+Refs #1 (graph node target, exploration), #109, #119, #118, #121. Primary role: mathematical research; the common-root resultant obstruction is Lean verified, while tame fiber norm valuation is not. This is a candidate argument, not a Lean-verified result. The fixed target and graph are unchanged.
 
 ## Exact claim
 

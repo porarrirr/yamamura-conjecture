@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "p31-harmonic-derivative": {
+      "title": "調和微分と幾和代数",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SingularCyclotomicTaylor",
+      "declaration": "Yamamura.derivative_harmonicPoly",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

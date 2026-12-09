@@ -52,3 +52,18 @@ Python 3.13.5, SymPy 1.14.0. Run:
 The published reference is Cullinan–Gajek-Leonard, INTEGERS 25 (2025) A39, https://math.colgate.edu/~integers/z39/z39.pdf, especially sections 4–5 for limitations of the large-prime approach. Not claiming novelty relative to unpublished external work.
 
 Lean 4.36 / Mathlib and standard harness NOT RUN (lean/lake unavailable, git DNS failure). No Lean declaration is marked formal. First formal obligation: prove the Eisenstein-basis valuation equality for the unique minimum, then norm of uniformizer and residue norm of units. For the infinite family, first formalize the sum of inverses of all nonzero residues as zero and split the rational polynomial evaluation by p-divisibility; this is a smaller independent formalization task. Next commands: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py. Remaining mathematical obstruction: a degree-dependent local witness or global norm nonsquareness for odd square n, in particular prime-power squares.
+
+## A singular-prime witness for infinitely many square degrees
+
+The preceding harmonic-cluster theorem and norm squareclass identity also give a square-degree family, not just odd exponents. Take p=11, m=67^2=4489, c=3, t=3, b=2k with k>=1. Then 11^3<=m<11^4 and floor(m/11^3)=3. Also gcd(m,11)=1, m≡4 mod5, and m≡1 mod11.
+
+In F_11[X], H_3(X)=X+X^2/2+X^3/3=4X(X−1)(X−3). The element 3 has order 5 in F_11^*, and 5∤m, so H_3 has no nontrivial m-th root. The rational harmonic sum satisfies 11^3 H_4489 ≡55 mod121, hence s=1. Exact computation, with no large rationals: for each j=1,...,4489 write j=11^a u, 11∤u, and sum 11^(3−a) * inverse(u,121) modulo 121; the result is 55. See the added certificate script.
+
+Thus for n=4489·11^(2k), V=v_11(R_n)=11^(2k)−1, even but positive. The normalized unit squareclass of R_n equals that of the unramified block by the norm theorem; there every factor is a unit. Writing G_m=(X^m−1)/(X−1), its reduction is, up to the square scalar (L_n/11^(b+c))^(m−1),
+    product_(ω^m=1,ω≠1) H_3(ω)
+    =4^(m−1) · 1 · m · G_m(3).
+Indeed raising ω to 11^(b+c) permutes the roots, their product is 1, and m−1 is even. Since 3^m≡3^4≡4 mod11,
+    G_m(3)=(3^m−1)/2 ≡7 mod11,
+a quadratic nonresidue (7^5≡−1 mod11). The factor m is a square. Hence the normalized unit of R_n is a nonsquare. The factor n/L_n^(n−1) is itself a rational square, so disc(F_n) is not a square in Q_11, and therefore not in Q.
+
+Conclusion: Yamamura's conjecture holds (conditional only on the published alternating-group containment) for every degree n=(67·11^k)^2, k>=1. The smallest degree is 543169. This lies in the singular resultant case (V>0), where the unit-reduction test of #2 cannot directly apply, and the hypothesis p>m of #10 fails. This is an infinite family of odd square degrees. No claim that it is disjoint from all other local witnesses or that it covers all odd squares. First formal obligation for this family: the harmonic sum certificate modulo 121, followed by the norm squareclass theorem.

@@ -1,6 +1,6 @@
 # Near-half prime witnesses for odd square degrees
 
-Role: mathematical/refutation research, exploration, target node (Refs #1, #49, #52). No target, graph, or active-route changes. Lean and standard harness NOT RUN: no lean/lake/elan installed locally.
+Role: mathematical/refutation research, exploration, target node (Refs #1, #49, #52). No target, graph, or active-route changes. The short-exponent reduction is Lean verified; resultant and finite-field connections are not.
 
 ## Exact offset criterion
 
@@ -46,4 +46,4 @@ Even restricting s to primes in any fixed reduced progression does not repair a 
 
 Pointwise existence of a witness with variable offset k (or in another band) for all odd square s>=7. Finite tests and density-one results do not imply this. Fixed offsets fail even among prime roots. The next analytic route is a uniform estimate for primes p=(s²-k)/2 with k=3 mod 4 in a growing interval, weighted by the varying characters of A_k; the required estimate is not established. Standard GRH for a single Dirichlet character with modulus of size exponential in n does not directly settle this range.
 
-Lean candidate: NearHalfPrimeWitness.lean isolates the short-exponent reduction assuming the Fermat identity. First unresolved formal goal is connecting it to the monic resultant reduction in #49; first run lake exe cache get; lake env lean Yamamura/Research/NearHalfPrimeWitness.lean; python3 -m unittest discover -s tests; python3 scripts/verify.py. Candidate only. Published reduction: Cullinan–Gajek-Leonard, INTEGERS 25 (2025), A39, https://math.colgate.edu/~integers/z39/z39.pdf.
+`NearHalfPrimeWitness.lean` kernel-checks the short-exponent reduction assuming the Fermat identity. First unresolved formal goal is connecting it to the monic resultant reduction in #49; first run lake exe cache get; lake env lean Yamamura/Research/NearHalfPrimeWitness.lean; python3 -m unittest discover -s tests; python3 scripts/verify.py. Published reduction: Cullinan–Gajek-Leonard, INTEGERS 25 (2025), A39, https://math.colgate.edu/~integers/z39/z39.pdf.

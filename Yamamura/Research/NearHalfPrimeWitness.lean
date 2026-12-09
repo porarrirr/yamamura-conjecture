@@ -3,8 +3,10 @@ module
 public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Data.Nat.Basic
 
-/-! Candidate only; Lean not run. Isolates short-exponent identity from
-the resultant and finite-field obligations. -/
+@[expose] public section
+
+/-! Kernel-checked short-exponent identity isolating short-exponent identity from
+the algebraic exponent reduction; resultant and finite-field obligations remain unformalized. -/
 
 namespace Yamamura.Research.NearHalfPrimeWitness
 

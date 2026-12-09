@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "stationary-etale-exponent-bound": {
+      "title": "停留Taylor項の指数下界",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.StationaryEtaleNorm",
+      "declaration": "Yamamura.Research.stationary_exponent_bound",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

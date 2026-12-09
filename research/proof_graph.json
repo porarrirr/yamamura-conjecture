@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "compression-barrier-quadratic-norm-countermodel": {
+      "title": "compression-barrier quadratic norm countermodel input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.QuadraticMultiplicationNorm",
+      "declaration": "Yamamura.Research.QuadraticMultiplicationNorm.det_quadraticMulMatrix",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -101,3 +101,7 @@ Lean, Mathlib cache, repository tests and verifier NOT RUN.
 First formalization goal: the finite-field cyclotomic factor
 reduction and its resultant identity, separate from recurrence
 and the fixed-modulus prime number theorem.
+
+## Lean verification status
+
+`Yamamura.Research.RamifiedWitnessEscape` compiles under Lean 4.36 and is kernel-checked: factorwise square propagation through products and even-multiplicity collapse `x^(2k) = (x^k)^2` — the stated first formalization inputs for the factorwise Frobenius reduction, plus exact seed scale arithmetic. Registered as graph node `ramified-witness-escape-input`. Homogeneous logarithmic recurrence, the fixed-modulus prime number theorem in arithmetic progressions, and resultant bridges remain unformalized.

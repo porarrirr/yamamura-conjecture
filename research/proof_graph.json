@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "ramified-witness-escape-input": {
+      "title": "ramified witness escape input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RamifiedWitnessEscape",
+      "declaration": "Yamamura.Research.RamifiedWitnessEscape.factorwise_square_product",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

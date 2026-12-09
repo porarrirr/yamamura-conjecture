@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "exterior-smith-truncation-input": {
+      "title": "exterior Smith truncation input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ExteriorSmithTruncation",
+      "declaration": "Yamamura.Research.ExteriorSmithTruncation.pascal_error_nonneg",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

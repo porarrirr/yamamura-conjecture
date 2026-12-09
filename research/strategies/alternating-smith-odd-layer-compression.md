@@ -59,3 +59,7 @@ First formal goal: compile the Pascal-error module, then formalize the truncated
     python3 scripts/verify.py
 
 No Target, Result, graph, route, STATUS, workflow or verifier changes.
+
+## Lean verification status
+
+`Yamamura.Research.ExteriorSmithTruncation` now compiles under Lean 4.36 and is kernel-checked: nonnegative signed Pascal remainder — any `F(r+1,b+1)=F(r+1,b)+2F(r,b)` with nonnegative edges is everywhere nonnegative (`pascal_error_nonneg`, the truncation power-quotient input). Registered as graph node `exterior-smith-truncation-input`. Truncated binomial identification, exterior layer counts, and the actual exterior bridge remain unformalized.

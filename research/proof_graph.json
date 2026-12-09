@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "shift-ten-finite-difference-table": {
+      "title": "shift-ten finite difference table",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ShiftTenMixedOrders",
+      "declaration": "Yamamura.Research.ShiftTenMixedOrders.second_difference",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

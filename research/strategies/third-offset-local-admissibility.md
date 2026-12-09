@@ -40,8 +40,8 @@ within every admissible Frobenius branch, among residues s modulo 8M
 avoiding the excluded primes, half are negative, with no independence
 assumption on prime factors of the trace seed.
 
-A split residue class exists iff (13∤r) or (r ≢2mod3).
-A swapped residue class exists iff (13∤r) or (r ≢0mod3).
+A split residue class exists iff (13∤r) or (r ≢2 mod 3).
+A swapped residue class exists iff (13∤r) or (r ≢0 mod 3).
 Indeed ((P/39)=(P/3)(P/13)), and ((P/ell)=((s^2+r)/ell)).
 At 3 the possible nonzero signs for r mod 3 equal +, both, −
 respectively. At 13 if (13 divides r) only + is possible; otherwise
@@ -89,4 +89,139 @@ lake exe cache get Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol Mathlib.Data
 python3 -m unittest discover -s tests
 python3 scripts/verify.py --report .lake/imports.json
 python3 Yamamura/Research/check_third_offset_local_admissibility.py
+~~~
+
+## Independent connection to the actual discriminant
+
+Compose the standalone signed-offset work above with the exact formal
+third-band sources of #349 at ba86cd69c5bd85f6348e80f8b71d9bf4af7515d6.
+From that checkout copy the exact `ThirdOffsetLocalAdmissibility.lean`
+file from this PR's `b399db5c18952bdc81780f866fb2f409a49d5da7`.
+Save the following as
+`Yamamura/Research/ActualThirdOffsetProgressionReplay.lean`.
+`lake build Yamamura.Research.ActualThirdOffsetProgressionReplay` passed
+(6,639 jobs); `lake env leanchecker --verbose Yamamura.Research.ActualThirdOffsetProgressionReplay`
+exited 0. The endpoint depends only on propext, Classical.choice, and
+Quot.sound. This verifies the actual discriminant at every sufficiently
+large prime value of the selected quadratic, with no assumption asserting
+existence of such values.
+
+~~~lean
+module
+public import Yamamura.Research.ThirdOffsetLocalAdmissibility
+import all Yamamura.Research.ThirdOffsetLocalAdmissibility
+public import Yamamura.Research.NearFourthThirdBand
+import Mathlib.Tactic
+
+@[expose] public section
+
+open Polynomial
+open scoped NumberTheorySymbols
+
+namespace Yamamura.Research.ActualThirdOffsetProgressionReplay
+open ThirdOffsetLocalAdmissibility NearFourthThirdBand
+
+private theorem trace0 : traceSeq 0=2 := by decide
+private theorem trace1 : traceSeq 1= -3 := by decide
+private theorem tracestep (j : ℕ) : traceSeq (j+2)= -3*traceSeq (j+1)-12*traceSeq j := by
+  rw [traceSeq]
+
+def offsetExponent (r : ℕ) (split : Bool) : ℕ := if split then r-4 else r+4
+
+def actualSeed (r : ℕ) (split : Bool) : ℤ :=
+  let k := offsetExponent r split
+  if split then 33*(6^k+2^k-traceSeq k) else 33*(6^k+3^8*2^k-3^4*traceSeq k)
+
+def actualModulus (r : ℕ) (split : Bool) : ℕ := 429*(actualSeed r split).toNat
+
+private theorem exponent_mod8 (r : ℕ) (split : Bool) (hr : r%8=3)
+    (hsmall : split=true → 11≤r) : offsetExponent r split%8=7 := by
+  cases split
+  · simp only [offsetExponent,Bool.false_eq_true,ite_false]
+    omega
+  · have h := hsmall rfl
+    simp only [offsetExponent,ite_true]
+    omega
+
+theorem actualSeed_pos_mod8 (r : ℕ) (split : Bool) (hr : r%8=3)
+    (hsmall : split=true → 11≤r) :
+    0<actualSeed r split ∧ actualSeed r split%8=7 := by
+  have hk := exponent_mod8 r split hr hsmall
+  have hpos := both_seeds_positive traceSeq trace0 trace1 tracestep _ hk
+  have hmod := both_seeds_mod_eight traceSeq trace0 trace1 tracestep
+    (offsetExponent r split) (by omega)
+  cases split
+  · exact ⟨hpos.2,hmod.2⟩
+  · exact ⟨hpos.1,hmod.1⟩
+
+/-- Actual rational discriminant witness at every sufficiently large prime
+value of the selected quadratic. No prime-value hypothesis is asserted. -/
+theorem prime_progression_values_witness_actual_discr (r : ℕ) (split : Bool)
+    (hr : r%8=3) (hsmall : split=true → 11≤r)
+    (havail : r%13≠0 ∨ r%3≠(if split then 2 else 0)) :
+    let M := actualModulus r split
+    ∃ a : ℕ, a%2=1 ∧
+      (∀ p : ℕ, p.Prime → ∃ t≤2, ¬p∣progressionCandidate a r M t) ∧
+      (∀ t, (progressionCandidate a r M t).Prime →
+        max r 4<progressionCandidate a r M t →
+        ¬IsSquare (Yamamura.truncatedLog ((a+8*M*t)^2)).discr) := by
+  let D := (actualSeed r split).toNat
+  let M := actualModulus r split
+  change ∃ a : ℕ, a%2=1 ∧ _ ∧ _
+  have ⟨hpos,hmod⟩ := actualSeed_pos_mod8 r split hr hsmall
+  have hcast : (D : ℤ)=actualSeed r split := Int.toNat_of_nonneg hpos.le
+  have hd : D%4=3 := by have hh : (D:ℤ)%4=3 := by rw [hcast]; omega
+                        exact_mod_cast hh
+  have hM : M%2=1 := by
+    change (429*D)%2=1
+    rw [Nat.mul_mod]
+    omega
+  have h39 : 39∣M := Nat.dvd_mul_right_of_dvd (by decide : 39∣429) D
+  have hD : D∣M := dvd_mul_left D 429
+  obtain ⟨a,ha,hchars,hnodvd⟩ :=
+    negative_progression_of_available_branch r M D split hr hM hd h39 hD havail
+  refine ⟨a,ha,hnodvd,?_⟩
+  intro t hp hgt
+  let p := progressionCandidate a r M t
+  let s := a+8*M*t
+  let : Fact p.Prime := ⟨hp⟩
+  have hs : s%2=1 := by
+    dsimp [s]
+    rw [show 8*M*t = 8*(M*t) by ring]
+    omega
+  have he : 4*p=s^2+r := by
+    dsimp [p,s]
+    rw [progressionCandidate_eq, candidate_mul_four r _ hr hs]
+  have hband : 3*p≤s^2 := by change max r 4 < p at hgt; omega
+  have hhi : s^2<4*p := by omega
+  have hp4 : 4<p := lt_of_le_of_lt (Nat.le_max_right _ _) hgt
+  have hpow : s^2<p^2 := lt_trans hhi (by rw [pow_two]; exact Nat.mul_lt_mul_of_pos_right hp4 hp.pos)
+  have hpn : 3<p := by omega
+  have ⟨hχ,hDχ⟩ := hchars t
+  change J(-39 | p) = _ at hχ
+  change J(D | p) = _ at hDχ
+  rw [← jacobiSym.legendreSym.to_jacobiSym] at hχ hDχ
+  rw [hcast] at hDχ
+  have hnon := (legendreSym.eq_neg_one_iff p).1 hDχ
+  let k := offsetExponent r split
+  have hk : k%2=1 := by have h := exponent_mod8 r split hr hsmall; omega
+  cases split
+  · change ¬IsSquare (Yamamura.truncatedLog (s^2)).discr
+    apply discr_nonsquare_swap (p:=p) hp hpn s k hs hband hhi hpow hk
+    · have hkd : k=r+4 := rfl
+      omega
+    · exact hχ
+    · simpa only [actualSeed,ite_false,Bool.false_eq_true,Int.cast_mul,Int.cast_sub,
+        Int.cast_add,Int.cast_pow,Int.cast_ofNat] using hnon
+  · change ¬IsSquare (Yamamura.truncatedLog (s^2)).discr
+    apply discr_nonsquare_split (p:=p) hp hpn s k hs hband hhi hpow hk
+    · have hh := hsmall rfl
+      have hkd : k=r-4 := rfl
+      omega
+    · exact hχ
+    · simpa only [actualSeed,ite_true,Int.cast_mul,Int.cast_sub,
+        Int.cast_add,Int.cast_pow,Int.cast_ofNat] using hnon
+
+#print axioms prime_progression_values_witness_actual_discr
+end Yamamura.Research.ActualThirdOffsetProgressionReplay
 ~~~

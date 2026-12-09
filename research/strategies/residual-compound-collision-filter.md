@@ -61,3 +61,7 @@ lake env lean Yamamura/Research/ResidualCompoundCollisionFilter.lean
 python3 -m unittest discover -s tests
 python3 scripts/verify.py
 ```
+
+## Lean verification status
+
+`Yamamura.Research.ResidualCompoundCollisionFilter` now compiles under Lean 4.36 and is kernel-checked: power-image subgroup confinement `(a^h)^u = 1` for the strictly smaller subgroup — the compressed constant-term core. Registered as graph node `residual-compound-filter-input`. Finite cyclic subgroup and compound-matrix bridges remain unformalized.

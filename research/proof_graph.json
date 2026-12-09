@@ -8,6 +8,28 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "finite-field-element-sum-zero": {
+      "title": "奇素数法体の全元素和は零",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.HarmonicFiniteField",
+      "declaration": "Yamamura.zmod_sum_univ_eq_zero_of_odd_prime",
+      "depends_on": [],
+      "linked": []
+    },
+    "finite-field-inverse-sum-zero": {
+      "title": "奇素数法体での逆元素の和の消去",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.HarmonicFiniteField",
+      "declaration": "Yamamura.zmod_sum_inv_eq_zero_of_odd_prime",
+      "depends_on": [
+        "finite-field-element-sum-zero"
+      ],
+      "linked": [
+        "finite-field-element-sum-zero"
+      ]
     }
   }
 }

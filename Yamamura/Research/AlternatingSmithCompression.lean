@@ -21,4 +21,17 @@ theorem pair_square (a b : ℕ) :
 theorem pair_quotient_dvd (a b : ℕ) : b ∣ a * b := by
   exact ⟨a, Nat.mul_comm a b⟩
 
+
+/-- Exact strict hard compression dimensions. -/
+theorem strict_hard_compression_dimensions :
+    115 ^ 2 = 13225 ∧
+    3 * 2 ^ 12 ≤ 13225 ∧ 13225 < 7 * 2 ^ 11 ∧
+    1 < 5 := by
+  exact ⟨rfl, by decide, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    1000 + 2 + 1 = 1003 := by
+  rfl
+
 end Yamamura.Research.AlternatingSmithCompression

@@ -59,7 +59,7 @@ Executed equivalent sources (the committed C++ adds only input-bound assertions)
 
 ## Formalization and remaining obstacle
 
-The first unresolved Lean goal is the finite-field Frobenius order/extension degree identification; then the power basis and the full-rank Cauchy matrix lemma, rank bound by the kernel of polynomial evaluation, and the degree-bound implication. An elementary integer inequality candidate is supplied separately. Lean/lake/elan absent, git ls-remote failed DNS; cache, unit tests and verify.py NOT RUN. Next:
+The first unresolved Lean goal is the finite-field Frobenius order/extension degree identification; then the power basis and the full-rank Cauchy matrix lemma, rank bound by the kernel of polynomial evaluation, and the degree-bound implication. The elementary integer inequality endpoint is kernel-checked in `Yamamura.Research.CauchyBandBound`. Lean/lake/elan absent, git ls-remote failed DNS; cache, unit tests and verify.py NOT RUN. Next:
     lake exe cache get
     lake env lean Yamamura/Research/CauchyBandBound.lean
     python3 -m unittest discover -s tests

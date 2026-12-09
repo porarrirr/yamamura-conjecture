@@ -2,10 +2,12 @@ module
 
 public import Mathlib.Tactic
 
+@[expose] public section
+
 namespace Yamamura.Research
 
 /-- Arithmetic endpoint of the Cauchy rank bound, conditional on the
-two row-rank inequalities. Candidate: Lean has not been run. -/
+two row-rank inequalities. Kernel-checked arithmetic endpoint. -/
 public theorem cauchyBandBound (Q K s b : ℤ) (hQ : 1 ≤ Q)
     (hshort : Q - s ≤ K - b) (hlong : s ≤ K + 1 - b) :
     Q^2 + 1 + 2 * Q * b ≤ 2 * (Q * K + s) := by

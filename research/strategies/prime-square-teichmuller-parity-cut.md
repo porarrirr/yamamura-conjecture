@@ -75,3 +75,6 @@ Hosted V8 replay of the exact BigInt checker passed: three private valuation con
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
 
+## Lean quotient input
+
+`Yamamura.Research.FermatQuotientInput` kernel-checks the local algebraic core of Fermat-quotient arithmetic: `(q)² = 0` in `ZMod q²`, the exact addition rule `(1+qu)(1+qv) = 1+q(u+v)` (the core of `Q_q(ab) ≡ Q_q(a)+Q_q(b)`), and the doubling rule `(1+qu)² = 1+q(2u)` (the core of `Q_q(a²) ≡ 2Q_q(a)`), plus the odd-part sign input. The numerator degree/root contradiction, norm valuation identities, and the full normalization `R=(L/q²)^(q-1)` remain unformalized.

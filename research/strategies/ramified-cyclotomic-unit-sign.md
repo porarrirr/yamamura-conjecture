@@ -44,3 +44,6 @@ First formal goal: show that the norm of a unit in an even-degree totally ramifi
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
 
+## Lean norm input
+
+`Yamamura.Research.RamifiedUnitNormInput` kernel-checks the uniformizer norm value `Φ_{p^(k+1)}(1) = p` (the exact norm `N(1-ζ)`), the degree formula `φ(p^(k+1)) = p^k(p-1)`, its evenness for odd `p`, and the trivial even-degree norm sign `(-1)^φ = 1`. The Hensel residue argument for unit norm squareness and the critical-resultant factorization remain unformalized.

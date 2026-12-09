@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "ramified-unit-norm-input": {
+      "title": "ramified cyclotomic uniformizer norm and even totient input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RamifiedUnitNormInput",
+      "declaration": "Yamamura.Research.RamifiedUnitNormInput.cyclotomic_prime_pow_eval_one",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

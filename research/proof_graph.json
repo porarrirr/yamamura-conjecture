@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "moving-highest-band-input": {
+      "title": "moving highest band density input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.MovingHighestBandDensity",
+      "declaration": "Yamamura.Research.MovingHighestBandDensity.small_highest_band_incidence",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -2,6 +2,8 @@ module
 
 namespace Yamamura.Research.MovingHighestBandDensity
 
+public section
+
 /-- Exact small highest-band incidences found by the two-sided enumeration. -/
 theorem small_highest_band_incidence_arithmetic :
     5 ^ 2 = 25 ∧ (3 - 1) * 3 ^ 2 ≤ 25 ∧ 25 < 3 ^ 3 ∧
@@ -42,5 +44,7 @@ def inHighestBand (q p e : Nat) : Prop :=
 theorem small_highest_band_incidence :
     inHighestBand 5 3 2 ∧ inHighestBand 11 5 2 := by
   exact ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩⟩
+
+end
 
 end Yamamura.Research.MovingHighestBandDensity

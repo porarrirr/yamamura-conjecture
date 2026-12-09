@@ -4,6 +4,8 @@ set_option maxRecDepth 10000
 
 namespace Yamamura.Research.ReservedPrivateLiftDigits
 
+public section
+
 /-- Fuel-bounded binary modular exponentiation for exact modular certificates. -/
 def modPowAux (x k m : Nat) : Nat → Nat
   | 0 => 1 % m
@@ -48,5 +50,7 @@ theorem deep_taylor_dimensions :
 theorem replay_dimensions :
     92400 + 1750 + 200 + 4 + 18 + 3210 = 97582 := by
   rfl
+
+end
 
 end Yamamura.Research.ReservedPrivateLiftDigits

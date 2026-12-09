@@ -1,7 +1,7 @@
 # Three additional fixed-prime families via complete harmonic trees
 
 Refs #1 (target/exploration), #125, #113, #116, #118, #121, #54, #117.
-Primary role: mathematical research. Candidate proof, not Lean-verified.
+Primary role: mathematical research; orbit valuation parity arithmetic is Lean verified, while wild-fiber valuation integrality is not. Candidate proof, not Lean-verified.
 The local parity reduction overlaps #125; the new delta is the three fixed primes, the 592-node complete tree certificates, and the mixed n-1/n+1 deterministic primality certificate. No target, graph, or active route edits.
 
 ## Claims

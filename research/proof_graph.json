@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "coset-multiplicity-shifted-euler-coefficients": {
+      "title": "coset-multiplicity shifted Euler coefficients",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ShiftedEulerOperator",
+      "declaration": "Yamamura.Research.ShiftedEulerOperator.coeff_shiftedEuler_succ",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

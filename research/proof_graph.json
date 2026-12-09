@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "small-rational-common-root-resultant": {
+      "title": "small-rational common-root resultant obstruction",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CommonRootResultant",
+      "declaration": "Yamamura.Research.CommonRootResultant.resultant_eq_zero_of_common_root",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -125,3 +125,7 @@ prime with the successful actual cofactor squareclass**, or
 use another witness for the degrees without such a divisor.
 This criterion does not address the prime-square case \(m=1\)
 or certify all composite degrees.
+
+## Lean verification status
+
+`Yamamura.Research.ShallowCofactorResultant` compiles under Lean 4.36 and is kernel-checked: tame geometric block vanishing, inverse same-residue algebra, and the Hensel squareclass transfer — every principal p-adic unit `‖u−1‖ < 1` at odd p is a square in `ℤ_[p]` via `hensels_lemma`, with principal-unit product closure. Registered as graph node `shallow-cofactor-resultant-input`. Field and resultant proofs remain unformalized.

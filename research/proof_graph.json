@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "shallow-cofactor-resultant-input": {
+      "title": "shallow cofactor resultant input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ShallowCofactorResultant",
+      "declaration": "Yamamura.Research.ShallowCofactorResultant.principal_unit_square",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

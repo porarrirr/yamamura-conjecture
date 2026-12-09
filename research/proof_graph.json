@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "grh-barrier-log-tent-support": {
+      "title": "GRH barrier logarithmic tent support",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.LogTentWeight",
+      "declaration": "Yamamura.Research.LogTentWeight.logTent_eq_zero_of_log_outside",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

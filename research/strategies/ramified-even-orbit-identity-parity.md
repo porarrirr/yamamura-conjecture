@@ -1,6 +1,6 @@
 # Ramified parity without lifting even-degree singular orbits
 
-Refs #1 (target/exploration), #2, #12, #15, #40, #45, #100. Primary role: mathematical research. Candidate, not Lean-verified. The Taylor and local-norm ingredients are already in #12 and #15; the delta is a weaker nonidentity hypothesis, exact parity formula, and eight additional singular leading-band certificates for ramified primes. No route/graph/target edits.
+Refs #1 (target/exploration), #2, #12, #15, #40, #45, #100. Primary role: mathematical research; residue-degree weighted parity arithmetic is Lean verified, while local norm/Taylor valuation is not. Candidate, not Lean-verified. The Taylor and local-norm ingredients are already in #12 and #15; the delta is a weaker nonidentity hypothesis, exact parity formula, and eight additional singular leading-band certificates for ramified primes. No route/graph/target edits.
 
 ## Theorem candidate
 

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "height-free-band-two-input": {
+      "title": "height free band two input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.HeightFreeBandTwo",
+      "declaration": "Yamamura.Research.HeightFreeBandTwo.exists_outside_of_card_gt",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

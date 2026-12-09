@@ -49,3 +49,7 @@ Independent Python/SymPy 1.14.0 local replay: 99 odd square degrees (22 hard), 2
     python3 scripts/verify.py
 
 First mathematical gap: for an arbitrary prescribed hard square, obtain a signed-character bound specific to the actual exponentially large conductor or an independent large-prime witness for the true harmonic norms. The proof of #396 determines exact local classes, not a moving-prime selector. #397 compresses actual Smith profiles but admits even energy at every prime. The new theorem closes neither gap and rules out simply combining the small-conductor AP estimate with the full auxiliary block. No universal proof, no newly excluded actual degree.
+
+## Lean verification status
+
+`Yamamura.Research.HeightFreeBandTwo` now compiles under Lean 4.36 and is kernel-checked: sign-denominator bound `2^k·Q ≤ B²`, split capacity `min a b ≤ H`, and cardinal escape `T.card < S.card ⇒ ∃ a∈S, a∉T` (the fiber-escape input to the joint sign selection). Registered as graph node `height-free-band-two-input`. Singular counts, square gaps, the AP estimate, and actual cyclotomic bridges remain unformalized.

@@ -40,3 +40,7 @@ First remaining formal obligation: formalize the triangular basis dimension and 
     python3 scripts/verify.py
 
 First mathematical gap: show for EVERY residual hard n that an actual block kernel contains a prime whose crossing is forbidden, or otherwise force a negative local unit / odd full valuation. Small split-orbit pairs and entirely even actual columns survive this bound. Neither the existence of any odd kernel nor the required universal contradiction is established. No new solved degree, no GRH, no formal or linked promotion.
+
+## Lean verification status
+
+`Yamamura.Research.TriangularStepanovCapacity` now compiles under Lean 4.36 and is kernel-checked: even/odd triangle count identities, strict coefficient budget `k(4A²−A) < A·N` at multiplicity D = 2A, and hard-square cut dimensions (`28141 < 28350 ≤ 35528` strict separation at n = 1349²). Registered as graph node `triangular-stepanov-capacity-input`. Triangular basis, finite-field interpolation, and actual-norm bridges remain unformalized.

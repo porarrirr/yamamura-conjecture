@@ -2,7 +2,7 @@ import Mathlib
 
 /-! Arithmetic core candidate for conductor-wise ramified odd-orbit strata.
 The local field, Hensel, norm, and discriminant connections are not proved
-in this standalone module. Compilation is not yet verified. -/
+in this standalone module. It is now locally compiled, while those mathematical bridges remain unformalized. -/
 
 namespace Yamamura.Research.RamifiedOddOrbitStrata
 
@@ -42,5 +42,11 @@ theorem eight_hard_band :
 
 theorem six_valuation_odd : (2 + 5 * 11^2 : Nat) % 2 = 1 := by decide
 theorem eight_valuation_odd : (2 + 7 * 11^2 : Nat) % 2 = 1 := by decide
+
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    2 + 22 + 2 + 2 = 28 := by
+  rfl
 
 end Yamamura.Research.RamifiedOddOrbitStrata

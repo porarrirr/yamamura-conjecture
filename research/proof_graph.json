@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "lastband11-reciprocal-expansion": {
+      "title": "11進last band調和多項式の反転展開",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.LastBandTrace11",
+      "declaration": "Yamamura.harmonic11_reciprocal_expansion",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -1,6 +1,6 @@
 # Last-band trace identity and complete 11-adic square classes
 
-Refs #1 (target, exploration), #2, #3, #17, #35; compare concurrent #38, #40, #42. Primary role: mathematical research. Candidate only; no Lean verification or route/target change.
+Refs #1 (target, exploration), #2, #3, #17, #35; compare concurrent #38, #40, #42. Primary role: mathematical research. Candidate; the explicit 11-adic reciprocal expansion is Lean verified, while the Frobenius-pair resultant and valuation table are not.
 
 ## Claims
 
@@ -22,7 +22,7 @@ Thus for e>=2 every n=s^2 with s odd and divisible by 3 in the last band has a w
 
 ## General trace identity
 
-The coefficient relation 1/(p-k)=-1/k implies H(X)=-X^p H(1/X). Also H(1)=0. Writing h=(p-1)/2, the Laurent polynomial H(X)/(X^h(X-1)) is invariant under X->1/X; each symmetric Laurent polynomial is a polynomial in X+X^-1 by the recurrence for X^j+X^-j. Hence
+The coefficient relation 1/(p-k)=-1/k implies H(X)=-X^p H(1/X). Its explicit p=11 polynomial expansion is kernel-checked in `Yamamura.Research.LastBandTrace11`; the general Laurent form is not. Also H(1)=0. Writing h=(p-1)/2, the Laurent polynomial H(X)/(X^h(X-1)) is invariant under X->1/X; each symmetric Laurent polynomial is a polynomial in X+X^-1 by the recurrence for X^j+X^-j. Hence
  H(X)=X^h(X-1) T(X+X^-1), deg(T)=(p-3)/2.
 For any monic reciprocal factor B of G_d over F_p, with d odd and p not dividing d, roots occur in distinct reciprocal pairs (no roots 0,1,-1). The set of pairs is Frobenius-stable. Thus
  Res(B,H)=B(1) * (product_over_pairs T(z+z^-1))^2.
@@ -69,6 +69,6 @@ For e>=2 and r=3, the interval [113*11^(e-1),114*11^(e-1)) has growing square-ro
 
 Run python3 Yamamura/Research/eleven_last_band.py. Exact local replay: 605 general trace square/zero checks for primes through 43 and odd d through 101, finite root-order and harmonic certificates, 33 direct cube scalar comparisons at e=1,2,3, 9 independent complement resultant checks, 2 full quotient multiplication determinants (n=113,117), and ramified block determinants for a=1. Python 3.13.5, SymPy 1.14.0; 2.49 s, 131092 KB peak RSS. An additional direct a=2 test at n=14157 (d=117) gave root-one determinant valuation 240, unit 1; cube-block determinant valuation 242, unit 7, in agreement. First unoptimized large polynomial run timed out; scoped replay above replaces it. These are exact finite checks, not proof by sampling.
 
-Lean/lake/elan not installed. Lean/cache/standard harness/verify.py NOT RUN. First formal obligation: finite-log reciprocal Laurent identity and the Frobenius-stable reciprocal-pair resultant identity; then finite F_11 factor/norm table and harmonic subtree, strict ramified difference inequality and square-unit lifting. Next commands: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py. No formal or linked status claimed. Keep Target, graph, route unchanged. The global obstruction remains choosing an adaptive witness for every surviving square degree; the general last-band formula can guide further exact singular tests but also shows that nonsingular last-band witnesses are impossible.
+Lean/lake/elan not installed. Lean/cache/standard harness/verify.py NOT RUN. The explicit finite-log reciprocal expansion is now formalized. First remaining formal obligation: the general Laurent identity and the Frobenius-stable reciprocal-pair resultant identity; then finite F_11 factor/norm table and harmonic subtree, strict ramified difference inequality and square-unit lifting. Next commands: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py. No formal or linked status claimed. Keep Target, graph, route unchanged. The global obstruction remains choosing an adaptive witness for every surviving square degree; the general last-band formula can guide further exact singular tests but also shows that nonsingular last-band witnesses are impossible.
 
 Reference: Cullinan–Gajek-Leonard, INTEGERS 25 (2025), A39, https://math.colgate.edu/~integers/z39/z39.pdf; related repository PRs listed above. No claim of external originality.

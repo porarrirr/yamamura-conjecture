@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "diagonal-gap-odd-torsion-exclusion": {
+      "title": "diagonal-gap odd-torsion reciprocal exclusion",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AboveDegreeReciprocalGap",
+      "declaration": "Yamamura.Research.AboveDegreeReciprocalGap.gap_two_no_reciprocal_zero",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

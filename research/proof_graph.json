@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "exponent-euclidean-reflection-congruence": {
+      "title": "exponent-Euclidean reflection congruence",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ExponentReflection",
+      "declaration": "Yamamura.Research.ExponentReflection.exponent_reflection_numerator_congruence",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

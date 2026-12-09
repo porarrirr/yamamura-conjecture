@@ -85,3 +85,7 @@ python3 Yamamura/Research/check_outer_shell_sign.py
 lake exe cache get
 python3 -m unittest discover -s tests
 python3 scripts/verify.py
+
+## Lean sign input
+
+`Yamamura.Research.ShellSignParityInput` kernel-checks the sign arithmetic inputs: parity reduction of `(-1)^a`, the self-inverse class multiplication `(-1)^a·(-1)^a = 1`, the shell-to-tame cancellation `[2(-1)^a]·[(-1)^a] = [2]`, and the even-exponent triviality for the complementary class. The principal-unit product comparison, monic discriminant descent, and uniform prime selection remain unformalized.

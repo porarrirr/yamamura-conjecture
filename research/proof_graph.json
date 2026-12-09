@@ -8,6 +8,33 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "poly-density-weighted-collision": {
+      "title": "重み付きcollision bound",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PolynomialNaturalDensity",
+      "declaration": "Yamamura.Research.PolynomialNaturalDensity.weighted_collision_bound",
+      "depends_on": [],
+      "linked": []
+    },
+    "poly-density-both-signs": {
+      "title": "小biasからの両符号下界",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PolynomialNaturalDensity",
+      "declaration": "Yamamura.Research.PolynomialNaturalDensity.both_signs_of_small_bias",
+      "depends_on": [],
+      "linked": []
+    },
+    "poly-density-bad-fraction": {
+      "title": "Markov型bad fraction bound",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PolynomialNaturalDensity",
+      "declaration": "Yamamura.Research.PolynomialNaturalDensity.bad_fraction_bound",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -2,6 +2,10 @@
 
 Refs #1 (target, exploration; scope comment https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7542457891), #96/#151/#202/#231/#235/#239/#255/#256, latest reviewed through #259. Primary role: mathematical research. Evidence: prose proof candidate with exact standalone integer checks, not a complete proof. The new step is to project the collision problem by a character at a prime dividing the degree, rather than requiring private support against *all* complementary conductors as in #235/#239. The norm residue-degree input is standard and overlaps #231. No priority claim for that input.
 
+## Concurrent work and narrowed delta
+
+After opening this draft, PRs #260–#263 were reviewed. #260 independently proves the same degree-prime character projection (indeed its unsaturated gcd cut is stronger than (2)) and the same n=3249 certificate, including an above-degree conclusion. Credit #260 for these overlapping results; sections 1–2 are an independent derivation, not a new claim relative to #260. The distinct delta of this draft is section 3: the exact 1800-band exclusion and the infinite progression forcing collisions above that cutoff, including the q=599 above-degree constraint; and section 4's explicit modified abstract model. #262's cross-index constraints and #263's sieve are complementary, not used here.
+
 ## 1. Global square hypothesis: projected parity cut
 
 Let n>1 be an odd square, L=lcm(1,...,n), A=L F_n and R_d=Res(Phi_d,A)>0 for 1<d|n. By #151 and the cyclotomic factorization, the discriminant has the rational squareclass of P=prod R_d. All R_d are odd (#96/#255). For an odd prime q|n let D_q={d>1:d|n, q does not divide d}. Define chi_q(t)=(t/q) on q-adic units.

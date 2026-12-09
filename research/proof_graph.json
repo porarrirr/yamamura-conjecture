@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "weighted-geometric-block": {
+      "title": "重み付き幾何block消去",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.GeometricWeightedSum",
+      "declaration": "Yamamura.Research.GeometricWeightedSum.weighted_geom_sum_mul_one_sub",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

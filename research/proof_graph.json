@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "aligned-real-complex-input": {
+      "title": "aligned real complex cross identity input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AlignedRealComplexIndex",
+      "declaration": "Yamamura.Research.AlignedRealComplexIndex.cross_product_identity",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

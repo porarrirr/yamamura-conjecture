@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "small-degree-transposition-sign": {
+      "title": "small-degree Frobenius transposition sign",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FrobeniusCycleSign",
+      "declaration": "Yamamura.Research.FrobeniusCycleSign.transposition_sign",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

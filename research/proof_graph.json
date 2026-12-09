@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "prime-pair-product-input": {
+      "title": "unordered prime pair product injectivity input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimePairProductInput",
+      "declaration": "Yamamura.Research.PrimePairProductInput.prime_mul_prime_eq_iff",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -76,3 +76,7 @@ First formal goal: prove the injection from unordered prime pairs into integers,
     lake exe cache get
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean product input
+
+`Yamamura.Research.PrimePairProductInput` kernel-checks the first formal goal input: unordered prime pairs inject into their integer products, the triangular pair count `t(t+1)/2 = choose(t+1, 2)`, and its monotonicity for budget comparison. Counting representatives per residue in the order-B subgroup, the GRH explicit formula input, and the actual-kernel collision mass composition remain unformalized.

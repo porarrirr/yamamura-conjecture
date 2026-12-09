@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "ramified-inflation-inverse-pairing-input": {
+      "title": "inverse pairing input for ramified inflation limit",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.InversePairingInput",
+      "declaration": "Yamamura.Research.InversePairingInput.inv_eq_self_iff_sq_one",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

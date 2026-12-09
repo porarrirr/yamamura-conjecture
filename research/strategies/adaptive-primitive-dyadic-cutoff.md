@@ -216,3 +216,7 @@ python3 -m unittest discover -s tests; python3 scripts/verify.py.
 The Lean module checks the complementary-projector kernel
 identity and small contrast/cutoff facts; all cyclotomic/Kummer
 bridges above are paper proofs with exact arithmetic checks.
+
+## Lean verification status
+
+`Yamamura.Research.PrimitiveDyadicProjector` compiles under Lean 4.36 and is kernel-checked: the complementary-idempotent product kernel criterion `(∏(1−eᵢ))·v = 0 ↔ v ∈ ∑ eᵢ·image` — the primitive projector kernel identity without fibre-size hypotheses, plus exact trace contrast arithmetic. Registered as graph node `primitive-dyadic-projector-input`. Cyclotomic, finite-field, and class-field bridges remain unformalized.

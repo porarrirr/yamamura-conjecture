@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "primitive-dyadic-projector-input": {
+      "title": "primitive dyadic projector input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimitiveDyadicProjector",
+      "declaration": "Yamamura.Research.PrimitiveDyadicProjector.complementary_product_kernel",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

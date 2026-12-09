@@ -8,6 +8,33 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "quadratic-norm-multiplication": {
+      "title": "二次ノルム形式の乗法性",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ShiftedQuadraticNorm",
+      "declaration": "Yamamura.quadraticNorm_mul_eq",
+      "depends_on": [],
+      "linked": []
+    },
+    "quadratic-power-nine-remainder": {
+      "title": "二次商でのX^9剰余",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ShiftedQuadraticNorm",
+      "declaration": "Yamamura.quadratic_power_nine_remainder",
+      "depends_on": [],
+      "linked": []
+    },
+    "quadratic-norm-ratio-61-256": {
+      "title": "二次ノルム比61/256",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ShiftedQuadraticNorm",
+      "declaration": "Yamamura.quadratic_norm_ratio",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

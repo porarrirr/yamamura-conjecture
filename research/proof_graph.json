@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "mixed-band-reflection-identities": {
+      "title": "mixed-band reflection identities",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.MixedBandReflection",
+      "declaration": "Yamamura.Research.MixedBandReflection.rootwise_reflection",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

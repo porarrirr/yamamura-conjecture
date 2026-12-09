@@ -69,3 +69,7 @@ Replay:
     lake env lean Yamamura/Research/RamifiedSingleCoordinateRows.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.RamifiedSingleCoordinateRows` now compiles under Lean 4.36 and is kernel-checked: exact Newton lifts, base digits, and exception tables — 47 exceptions `{18,23,27}`, 67 exceptions `{17,36}`, 73 exceptions none, plus order and discriminant digit checks. Registered as graph node `ramified-single-coordinate-input`. The normalized two-digit substitution and ramified cyclotomic ideal-norm parity bridge remain unformalized.

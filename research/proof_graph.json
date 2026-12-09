@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "ramified-single-coordinate-input": {
+      "title": "ramified single coordinate rows input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RamifiedSingleCoordinateRows",
+      "declaration": "Yamamura.Research.RamifiedSingleCoordinateRows.exceptions73",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

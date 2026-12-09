@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "hard-quarter-primitive-root-unit-differences": {
+      "title": "hard-quarter primitive-root unit differences",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimitiveRootUnitDifferences",
+      "declaration": "Yamamura.Research.PrimitiveRootUnitDifferences.associated_shifted_root_difference",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

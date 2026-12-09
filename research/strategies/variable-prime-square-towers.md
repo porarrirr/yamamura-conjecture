@@ -2,7 +2,7 @@
 
 Refs #1; exploration, primary role mathematical research. Complements #2
 (unit criterion), #8 (fixed finite set obstruction for general squares),
-and #10 (singular large-prime clusters). Candidate, not Lean-verified.
+and #10 (singular large-prime clusters). Candidate; the generic Frobenius resultant compression and residue nonsquare obstruction are Lean verified, but the square-tower theorem is not.
 Target, graph and active route unchanged.
 
 ## 1. Uniform exponent towers and prime density
@@ -30,6 +30,9 @@ In Z_(p)[X], A=q F_n reduces to H_m(X)^q by the Frobenius map.
 Also G_n reduces to (X-1)^(q-1) G_m^q. Multiplicativity of the
 resultant, including for repeated roots, gives
 R=Res(G_n,A) == H_m(1)^(q(q-1)) Res(G_m,H_m)^(q^2) mod p.
+The generic finite-field factorization and resultant compression behind this
+identity are kernel-checked in `Yamamura.Research.SquareTowerLocalWitness`;
+the exact nonzero-unit square-tower instantiation is not yet formalized.
 This equals X_m=Res(G_m,H_m) mod p when H_m(1) is a unit, by
 Frobenius and Fermat. Hence R is a unit. Since n is an odd square,
 disc(F_n)= n q^(-(n-1)) R; the rational multiplier is a square.
@@ -140,13 +143,11 @@ quotient calculation for n=841 at odd local primes. Runtime
 separately checked p=19 assertion. No numerical approximations
 were used in these checks.
 
-Lean 4.36/Mathlib, lake cache, repository tests, verify.py NOT RUN:
-lean/lake/elan absent, git ls-remote fails DNS. No formal
-declaration claimed. First substantive formal obligation:
-prove Res(G_n,q F_n) mod p = X_m under p>m and nonzero X_m,Y_m,
-with a even, then formalize unit nonsquare criterion and exact
-m=9 certificate; density uses standard PNT in AP as a separate
-analytic obligation. On Lean checkout: lake exe cache get;
+The generic compressed resultant and residue nonsquare obstruction now have
+formal declarations, but the route remains open. First remaining substantive
+formal obligation: prove Res(G_n,q F_n) mod p = X_m under p>m and nonzero
+X_m,Y_m, with a even, then instantiate the unit nonsquare criterion and exact
+m=9 certificate; density uses standard PNT in AP as a separate analytic obligation. On Lean checkout: lake exe cache get;
 python3 -m unittest discover -s tests; python3 scripts/verify.py.
 
 Remaining core: B_1=1 makes the base prime intrinsically

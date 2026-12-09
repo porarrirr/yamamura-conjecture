@@ -1,5 +1,6 @@
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import call, patch
@@ -7,6 +8,7 @@ from unittest.mock import call, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from generate_status import render
+import verify
 from verify import FORBIDDEN, replay_modules, strip_comments
 
 
@@ -67,6 +69,19 @@ class SourceGuardTest(unittest.TestCase):
         match = FORBIDDEN.search(cleaned)
         self.assertEqual(match[0], "sorry")
         self.assertEqual(cleaned.count("\n", 0, match.start()), 2)
+
+
+class ProjectModulesTest(unittest.TestCase):
+    def test_vendored_lean_projects_are_not_project_modules(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "Yamamura").mkdir()
+            (root / "Yamamura" / "Target.lean").write_text("theorem target : True := trivial\n")
+            vendored = root / "vendor" / "grh-compact" / "src"
+            vendored.mkdir(parents=True)
+            (vendored / "Main.lean").write_text("theorem vendored : True := trivial\n")
+            with patch.object(verify, "ROOT", root):
+                self.assertEqual(verify.project_modules(check_sources=False), ["Yamamura.Target"])
 
 
 class ReplayTest(unittest.TestCase):

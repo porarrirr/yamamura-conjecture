@@ -55,3 +55,7 @@ Verification: local Python 3 / SymPy 1.14.0 exact checker passed; direct-vs-redu
     python3 scripts/verify.py
 
 Fixed Target, Result, proof graph, STATUS, route, workflow and verifier unchanged.
+
+## Lean verification status
+
+`Yamamura.Research.RankedLargePrimeSmithCut` now compiles under Lean 4.36 and is kernel-checked: exact Legendre signatures of the three nonzero-class rough-integer minima, their product lying strictly between consecutive squares (`minima_product_square_gap`, certifying the 40895199 support bound), and direct half-fibre functional counts. Registered as graph node `ranked-smith-cut-input`. The finite vector-space half-fibre product identity in general, actual local-character and tensor bridges remain unformalized.

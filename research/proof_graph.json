@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "ranked-smith-cut-input": {
+      "title": "ranked large prime Smith cut input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RankedLargePrimeSmithCut",
+      "declaration": "Yamamura.Research.RankedLargePrimeSmithCut.minima_product_square_gap",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

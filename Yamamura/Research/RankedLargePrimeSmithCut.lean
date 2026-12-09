@@ -2,6 +2,8 @@ module
 
 namespace Yamamura.Research.RankedLargePrimeSmithCut
 
+public section
+
 /-- Linear modular exponentiation for small Legendre-symbol certificates. -/
 def modPowLinear (x k m : Nat) : Nat :=
   match k with
@@ -60,5 +62,7 @@ theorem functional_count_controls :
 theorem actual_control_unit_rows :
     (3 : Nat) ≠ 0 ∧ (2 : Nat) ≠ 0 ∧ (1 : Nat) ≠ 0 := by
   exact ⟨by decide, by decide, by decide⟩
+
+end
 
 end Yamamura.Research.RankedLargePrimeSmithCut

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "prime-power-inflation-reciprocal-pairing": {
+      "title": "inflation reciprocal pairing and count stabilization arithmetic",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.InflationReciprocalPairing",
+      "declaration": "Yamamura.Research.InflationReciprocalPairing.inv_add_inv_sub_eq_mul_inv",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -21,4 +21,17 @@ theorem exists_outside_of_card_gt {α : Type*} [DecidableEq α]
   by_contra! hn
   exact (not_le_of_gt h) (Finset.card_le_card (fun a ha => hn a ha))
 
+
+/-- Exact hard-degree scale used as a finite control in the replay. -/
+theorem hard49_scale :
+    7 ^ 2 = 49 ∧
+    3 * 2 ^ 4 ≤ 49 ∧ 49 < 7 * 2 ^ 3 := by
+  exact ⟨rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    99 + 22 = 121 ∧ 25243 + 16 + 132 = 25391 ∧
+    38 + 80 + 5 = 123 := by
+  exact ⟨rfl, rfl, rfl⟩
+
 end Yamamura.Research.HeightFreeBandTwo

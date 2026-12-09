@@ -61,3 +61,7 @@ Replay:
     lake env lean Yamamura/Research/RealQuadraticTwistCut.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.RealQuadraticTwistCut` now compiles under Lean 4.36 and is kernel-checked: the inverse-pair compression inequalities `min(a+b)(c+d) ≤ min ac+min ad+min bc+min bd` and `min ac+min ad+min bc+min bd ≤ 2·min(a+b)(c+d)` (the numerical core of `h ∣ c ∣ h²`). Registered as graph node `real-quadratic-twist-input`. Rational valuation extension, Gauss content, the negative quadratic twist exact valuation `v_p(Q_de(u)) = 2v_p(h)`, and the cut bound `2k_Sk_T` remain unformalized.

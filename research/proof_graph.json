@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "full-dyadic-fourier-input": {
+      "title": "full dyadic fourier input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FullDyadicFourier",
+      "declaration": "Yamamura.FullDyadicFourier.p883_quartic_factor",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

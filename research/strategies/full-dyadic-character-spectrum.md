@@ -474,3 +474,7 @@ overlap of conductors), and to turn the oriented repair of the exact silent fami
 a rational non-square witness by excluding or using its even-weight
 inert and paired contributions. No
 choice of a different odd 2-split character alone gives a signal.
+
+## Lean verification status
+
+`Yamamura.Research.FullDyadicFourier` compiles under Lean 4.36 and is kernel-checked: mod-8 Laurent autocorrelation of the six Q3 harmonic coefficients, characteristic-2 three-layer addition, the p = 883 primality/stationary data with exact quartic factorization over `ZMod 883` and character table, seed windows, and the finite square-symbol/conductor-643 group calculations. Registered as graph node `full-dyadic-fourier-input`. Cyclotomic Fourier and class-field arguments remain written proofs.

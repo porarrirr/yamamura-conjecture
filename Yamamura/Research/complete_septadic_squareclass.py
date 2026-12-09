@@ -158,8 +158,10 @@ def unramified(m,d):
     assert d%2 and d%7
     if m==1:return 1
     b=monic_B(m);size=m-1
-    # G_d periodic for m<=5: x^2400=1 (m=2,3,4,5),
-    # and x-1 is invertible. m=6 has repeated factors and root 1.
+    # At every root of B_m for m<=5, G_d has period 2400:
+    # alpha^2400=1 and alpha!=1. For repeated roots (m=4), only
+    # evaluations with multiplicity enter the determinant; polynomial
+    # residue periodicity is not needed. m=6 has root 1.
     if m==6:
         def g(z):return sum(pow(z,k,7) for k in range(d%6))%7
         return d*g(3)**2*g(5)**2%7

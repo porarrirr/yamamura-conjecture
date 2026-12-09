@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "shifted-divisor-minus-two-sign": {
+      "title": "shifted-divisor minus-two sign reduction",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ShiftedDivisorBand",
+      "declaration": "Yamamura.Research.ShiftedDivisorBand.minusTwo_even_nonsquare",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

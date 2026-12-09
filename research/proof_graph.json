@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "joint-fiber-orbit-disjointness-budget": {
+      "title": "joint fiber orbit disjointness budget",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FrobeniusOrbitBudget",
+      "declaration": "Yamamura.Research.FrobeniusOrbitBudget.orbit_eq_or_disjoint",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

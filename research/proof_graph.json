@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "third-band-norm-one-reciprocal-factor": {
+      "title": "third-band norm-one reciprocal factor",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ThirdBandNormOne",
+      "declaration": "Yamamura.Research.ThirdBandNormOne.reciprocalPairFactor",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

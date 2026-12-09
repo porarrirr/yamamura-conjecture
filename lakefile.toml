@@ -1,0 +1,16 @@
+name = "yamamura"
+defaultTargets = ["Yamamura"]
+fixedToolchain = true
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Yamamura"
+globs = ["Yamamura.+"]

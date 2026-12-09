@@ -1,0 +1,68 @@
+open Lean Elab Command
+
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let allowed := [``propext, ``Classical.choice, ``Quot.sound]
+  for (name, info) in env.constants.toList do
+    let some index := env.getModuleIdxFor? name | continue
+    unless (`Yamamura).isPrefixOf env.header.moduleNames[index]! do continue
+    if let .axiomInfo _ := info then
+      throwError "Project declaration is an axiom: {name}"
+    for dependency in ← collectAxioms name do
+      unless allowed.contains dependency do
+        throwError "{name} depends on disallowed axiom {dependency}"
+
+  let target := mkConst ``Yamamura.conjecture
+  let candidates := [(`Yamamura.Result.proof, target),
+    (`Yamamura.Result.refutation, mkApp (mkConst ``Not) target)]
+  let mut result := none
+  for (name, expectedType) in candidates do
+    let some info := env.find? name | continue
+    let .thmInfo theoremInfo := info
+      | throwError "{name} must be a theorem"
+    let some index := env.getModuleIdxFor? name
+      | throwError "Missing source module for {name}"
+    unless env.header.moduleNames[index]! == `Yamamura.Result do
+      throwError "{name} must be declared in Yamamura/Result.lean"
+    unless theoremInfo.levelParams.isEmpty && theoremInfo.type == expectedType do
+      throwError "{name} has the wrong type. Expected {expectedType}"
+    if result.isSome then
+      throwError "Submit exactly one of proof and refutation"
+    result := some name
+
+  match result with
+  | some name => logInfo m!"Yamamura conjecture: verified {name}"
+  | none =>
+    if env.header.moduleNames.contains `Yamamura.Result then
+      throwError "Yamamura/Result.lean must declare Yamamura.Result.proof or Yamamura.Result.refutation"
+    logInfo "Yamamura conjecture: open"
+
+private def usesTheorem (env : Environment) (consumer dependency : Name) : Bool := Id.run do
+  let mut pending := #[consumer]
+  let mut seen : NameSet := {}
+  while let some name := pending.back? do
+    pending := pending.pop
+    if name == dependency then return true
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some index := env.getModuleIdxFor? name | continue
+    unless (`Yamamura).isPrefixOf env.header.moduleNames[index]! do continue
+    let some info := env.find? name | continue
+    if let some value := info.value? (allowOpaque := true) then
+      pending := pending ++ value.getUsedConstants
+  return false
+
+private def auditGraph (theorems : List (Name × Name)) (links : List (Name × Name)) :
+    CommandElabM Unit := do
+  let env ← getEnv
+  for (name, expectedModule) in theorems do
+    let some (.thmInfo _) := env.find? name
+      | throwError "Proof graph declaration is missing or is not a theorem: {name}"
+    let some index := env.getModuleIdxFor? name
+      | throwError "Proof graph declaration has no module: {name}"
+    unless env.header.moduleNames[index]! == expectedModule do
+      throwError "Proof graph declaration {name} is not in {expectedModule}"
+  for (consumer, dependency) in links do
+    unless usesTheorem env consumer dependency do
+      throwError "Proof graph connection is absent: {consumer} does not use {dependency}"

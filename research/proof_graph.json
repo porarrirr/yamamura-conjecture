@@ -1,0 +1,13 @@
+{
+  "phase": "exploration",
+  "active_route": null,
+  "nodes": {
+    "target": {
+      "title": "すべての正整数 n について Gal(Fₙ/ℚ) ≃ Sₙ",
+      "issue": 1,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    }
+  }
+}

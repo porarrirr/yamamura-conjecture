@@ -15,4 +15,17 @@ theorem odd_layer_square (k : ℤ) :
   · exact mul_nonneg h (by omega)
   · exact mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)
 
+
+/-- Exact strict hard compression dimensions. -/
+theorem strict_hard_compression_dimensions :
+    10041 ^ 2 = 100821681 ∧
+    3 * 2 ^ 25 ≤ 100821681 ∧ 100821681 < 7 * 2 ^ 24 ∧
+    0 < 4 := by
+  exact ⟨rfl, by decide, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    3000 + 2080 + 1 = 5081 := by
+  rfl
+
 end ActualSmithInvariantQuotient

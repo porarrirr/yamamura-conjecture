@@ -31,11 +31,6 @@ The verifier builds the project, replays the Lean modules, and audits the fixed
 statement, proof graph, and any final theorem. When the graph changes, regenerate
 [STATUS.md](STATUS.md) with `python3 scripts/generate_status.py`.
 
-The vendored compact GRH proof in `vendor/grh-compact` is an independent Lake
-project and is intentionally outside the root verifier. To check it, run
-`cd vendor/grh-compact && lake exe cache get && lake build`; its axiom audit is
-`lake env lean scripts/PrintAxioms.lean`.
-
 A final proof or refutation belongs in `Yamamura/Result.lean` as
 `Yamamura.Result.proof : Yamamura.conjecture` or
 `Yamamura.Result.refutation : ¬ Yamamura.conjecture`. The full endpoint audit is

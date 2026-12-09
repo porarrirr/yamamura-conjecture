@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "synchronous-collision-input": {
+      "title": "synchronous collision residual input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SynchronousCollisionIndex",
+      "declaration": "Yamamura.Research.SynchronousCollisionIndex.residual_min",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

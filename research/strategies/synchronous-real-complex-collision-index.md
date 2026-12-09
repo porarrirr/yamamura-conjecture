@@ -46,3 +46,7 @@ Replay:
     lake env lean Yamamura/Research/SynchronousCollisionIndex.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.SynchronousCollisionIndex` now compiles under Lean 4.36 and is kernel-checked: the Frobenius-orbit grouping bound `min a (b+c) ≤ min a b + min a c` and the exact local residual formula `min h (b+y) = u + min (h−u) y` (the numerical core forcing equal original valuations). Registered as graph node `synchronous-collision-input`. The integral tensor-ideal algebra, unramified length, and exact same-pair valuation sums remain unformalized.

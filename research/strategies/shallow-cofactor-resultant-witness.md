@@ -111,8 +111,14 @@ integer discriminant computation.
 
 Run `python3 Yamamura/Research/check_shallow_cofactor_resultant.py`
 (python-flint 0.9.0, SymPy 1.14.0) and `python3 scripts/verify.py`.
-Lean checks the geometric cancellation and reciprocal algebra,
-not the root-field comparison and full resultant norm statement.
+Lean checks the geometric cancellation and reciprocal algebra.
+It also proves that a finite product of principal units in
+the concrete \(\mathbb Z_p\) is principal, that such a unit is
+a square for odd \(p\) by Mathlib's Hensel lemma, and the
+squareclass transfer identity with odd/even comparator
+multiplicities. It does not yet formalize the splitting-field
+valuation comparison or its identification with the actual
+resultant.
 
 For a general Q3 degree, it remains to **force a candidate
 prime with the successful actual cofactor squareclass**, or

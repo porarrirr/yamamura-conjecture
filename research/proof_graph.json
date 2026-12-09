@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "prime-power-character-selector-input": {
+      "title": "prime power character selector input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimePowerCharacterSelector",
+      "declaration": "Yamamura.Research.PrimePowerCharacterSelector.first_seed_nonresidue",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

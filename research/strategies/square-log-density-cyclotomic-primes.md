@@ -1,6 +1,6 @@
 # Logarithmic density one on square and fixed even-power degrees
 
-Refs #1, #2, #13, #16, #19, #25. Role: mathematical research. Graph node target, exploration. Candidate proof, not Lean-verified and not a proof for every degree.
+Refs #1, #2, #13, #16, #19, #25. Role: mathematical research. Graph node target, exploration. Candidate proof; the exact algebraic resultant against `X+X²/2` is Lean verified, while its mod-p instantiation and the density proof are not.
 
 ## Exact claim
 
@@ -18,7 +18,7 @@ Let p>3 prime, q=p^e with e>=1 and 2q<=n<3q. Write n=p^a d, p not dividing d. Pu
 Over F_p, A=H_2^q with H_2=X+X^2/2, and G_n=(X-1)^(p^a-1)G_d^(p^a). These identities follow by coefficient reduction and Frobenius. By multiplicativity and Fermat, R mod p = Res(G_d,H_2): the extra H_2(1)=3/2 factor has exponent (p^a-1)q, divisible by p-1, and the remaining power p^(a+e) acts trivially in F_p. This includes a=0. Since d is odd, resultant symmetry and evaluation at roots of H_2 give
 
     R mod p = 2^(-(d-1)) G_d(-2)
-            = 2^(-(d-1)) (1-(-2)^d)/3.
+            = 2^(-(d-1)) (1-(-2)^d)/3. The algebraic resultant identity behind the first equality is kernel-checked in `Yamamura.Research.QuadraticGeometricResultant`; coefficient reduction and finite-field instantiation remain unformalized.
 
 The power of 2 is a square but is not generally 1. For p not dividing c, a=2h v_p(t) is even and d=c(t/p^v_p(t))^(2h). If the displayed residue is nonzero, the p-adic valuation of the discriminant is a-e(n-1), even, and its normalized unit has quadratic character
 
@@ -80,7 +80,7 @@ This closes no universal target obligation: zero logarithmic density is compatib
 
 A sharper next mathematical question is a uniform quantitative upper bound for gaps with no active prime or no nonresidue, possibly using growing sets of orders with effective discrepancy. Even that would require a separate argument to eliminate every exceptional degree. Independent global norm or ramified methods may be needed.
 
-Formalization order: (i) exact mod-p second-band resultant identity including the square leading factor and p dividing t; (ii) cyclotomic prime existence and exact complement lemma over ZMod p; (iii) CRT weighted interval estimate; (iv) pairwise continuous equidistribution and second moment; (v) reciprocal-prime divergence for fixed progressions. First unresolved Lean goal is (i), matching #2. No formal declaration or graph link is claimed.
+Formalization order: (i) exact mod-p second-band resultant identity including the square leading factor and p dividing t; (ii) cyclotomic prime existence and exact complement lemma over ZMod p; (iii) CRT weighted interval estimate; (iv) pairwise continuous equidistribution and second moment; (v) reciprocal-prime divergence for fixed progressions. The algebraic factor of (i) is now formalized; the remaining first goal is its mod-p coefficient reduction/instantiation, matching #2.
 
 ## 6. Reproduction
 

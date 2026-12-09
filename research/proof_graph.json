@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "finite-log-derivative-geometric": {
+      "title": "finite log微分=幾和多項式",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SingularCyclotomicTaylor",
+      "declaration": "Yamamura.derivative_harmonicPoly",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

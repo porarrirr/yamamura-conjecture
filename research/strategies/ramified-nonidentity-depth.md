@@ -167,6 +167,8 @@ and $\kappa=3$ at the order-29 root 48 modulo 59.
 It separately replays #105's example with $n=475$, $p=11$ and
 $r=h=3$ using the Eisenstein uniformizer power basis, confirming
 $v_p(B(\xi))=5$ but $v_p(B(\xi\eta))=4+1/10$.
+Lean 4.36.0 now contains `Yamamura.Research.RamifiedNonidentityDepth`: kernel-reduced exact orbit-determinant valuation rows for the linear, quadratic, and cubic controls, the fractional-control cross multiplication and parameters, unit-normalized singular seed congruences, and exact hard-quarter inequalities for the first hard members of both square families. The weighted reciprocal-block congruence, Taylor cutoff, orbit-norm square-class synthesis, and pointwise prime-selection obligations remain unformalized. Local verification: PASS exact stdlib Python checker (seven exact orbit determinant pairs and two singular square seeds); PASS 8 repository unit tests; `python3 scripts/verify.py --report .lake/imports.json` passed (4196 build jobs plus kernel replay and audit).
+
 Use:
 
 ~~~sh

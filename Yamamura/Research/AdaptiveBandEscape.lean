@@ -4,6 +4,8 @@ set_option maxRecDepth 10000
 
 namespace Yamamura.Research.AdaptiveBandEscape
 
+public section
+
 /-- Fuel-bounded binary modular exponentiation, kernel-reducible on the
 finite controls here. -/
 def modPowAux (x k m : Nat) : Nat → Nat
@@ -70,5 +72,7 @@ theorem finite_control_roots :
     witnessRoot ^ 2 = witnessDegree ∧
     321301 < 34411444211 ∧ 34411444211 * 34411444211 > witnessDegree := by
   exact ⟨rfl, by decide, by decide⟩
+
+end
 
 end Yamamura.Research.AdaptiveBandEscape

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "adaptive-band-escape-input": {
+      "title": "adaptive band escape input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AdaptiveBandEscape",
+      "declaration": "Yamamura.Research.AdaptiveBandEscape.witness_euler_nonresidue",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

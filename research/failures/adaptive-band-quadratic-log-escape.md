@@ -70,3 +70,7 @@ No full huge integer norms computed. The mathematical proof is separate from the
     python3 scripts/verify.py
 
 First mathematical gap: prove a witness above the improved growing cutoff for EACH fixed degree, or force some odd global layer count in #397 by additional actual arithmetic. Neither the all-even case nor the large-prime cancellation case is excluded. #396 and #397 remain conditional inputs at their stated verification levels. No complete proof, no new universally excluded degrees, and no claim to have audited every source diff of the related PRs.
+
+## Lean verification status
+
+`Yamamura.Research.AdaptiveBandEscape` now compiles under Lean 4.36 and is kernel-checked: the exact witness control n=321301² with band-two prime 34411444211 — inverse certificate, G_n residue, and Euler nonresidue — plus adaptive-cell length arithmetic. Registered as graph node `adaptive-band-escape-input`. Adaptive cell count, distinct-factor degree budget, the Thorner–Zaman application, and the actual norm residue bridge remain unformalized.

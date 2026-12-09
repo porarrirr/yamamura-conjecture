@@ -67,7 +67,7 @@ def main():
             for p in primes]
     assert parity_rank(rows) == 2
     assert [(p, row) for p, row in zip(primes, rows) if row] == [(11, 3), (19, 2), (23, 1)]
-    minima = [least_rough_integer(n, primes, tuple((row & a).bit_count() % 2 for row in rows))
+    minima = [least_rough_integer(n, primes, tuple(bin(row & a).count("1") % 2 for row in rows))
               for a in (1, 2, 3)]
     assert minima == [67999, 170101, 144589]
     assert all(all(v == 1 for v in sp.factorint(D).values()) for D in minima)
@@ -80,7 +80,7 @@ def main():
     # Independent finite linear-functional count underlying the product identity.
     for r in range(1, 10):
         for row in range(1, 1 << r):
-            assert sum((row & a).bit_count() % 2 for a in range(1, 1 << r)) == 1 << (r - 1)
+            assert sum(bin(row & a).count("1") % 2 for a in range(1, 1 << r)) == 1 << (r - 1)
     print('PASS: exact resultant comparisons, rough integer search and binary counts')
 
 

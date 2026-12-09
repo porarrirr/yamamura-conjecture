@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "global-primitive-trace-pencils-input": {
+      "title": "global primitive trace pencils input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.GlobalPrimitiveTracePencils",
+      "declaration": "Yamamura.Research.GlobalPrimitiveTracePencils.ramified_content",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -213,3 +213,7 @@ survives the other conductors, or contradict the equality of
 the primitive squarefree kernel with the ramified kernel.
 The explicit denominator and reciprocal cancellations have
 already been removed by the normalization.
+
+## Lean verification status
+
+`Yamamura.Research.GlobalPrimitiveTracePencils` compiles under Lean 4.36 and is kernel-checked: unramified content `min(2a)(2b) = 2min` and ramified content `min(2a)(2b+1) = 2min + [b<a]` — the content factorization parity core, deep-layer cutoffs, and strict Taylor weight layer inequalities `p^j < 2(p−1)p^(j−1)+p^t` and `2(p−1)b+p < p^(b+1)`. Registered as graph node `global-primitive-trace-pencils-input`. Cyclotomic norm proofs remain unformalized.

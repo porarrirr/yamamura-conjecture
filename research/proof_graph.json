@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "joint-defect-packing-input": {
+      "title": "joint defect packing input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.JointDefectPacking",
+      "declaration": "Yamamura.Research.jointDefect_mergeCost",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

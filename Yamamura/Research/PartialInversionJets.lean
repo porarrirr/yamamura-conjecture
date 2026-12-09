@@ -138,4 +138,18 @@ theorem partial36847_symbols :
     (12561*6977 : ℕ) % 36847 = 15931 ∧
     (22070*8181 : ℕ) % 36847 = 4370 := by decide
 
+def table883 (a c : ℕ) : ℕ × List ℕ × ℕ :=
+  (List.range 882).foldl (fun st j =>
+    let i := j+1
+    let t := (st.1+c*Nat.powMod 881 i 883*Nat.powMod i 881 883)%883
+    (t, if t == 0 then i::st.2.1 else st.2.1, if i == 489 then t else st.2.2)
+  ) (a, [], 0)
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem window883_zero_rows :
+    (table883 597 4).2.1 = [636] ∧ (table883 85 613).2.1 = [505,182] ∧
+    (table883 85 613).2.2 = 483 ∧ Nat.powMod 483 441 883 = 882 :=
+  by decide
+
 end Yamamura.PartialInversionJets

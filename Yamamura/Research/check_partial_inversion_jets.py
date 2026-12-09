@@ -231,9 +231,40 @@ def silent_degree_replay():
     for row in rows:print("marked-prime pool",row,flush=True)
 
 
+def full_883_window():
+    p=883;P=p*p
+    z=pow(-2,p,P);L=sum(pow(z,j,p)*pow(j,-1,p) for j in range(1,p))%p
+    a=(z+z*z*pow(2,-1,P)+p*(1+z)*L)%P
+    assert (z,L,a)==(244589,9,527151)
+    def digits(a,c):
+        row=[a]
+        for j in range(1,p):
+            a=(a+c*pow(-2,j,p)*pow(j,-1,p))%p
+            row.append(a)
+        return row
+    row=digits(a//p,4)
+    assert [j for j,x in enumerate(row) if not x]==[636] and row[216]==748
+    r=636;k=2*p+r;P3=p**3;z=pow(-2,P,P3)
+    a=(z+z*z*pow(2,-1,P3)
+       +p*sum(pow(z,j,P3)*pow(j,-1,P) for j in range(1,k+1) if j%p)
+       +P*sum(pow(z,j,p) for j in range(k))*L)%P3
+    c=pow(z,k,p)
+    assert (z,a,c)==(542908133,66273565,613)
+    row=digits(a//P,c)
+    assert [j for j,x in enumerate(row) if not x]==[182,505]
+    assert sum(legendre(x,p)==p-1 for x in row)==422
+    assert 1456**2<k*p<(k+1)*p<1457**2
+    assert 43239**2<k*P<43281**2<(k+1)*P<43323**2
+    assert 43281%21==0 and (43281**2//p)%p==489
+    assert row[489]==483 and legendre(483,p)==p-1
+    print("complete low 883 band scales", "zero row",636,"next zeros",
+          [182,505],"second exact nonsquare",43281**2,flush=True)
+
+
 if __name__=="__main__":
     actual_237()
     local_synthetic()
     silent_degree_replay()
+    full_883_window()
     for n,a,b in ((15,3,5),(21,3,7),(35,5,7),(45,9,5)):
         exact_content(n,a,b)

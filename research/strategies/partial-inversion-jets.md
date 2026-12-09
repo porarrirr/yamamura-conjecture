@@ -213,6 +213,72 @@ or force a genuinely nonsquare split contribution. The actual
 below-degree inert counterexamples of #496 forbid simply assuming
 that every inert mark gives a rational witness.
 
+### Why a congruence-only exclusion is not enough
+
+In the real-silent part of #496, the two dyadic orientation
+squareclasses over each \(E\)-label coincide. For any probe
+\(\delta\) in \(L\), their total Hilbert test equals the test
+against \(\beta=N_{L/E}\delta\). In particular a probe whose
+relative norm is a square cannot give the required dyadic
+signal, although it would be neutral over every unramified
+inert odd prime.
+
+There is a stronger obstruction to choosing a different
+fixed probe of square **rational** norm. In fact let \(E\)
+be any odd-degree abelian number field and \(B_0/\mathbb Q\)
+a finite abelian extension containing it. If
+\(\beta\notin E^{\times2}\) and
+\(N_{E/\mathbb Q}\beta\in\mathbb Q^{\times2}\), let \(W_\beta\)
+be the binary span of its conjugate squareclasses in \(E\).
+The sum of the \(G_E=\operatorname{Gal}(E/\mathbb Q)\)
+translates of the generator is zero by the norm condition.
+Thus the odd-order averaging operator kills the entire
+module. In the Kummer extension
+\(M=E(\sqrt{\sigma\beta}:\sigma\in G_E)\),
+the kernel \(V=\operatorname{Gal}(M/E)\) is the dual
+of \(W_\beta\), on which averaging also vanishes.
+Every \(v\in V\) is therefore the sum of the elements
+\(v+\sigma v\), which are commutators with lifts of
+\(\sigma\). Since the quotient by \(V\) is abelian,
+the full commutator group is exactly \(V\). Consequently
+\(M\cap B_0=E\).
+
+For each fixed rational Frobenius class of \(B_0\) that
+splits \(E\), all \(2^{\dim W_\beta}\) Kummer elements
+are compatible; every nonidentity element gives a
+negative symbol at some \(E\)-label. By
+[Chebotarev](https://www.jmilne.org/math/CourseNotes/ANT301.pdf#page=148),
+the conditional density of those arithmetic candidates
+is \(1-2^{-\dim W_\beta}\). In the cubic setting a nonzero
+norm-square probe spans dimension two, and \(M/\mathbb Q\)
+has group \(A_4\); applying this to \(B_0=\mathbb Q(\zeta_{63})\)
+gives density \(3/4\) in **each** of the six inert
+congruence classes. At the inert prime upstairs the symbol
+equals the residue character of \(\beta=N_{L/E}\delta\).
+This does not count actual harmonic active primes. It
+rules out removing an entire inert congruence class by
+probe character alone; one has to use the actual
+harmonic ideals.
+
+For the explicit \(\beta=b_2/\sigma b_2\), the conditions
+can even be tested by a rational quartic. The three
+conjugates of \(b_2\) have polynomial
+\(X^3-4665X^2+4014X-8\). The classes of their doubles
+span the two-dimensional ratio space, as their dyadic
+valuation words are precisely the three nonzero
+augmentation vectors. The four even-sign sums of square
+roots of the doubles, with product of the three roots
+equal to 8, have polynomial
+\[
+ X^4-18660X^2-64X+86984676.
+\]
+At a split-in-\(E\) prime not dividing the polynomial
+discriminant, the negative character at some label is
+equivalent to factor degrees \(2+2\). In particular this
+applies to the actual \(36847\) controls below. The
+quartic is a filter for possible labels, and does not
+decide whether they occur or cancel.
+
 ## 5. Actual controls and an infinite real-silent successful window
 
 - **Genuine partial inversion above degree:** \(n=237,p=317\).
@@ -292,6 +358,63 @@ layers survive. The binary and 883-adic logarithmic phases of
 unbounded \(b\), so both strict windows recur infinitely
 often. This is an actual successful subfamily of the
 real-silent family, not a uniform selector for that family.
+
+### Enlarging the actual 883 window
+
+For any odd square \(n=s^2\) with \(21\mid s\), \(p=883\nmid n\),
+and \(2p^e\le n<3p^e\), the unique singular critical root is
+\(-2\) of order 441. There are no such degrees at \(e=1\).
+Put \(r=\lfloor n/p^{e-1}\rfloor-2p\). At \(e\ge2\)
+the first digit of \(p^e F_n(\omega(-2))\) is
+\[
+ C_r=597+4\sum_{j=1}^r(-2)^j/j \pmod {883}.
+\]
+Here "first digit" means the residue after division by \(p\).
+With \(z=\omega(-2)=244589\bmod p^2\), group the two
+denominator layers to get
+\(z+z^2/2+p(1+z)\sum_{j=1}^{p-1}z^j/j+
+p z^2\sum_{j=1}^r z^j/j\). The full short log is 9
+and the initial numerator is \(527151=597p\).
+The only zero cutoff of \(C_r\) is 636, so all other
+cutoffs have odd valuation.
+
+At a singular band-2 prime the normalized complementary
+unit is **exactly** \(-n/3\bmod p\) for any odd square
+\(n\) with \(p>3,p\nmid n\). Indeed differentiating
+\(X^n-1\) at \(z_0=-2\) gives
+\(\prod_{\xi\ne1,z_0}(\xi+2)=-n/6\). Multiplying by the
+monomial product \(z_0^{-1}\) and \(2^{-(n-2)}\)
+gives \(n/(3\,2^n)=-n/3\bmod p\). Frobenius merely
+permutes the factors. At 883 this unit is a square
+since the squareclass \(-3\) is a square there.
+Thus no complementary computation is needed to test
+the higher angular digit.
+
+At \(r=636,e\ge3\), put \(s_1=\lfloor n/p^{e-2}\rfloor\bmod p\).
+The next normalized digit is
+\[
+ B_{s_1}=85+613\sum_{j=1}^{s_1}(-2)^j/j\bmod 883.
+\]
+To see this group the indices \(k p^{e-2}\) into
+\(p^2\mid k\), \(p\mid k\) but \(p^2\nmid k\), and
+\(p\nmid k\), this time using \(z=542908133\bmod p^3\).
+The initial numerator at \(s_1=0\) is \(66273565=85p^2\),
+and the final incomplete block has multiplier 613.
+The table has 422 nonsquare digits and just two zero
+digits, at 182 and 505. A nonsquare digit gives a
+rational local obstruction with even valuation.
+
+The exceptional interval for \(e=2\) is
+\([2120966,2121849)\), strictly between \(1456^2\) and
+\(1457^2\), so contains no square. For \(e=3\) it is
+\([1872812978,1873592667)\), containing just one square
+with odd root divisible by 21: \(43281^2=1873244961\).
+Its \(s_1=489\) and \(B_{489}=483\), a nonsquare.
+Thus the **entire second and third band-2 scales** at
+883 are solved under the stated degree condition,
+with later scales retaining precisely indicated exceptions
+to the digit test. This does not give a universal
+pointwise prime selector.
 
 Replay `python3 Yamamura/Research/check_partial_inversion_jets.py`
 under Python 3.12, SymPy 1.14 and python-flint 0.9.

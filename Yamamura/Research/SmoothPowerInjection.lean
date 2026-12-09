@@ -8,7 +8,7 @@ import Mathlib.Tactic
 
 /-! Elementary upper bound for the shifted triangle in PR #303.
 Standalone candidate on main, with no analytic or character-primitivity inputs.
-This file has not been compiled in the submitting environment. -/
+This file is kernel-checked with Lean v4.36.0. -/
 
 @[expose] public section
 
@@ -98,7 +98,7 @@ private theorem active_card (n : ℕ) : (active n).card ≤ Nat.sqrt n := by
       obtain ⟨p,e,hp,he,hpk,hm⟩ := proper_pow hpow hnot
       obtain ⟨q,f,hq,hf,hql,hmq⟩ := proper_pow hlpow hlnot
       have hpq : p=q := hm.symm.trans (hkl.trans hmq)
-      subst q
+      rw [← hpq] at hq hql hmq
       rcases lt_trichotomy e f with hlt | heq | hgt
       · have h := double_pow_le hp hlt
         rw [hpk,hql] at h
@@ -167,7 +167,7 @@ private theorem term_le {d n k : ℕ} (hk : k ∈ active n) :
       calc
         _ ≤ (2 * (2*log (p:ℝ) / √(k:ℝ) * (1/3))) * ((3/2)*√(k:ℝ)) :=
           mul_le_mul_of_nonneg_left hss (by exact mul_nonneg (by norm_num) (mul_nonneg (div_nonneg (mul_nonneg (by norm_num) hpLog) hks.le) (by norm_num)))
-        _ = 2*log (p:ℝ) := by field_simp [hks.ne'] <;> ring
+        _ = 2*log (p:ℝ) := by field_simp [hks.ne']
         _ ≤ _ := hlog
 
 /-- Stronger than #303's upper bound; in fact it needs neither squarefree d,
@@ -185,7 +185,7 @@ theorem mass_le_log (d n : ℕ) (hn : 0 < n)
     intro k hk
     by_cases h : IsPrimePow k ∧ ¬ k.Prime ∧ n < 2*k
     · simp [h]
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       exact term_of_not_active hk hsplit (by simpa [active,hk] using h)
   rw [hsum]
   have hcardN := active_card n

@@ -8,6 +8,28 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "mod-eight-principal-minor-determinant-expansion": {
+      "title": "主小行列によるmod 8行列式展開",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "declaration": "Yamamura.det_one_add_two_smul_add_four_smul_zmod8",
+      "module": "Yamamura.Research.Mod8DeterminantExpansion"
+    },
+    "traceless-mod-eight-determinant-expansion": {
+      "title": "跡ゼロの場合のmod 8行列式展開",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [
+        "mod-eight-principal-minor-determinant-expansion"
+      ],
+      "linked": [
+        "mod-eight-principal-minor-determinant-expansion"
+      ],
+      "declaration": "Yamamura.det_one_add_two_smul_add_four_smul_zmod8_of_trace_eq_zero",
+      "module": "Yamamura.Research.Mod8DeterminantExpansion"
     }
   }
 }

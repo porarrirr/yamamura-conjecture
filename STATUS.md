@@ -16,7 +16,10 @@
 
 ## 経路外の成果・候補
 
-記録なし。
+| 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
+| --- | --- | --- | --- |
+| 主小行列によるmod 8行列式展開 (`mod-eight-principal-minor-determinant-expansion`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.det_one_add_two_smul_add_four_smul_zmod8` | — |
+| 跡ゼロの場合のmod 8行列式展開 (`traceless-mod-eight-determinant-expansion`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.det_one_add_two_smul_add_four_smul_zmod8_of_trace_eq_zero` | `mod-eight-principal-minor-determinant-expansion` (参照確認済み) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

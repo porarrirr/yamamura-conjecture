@@ -100,3 +100,7 @@ polynomial and the fixed-band multiplicative character identity.
 Next mathematical obligation: control actual D or derive an
 incompatible complete orientation pattern, rather than extrapolate
 finite screening to all degrees.
+
+## Lean verification status
+
+`Yamamura.Research.OrientedBandContentSigns` compiles under Lean 4.36 and is kernel-checked: evaluation at a monic-modulus root depends only on the `modByMonic` remainder and powers reduce through the same remainder — the lift-free higher-band powering compression core. Registered as graph node `oriented-band-content-input`. Resultant construction, signed-content constraints, and orientation bridges remain unformalized.

@@ -8,6 +8,24 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "archimedean-root-filter-zero": {
+      "title": "n次根での幾何和ゼロ",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ArchimedeanRootFilter",
+      "declaration": "Yamamura.Research.ArchimedeanRootFilter.geometric_sum_eq_zero_of_pow_eq_one",
+      "depends_on": [],
+      "linked": []
+    },
+    "archimedean-root-filter-one": {
+      "title": "1での幾何和",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ArchimedeanRootFilter",
+      "declaration": "Yamamura.Research.ArchimedeanRootFilter.geometric_sum_at_one",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

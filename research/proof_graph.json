@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "composite-order-generalized-crt": {
+      "title": "composite-order generalized CRT lift",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ZModCRT",
+      "declaration": "Yamamura.nat_generalized_crt",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -39,4 +39,23 @@ theorem exists_factor_pow_ne_one {ι M : Type*} [CommMonoid M]
   by_contra! hn
   exact h (product_pow_eq_one S f k hn)
 
+
+/-- Exact hard-degree dimensions for the principal controls. -/
+theorem hard_control_dimensions :
+    85683 ^ 2 = 7341576489 ∧
+    3 * 2 ^ 31 ≤ 7341576489 ∧ 7341576489 < 7 * 2 ^ 30 ∧
+    119 ^ 2 = 14161 ∧
+    3 * 2 ^ 12 ≤ 14161 ∧ 14161 < 7 * 2 ^ 11 := by
+  exact ⟨rfl, by decide, by decide, rfl, by decide, by decide⟩
+
+/-- Exact strict lift-defect dimensions. -/
+theorem strict_lift_defect_dimensions :
+    371293 > 85682 ∧ 119 > 118 := by
+  exact ⟨by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    302 + 4 + 2 = 308 := by
+  rfl
+
 end Yamamura.Research.MixedConductorLiftKernel

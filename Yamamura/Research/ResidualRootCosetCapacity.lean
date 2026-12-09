@@ -41,4 +41,17 @@ theorem residual_root_power {K : Type*} [Field K]
     _ = (-1) ^ M * (c⁻¹) ^ M := by rw [ha, inv_pow]
     _ = (-c⁻¹) ^ M := by rw [← mul_pow, neg_one_mul]
 
+
+/-- Exact hard-degree scale and refined strict capacity dimensions. -/
+theorem strict_hard49_dimensions :
+    7 ^ 2 = 49 ∧
+    3 * 2 ^ 4 ≤ 49 ∧ 49 < 7 * 2 ^ 3 ∧
+    21 < 24 := by
+  exact ⟨rfl, by decide, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    210 + 95 + 3 = 308 := by
+  rfl
+
 end Yamamura.Research.ResidualRootCosetCapacity

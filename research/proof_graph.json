@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "real-critical-product-input": {
+      "title": "real critical product kernel input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RealCriticalProductIndex",
+      "declaration": "Yamamura.Research.RealCriticalProductIndex.kernel_difference",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

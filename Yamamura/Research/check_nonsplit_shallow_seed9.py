@@ -61,9 +61,10 @@ if __name__ == "__main__":
     assert value == Fraction(306236856729921117043081411, 1626313721561225625600000000)
     assert sum(h) == Fraction(7129, 2520)
     assert red(sum(h), p) == 1 and red(value, p) == 10
+    assert red(m*value, p) == 2
     assert pow(red(m*value, p), (p-1)//2, p) == p-1
     assert [pow(p, j, m) for j in range(1, 7)] == [2, 4, 8, 7, 5, 1]
     n = m*p**10
     assert n == 233436821409 == 483153**2 > 6001**2
     assert 6*2**37 <= 4*n < 7*2**37
-    print(f"exact seed {value}; residues (1, 10), nonsplit order 6; hard degree {n}")
+    print(f"exact seed {value}; residues (1, 10, 2), nonsplit order 6; hard degree {n}")

@@ -1,6 +1,6 @@
 module
 
-public import Yamamura.Research.RamifiedShallowPrecision
+public import Yamamura.Research.RamifiedWildIdentity
 public import Yamamura.Research.SplitTowerSquareClass
 import all Yamamura.Research.SplitTowerDiscriminant
 import all Yamamura.Research.SplitTowerSquareClass
@@ -132,8 +132,8 @@ private theorem pair_reference {m q : ℕ} (hm : 0<m) (hq : 0<q)
   rw [card_erase_of_mem (mem_univ _),card_univ,Fintype.card_fin,prod_pow]
 
 /-- No complete splitting is needed for the all-root comparison. -/
-theorem criticalProduct_precision (m r : ℕ) (hm : 0<m) (hmp : ¬p∣m) (hr : 2≤r)
-    (h1 : v (harmonicValue m (1:E))=1)
+theorem criticalProduct_precision (m r : ℕ) (hm : 0<m) (hp3 : 3≤p) (hmp : ¬p∣m) (hr : 2≤r)
+    (h1 : v P ≤ v (harmonicValue m (1:E)))
     (hshallow : ∀ z : E, z^m=1 → z≠1 → (v P)^2 < v (harmonicValue m z)) :
     let q := p^r
     let B := (harmonicValue m (1:E))^(q-1) *
@@ -186,9 +186,8 @@ theorem criticalProduct_precision (m r : ℕ) (hm : 0<m) (hmp : ¬p∣m) (hr : 2
   change v (normalizedTargetValue p r N (F ij)-H ij.1)<v (H ij.1)
   rw [hH]
   by_cases he : (F ij)^q=1
-  · have h := normalized_critical_near m r (by omega : 1≤r) (F ij) hzi.le
-    change v (normalizedTargetValue p r N (F ij) - harmonicValue m ((F ij)^q))≤v P at h
-    exact h.trans_lt (by rw [he,h1]; exact SplitTowerFibers.vp_lt_one)
+  · rw [he]
+    exact (RamifiedWildIdentity.normalized_critical_near_identity hp3 m r hr (F ij) hzi.le he).trans_le h1
   · have hz : ((F ij)^q)^m=1 := by rw [←pow_mul,Nat.mul_comm q m]; exact hpow ij
     exact (normalized_critical_near_nonidentity m r hr (F ij) hzi.le hz he).trans_lt
       (hshallow _ hz he)
@@ -266,8 +265,8 @@ private theorem ratCast_tower (x : ℚ) :
   change Rat.castHom E x = ((algebraMap ℚ_[p] E).comp (Rat.castHom ℚ_[p])) x
   congr 1
 
-private theorem reference_close (m r : ℕ) (hm : 0<m) (hmp : ¬p∣m) (hr : 2≤r)
-    (h1 : v (harmonicValue m (1:E))=1)
+private theorem reference_close (m r : ℕ) (hm : 0<m) (hp3 : 3≤p) (hmp : ¬p∣m) (hr : 2≤r)
+    (h1 : v P ≤ v (harmonicValue m (1:E)))
     (hshallow : ∀ z : E, z^m=1 → z≠1 → (v P)^2 < v (harmonicValue m z)) :
     let A := (criticalResultant p m r : ℚ_[p])
     let B := (seedHarmonicAtOne m : ℚ_[p])^(p^r-1) * (seedResultant m : ℚ_[p])^(p^r)
@@ -275,7 +274,7 @@ private theorem reference_close (m r : ℕ) (hm : 0<m) (hmp : ¬p∣m) (hr : 2�
   dsimp only
   let A := (criticalResultant p m r : ℚ_[p])
   let B := (seedHarmonicAtOne m : ℚ_[p])^(p^r-1) * (seedResultant m : ℚ_[p])^(p^r)
-  have h := criticalProduct_precision m r hm hmp hr h1 hshallow
+  have h := criticalProduct_precision m r hm hp3 hmp hr h1 hshallow
   dsimp only at h
   rw [← criticalResultant_cast m r hm hr,← seedResultant_cast m hm,
     ← seedHarmonicAtOne_cast,ratCast_tower (p := p) (criticalResultant p m r),
@@ -294,7 +293,7 @@ algebraic closure, but the representative uses only a rational
 degree-m resultant and an explicit rational scale. -/
 theorem discriminant_squareClass_shallow (m r : ℕ) (hm : 0<m) (hp3 : 3≤p)
     (hmp : ¬p∣m) (hr : 2≤r) (hn : (m*p^r)%4=1)
-    (h1 : v (harmonicValue m (1:E))=1)
+    (h1 : v P ≤ v (harmonicValue m (1:E)))
     (hshallow : ∀ z : E, z^m=1 → z≠1 → (v P)^2 < v (harmonicValue m z)) :
     let N := m*p^r
     ∃ y : ℚ_[p], y ≠ 0 ∧
@@ -310,7 +309,7 @@ theorem discriminant_squareClass_shallow (m r : ℕ) (hm : 0<m) (hp3 : 3≤p)
   let R : ℚ_[p] := (criticalResultant p m r : ℚ_[p])
   let Δ : ℚ_[p] := (((Yamamura.truncatedLog N).discr : ℚ) : ℚ_[p])
   let B : ℚ_[p] := H^(q-1)*U^q
-  have hclose : ‖R-B‖ < ‖B‖ := reference_close m r hm hmp hr h1 hshallow
+  have hclose : ‖R-B‖ < ‖B‖ := reference_close m r hm hp3 hmp hr h1 hshallow
   have hB : B≠0 := by
     intro h
     rw [h,sub_zero,norm_zero] at hclose
@@ -352,6 +351,29 @@ theorem discriminant_squareClass_shallow (m r : ℕ) (hm : 0<m) (hp3 : 3≤p)
     exact hB (by simp [B,h,zero_pow hq0])
   exact ⟨y,mul_ne_zero (mul_ne_zero hx0 (pow_ne_zero _ hH)) (pow_ne_zero _ hU),he⟩
 
+
+/-- Scaled seed values may have depth up to h+1, including at
+the identity. The scale h can be chosen as floor(log_p m).
+This includes deeper scaled seeds when h≥1. -/
+theorem discriminant_squareClass_scaled_shallow (m r h : ℕ) (hm : 0<m) (hp3 : 3≤p)
+    (hmp : ¬p∣m) (hr : 2≤r) (hn : (m*p^r)%4=1)
+    (hseed : ∀ z : E, z^m=1 → (v P)^(h+1) ≤ v (P^h*harmonicValue m z)) :
+    let N := m*p^r
+    ∃ y : ℚ_[p], y ≠ 0 ∧
+      (((Yamamura.truncatedLog N).discr : ℚ) : ℚ_[p]) =
+        y*y*((m : ℚ_[p]) * (p : ℚ_[p])^(-((r*(N-2) : ℕ):ℤ)) *
+          (seedResultant m : ℚ_[p])) := by
+  have hp0 : 0<v P := by
+    rw [PadicAlgCl.valuation_p]
+    exact one_div_pos.mpr (by exact_mod_cast (Fact.out : p.Prime).pos)
+  have hle (z : E) (hz : z^m=1) : v P ≤ v (harmonicValue m z) := by
+    have hs := hseed z hz
+    rw [map_mul,map_pow,pow_succ] at hs
+    exact le_of_mul_le_mul_left hs (pow_pos hp0 _)
+  refine discriminant_squareClass_shallow m r hm hp3 hmp hr hn (hle 1 (one_pow _)) ?_
+  intro z hz _
+  rw [pow_two]
+  exact (mul_lt_of_lt_one_right hp0 (SplitTowerFibers.vp_lt_one (p := p))).trans_le (hle z hz)
 
 private theorem harmonicValue_integral (m : ℕ) (hm : m<p) (z : E) (hz : v z≤1) :
     v (harmonicValue m z) ≤ 1 := by
@@ -414,7 +436,8 @@ theorem nonsquare_even_of_seed (m k : ℕ) (hm : 0<m) (hmp : m<p) (hk : 0<k)
   have hnd : ¬p∣m := fun h => (Nat.not_le_of_lt hmp) (Nat.le_of_dvd hm h)
   have hs := shallow_of_seed_resultant m hm hmp hR
   rw [seedHarmonicAtOne_cast] at h1
-  obtain ⟨y,hy,he⟩ := discriminant_squareClass_shallow m (2*k) hm hp3 hnd (by omega) hn h1 hs
+  have h1' : v P ≤ v (harmonicValue m (1:E)) := by rw [h1]; exact SplitTowerFibers.vp_lt_one.le
+  obtain ⟨y,hy,he⟩ := discriminant_squareClass_shallow m (2*k) hm hp3 hnd (by omega) hn h1' hs
   have hpow : Qp^(-((2*k*(N-2) : ℕ):ℤ)) = Z*Z := by
     have hh : -((2*k*(N-2) : ℕ):ℤ) = -((k*(N-2) : ℕ):ℤ) + -((k*(N-2) : ℕ):ℤ) := by
       push_cast
@@ -429,5 +452,50 @@ theorem nonsquare_even_of_seed (m k : ℕ) (hm : 0<m) (hmp : m<p) (hk : 0<k)
   apply hu
   have h := hlocal.div (IsSquare.mul_self (y*Z))
   simpa only [hD,mul_div_cancel_left₀ _ hunit] using h
+
+
+private theorem odd_prime_square_power_mod_four (hp3 : 3≤p) (k : ℕ) :
+    p^(2*k)%4=1 := by
+  have ho : Odd p := (Fact.out : p.Prime).odd_of_ne_two (by omega)
+  have hm : p%4=1 ∨ p%4=3 := by
+    obtain ⟨j,hj⟩ := ho
+    omega
+  have hs : p^2%4=1 := by
+    rw [Nat.pow_mod]
+    rcases hm with hh|hh <;> norm_num [hh]
+  rw [pow_mul,Nat.pow_mod,hs]
+  simp
+
+/-- The only prime dividing an odd prime-power square degree is
+never a local witness in that degree. In particular this applies
+to every odd prime square, including the hard dyadic quarter. -/
+theorem prime_power_even_padic_square (hp3 : 3≤p) (k : ℕ) (hk : 0<k) :
+    IsSquare (((Yamamura.truncatedLog (p^(2*k))).discr : ℚ) : ℚ_[p]) := by
+  let N := p^(2*k)
+  let Z : ℚ_[p] := (p : ℚ_[p])^(-((k*(N-2):ℕ):ℤ))
+  have hp : (p : ℚ_[p])≠0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
+  have hH : harmonicValue 1 (1:E)=1 := by
+    simp [harmonicValue,Finset.sum_range_succ]
+  have h1 : v P ≤ v (harmonicValue 1 (1:E)) := by
+    rw [hH,map_one]
+    exact SplitTowerFibers.vp_lt_one.le
+  have hR : seedResultant 1 = 1 := by
+    simp [seedResultant,geom]
+  have hnd : ¬p∣1 := (Fact.out : p.Prime).not_dvd_one
+  have hh : (1*p^(2*k))%4=1 := by simpa only [one_mul] using odd_prime_square_power_mod_four (p := p) hp3 k
+  obtain ⟨y,_,he⟩ := discriminant_squareClass_shallow 1 (2*k) (by decide) hp3 hnd
+    (by omega) hh h1 (fun z hz hn => False.elim (hn (by simpa using hz)))
+  simp only [one_mul,Nat.cast_one,hR,Rat.cast_one,mul_one] at he
+  have hpow : (p : ℚ_[p])^(-((2*k*(N-2):ℕ):ℤ)) = Z*Z := by
+    have hh' : -((2*k*(N-2):ℕ):ℤ) = -((k*(N-2):ℕ):ℤ) + -((k*(N-2):ℕ):ℤ) := by
+      push_cast
+      ring
+    rw [hh',zpow_add₀ hp]
+  refine ⟨y*Z,?_⟩
+  change (((Yamamura.truncatedLog N).discr : ℚ) : ℚ_[p]) = _
+  change (((Yamamura.truncatedLog N).discr : ℚ) : ℚ_[p]) =
+    y*y*(p : ℚ_[p])^(-((2*k*(N-2):ℕ):ℤ)) at he
+  rw [he,hpow]
+  ring
 
 end Yamamura.Research.RamifiedShallowSquareClass

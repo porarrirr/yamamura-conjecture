@@ -76,3 +76,7 @@ Lean/Lake/Elan unavailable; fresh checkout, cache, repository unit tests and ver
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
 No Target/Result/graph/route/verifier changes.
+
+## 6. Concurrent review through #306
+
+After opening #307, reviewed #292–#306. In particular #305 independently proves the same modulo-q² normalization and aggregate Fermat-quotient test for the canonical square part; credit #305 for that overlap and its stronger odd-order Teichmüller kernel restriction. Section 3's square-part identity is an independent check, not a priority claim. #301 independently specializes the lifting exclusion and proves small common-support counting and conditional GRH mass bounds; section 4 is a safe-prime specialization of its underlying band budget, not a general improvement. #304 gives a stronger unconditional rank-two moving-window family, not claimed here. The narrower distinct contribution is the exact higher ramified norm congruences modulo q³, and the explicit forced even non-q-divisible private valuation and square-part size/restricted-squarefreeness corollaries of the shared test. They do not settle universal nonvanishing. #292/#293 concern ramified inflation families, #294/#296/#297 local-square obstructions, #295/#298/#303 nonsquare-degree analytics, #299 structural shell signs, #300/#302 composite-root towers, #306 weighted cyclic character support. No new universal prime-square theorem found.

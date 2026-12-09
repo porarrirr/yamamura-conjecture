@@ -76,3 +76,15 @@ Lean/lake not installed; Lean 4.36.0/cache/repository tests/verifier NOT RUN. Fi
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
 No changes to Target, Result, graph, workflow or active route. Candidate only.
+
+## Concurrent #251 and refinement (checked after opening #253)
+
+PR #251 appeared during this work. It independently proves exact multiplicity J for the compressed polynomial built from the J-1 nonconstant residue rows, with the constant row imposed separately. Credit that overlap. The additional delta here is incorporating the constant row as the Laurent row B_J, which obeys the same Euler equation. This raises multiplicity to exactly J+1 and gives a single gcd for actual full fibers rather than only a necessary gcd for the nonconstant rows.
+
+The joint inequality can also be stated for any common divisor J of the individual lifting defects D_d=d/gcd(d,p^B_d-1), as in #251. For p>n and J|D_d, the order of y=z^J is d/J, retaining rad(d), and LTE gives ord_(d/J)(p)=B_d D_d/J. The relative degree is J; the same coset proof applies without requiring J=D_d. Thus for any set of distinct supported d with J|D_d for all d,
+
+    (J+1) sum_d ord_d(p) <= n,
+
+or equivalently sum_d B_d D_d/J <= floor(n/[J(J+1)]). This improves #251's bound sum_d ord_d(p)<=n/J-1 whenever the new right hand side is smaller, and for J=1 is the ordinary double-root degree bound. Different projected orders remain disjoint. This refinement uses the same proof, no extra computational assumption.
+
+The two numerical examples above compare against pre-#251 individual support results and illustrate joint exclusion; neither is claimed to exhibit a strict new exclusion over #251 itself. The exact all-row compression and its stronger general inequality, not the priority of the Euler-operator approach, are the contribution of #253. The pointwise existence gap remains.

@@ -8,6 +8,45 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "logarithmic-local-degree": {
+      "title": "長素数帯で打ち切り対数に局所次数 p の根がある",
+      "issue": 1,
+      "state": "formal",
+      "declaration": "Yamamura.Research.LongPrimeLocalDegree.exists_long_band_local_degree_eq",
+      "module": "Yamamura.Research.LongPrimeLocalDegree",
+      "depends_on": [],
+      "linked": []
+    },
+    "logarithmic-two-local-factors": {
+      "title": "長素数帯の局所既約因子は次数 p と n−p の二つ",
+      "issue": 1,
+      "state": "formal",
+      "declaration": "Yamamura.Research.LongPrimeLocalDegree.long_band_two_factors",
+      "module": "Yamamura.Research.LongPrimeLocalDegree",
+      "depends_on": [],
+      "linked": []
+    },
+    "two-long-prime-witness": {
+      "title": "対象次数の半分より大きく対象次数より小さい相異なる二素数",
+      "issue": 1,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
+    "logarithmic-two-prime-irreducibility": {
+      "title": "相異なる二長素数の局所因子次数から大域既約性へ帰着",
+      "issue": 1,
+      "state": "formal",
+      "declaration": "Yamamura.Research.LongPrimeLocalDegree.truncation_irreducible_of_two_long_primes",
+      "module": "Yamamura.Research.LongPrimeLocalDegree",
+      "depends_on": [
+        "logarithmic-two-local-factors",
+        "two-long-prime-witness"
+      ],
+      "linked": [
+        "logarithmic-two-local-factors"
+      ]
     }
   }
 }

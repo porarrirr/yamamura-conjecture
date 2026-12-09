@@ -150,9 +150,15 @@ All rows have no actual zero in either block. The old counts/rows are credited t
 
 Exact integer relative norm products at q=5,7 give v_q(J_c)=36,78 and v_q(J_r)=14,30, respectively, and verify M removal. Stripped index bit lengths are (2702,1289) and (17818,8612). Modular cyclotomic ring checks modulo q^4 verify the predicted pi-valuations for 552 conjugate pairs for each index, at q=5,7,11,13,17. The standard-library arithmetic plus SymPy primality/primitive-root checker was executed locally, PASS. No floating point and no factorization of the large indices needed.
 
-## 6. Status and handoff
+## 6. Concurrent comparison through #369
 
-Latest PR metadata through #353 reviewed; focused mathematical notes for #311/#340/#341/#339 examined; not an exhaustive line-by-line audit of every referenced PR. Lean/lake not available in this environment, so Lean 4.36.0/Mathlib 4.36.0, cache, repository tests, and verifier NOT RUN. The optional standalone Lean candidate contains only the elementary fiber inequality, not the local cyclotomic norm or integer index bridges. No Target/Result/graph/route/STATUS/workflow/verifier changes and no formal promotion. Draft under AGENTS.md.
+After submission, reviewed the concurrent PR metadata #354–#369 and the full descriptions of #362/#363/#366/#367/#369. Credit #356/#358–#361/#363–#365 for synchronized complex-real pair ideals, #362/#367 for exact real collision content, #366 for maximal-real relative-norm matching ideals, and #369 for exact excess factorization. In particular the q=29,p=33641 exclusion was independently obtained by #356/#362/#363/#366 and is not new relative to those PRs. The exact content C from #362 divides K_r by the pair-minimum theorem above; #366's lcm of matching norms also divides K_r because each corresponding ideal valuation is bounded by the relative power difference, and all norms are q-units on the common support. These statements explain why no superiority to those exact-support approaches is claimed. The distinct contribution is the uniform element-level q-adic leading valuations and the two explicit normalized power-difference indices, including their exact band-one behavior. They may be used as independent necessary integer constraints without an ideal HNF computation.
+
+For completeness the weighted divisor can be strengthened to product_{p|D} p^(ord_q(p)^2), since both odd norm valuations are positive multiples of their common residue degree f. This follows immediately from the displayed all-depth bound, and is already implicit in older bounds and made explicit in #359/#369; no novelty claim for this strengthening.
+
+## 7. Status and handoff
+
+Latest PR metadata through #369 reviewed; focused mathematical notes for #311/#340/#341/#339 examined; not an exhaustive line-by-line audit of every referenced PR. Lean/lake not available in this environment, so Lean 4.36.0/Mathlib 4.36.0, cache, repository tests, and verifier NOT RUN. The optional standalone Lean candidate contains only the elementary fiber inequality, not the local cyclotomic norm or integer index bridges. No Target/Result/graph/route/STATUS/workflow/verifier changes and no formal promotion. Draft under AGENTS.md.
 
 First mathematical gap: derive a uniform bound or exclusion for the actual eligible prime support of I, particularly split large shallow-lift primes, and independently rule out D=1. First formal gap: verify the elementary list lemma, then construct the relative cyclotomic norm and prove the local expansions and valuation bridges. Reproduce:
 

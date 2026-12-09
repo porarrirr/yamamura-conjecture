@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "primitive-smith-trace-input": {
+      "title": "primitive smith trace input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimitiveSmithTrace",
+      "declaration": "Yamamura.PrimitiveSmithTrace.derivative_zero_iff",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

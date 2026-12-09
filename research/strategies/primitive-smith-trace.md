@@ -221,3 +221,7 @@ singleton part is nonsquare for every odd square in Q3, or to handle
 degrees in which it is square via parity of the multi-trace part or the
 ramified multiplier \(R\). The regrouping gives a smaller exact object
 for the attempt; it does not supply uniform existence.
+
+## Lean verification status
+
+`Yamamura.Research.PrimitiveSmithTrace` compiles under Lean 4.36 and is kernel-checked: the local derivative filter at a marked product root — `(∏Fⱼ)′(x) = (∏_{j≠i} Fⱼ(x))·Fᵢ′(x)` — and the exact vanishing dichotomy (multiple marked factor or second vanishing factor), the sorted pairwise-minimum budget identity, and singleton-depth characterizations. Registered as graph node `primitive-smith-trace-input`. The Gauss/maximal-order argument, exact colon-quotient and denominator criteria remain partially unformalized.

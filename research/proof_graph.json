@@ -8,6 +8,33 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "zmod11-seven-nonresidue": {
+      "title": "7はmod 11で非平方",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RamifiedSquareFamily",
+      "declaration": "Yamamura.zmod11_seven_not_square",
+      "depends_on": [],
+      "linked": []
+    },
+    "odd-square-family-exponent-even": {
+      "title": "奇平方族の指数差は偶数",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RamifiedSquareFamily",
+      "declaration": "Yamamura.eleven_pow_two_mul_sub_one_even",
+      "depends_on": [],
+      "linked": []
+    },
+    "odd-square-family-base": {
+      "title": "67^2=4489",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RamifiedSquareFamily",
+      "declaration": "Yamamura.sixtyseven_sq",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -209,3 +209,7 @@ Lean scope: Abel's identity, strict nonvanishing of the actual harmonic
 row, clipping and modulus transfer. The number-field and analytic
 mass bounds (1)–(5) are prose. No Target, Result, proof graph, workflow
 or verifier changes.
+
+## Lean verification status
+
+`Yamamura.Research.FullDepthLiftDefect` compiles under Lean 4.36 and is kernel-checked: Abel summation identity and nonvanishing of strictly decreasing real harmonic rows at every nontrivial root of unity with order dividing the row length — the trace-row nonvanishing core. Registered as graph node `full-depth-lift-defect-input`. Number-field trace/ideal bridges and global analytic bounds remain unformalized.

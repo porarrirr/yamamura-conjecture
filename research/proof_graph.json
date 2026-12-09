@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "full-depth-lift-defect-input": {
+      "title": "full depth lift defect input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FullDepthLiftDefect",
+      "declaration": "Yamamura.Research.FullDepthLiftDefect.strict_real_row_nonzero",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

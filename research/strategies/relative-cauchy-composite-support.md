@@ -52,7 +52,7 @@ Both satisfy h>D, so pass #74's relative degree threshold. The latter has odd re
 
 ## Verification / handoff
 
-Python 3.11/SymPy 1.14.0 exact replay: 1681 small-prime relative-extension gcd controls for odd n<=301, all divisors d>1 with p not dividing d and D>1; 1248 exclusions, 27 still eligible under the degree bound, zero common-root hits in this finite scope. 167 large-prime controls for odd n<=101 and n<p<n+70, zero hits. Four strict examples including one independent modular gcd. Runtime 1.78 s, peak RSS 130072 KiB. No extrapolation of zero-hit scan.
+Python 3.13.5/SymPy 1.14.0 exact replay: 1681 small-prime relative-extension gcd controls for odd n<=301, all divisors d>1 with p not dividing d and D>1; 1248 exclusions, 27 still eligible under the degree bound, zero common-root hits in this finite scope. 167 large-prime controls for odd n<=101 and n<p<n+70, zero hits. Four strict examples including one independent modular gcd. Runtime 1.78 s, peak RSS 130072 KiB. No extrapolation of zero-hit scan.
 
 Replay: python3 Yamamura/Research/relative_cauchy_composite.py.
 Lean/lake/elan unavailable, git DNS failed; lake cache, repo unit tests, Lean and scripts/verify.py NOT RUN. First unresolved formal goal: ord_d(p)=fD using odd-prime LTE and simultaneous divisibility; next the relative field dimension, full Cauchy rank, and polynomial multiple-space dimension. Once formalized, connect #102's existing matrix argument and #74's large-prime numerator proof. Next command: lake exe cache get; python3 -m unittest discover -s tests; python3 scripts/verify.py.

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "harmonic-cross-index-divided-difference-vandermonde": {
+      "title": "harmonic cross-index divided differences and Vandermonde",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.DividedDifferenceVandermonde",
+      "declaration": "Yamamura.Research.DividedDifferenceVandermonde.det_vandermonde_product",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

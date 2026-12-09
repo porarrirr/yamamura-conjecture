@@ -1,0 +1,9 @@
+# Unweighted cyclotomic logs and rootwise simplicity do not suffice
+
+Refs #1, #277, #305, #307, #327; companion [weighted log strategy](../strategies/weighted-cyclotomic-log-above-degree.md).
+
+1. Rejected inference: the unweighted cyclotomic logarithm of a nonidentity root (or equivalently the unweighted relative-fiber sum in the strategy) determines its actual critical-value singularity. For odd p, the ratio (1-z^p)/(1-z)^p is identical at z and z^{-1}, so their logarithms agree at all precisions. But for the fixed target F_25 at p=751, the inverse primitive fifth roots 80 and 460 have critical valuations 1 and 0. Both are actual roots, with no change to the constant term. The weights in the log formula cannot be dropped.
+
+2. Rejected inference: if every singular critical root has valuation one then the corresponding actual rational norm is squarefree, even in the completely split case. At fixed F_25, p=31, the four primitive fifth roots reducing to 2,4,8,16 have valuations 1,1,0,0. Thus v_31(R_5)=2 and 31 is nonlifting (31^4=21 mod 25), so v_31(R_25)=0 by #253/#305. This is a private even norm valuation, not an individual valuation-two root. The existing q=5 factorization is credited to #305; the explicit root profile clarifies why a proposed route to the #307/#327 repeated-prime obstruction must exclude multiple distinct contributing orbits too.
+
+Neither counterexample is a globally square discriminant or refutes the correct statements of the cited PRs. No universal witness, common-prime bound, or D=1 exclusion follows. Exact standalone checker: python3 Yamamura/Research/check_weighted_cyclotomic_log.py. Lean and full verifier not run.

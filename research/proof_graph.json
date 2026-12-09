@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "cross-prime-residue-norm-divisibility-parity": {
+      "title": "cross-prime residue norm divisibility parity",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.EvenOrbitParity",
+      "declaration": "Yamamura.Research.EvenOrbitParity.weighted_orbit_valuation_parity",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

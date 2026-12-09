@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "general-reciprocal-tail-trace-identity": {
+      "title": "general reciprocal tail trace identity",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ReciprocalTailDynamics",
+      "declaration": "Yamamura.Research.reciprocalThirdTailTraceIdentity",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -256,6 +256,55 @@ exceptional valuations make a single **E-local** nonsquare
 sufficient, even at a rationally silent prime. This
 form of the test does not need 2 to split in \(E\).
 
+### The exact correction when the narrow class group is even
+
+The “odd narrow” hypothesis is not necessary to **describe**
+the finite search. Let \(W^+\) be the positive squareclasses
+with every finite valuation even. Let \(U_S^+\) be the
+totally positive units (here S is the integer ring, not
+an S-unit convention), and let \(A_{\rm sign}\) be the
+quotient of real sign vectors by unit signatures.
+Given an ordinary 2-torsion ideal class \(c\), choose an
+ideal representative \(\mathfrak d\) and a generator
+\(a\) of \(\mathfrak d^2\). The sign of \(a\) in
+\(A_{\rm sign}\) is independent of choices: changing the
+generator multiplies by a unit and changing the ideal
+representative multiplies by a square. This defines a map
+\(s:\operatorname{Cl}(E)[2]\to A_{\rm sign}\).
+Taking the ordinary class of the half ideal gives the
+exact sequence
+\[
+ 0\longrightarrow U_S^+/U_S^2\longrightarrow W^+
+   \longrightarrow\ker(s)\longrightarrow0 .
+\]
+Since \(\dim(U_S^+/U_S^2)=\dim A_{\rm sign}\) by
+Dirichlet's theorem, the usual ordinary/narrow class
+sequence gives
+\(\dim W^+=\dim\operatorname{Cl}^+(E)[2]\).
+Indeed its connecting map on ordinary 2-torsion is
+precisely \(s\), by taking the square of the lifted ideal
+class in the narrow group.
+
+More generally let \(V\) be the allowed valuation-parity
+vectors on the finite set of retained labels: at each
+rational prime require \(\sum_\lambda f_\lambda v_\lambda=0\)
+over \(\mathbb F_2\), using actual bad-prime information
+where available. The vector \(v\) is represented by a
+positive squareclass precisely when
+\[
+  \left[\prod_\lambda\lambda^{v_\lambda}\right]
+     =0\quad\text{in }\operatorname{Cl}^+(E)/2\operatorname{Cl}^+(E).
+\]
+This is the ideal identity with the square of a fractional
+ideal and a positive generator, in either direction.
+Above each admissible vector the classes form one coset
+of \(W^+\). Thus the exact positive candidate space under
+the square hypothesis is finite dimensional, with dimension
+\(\dim W^++\dim\ker(V\to\operatorname{Cl}^+/2)\).
+A collection of local signatures of T outside the resulting
+candidate image proves nonsquareness; agreement at only
+a finite set of places does not prove membership.
+
 ## 4. Exact controls and a rationally silent certificate
 
 At actual Q3 \(n=953^2,p=1907\), the two active
@@ -341,7 +390,70 @@ contribution. The [Hilbert product formula](https://www.math.mcgill.ca/darmon/co
 This provides a finite square-root congruence example
 where the support-only cap is not zero.
 
-Replay: `python3 Yamamura/Research/check_labeled_primitive_tensors.py`
+## 5. Certified relative fields and a nontrivial narrow kernel
+
+The optional PARI/GP replay calculates the relevant
+prime-conductor subfields and uses
+[`bnfcertify(B,1)`](https://pari.math.u-bordeaux1.fr/dochtml/html/General_number_fields.html#bnfcertify)
+to certify that the actual ordinary class group is a
+quotient of the displayed odd group. Full unit signatures
+are proved independently with relative circular units:
+for an odd \(1<a<q\), the sign of
+\(z^{-(a-1)/2}(1-z^a)/(1-z)\) at \(z=\zeta_q^k\)
+is exactly \((-1)^{\lfloor ak/q\rfloor}\) for
+\(0<k<q\). Count these signs on the real relative
+orbits and take a binary rank. Full signatures
+and odd class groups are thereby **certified** at
+\((q,[E:\mathbb Q])=(127,9),(151,5),(631,7),
+(641,5),(673,7),(911,5)\); in particular the degree-nine
+field of #490--#492 has narrow class number 1.
+For conductor 331 the replay gives full signatures
+but does not assert a certified class group.
+
+The degree-seven field of conductor 953 illustrates why
+the correction is needed. The certified ordinary group
+has odd order (dividing 71), but the real signature
+rank is only 4. Define \(C_a\) to be the relative
+real cyclotomic norm of the unit above. Then
+\(C_3C_5C_9\), \(C_3C_7C_9C_{11}\), and
+\(-C_3C_7C_{33}\) are three totally positive units.
+At the seven split dyadic places their mod-4 sign masks
+are respectively the independent binary vectors
+46, 23, 92 (bits in consecutive Gaussian-period order).
+These statements are checked without relying on a
+computed unit basis: the script combines the exact
+real signatures and evaluates each unit in the
+unramified dyadic cyclotomic ring. Local squares have
+zero mod-4 signs. The circular rank at least 4 gives
+\(\dim U_S^+/U_S^2\le3\), so these three independent
+units make it exactly 3. Odd ordinary class number now
+implies that these are a basis of \(W^+\), and
+the mod-4 sign map is injective on it. The narrow
+2-primary group is consequently \((\mathbb Z/2)^3\);
+assuming odd narrow class number here would be wrong.
+
+The actual Q3 relative norm in this field has dyadic
+word \(1+4t\) with \(t=(0,0,1,1,0,0,0)\).
+It has zero mod-4 signatures but is not locally square,
+so it lies outside \(W^+\). This forces odd projected
+ideal support despite the nontrivial narrow kernel.
+In the actual degree \(953^2\), under the square
+hypothesis every nonsplit column has even local
+parity (odd residue degree in the degree-seven field),
+and the only below-degree split hit at 1907 is
+even in its one label. Thus the class correction
+supplies an independent reason for an above-degree
+paired label requirement. It does not exclude
+such a paired prime.
+
+Additional replay:
+`python3 Yamamura/Research/check_labeled_unit_cut.py`
+and `gp -fq Yamamura/Research/check_labeled_narrow_fields.gp` (PARI/GP 2.17).
+The first is exact finite arithmetic; the second
+certifies the ordinary class-group quotient, not the
+actual harmonic norm or a conjectural class estimate.
+
+Main replay: `python3 Yamamura/Research/check_labeled_primitive_tensors.py`
 with python-flint and SymPy. Lean checks elementary tensor
 cap inequalities, binary pair extraction and the finite
 71- and 79-adic signs; the maximal-order and class-group arguments

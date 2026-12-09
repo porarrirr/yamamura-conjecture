@@ -141,4 +141,11 @@ theorem residue_square_probe_constants :
     (253^174 : ℕ) % 349 = 348 ∧ (187^174 : ℕ) % 349 = 348 ∧
     (15^2 : ℕ) % 31 = 349 % 31 := by decide
 
+/-- The three q=953 positive unit mod-4 masks are independent.
+The seven nonempty binary sums are computed separately. -/
+theorem q953_positive_masks_independent :
+    (46 : ℕ) ≠ 0 ∧ (23 : ℕ) ≠ 0 ∧ (92 : ℕ) ≠ 0 ∧
+    Nat.xor 46 23 ≠ 0 ∧ Nat.xor 46 92 ≠ 0 ∧ Nat.xor 23 92 ≠ 0 ∧
+    Nat.xor (Nat.xor 46 23) 92 ≠ 0 := by decide
+
 end Yamamura.LabeledPrimitiveTensors

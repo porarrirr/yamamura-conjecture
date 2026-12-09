@@ -13,4 +13,13 @@ theorem same_target_wedge {R : Type*} [CommRing R] (a b c d t : R) :
 theorem valuation_budget (x y z : ℕ) (hx : 0<x) (hy : 0<y)
     (h : 2 * min x y ≤ z) : 2 ≤ z := by omega
 
+/-- A common root of two translated trace quadratics annihilates
+the elementary eliminant used by the finite mod-32 certificate. -/
+theorem quadratic_eliminant {R : Type*} [CommRing R] (w a b e f : R)
+    (h : w^2+a*w+b=0) (hf : f=e*w) :
+    f^2+a*e*f+b*e^2=0 := by
+  calc
+    _ = e^2*(w^2+a*w+b) := by rw [hf]; ring
+    _ = _ := by rw [h, mul_zero]
+
 end Yamamura.Research.PrimitivePencilCollisionDiscriminant

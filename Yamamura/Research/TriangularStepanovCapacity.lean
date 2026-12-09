@@ -18,4 +18,17 @@ theorem strict_budget (A k N : ℤ) (hA : 0 < A) (hk : 0 < k)
   have hp := mul_pos hk hA
   nlinarith
 
+
+/-- Exact strict hard-square cut dimensions. -/
+theorem strict_cut_dimensions :
+    1349 ^ 2 = 1819801 ∧
+    3 * 2 ^ 19 ≤ 1819801 ∧ 1819801 < 7 * 2 ^ 18 ∧
+    22365 + 5985 = 28350 ∧ 28141 < 28350 ∧ 28350 ≤ 35528 := by
+  exact ⟨rfl, by decide, by decide, rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    9997 + 6 + 219 + 1 = 10223 := by
+  rfl
+
 end Yamamura.Research.TriangularStepanovCapacity

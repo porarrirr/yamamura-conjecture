@@ -4,6 +4,8 @@ set_option maxRecDepth 10000
 
 namespace Yamamura.Research.HighestBandDeflatedTrace
 
+public section
+
 /-- Linear modular powering is sufficient here because all displayed exponents
 in the first-digit certificate are at most `59`. -/
 def modPowLinear (x k m : Nat) : Nat :=
@@ -79,5 +81,7 @@ theorem tower_base_data :
 theorem tower_first_hard_member :
     704106225 * 59 ^ (2 * 3) = 29699576310450015225 := by
   rfl
+
+end
 
 end Yamamura.Research.HighestBandDeflatedTrace

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "highest-band-deflated-input": {
+      "title": "highest band deflated trace input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.HighestBandDeflatedTrace",
+      "declaration": "Yamamura.Research.HighestBandDeflatedTrace.highest_band_split_digits",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

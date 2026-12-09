@@ -3,7 +3,7 @@
 - **Issue & Node**: Refs #1 (`target`, exploration).
 - **Related PRs reviewed**: #235, #251, #253, #255, #256, #270, #276, #277, #283, #284, #288, #289 (and foundational bridges #151, #227, #228, #250, #252, #258).
 - **Role**: Mathematical research (candidate prose proofs + exact Python verification script `Yamamura/Research/check_prime_square_wieferich_support.py` + companion obstruction record `research/failures/prime-square-band2-spectral-gap-obstruction.md`).
-- **Status**: Complete prose proofs of Theorems 1–4; all exact arithmetic, resultant, modular gcd, and spectral-constant controls pass in Python (`3.809s`). Lean 4.36 / `lake` / `elan` unavailable in this environment (`scripts/verify.py` **not run**); no changes to `Yamamura/Target.lean`, `Yamamura/Result.lean`, `research/proof_graph.json`, or `STATUS.md`.
+- **Status**: Complete prose proofs of Theorems 1–4; all exact arithmetic, resultant, modular gcd, and spectral-constant controls pass in Python (`3.809s`). Lean 4.36.0 now contains `Yamamura.Research.PrimeSquareWieferichSupport`: kernel-reduced Wolstenholme numerator depth-two certificates, exact Wieferich/order certificates for the two exceptional candidates, their band/order parameters, the `q=5` mod-3 local layer, the `q=463` Band-2 scale row, and census dimensions. Cyclotomic resultant support, splitting-field inertia, spectral explicit formulas, and the global square-hypothesis synthesis remain unformalized. `python3 scripts/verify.py --report .lake/imports.json` passed (4196 build jobs plus kernel replay and audit); no changes to `Yamamura/Target.lean`, `Yamamura/Result.lean`, `research/proof_graph.json`, or `STATUS.md`.
 
 ---
 
@@ -163,7 +163,7 @@ Run:
 ```bash
 python3 Yamamura/Research/check_prime_square_wieferich_support.py
 ```
-Passed in `3.809s` (Python 3.11 / SymPy):
+Passed in `5.730s` locally (Python / SymPy), and repository unit tests passed (8 tests):
 - **Theorem 1**: Verified $q^{2\phi(d)} \operatorname{Res}(\Phi_d, F_{q^2}) \equiv 1 \pmod{q^2}$ for $q \in \{5, 7\}$ directly from exact integer resultants, Wolstenholme $q^2 \mid H_{q-1}$ for $q \in \{5, 7, 11, 13, 17, 19, 23, 29\}$, full factorization of $R_9(9) = 1531 \cdot 113564970051005791$ (both $\equiv \pm 1 \pmod 9$), and non-Wieferich private witness certification $R_q^{\mathrm{nw}} \notin \mathbb{Z}^2$ at Q3 prime squares $q = 5$ ($p = 11$ and $35$-digit prime) and $q = 7$ ($p = 88725463, 38879326207, 48318132997$), plus the $q = 3$ control ($R_3^{\mathrm{nw}}(9) = 1$, confirming the certificate is sufficient rather than necessary).
 - **Theorem 2**: Checked all 24 Q3 primes $q < 500$ (including the 7 Fermat/safe primes $q \in \{5, 7, 59, 83, 167, 227, 467\}$), verified zero Band 1–3 candidates for $R_{q^2}$ and zero Band 1–6 collision candidates, verified that only 2 below-degree odd-valuation arithmetic candidates exist in $q < 500$ (`(331, 4483, m=24, B=11)` and `(457, 2069, m=100, B=19)`), and confirmed directly over $\mathbb{F}_p[X]$ that both have $\gcd(H_m/X, X^{q^2}-1) = 1$. Also verified the Band-2 singular witness at $n = 25, p = 11$ ($11 F_{25}(\zeta) \equiv 55 \pmod{121}$).
 - **Theorem 3**: Verified $c_{\mathrm{main}} = 0.1296455207$, $c_{\mathrm{opt}} = 0.1297565120$ ($5.3419\times$ gap), zero-prime-sum autocorrelation ratio $2.666394\times$, and $C_0 = 5.372183 < 5.38$.

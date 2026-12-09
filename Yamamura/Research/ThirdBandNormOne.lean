@@ -3,6 +3,8 @@ module
 public import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.Ring
 
+@[expose] public section
+
 /-! Candidate elementary factorization for the third-band norm-one argument.
     Not yet checked with Lean v4.36.0. -/
 

@@ -182,3 +182,7 @@ repository unit tests; `python3 scripts/verify.py --report
 changes. Fixed-prime escape results such as #331 still apply;
 neither the 24.16% measure nor the positive lower proportion
 selects a witness for each remaining hard prime square.
+
+## Lean verification status
+
+`Yamamura.Research.ElevenPrimeRootDensity` now compiles under Lean 4.36 and is kernel-checked: the exact census covers the reduced-residue groups (`censusRows` phi arithmetic — square plus nonsquare unit counts equal `censusPhiRows`), band-four positivity, and factor-order lcm controls. Registered as graph node `eleven-prime-root-density-input`. The fixed-modulus PNT argument, irrational two-phase averaging, and the density connection remain unformalized.

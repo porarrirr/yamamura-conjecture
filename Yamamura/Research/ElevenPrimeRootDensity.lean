@@ -2,6 +2,8 @@ module
 
 namespace Yamamura.Research.ElevenPrimeRootDensity
 
+public section
+
 /-- Rows `(M, squareUnits, nonsquareUnits)` of the exact finite census. -/
 def censusRows : List (Nat × Nat × Nat) :=
   [(1, 1, 0), (5, 2, 2), (5, 2, 2), (120, 32, 0), (15, 8, 0),
@@ -34,5 +36,7 @@ theorem factor_order_lcm_controls :
     Nat.lcm 5 (Nat.lcm 5 885780) = 885780 ∧
     Nat.lcm 1 (Nat.lcm 3 (Nat.lcm 60 (Nat.lcm 6 60))) = 60 := by
   exact ⟨rfl, rfl, rfl⟩
+
+end
 
 end Yamamura.Research.ElevenPrimeRootDensity

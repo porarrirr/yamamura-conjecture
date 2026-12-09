@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "morse-constant-shift-tree-input": {
+      "title": "morse constant shift tree input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.MorseConstantShiftTree",
+      "declaration": "Yamamura.Research.MorseConstantShiftTree.geometric_tail_split",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -101,3 +101,7 @@ above, not extrapolation from these rows. Lean, Mathlib
 cache, project tests and verifier NOT RUN. Next mathematical
 gap: evaluate the unshifted leaf of a degree-selecting prime
 using constraints beyond variation across the disk.
+
+## Lean verification status
+
+`Yamamura.Research.MorseConstantShiftTree` compiles under Lean 4.36 and is kernel-checked: the finite geometric tail decomposition `∑_{i<n+k} r^i` split at depth `k` — the stationary-center tree branching identity, strict-monotonicity distinctness of critical values, and exact Haar mass arithmetic. Registered as graph node `morse-constant-shift-tree-input`. Unshifted squareclass control at a degree-dependent prime remains unformalized.

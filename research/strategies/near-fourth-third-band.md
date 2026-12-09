@@ -70,3 +70,51 @@ proof graph unchanged.
 ~~~sh
 python3 Yamamura/Research/check_near_fourth_third_band.py
 ~~~
+
+## Lean formalization and two new singularity obstructions
+
+`Yamamura/Research/NearFourthThirdBand.lean` derives the scaled split
+and swapped identities over the actual monic quadratic resultant, proving
+the Frobenius alternatives for both roots and mapping the resultant back
+from the algebraic closure. This does not require distinct roots to
+factor the resultant; the nonzero discriminant is used only for ruling
+out a singular swapped-branch residue. The two nonresidue transfer
+theorems then use the exact coefficient/resultant/discriminant bridge.
+In particular `discr_nonsquare_swap_offset_three` uses the signs of
+−39 and 5599 alone, and `thirdBand_split_offset_three` checks the
+exceptional split formula. No geometric value is inverted.
+
+The nonsplit zero-residue hypothesis would force both roots to have
+order dividing n. Their ratio is nontrivial and has order dividing p+1
+by Frobenius, so gcd(n,p+1)=1 rules out the singular case. Also their
+product is 3, so odd n and (3/p)=−1 rule out this case independently.
+Both obstructions are Lean theorems, and neither asserts that the
+resulting nonzero residue is a nonsquare.
+
+`NearFourthThirdBandExamples.lean` verifies the genuine split zero
+at n=225, p=61, as well as a 47-digit hard odd-square degree
+n=188894659314785808547841² in dyadic quarter k=154. Its prime is
+8920298079412249256614381756389001995296440321, offset 3, and both
+required signs are −1. All six nontrivial recursive Lucas checks and
+both Euler checks compute in the kernel, using fuel-based modular
+power rather than introducing a degree-sized polynomial, checking by
+compiled code, or assuming primality.
+
+Exact prerequisites brought into this branch, unchanged:
+
+| Source | Commit | Module | Blob |
+| --- | --- | --- | --- |
+| #202 | 528846c1bbd1ff21fc23293dbce721190171aadb | BandResultantCompression | 531f5d5269297903d7335b185c27612a94176405 |
+| #202 | 528846c1bbd1ff21fc23293dbce721190171aadb | BandResultantIntegration | f5f31efe640c6e61ff130d8dc7e9341030d7ae02 |
+| #106 | e181c43eeee89d9cefc434091d44575d518e43f6 | PAdicBandReduction | 6eccea0f241193eee91dc8e907ffbff6c6d29dfc |
+| #124 | a7ee29cfa3b6bdcb0758b0ff7700d795343253bc | DiscriminantObstructions | 004f8374aa3d16bd959c2d72e75a3dd4b662a004 |
+
+The formula is now formally linked to the actual discriminant
+`(Yamamura.truncatedLog n).discr`. Uniform choice of a witness prime
+is still not proved. For verification:
+~~~sh
+lake exe cache get Mathlib.FieldTheory.AlgebraicClosure Mathlib.Tactic.Primality.Lucas
+python3 -m unittest discover -s tests
+python3 scripts/verify.py --report .lake/imports.json
+python3 Yamamura/Research/check_near_fourth_third_band.py
+~~~

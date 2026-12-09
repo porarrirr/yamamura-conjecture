@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "nineteen-adic-odd-valuation-endpoint": {
+      "title": "19進bandの奇数valuation endpoint",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.NineteenAdicParity",
+      "declaration": "Yamamura.Research.NineteenAdicParity.odd_valuation_endpoint",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

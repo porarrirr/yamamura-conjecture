@@ -2,6 +2,8 @@ module
 
 public import Mathlib
 
+@[expose] public section
+
 namespace Yamamura.Research.NineteenAdicParity
 
 /-- Arithmetic endpoint of the unramified orbit argument.

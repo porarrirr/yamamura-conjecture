@@ -70,3 +70,7 @@ python3 -m unittest discover -s tests
 python3 scripts/verify.py
 ```
 First formal obligation: establish full Fourier support denominators under centering and CRT, then the rigorous per-class moving-length dual large-sieve bound and the short-BV parameter substitution. The mathematical bottleneck remains a structural or separate local argument that eliminates even one prescribed exceptional degree uniformly.
+
+## Lean verification status
+
+`Yamamura.Research.PolylogBand2Window` now compiles under Lean 4.36 and is kernel-checked: exact representative Band-2 window memberships at roots 37/39 in windows 509/521, coprime CRT period dimensions 5005, reduced frequency spacing, and Brun–Titchmarsh mass constants. Registered as graph node `polylog-band2-window-input`. Denominator support of centered CRT products, short-BV substitution, and per-class sieve remain unformalized.

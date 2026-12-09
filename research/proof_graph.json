@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "polylog-band2-window-input": {
+      "title": "polylog band2 window input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PolylogBand2Window",
+      "declaration": "Yamamura.Research.PolylogBand2Window.representative_band2_windows",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

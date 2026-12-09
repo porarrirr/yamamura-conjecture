@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "monomial-resultant-unit": {
+      "title": "定数項1の多項式とモノミアル resultant",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.MonomialResultant",
+      "declaration": "Yamamura.resultant_X_pow_eq_one_of_coeff_zero_eq_one_of_even",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

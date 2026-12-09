@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "mixed-cauchy-bound": {
+      "title": "mixed Cauchy block算術endpoint",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.MixedCauchySupport",
+      "declaration": "Yamamura.Research.mixedCauchyBound",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

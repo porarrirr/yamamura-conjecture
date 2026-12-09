@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "all-active-support-input": {
+      "title": "all active support boxes input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AllActiveSupportBoxes",
+      "declaration": "Yamamura.Research.AllActiveSupportBoxes.quarter_twice",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

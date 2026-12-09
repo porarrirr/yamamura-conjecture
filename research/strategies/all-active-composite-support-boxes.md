@@ -57,3 +57,7 @@ Replay:
     lake env lean Yamamura/Research/AllActiveSupportBoxes.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.AllActiveSupportBoxes` now compiles under Lean 4.36 and is kernel-checked: the finite four-state difference algebra of the order-four character pattern — half-difference constant one, quarter-twice constant one, cross and double differences constant zero. Registered as graph node `all-active-support-input`. The connection to Möbius/CRT boxes, leading-polynomial resultants, and explicit PNT in AP remain unformalized.

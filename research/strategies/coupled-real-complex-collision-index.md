@@ -97,3 +97,7 @@ Replay:
     lake env lean Yamamura/Research/CoupledCriticalIndex.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## Lean verification status
+
+`Yamamura.Research.CoupledCriticalIndex` now compiles under Lean 4.36 and is kernel-checked: the pair quadratic cross-resultant identity `(C,h) = (h, t²·B(x))`, the minimum lower bounds, and hard dimensions. Registered as graph node `coupled-critical-input`. The pair ideal identity, unramified valuations, all-depth excess formula `j = a + min(H−a, 2T)`, and global divisibility `U_de ∣ J_de ∣ U_de·T_de²` remain unformalized.

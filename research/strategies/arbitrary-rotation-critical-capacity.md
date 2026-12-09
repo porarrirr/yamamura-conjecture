@@ -63,3 +63,7 @@ Lean 4.36.0 now compiles `Yamamura.Research.ArbitraryRotationCapacity`: kernel-c
     python3 scripts/verify.py
 
 First unresolved mathematical goal: prove that for each residual odd square some p has an odd actual total valuation or nonsquare unit. The arbitrary rotation obstruction cannot exclude empty singular sets, fully split sparse cancellations, or globally square actual norm product by itself. No complete proof, universal selector, GRH-only result or new solved degree is claimed.
+
+## Lean verification status
+
+`Yamamura.Research.ArbitraryRotationCapacity` now compiles under Lean 4.36 and is kernel-checked: capacity monotonicity, rectangular capacity `b·c + max(b,c) ≤ n` from both directional budget hypotheses, and strict configuration dimensions. Registered as graph node `arbitrary-rotation-capacity-input`. Lagrange moments, high-degree cancellation, derivative identities, and the actual norm bridge remain unformalized.

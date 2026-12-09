@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "arbitrary-rotation-capacity-input": {
+      "title": "arbitrary rotation capacity input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ArbitraryRotationCapacity",
+      "declaration": "Yamamura.Research.ArbitraryRotationCapacity.rectangular_capacity",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

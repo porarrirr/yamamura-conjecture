@@ -286,7 +286,11 @@ then reduced modulo \(\Phi_d\). Small controls check direct,
 projected, and forced-streaming products independently.
 With the projected multiplication an isolated exact run
 for \(n=79^2\) completed in about 203 seconds; it gave
-actual \(g=1\) and norm bit length 56144642. This is a test
+actual \(g=1\) and norm bit length 56144642. The batched,
+low-memory replay then independently reproduced these integers
+in about 427 seconds and passed all three direct modular
+resultant comparisons (1000000007, 1000000009, 2147483647).
+This is a test
 of the global content criterion on an actual height where
 the earlier full final convolution was killed, not a new
 degree frontier.

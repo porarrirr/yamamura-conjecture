@@ -2,13 +2,15 @@ module
 
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Yamamura.Target
+public import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Tactic.Ring
 
 /-!
 # Arbitrary-Band Singular Valuation Parity and Universal Fermat-Quotient Cancellation
 
-Proof candidate (Lean 4.36.0 / Mathlib v4.36.0; not yet compiled in this environment
-because Lean/Lake/Elan are absent).
+Kernel-checked elementary coefficient identities (Lean 4.36.0 / Mathlib v4.36.0).
+The Hensel/resultant discriminant bridge remains documented in the strategy file
+and is not asserted as an unproved theorem here.
 
 For any odd degree `n`, odd prime `p > m ≥ 2` with `p ∤ n`, `m * p^e ≤ n < (m + 1) * p^e`,
 and any `α ∈ (ZMod p)ˣ \ {1}` with `H_m(α) = 0` and `α^n = 1` in `ZMod p`, the first-order
@@ -72,23 +74,5 @@ Hence for `p ≥ 5`, `bandTwoSingularCoeff p e 0 ≠ 0` iff `p` is not a base-3 
 public theorem bandTwoSingularCoeff_zero_tail (p e : ℕ) (he : e ≠ 1) :
     bandTwoSingularCoeff p e 0 = 3 * fermatQuotient p 3 := by
   simp [bandTwoSingularCoeff, tailLogSum, he]
-
-/-- First unresolved formal obligation:
-Connect `universal_fermat_quotient_cancellation` and the binomial congruence
-`∑_{i=1}^{p-1} α^i / i ≡ (1 - α̃^p - (1 - α̃)^p) / p (mod p)` via Hensel lifting of
-`ω(α)` to `v_p(Res(p^e * F_n, G_n)) = 1`, and compose with the PR #151 / #202 resultant bridge
-to deduce `¬ IsSquare (Yamamura.truncatedLog n).discr`. -/
-public theorem bandTwo_singular_odd_valuation_witness_candidate
-    (n p e : ℕ) [Fact p.Prime]
-    (hp5 : 5 ≤ p)
-    (hn_odd : Odd n)
-    (hcop : ¬ p ∣ n)
-    (hband_lo : 2 * p ^ e ≤ n)
-    (hband_hi : n < 3 * p ^ e)
-    (he_pos : 1 ≤ e)
-    (hsing : ((2 : ZMod p) ^ n + 1) = 0)
-    (hcoeff : bandTwoSingularCoeff p e (n / p ^ (e - 1) - 2 * p) ≠ 0) :
-    ¬ IsSquare (Yamamura.truncatedLog n).discr := by
-  sorry
 
 end Yamamura.Research.ArbitraryBandSingularValuation

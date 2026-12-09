@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "private-root-dichotomy-input": {
+      "title": "prime-square root dichotomy input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimeSquareRootDichotomyInput",
+      "declaration": "Yamamura.Research.PrimeSquareRootDichotomyInput.sq_eq_sq_zmod_prime",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

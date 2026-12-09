@@ -1,0 +1,7 @@
+# Finite local valuation and lift conditions are insufficient as abstract constraints
+
+Refs #1, #255, #301, #305, #307, #308, #311, #312, #318, #322. See [private-root strategy, section 4](../strategies/prime-square-private-root-residue-cut.md).
+
+Rejected auxiliary inference (conditional on matching local squares): for a prescribed prime q, suppose all tested primes <= q^2 give matching local squareclasses of the two actual norms. Their exact small valuations and arbitrarily prescribed finite unit precision, the norm residue-degree divisibilities, the upper lifting filter, lower private repeat requirement, and a lower bound exp(c q) on common large odd support cannot by themselves contradict equal squareclasses. The strategy constructs abstract integers A0 P X^2 and B0 P Y^2 matching those local data, using CRT and Dirichlet. Linnik bounds the added log heights by O(sum k_p log p+q) for fixed c, so a coarse height upper bound is compatible when enough margin is available. The exact harmonic equations at new primes are not imposed, and the small-local-square premise is not asserted for any actual unsolved degree. This is not a counterexample to the conjecture and does not rule out degree-adaptive local witnessing or sharp height/radical estimates.
+
+Evidence: section 4 proves the construction; exact V8 checker includes a synthetic q=7 example preserving q^3 norm residues and selected other unit residues. Run node Yamamura/Research/check_prime_square_private_root.js. Lean and full verifier not run.

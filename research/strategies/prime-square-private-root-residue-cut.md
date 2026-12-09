@@ -80,3 +80,7 @@ Replay:
     lake env lean Yamamura/Research/PrimeSquarePrivateRoot.lean
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
+
+## 6. Concurrent review through #323
+
+#310/#312 optimize the positive-definite Band-2 spectral constant to about 0.1297566, leaving approximately a 5.342-fold conductor gap; this agrees with the obstruction to solving the case merely by changing that weight. #312 also strengthens the small-band collision cut (Bands 1–6) and independently proves the nonlifting gcd separation. Credit that overlap; section 2's new statement is the exact square-root residue and the resulting size/divisor bounds, not gcd separation. #311/#322 provide higher-depth relative norm congruences, and #318 provides a complementary upper-norm orbit-weighted square-root height cut. The present lower nonlifting-part root cut and small-prime stripping differ from those reduced-ratio and upper-excess bounds. In section 4, take k_q>=7 (or any prescribed greater finite precision) to preserve the actual q-adic residues needed by #311/#318/#322; the fully split construction remains possible. The model thus explains why fixed-depth congruences alone do not settle actual large-prime cancellation. No claim to satisfy the exact global height cut unless the margin condition holds. #313 and #323 concern ramified/coprime inflation and do not establish arbitrary prime-square witnesses. Other #314–#321 address non-square analytics or mixed conductors. No complete pointwise proof identified in the concurrent summaries.

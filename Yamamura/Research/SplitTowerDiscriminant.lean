@@ -26,7 +26,7 @@ def criticalResultant (p m r : ℕ) : ℚ :=
   resultant (geom ℚ (m*p^r)) (normalizedPoly p m r) (m*p^r-1) (m*p^r)
 
 include S in
-private theorem degree_ge_two (r : ℕ) (hr : 2≤r) : 2≤m*p^r := by
+theorem degree_ge_two (r : ℕ) (hr : 2≤r) : 2≤m*p^r := by
   have hp : 2≤p := (Fact.out : p.Prime).two_le
   have hpow : p≤p^r := by
     simpa only [pow_one] using Nat.pow_le_pow_right (by omega : 0<p) (by omega : 1≤r)
@@ -34,7 +34,7 @@ private theorem degree_ge_two (r : ℕ) (hr : 2≤r) : 2≤m*p^r := by
   exact (hp.trans hpow).trans (by
     simpa only [one_mul] using Nat.mul_le_mul_right (p^r) hm)
 
-private theorem geom_map {K L : Type*} [Field K] [Field L] (φ : K →+* L) (N : ℕ) :
+theorem geom_map {K L : Type*} [Field K] [Field L] (φ : K →+* L) (N : ℕ) :
     (geom K N).map φ = geom L N := by
   simp [geom,Polynomial.map_sum,Polynomial.map_pow]
 
@@ -59,7 +59,7 @@ theorem resultant_valuation (hp3 : 3≤p) (r : ℕ) (hr : 2≤r) :
   exact critical_product_valuation S hp3 r hr
 
 include S in
-private theorem resultant_formula (r : ℕ) (hr : 2≤r) :
+theorem resultant_formula (r : ℕ) (hr : 2≤r) :
     let N := m*p^r
     criticalResultant p m r =
       ((p : ℚ)^r)^(N-1) * ((-1 : ℚ)^((N-1)*N) *

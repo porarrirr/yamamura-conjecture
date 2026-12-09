@@ -22,4 +22,15 @@ theorem matching_fold_dvd_gcd (xs : List ℕ) (u v : ℕ)
     · exact Nat.dvd_gcd (hu x (by simp)) (hv x (by simp))
     · exact ih (fun y hy => hu y (by simp [hy])) (fun y hy => hv y (by simp [hy]))
 
+
+/-- Exact hard prime-square dimensions of the q=29 controls. -/
+theorem hard_prime_square_dimensions :
+    29 ^ 2 = 841 ∧ 3 * 2 ^ 8 ≤ 841 ∧ 841 < 7 * 2 ^ 7 := by
+  exact ⟨rfl, by decide, by decide⟩
+
+/-- Exact replay dimensions. -/
+theorem replay_dimensions :
+    3 + 7 + 1 + 1 = 12 := by
+  rfl
+
 end Yamamura.Research.PrimeSquareRealRelativeMatching

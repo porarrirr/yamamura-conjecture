@@ -102,20 +102,18 @@ private theorem sign_disappears (N : ℕ) (hN : N%4=1) :
     rw [e,pow_mul]
     norm_num
 
-include S in
-theorem discriminant_eq_reference_mul (r : ℕ) (hr : 2≤r) (hn : (m*p^r)%4=1) :
+theorem discriminant_eq_reference_mul_of_degree (r : ℕ) (hN : 2≤m*p^r) (hm0 : 0<m) (hn : (m*p^r)%4=1) :
     let N := m*p^r
     (Yamamura.truncatedLog N).discr =
       (m : ℚ) * (p : ℚ)^(-((r*(N-2) : ℕ) : ℤ)) * criticalResultant p m r := by
   dsimp only
   let N := m*p^r
-  have hN := degree_ge_two S r hr
   have hp : (p : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
-  have hm : (m : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr S.positive.ne'
+  have hm : (m : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hm0.ne'
   obtain ⟨hs,ht⟩ := sign_disappears N hn
   rw [show criticalResultant p m r =
       ((p : ℚ)^r)^(N-1)*((N : ℚ)⁻¹*(Yamamura.truncatedLog N).discr) by
-    have hh := resultant_formula S r hr
+    have hh := resultant_formula_of_degree r hN
     change criticalResultant p m r = ((p : ℚ)^r)^(N-1) *
       ((-1 : ℚ)^((N-1)*N) * ((-1 : ℚ)^(N*(N-1)/2) *
         ((N : ℚ)⁻¹ * (Yamamura.truncatedLog N).discr))) at hh
@@ -131,6 +129,13 @@ theorem discriminant_eq_reference_mul (r : ℕ) (hr : 2≤r) (hn : (m*p^r)%4=1) 
   change (Yamamura.truncatedLog N).discr * _ = _
   ring
 
+
+include S in
+theorem discriminant_eq_reference_mul (r : ℕ) (hr : 2≤r) (hn : (m*p^r)%4=1) :
+    let N := m*p^r
+    (Yamamura.truncatedLog N).discr =
+      (m : ℚ) * (p : ℚ)^(-((r*(N-2) : ℕ) : ℤ)) * criticalResultant p m r :=
+  discriminant_eq_reference_mul_of_degree r (degree_ge_two S r hr) S.positive hn
 
 /-- The actual discriminant's local square class is represented by
 the prime-to-p harmonic product times the explicit degree scalar. -/

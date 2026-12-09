@@ -58,15 +58,14 @@ theorem resultant_valuation (hp3 : 3≤p) (r : ℕ) (hr : 2≤r) :
   rw [heval]
   exact critical_product_valuation S hp3 r hr
 
-include S in
-theorem resultant_formula (r : ℕ) (hr : 2≤r) :
+omit [Fact p.Prime] in
+theorem resultant_formula_of_degree (r : ℕ) (h2 : 2≤m*p^r) :
     let N := m*p^r
     criticalResultant p m r =
       ((p : ℚ)^r)^(N-1) * ((-1 : ℚ)^((N-1)*N) *
         ((-1 : ℚ)^(N*(N-1)/2) * ((N : ℚ)⁻¹*(Yamamura.truncatedLog N).discr))) := by
   dsimp only
   let N := m*p^r
-  have h2 := degree_ge_two S r hr
   have hpos : 0 < (Yamamura.truncatedLog N).degree := by
     rw [← natDegree_pos_iff_degree_pos,target_natDegree h2]
     omega
@@ -74,6 +73,14 @@ theorem resultant_formula (r : ℕ) (hr : 2≤r) :
   rw [target_natDegree h2,target_derivative,target_leadingCoeff h2] at he
   rw [criticalResultant,normalizedPoly,resultant_C_mul_right,resultant_comm,he]
   ring
+
+include S in
+theorem resultant_formula (r : ℕ) (hr : 2≤r) :
+    let N := m*p^r
+    criticalResultant p m r =
+      ((p : ℚ)^r)^(N-1) * ((-1 : ℚ)^((N-1)*N) *
+        ((-1 : ℚ)^(N*(N-1)/2) * ((N : ℚ)⁻¹*(Yamamura.truncatedLog N).discr))) :=
+  resultant_formula_of_degree r (degree_ge_two S r hr)
 
 private theorem vp_pos : 0<v P := by
   rw [PadicAlgCl.valuation_p]

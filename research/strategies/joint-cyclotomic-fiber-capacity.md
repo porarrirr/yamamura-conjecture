@@ -2,6 +2,10 @@
 
 Refs #1 (target/exploration, scope comment #7542163094), #69/#76/#84/#96, #151/#202/#227/#228/#230–#250, especially #181/#231/#235/#238/#246/#247. Primary role: mathematical research. This is a prose proof candidate and exact arithmetic checker, not a proof of Yamamura. The underlying single-fiber Euler transform is credited to #76 and the existing incomplete-block Euler argument; the delta is simultaneous conductor constraints, their parity-cancellation application, and an explicit obstruction to deriving a universal contradiction from those constraints alone.
 
+## Concurrent work and scope narrowing
+
+PRs #251/#253/#254 appeared while this branch was being prepared and were reviewed immediately after opening #255. Credit #253/#254 for the same above-degree joint bound (1), #253 for the n=441 example, and #254 for the n=25921 example. Section 1 and those two examples are independent overlapping derivations, not a priority or additional improvement claim. The distinct delta is the **weighted incomplete-block bound (2)**, adding the entire equal-length group size and the extra torsion multiplicity, rather than #254's unweighted sum of projected orbit sizes. At n=13689, p=157, L=9, the #254 small-prime bound permits the pair (sum of projected orders 2<=8), but (2) excludes it. The component parity criterion and abstract split-prime consistency construction in sections 4–5 are also the focus of this submission. No claim of pointwise advancement beyond these constraints is made.
+
 ## Notation and local support
 
 Let n>1 be odd, A=lcm(1,...,n) F_n, R_d=Res(Phi_d,A) for 1<d|n. These are positive odd integers by #151 and monomial reduction at 2. For n an odd square, disc(F_n)=n*lcm(1,...,n)^(1-n) prod R_d has the same rational squareclass as prod R_d. Write ord_d(p) for the multiplicative order when p is coprime to d.
@@ -64,7 +68,7 @@ This is an abstract model of the listed necessary constraints, NOT an assertion 
 ## Verification / handoff
 
 Python 3.13.5, SymPy 1.14.0 exact local run of the companion script: all three strict order/capacity examples, individual constraints over all admissible divisors, coefficient-by-coefficient Euler identities in both regimes, and direct small-prime gcd control passed. 1.38 s, peak 129760 KiB. No range-expansion or new nonsquare degree is claimed. Replay:
-    python3 Yamamura/Research/check_joint_cyclotomic_fiber_capacity.py
+    python3 Yamamura/Research/check_weighted_incomplete_fiber_capacity.py
 
 Lean v4.36.0, lake and elan unavailable; git ls-remote failed with Could not resolve host: github.com. Fresh checkout, cache, repository tests, Lean and verifier NOT RUN. No Lean source or unchecked theorem is added. First formal goal: finite-field order/relative-degree lemma and the disjointness of the y-orbits across conductors; then sum multiplicities of disjoint irreducible factors in the #76 / incomplete-block transforms. Next commands after obtaining a checkout:
     lake exe cache get

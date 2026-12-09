@@ -96,6 +96,32 @@ def check_seed(a,b,e,r,cv,unit_coeff,uv,full):
     print("two paired and three scalar depth-one digits",
           [k//p for k in (p0,d0,R0,R1,R2)],flush=True)
 
+def escape_probe():
+    # The sole extra odd support is band-one at the square local seed.
+    x=symbols("x")
+    f=x**3-21*x-28
+    c=lambda a:(a+18)**2+63
+    q=843823
+    n=3**260*7**204
+    assert isprime(q) and q**50 < n < 2*q**50 and n%q
+    assert resultant(f,c(x),x)==64*q
+    at2=[c(t)%64 for t in (9,20,35)]
+    assert at2==[24,35,56]
+    vv=[(u&-u).bit_length()-1 for u in at2]
+    ww=[u>>v for u,v in zip(at2,vv)]
+    dyadic=[]
+    for k in range(3):
+        dyadic.append(sum(((a*a-1)//8)*vv[(j+k)%3]
+                      +((a-1)//2)*((ww[(j+k)%3]-1)//2)
+                      for j,a in enumerate((7,5,7)))%2)
+    assert dyadic==[0,1,1]
+    atp=[c(t)%p for t in (22410,31817,19467)]
+    assert atp==[16850,27400,30647]
+    assert [leg(t) for t in atp]==[p-1,p-1,1]
+    print("escape probe",q,"leading band",n//q**50,"dyadic rotation bits",dyadic,
+          "neutralized p",p,flush=True)
+
+
 if __name__=="__main__":
     assert isprime(p) and p%63==55
     assert (p-1)%9==0 and (p-1)%27!=0 and (p+1)%49==0 and (p+1)%343!=0
@@ -128,3 +154,4 @@ if __name__=="__main__":
     check_seed(130,102,64,14093,12561,[9204,1349],6977,15931)
     check_seed(869,36,194,8324,22070,[7070,4733],8181,4370)
     assert leg(15931)==1 and leg(4370)==p-1
+    escape_probe()

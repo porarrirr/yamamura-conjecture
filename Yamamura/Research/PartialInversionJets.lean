@@ -155,4 +155,12 @@ theorem window883_zero_rows :
     (table883 85 613).2.2 = 483 ∧ Nat.powMod 483 441 883 = 882 :=
   by decide
 
+set_option exponentiation.threshold 1024 in
+set_option maxRecDepth 10000 in
+theorem escape_probe_arithmetic :
+    843823^50 < 3^260*7^204 ∧
+    3^260*7^204 < 2*843823^50 ∧
+    Nat.powMod 16850 18423 36847 = 36846 ∧
+    Nat.powMod 27400 18423 36847 = 36846 := by decide
+
 end Yamamura.PartialInversionJets

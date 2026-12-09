@@ -180,3 +180,53 @@ escaping this obstruction merely by choosing another
 field; a route using probes with controlled odd-place
 support or independent rational angular information
 would need a new argument.
+
+## Allowing one neutral odd place does escape this column
+
+The 2-unit saturation is a genuine constraint, not an
+obstruction to *all* reciprocity probes. For the first
+seed above, an explicit escape is
+\[
+ \rho_0=\eta+18+3\sqrt{-7},\qquad \rho=\rho_0/\sigma\rho_0 .
+\]
+Its norm to \(E\) before taking the ratio is
+\(c_2=\eta^2+36\eta+387\), of rational norm
+\(54004672=2^6\cdot843823\), with \(q=843823\) prime.
+Thus \(\rho\) has norm 1 over \(\mathbb Q\), and its
+only possible added odd support is \(q\).
+At the seed \(n=3^{260}7^{204}\) the exact inequalities
+\(q^{50}<n<2q^{50}\) hold. The oriented harmonic norm is
+locally square at every place above such a leading-band-1
+prime: after dividing out the largest denominator power,
+each critical value reduces to a monomial in an odd-order
+root, hence is a square. The remaining clearing scalar
+is raised to an even exponent in the full retained
+oriented product (there are \(2b\) odd-degree pure-7
+pushes and all pushes also involving 3 have even degree).
+So the added odd support has trivial reciprocity
+contribution.
+
+In the dyadic label order used above, \(c_2\bmod64\) is
+\((24,35,56)\), giving rotation bits \((0,1,1)\) against
+the actual duplicated norm word \((7,5,7)\). The ratio
+\(\rho\) thus has a nonzero total dyadic bit. At the
+actual inert 36847 label the \(c_2,\sigma c_2\) residues
+are \(16850,27400\), both nonsquares, so the ratio has
+trivial character; the saturated column now disappears.
+At all other odd primes away from its one permitted
+support the probe is still a unit. Global Hilbert
+reciprocity therefore forces a **different** marked odd
+prime. The probe has relative norm 1 to the quadratic
+subfield, so the factors from conductors not divisible
+by 63 still contribute no signed column.
+
+The escape also persists for infinitely many exponents
+\(b\) in the first seed's recurrence family: include
+the strict band-1 phase at \(q\) in addition to the
+binary and 36847 phases when returning along the
+congruence progression. This does **not** prove that
+the new prime splits in the oriented step or that its
+rational local class is nonsquare. It gives an explicit
+example of the extra freedom available when one can
+guarantee neutrality at added odd support, rather than
+merely rotating a 2-unit probe.

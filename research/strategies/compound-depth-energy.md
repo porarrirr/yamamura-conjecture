@@ -352,3 +352,7 @@ split depths as impossible.
   four-coefficient double-label collision criterion.
   Hensel, number-field and actual determinant bridges are prose.
   No Target, Result, proof graph, workflow or verifier edits.
+
+## Lean verification status
+
+`Yamamura.Research.CompoundDepthEnergy` compiles under Lean 4.36 and is kernel-checked: ordered reciprocal products as diagonal times squared unordered pair products, exact quadratic cross-resultant identity — the depth-energy compound core, and the distinguished self-pair numerator `n·z−(n+2)`. Registered as graph node `compound-depth-energy-input`. Hensel, Newton, Gauss content and number-field bridges remain unformalized.

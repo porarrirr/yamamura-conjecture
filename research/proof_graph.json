@@ -8,6 +8,48 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "truncated-log-derivative": {
+      "title": "切断対数多項式の微分は幾何和",
+      "state": "formal",
+      "declaration": "Yamamura.truncatedLog_derivative",
+      "module": "Yamamura.Research.TruncatedLogDerivative",
+      "depends_on": [],
+      "linked": []
+    },
+    "truncated-log-critical-points": {
+      "title": "正次数の切断対数多項式の臨界点は非自明な n 乗根",
+      "state": "formal",
+      "declaration": "Yamamura.truncatedLog_critical_point_iff",
+      "module": "Yamamura.Research.TruncatedLogDerivative",
+      "depends_on": [
+        "truncated-log-derivative"
+      ],
+      "linked": [
+        "truncated-log-derivative"
+      ]
+    },
+    "truncated-log-degree": {
+      "title": "切断対数多項式 Fₙ の次数は n",
+      "state": "formal",
+      "declaration": "Yamamura.truncatedLog_natDegree",
+      "module": "Yamamura.Research.TruncatedLogDerivative",
+      "depends_on": [],
+      "linked": []
+    },
+    "truncated-log-resultant": {
+      "title": "判別式と幾何和の結果式の正確な関係",
+      "state": "formal",
+      "declaration": "Yamamura.truncatedLog_resultant_geom_sum",
+      "module": "Yamamura.Research.TruncatedLogDerivative",
+      "depends_on": [
+        "truncated-log-derivative",
+        "truncated-log-degree"
+      ],
+      "linked": [
+        "truncated-log-derivative",
+        "truncated-log-degree"
+      ]
     }
   }
 }

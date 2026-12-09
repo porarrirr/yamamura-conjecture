@@ -16,7 +16,12 @@
 
 ## 経路外の成果・候補
 
-記録なし。
+| 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
+| --- | --- | --- | --- |
+| 切断対数多項式の微分は幾何和 (`truncated-log-derivative`) | 形式検証済み | `Yamamura.truncatedLog_derivative` | — |
+| 正次数の切断対数多項式の臨界点は非自明な n 乗根 (`truncated-log-critical-points`) | 形式検証済み | `Yamamura.truncatedLog_critical_point_iff` | `truncated-log-derivative` (参照確認済み) |
+| 切断対数多項式 Fₙ の次数は n (`truncated-log-degree`) | 形式検証済み | `Yamamura.truncatedLog_natDegree` | — |
+| 判別式と幾何和の結果式の正確な関係 (`truncated-log-resultant`) | 形式検証済み | `Yamamura.truncatedLog_resultant_geom_sum` | `truncated-log-derivative` (参照確認済み), `truncated-log-degree` (参照確認済み) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

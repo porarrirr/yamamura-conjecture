@@ -62,7 +62,7 @@ For the last line use Y^k > sqrt(V/g)/Y unless equality can be used with >=, and
 
 ## Reproduction and remaining obligation
 
-Exact hosted V8 replay: 18 band controls, 107712 cofactor/affine periodicity controls, 116 excluded Q|B cases, 275275 centered CRT orthogonality evaluations, 134 score-bound controls, 2092 exact spacing checks, four rational constant checks. They do not verify the analytic inputs. Fresh checkout, Node CLI, Lean 4.36, Mathlib cache, repository tests and full verifier NOT RUN. Replay:
+Exact hosted V8 replay: 18 band controls, 107712 cofactor/affine periodicity controls, 116 excluded Q|B cases, 275275 centered CRT orthogonality evaluations, 134 score-bound controls, 2092 exact spacing checks, four rational constant checks. They do not verify the analytic inputs. Lean 4.36.0 now compiles `Yamamura.Research.PolylogBand2Window` with no `sorry`: kernel-checked representative Band-2 windows, coprime CRT period arithmetic, exact frequency spacing, integer interval-mass controls, and replay dimensions. Denominator support of centered CRT products, Fourier support separation, centered large-sieve estimates, short-interval prime distribution, order filtering, and the actual discriminant bridge remain unformalized. PASS 8 repository unit tests; PASS `python3 scripts/verify.py --report .lake/imports.json`: 18254 Lake jobs completed successfully, both module kernel replays passed, and the forbidden-construct/import audit exited successfully. Replay:
 ```
 node Yamamura/Research/check_polylog_band2_window.js
 lake exe cache get

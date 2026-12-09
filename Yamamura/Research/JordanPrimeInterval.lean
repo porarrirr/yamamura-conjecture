@@ -266,4 +266,54 @@ theorem exists_prime_mid (n : ℕ) (hn : 8 ≤ n) : ∃ p, p.Prime ∧ n < 2 * p
     · exact ⟨1759, by norm_num, by omega, by omega⟩
     · exact ⟨3511, by norm_num, by omega, by omega⟩
 
+open Nat in
+/-- From degree twelve onward there are two distinct primes in the strict
+interval (n/2, n). -/
+theorem exists_two_primes_mid (n : ℕ) (hn : 12 ≤ n) :
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ p < n ∧ n < 2*p ∧ q < n ∧ n < 2*q := by
+  classical
+  by_cases hbig : 4096 ≤ n
+  · obtain ⟨p, hp, hpn, hp3⟩ := exists_prime_mid n (by omega)
+    by_contra hno
+    have hunique (q : ℕ) (hq : q.Prime) (hqn : q < n) (hnq : n < 2*q) : q = p := by
+      by_contra hqp
+      exact hno ⟨p, q, hp, hq, (fun h => hqp h.symm), by omega, hpn, hqn, hnq⟩
+    let m := n / 2
+    have hm2 : 2048 ≤ m := by dsimp [m]; omega
+    let T : Finset ℕ := {p, n, n}
+    have hT : T.card ≤ 3 := Finset.card_le_three
+    have hprime : ∀ q : ℕ, q.Prime → m < q → q ≤ 2*m → q ∈ T := by
+      intro q hq hmq hq2
+      have hqn : q ≤ n := by dsimp [m] at hq2; omega
+      rcases hqn.eq_or_lt with he | hl
+      · simp [T, he]
+      · have he : q = p := hunique q hq hl (by dsimp [m] at hmq; omega)
+        simp [T, he]
+    have hc := jordan_centralBinom_le m (by omega) T hT hprime
+    have h4 := Nat.four_pow_lt_mul_centralBinom m (by omega)
+    have hmain := jordan_main_inequality hm2
+    have := Nat.mul_le_mul_left m hc
+    omega
+  · by_cases h1 : n ≤ 13
+    · exact ⟨7, 11, by norm_num, by norm_num, by decide, by omega, by omega, by omega, by omega⟩
+    by_cases h2 : n ≤ 21
+    · exact ⟨11, 13, by norm_num, by norm_num, by decide, by omega, by omega, by omega, by omega⟩
+    by_cases h3 : n ≤ 33
+    · exact ⟨17, 19, by norm_num, by norm_num, by decide, by omega, by omega, by omega, by omega⟩
+    by_cases h4 : n ≤ 57
+    · exact ⟨29, 31, by norm_num, by norm_num, by decide, by omega, by omega, by omega, by omega⟩
+    by_cases h5 : n ≤ 93
+    · exact ⟨47, 53, by norm_num, by norm_num, by decide, by omega, by omega, by omega, by omega⟩
+    by_cases h6 : n ≤ 165
+    · exact ⟨83, 89, by norm_num, by norm_num, by decide, by omega, by omega, by omega, by omega⟩
+    by_cases h7 : n ≤ 313
+    · exact ⟨157, 163, by norm_num, by norm_num, by decide, by omega, by omega, by omega, by omega⟩
+    by_cases h8 : n ≤ 621
+    · exact ⟨311, 313, by norm_num, by norm_num, by decide, by omega, by omega, by omega, by omega⟩
+    by_cases h9 : n ≤ 1233
+    · exact ⟨617, 619, by norm_num, by norm_num, by decide, by omega, by omega, by omega, by omega⟩
+    by_cases h10 : n ≤ 2457
+    · exact ⟨1229, 1231, by norm_num, by norm_num, by decide, by omega, by omega, by omega, by omega⟩
+    · exact ⟨2441, 2447, by norm_num, by norm_num, by decide, by omega, by omega, by omega, by omega⟩
+
 end Yamamura.Research.JordanPrimeInterval

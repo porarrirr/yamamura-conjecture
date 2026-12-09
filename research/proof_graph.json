@@ -57,6 +57,15 @@
         "jordan-prime-interval",
         "local-degree-gal-order"
       ]
+    },
+    "two-long-prime-window": {
+      "title": "n ≥ 12 で n/2 < p < n を満たす相異なる二素数",
+      "issue": 1,
+      "state": "formal",
+      "declaration": "Yamamura.Research.JordanPrimeInterval.exists_two_primes_mid",
+      "module": "Yamamura.Research.JordanPrimeInterval",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

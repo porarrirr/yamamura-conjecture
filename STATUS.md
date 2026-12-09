@@ -23,6 +23,7 @@
 | 打ち切り対数多項式の既約性（既知結果の形式化） (`logarithmic-irreducibility`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | — |
 | 候補素数 p に対する打ち切り対数の局所次数の p による可除性 (`logarithmic-local-degree`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | — |
 | 次数 8 以上で局所次数から交代群包含へ帰着 (`jordan-local-degree-bridge`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み・依存未解消 | `Yamamura.Research.JordanPrimeCycle.gal_alternating_le_of_local_degrees` | `jordan-prime-interval` (参照確認済み), `local-degree-gal-order` (参照確認済み), `logarithmic-irreducibility` (予定), `logarithmic-local-degree` (予定) |
+| n ≥ 12 で n/2 < p < n を満たす相異なる二素数 (`two-long-prime-window`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.JordanPrimeInterval.exists_two_primes_mid` | — |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

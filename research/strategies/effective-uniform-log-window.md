@@ -1,6 +1,6 @@
 # Uniform quantitative logarithmic-window bound for odd even-power degrees
 
-Refs #1, #2, #23, #36. Role: mathematical research. Graph node target, exploration. Candidate proof, not Lean-verified; no claim of universal coverage. Independently audit the local reduction in #36 and strengthen its fixed-origin limit to a uniform translated-window estimate with a growing witness set.
+Refs #1, #2, #23, #36. Role: mathematical research. Graph node target, exploration. Candidate proof; the algebraic quadratic geometric resultant is Lean verified, while mod-p reduction and analytic bounds are not. Independently audit the local reduction in #36 and strengthen its fixed-origin limit to a uniform translated-window estimate with a growing witness set.
 
 ## Claim
 
@@ -15,7 +15,7 @@ In fact this holds for the larger set with no witness of the type below among pr
 Write n=c t^(2h), G_n=1+X+...+X^(n-1), q=p^e with e>=1 and 2q<=n<3q, p>3. Write n=p^a d with p not dividing d. In Z_(p)[X], A=q F_n; its reduction is (X+X^2/2)^q, since only k=q,2q attain the maximal denominator p-valuation. The published discriminant identity (Cullinan–Gajek-Leonard, INTEGERS 25 (2025), A39, eq. (2), https://math.colgate.edu/~integers/z39/z39.pdf) gives D=n q^(-(n-1)) Res(G_n,A), because n=1 mod 4. Modulo p, G_n=(X-1)^(p^a-1)G_d^(p^a). For H=X+X^2/2, H(1)=3/2 is nonzero and its exponent p^a-1 is divisible by p-1. Resultant multiplicativity, Frobenius, and the even degree d-1 give
 
     Res(G_n,A) mod p = Res(G_d,H)
-                    = 2^(-(d-1)) (1-(-2)^d)/3.
+                    = 2^(-(d-1)) (1-(-2)^d)/3. The algebraic identity `Res(G,X+X²/2)=2^(-(n-1))G(-2)` is kernel-checked in `Yamamura.Research.QuadraticGeometricResultant`; coefficient reduction and finite-field instantiation are not.
 
 This also covers ramification. If p does not divide c and this residue is nonzero, the valuation of D is a-e(n-1), even, and its normalized unit has quadratic character chi_p(c (1-(-2)^d)/3). If that character is -1 then D cannot be a rational square; zero gives no conclusion.
 
@@ -81,7 +81,7 @@ Choose R=floor((log L)^(1/8)), H=R^6 for large L. Then HR<= (log L)^(7/8), K=O(l
 
 The uniform bound rules out a positive fraction of exceptions in any sufficiently long translated log window, but it does not prevent sparse isolated exceptions or establish any bound on the largest exceptional degree. Even a zero upper Banach logarithmic density does not imply an empty set. The rate is very slow; it should not be mistaken for a practical exhaustive-search cutoff. The prime asymptotic is for fixed c,h; no uniformity in those parameters is asserted. The proof's exact new delta over #36 is a quantified discrepancy and uniformity over all starting phases, with a growing finite prime bound, not a repeat of its fixed-origin limit.
 
-A route to every degree still needs a pointwise witness construction or another structural discriminant argument, and singular cases are untouched. First unresolved formal goal: the mod-p resultant identity with ramification and the exact leading square factor; then periodic partial summation, explicit two-frequency separation, box convolution estimates and moment bound. No graph node or link marked formal, no target, route, or verifier changes.
+A route to every degree still needs a pointwise witness construction or another structural discriminant argument, and singular cases are untouched. First unresolved formal goal: the mod-p coefficient reduction/ramified instantiation of the now-formalized resultant identity; then periodic partial summation, explicit two-frequency separation, box convolution estimates and moment bound. No graph node or link marked formal, no target, route, or verifier changes.
 
 Replay: python3 Yamamura/Research/check_uniform_log_window.py (Python 3.13.5, SymPy 1.14.0). Local preliminary run: 67 complement tables, 3360 exact integer frequency checks, 248 weighted-window comparisons (floating log endpoints, tolerance only for numerical checks), 12 independent full-degree modular resultants, 1.96 s, peak RSS 128644 KiB. These finite tests cannot verify the asymptotic estimate; the latter follows from the displayed mathematical argument.
 

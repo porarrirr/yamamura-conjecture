@@ -77,3 +77,7 @@ Replay:
     python3 scripts/verify.py
 
 Standalone Python checker ran successfully locally. Lean 4.36.0 now compiles `Yamamura.Research.SynchronizedCollision` with no `sorry`: kernel-checked pair-resultant algebra, synchronized divisibility/zero equivalences, projective product identity, exact hard collision dimensions, and replay dimensions. Invariant ideal descent, orbit counts, unramified ideal lengths, triple-trace refinement valuation, same-pair integer indices, ramified extensions, complementary cut integration, and actual resultant bridges remain unformalized. Local verification: PASS Python stdlib checker (17,764 algebra tuples, 8 fixed rows, 6 synthetic higher-precision controls, 17,764 additional algebra identities; actual n=3579²,p=19 collision retained); PASS 8 repository unit tests; PASS `python3 scripts/verify.py --report .lake/imports.json`: 18254 Lake jobs completed successfully, both module kernel replays passed, and the forbidden-construct/import audit exited successfully. First remaining formal goal: formalize the invariant ideal descent and orbit count.
+
+## Lean verification status
+
+`Yamamura.Research.SynchronizedCollision` now compiles under Lean 4.36 and is kernel-checked: the cross identity `C = D² − T_x·E·D + B_x·E²`, the gcd collapse `(D,C) = (D, B_x·E²)`, and the synchronized pair field zero equivalence. Registered as graph node `synchronized-collision-input`. Invariant ideal descent, the all-depth orbit bound `j_p(d,e) ≥ min(f_e⁺ v_p(R_d), f_d⁺ v_p(R_e))`, and the triple-ideal trace refinement remain unformalized.

@@ -2,6 +2,8 @@ module
 
 namespace Yamamura.Research.AlternatingInvariantCompression
 
+public section
+
 /-- Actual compressed alternating invariant-factor integer at hard `n=25`. -/
 def alternatingN25 : Nat :=
   4845711453225075876191152626167956056230868980104480938127689950099353007628164137771165383856606936599096476681711783148079676765066038715420764695750671472139967371117267383153092437407092236373752995197048976191600243733398619096356141528190841
@@ -45,5 +47,7 @@ theorem n25_alternating_inverse_chain :
     inverseExponentN25 % alternatingN25 = 0 ∧
     inverseExponentN25 / alternatingN25 = 31 := by
   exact ⟨rfl, rfl⟩
+
+end
 
 end Yamamura.Research.AlternatingInvariantCompression

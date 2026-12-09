@@ -74,3 +74,7 @@ python3 Yamamura/Research/check_growing_local_square_blind_zone.py
 lake exe cache get
 python3 -m unittest discover -s tests
 python3 scripts/verify.py
+
+## Lean pigeonhole input
+
+`Yamamura.Research.BoxPigeonholeInput` kernel-checks the first formal goal inputs: finite-box pigeonhole (a map from a larger index set into a smaller box has two distinct colliding indices) and positive index-difference extraction (`i ≤ j`, `i ≠ j` implies `0 < j − i`). Registered as graph node `box-pigeonhole-input`. The simultaneous box recurrence assembly, factorwise resultant specialization, dyadic factor identity, PNT in arithmetic progressions, and asymptotic inversion remain unformalized.

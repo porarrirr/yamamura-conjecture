@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "band-two-exponent-two-unramified-arithmetic": {
+      "title": "band-two exponent-two unramified arithmetic",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimeSquareBandArithmetic",
+      "declaration": "Yamamura.Research.PrimeSquareBandArithmetic.not_dvd_of_prime_square_second_band",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

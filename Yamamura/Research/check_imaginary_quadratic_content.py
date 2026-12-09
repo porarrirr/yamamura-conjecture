@@ -1,39 +1,72 @@
 #!/usr/bin/env python3
 """Exact quadratic content and dyadic digits for Q3 imaginary prime powers."""
-from math import gcd, isqrt, lcm
+from math import prod
 import sys
 
-from flint import ctx, fmpz_mod_poly_ctx, fmpz_poly, nmod_poly
+from flint import ctx, fmpz, fmpz_mod_poly_ctx, fmpz_poly, nmod_poly
 from sympy import factorint, jacobi_symbol, primerange, primitive_root
 
 
-def halforbit(poly, d, q, make):
+def orbit(poly, d, q, make, h, count):
     stride = d // q
     phi = make([int(i % stride == 0) for i in range(d - stride + 1)])
-    g = int(primitive_root(d))
-    degree = d - stride
-    assert all(pow(g, degree // p, d) != 1 for p in map(int, factorint(degree)))
-    h = g*g % d
+
+    def reduce(poly):
+        if make is not fmpz_poly:
+            return poly % phi
+        # Reduce first modulo X^d-1, then remove the last residue block
+        # using X^(d-stride) = -(1+X^stride+...+X^(d-2*stride)).
+        degree = poly.degree()
+        if degree < d-stride:
+            return poly
+        assert degree <= 2*d-2
+        a = poly.coeffs() + [0] * (max(d, degree+1) - degree - 1)
+        for j in range(d, degree+1):
+            a[j-d] += a[j]
+        for j in range(stride):
+            c = a[d-stride+j]
+            if c:
+                for i in range(q-1):
+                    a[i*stride+j] -= c
+        return make(a[:d-stride])
 
     def shift(B, z):
         a = [0] * d
         for j, c in enumerate(B.coeffs()):
             a[j * z % d] = c
-        return make(a) % phi
+        return reduce(make(a))
 
-    A = poly % phi
+    A = reduce(poly)
 
     def prod(k):
         if k == 1:
             return A
         t = k // 2
         B = prod(t)
-        C = B * shift(B, pow(h, t, d)) % phi
+        C = reduce(B * shift(B, pow(h, t, d)))
         if k % 2:
-            C = C * shift(A, pow(h, 2*t, d)) % phi
+            C = reduce(C * shift(A, pow(h, 2*t, d)))
         return C
 
-    return prod(degree // 2)
+    return prod(count)
+
+
+def half_orbit_direct(poly, d, q, make):
+    g = int(primitive_root(d))
+    degree = d - d // q
+    assert all(pow(g, degree // p, d) != 1 for p in map(int, factorint(degree)))
+    return orbit(poly, d, q, make, g*g % d, degree//2)
+
+
+def half_orbit_tower(poly, d, q, make):
+    while d > q:
+        h = 1 + d//q
+        assert pow(h, q, d) == 1 and h % d != 1
+        poly = orbit(poly,d,q,make,h,q)
+        assert all(not c for i,c in enumerate(poly.coeffs()) if i % q)
+        poly = make(poly.coeffs()[::q])
+        d //= q
+    return half_orbit_direct(poly,q,q,make)
 
 
 def combine(a, b, q):
@@ -52,7 +85,7 @@ def coeffs(poly, q, d):
     assert all(poly[j] == (a+b if j == 0 else
                            (b if j%stride == 0 and pow(j//stride, (q-1)//2, q) == 1 else 0))
                for j in range(d-stride))
-    return int(a), int(b)
+    return a, b
 
 
 def shape(q, e):
@@ -79,7 +112,10 @@ def dyadic(q, e):
         row = [0] * d
         for i, c in terms:
             row[(i-M)%d] += c
-        w = coeffs(halforbit(C(row),d,q,C),q,d)
+        tower = half_orbit_tower(C(row),d,q,C)
+        a,b = coeffs(tower,q,q)
+        w = int(a) % 8,int(b) % 8
+        assert tuple(int(c) for c in coeffs(half_orbit_direct(C(row),d,q,C),q,d)) == w
         T = tuple(x%8 for x in combine(T,w,q))
         if (q != 3 and j >= 2) or (q == 3 and j >= 3):
             assert tuple(x%8 for x in w) == (5,0)
@@ -87,29 +123,67 @@ def dyadic(q, e):
     return want
 
 
-def exact(q, e):
-    n, M = shape(q, e)
-    L = lcm(*range(1,n+1))
-    A = [L]+[L//i for i in range(1,n+1)]
-    T = (1,0)
+def exact_stack(n, q, e, verbose=False):
+    M = 1 << (n.bit_length()-1)
+    assert 6*M <= 4*n < 7*M and 2 <= e and e % 2 == 0 and n % q**e == 0
+
+    def maximum_power(p):
+        z = p
+        while z*p <= n:
+            z *= p
+        return z
+
+    L = prod((maximum_power(int(p)) for p in primerange(2, n+1)), start=fmpz(1))
+    dmax = q**e
+    folded = [fmpz(0)]*dmax
+    folded[0] = L
+    for k in range(1,n+1):
+        folded[k%dmax] += L//k
+    T = (fmpz(1),fmpz(0))
     for j in range(1,e+1):
         d = q**j
-        row = [0]*d
-        for k,c in enumerate(A):
+        row = [fmpz(0)]*d
+        for k,c in enumerate(folded):
             row[(k-M)%d] += c
-        T = combine(T,coeffs(halforbit(fmpz_poly(row),d,q,fmpz_poly),q,d),q)
-        print("exact conductor",d,"done",flush=True)
-    a,b=T
-    g=gcd(a,b)
-    P=a*a+a*b+((q+1)//4)*b*b
-    square = isqrt(P)**2 == P
+        T = combine(T,coeffs(half_orbit_tower(fmpz_poly(row),d,q,fmpz_poly),q,q),q)
+        if verbose:
+            print("exact conductor",d,"done",flush=True)
+    return T, folded
+
+
+def exact(q,e):
+    n, _ = shape(q, e)
+    (a,b), folded = exact_stack(n,q,e,True)
+    g = a.gcd(b)
+    P = a*a+a*b+((q+1)//4)*b*b
+    square = P.isqrt()**2 == P
     assert g%2 and g%q and (a%8,b%8)==(dyadic(q,e),0)
     print("n / coefficient bits / norm bits:",n,abs(a).bit_length(),abs(b).bit_length(),P.bit_length(),flush=True)
-    print("content / (q/content) / norm square:",g,int(jacobi_symbol(q,g)),square,flush=True)
+    print("content bit length / (q/content) / norm square:",g.bit_length(),int(fmpz(q).jacobi(g)),square,flush=True)
     if q == 7 and e == 2:
         psi = fmpz_poly([1]*n)
-        assert psi.resultant(fmpz_poly(A)) == P
+        assert psi.resultant(fmpz_poly(folded)) == P
     return g,P
+
+
+def composite_block(n):
+    q = 3
+    (a,b), folded = exact_stack(n,q,2)
+    g = a.gcd(b)
+    g0 = g
+    k = 0
+    while g0%q == 0:
+        g0 //= q
+        k += 1
+    Q = q**k
+    residue = (a//Q + (b//Q)*pow(2,-1,q)) % q
+    eta = int(residue.jacobi(q))
+    symbol = int(fmpz(q).jacobi(g0))
+    P = a*a+a*b+b*b
+    assert fmpz_poly([1]*9).resultant(fmpz_poly(folded)) == P
+    assert (a%8,b%8) == (3,0)
+    assert P.isqrt()**2 != P and (eta == 0 or symbol != eta*(-1)**(k+1))
+    return int(g),k,eta,symbol
 
 
 def depth(n,p,a,G):
@@ -179,12 +253,12 @@ def below(q,e):
 if __name__ == "__main__":
     ctx.threads=4
     if len(sys.argv)>1:
-        exact(int(sys.argv[1]),2)
+        exact(int(sys.argv[1]),int(sys.argv[2]) if len(sys.argv)>2 else 2)
     else:
         for q,e in [(3,8),(7,2),(59,2),(79,2),(83,2),(163,2),(167,2)]:
             print(q,e,dyadic(q,e),flush=True)
         g, P = exact(7, 2)
-        assert g == 1 and P.bit_length() == 3425 and isqrt(P)**2 != P
+        assert g == 1 and P.bit_length() == 3425 and P.isqrt()**2 != P
         cases = [
             (3, 8, 233, [(487, 0, [(243, 1, 1, 465)])]),
             (7, 2, 5, []),
@@ -200,3 +274,6 @@ if __name__ == "__main__":
         for q, e, count, rows in cases:
             assert below(q, e) == (count, rows)
         print("all below-degree marked content rows PASS", flush=True)
+        assert composite_block(441) == (1,0,1,1)
+        assert composite_block(13689) == (891,4,1,1)
+        print("composite q=3 block and ramification-normalized sign PASS", flush=True)

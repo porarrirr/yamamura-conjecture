@@ -154,6 +154,68 @@ can be dismissed without arithmetic of the actual harmonic
 values; in particular an inert source cannot be treated as
 an odd rational valuation.
 
+The character restriction alone is sharp at the level of
+synthetic norm factors. Choose a prime \(p\equiv1\bmod n\)
+and \(p\equiv T\bmod8\) for the indicated rational dyadic
+digit (3 or 7), by Dirichlet. Replace just the conductor
+\(q\) input by the rational scalar \(p\), and every other
+input by 1. The resulting \(T_{\mathrm{syn}}=p^{(q-1)/2}\)
+has the same dyadic digit and is a square-residue unit at
+\(q\). Its entire odd content lies at one fully split above-
+degree prime, which can be arbitrarily large, its primitive
+part is 1, and its rational norm is square. This does not
+model the exact harmonic values. It shows why the actual
+character of the content, rather than residue restrictions
+on eligible primes alone, still needs control.
+
+## Composite degrees: a ramification-normalized block test
+
+Let \(n\) now be **any** odd square in Q3, and let \(q\equiv3\bmod4\)
+be prime with \(q^{2h}\mid n\), \(h\ge1\). Define \(T\) by the
+same stack \(q,q^2,\ldots,q^{2h}\), using the actual \(F_n\)
+at this possibly composite \(n\). Its norm is exactly the
+corresponding rational subproduct, not necessarily the whole
+discriminant squareclass. Every calculation modulo 8 above
+still applies: it only uses the dyadic bands of \(F_n\), the
+conductor and the even number of \(q\)-layers. In particular
+\(T\equiv3\bmod4\).
+
+For the general ramified case let \(k=v_q(g)\),
+\(T_*=T/q^k,\ g_*=g/q^k\), and
+\(\eta=(\frac{T_*\bmod\mathfrak q}{q})\), allowing \(\eta=0\).
+If \(\eta=0\), the valuation of \(T_*\) at \(\mathfrak q\)
+is exactly 1: it is divisible by \(\mathfrak q\), but not by
+\(\mathfrak q^2=(q)\) by the definition of \(k\).
+Thus the rational norm of the block is nonsquare (valuation
+\(2k+1\)). Otherwise under a square block hypothesis
+\(T_*=\epsilon g_* U^2\). The two reductions now give
+\(\epsilon=\eta(\frac{g_*}{q})\) and
+\(\epsilon(\frac{-1}{g_*})=(-1)^{k+1}\), respectively, since
+\(T_*\equiv(-1)^k3\bmod4\). Hence the necessary condition is
+\[
+             \left(\frac{q}{g_*}\right)=\eta(-1)^{k+1}.
+\]
+This also applies when the leading \(q\)-band harmonic
+sum vanishes. If \(Q=q^{\lfloor\log_q n\rfloor}\) and
+\(H_{\lfloor n/Q\rfloor}\not\equiv0\bmod q\), all values
+are units with residue \((L/Q)H_{\lfloor n/Q\rfloor}\) at
+their ramified primes, because \(q^j\mid Q\). Their combined
+relative degree \((q^{2h}-1)/2\) is even. Thus \(k=0,\eta=1\)
+and the original negative sign condition holds.
+
+For the actual \(q=3\) two-layer block \(R_3 R_9\) this is
+checked independently by a degree-eight resultant at
+\(n=441\) and \(13689=117^2\). At \(441\) the content is
+1. At \(13689\) it is \(891=3^4\cdot11\), with \(k=4\)
+and \(\eta=+1\), so the necessary sign is negative but
+\((3/11)=+1\). Both blocks are nonsquare. In a hypothetical
+square full discriminant there must be an odd-valuation
+prime of this block that is also odd in the complement.
+A block at \(q\) is rationally odd at an unramified prime
+only if its order modulo \(q\) is odd, which constrains that
+overlap. We do not infer the nonsquareness of the full
+discriminant from a nonsquare block alone.
+
 ## Exact replay and first remaining obligation
 
 The included python-flint 0.9.0 / SymPy 1.14.0 replay recomputes

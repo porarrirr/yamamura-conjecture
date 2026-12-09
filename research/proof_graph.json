@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "shift-order-column-division-determinant": {
+      "title": "shift-order column-division determinant",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ColumnDivisionDeterminant",
+      "declaration": "Yamamura.Research.ColumnDivisionDeterminant.det_updateColumn_div",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

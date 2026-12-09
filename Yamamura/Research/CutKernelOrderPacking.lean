@@ -31,4 +31,17 @@ public theorem mass_bound (B : ℕ) (xs : List ℕ)
         Nat.mul_le_mul (ih ht) hp
       _ = p * xs.prod := Nat.mul_comm _ _
 
+
+/-- Exact strict order-packing control dimensions. -/
+public theorem strict_order_packing_dimensions :
+    231 ^ 2 = 53361 ∧
+    3 * 2 ^ 14 ≤ 53361 ∧ 53361 < 7 * 2 ^ 13 ∧
+    53361 < 53377 ∧ 15 * 1155 = 17325 := by
+  exact ⟨rfl, by decide, by decide, by decide, rfl⟩
+
+/-- Exact replay dimensions. -/
+public theorem replay_dimensions :
+    37596 + 2 + 1 = 37599 := by
+  rfl
+
 end Yamamura.Research.CutKernelOrderPacking

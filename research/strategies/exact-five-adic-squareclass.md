@@ -46,7 +46,7 @@ For k>=1 and 0<=r<5, h_{5k+r}=h_k/5 + sum_{1<=i<=5k+r, 5 not dividing i} 1/i. Th
     k             100..104,120..124
     v_5(h_k)      0 for every entry.
 
-Hence the only positive nodes are 4,20,24, all even. This also agrees with the known J_5 result of Eswarathasan and Levine (see Sanna, On the p-adic valuation of harmonic numbers, J. Number Theory 166 (2016), https://doi.org/10.1016/j.jnt.2016.03.003; the finite calculation above is independent of the literature). Since d is odd, v_5(h_d)<=0. Iterating the r=0 recurrence gives v_5(h_n)=v_5(h_d)-a<0. Therefore v_5(A(1))=e+v_5(h_d)-a=t, with 0<=t<=e-a.
+Hence the only positive nodes are 4,20,24, all even. This also agrees with the known J_5 result of Eswarathasan and Levine (see Sanna, On the p-adic valuation of harmonic numbers, J. Number Theory 166 (2016), https://doi.org/10.1016/j.jnt.2016.02.020; the finite calculation above is independent of the literature). Since d is odd, v_5(h_d)<=0. Iterating the r=0 recurrence gives v_5(h_n)=v_5(h_d)-a<0. Therefore v_5(A(1))=e+v_5(h_d)-a=t, with 0<=t<=e-a.
 
 ### Ramified factor
 

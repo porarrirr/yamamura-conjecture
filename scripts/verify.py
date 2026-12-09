@@ -64,7 +64,7 @@ def replay_modules(modules, env):
 
 
 def vendored_lean_roots():
-    return (ROOT / "vendor" / "grh-compact",)
+    return (ROOT / "vendor" / "grh",)
 
 
 def project_modules(*, check_sources=True):

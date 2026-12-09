@@ -77,7 +77,7 @@ class ProjectModulesTest(unittest.TestCase):
             root = Path(directory)
             (root / "Yamamura").mkdir()
             (root / "Yamamura" / "Target.lean").write_text("theorem target : True := trivial\n")
-            vendored = root / "vendor" / "grh-compact" / "src"
+            vendored = root / "vendor" / "grh" / "src"
             vendored.mkdir(parents=True)
             (vendored / "Main.lean").write_text("theorem vendored : True := trivial\n")
             with patch.object(verify, "ROOT", root):

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "alternating-smith-layers-input": {
+      "title": "alternating Smith layers input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AlternatingSmithLayers",
+      "declaration": "Yamamura.Research.AlternatingSmithLayers.layerPair",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

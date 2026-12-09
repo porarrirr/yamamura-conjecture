@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "prime-suborbit-geometric-trace": {
+      "title": "prime suborbit geometric trace alternative",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimePowerTraceNorm",
+      "declaration": "Yamamura.Research.PrimePowerTraceNorm.geometric_trace",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

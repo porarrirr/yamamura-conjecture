@@ -11,7 +11,7 @@ Indeed, write A(alpha+T)=Σ c_j T^j and differentiate as a polynomial
 in T. Since A'=qG we have c_1=0 and j c_j=q [T^(j−1)]G(alpha+T).
 The latter coefficient is integral. The j-th term for j≥2 has
 valuation at least e+j−v_p(j)≥e+2. This proof does not divide in
-the residue field. For p≥5 the bound is sharp for shifts of valuation
+the residue field. The abstract first-order nilpotent stationary congruence is kernel-checked in `Yamamura.Research.StationaryTaylorCongruence`; the higher-order Hasse coefficient bound is not. For p≥5 the bound is sharp for shifts of valuation
 1: G'(alpha) is a unit by separability, so c_2=q G'(alpha)/2 has
 valuation e, while j−v_p(j)≥3 for all j≥3. Thus a gain beyond this
 precision needs informed lifting, not arbitrary lifts. (The lower
@@ -59,7 +59,7 @@ odd-valuation witnesses: (945,11), (1165,11), (1205,11), (1989,19);
 all have valuation 3. The last three split it as 1+2 over two
 different residue factors. This is not a coverage or minimality
 claim. Standalone Node process, Lean 4.36 and repository harness
-not run. The next formal obligations are the Hasse derivative
+not run. The abstract stationary congruence is now formalized. The next formal obligations are the Hasse derivative
 coefficient identity, the inequality j−v_p(j)≥2, and the unit
 Vandermonde descent. The remaining mathematical gap is finding
 a suitable degree-dependent prime on the hard degrees.

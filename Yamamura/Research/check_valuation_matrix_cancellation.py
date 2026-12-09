@@ -99,16 +99,16 @@ def check_theorem_1() -> None:
         rows.append((1 << (k - 1)) | (1 << k))
 
         for r in rows:
-            assert r.bit_count() % 2 == 0 and r.bit_count() >= 2
+            assert bin(r).count("1") % 2 == 0 and bin(r).count("1") >= 2
 
         s_rows = [r & s_mask for r in rows]
         rank_s = f2_rank(s_rows)
         p_int = [r for r in rows if (r & s_mask) and not (r & h_mask)]
         p_cross = [r for r in rows if (r & s_mask) and (r & h_mask)]
-        p_odd = [r for r in p_cross if (r & s_mask).bit_count() % 2 == 1]
+        p_odd = [r for r in p_cross if bin(r & s_mask).count("1") % 2 == 1]
         rho_int = f2_rank([r & s_mask for r in p_int])
-        h_act = reduce(lambda a, b: a | b, [r & h_mask for r in p_cross], 0).bit_count()
-        incidences = sum(r.bit_count() for r in rows if (r & s_mask))
+        h_act = bin(reduce(lambda a, b: a | b, [r & h_mask for r in p_cross], 0)).count("1")
+        incidences = sum(bin(r).count("1") for r in rows if (r & s_mask))
 
         assert rank_s == k
         assert rho_int == k - 1
@@ -129,16 +129,16 @@ def check_theorem_1() -> None:
         rows = []
         while f2_rank([r & s_mask for r in rows]) < k:
             r = rng.randint(1, (1 << n_cols) - 1)
-            if r.bit_count() % 2 == 1:
+            if bin(r).count("1") % 2 == 1:
                 r ^= 1 << rng.randint(0, n_cols - 1)
             if r and r not in rows:
                 rows.append(r)
         p_int = [r for r in rows if (r & s_mask) and not (r & h_mask)]
         p_cross = [r for r in rows if (r & s_mask) and (r & h_mask)]
-        p_odd = [r for r in p_cross if (r & s_mask).bit_count() % 2 == 1]
+        p_odd = [r for r in p_cross if bin(r & s_mask).count("1") % 2 == 1]
         rho_int = f2_rank([r & s_mask for r in p_int])
         rho_cross = f2_rank([r & s_mask for r in p_cross])
-        incidences = sum(r.bit_count() for r in rows if (r & s_mask))
+        incidences = sum(bin(r).count("1") for r in rows if (r & s_mask))
 
         assert rho_int <= k - 1
         assert len(p_int) + len(p_cross) >= k

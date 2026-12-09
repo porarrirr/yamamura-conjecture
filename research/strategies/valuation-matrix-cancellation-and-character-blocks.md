@@ -194,15 +194,15 @@ This work does **not** prove Yamamura's conjecture for all odd composite squares
 
 - **Companion exact verifier**: `Yamamura/Research/check_valuation_matrix_cancellation.py`
   - Command: `python3 Yamamura/Research/check_valuation_matrix_cancellation.py`
-  - Result: **ALL CHECKS PASSED** in `70.84s`, peak Python memory `3.36 MiB`.
+  - Result: **ALL CHECKS PASSED** in `39.88s`, peak Python memory `3.04 MiB`.
   - Verified:
     - Theorem 1 sharpness extremal matrices ($|S| = 2 \dots 6$) and cut-rank/incidence bounds on 200 synthetic zero-sum $\mathbb{F}_2$ matrices;
     - Theorem 2 exact non-ramification $v_q(R_d) = 0$, Wieferich-depth filter $j \le w(p) + a - 1$, and small-prime simultaneous-collision degree budget for all odd $p \le n$ at $n = 81, 625, 729$ (0 multi-index small-prime collisions found);
     - Theorem 3A four-quadrant parity pattern on actual $R_3, R_9, R_5, R_{25}$ at $n = 225$;
     - Lemma 3.1 exact mod-8 dyadic quarter law $C(m^2) \equiv 3, 7, 1, 5 \pmod 8$ for all odd $m \in [3, 21]$; exact integer non-squareness of $C(9)$ (88 bits, $\equiv 3 \pmod 8$), $C(25)$ (829 bits, $\equiv 1 \pmod 8$, $b = 6$), $C(49)$ (3424 bits, $\equiv 1 \pmod 8$, $b = 6$);
     - Theorem 3B explicit unconditional $b = 6$ infinite-tower witnesses for $m = 3, 5, 7, 9, 11$ (e.g., $(m, q) = (3, 11), (5, 31), (7, 53), (9, 97), (11, 131)$), plus direct end-to-end polynomial resultant cross-check at $n = 9 \cdot 53^2 = 25281$ ($b = 6$, $R_{T_{53}}(25281) \equiv 19 \pmod{53}$, $\chi_{53}(R_{T_{53}}) = -1 = (C(9)/53)$).
-- **Repository unit tests**: `python3 -m unittest discover -s tests` (to be re-verified before push).
-- **Lean / `scripts/verify.py` status**: **NOT RUN** (container disk space exhausted during `lake exe cache get` for Mathlib v4.36.0; PR opened as a Draft PR per `AGENTS.md`).
+- **Repository unit tests**: `python3 -m unittest discover -s tests` passed (8 tests).
+- **Lean / `scripts/verify.py` status**: Lean 4.36.0 now contains `Yamamura.Research.ValuationMatrixCancellation`, with kernel-reduced executable Boolean-vector sharp matrices, even-weight controls, exact `2|S|` incidence counts, crossing-row counts, terminal projection weights, and mod-8 dyadic residues. The verifier was also made compatible with Python 3.9 by replacing `int.bit_count` with an equivalent population-count expression. Full general `F_2` cut-rank linear algebra, residue-degree parity, cyclotomic resultants, quadratic-character blocks, and the 2-adic quarter law remain unformalized. `python3 scripts/verify.py --report .lake/imports.json` passed (4196 build jobs plus kernel replay and audit).
 - **First Lean 4 formalization target**:
   1. Formalize the $\mathbb{F}_2$ valuation-matrix cut-rank theorem (Theorem 1) over `ZMod 2` using `LinearMap.rank` / `Matrix.rank`;
   2. Formalize the residue-degree parity lemma (PR #260) and Lemma 3.1's 2-adic congruence $C(M) \equiv 3, 7, 1, 5 \pmod 8$, then derive Theorem 3B for $n = m^2 q^{2a}$.

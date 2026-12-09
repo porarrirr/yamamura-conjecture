@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "low-cyclotomic-order-private-support-input": {
+      "title": "low-cyclotomic order private-support input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.BandTwoCyclotomicOrder",
+      "declaration": "Yamamura.Research.BandTwoCyclotomicOrder.orderOf_of_cyclotomic_root_zmod",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

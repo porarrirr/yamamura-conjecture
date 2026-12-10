@@ -8,6 +8,24 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "odd-residue-resultant-projection-input": {
+      "title": "odd residue resultant projection input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.OddResidueResultantProjection",
+      "declaration": "Yamamura.Research.OddResidueResultantProjection.resultant_remainder_depth",
+      "depends_on": [],
+      "linked": []
+    },
+    "fiftynine-band-twenty-input": {
+      "title": "fiftynine band twenty input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FiftyNineBandTwenty",
+      "declaration": "Yamamura.Research.FiftyNineBandTwenty.first_block_digit",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

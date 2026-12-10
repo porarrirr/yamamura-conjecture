@@ -124,3 +124,7 @@ present band has zero valuation parity when the only possible stationary
 factor is the degree-two factor, or when the stationary mask is empty.
 A uniform solution needs to produce such a prime as a function of
 the degree, not enumerate a finite set of bands.
+
+## Lean verification status
+
+Both modules compile under Lean 4.36 and are kernel-checked: `Yamamura.Research.OddResidueResultantProjection` (primitive part existence, monic resultant padding, the primitive-remainder valuation formula `resultant_remainder_depth` discarding even-residue-degree terms in finite Hensel factorizations) and `Yamamura.Research.FiftyNineBandTwenty` (valid inverse certificates at `p` and `p²`, first block digit `1298`, depth-one arithmetic for all 59 next digits). Registered as graph nodes `odd-residue-resultant-projection-input` and `fiftynine-band-twenty-input`. The ramified band theorem and degree-adaptive prime selection remain unformalized.

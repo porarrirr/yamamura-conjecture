@@ -94,7 +94,7 @@ adding the coherent higher-band row leaves 1156, first 107.
 This is not a new solved degree. It also shows the method need
 not eliminate all possible content.
 
-Lean, Mathlib cache, project tests and verifier NOT RUN. First
+Lean 4.36.0 compiles `Yamamura.Research.OrientedBandContentSigns` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.OrientedBandContentSigns` and `Yamamura.Target`; import/axiom audit clean).
 formalization step: label membership of the Gaussian-factor
 polynomial and the fixed-band multiplicative character identity.
 Next mathematical obligation: control actual D or derive an

@@ -91,6 +91,12 @@ for(const [p,N,m,e,w,raw] of [[37,5329,3,4,29,22],[73,1369,18,3,42,30]]){
  ck(val===w&&u(BigInt(N),m,p)===raw&&leg(raw,p)===-1&&leg(w,p)===-1,"two independent determinant calculations and negative sign");
  console.log({p,N,m,e,val});
 }
+for(const [p,N,m,e] of [[37,18769,13,4],[137,1369,9,3]]){
+ const m2=25694761n;ck(q3(m2)&&leads(m2,p).join()===[m,e].join(),"strict control bands");
+ const val=norm(fold(N,H(m,p),p),H(m,p),p)*mp(H(m,p).at(-1),N-1,p)%p;
+ ck(leg(val,p)===-1&&leg(u(BigInt(N),m,p),p)===-1,"strict control both signs");console.log({control:p,val});
+}
+ck(leg(37,137)===1&&leg(137,37)===1,"control mutual quadratic residues");
 ck(leg(37,73)===1&&leg(73,37)===1,"mutual quadratic residues");
 // Exact integer determinant data: test higher modulus, not just Euler signs.
 let co=0,sh=0;
@@ -116,6 +122,7 @@ const E=73n**12n-1n,M=E/37n,T=295630500n;
 ck(E===22902048046490258711520n&&E%37n===0n&&M%37n!==0n,"explicit exponent period factors");
 ck(xpow(E,mul([72,1],H(18,73),73),73).join()==="1","exact exponent period identity");
 ck(powerMod(1369n,T,M)===1n,"CRT return exponent");
+ck(T===2n**2n*3n*5n**3n*11n*19n*23n*41n,"return exponent factorization");
 for(const p of [2n,3n,5n,11n,19n,23n,41n])if(T%p===0n)
  ck(powerMod(1369n,T/p,M)!==1n,"explicit multiplier has exact order");
 // Integer interval logarithms from ln((1+t)/(1-t)); no floating-point comparison.

@@ -71,3 +71,7 @@ Reproduce with `python3 Yamamura/Research/check_189_exact_internal_cap.py`
 (about four minutes in the development run); pass `189` for the
 small direct-resultant control. The coefficient/norm/gcd replay is
 exact integer arithmetic, not a Lean verification of this large instance.
+
+## Lean verification status
+
+`Yamamura.Research.Conductor189AboveDegree` compiles under Lean 4.36 and is kernel-checked: the exact symmetric cap criterion — with `xyz = 0` in a domain, `xy+xz+yz = 0` iff at least two labels vanish, the internal two-label collision cap input — marked pair character tables, station order certificates, and degree examples. Registered as graph node `conductor-189-above-degree-input`. Number-field norms, Hilbert reciprocity, and recurrence bridges remain written proofs.

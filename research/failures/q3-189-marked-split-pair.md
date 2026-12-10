@@ -41,3 +41,7 @@ not refuted and no rational-square degree has been found.
 
 Replay with python-flint 0.9.0 and SymPy 1.14:
 `python3 Yamamura/Research/check_189_marked_pair.py`.
+
+## Lean verification status
+
+`Yamamura.Research.Conductor189AboveDegree` compiles under Lean 4.36 and is kernel-checked: the exact symmetric cap criterion — with `xyz = 0` in a domain, `xy+xz+yz = 0` iff at least two labels vanish, the internal two-label collision cap input — marked pair character tables, station order certificates, and degree examples. Registered as graph node `conductor-189-above-degree-input`. Number-field norms, Hilbert reciprocity, and recurrence bridges remain written proofs.

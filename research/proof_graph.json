@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "least-59-square-tower-input": {
+      "title": "least 59 square tower input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.Least59SquareTower",
+      "declaration": "Yamamura.Research.Least59SquareTower.angular_unit_euler_certificates",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

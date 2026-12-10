@@ -51,8 +51,11 @@ struct Cyclotomic {
       mb=std::max<U>(mb,mpz_sizeinbase(b[j].get_mpz_t(),2));
     }
     for(U e=w;e;e>>=1)extra++;
-    const U width=ma+mb+extra;
-    Z base;mpz_setbit(base.get_mpz_t(),width);
+    const U pitch=(ma+mb+extra+GMP_NUMB_BITS-1)/GMP_NUMB_BITS;
+    const U width=pitch*GMP_NUMB_BITS;
+    Z base,half;
+    mpz_setbit(base.get_mpz_t(),width);
+    mpz_setbit(half.get_mpz_t(),width-1);
     const auto pack=[&](const V& v,U start,U count){
       Z r;
       for(U k=start+count;k-->start;){
@@ -70,17 +73,28 @@ struct Cyclotomic {
         if(j>=nb||(square&&j<i))continue;
         U ai=std::min(w,d-i*w),bj=std::min(w,d-j*w);
         const Z A=pack(a,i*w,ai);
-        Z packed=square&&i==j?A*A:A*pack(b,j*w,bj);
+        const Z packed=square&&i==j?A*A:A*pack(b,j*w,bj);
+        const bool neg=packed<0;
+        const U num=mpz_size(packed.get_mpz_t());
+        const mp_limb_t* raw=mpz_limbs_read(packed.get_mpz_t());
+        check(num<=(ai+bj-1)*pitch,"balanced product width");
+        unsigned carry=0;
         for(U l=0;l<ai+bj-1;l++){
           Z lane;
-          mpz_fdiv_r_2exp(lane.get_mpz_t(),packed.get_mpz_t(),width);
-          if(mpz_tstbit(lane.get_mpz_t(),width-1))lane-=base;
-          packed-=lane;
-          mpz_tdiv_q_2exp(packed.get_mpz_t(),packed.get_mpz_t(),width);
+          if(l*pitch<num){
+            const U length=std::min(pitch,num-l*pitch);
+            auto* dest=mpz_limbs_write(lane.get_mpz_t(),length);
+            std::memcpy(dest,raw+l*pitch,length*sizeof(mp_limb_t));
+            mpz_limbs_finish(lane.get_mpz_t(),length);
+          }
+          lane+=carry;
+          carry=lane>=half;
+          if(carry)lane-=base;
+          if(neg)lane=-lane;
           if(square&&i!=j)lane*=2;
           deposit(o,s*w+l,lane,touched);
         }
-        check(packed==0,"balanced convolution left over digits");
+        check(carry==0,"balanced convolution left over carry");
       }
       normalize(o,touched);
     }

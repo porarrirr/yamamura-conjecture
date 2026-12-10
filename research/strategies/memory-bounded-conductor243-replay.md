@@ -221,3 +221,28 @@ pinned 243-fold reduced modulo the three comparison primes.
 This is an alternative implementation, not a measured
 end-to-end improvement on the pinned giant modulus. No fully
 unsplit 243 gcd is claimed from these checks.
+
+## Follow-up: exact scan through 24 billion
+
+A further **41,998,703** primes passed the same census filter
+in 16 consecutive quarter-billion windows covering
+\((20\,000\,000\,000,24\,000\,000\,000]\). Every product gcd
+with the identical raw \(U\) was 1. The odd 7-nonresidue prime
+of the upper \(R_3\) cofactor therefore exceeds **24 billion**;
+it is still not identified, and this is not an odd valuation
+of the full discriminant until cancellation is ruled out.
+The complete conductor-243 branch jobs are separate.
+
+Use the same 24-billion-bound build of the #537 pool backend as
+above, with these smaller intervals:
+
+```sh
+for hi in $(seq 20250000000 250000000 24000000000); do
+  lo=$((hi-249999999))
+  /tmp/inert7 --pool-r3 "$U" "$lo" "$hi"
+done
+```
+
+Prime counts in order:
+`2635727,2633037,2631398,2630216,2629451,2626950,2627191,2625060,`
+`2624700,2621992,2622860,2619812,2618245,2618546,2616791,2616727`.

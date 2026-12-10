@@ -81,3 +81,7 @@ is made. This does not apply when p divides n or a retained
 depth reaches J. Lean, Mathlib cache, project tests and
 verifier NOT RUN. First formal goal: the derivative at
 an active root and the norm product with multiplicity.
+
+## Lean verification status
+
+`Yamamura.Research.SemisimpleSquareclassTransport` compiles under Lean 4.36 and is kernel-checked: the square-factor transfer iff — multiplying by the square scalar `n` does not change the squareclass — modulus sharpening `778806 = 441·1766` with `441 = 21²`, and repeated-multiplicity parity. Registered as graph node `semisimple-squareclass-transport-input`. Pointwise compatible prime/prefix selection remains unformalized.

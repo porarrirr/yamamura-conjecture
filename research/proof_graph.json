@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "angular-matrix-saturation-input": {
+      "title": "angular matrix saturation input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AngularMatrixSaturation",
+      "declaration": "Yamamura.Research.AngularMatrixSaturation.component_odd_survives",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

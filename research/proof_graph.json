@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "actual-third-band-odd-quotient-input": {
+      "title": "actual third band odd quotient input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ActualThirdBandOddQuotient",
+      "declaration": "Yamamura.Research.ActualThirdBandOddQuotient.middleCoefficient",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

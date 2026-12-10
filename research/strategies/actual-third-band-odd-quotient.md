@@ -127,3 +127,7 @@ table, then the actual resultant bridge. The complete
 band table does not provide a prime for every prescribed
 degree; finding such a prime or controlling cancellation
 at a degree-selected prime remains open.
+
+## Lean verification status
+
+`Yamamura.Research.ActualThirdBandOddQuotient` compiles under Lean 4.36 and is kernel-checked: the corrected multiplication-by-α coordinate action for `X²+11X+3` at 19, α-power tables in the order-360 cycle, quadratic norm representatives, nonsquare classification, and exact residue tables — all finite arithmetic verified by kernel computation. Registered as graph node `actual-third-band-odd-quotient-input`. The actual resultant bridge and degree-adaptive witness selection remain unformalized.

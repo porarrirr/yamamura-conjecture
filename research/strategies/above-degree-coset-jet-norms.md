@@ -153,7 +153,7 @@ Hosted V8 PASS on exact depth/leading norm reconstruction
 mod p^3 on 10 cases (including J=3,5,7,9), with independent
 coefficient rows and unit pivot inversion, and on 14
 complete direct-row versus compressed finite-field masks. Lean, cache, harness
-and repository verifier NOT RUN. First formal goal:
+Lean 4.36.0 compiles `Yamamura.Research.CosetJetInversion` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.CosetJetInversion` and `Yamamura.Target`; import/axiom audit clean).
 finite-difference annihilation in the iterated Euler
 identity and the invertible Vandermonde ideal equality.
 The open mathematical obligation is still an uncancelled

@@ -47,3 +47,16 @@ The replay independently obtains the regular product for each actual n: reduce X
 Start from the nonsquare unit seed n₀=1791183399201 and take n_k=n₀·9^k. The active cubic order and the linear order stay divisors. Second digits 24 through 27 all give nonsquare angular units (even valuation), and the seed sits strictly inside that window. A simultaneous return of k(log₂9,log₄₃9) to within 1/12 and 1/1024 modulo 1 retains strict Q3 and this whole angular window; the elementary bounds log 2<7/10 and log 43<4 give verified strict margins. A most-populated cell in the 12×1024 grid on the first N+1 points yields at least ceil((N+1)/12288) distinct return differences, with no logarithm independence assumption. The replay verifies k=77 directly, in addition to the seed.
 
 Replay `node Yamamura/Research/check_p43_activated_cubic.js`. Lean/cache/tests/full verifier NOT RUN. First formal goals: the unramified cubic first-digit formula and the regular determinant quotient. No universal pointwise selector follows. Target/result/route/graph/workflows/verifier unchanged.
+
+## Follow-up: complete coactivated band-22 parity
+
+For an odd square n in leading p43 band 22 with both orders 7 and 5679 dividing n, e≥5 follows from the least possible square root 13251. The new cubic computation always contributes degree-three valuation three. Independently replay the formerly classified linear branch at z=16, using the reciprocal period ord(z)·p^h and the vanishing of each full period (CRT separates residue mod p^h from the geometric powers). With the next digits d1,d2,d3,d4, the linear depth is:
+
+- one if d1≠3;
+- two if d1=3 and d2≠31;
+- three if (d1,d2)=(3,31) and d3≠9;
+- four if (d1,d2,d3)=(3,31,9), for all 43 d4.
+
+The surviving prefixes correspond to 40838 then 1756043, followed by no further lift. This credits #199 for the earlier linear tree; its combination with the now-proved cubic depth gives an **exact new odd valuation criterion** in the second and fourth rows. Any additional even residue orbit contributes even valuation.
+
+An actual strict-Q3 coactivated seed is n=690628869²=476968234696219161, e=10, top digits 22,3,0. The independent full stationary polynomial is [10,20,27,41,1] in ascending order, the linear digit at depth two is 20, and the exact total rational discriminant valuation is −4769682346962191595. The phases of base 2 and 43 have strict integer margins; the 3-leading-digit window therefore recurs in n·9^k, yielding at least ceil((N+1)/9434602) positive-or-seed witnesses in each prefix. The cubic and linear divisibility persist in this tower. Replay the additional `node Yamamura/Research/check_p43_band22_coactivation.js`; exact run PASS, Lean NOT RUN.

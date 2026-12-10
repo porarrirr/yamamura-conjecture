@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "nonsplit-below-degree-input": {
+      "title": "nonsplit below degree elimination input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.NonsplitBelowDegree",
+      "declaration": "Yamamura.Research.NonsplitBelowDegree.not_square_of_residue_mod_eight",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

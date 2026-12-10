@@ -46,4 +46,40 @@ theorem replay_dimensions :
     2 + 2 + 98 = 102 := by
   rfl
 
+/-- Universal residue input: for odd exponents `n = 3 + 2k`, `2^n ≡ 8 mod 24`. -/
+theorem pow_two_mod_twentyfour (k : ℕ) : (2 ^ (3 + 2 * k)) % 24 = 8 := by
+  induction k with
+  | zero => decide
+  | succ k ih =>
+    have hexp : 2 ^ (3 + 2 * (k + 1)) = 4 * 2 ^ (3 + 2 * k) := by
+      rw [show 3 + 2 * (k + 1) = (3 + 2 * k) + 2 by omega, pow_add]
+      ring
+    rw [hexp, Nat.mul_mod, ih]
+
+/-- Theorem 4 input: the controlling quotient `M_n = (2^n + 1)/3` is
+    `3 mod 8` at every odd `n ≥ 3`, hence never a square times a power of two. -/
+theorem controlling_quotient_mod_eight (k : ℕ) :
+    ((2 ^ (3 + 2 * k) + 1) / 3) % 8 = 3 := by
+  have hmod := pow_two_mod_twentyfour k
+  have hdiv : 2 ^ (3 + 2 * k) = 24 * (2 ^ (3 + 2 * k) / 24) + 8 := by
+    have h := (Nat.div_add_mod (2 ^ (3 + 2 * k)) 24).symm
+    rw [hmod] at h
+    omega
+  omega
+
+/-- Band-2 coprimality input: a prime strictly above `s²/3` cannot divide
+    the odd square `n = s²` for `s ≥ 3`. -/
+theorem band_two_prime_not_dvd {s p : ℕ} (hs : 3 ≤ s) (hp : p.Prime)
+    (hlo : s ^ 2 < 3 * p) : ¬ p ∣ s ^ 2 := by
+  intro hdiv
+  have hps : p ∣ s := hp.dvd_of_dvd_pow hdiv
+  have hpos : 0 < s := by omega
+  have hle : p ≤ s := Nat.le_of_dvd hpos hps
+  have h1 : 3 * p ≤ 3 * s := Nat.mul_le_mul_left 3 hle
+  have h2 : 3 * s ≤ s * s := by
+    have := Nat.mul_le_mul_right s hs
+    linarith [this]
+  rw [pow_two] at hlo
+  omega
+
 end Yamamura.Research.UniversalBandReduction

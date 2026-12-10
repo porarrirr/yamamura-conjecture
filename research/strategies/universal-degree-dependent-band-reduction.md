@@ -74,3 +74,7 @@ Exact Python/SymPy checks (`Yamamura/Research/check_universal_band_reduction.py`
 - Nonemptiness and automatic coprimality of $\mathcal{P}_2(n)$ for all $Q_3$ odd squares up to $s = 199$.
 - $M_n \equiv 3 \pmod 8$ and $P_n \pmod 8$ across $Q_1, Q_2, Q_3, Q_4$.
 - Lean verification: Lean 4.36.0 now compiles `Yamamura.Research.UniversalBandReduction` with no `sorry`: kernel-checked controlling-quotient arithmetic, divisible Band-2 root-order certificates, binary/Band-2 dimensions, and exact replay dimensions. The full resultant-product comparison, Hensel refinement, universal band reduction, analytic least-nonresidue barrier, and actual discriminant bridge remain unformalized. PASS 8 repository unit tests; PASS `python3 scripts/verify.py --report .lake/imports.json`: 18254 Lake jobs completed successfully, both module kernel replays passed, and the forbidden-construct/import audit exited successfully.
+
+## Lean verification status
+
+`Yamamura.Research.UniversalBandReduction` compiles under Lean 4.36 and is kernel-checked: the universal residue input `2^n ≡ 8 mod 24` for odd `n = 3 + 2k`, the unconditional Theorem-4 input — the controlling quotient `M_n = (2^n+1)/3` is `3 mod 8` at every odd `n ≥ 3`, the Band-2 coprimality input `band_two_prime_not_dvd` (primes above `s²/3` cannot divide `s²`), plus the exact controlling quotient and divisible Band-2 order certificates. Registered as graph node `universal-band-reduction-input`. The full resultant-product comparison, Hensel refinement, and analytic least-nonresidue barrier remain unformalized.

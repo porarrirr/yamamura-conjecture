@@ -42,7 +42,7 @@ struct Cyclotomic {
     return o;
   }
 
-  V mul(const V& a,const V& b)const{
+  V mul_direct(const V& a,const V& b)const{
     const U d=2*h,w=std::min(d,cap),nb=(d+w-1)/w;
     check(a.size()==d&&b.size()==d,"cyclotomic vector width");
     U ma=0,mb=0,extra=3;
@@ -100,6 +100,69 @@ struct Cyclotomic {
     }
     return o;
   }
+  V mul(const V& a,const V& b)const{
+    const U d=2*h,w=std::min(h,cap),nb=(h+w-1)/w;
+    check(a.size()==d&&b.size()==d,"cyclotomic vector width");
+    U ma=0,mb=0,extra=5;  // two added bits bound the two mixed-block sums
+    for(U i=0;i<d;i++){
+      ma=std::max<U>(ma,mpz_sizeinbase(a[i].get_mpz_t(),2));
+      mb=std::max<U>(mb,mpz_sizeinbase(b[i].get_mpz_t(),2));
+    }
+    for(U e=w;e;e>>=1)extra++;
+    const U pitch=(ma+mb+extra+GMP_NUMB_BITS-1)/GMP_NUMB_BITS;
+    const U width=pitch*GMP_NUMB_BITS;
+    Z base,half;mpz_setbit(base.get_mpz_t(),width);mpz_setbit(half.get_mpz_t(),width-1);
+    const auto pack=[&](const V& v,U part,U start,U count){
+      Z r;
+      for(U k=start+count;k-->start;){
+        mpz_mul_2exp(r.get_mpz_t(),r.get_mpz_t(),width);
+        if(part!=1)r+=v[k];
+        if(part!=0)r+=v[k+h];
+      }
+      return r;
+    };
+    V o(d);
+    const bool square=a.data()==b.data();
+    for(U s=0;s<2*nb-1;s++){
+      std::vector<bool> touched(d);
+      for(U part=0;part<3;part++)for(U i=0;i<nb&&i<=s;i++){
+        const U j=s-i;
+        if(j>=nb||(square&&j<i))continue;
+        const U ai=std::min(w,h-i*w),bj=std::min(w,h-j*w);
+        const Z A=pack(a,part,i*w,ai);
+        const Z packed=square&&i==j?A*A:A*pack(b,part,j*w,bj);
+        const bool neg=packed<0;
+        const U num=mpz_size(packed.get_mpz_t());
+        const mp_limb_t* raw=mpz_limbs_read(packed.get_mpz_t());
+        check(num<=(ai+bj-1)*pitch,"three-product block width");
+        unsigned carry=0;
+        for(U l=0;l<ai+bj-1;l++){
+          Z lane;
+          if(l*pitch<num){
+            const U length=std::min(pitch,num-l*pitch);
+            auto* dest=mpz_limbs_write(lane.get_mpz_t(),length);
+            std::memcpy(dest,raw+l*pitch,length*sizeof(mp_limb_t));
+            mpz_limbs_finish(lane.get_mpz_t(),length);
+          }
+          lane+=carry;
+          carry=lane>=half;
+          if(carry)lane-=base;
+          if(neg)lane=-lane;
+          if(square&&i!=j)lane*=2;
+          const U k=s*w+l;
+          // y=X^h, y^2+y+1=0. If P0=A0B0, P1=A1B1, M=(A0+A1)(B0+B1),
+          // then the actual product is (P0-P1) + y*(M-P0-2*P1).
+          if(part==0){deposit(o,k,lane,touched);deposit(o,k+h,-lane,touched);}
+          else if(part==1){deposit(o,k,-lane,touched);deposit(o,k+h,-2*lane,touched);}
+          else deposit(o,k+h,lane,touched);
+        }
+        check(carry==0,"three-product block left over carry");
+      }
+      normalize(o,touched);
+    }
+    return o;
+  }
+
 };
 
 static Z entire_norm(V a,const Z& mod,U cap,bool verbose){
@@ -149,11 +212,24 @@ static V compress_cyclo(const V& coeff,const Z& mod){
 }
 
 static void unsplit_controls(){
-  U count=0;
+  U count=0,leaf_pairs=0;
   for(U d:{3UL,9UL,27UL,81UL,243UL}){
     U p=d+1;while(!prime(p))p+=d;
     U q=p+d;while(!prime(q))q+=d;
     const Z mod=p*q;
+    for(U w:{1UL,4UL,7UL,9UL,27UL}){
+      Cyclotomic ring{mod,d/3,w};
+      for(U j=0;j<4;j++){
+        V a(2*d/3),b(2*d/3);
+        for(U i=0;i<a.size();i++){
+          a[i]=ring.centered(Z(long((i*i*137+i*419+j*31)%2741)-1370));
+          b[i]=ring.centered(Z(long((i*i*41+i*17+j*137)%3989)-1994));
+        }
+        check(ring.mul(a,b)==ring.mul_direct(a,b),"three-product vs direct centered leaf");
+        check(ring.mul(a,a)==ring.mul_direct(a,a),"three-product square vs direct centered leaf");
+        leaf_pairs+=2;
+      }
+    }
     for(U w:{1UL,4UL,7UL,9UL,27UL})for(U j=0;j<6;j++){
       V a(d);
       for(U i=0;i<d;i++)a[i]=Z(long((i*i*137+i*419+j*31)%2741)-1370);
@@ -162,7 +238,7 @@ static void unsplit_controls(){
       count+=2;
     }
   }
-  std::cout<<count<<" independent primitive-root norm controls passed"<<std::endl;
+  std::cout<<count<<" independent primitive-root norm controls and "<<leaf_pairs<<" exact leaf comparisons passed"<<std::endl;
 }
 static V read_cyclo(const char* path,const Z& mod){
   U n,d;FILE* f=openfold(path,n,d);
@@ -197,7 +273,36 @@ static void actual_unsplit_controls(const char* path){
     std::cout<<"actual fold: unsplit/direct primitive-root agreement at "<<p<<std::endl;
   }
 }
+
+static void benchmark_blocks(U bits){
+  check(bits>=64&&bits<=8000000,"synthetic benchmark bit bound");
+  Z mod;
+  mpz_setbit(mod.get_mpz_t(),bits);
+  mod-=165;
+  gmp_randclass rng(gmp_randinit_mt);
+  rng.seed(24327);
+  const Cyclotomic ring{mod,27,7};
+  V a(54),b(54);
+  for(U i=0;i<a.size();i++){
+    a[i]=ring.centered(Z(rng.get_z_range(mod)));
+    b[i]=ring.centered(Z(rng.get_z_range(mod)));
+  }
+  using Clock=std::chrono::steady_clock;
+  for(bool square:{false,true}){
+    const V& other=square?a:b;
+    auto t0=Clock::now();
+    const V x=ring.mul_direct(a,other);
+    auto t1=Clock::now();
+    const V y=ring.mul(a,other);
+    auto t2=Clock::now();
+    check(x==y,"large synthetic exact block check");
+    std::cout<<(square?"square":"product")<<" mod bits="<<bits<<" direct="
+             <<std::chrono::duration<double>(t1-t0).count()<<" s three-product="
+             <<std::chrono::duration<double>(t2-t1).count()<<" s identical"<<std::endl;
+  }
+}
 int main(int argc,char**argv){
+  if(argc==3&&std::string(argv[1])=="--bench-blocks"){benchmark_blocks(std::stoul(argv[2]));return 0;}
   if(argc==3&&std::string(argv[1])=="--check-fold"){actual_unsplit_controls(argv[2]);return 0;}
   if(argc==2&&std::string(argv[1])=="--control"){unsplit_controls();return 0;}
   check(argc==4||argc==5,"usage: unsplit243 U FOLD243 lanes [--fast]");

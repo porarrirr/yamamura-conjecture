@@ -54,3 +54,14 @@ The first tensor involution now saves each of its two square contributions and t
 g++ -O3 -std=c++17 Yamamura/Research/check_189_tensor_fibers.cpp -lgmpxx -lgmp -o /tmp/check-tensor-fibers
 /tmp/check-tensor-fibers /path/to/saved-stage2 /path/to/saved-stage4
 ```
+
+### The final three exact real-cubic coordinates are now available
+
+Stage 5 at n=26,040,609 was saved with a largest coordinate of 1,352,445,354 bits. Its exact checkpoint SHA-256 is `9743553c3d8239353d1ace5552f7d12ee547aa878f2eab7c1a8bdbd495fb2009`; raw three GMP coordinates SHA-256 `004b1c3ca602723416e1489518c3a47734400cb3e47489f7be1d30c463ab337e`. Independently check all 36 fibers at each of the same three split primes: with x primitive of order 63, the degree-three relative norm is W(x)W(x²)W(x⁴), since 1,2,4 represent the stabilizer of eta modulo the four-element involution subgroup. The algorithm's cubic projection multiplies coordinates by 18³, which is restored in this check. All 108 tests pass. The next command can resume directly at stage 5, the expensive signed-cap GCD; the value of that cap is still not claimed.
+
+Optional new code saves each of the final three cubic summands to a `checkpoint.final` file; `YAMA_TOOM_CUBIC=1` uses exact interpolation at 0, 1, −1, 2, infinity for large cubic-ring products. The exact divisibility by 2 and 3 is checked, and `--cubic-control` independently matches dense quotient convolution for a signed 510k–730k-bit product and square. These are engineering controls; the completed actual stage-5 checkpoint above came from the original dense cubic path.
+
+```sh
+g++ -O3 -std=c++17 Yamamura/Research/check_189_final_fibers.cpp -lgmpxx -lgmp -o /tmp/check-final-fibers
+/tmp/check-final-fibers /path/to/saved-stage4 /path/to/saved-stage5
+```

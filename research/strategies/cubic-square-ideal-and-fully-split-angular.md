@@ -219,3 +219,7 @@ git show 3aa897bc669eb8fbcd8e075a06e9b6a10de46667:Yamamura/Research/check_189_sq
 python3 /tmp/ym-q-fold.py --n 14615329 --split-scan 3823 14615330 180000000
 python3 Yamamura/Research/check_fully_split_cubic_angular.py --relaxed-upper-binomial
 ```
+
+## Lean verification status
+
+`Yamamura.Research.CubicSquareIdealProbe` compiles under Lean 4.36 and is kernel-checked: the additive probe kernel criterion, dyadic six-term and reflected-power identities, finite norm/unit arithmetic, and exact certificates for the fully split cross pair at `n = 10323²`, `p = 213128659`. Registered as graph node `cubic-square-ideal-probe-input`. Global ideal-class and reciprocity arguments remain unformalized.

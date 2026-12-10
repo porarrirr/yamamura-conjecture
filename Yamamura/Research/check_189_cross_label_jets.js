@@ -192,3 +192,80 @@ if(typeof process!=="undefined"&&process.argv.includes("--scan")){
  console.log(JSON.stringify(q));
 }
 
+
+const prep=(n,d)=>{
+ assert(n%d===0,'complete progressions');
+ const C=[];
+ for(let r=1;r<=d;r++){
+   const make=(a,b)=>{
+    if(b-a===1)return [1n,BigInt(r+d*a)];
+    const c=(a+b)>>1;
+    const [l,u]=make(a,c),[m,v]=make(c,b);
+    return [l*v+m*u,u*v];
+   };
+   C[r%d]=make(0,n/d);
+ }
+ return C;
+};
+const batched=(p,C,f,r)=>{
+ const ell=C.length/f,P=BigInt(p),A=Array(ell).fill(0),D=[],pref=[1];
+ for(let i=0;i<ell;i++){
+  const ops=C[i*f+r]; const a=Number(ops[0]%P),b=Number(ops[1]%P);
+  A[i]=a;D.push(b);pref.push(pref.at(-1)*b%p);
+ }
+ let w=power(pref.at(-1),p-2,p);
+ for(let i=ell-1;i>=0;i--){A[i]=A[i]*(w*pref[i]%p)%p;w=w*D[i]%p;}
+ if(r===0)A[0]=mod(A[0]+1,p);
+ return A;
+};
+const fastScan=(n,lo,hi)=>{
+ const C=prep(n,189),sv=sieve(hi),counts=[0,0],hits=[];
+ for(let p=lo;p<=hi;p++)if(sv[p]&&[1,4,16].includes(p%63)){
+  const ell=Number(bigGcd(189n,BigInt(p)**3n-1n)),f=189/ell;
+  counts[f===1?0:1]++;
+  let g=phi[ell].map(x=>mod(x,p));for(let r=0;r<f&&g.length>1;r++)g=pgcd(g,batched(p,C,f,r),p);
+  if(g.length>1)hits.push([p,f,g]);
+ }
+ return {n,lo,hi,counts,hits};
+};
+const prtree=ps=>{
+ let layer=ps.map(BigInt), out=[layer];
+ while(layer.length>1){const down=[];for(let i=0;i<layer.length;i+=2)down.push(layer[i]*(layer[i+1]??1n));out.push(down);layer=down;}
+ return out;
+};
+const remainderList=(n,tree)=>{
+ let row=[n%tree.at(-1)[0]];
+ for(let i=tree.length-2;i>=0;i--){
+  const lev=tree[i],next=Array(lev.length);
+  for(let j=0;j<lev.length;j++)next[j]=row[j>>1]%lev[j];
+  row=next;
+ }
+ return Uint32Array.from(row,Number);
+};
+const wide=(n,lo,hi)=>{
+ const sv=sieve(hi),pack=[[],[]];
+ for(let p=lo;p<=hi;p++)if(sv[p]&&[1,4,16].includes(p%63))
+  pack[p%63===1?0:1].push(p);
+ const C=prep(n,189),hits=[];
+ for(let k=0;k<2;k++){
+  const ps=pack[k];if(!ps.length)continue;
+  const f=k?3:1,L=189/f,tree=prtree(ps);
+  const F=Array.from({length:L},(_,j)=>C[f*j].map(u=>remainderList(u,tree)));
+  for(let i=0;i<ps.length;i++){
+   const p=ps[i],pref=[1],A=Array(L);
+   for(let j=0;j<L;j++)pref.push(pref.at(-1)*F[j][1][i]%p);
+   let w=power(pref.at(-1),p-2,p);
+   for(let j=L-1;j>=0;j--){const d=F[j][1][i];A[j]=F[j][0][i]*(w*pref[j]%p)%p;w=w*d%p;}
+   A[0]=mod(A[0]+1,p);
+   let g=pgcd(A,phi[L].map(x=>mod(x,p)),p);
+   for(let r=1;r<f&&g.length>1;r++)g=pgcd(g,batched(p,C,f,r),p);
+   if(g.length>1)hits.push([p,f,g]);
+  }
+ }
+ return {n,lo,hi,counts:pack.map(x=>x.length),hits:hits.sort((a,b)=>a[0]-b[0])};
+};
+if(typeof process!=="undefined"&&process.argv.includes("--wide")){
+ const q=wide(1750329,1750330,5000000);
+ assert(JSON.stringify(q.counts)==='[5958,12028]'&&q.hits.length===0,'exact fast above-degree scan');
+ console.log(JSON.stringify(q));
+}

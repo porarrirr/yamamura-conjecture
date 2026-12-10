@@ -202,17 +202,37 @@ static P kconj(const P&a,unsigned g){
  P b(63);for(size_t i=0;i<a.size();i++)b[i*g%63]+=a[i];return red(std::move(b),phi,36);
 }
 static P shift(P a,size_t t){a.insert(a.begin(),t,0);return a;}
-static P to63(P A){
+
+static P readPartial(const std::string&path,unsigned n,unsigned&done){
+ if(path.empty())return {};
+ FILE*f=fopen(path.c_str(),"rb");if(!f)return {};
+ unsigned nn=0;size_t k=0;
+ ck(fscanf(f,"YAMA_P1 %u %u %zu",&nn,&done,&k)==3&&fgetc(f)=='\n'&&nn==n&&done>=1&&done<=4&&k<=36,"first norm partial header");
+ P w(k);for(auto&x:w)ck(mpz_inp_raw(x.get_mpz_t(),f)>0,"first norm partial");
+ ck(fgetc(f)==EOF&&!fclose(f),"first norm partial trailing");
+ note("loaded first-norm summands",done);return w;
+}
+static void savePartial(const std::string&path,unsigned n,unsigned done,const P&v){
+ if(path.empty())return;
+ const std::string tmp=path+".part";FILE*f=fopen(tmp.c_str(),"wb");ck(f,"first norm partial open");
+ ck(fprintf(f,"YAMA_P1 %u %u %zu\n",n,done,v.size())>0,"first norm partial header");
+ for(const auto&x:v)ck(mpz_out_raw(f,x.get_mpz_t())>0,"first norm partial coordinate");
+ ck(!fclose(f)&&!rename(tmp.c_str(),path.c_str()),"first norm partial replace");
+ note("saved first-norm summands",done);
+}
+static P to63(P A,unsigned n,const std::string&cp){
  P a,b,c;
  for(size_t i=0;i<A.size();i+=3){a.push_back(std::move(A[i]));b.push_back(std::move(A[i+1]));c.push_back(std::move(A[i+2]));}
- a=red(std::move(a),phi,36);b=red(std::move(b),phi,36);c=red(std::move(c),phi,36);
- auto cube=[](const P&a){return triplePacked(a,a,a);};
- P W=polyAdd(cube(a),cube(b),1,1);W=polyAdd(std::move(W),cube(c),1,2);
- W=polyAdd(std::move(W),triplePacked(a,b,c),-3,1);
- return red(std::move(W),phi,36);
+ P{}.swap(A);a=red(std::move(a),phi,36);b=red(std::move(b),phi,36);c=red(std::move(c),phi,36);
+ const std::string part=cp.empty()?"":cp+".first";
+ unsigned done=0;P W=readPartial(part,n,done);
+ auto add=[&](P x,int scale,size_t shift,unsigned i){W=red(polyAdd(std::move(W),x,scale,shift),phi,36);savePartial(part,n,i,W);};
+ if(done<1)add(triplePacked(a,a,a),1,0,1);
+ if(done<2)add(triplePacked(b,b,b),1,1,2);
+ if(done<3)add(triplePacked(c,c,c),1,2,3);
+ if(done<4)add(triplePacked(a,b,c),-3,1,4);
+ return W;
 }
-
-
 static const auto& biTable(){
  static const auto R=[](){
   int t[5][3]={{1,0,0},{0,1,0},{0,0,1},{-1,3,0},{0,-1,3}};
@@ -335,7 +355,7 @@ static P readStage(const std::string&name,unsigned n,int&stage){
 
 static P in_real_cubic(P W,unsigned n,int stage,const std::string&cp){
  if(stage==5)return W;
- if(stage<2){W=to63(std::move(W));note("K63 bits",bits(W));saveStage(cp,n,2,W);}
+ if(stage<2){W=to63(std::move(W),n,cp);note("K63 bits",bits(W));saveStage(cp,n,2,W);if(!cp.empty())remove((cp+".first").c_str());}
  if(stage<=2){W=doubleNormTensor(std::move(W));note("tensor after both conjugations bits",bits(W));saveStage(cp,n,4,W);}
  else if(stage==3){W=kmul(W,kconj(W,55));note("after 55 bits",bits(W));saveStage(cp,n,4,W);}
  W.resize(36);

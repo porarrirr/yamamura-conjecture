@@ -8,6 +8,51 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "padic-band-reduction-input": {
+      "title": "padic band reduction input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PAdicBandReduction",
+      "declaration": "Yamamura.Research.PAdicBandReduction.prime_pow_dvd_lcmRange",
+      "depends_on": [],
+      "linked": []
+    },
+    "band-two-angular-input": {
+      "title": "band two angular input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.BandTwoAngular",
+      "declaration": "Yamamura.Research.BandTwoAngular.geom_monic_degree",
+      "depends_on": [],
+      "linked": []
+    },
+    "band-two-moving-probes-input": {
+      "title": "band two moving probes input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.BandTwoMovingProbes",
+      "declaration": "Yamamura.Research.BandTwoMovingProbes.actual_witness_of_one_band",
+      "depends_on": [],
+      "linked": []
+    },
+    "band-two-probe-table-input": {
+      "title": "band two probe table input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.BandTwoProbeTable",
+      "declaration": "Yamamura.Research.BandTwoProbeTable.actual_witness_of_row",
+      "depends_on": [],
+      "linked": []
+    },
+    "band-two-thirteen-input": {
+      "title": "band two thirteen input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.BandTwoThirteen",
+      "declaration": "Yamamura.Research.BandTwoThirteen.actual_witness",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

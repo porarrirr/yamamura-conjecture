@@ -41,3 +41,7 @@ python3 Yamamura/Research/check_band_two_probe_coverage.py --core-only
 ```
 
 Lean/Mathlib 4.36.0; 8 tests and ordinary project verifier PASS, 7,834 Lake jobs, all added modules and fixed Target kernel-replayed and axiom/import audit passed. The project still reports the target open. The remaining pointwise gap is to find a valid probe or a different witness for each prescribed square outside this bank.
+
+## Lean verification status
+
+All five band-two modules compile under Lean 4.36 and are kernel-checked: `PAdicBandReduction` (cleared truncated log mapping and lcmRange prime-power arithmetic), `BandTwoAngular` (geometric series coefficients and monic degree), `BandTwoMovingProbes` (the signed resultant product reduces to a nonzero even-power scalar times `G_N(−2)`; successful rows produce odd-valuation rational primes distinct from the probe, including ramified probes), `BandTwoProbeTable` (the generic finite Euler-row interface and eight divisor/probe rows), `BandTwoThirteen` (the `3^8 · 13^(2a)` family witness and strict-Q3 anchors). Registered as graph nodes `padic-band-reduction-input`, `band-two-angular-input`, `band-two-moving-probes-input`, `band-two-probe-table-input`, `band-two-thirteen-input`. Exact coverage counting and arbitrary pointwise selection remain unformalized.

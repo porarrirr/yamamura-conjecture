@@ -16,7 +16,13 @@
 
 ## 経路外の成果・候補
 
-記録なし。
+| 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
+| --- | --- | --- | --- |
+| padic band reduction input (`padic-band-reduction-input`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.PAdicBandReduction.prime_pow_dvd_lcmRange` | — |
+| band two angular input (`band-two-angular-input`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.BandTwoAngular.geom_monic_degree` | — |
+| band two moving probes input (`band-two-moving-probes-input`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.BandTwoMovingProbes.actual_witness_of_one_band` | — |
+| band two probe table input (`band-two-probe-table-input`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.BandTwoProbeTable.actual_witness_of_row` | — |
+| band two thirteen input (`band-two-thirteen-input`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.BandTwoThirteen.actual_witness` | — |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

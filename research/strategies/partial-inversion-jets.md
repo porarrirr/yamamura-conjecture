@@ -441,3 +441,7 @@ full-inversion rescue principle of #496 cannot be repaired
 simply by restricting it to the other inert involution.
 The companion exact replay produces both signs without
 factoring a full cyclotomic norm.
+
+## Lean verification status
+
+`Yamamura.Research.PartialInversionJets` compiles under Lean 4.36 and is kernel-checked: the explicit Bézout combination removing exceptional-line ambiguity, exact scalar span/jet ideal recovery, cancel jet forcing, stationary norm jet algebra, and finite arithmetic including the 883 digit rows and inert residue symbols. Registered as graph node `partial-inversion-jets-input`. Cyclotomic field and local squareclass transfer arguments remain written proofs.

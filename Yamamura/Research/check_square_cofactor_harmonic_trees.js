@@ -203,6 +203,10 @@ if(typeof process!=='undefined'){
  }
  
 
+ if(args.includes('--more')){
+  const q=survey(998,1379,[1277]);
+  check(q.count===51&&q.positive===18373&&q.cells===21961099&&JSON.stringify(q.squareRows.map(a=>[a[0],a[4]]))==='[[1289,[["225",1]]]]','upper extension counts');
+ }
  if(args.includes('--prime')){
    const i=args.indexOf('--prime'),p=Number(args[i+1]),t=Number(args[i+2]);
    check(p>2&&prime(p)&&t>=4&&t<=2000,'prime and precision');

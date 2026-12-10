@@ -154,3 +154,7 @@ sign. The full angular sign is +1, but the two columns cannot share
 a negative prime and the component criterion supplies a witness
 without factoring either norm. These are controls of the criterion,
 not new unresolved degree coverage.
+
+## Lean verification status
+
+`Yamamura.Research.AngularMatrixSaturation` compiles under Lean 4.36 and is kernel-checked: pivot reconstruction of the unit matrix from principal positive norms, paired transfer totals along the collision graph, squareness of odd-order corrections, and the key survival theorem — a negative angular sign on any connected component survives all external cancellation. Registered as graph node `angular-matrix-saturation-input`. Simultaneous principal splitting through Chebotarev, class-field realizations, and the graph bound for hard degrees remain unformalized.

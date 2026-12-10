@@ -90,7 +90,7 @@ replay checks the maximal-denominator monomial against direct
 coefficient valuations in 103 rows, and uses exact modular
 quadratic residue tables. These are bounds on hypothetical
 content, not evaluations of actual content or new degrees
-proved. Lean, Mathlib cache, project tests and verifier NOT RUN.
+Lean 4.36.0 compiles `Yamamura.Research.BandOneContentSieve` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.BandOneContentSieve` and `Yamamura.Target`; import/axiom audit clean).
 The first formalization target is the split finite-field
 character criterion from the monomial reduction. The next
 mathematical task is to bound the actual squarefree kernel or

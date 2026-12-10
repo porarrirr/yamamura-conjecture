@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "cyclic-norm-tower-sieve-input": {
+      "title": "cyclic norm tower sieve input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CyclicNormTowerSieve",
+      "declaration": "Yamamura.Research.CyclicNormTowerSieve.norm_tower_telescoping",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

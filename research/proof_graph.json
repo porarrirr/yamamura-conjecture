@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "actual-189-above-degree-witness-input": {
+      "title": "actual 189 above degree witness input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.Actual189AboveDegreeWitness",
+      "declaration": "Yamamura.Research.Actual189AboveDegreeWitness.orbit_degree_divides",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

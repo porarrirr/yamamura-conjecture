@@ -26,3 +26,7 @@ Therefore all other stationary values are units. Scaling to actual R_d by L_n=lc
 ## Verification and remaining scope
 
 Replay `node Yamamura/Research/check_actual_189_above_degree_witness.js`. Hosted V8 PASS (a few seconds; no huge integer norm is needed). Lean/cache/tests/full verifier NOT RUN. First formal goal: the binomial orbit-degree bridge, exact modular masks, and stationary Taylor. The degree n=1750329 is now settled for the above-degree approach. For other Q3 odd squares, a degree-adaptive witness or proof excluding actual cap collisions remains open.
+
+## Lean verification status
+
+`Yamamura.Research.Actual189AboveDegreeWitness` compiles under Lean 4.36 and is kernel-checked: the orbit-degree bridge (`z^189 = 1` forces `orderOf z ∣ 189`), exact-order lower-power nontriviality for `0 < d < 189`, depth-one valuation parity (`v = 1` is odd, blocking square cancellation), exact primality certificates for both witnesses `103418533` and `438521581`, modular mask bounds, and conductor splitting `189 = 27 * 7`. Registered as graph node `actual-189-above-degree-witness-input`. The segmented prime-pool search, exact `F_n(z)/p` residue computation, and full binomial masks remain unformalized.

@@ -110,7 +110,7 @@ nine conjugate pairs). The relevant Gauss and class-field
 theory bridges are written proofs, not kernel checks. See
 [global class field theory and Chebotarev](https://math.mit.edu/classes/18.785/2018fa/LectureNotes28.pdf)
 for the ray-class existence input.
-Lean, Mathlib cache, project tests and verifier NOT RUN.
+Lean 4.36.0 compiles `Yamamura.Research.CubicCutSinglePair` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.CubicCutSinglePair` and `Yamamura.Target`; import/axiom audit clean).
 Next: look for the additional actual constraint on the
 surviving cubic-crossing odd support, or an independent
 rational witness. A general multiple-support exclusion

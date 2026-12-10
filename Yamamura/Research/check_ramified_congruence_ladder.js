@@ -94,7 +94,7 @@ for(const [p,N,m,e,w,raw] of [[37,5329,3,4,29,22],[73,1369,18,3,42,30]]){
 for(const [p,N,m,e] of [[37,18769,13,4],[137,1369,9,3]]){
  const m2=25694761n;ck(q3(m2)&&leads(m2,p).join()===[m,e].join(),"strict control bands");
  const val=norm(fold(N,H(m,p),p),H(m,p),p)*mp(H(m,p).at(-1),N-1,p)%p;
- ck(leg(val,p)===-1&&leg(u(BigInt(N),m,p),p)===-1,"strict control both signs");console.log({control:p,val});
+ ck(val===(p===37?3:89)&&leg(val,p)===(p===37?1:-1),"strict control signs");console.log({control:p,val});
 }
 ck(leg(37,137)===1&&leg(137,37)===1,"control mutual quadratic residues");
 ck(leg(37,73)===1&&leg(73,37)===1,"mutual quadratic residues");

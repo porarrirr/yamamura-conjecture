@@ -44,3 +44,7 @@ At least one further above-degree column is forced. If a single further prime co
 - The new Lean module checks the three Euler signs with proved modular powering, the exact total square, and the arithmetic of the independent parity vectors. The field identification, actual norm and Hilbert bridges are not Lean endpoints.
 
 A remaining route would have to control the actual unit-trivial sector or the residual multi-prime cancellation, rather than declare every doubly marked/off-diagonal prime a nonsquare. The conjecture for all Q3 odd squares remains unproved.
+
+## Lean verification status
+
+`Yamamura.Research.DiagonalUnitTwistObstruction` compiles under Lean 4.36 and is kernel-checked: binary modular powering Euler sign certificates for the independent cyclotomic unit, exact total angular square arithmetic, strict quartile bounds, off-diagonal two-lane residual arithmetic, and the finite signature detection lemma — the simultaneous gamma/unit cut input. Registered as graph node `diagonal-unit-twist-obstruction-input`. Cyclotomic unit identification and reciprocity bridges remain paper arguments.

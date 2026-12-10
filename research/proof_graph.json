@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "diagonal-unit-twist-obstruction-input": {
+      "title": "diagonal unit twist obstruction input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.DiagonalUnitTwistObstruction",
+      "declaration": "Yamamura.Research.DiagonalUnitTwistObstruction.unit_signature_detected",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

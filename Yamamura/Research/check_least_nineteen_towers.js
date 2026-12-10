@@ -90,3 +90,22 @@ const sample=(H)=>{
 };
 check(sample(5000)===8,'finite monomial anchor scan');
 console.log(JSON.stringify({smallSeed:String(n0),periodStride:3220,smallGrid:639315600,monomialSeedDigits:String(N).length,monomialGrid:320166,sampled:sample(5000),total:5001}));
+
+
+const hh=1001n,ll=1000n;
+check(ll*N>hh*3n*pe&&hh*N<ll*4n*pe,'fixed band-3 has stable relative room');
+for(const [p,L,U,B] of monomialRows)
+ check(hh**(2n*B)<p*ll**(2n*B),'common relative room after half phases');
+const eligibleGrid=monomialRows.reduce((v,r)=>v*2n*r[3],1n);
+check(eligibleGrid===10245312n,'tightened phase grid');
+const conductorRows=[];
+for(const qs of [[1201n,2281n],[1201n,2281n,3001n],[1201n,2281n,3001n,3361n,4441n]]){
+ const j=qs.length,d=qs.reduce((x,y)=>x*y,1n),M=720n*19n*d;
+ const w=ll*N/(hh*d*d),a=isqrt(w)+1n,r=1n+M*cdiv(a-1n,M),n=d*d*r*r;
+ check(r%M===1n&&ll*N<hh*n&&ll*n<hh*N,'actual square in fixed-margin intersection');
+ check(n/pe===3n&&monomialRows.every(([,L,U])=>L<n&&n<U),'all bands retained');
+ const b=unit19(n);
+ check(quad(b,19)===(j%3!==2),'control support count and full sign');
+ conductorRows.push({j,d:String(d),e:424,digits:String(n).length,unit19:b});
+}
+console.log(JSON.stringify({jointWindows:Number(eligibleGrid),arbitrarySupportControls:conductorRows}));

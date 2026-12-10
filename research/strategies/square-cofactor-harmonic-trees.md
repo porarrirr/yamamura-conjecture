@@ -108,11 +108,12 @@ using sum binom(i,j)=binom(m,j+1). The small-digit identity
 H_(pm+r)=H_m/p+H_r mod p determines which children could
 survive before computing their higher digits.
 
-Results: the complete trees for all 166 odd primes p<=997 other
-than p=397 include 69,887 positive nodes. The 17,214,357
+Results: the complete trees for all 217 odd primes p<=1379 other
+than p=397,1277 include 88,260 positive nodes. The 39,175,456
 checked cells include rejected children (many by the exact
 low-digit test). The **only positive odd-square cases** are
-(p,N)=(109,25),(227,5041),(439,225), all of valuation one.
+(p,N)=(109,25),(227,5041),(439,225),(1289,225), all of
+valuation one.
 Thus v_p(H_N)<=1 for every odd-square cofactor N and every
 prime in this set, so the pure-wild norm is individually
 neutral at every ramified level for these primes. The
@@ -125,7 +126,7 @@ its 31-digit maximum and all four valuation-three indices.
 They also reproduce the modern counts |J_127|=3515 and
 |J_83|=43038. The contribution here is the odd-square selection
 and its transfer to pure-wild squareclasses, not priority on
-enumerating the full J_p. The larger p=397 tree is not used.
+enumerating the full J_p. The larger p=397 and p=1277 trees are not used.
 Larger prime sets are not covered by inference from these data.
 
 ## In contrast: the septadic band-2 and band-4 witness is tame
@@ -157,7 +158,7 @@ though 7 also divides the degree.
 
 Replay `node Yamamura/Research/check_square_cofactor_harmonic_trees.js`.
 Use `--survey` for p<=547 except 397 and `--extended`
-for 548<=p<=997. Hosted V8 PASS; Lean/cache,
+for 548<=p<=997, and `--more` for 998<=p<=1379 except 1277. Hosted V8 PASS; Lean/cache,
 test suite and full repository verifier NOT RUN. First formal
 goal: the norm of the uniformizer and principal-unit minimum
 comparison after the existing binomial lemma, then the

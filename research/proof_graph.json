@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "cubic-square-ideal-probe-input": {
+      "title": "cubic square ideal probe input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CubicSquareIdealProbe",
+      "declaration": "Yamamura.Research.CubicSquareIdealProbe.only_constant_zero_masks",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

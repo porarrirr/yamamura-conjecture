@@ -32,6 +32,10 @@ For each class, all eligible p<=n/2 were covered by two implementations. For n/2
 
 Both lower counts are even. Each class must have an odd number of witnesses with p>7295401, so there are at least **two distinct above-degree odd-valuation primes**, one in each class, without finding them or factoring a large resultant.
 
+## Control: the upper-prime test works with a positive total sign
+
+At n=(37·137)^2=25694761 (strict Q3), the two full leading residues are 3 modulo 37 (positive Euler symbol) and 89 modulo 137 (negative). Among 52,455 lower candidates in the first class, exactly p=391273 has odd valuation. Thus the *positive* total sign forces at least one further odd witness above n in the first class. Among 105,164 in the second, p=5477 has odd valuation; p=149 has two order-37 roots, 33 and 49, with nonzero first digits 125 and 37, so its total contribution is even. The negative total sign of the second class is already explained below n, and gives no upper-witness conclusion in that class. The reduced raw residue 2 at probe 37 has negative symbol, but that raw residue omits a nontrivial leading factor and must not be substituted for the full residue 3.
+
 ## Infinite strict-Q3 family with two unramified witnesses
 
 Keep r=73 and vary n_j=73^2*37^(2(1+Tj)), j>=0. The 37-band 3 and its tame exponent remain fixed. Put L=73*lcm_(1<=i<=18)(73^i-1); the roots of (X-1)K_18 over F73 have degrees at most 18 and multiplicities at most 18, so this polynomial divides X^L-1. The only factor of 37 in L is 37 itself: ord_37(73)=2, v_37(73^2-1)=1, and the remaining even multipliers i/2 are at most 9. Let L'=L/37 and T=phi(L'). The variable 73-tame degree is congruent to 37^2 modulo L by Euler and CRT. Thus it keeps the 73-angular sign whenever the 73-band is 18, since exponent-period reduction modulo (X-1)K_18 commutes with exact division by X-1 to give G_N modulo K_18.
@@ -47,6 +51,8 @@ node Yamamura/Research/check_ramified_congruence_ladder.js
 node Yamamura/Research/check_double_ramified_masks.js
 g++ -O3 -std=c++17 Yamamura/Research/check_double_ramified_above.cpp -o /tmp/check-double-ramified
 /tmp/check-double-ramified
+/tmp/check-double-ramified --control
+node Yamamura/Research/check_double_ramified_masks.js 25694761 37 137
 ```
 
 Node v24.22.3; GCC C++17. Exact PASS: 17 integer norms/checks (13 next digits nontrivial), two independent finite-field sector signs, two exhaustive bounded support censuses, four depth-one lifts and exact period divisibility. Lean 4.36.0, cache, project tests and full verifier NOT RUN (Lean unavailable in this checkout). First formal target: norm valuation divisibility under restriction of residue fields, then the two disjoint parity classes. Neither high prime has been located; no pointwise witness selector for arbitrary Q3 squares follows.

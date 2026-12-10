@@ -65,3 +65,7 @@ Replay:
 Verification: Lean 4.36.0 via Elan, 4,200 build jobs, two kernel replays, eight harness tests; ten direct and 3,302 transitive imports. Representative replay through Band 12: 1.139 seconds wall, 62,024 KiB peak child RSS, Python 3.12.16 / python-flint 0.9.0 / SymPy 1.14.0.
 
 The remaining obligation is a positive degree-adaptive witness, or a no-cancellation theorem for the unbounded digits and the above-degree split sector.
+
+## Lean verification status
+
+`Yamamura.Research.SplitNormOneBands` compiles under Lean 4.36 and is kernel-checked: the geometric norm-one orbit identity, strict capacity of norm-one pairs, row divisibility, the polynomial derivative mechanism, and the conditional exponent inequality. Registered as graph node `split-norm-one-bands-input`. The compound eigenvalue bridge, height bound, full band exhaustion, and the above-degree split sector remain unformalized.

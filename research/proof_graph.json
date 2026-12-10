@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "split-norm-one-bands-input": {
+      "title": "split norm one bands input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SplitNormOneBands",
+      "declaration": "Yamamura.Research.SplitNormOneBands.norm_one_pair_strict_capacity",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

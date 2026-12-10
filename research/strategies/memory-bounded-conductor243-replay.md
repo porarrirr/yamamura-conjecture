@@ -265,3 +265,16 @@ benchmark was run with other work active; it is not a timing
 of the full pinned 243 norm.
 
 Example: `/tmp/unsplit-243 --bench-blocks 4000000`.
+
+## Conditional residue-sector closure
+
+`RelativeSectorClosure.next_power_of_collision` verifies the
+index argument independently of the numeric backend. Given a
+period divisible by \(b\), take the greatest depth \(a\le A\)
+for which \(b^a\) divides the period. If \(b^{A+1}\) does not
+divide it, this \(a\) is exact. A row \(j\le a\) is excluded
+by the full caps, and a row \(j>a\) by the relative caps at
+that exact depth. Specializing \((b,A,J)=(3,5,12)\) and the
+period to \(p-1\) gives `candidate_mod729`. It is a
+conditional implication, not a proof of the two missing full
+243 branch gcds.

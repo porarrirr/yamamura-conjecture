@@ -1,10 +1,10 @@
 # Least witness 7 in a fixed ramified square tower
 
-Refs #1 ([scope 7572756632](https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7572756632)), #181/#334/#481/#501/#503/#504. Exploration. Credit #181 for the known ramified witness at n=1750329. New delta: certify the **least** witness by excluding 2,3,5, and obtain an exact lower count in the fixed square tower. This is separate from searching for the above-degree conductor-189 prime and does not close that collision problem.
+Refs #1 ([scope 7572756632](https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7572756632)), #58/#181/#334/#481/#501/#503/#504. Exploration. Credit #181 for the known ramified witness at n=1750329. New delta: certify the **least** witness by independently replaying #58's 3/5-adic exclusion and the full dyadic expansion, and obtain an exact lower count in the fixed square tower. This is separate from searching for the above-degree conductor-189 prime and does not close that collision problem.
 
 ## Uniform band statement
 
-Let n>4 be an odd square in strict Q3 with k>=3, 3|n and 5 not dividing n. Only the two bands m_3=1 and m_7=2 are needed. **No 5-band condition is necessary.**
+Let n>4 be an odd square in strict Q3 with k>=3 and 3|n. Only the band m_7=2 is needed. There is no 3- or 5-band condition.
 Then p=7 is the least prime at which the actual discriminant is a nonsquare.
 
 For an odd p put e=floor(log_p n), G=(X^n-1)/(X-1), and
@@ -18,23 +18,37 @@ determinant/resultant identity remains valid if p|n:
 separability is not used. The discriminant prefactor
 (-1)^(n(n-1)/2) n and scaling by p^{e(n-1)} are squares.
 
-At p=3, m=1 gives K_m=1 and representative 1.
-Also, at m=2 its root is 1 and the representative is
-n mod 3; hence if 3 does not divide an odd square n,
-neither possible 3-band can witness.
+For p=3 or p=5 use the d-part of n=d p^a (p not
+dividing d). Match the tame nonidentity roots with all
+their wild lifts; in the normalized leading residue the
+latter have reduction 1 and the former run over all
+nonidentity d-th roots. For m_3=1 the tame representative
+is 1; for m_3=2 it is G_d(1)=d mod 3. For p=5, bands
+1, 2 and 3 give a square because the roots of K_m have
+order dividing 4 and d=1 mod 4. In band 4,
+K_4=(X-1)(X²-X+1) over F_5. The linear root contributes
+d, and the two order-6 roots contribute a product of 1
+or 4 as d=1 or 3 mod 6, respectively. Thus the entire
+nonidentity tame comparison is a nonzero square, and
+it stays so when raised to the odd wild multiplicity p^a.
 
-At p=5 all four leading bands are neutral on odd squares
-prime to 5. Band 1 is immediate. Band 2 has root -2 of
-order 4; band 3 has roots -1 and 2 of orders 2 and 4.
-As n=1 mod 4, each G-value at those roots is 1. In
-band 4, K_4=(X-1)(X²-X+1) over F_5. The linear
-factor contributes G(1)=n, a nonzero square. The roots
-alpha of the quadratic have exact order 6. If n=1 mod
-6 the G-values are 1; if n=3 mod 6 they are
--2/(alpha-1). Since the quadratic evaluated at 1 is 1,
-their product in the second case is 4 mod 5. These are
-the only odd-square residues mod 6; the full representative
-is always a nonzero square.
+For the pure wild part, an independent exact finite
+harmonic-tree check recovers #58's positive valuation
+sets J_3={2,7,22}, J_5={4,20,24}. To justify termination,
+H_(p m+r)=H_m/p+ a p-integral term; if v_p(H_m)<=0,
+all child valuations are v_p(H_m)-1<0. Thus starting
+from 1,...,p-1, only positive nodes ever need children.
+The checker visits 11 and 19 actual nodes and uses
+exact rational sums. No odd square d is positive, so
+for a>=1 v_p(F_n(1))=v_p(H_n)<=-a. At a primitive
+p^b-th root xi with b<=a, the terms in
+F_n(xi)-F_n(1) vanish when v_p(k)>=b; all others have
+valuation strictly greater than -(b-1). Therefore
+F_n(xi)/F_n(1) is a principal unit. Multiplying over
+all p^a-1 nonidentity pure-wild roots, the comparator
+exponent is even and the rational principal unit is a
+square at odd p. This proves the full 3/5-adic neutrality
+for odd squares, not just the prime-to-p case.
 
 At p=7, K_2=X+2, and -2 has order 6. As 3|n and n is odd,
 its value in G is 2/3=3 mod 7, a nonresidue. This remains
@@ -65,33 +79,34 @@ individual conductor norms are dyadic squares when 3|n.
 ## Exact positive-lower-density subset of the fixed tower
 
 Use n_u=3^6*7^(4+2u), u>=0. Its entire 7-scale moves by
-49^u, so m_7=2 for every u. At u=0 the exact windows
-are (1572864,1835008) for strict Q3, (1594323,3188646)
-for the 3-band.
-With (B_2,B_3)=(15,12), the exact integer-power tests
-p L^B<n_0^B and p n_0^B<U^B verify both margins.
-Thus the windows persist whenever u log_p 49 is within 1/B_p of an
-integer in both coordinates.
+49^u, so m_7=2 for every u; also 3 divides every n_u.
+Consequently every strict-Q3 member of this fixed tower
+has least witness 7. At u=0 the exact strict-Q3 window
+is (L,U)=(1572864,1835008). The exact tests
+2 L^15<n_0^15 and 2 n_0^15<U^15 give both margins, so
+the window persists whenever u log_2 49 is within 1/15
+of an integer. Place the H+1 torus multiples of log_2 49
+in 15 equal half-open cells. Subtract the earliest index
+in the most occupied cell from each index in it. This
+gives at least ceil((H+1)/15) distinct nonnegative
+differences satisfying the strict margins.
 
-Place the H+1 multiples u(log_p 49)_p, 0<=u<=H,
-in the product torus grid of 180 cells. Subtract
-the earliest index in the most occupied cell from
-each index in that cell. There are at least
-ceil((H+1)/180) distinct nonnegative differences,
-and all satisfy the strict margins simultaneously.
-Hence **every finite prefix 0<=u<=H** contains
-at least that many actual strict-Q3 square degrees for
-which the least witness is 7. No log independence
-assumption or inference from sampled density is used.
-An independent exact window scan gives 700 such degrees
-among 5001 exponents (a sample, not the exact density).
+Hence **every finite prefix 0<=u<=H** contains at least
+that many actual strict-Q3 square degrees whose least
+witness is 7. Exact scan: 1114 of the first 5001 exponents.
+The rotation is irrational (no positive power of 49 is
+a power of 2), so standard irrational-rotation
+equidistribution also gives the limiting fraction
+log_2(7/6) of strict-Q3 exponents, all with least witness 7.
+The finite lower bound does not rely on equidistribution.
 
 ## Verification
 
 `node Yamamura/Research/check_least_ramified_seven.js`:
 hosted V8 PASS. Exact modular norm representatives at
 n_0 are 1, 1, 3 at 3, 5, 7 respectively; the checker also
-cross-checks 96 p=5 and 40 p=3 leading-band representatives.
+cross-checks 96 p=5 and 40 p=3 leading-band representatives,
+and verifies the two complete harmonic trees in 30 cells.
 Four direct
 multiplication determinants check the Q3 mod-8 formula
 by folding the original coefficients (n=25,49,51,99).

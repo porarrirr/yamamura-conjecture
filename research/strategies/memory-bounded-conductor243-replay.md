@@ -31,11 +31,11 @@ primitive-root products. Each gcd with \(U\) was 1.
 | 9 | 81 | 321489 | 75159786 |
 | 8 | 27 | 964467 | 225409035 |
 | 7 | 9 | 2893401 | 676273354 |
+| 6 | 3 | 8680203 | 2028726695 |
 
-The largest remaining relative row is (j=6,t=3,n/t=8680203).
-The original large signed packing run terminated with exit 137.
-The bounded signed replay runs separately; no result for this
-row is asserted at this checkpoint.
+The bounded exact replay completed the largest row in 22m03s with gcd 1.
+
+
 
 ## Complete conductor and memory limits
 
@@ -119,8 +119,8 @@ length. The native replay used GCC 14.2.0 and GMP 6.3.0. The verification build 
 Lean/Mathlib 4.36.0, Python harness tests and ordinary
 `scripts/verify.py`; the final conjecture is open.
 
-The next unresolved tests are the final relative row and both
-actual complete 243 branch gcds. If they are all units, combine
+All shortened rows for a=5 are now covered. The next unresolved tests are
+both actual complete 243 branch gcds. If they are all units, combine
 with #553/#555 to restrict the remaining sector to p≡1 mod729.
 If not, report the resulting common factor rather than claiming
 an exclusion. All-degree selection remains separate.

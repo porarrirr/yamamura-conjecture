@@ -8,6 +8,33 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "streamed-stationary-identities-input": {
+      "title": "streamed stationary identities input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.StreamedStationaryIdentities",
+      "declaration": "Yamamura.Research.StreamedStationaryIdentities.fold_binomial",
+      "depends_on": [],
+      "linked": []
+    },
+    "singleton-critical-resultant-input": {
+      "title": "singleton critical resultant input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SingletonCriticalResultant",
+      "declaration": "Yamamura.Research.SingletonCriticalResultant.factor_resultant",
+      "depends_on": [],
+      "linked": []
+    },
+    "band-two-transfer-input": {
+      "title": "band two transfer input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.BandTwoTransfer234365481",
+      "declaration": "Yamamura.Research.BandTwoTransfer234365481.euler_power_check",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

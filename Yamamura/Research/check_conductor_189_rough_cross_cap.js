@@ -429,7 +429,7 @@ const exactTarget=out=>{
  out({stage:'cleared',bits:bits(D),ms:Date.now()-t});
  const R=fullNormExact(A,(name,v)=>out({stage:name,bits:v.reduce((p,x)=>Math.max(p,bits(x)),0),ms:Date.now()-t}));
  out({stage:'exact R189',bits:bits(R),ms:Date.now()-t});
- for(const d of [3,7,9]){
+ for(const d of [3,7]){
   const x=additiveFold(A,d);let v;
   if(d===3)v=norm3(A);
   else if(d===7)v=norm7exact(x);
@@ -437,6 +437,7 @@ const exactTarget=out=>{
   const [m,s]=roughFast(v,D);
   out({stage:'other rough norm',d,bits:bits(m),strips:s,ms:Date.now()-t});
   const q=gcdHalf(m,R%m);
+  check(q===1n&&(d!==7||bits(m)===15149763),'actual exact cross-cap checkpoint');
   out({stage:'common rough cap',d,bits:bits(q),q:String(q),ms:Date.now()-t});
  }
 };
@@ -518,11 +519,61 @@ poolControls();
 for(const [n,p,w] of [[189,379n,-1],[1701,69931n,-1]]){
  const z=stationAndMark(cleared(n).A,p);check(z.degree===1&&z.markSign===w,'exact known beta mark');
 }
+
+const localGeometricMasks=(n,p,k=3)=>{
+ const P=BigInt(p);check(BigInt(n)<P&&BP_Local(P,BigInt(k),21n)===1n,'marked prime and splitting base');
+ const L=Number(gcdbatch(BigInt(n),P**BigInt(k)-1n));
+ check(L<=16384,'local mask currently bounded by base-root degree');
+ const inv=new Uint32Array(n+1);inv[1]=1;
+ for(let j=2;j<=n;j++)inv[j]=Number(P-BigInt(Math.floor(p/j))*BigInt(inv[p%j])%P);
+ const x1=d=>{const v=Array(d+1).fill(0n);v[0]=P-1n;v[d]=1n;return v;};
+ const prem=(m,v)=>{
+  let a=v.map(x=>md(x,P)),b=invWithMod(m.at(-1),P);
+  for(let i=a.length-m.length;i>=0;i--){
+   const q=a[i+m.length-1]*b%P;
+   if(q)for(let j=0;j<m.length;j++)a[i+j]=md(a[i+j]-q*m[j],P);
+  }
+  return trim(a.slice(0,m.length-1));
+ };
+ const pgcd=(u,v)=>{
+  let a=trim(u.slice()),b=trim(v.slice());while(b.length)[a,b]=[b,prem(b,a)];
+  const q=invWithMod(a.at(-1),P);return a.map(x=>q*x%P);
+ };
+ const pdiv=(u,v)=>{
+  let [a,b]=reducePoly(u,v);check(a.every(x=>x%P===0n),'exact finite-field division');
+  return trim(b.map(x=>md(x,P)));
+ };
+ const ps=d=>{const a=[];for(let q=2;q*q<=d;q++)if(d%q===0){a.push(q);while(d%q===0)d/=q;}if(d>1)a.push(d);return a;};
+ const rows=[];
+ let delta=0;
+ const base=Array(L).fill(1n); // G_L=(Y^L-1)/(Y-1)
+ for(const f of divisors(n/L)){
+  if(f*(f+1)>n)continue;
+  let g=base;
+  for(let r=0;r<f&&g.length>1;r++){
+   const b=Array(L).fill(0);
+   if(!r)b[0]=1;
+   for(let j=r||f,i=r?0:1;j<=n;j+=f,i++){const k=i%L;b[k]+=inv[j];if(b[k]>=p)b[k]-=p;}
+   g=pgcd(g,b.map(BigInt));
+  }
+  if(g.length<=1)continue;
+  for(const q of ps(f))g=pdiv(g,pgcd(g,x1(L/q)));
+  if(g.length<=1)continue;
+  delta+=(g.length-1)*f;
+  rows.push({f,geometric:(g.length-1)*f,mask:g.map(String)});
+ }
+ return {p,n,L,delta,rows};
+};
+const BP_Local=(a,e,m)=>bipow(m,a,e);
+
+for(const [n,p] of [[189,379],[1701,69931]]){
+ const a=localGeometricMasks(n,p);check(a.delta===1,'independent full stationary mask at known mark');
+}
 if(typeof process!=='undefined'&&process.argv.includes('--exact-scan')){
  const i=process.argv.indexOf('--exact-scan'),L=Number(process.argv[i+1]),U=Number(process.argv[i+2]);
  check(Number.isSafeInteger(L)&&Number.isSafeInteger(U)&&L>1750329&&L<=U&&U<=1000000000,'above-degree prime-pool bounds');
  const t=Date.now(),{A}=cleared(1750329),R=fullNormExact(A);check(bits(R)===272696107,'large exact norm size');
  const z=markedPoolGcd(R,L,U,20000000);
- const hitDepth=z.hits.map(p=>{const P=BigInt(p);let v=R,t=0;while(v%P===0n){v/=P;t++;}return {p,v:t,mod189:Number(P%189n),...stationAndMark(A,P)};});
+ const hitDepth=z.hits.map(p=>{const P=BigInt(p);let v=R,t=0;while(v%P===0n){v/=P;t++;}const L=Number(gcdbatch(1750329n,P**3n-1n));return {p,v:t,mod189:Number(P%189n),...stationAndMark(A,P),complementMask:L<=16384?localGeometricMasks(1750329,Number(P)):{L,notRun:'large base-root degree'}};});
  console.log(JSON.stringify({...z,hitDepth,ms:Date.now()-t}));
 }

@@ -241,3 +241,27 @@ const septadicCheck=()=>{
  console.log(JSON.stringify({septadicSmall:small,septadicTowerCells:all}));
 };
 septadicCheck();
+
+
+const exactGcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a;};
+const gcdProduct=xs=>{let a=xs;while(a.length>1){const b=[];for(let i=0;i<a.length;i+=2)b.push(a[i]*(a[i+1]??1n));a=b;}return a[0]??1n;};
+const smallSquareSearch=(maxRoot,B)=>{
+ const yes=new Uint8Array(B+1);yes.fill(1,2);
+ for(let p=2;p*p<=B;p++)if(yes[p])for(let k=p*p;k<=B;k+=p)yes[k]=0;
+ const ps=[];for(let p=3;p<=B;p+=2)if(yes[p])ps.push(BigInt(p));
+ const M=gcdProduct(ps);
+ const merge=([a,b],[x,y])=>{const g=exactGcd(b,y),u=y/g,v=b/g,A=a*u+x*v,t=exactGcd(A,g);return [A/t,b*u/t];};
+ const segment=(lo,hi)=>{if(hi-lo===1)return [1n,BigInt(lo)];const md=(lo+hi)>>1;return merge(segment(lo,md),segment(md,hi));};
+ let h=[0n,1n],last=0;const hits=[],ones=[];let cells=0;
+ for(let s=1;s<=maxRoot;s+=2){const n=s*s;h=merge(h,segment(last+1,n+1));last=n;
+  const g=exactGcd(h[0],M),r=exactGcd(h[0]/g,g);
+  if(r!==1n)hits.push([n,ps.filter(p=>r%p===0n).map(String)]);
+  cells++;
+ }
+ return {B,maxRoot,cells,primes:ps.length,hits};
+};
+if(typeof process!=='undefined'&&process.argv.includes('--small-window')){
+ const q=smallSquareSearch(201,100000);
+ check(q.primes===9591&&q.cells===101&&!q.hits.length,'exact rational small-square window');
+ console.log(JSON.stringify(q));
+}

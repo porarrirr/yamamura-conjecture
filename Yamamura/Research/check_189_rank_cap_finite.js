@@ -85,3 +85,44 @@ const marked379=()=>{
  console.log({p:379,r:String(r),v:String(v),abc:[a,b,c].map(String),marks:zeros.map(z=>z.map(String))});
 };
 finite();marked379();
+
+const jet379=()=>{
+ const p=379n,M=p*p,gen=bipow(p,2n,2n);
+ const J=[1,2,4,8,16,31,32,47,55,59,61,62];
+ const inv=(x,m)=>{let a=md(x,m),b=m,u=1n,v=0n;while(b){const q=a/b;[a,b]=[b,a%b];[u,v]=[v,u-q*v];}check(a===1n,"unit");return md(u,m);};
+ const roots=[...Array(188)].map((_,k)=>k+1).filter(j=>j%3&&j%7)
+  .map(j=>{const x=bipow(M,bipow(p,gen,BigInt(j)),p);
+   const eta=J.reduce((s,k)=>md(s+bipow(M,x,BigInt(3*k)),M),0n);return {x,eta};});
+ for(const b0 of [121n,2n]){
+  const n=3n**40n*7n**(2n*b0);let pe=1n;while(pe*p<=n)pe*=p;
+  const top=n/pe,second=n/(pe/p);check(top===68n,"active band");
+  const A=Array(189).fill(0n);
+  for(let j=1n;j<=top;j++)A[Number(j%189n)]=md(A[Number(j%189n)]+inv(j,M),M);
+  for(let j=1n;j<=second;j++)if(j%p)A[Number(j%189n)]=md(A[Number(j%189n)]+p*inv(j,p),M);
+  const norm=new Map();
+  for(const {x,eta} of roots){
+   let v=0n;for(let i=188;i>=0;i--)v=md(v*x+A[i],M);
+   norm.set(eta,md((norm.get(eta)??1n)*v,M));
+  }
+  check(norm.size===3,"three actual label lifts");
+  // Independent Lagrange interpolation of relative products.
+  const R=[...norm],v=[0n,0n,0n];
+  for(let i=0;i<3;i++){
+   const [x,u]=R[i],y=R[(i+1)%3][0],z=R[(i+2)%3][0],d=u*inv((x-y)*(x-z),M)%M;
+   for(const [j,t] of [y*z,-y-z,1n].entries())v[j]=md(v[j]+t*d,M);
+  }
+  const [a,b,c]=v,r=md(b*inv(c,M),M),q=md(a*inv(c,M)-r*r+21n,M),delta=md(r**3n-21n*r-28n,M);
+  const keep=R.filter(([,v])=>v%p!==0n),drop=R.filter(([,v])=>v%p===0n);
+  check(keep.length===1&&drop.length===2&&md(keep[0][0]-r,p)===0n&&q%p===0n&&delta%p===0n,"rank-one lifts");
+  const Q=q/p,T=delta/p;
+  for(const [x,y] of drop)
+    check(y!==0n&&y/p===md(c*(Q-T*inv(x-r,p)),p),"individual exact first digit");
+  const D=md(3n*r*r-21n,p),W=md(Q*Q*D+3n*r*Q*T+T*T,p)*inv(D,p)%p;
+  const Wdirect=md((drop[0][1]/p)*(drop[1][1]/p)*inv(c*c,p),p);
+  check(W!==0n&&W===Wdirect,"relative pair unit via quadratic jets");
+  console.log({b:String(b0),a:40,prime:379,missing:String(r%p),
+    q1:String(Q),delta1:String(T),unitOverCSquare:String(W),sign:bipow(p,W,189n)===1n?1:-1});
+ }
+};
+
+jet379();

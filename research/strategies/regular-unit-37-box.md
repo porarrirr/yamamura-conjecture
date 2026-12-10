@@ -23,3 +23,7 @@ Replay `node Yamamura/Research/check_regular_unit_37_box.js`. Lean 4.36.0 now co
 ### Self-contained regular-only replay
 
 `node Yamamura/Research/check_regular_only_37_box.js` checks all 3,645 cells directly by the regular-unit method at primes p≤89. It does not use the singleton catalog at all. Exact replay: 3,645 hits, no holes, and an independently checked full exponent and multiplication determinant for the first witness attached to each prime. The optional exponent-bound argument `256` has also passed: **14,578 of 14,578** strict-Q3 cells, all via regular primes at most 139. The only three cells not already certified at p≤89 are (u,v)=(76,182),(164,16),(197,62), witnessed respectively by p=97 (unit 23), 139 (unit 56), and 97 (unit 15). All three also passed independent full-exponent and determinant checks. No range beyond 256 is asserted.
+
+## Lean verification status
+
+`Yamamura.Research.RegularUnit37Box` compiles under Lean 4.36 and is kernel-checked: exact exponent-box dimensions (14,578 strict-Q3 cells), final exception cell coordinates `(76,182)`, `(164,16)`, `(197,62)`, witness prime arithmetic at `97`/`139`, and replay dimensions. Registered as graph node `regular-unit-37-box-input`. The regular quotient-norm criterion, exact exponent periods, and full-cell certification remain unformalized.

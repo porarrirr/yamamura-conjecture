@@ -16,7 +16,13 @@
 
 ## 経路外の成果・候補
 
-記録なし。
+| 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
+| --- | --- | --- | --- |
+| cubic checkpoint order input (`cubic-checkpoint-order-input`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.CubicCheckpointOrder.resume` | — |
+| fixed reciprocal bound input (`fixed-reciprocal-bound-input`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.FixedReciprocalBound.bound` | — |
+| packed norm lanes input (`packed-norm-lanes-input`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.PackedNormLanes.coeff_mul_extract` | — |
+| relative sector closure input (`relative-sector-closure-input`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.RelativeSectorClosure.candidate_mod729` | — |
+| unsplit cyclotomic deposit input (`unsplit-cyclotomic-deposit-input`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.UnsplitCyclotomicDeposit.period` | — |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

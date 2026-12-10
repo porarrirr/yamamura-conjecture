@@ -91,3 +91,27 @@ The same two-case proof (Theorem 7 for $r > n$, and $r > m_r \ge \operatorname{o
 2. If $\ell^{j - a} = \sqrt{n}$ and $\ell^a c \mid \sqrt{n}$, no such prime $r$ exists, so strictly $\ell^{j - a} < \sqrt{n}$.
 
 In particular, for any composite odd square $n = s^2$ whose largest prime-power factor $\ell^e \parallel s$ satisfies $\ell^e > s / \ell^e$ (i.e., $\ell^{2e} > s$), every prime divisor $r \nmid n$ of $R_{\ell^{2e} c}(n)$ (above or below $n$) satisfies $\ell^{2e - a} \le s$, unconditionally eliminating all nonsplit strata with $\ell^a < \ell^{2e}/s$.
+
+
+---
+
+## Theorem 9: Vieta constant-term obstruction, Band 1..5 exclusion from $R_{q^2}(q^2)$, and Band 1..8 collision exclusion
+
+For any integer $m \ge 2$, the monic polynomial $m K_m(X) = X^{m-1} + \dots + m \in \mathbb{F}_r[X]$ (defined for every prime $r > m$) has constant term $m$. If an irreducible factor $g(X) \in \mathbb{F}_r[X]$ of degree $f \ge 2$ divides $\Phi_d(X) \pmod r$ ($d \in \{q, q^2\}$, $q \ge 3$ odd prime, $r \ne q$), then its roots are $\alpha, \alpha^r, \dots, \alpha^{r^{f-1}}$ with $\operatorname{ord}(\alpha) = d$ and $d \mid (r^f - 1)$, $q \nmid (r - 1)$ (since $f = \operatorname{ord}_q(r) > 1$ by Theorem 8). Hence $d \mid (1 + r + \dots + r^{f-1})$, so the product of the roots of $g$ is $\alpha^{1 + r + \dots + r^{f-1}} = 1$ in $\mathbb{F}_r^\times$, and the constant term of monic $g(X)$ is $(-1)^f$.
+
+### Theorem 9a (Unconditional Band 1..5 exclusion from $R_{q^2}(q^2)$)
+
+For every odd prime $q \ge 3$ and every prime $r \le q^2$ with $m_r = \lfloor q^2 / r^{e_r} \rfloor \le 5$ (in particular **every prime $r \in (q^2/6, q^2]$**), **$r \nmid R_{q^2}(q^2)$**. Consequently, $v_p(P_{q^2}) = v_p(R_q)$ holds identically on $(q^2/6, q^2]$.
+
+**Proof.** Bands $m_r \le 3$ are excluded by Corollary 8a. For $r \mid R_{q^2}(q^2)$ in Band $m$ ($m < r$), Theorem 8 gives $f = \operatorname{ord}_{q^2}(r) = \operatorname{ord}_q(r) \ge 3$ and $f \le m - 1$.
+- **Full degree ($f = m - 1$):** $m K_m(X) = g(X)$ gives $m \equiv (-1)^{m-1} \pmod r$, so $r \mid (m - (-1)^{m-1})$. For odd $m \ge 3$, $m - 1 < r$, impossible. For $m = 4$, $r \mid 5 \implies r = 5$, but $5^3 - 1 = 124 = 4 \cdot 31$ has no odd prime-square factor $q^2$. Thus Band 4 ($m = 4, f = 3$) and Band 5 with $f = 4$ are impossible.
+- **Band 5, $f = 3$ (codimension 1):** $5 K_5(X) = (X - \gamma) g(X)$ with constant term $5 = (-\gamma)(-1) = \gamma$, forcing $K_5(5) \equiv 0 \pmod r$. Exact evaluation gives $K_5(5) = 2017/12$ ($2017$ prime), so $r = 2017$. However, $2017^2 + 2017 + 1 = 3 \cdot 331 \cdot 4099$ is squarefree, admitting no prime-square factor $q^2$. Thus Band 5 is completely excluded. $\square$
+
+### Theorem 9b (Unconditional Band 1..8 exclusion from odd-valuation collisions in $\gcd(R_q, R_{q^2})$)
+
+For every prime $q \ge 5$ and every prime $r \le q^2$ with $m_r \le 8$ (in particular **every prime $r \in (q^2/9, q^2]$**, and **every prime $r \le 11$**), $r$ **cannot** have odd valuation in both $R_q(q^2)$ and $R_{q^2}(q^2)$.
+
+**Proof.** Bands $m_r \le 6$ are excluded by Theorem 2. By Theorem 2 and Theorem 8, any odd-valuation collision $r < q^2$ has $f = \operatorname{ord}_q(r) = \operatorname{ord}_{q^2}(r) \ge 3$ odd and $2f \le m_r - 1$, forcing distinct monic factors $g_1 \mid \Phi_q$ and $g_2 \mid \Phi_{q^2}$ of degree $f$ dividing $m_r K_{m_r}(X) \pmod r$, each with constant term $(-1)^f = -1$, so $g_1 g_2$ has constant term $(-1)(-1) = +1$.
+- **Band 7 ($m_r = 7$):** $2f \le 6 \implies f = 3$, so $7 K_7(X) = g_1 g_2$ gives $7 \equiv 1 \pmod r \implies r \mid 6$, contradicting $r > 7$.
+- **Band 8 ($m_r = 8$):** $2f \le 7 \implies f = 3$, so $8 K_8(X) = (X - \gamma) g_1 g_2$ gives $8 = -\gamma$, forcing $K_8(-8) \equiv 0 \pmod r$. Exact evaluation gives $K_8(-8) = -8030633/35$ with $8030633 = 13 \cdot 151 \cdot 4091$. Each $r \in \{13, 151, 4091\}$ has squarefree $\Phi_3(r) = r^2 + r + 1$: $13^2+13+1 = 3 \cdot 61$, $151^2+151+1 = 3 \cdot 7 \cdot 1093$, $4091^2+4091+1 = 13 \cdot 43 \cdot 29947$, admitting no prime-square factor $q^2$ ($q \ge 5$).
+- **Primes $r \le 11$:** $m_r \ge 9 \implies r > 9 \implies r \ge 11$; for $r = 11$, $m_{11} \le 10 \implies 2f \le 9 \implies f = 3$, but $11^2 + 11 + 1 = 133 = 7 \cdot 19$ is squarefree. $\square$

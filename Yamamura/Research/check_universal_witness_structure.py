@@ -379,3 +379,27 @@ def test_global_splitting_and_band13_exclusion():
 
 if __name__ == "__main__":
     test_global_splitting_and_band13_exclusion()
+
+
+def test_vieta_band_exclusions():
+    """Verify Theorem 9a & 9b exact arithmetic:
+    K_5(5) = 2017/12, K_8(-8) = -8030633/35, and squarefreeness of Phi_3(r)
+    for r in {5, 11, 13, 151, 2017, 4091}."""
+    from fractions import Fraction
+
+    k5 = sum(Fraction(5 ** (t - 1), t) for t in range(1, 6))
+    assert k5 == Fraction(2017, 12)
+    assert sp.isprime(2017)
+
+    k8 = sum(Fraction((-8) ** (t - 1), t) for t in range(1, 9))
+    assert k8 == Fraction(-8030633, 35)
+    assert sp.factorint(8030633) == {13: 1, 151: 1, 4091: 1}
+
+    for r in [5, 11, 13, 151, 2017, 4091]:
+        fac = sp.factorint(r * r + r + 1)
+        assert all(e == 1 for q, e in fac.items() if q >= 5), f"Square factor found at r={r}: {fac}"
+    print("[Theorem 9] Exact Vieta evaluations K_5(5)=2017/12, K_8(-8)=-8030633/35 and Phi_3(r) squarefreeness verified.")
+
+
+if __name__ == "__main__":
+    test_vieta_band_exclusions()

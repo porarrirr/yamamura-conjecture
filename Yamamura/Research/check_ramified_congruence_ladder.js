@@ -110,3 +110,42 @@ const lcm=(a,b)=>a/Ig(a,b)*b;
 let L=73n;for(let i=1n;i<=18n;i++)L=lcm(L,73n**i-1n);
 ck(L%37n===0n&&(L/37n)%37n!==0n,"37-saturation by exponent 2");
 console.log("PASS:",co,"integer norm controls;",sh,"next digit nontrivial; exponent period bits",L.toString(2).length);
+
+const powerMod=(a,k,m)=>{let r=1n;for(;k;k>>=1n){if(k&1n)r=r*a%m;a=a*a%m}return r};
+const E=73n**12n-1n,M=E/37n,T=295630500n;
+ck(E===22902048046490258711520n&&E%37n===0n&&M%37n!==0n,"explicit exponent period factors");
+ck(xpow(E,mul([72,1],H(18,73),73),73).join()==="1","exact exponent period identity");
+ck(powerMod(1369n,T,M)===1n,"CRT return exponent");
+for(const p of [2n,3n,5n,11n,19n,23n,41n])if(T%p===0n)
+ ck(powerMod(1369n,T/p,M)!==1n,"explicit multiplier has exact order");
+// Integer interval logarithms from ln((1+t)/(1-t)); no floating-point comparison.
+const S=10n**75n;
+const atanhLog=(a,b)=>{
+ const x=a-b,y=a+b,x2=x*x,y2=y*y;
+ let u=x,v=y,z=0n;
+ for(let k=0;k<80;k++){z+=2n*S*u/(BigInt(2*k+1)*v);u*=x2;v*=y2;}
+ const num=2n*S*u*y2,den=161n*v*(y2-x2);
+ return [z,z+80n+(num+den-1n)/den];
+};
+const binary=atanhLog(2n,1n);
+const lr=(a,b)=>{
+ let k=0n;while(a>=2n*b){b*=2n;k++}
+ const w=atanhLog(a,b);return w.map((x,i)=>x+k*binary[i]);
+};
+const p37=lr(37n,1n),p73=lr(73n,1n),bLo=lr(3n,2n),bHi=lr(7n,4n),
+ rLo=lr(18n,1n),rHi=lr(19n,1n);
+const classify=(X,P,L,H)=>{
+ const a=X[0]/P[1],b=X[1]/P[0];ck(a===b,"certain leading exponent");
+ const lo=X[0]-a*P[1],hi=X[1]-a*P[0];
+ if(lo>L[1]&&hi<H[0])return [true,a];
+ ck(hi<L[0]||lo>H[1],"certain excluded band");
+ return [false,a];
+};
+let found=[];
+for(let j=1n;j<=53n;j++){
+ const a=1n+T*j,X=p37.map((x,i)=>2n*(a*x+p73[i]));
+ const [q,k]=classify(X,binary,bLo,bHi),[b,e]=classify(X,p73,rLo,rHi);
+ if(q&&b)found.push([j,a,k,e].join(","));
+}
+ck(found.join(";")==="53,15668416501,163247770162,26373569817","first explicit nonseed with both bands");
+console.log("Second tower example: j=53; prime exponent 31336833002; binary and 73 exponents verified by integer intervals.");

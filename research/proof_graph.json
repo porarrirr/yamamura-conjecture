@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "cubic-unit-twist-input": {
+      "title": "cubic unit twist input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CubicUnitTwist",
+      "declaration": "Yamamura.Research.CubicUnitTwist.twist_marks_iff",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

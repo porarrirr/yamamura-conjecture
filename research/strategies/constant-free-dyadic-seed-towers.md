@@ -86,6 +86,14 @@ asymptotic density satisfy (T_m/q)=−1. The same half-density conclusion
 applies to **any** seed for which an independent certificate proves
 T_m nonsquare, including the nine Q3 seeds below.
 
+A concrete qualifying progression does not require factoring T_m.
+Impose q≡1 mod 4 and q≡2 mod T_m in Q1/Q4; impose q≡1 mod 4 and
+q≡−1 mod T_m in Q2. These specify coprime residue classes modulo
+4T_m. By reciprocity, (T_m/q)=(q/T_m). The supplemental Jacobi
+symbols (2/T_m) and (−1/T_m) are negative in the stated cases,
+using the residue table. The half-density claim counts all
+negative classes, not just this explicit one.
+
 For each fixed t, the q-interval for degree N to be in Q3 of a given
 dyadic scale has fixed endpoint ratio (7/6)^(1/(2t))>1. PNT in fixed
 progressions therefore gives qualifying primes in every sufficiently

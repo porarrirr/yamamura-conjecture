@@ -128,6 +128,13 @@ They also reproduce the modern counts |J_127|=3515 and
 and its transfer to pure-wild squareclasses, not priority on
 enumerating the full J_p. The larger p=397 and p=1277 trees are not used.
 Larger prime sets are not covered by inference from these data.
+As an independent bounded control, `--small-window` sums the
+exact reduced H_N at the 101 odd squares N<=40401. For the
+squarefree product M of the 9591 odd primes <=100000 it tests
+G=gcd(numerator(H_N),M) and gcd(numerator(H_N)/G,G). The second
+gcd is 1 in every case. This checks a larger prime cutoff only
+for these 101 indices; it is not a tree extinction proof for
+the additional primes.
 
 ## In contrast: the septadic band-2 and band-4 witness is tame
 

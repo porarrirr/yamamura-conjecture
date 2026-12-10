@@ -119,6 +119,8 @@ def main():
     b, M = exact_primitive_prime_power_norm(7, 49)
     assert L == M and a > 0 and b > 0
     assert integer_gcd(a, b) == integer_gcd(a, L) == integer_gcd(b, L) == 1
+    assert integer_gcd(pow(2, lcm(*range(1, 31)), a)-1, a) == 1
+    assert integer_gcd(pow(2, lcm(*range(1, 32)), a)-1, a) == 761671
     c, r = divmod(b, 491)
     assert r == 0 and c % 491 and c % 3 == 2 and c % 2 == 1
     data = hex(c)[2:].encode()

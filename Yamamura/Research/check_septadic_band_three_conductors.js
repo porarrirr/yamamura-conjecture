@@ -137,3 +137,23 @@ for(const [n,s,d] of [[205205625n,14325n,1125],[3416120475625n,1848275n,17875]])
 console.log(JSON.stringify({oddBand5Residues:1200,band5Slices:Object.keys(data).length,highFiveAssertions:checked,sharp}));
 
 }
+
+
+{
+ const m7=x=>(x%7+7)%7;
+ const atOne=d=>{const ps=factors(d);return ps.length===1?ps[0]:1;};
+ const pure7=d=>factors(d).length===1&&factors(d)[0]===7;
+ const sixth=d=>pure7(d)?0:+[3,5,6].includes(atOne(d)%7);
+ let direct=0;
+ for(let d=3;d<=301;d+=2)if(!pure7(d)){
+  let a=0,b=0,c=0;const q=F[d];
+  for(let j=q.length-1;j>=0;j--){a=m7(a+q[j]);b=m7(3*b+q[j]);c=m7(5*c+q[j]);}
+  const v=m7(a*b*b*c*c);check(v!==0&&+[3,5,6].includes(v)===sixth(d),'exact band-6 resultant bit');direct++;
+ }
+ const n=108241,S=329;let q=1;while(7*q<=n)q*=7;
+ const k=65536;
+ check(S*S===n&&n%49===0&&Math.floor(n/q)===6&&6*k<4*n&&4*n<7*k,'ramified band-6 Q3 control');
+ const bits=divs(n).filter(d=>d>1&&sixth(d)).sort((a,b)=>a-b);
+ check(bits.join(',')==='47,2209','two actual nonsquare factors cancel');
+ console.log(JSON.stringify({band6Direct:direct,actualDegree:n,nontrivialFactors:bits}));
+}

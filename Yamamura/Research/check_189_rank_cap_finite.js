@@ -1,0 +1,85 @@
+'use strict';
+// Independent finite rank, sign, and actual H_68 controls.
+const check=(x,s)=>{if(!x)throw Error(s);};
+const abs=x=>x<0n?-x:x;
+const md=(x,m)=>(x%m+m)%m;
+const gcd0=(a,b)=>{while(b)[a,b]=[b,a%b];return a;};
+const primes=n=>{const S=new Uint8Array(n+1);S.fill(1,2);for(let p=2;p*p<=n;p++)if(S[p])for(let j=p*p;j<=n;j+=p)S[j]=0;return Array.from(S,(s,i)=>s?i:0).filter(Boolean);};
+const bipow=(m,x,e)=>{let r=1n;while(e){if(e&1n)r=r*x%m;x=x*x%m;e>>=1n;}return r;};
+const bareiss=A=>{
+ const a=A.map(v=>v.slice());let z=1n,sign=1n,d=a.length;
+ for(let i=0;i<d-1;i++){
+  let k=i;while(k<d&&!a[k][i])k++;if(k===d)return 0n;
+  if(k!==i){[a[i],a[k]]=[a[k],a[i]];sign=-sign;}
+  const c=a[i][i];
+  for(let k=i+1;k<d;k++)for(let j=i+1;j<d;j++){
+   const b=c*a[k][j]-a[k][i]*a[i][j];
+   check(b%z===0n,'Bareiss exact pivot');a[k][j]=b/z;
+  }
+  for(let k=i+1;k<d;k++)a[k][i]=0n;
+  z=c;
+ }
+ return sign*a[d-1][d-1];
+};
+const gcdHalf=(x,y)=>gcd0(abs(x),abs(y));
+const roughFast=(x,D)=>{let g=1n;while(x>1n&&(g=gcdHalf(x,D))>1n)x/=g;return [x];};
+const rankForms=([a,b,c])=>[(a+21n*c)**2n-b*(21n*b+28n*c),28n*c*c-a*b,b*b-c*(a+21n*c)];
+const newCap=abc=>{
+ const g=abc.map(abs).reduce(gcdHalf);
+ if(!g)return {cap:0n,g};
+ const [a,b,c]=abc.map(x=>x/g),[,B,C]=rankForms([a,b,c]),h=gcdHalf(abs(B),abs(C));
+ // h=0 iff the primitive element is a rational unit direction: b=c=0.
+ if(!h){check(b===0n&&c===0n,"rank forms zero");return {cap:g,g};}
+ const [unramifiedCandidate]=roughFast(h,gcdHalf(abs(b),abs(c)));
+ return {cap:g*unramifiedCandidate,g};
+};
+const comps=([a,b,c])=>{
+ const mat=[[a,28n*c,28n*b],[b,a+21n*c,21n*b+28n*c],[c,b,a+21n*c]];
+ const Q=rankForms([a,b,c]),P=bareiss(mat),e2=Q[0]+2n*a*(a+21n*c)-56n*b*c;
+ return {P,e2};
+};
+
+const finite=()=>{
+ const primeList=primes(600).filter(p=>p>3&&p!==7);
+ let cases=0,marked=0;
+ for(const p0 of primeList){
+  const p=BigInt(p0),roots=Array.from({length:p0},(_,i)=>BigInt(i)).filter(x=>md(x**3n-21n*x-28n,p)===0n);
+  check(roots.length===0||roots.length===3,"cyclic cubic");
+  const leg=x=>{const y=bipow(p,md(x,p),(p-1n)/2n);return y===p-1n?-1n:y;};
+  for(const z of [...Array.from({length:80},(_,i)=>[i*i+11,13*i+5,i*i*i-12].map(BigInt)),[0n,0n,0n],[1n,0n,0n],[0n,1n,0n], ...roots.flatMap(r=>[0n,1n,2n].map(k=>[r*r-21n+k*p,r,p+1n]))]){
+   const [a,b,c]=z,{P,e2}=comps(z),rank=rankForms(z).every(x=>x%p===0n);
+   const zero=roots.filter(r=>md(a+b*r+c*r*r,p)===0n),all=z.every(x=>x%p===0n);
+   check(rank===(roots.length?zero.length>=2:all),"rank vs three labels");
+   check(rank===(P%p===0n&&e2%p===0n),"rank vs norm/e2");
+   const h=newCap(z).cap;
+   check(rank===(h%p===0n),"two quadratics + content");
+   if(roots.length===3&&zero.length===2){
+    const r=roots.find(r=>!zero.includes(r)),beta=x=>md((1n+x)*bipow(p,md((16n+x-x*x)*(p+1n)/2n,p),p-2n),p);
+    check(c%p!==0n&&md(c*r-b,p)===0n,"remaining root");
+    check(leg(beta(zero[0]))*leg(beta(zero[1]))===leg(-2n*c*(b+3n*c)),"marked pair");
+    check(leg(beta(r))===leg(-2n*(r+3n)),"simplified beta");
+    marked++;
+   }
+   cases++;
+  }
+ }
+ console.log({cases,marked});
+};
+const marked379=()=>{
+ const p=379n,primitive=2n;check(bipow(p,primitive,189n)===378n,"primitive base sign");
+ const z=bipow(p,primitive,2n);for(const ell of [3n,7n])check(bipow(p,z,189n/ell)!==1n,"order 189");
+ const J=[1,2,4,8,16,31,32,47,55,59,61,62];
+ const values=new Map(),zeros=[];
+ for(let j=1;j<189;j++)if(gcd0(BigInt(j),189n)===1n){
+   const x=bipow(p,z,BigInt(j)),eta=J.reduce((s,k)=>md(s+bipow(p,x,BigInt(3*k)),p),0n);
+   let v=0n;for(let k=1n;k<=68n;k++)v=md(v+bipow(p,x,k)*bipow(p,k,p-2n),p);
+   values.set(eta,(values.get(eta)??1n)*v%p);if(!v)zeros.push([x,eta]);
+ }
+ check(values.size===3&&zeros.length===2&&zeros.some(z=>z[0]===369n&&z[1]===281n)&&zeros.some(z=>z[0]===301n&&z[1]===83n),"actual harmonic marked roots");
+ const [r,v]=[...values].find(x=>x[1]);const c=md(v*bipow(p,md(3n*r*r-21n,p),p-2n),p);
+ const b=md(c*r,p),a=md(c*(r*r-21n),p);
+ check([...values].every(([x,v])=>md(a+b*x+c*x*x,p)===v),"rank-one interpolation");
+ check(rankForms([a,b,c]).every(q=>q%p===0n)&&bipow(p,md(-2n*c*(b+3n*c),p),189n)===378n,"actual rank-one mark");
+ console.log({p:379,r:String(r),v:String(v),abc:[a,b,c].map(String),marks:zeros.map(z=>z.map(String))});
+};
+finite();marked379();

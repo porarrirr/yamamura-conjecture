@@ -98,7 +98,7 @@ the entire Z_p disks are:
 The script uses bounded lifting precision for these specific
 finite rows; the stopping proof is the distinctness argument
 above, not extrapolation from these rows. Lean, Mathlib
-cache, project tests and verifier NOT RUN. Next mathematical
+Lean 4.36.0 compiles `Yamamura.Research.MorseConstantShiftTree` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.MorseConstantShiftTree` and `Yamamura.Target`; import/axiom audit clean).
 gap: evaluate the unshifted leaf of a degree-selecting prime
 using constraints beyond variation across the disk.
 

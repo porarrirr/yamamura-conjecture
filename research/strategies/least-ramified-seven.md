@@ -4,10 +4,7 @@ Refs #1 ([scope 7572756632](https://github.com/porarrirr/yamamura-conjecture/iss
 
 ## Uniform band statement
 
-Let n>4 be an odd square in strict Q3 with k>=3, 3|n and 5 not dividing n. Suppose the leading p-adic bands m_p=floor(n/p^{floor(log_p n)}) are
-```
- (m_3,m_5,m_7) = (1,4,2).
-```
+Let n>4 be an odd square in strict Q3 with k>=3, 3|n and 5 not dividing n. Only the two bands m_3=1 and m_7=2 are needed. **No 5-band condition is necessary.**
 Then p=7 is the least prime at which the actual discriminant is a nonsquare.
 
 For an odd p put e=floor(log_p n), G=(X^n-1)/(X-1), and
@@ -21,16 +18,27 @@ determinant/resultant identity remains valid if p|n:
 separability is not used. The discriminant prefactor
 (-1)^(n(n-1)/2) n and scaling by p^{e(n-1)} are squares.
 
-At p=3, m=1 gives K_m=1 and representative 1. At p=5
-the polynomial K_4=(X-1)(X²-X+1) over F_5. The linear
+At p=3, m=1 gives K_m=1 and representative 1.
+Also, at m=2 its root is 1 and the representative is
+n mod 3; hence if 3 does not divide an odd square n,
+neither possible 3-band can witness.
+
+At p=5 all four leading bands are neutral on odd squares
+prime to 5. Band 1 is immediate. Band 2 has root -2 of
+order 4; band 3 has roots -1 and 2 of orders 2 and 4.
+As n=1 mod 4, each G-value at those roots is 1. In
+band 4, K_4=(X-1)(X²-X+1) over F_5. The linear
 factor contributes G(1)=n, a nonzero square. The roots
-alpha of the quadratic have exact order 6 and n=3 mod 6,
-so G(alpha)=-2/(alpha-1). Since the quadratic evaluated
-at 1 is 1, the product of these two values is 4 mod 5.
-Thus the full representative 4n is a nonzero square.
-At p=7, K_2=X+2, and -2 has order 6. Its value in
-G is 2/3=3 mod 7, a nonresidue. This remains valid when
-7 is ramified in the degree. For all three primes these
+alpha of the quadratic have exact order 6. If n=1 mod
+6 the G-values are 1; if n=3 mod 6 they are
+-2/(alpha-1). Since the quadratic evaluated at 1 is 1,
+their product in the second case is 4 mod 5. These are
+the only odd-square residues mod 6; the full representative
+is always a nonzero square.
+
+At p=7, K_2=X+2, and -2 has order 6. As 3|n and n is odd,
+its value in G is 2/3=3 mod 7, a nonresidue. This remains
+valid when 7 is ramified in the degree. All displayed
 nonzero leading residues render higher digits irrelevant.
 
 ## Dyadic check at the full norm, including 3|n
@@ -59,32 +67,34 @@ individual conductor norms are dyadic squares when 3|n.
 Use n_u=3^6*7^(4+2u), u>=0. Its entire 7-scale moves by
 49^u, so m_7=2 for every u. At u=0 the exact windows
 are (1572864,1835008) for strict Q3, (1594323,3188646)
-for the 3-band, and (1562500,1953125) for the 5-band.
+for the 3-band.
 The multiplicative margins of n_0 inside these
 windows are strictly greater than 1+(p-1)/B_p
-on both sides for (B_2,B_3,B_5)=(21,21,35).
+on both sides for (B_2,B_3)=(21,21).
 Since p^(1/B_p)<=1+(p-1)/B_p by concavity, the windows
 persist whenever u log_p 49 is within 1/B_p of an
 integer in all three coordinates.
 
 Place the H+1 multiples u(log_p 49)_p, 0<=u<=H,
-in the product torus grid of 15435 cells. Subtract
+in the product torus grid of 441 cells. Subtract
 the earliest index in the most occupied cell from
 each index in that cell. There are at least
-ceil((H+1)/15435) distinct nonnegative differences,
+ceil((H+1)/441) distinct nonnegative differences,
 and all satisfy the strict margins simultaneously.
 Hence **every finite prefix 0<=u<=H** contains
 at least that many actual strict-Q3 square degrees for
 which the least witness is 7. No log independence
 assumption or inference from sampled density is used.
-An independent exact window scan gives 99 such degrees
+An independent exact window scan gives 700 such degrees
 among 5001 exponents (a sample, not the exact density).
 
 ## Verification
 
 `node Yamamura/Research/check_least_ramified_seven.js`:
 hosted V8 PASS. Exact modular norm representatives at
-n_0 are 1, 1, 3 at 3, 5, 7 respectively; four direct
+n_0 are 1, 1, 3 at 3, 5, 7 respectively; the checker also
+cross-checks 96 p=5 and 40 p=3 leading-band representatives.
+Four direct
 multiplication determinants check the Q3 mod-8 formula
 by folding the original coefficients (n=25,49,51,99).
 All grid margins and the 5001 samples are exact.

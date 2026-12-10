@@ -13,6 +13,10 @@ v_p(disc(F_n)) ≡ v_p(B)   (mod 2)   for every (p/q)=−1.
 ```
 Consequently **(B₀/q) is the parity product of all actual inert-class odd-valuation witnesses**. A negative value proves at least one such prime distinct from q; a positive value and an odd number of already identified witnesses proves another one exists. Neither inference requires factoring B or assumes a tame/full local unit relation at q. This is distinct from assuming the full rational discriminant is known in Q_q.
 
+## All mixed ramified angular units are square
+
+The same residue argument also applies to **each individual** positive norm R_d with q∣d: every p≠q with (p/q)=−1 occurs to even valuation. Therefore its q-unit part has Legendre symbol +1. In local squareclass language R_d is either a square or q times a square in Q_q, according only to v_q(R_d), irrespective of mixed wild angular corrections. Equivalently use the quadratic subfield Q(sqrt(q*)) of Q(ζ_d), q*=(-1)^((q−1)/2)q: a ramified local norm of a unit has square residue, and the norm of sqrt(q*) is −q*, with (−q*)/q itself square mod q. Thus the normalized full q-unit symbol equals the q-free sector's symbol. The gain is eliminating mixed angular calculations and using the projected pure sector to sieve other-prime supports, not asserting an independent sign. `node Yamamura/Research/check_mixed_ramified_norm_small.js` checks 14 actual mixed units with integer Bareiss determinants, including a mixed norm with v₁₁=10.
+
 ## A family of residue-constrained witnesses
 
 For n=3^(2a)·7^(2b), a,b≥1, take q=7,N=3^(2a). Put 7^e≤n<7^(e+1), m=floor(n/7^e). At 7 the normalized polynomial is (X sum_(j=1)^m X^(j−1)/j)^(7^e). If m=2 or 4, the q-free sector is a unit at 7 and its quadratic symbol is negative. At m=2 the regular quotient is G_N(−2)=3 mod 7 (−2 has order six); at m=4 the monic leading factor is (X−3)(X+1)^2, giving G_N(3)=6 times a unit square. Thus **every such n has a witness away from 7 in the residue classes 10,13,19 mod 21**. Indeed p=3 has a square discriminant by #58, and p≡2 mod3 would also give even valuation in the retained 3-sector. The 7-leading digit is fixed as b grows with a fixed; in particular the #510 m=2 tower has an inert-class witness in addition to its ramified 7-witness throughout its strict-Q3 subfamily.
@@ -33,3 +37,5 @@ g++ -O3 -std=c++17 Yamamura/Research/check_inert7_sector_below.cpp -o /tmp/check
 ```
 
 Exact arithmetic, Lean/cache/tests/full verifier NOT RUN. The pointwise forcing uses the explicit q-free sign; it is not asserted to be negative in every leading band and is not a uniform proof of Yamamura.
+
+An additional bounded check at n=1750329 tested the first 1,200 completely split 3-sector inert primes p≡1 mod729 in (n,21027277], all empty. The existence proof is unaffected: it does not require complete splitting or limit the witness to that interval.

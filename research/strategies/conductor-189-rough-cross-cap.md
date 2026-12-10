@@ -168,3 +168,7 @@ two marked primes; see [#518](https://github.com/porarrirr/yamamura-conjecture/p
 for the independently verified p² evaluations and complete
 masks. Pairwise gcd exclusions and one successful degree
 are not a pointwise witness selection theorem.
+
+## Lean verification status
+
+`Yamamura.Research.Conductor189RoughCrossCap` compiles under Lean 4.36 and is kernel-checked: rough-gcd exclusion (`gcd = 1` strips all common divisors), the prime collision exclusion — no prime divides both resultants once the pairwise gcd is `1`, the cyclic geometric norm factorization `(x−1)·Σx^i = x^n−1` as the norm-telescope core, coprimality inheritance, and exact control arithmetic (`1750329 = 1323²`, conductor splitting). Registered as graph node `conductor-189-rough-cross-cap-input`. The resultant norm computation, rough modulus tower, and cap bounds remain unformalized.

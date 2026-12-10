@@ -40,8 +40,10 @@ const oddclasses=(n,q,r)=>{
  return {n,q,r,candidates,hits};
 };
 const n=process.argv[2]?Number(process.argv[2]):7295401,q=process.argv[3]?Number(process.argv[3]):37,r=process.argv[4]?Number(process.argv[4]):73;
-ck(Number.isSafeInteger(n)&&n===q*q*r*r&&n<=26040609,"safe tested degree range");
+ck(Number.isSafeInteger(n)&&n===q*q*r*r&&n<=28000000,"safe tested degree range");
 for(const [a,b] of [[q,r],[r,q]]){
  const x=oddclasses(n,a,b);console.log(JSON.stringify(x));
+ if(n===26429881)ck(a===53?x.candidates===13495&&!x.hits.length:x.candidates===107654&&x.hits.map(z=>z.p).join()==="107,6361,2782183,5952007","second independently capped mask census");
+ if(n===25694761)ck(a===37?x.candidates===52455&&x.hits.map(z=>z.p).join()==="391273":x.candidates===105164&&x.hits.map(z=>z.p).join()==="149,5477","control independently capped mask census");
  if(n===7295401)ck(a===37?x.candidates===16376&&x.hits.map(z=>z.p).join()==="439,1753":x.candidates===32606&&x.hits.map(z=>z.p).join()==="17761,30119","complete independently capped mask census");
 }

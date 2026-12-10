@@ -111,7 +111,7 @@ checks 12 actual prime rows and independently walks 20,994
 finite-ring points to certify the first returns and the
 compressed residues. It checks cofactor units and band
 membership for each template. Lean, Mathlib cache, repository
-tests and verifier NOT RUN. First formalization: period of
+Lean 4.36.0 compiles `Yamamura.Research.UnramifiedWitnessBanks` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.UnramifiedWitnessBanks` and `Yamamura.Target`; import/axiom audit clean).
 the geometric-sum recurrence and its resultant squareclass
 bridge. Still missing: a witness for each degree rather than
 positive-density families in particular inflations.

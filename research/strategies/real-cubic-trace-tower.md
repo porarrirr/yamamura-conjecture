@@ -72,3 +72,23 @@ running pinned-modulus branch-2 replay. It has not computed
 that branch or the full pinned \(R_{243}\) gcd.
 
 Lean 4.36 / Mathlib 4.36 ordinary verifier passed (4,202 jobs, kernel replay and audit) in a clean main-based worktree; all eight Python harness tests passed. Remote source was compared byte-for-byte to the executed file.
+
+## Balanced quadratic fold control
+
+A divide-and-conquer version folds contiguous coefficient lists
+using the verified `hornerEval_append` rule. Pair multiplication
+in the quadratic algebra also has a three-product expression,
+checked by `quadratic_mul`. Both sequential and balanced folds
+were exercised in all 120 field checks and the three pinned-fold
+guard-prime reductions.
+
+In the balanced-versus-Horner sample at conductor 81 and modulus
+size 300,000 bits, Horner-real, balanced-real and complex took
+3.321 s, 7.220 s and 1.970 s respectively, with identical results.
+The real cubic descent itself took 1.426 s and 1.739 s in the two
+real trials; the input conversion and quadratic product dominated.
+The balanced fold is an independent control, not the recommended
+path or evidence of an acceleration at the giant inputs.
+
+The ordinary verifier rerun (4,202 jobs, kernel and axiom audit)
+and eight tests passed with the two additional Lean lemmas.

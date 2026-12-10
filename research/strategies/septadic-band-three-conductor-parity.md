@@ -191,3 +191,7 @@ First mathematical goal: use the restricted support to
 control cancellation or find an uncancelled factor in
 other bands; it does not select a prime for an arbitrary
 prescribed square degree.
+
+## Lean verification status
+
+`Yamamura.Research.SeptadicConductorParity` compiles under Lean 4.36 and is kernel-checked: nonresidue pair cancellation `(ab)^k = 1` when `a^k = b^k = −1` — the band-6 pair cancellation input, Möbius complement splitting for filtered character sums, exact control arithmetic (47² = 2209, nonresidue certificates), and the septadic square table. Registered as graph node `septadic-conductor-parity-input`. The finite Möbius/weighted valuation bridge and witness existence remain unformalized.

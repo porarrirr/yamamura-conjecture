@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "septadic-conductor-parity-input": {
+      "title": "septadic conductor parity input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SeptadicConductorParity",
+      "declaration": "Yamamura.Research.SeptadicConductorParity.nonresidue_pair_cancel",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

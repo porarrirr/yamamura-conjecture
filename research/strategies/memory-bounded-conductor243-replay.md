@@ -120,7 +120,7 @@ Lean/Mathlib 4.36.0, Python harness tests and ordinary
 `scripts/verify.py`; the final conjecture is open.
 
 All shortened rows for a=5 are now covered. The next unresolved tests are
-both actual complete 243 branch gcds. If they are all units, combine
+both actual complete 243 branch gcds (see the later replay status below). If they are all units, combine
 with #553/#555 to restrict the remaining sector to p≡1 mod729.
 If not, report the resulting common factor rather than claiming
 an exclusion. All-degree selection remains separate.
@@ -282,3 +282,16 @@ conditional implication, not a proof of the two missing full
 ## Lean verification status
 
 `Yamamura.Research.CubicCheckpointOrder`, `FixedReciprocalBound`, `PackedNormLanes`, `RelativeSectorClosure` and `UnsplitCyclotomicDeposit` compile under Lean 4.36 and are kernel-checked: balanced packing/carry and lane extraction of polynomial products, the reciprocal correction bound, cubic checkpoint resume algebra, the conditional 729-sector inference, and cyclotomic scatter multiplication. Registered as graph nodes `cubic-checkpoint-order-input`, `fixed-reciprocal-bound-input`, `packed-norm-lanes-input`, `relative-sector-closure-input` and `unsplit-cyclotomic-deposit-input`. The giant native gcds and the complete conductor-243 gcd remain unformalized.
+
+## Actual branch-1 completion
+
+On the pinned upper cofactor and the pinned 243-fold, the diagonal blocked
+lane-9 replay returned **branch 1 gcd exactly 1**. All four cubic levels
+finished in 45m17.137s wall time, with 4,482,040 KiB peak RSS. This is an
+actual exact pinned-input result, not a guard-prime test.
+
+The branch-2 replay is still needed, and started only after branch 1
+terminated. It uses a term-boundary checkpoint; #562 provides the
+independent folded inverse criterion and a compatible, size-gated
+arithmetic backend for later stages. No 729-sector upgrade is asserted
+before the second UNIT result.

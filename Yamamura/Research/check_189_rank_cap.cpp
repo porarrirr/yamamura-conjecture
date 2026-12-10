@@ -196,12 +196,14 @@ int main(int argc,char**argv){
  ck(threads&&threads<=16,"worker bound");
  const Z D=denominator(n);note("D bits",bits(D));
  P A=cleared(n,D,threads);note("A bits",bits(A));A=in_real_cubic(std::move(A));note("E bits",bits(A));
- const Z h=cap(A,D);note("rough cap bits",bits(h));
- if(bits(h)<1024)std::cout<<"rough cap "<<h<<std::endl;
- if(n==189||n==1701||n==1750329)ck(h==1,"reference cap not 1");
+
  if(argc>3){
   FILE*f=fopen(argv[3],"wb");ck(f!=nullptr,"output open");
   for(const auto&x:A)ck(mpz_out_raw(f,x.get_mpz_t())>0,"write coordinate");
   ck(!fclose(f),"output close");note("saved GMP raw a,b,c scaled by 18^3");
  }
+
+ const Z h=cap(A,D);note("rough cap bits",bits(h));
+ if(bits(h)<1024)std::cout<<"rough cap "<<h<<std::endl;
+ if(n==189||n==1701||n==1750329)ck(h==1,"reference cap not 1");
 }

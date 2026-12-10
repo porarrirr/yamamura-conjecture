@@ -97,7 +97,7 @@ Replay `node Yamamura/Research/check_effective_prefix_density.js`:
 exact phase inequalities, 5,001 integer exponent checks,
 both actual prefixes, LTE saturation and the quadratic
 characters of the supplied residues. Lean, cache, tests
-and verifier NOT RUN. First formal goal: finite partition
+Lean 4.36.0 compiles `Yamamura.Research.EffectivePrefixDensity` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.EffectivePrefixDensity` and `Yamamura.Target`; import/axiom audit clean).
 and difference count. The open mathematical task is still
 single-degree selection outside all certified windows.
 

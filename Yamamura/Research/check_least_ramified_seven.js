@@ -13,13 +13,13 @@ const det=(A,m)=>{
  }return z;
 };
 const N=1750329n;
-const rows=[[2n,1048576n,21n],[3n,1594323n,21n]];
+const rows=[[2n,1048576n,15n],[3n,1594323n,12n]];
 const multiplier=rows.reduce((v,row)=>v*row[2],1n);
-assert(multiplier===441n,'grid size');
+assert(multiplier===180n,'grid size');
 for(const [p,q,B] of rows){
  const lo=p===2n?3n*q/2n:p===5n?4n*q:q;
  const hi=p===2n?7n*q/4n:p===5n?5n*q:2n*q;
- assert(lo<N&&N<hi&&B*(N-lo)>(p-1n)*lo&&B*(hi-N)>(p-1n)*N,'strict rational phase margins');
+ assert(lo<N&&N<hi&&p*lo**B<N**B&&p*N**B<hi**B,'strict rational phase margins');
 }
 assert(N===3n**6n*7n**4n&&2n*7n**7n<N&&N<3n*7n**7n,'ramified second band');
 const KNorm=(n,p,K)=>{

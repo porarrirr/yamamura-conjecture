@@ -18,7 +18,7 @@ Among n=(3^u·7^v)^2 with 1≤u,v≤128 there are exactly 3,645 strict-Q3 cells.
 
 The script first regenerates the exact singleton catalog (including independent full-mask examples), then scans precisely its residual. A method-relative negative count is not a claimed counterexample. The finite proof does not assert that any prescribed larger (u,v), or any odd square whose root has other prime factors, has a witness. The largest mathematical gap remains a pointwise selector or a uniform structural nonsquareness argument.
 
-Replay `node Yamamura/Research/check_regular_unit_37_box.js`. Lean/cache/tests/full verifier NOT RUN. Target/result/route/graph/workflows/verifier unchanged; first formal task is the general finite-quotient exponent bound and then the exact norm-squareclass bridge.
+Replay `node Yamamura/Research/check_regular_unit_37_box.js`. Lean 4.36.0 now compiles `Yamamura.Research.RegularUnit37Box` with no `sorry`: kernel-checked exponent-box dimensions, final-exception coordinate bounds, final witness-prime residue arithmetic, and exact replay dimensions. The finite-field quotient norm criterion, exponent-period transport, complete cell census, and actual discriminant bridge remain unformalized. PASS 8 repository unit tests; PASS `python3 scripts/verify.py --report .lake/imports.json`: 18254 Lake jobs completed successfully, both module kernel replays passed, and the forbidden-construct/import audit exited successfully. Target/result/route/graph/workflows/verifier unchanged; first formal task is the general finite-quotient exponent bound and then the exact norm-squareclass bridge.
 
 ### Self-contained regular-only replay
 

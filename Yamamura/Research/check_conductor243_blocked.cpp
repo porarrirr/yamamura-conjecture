@@ -352,7 +352,10 @@ static void reciprocal_control(const Z& U0){
            <<"s; twelve generated samples: GMP "<<gmp_seconds
            <<"s, fixed reciprocal "<<reciprocal_seconds<<"s"<<std::endl;
 }
-int main(int argc,char**argv){
+#ifndef YAMAMURA_CONDUCTOR243_MAIN
+#define YAMAMURA_CONDUCTOR243_MAIN main
+#endif
+int YAMAMURA_CONDUCTOR243_MAIN(int argc,char**argv){
   if(argc==3&&std::string(argv[1])=="--check-fold"){actual_fold_controls(argv[2]);return 0;}
   if(argc==2&&std::string(argv[1])=="--control"){
     for(U cap:{1UL,7UL,14UL,27UL}){lane_cap=cap;controls();}

@@ -76,12 +76,48 @@ of these simultaneous-window hits; this is a finite
 control, not an estimate of their limiting density.
 Neither grid needs any logarithm-independence assumption.
 
+## Arbitrarily many contributing conductor primes below a known first witness
+
+The monomial anchor gives more than a fixed tower.
+Use half the phase tolerance above, multiplying the
+grid cell count by 32, to obtain recurring scales
+N_u with **uniform relative room**. The checker shows
+(1001/1000)^(2B_p)<p for every lower-prime window and
+verifies the same relative room directly at 19. Thus
+the entire interval
+```
+     (1000 N_u / 1001, 1001 N_u / 1000)
+```
+lies in strict Q3, in band 3 at 19, and in band 1
+at 7,11,13,17, on at least ceil((H+1)/10245312)
+scales u<=H. These inequalities are purely exact and
+require no independence of logarithms.
+
+Choose any fixed j>=2 and distinct primes q_i=121 mod
+360 as in #515; put d=prod q_i. On each sufficiently
+large recurrent scale there is a square (d*r)^2 in the
+open interval with r=1 mod (720*19*d): its square-root
+interval for r has length tending to infinity.
+Every chosen prime then has degree exponent 2,
+so the actual support and support-block formulas of
+#515 apply without alteration. If j=2 mod 3, the degree
+has **least witness 19** even though it has arbitrarily
+many displayed conductor primes; the full chosen block
+is nonsquare but its squarefree conductor factor is
+square. If j=0 mod 3, all primes <=19 are silent even
+though that chosen block and the squarefree conductor
+are nonsquare at 19. The checker constructs actual j=2,
+3 and 5 controls in the initial relative interval.
+These are existence statements for selected families,
+not a way to choose a witness for a prescribed degree.
+
 ## Verification
 
 `node Yamamura/Research/check_least_nineteen_towers.js`
 passed in hosted V8 with exact BigInt window inequalities,
 the band determinants and periods, the quadratic trace
-recurrence, and the 5001 exponent controls.
+recurrence, the 5001 exponent controls and the three
+strict interval support controls.
 Lean/cache/test harness/full verifier NOT RUN.
 First formal goal: combine the geometric-period identity
 and certified signs with the integer grid counting lemma.

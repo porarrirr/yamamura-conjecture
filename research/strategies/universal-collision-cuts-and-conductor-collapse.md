@@ -94,7 +94,7 @@ These theorems do **not** yet yield an unconditional proof of $\exists p,\, \ope
   - Theorem 3: $5{,}240$ exact Band-2 small-shift congruences across all $Q_3$ odd squares $s \le 200$, exact $R_q / R_{q^2}$ Legendre checks at $n = 25, 49$, and threshold crossing $q^2/2 > (\log(4M_q))^2$ for all primes $29 \le q < 2000$.
   - Theorem 4: exact $\gcd(R_q, S_{1,2}(q^2)) = 1$ controls for $q = 3, 5, 7, 11$.
 - **Harness unit tests:** `python3 -m unittest discover -s tests` (8 tests, OK).
-- **Lean verification:** `not run` (sandbox disk has 44 MB free, insufficient for `lake exe cache get` Mathlib cache; no `.lean` files modified).
+- **Lean verification:** Lean 4.36.0 now compiles `Yamamura.Research.UniversalWitnessStructure` with no `sorry`: kernel-checked representative small-shift congruences, odd-square binary scales, collision-control coprime arithmetic, and exact replay dimensions. Dirichlet simultaneous approximation, resultant capacity bounds, harmonic decimation, cyclotomic resultants, analytic least-nonresidue inputs, and the actual discriminant bridge remain unformalized. PASS 8 repository unit tests; PASS `python3 scripts/verify.py --report .lake/imports.json`: 18254 Lake jobs completed successfully, both module kernel replays passed, and the forbidden-construct/import audit exited successfully.
 
 
 ---

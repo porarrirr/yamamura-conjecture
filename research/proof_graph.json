@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "p43-activated-cubic-input": {
+      "title": "p43 activated cubic input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.P43ActivatedCubic",
+      "declaration": "Yamamura.Research.P43ActivatedCubic.opposite_angular_unit_certificates",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

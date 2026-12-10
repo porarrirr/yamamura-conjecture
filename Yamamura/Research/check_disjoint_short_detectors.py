@@ -183,8 +183,37 @@ def selberg_controls():
     return count
 
 
+def packet_signs(p,m):
+    # Code rows of (A, J) as a binary vector.  A zero evaluation
+    # is treated as unavailable, not as a negative sign.
+    D=prod(q**((e+1)//2) for q,e in fac(m).items())
+    out=[]
+    for s in range(m):
+        total=chi(geom(s,p),p)
+        if not total:
+            assert s%D==0
+            out.append(0)
+            continue
+        lower=chi((pow(-2,s,p)-1)*pow(-3,-1,p),p)
+        assert lower and s%D
+        out.append(int(lower==-1)+2*int(total==-1))
+    c=(m-m//D)//4
+    assert all(out.count(x)==c for x in (1,2,3))
+    return out
+
+
+def rank_two(vs):
+    return len({v for v in vs if v})>=2
+
+
+def finite_rank_formula():
+    for r in range(1,8):
+        want=(2**r-1)*(2**r-2)
+        assert sum(rank_two(row) for row in product(range(4),repeat=r))==want
+
 def crt_controls():
-    cases=full=totaledges=0
+    cases=full=totaledges=rankcases=0
+    finite_rank_formula()
     rng=Random(128)
     for K,U in [(1,1),(3,5),(5,13),(7,5*13),(21,5*13),(3,5*13*17)]:
         if gcd(K,U)>1:
@@ -212,10 +241,17 @@ def crt_controls():
                 count=sum(all(row[(K*(2*i+1))%m]!=-1 for row,m in zip(signs,orders))
                           for i in range(M))
                 assert count==bound
+                vec=[packet_signs(p,m) for p,_,m,_ in A]
+                bad=(sum(prod(row.count(0)+row.count(v) for row in vec)
+                         for v in (1,2,3))-2*prod(row.count(0) for row in vec))
+                exact=sum(rank_two([row[(K*(2*i+1))%m] for row,m in zip(vec,orders)])
+                          for i in range(M))
+                assert exact==M-bad and exact>0
+                rankcases+=1
                 full+=1
             cases+=1
     assert cases>=12 and full>=2 and totaledges
-    return cases,full,totaledges
+    return cases,full,totaledges,rankcases
 
 
 def resultant_mod(a,b,p):
@@ -245,8 +281,10 @@ def resultant_mod(a,b,p):
 
 
 def actual_outside_controls():
-    cases=[(57,1259,105),(167,13859,1155)]
-    for s,p,K in cases:
+    cases=[(57,1259,105,True),(167,13859,1155,True),
+           (159,8819,105,False),(159,10499,105,False)]
+    packet=[]
+    for s,p,K,force_total in cases:
         n=s*s
         X=1<<(n.bit_length()-1)
         assert 6*X<4*n<7*X and 2*p<=n<3*p
@@ -259,19 +297,29 @@ def actual_outside_controls():
         while not v[-1]:
             v.pop()
         b=resultant_mod([1]*n,v,p)
-        assert chi(b,p)==chi(geom(s,p),p)==-1
+        lower=resultant_mod([1]*s,v,p)
+        upper=resultant_mod([int(i%s==0) for i in range(n-s+1)],v,p)
+        assert lower and upper and b == lower*upper%p
+        assert chi(lower,p)==chi((pow(-2,s,p)-1)*pow(-3,-1,p),p)
+        assert chi(b,p)==chi(geom(s,p),p)
+        if force_total:
+            assert chi(b,p)==-1
+        else:
+            packet.append(int(chi(lower,p)==-1)+2*int(chi(b,p)==-1))
         assert all(chi(q,p)==1 for q in fac(K))
+    assert rank_two(packet) and 159==3*53 and any(v&2 for v in packet)
     return len(cases)
 
 def main():
     selberg=selberg_controls()
     escape=euler_controls()
-    cases,full,edges=crt_controls()
+    cases,full,edges,rankcases=crt_controls()
     actual=actual_outside_controls()
     print(f"{selberg} exact Selberg forms; {escape} finite-support reciprocity controls")
     print(f"{actual} independent full-resultant controls with an excluded prime set")
     print(f"{cases} disjoint selection/CRT windows, {full} full cycles; "
-          f"{edges} exact conflicting pairs in the tested pools")
+          f"{edges} exact conflicting pairs in the tested pools; "
+          f"{rankcases} exact rank-two product cycles")
 
 
 if __name__=="__main__":

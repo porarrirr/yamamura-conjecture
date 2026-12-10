@@ -106,4 +106,41 @@ theorem forced_odd_outside {ι : Type*} (P B : Finset ι)
       exact hh i hi hout h
   omega
 
+/-- If negation flips one sign and the Gaussian rotation flips the other,
+the four possible sign pairs all occur. -/
+theorem four_sign_pairs (x y z a b : ℤ)
+    (hx : x = 1 ∨ x = -1) (hy : y = 1 ∨ y = -1)
+    (hz : z = 1 ∨ z = -1) (ha : a = 1 ∨ a = -1)
+    (hb : b = 1 ∨ b = -1) :
+    (a,b) ∈ [(x,y),(-x,y),(z,-y),(-z,-y)] := by
+  rcases hx with h|h <;> rcases hy with j|j <;> rcases hz with k|k <;>
+    rcases ha with h'|h' <;> rcases hb with j'|j' <;> simp [h,j,k,h',j']
+
+/-- A rank-two observed matrix cannot arise from actual parity rows
+all lying in one binary line; weights at forbidden primes vanish. -/
+theorem rank_two_forced_outside {ι : Type*} [DecidableEq ι] (P B : Finset ι)
+    (x y a b : ι → ZMod 2)
+    (hB : ∀ i ∈ P, i ∈ B → x i = 0 ∧ y i = 0)
+    (hdet : (∑ i ∈ P, x i*a i)*(∑ j ∈ P, y j*b j) -
+      (∑ i ∈ P, x i*b i)*(∑ j ∈ P, y j*a j) ≠ 0) :
+    ∃ i ∈ P, i ∉ B ∧ ∃ j ∈ P, j ∉ B ∧ a i*b j-b i*a j ≠ 0 := by
+  by_contra! hn
+  apply hdet
+  rw [Finset.sum_mul, Finset.sum_mul, ← Finset.sum_sub_distrib]
+  apply Finset.sum_eq_zero
+  intro i hi
+  rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
+  apply Finset.sum_eq_zero
+  intro j hj
+  by_cases hbi : i ∈ B
+  · rw [(hB i hi hbi).1]
+    simp
+  by_cases hbj : j ∈ B
+  · rw [(hB j hj hbj).2]
+    simp
+  calc
+    x i*a i * (y j*b j) - x i*b i * (y j*a j)
+        = x i*y j*(a i*b j-b i*a j) := by ring
+    _ = 0 := by rw [hn i hi hbi j hj hbj, mul_zero]
+
 end Yamamura.Research.DisjointShortDetectors

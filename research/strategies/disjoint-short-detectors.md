@@ -276,6 +276,85 @@ also on composite roots. Growing finite lists with an
 explicit rate, or coverage of any particular starting
 degree, require genuinely new bounds.
 
+## 5. Two genuine packet rows, including arbitrary composite roots
+
+For \(n=s^2\) let
+\[
+ A_s=\operatorname{Res}(S_s,L_nF_n),\qquad
+ B_s=\operatorname{Res}(S_{s^2}/S_s,L_nF_n).
+\]
+These are integer cyclotomic packets even when \(s\) is composite:
+the first contains conductors dividing \(s\), the second those
+dividing \(s^2\) but not \(s\), always omitting conductor 1.
+They are positive and odd, by conjugate pairs and the same
+monomial-at-2 argument. Their product is \(J\).
+Both packet degrees as resultant inputs are even, so
+changing \(L_n\) to the \(p\)-normalization on either packet
+preserves its unit character. For a Gaussian detector with
+\(x=-2\bmod p\), \(M=\operatorname{ord}_p(x)\), and \(p\nmid s\),
+the two observable signs of \((A_s,J)\) are those of
+\[
+            \left(S_s(x), S_{s^2}(x)\right).
+\]
+The full geometric reduction is that of #581, applied also
+on the nonidentity \(s\)-th roots for the first sign.
+When \(D=\operatorname{ceilRoot}(2,M)\nmid s\),
+both residues are nonzero since \(M\mid s\) would imply
+\(M\mid s^2\). On every orbit
+\[
+               s,\quad -s,\quad cs,\quad -cs\bmod M,
+               \qquad c^2=-1\bmod M,
+\]
+the signs give **all four vectors exactly once**.
+Indeed negation flips the first sign and leaves the second
+unchanged. Multiplication by \(c\) flips the second sign,
+and the negation-pair then fills its two first signs.
+The orbit has size four away from the zero class:
+\(2\), \(c-1\), and \(c+1\) are units modulo the odd \(M\).
+This also works for composite shifted halves, unlike
+assuming the order or root is prime. Passing from
+\((A_s,J)\) to \((A_s,B_s)\) is an invertible binary change
+of basis.
+
+For each of the \(r\) disjoint detectors discard the \(1/D_i=o(1)\)
+zero fraction and the \(o(1)\) ramified fraction. Over complete
+CRT cycles the remaining sign rows are independent and uniform
+in \(\mathbb F_2^2\). A uniform \(r\times2\) binary array
+has rank two with probability
+\[
+ (1-2^{-r})(1-2^{1-r})=1-3\cdot2^{-r}+2\cdot4^{-r};
+\]
+its first column must be nonzero and its second outside
+the two-element span. The same incomplete-cycle and fixed
+progression estimates as above apply. Consequently for every
+fixed \(r\ge2\), at least this fraction minus \(o(1)\) of
+the roots in the stated windows have two linearly independent
+**actual valuation-parity rows** at distinct primes outside
+\(\mathcal S\). To see the implication, form rows
+\((v_q(A_s),v_q(B_s))\bmod2\). Each observed detector row
+is a binary linear combination of these genuine rows, with
+coefficients from the Legendre signs of the primes at that
+detector. Forbidden primes have zero coefficients by reciprocity,
+and 2 has zero row. A rank-two observed matrix is therefore
+impossible if the permitted actual rows span dimension at most one.
+In particular at least one of the two primes is odd in the full
+discriminant, since the two independent rows cannot both lie in
+the kernel of summing their coordinates. **No claim is made
+that both are odd in the full discriminant**. For \(r=2\) the
+complete-cycle success fraction is \(3/8-o(1)\). The cycle length
+is at most \((1+o(1))W(T)^2/4\); choosing a sufficiently large
+constant times \(W(T)^2\) for the window still forces a positive
+fraction, including a composite root.
+
+For \(a^2s^2\) use the same packets with \(a s\) in place
+of \(s\). The exceptional zero classes enlarge by at most
+the fixed factor \(a\), and the two transformations
+on \(s\bmod M_i\) still apply. This extends the two-tower
+idea of #582 to arbitrary composite degree roots and
+to these subpolynomial moving windows, with prescribed
+finite prime support removed. It does not involve #583's
+separate above-degree rank-three witness claim.
+
 ## Verification boundaries
 
 The half-dimensional sieve modification, Selberg upper bound,
@@ -283,7 +362,8 @@ graph selection, and analytic window assembly are prose
 arguments, not Lean endpoints. Lean checks the exact
 Euler-factor cancellation, the local Selberg identity, finite
 product counts, and the support/odd-valuation escape arithmetic
-including the reciprocity law for the excluded primes. The independent
+including the reciprocity law for the excluded primes, the four-sign
+pairing, and rank-two extraction from actual rows. The independent
 Python replay checks exact rational Selberg identities, actual
 Gaussian prime windows, pair conflicts, coprime selection,
 CRT sign counts, and the finite-support reciprocity rule.
@@ -295,10 +375,14 @@ standard tests and verifier. Lean/Mathlib 4.36.0 passed eight tests,
 axiom/import audit (12 direct, 4,664 transitive research imports).
 The Python 3.12.16 exact replay passed 36 rational Selberg checks,
 519 finite-support reciprocity checks, 33 actual Gaussian-pool and
-CRT windows (three full cycles), and 8,093 conflicting pairs, in
-6.73 s (peak 17,864 KiB). Two full normalized-resultant controls
+CRT windows (three full cycles, also for rank two), and 8,093 conflicting
+pairs, in 8.09 s (peak 18,300 KiB). Four full normalized-resultant controls
 include the strict-Q3 degree 57², where p=1259 rules out an
-odd-valuation support confined to primes at most 7.
+odd-valuation support confined to primes at most 7. At the
+strict-Q3 composite-root degree 159²=25,281, detectors 8819 and 10499
+have independent packet signs (−,−) and (+,−), respectively. Both
+are congruent to −1 modulo 105; this proves two independent actual
+rows beyond 7 at that degree, without locating the row primes.
 
 For the pointwise limit of this method see
 [the complete-cycle obstruction](../failures/disjoint-detector-complete-cycle.md).

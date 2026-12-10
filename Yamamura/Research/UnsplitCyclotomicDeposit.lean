@@ -57,4 +57,12 @@ theorem balanced_carry {w r carry : ℤ}
   · omega
   · omega
 
+
+/-- Three length-h products replace four when the high block satisfies
+the cyclotomic quadratic. The final deposits use only small multipliers. -/
+theorem three_block_product {y a b c d : R} (rel : y^2+y+1=0) :
+    (a+y*b)*(c+y*d) =
+      (a*c-b*d) + y*((a+b)*(c+d)-a*c-2*b*d) := by
+  linear_combination (b*d)*rel
+
 end Yamamura.Research.UnsplitCyclotomicDeposit

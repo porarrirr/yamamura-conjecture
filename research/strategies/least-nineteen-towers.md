@@ -118,7 +118,7 @@ passed in hosted V8 with exact BigInt window inequalities,
 the band determinants and periods, the quadratic trace
 recurrence, the 5001 exponent controls and the three
 strict interval support controls.
-Lean/cache/test harness/full verifier NOT RUN.
+Lean 4.36.0 compiles `Yamamura.Research.LeastNineteenTowers` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.LeastNineteenTowers` and `Yamamura.Target`; import/axiom audit clean). See the verification-status section below for the remaining unformalized bridges.
 First formal goal: combine the geometric-period identity
 and certified signs with the integer grid counting lemma.
 First mathematical gap: select an actual nonsquare prime

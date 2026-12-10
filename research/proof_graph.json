@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "universal-witness-structure-input": {
+      "title": "universal witness structure input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.UniversalWitnessStructure",
+      "declaration": "Yamamura.Research.UniversalWitnessStructure.geom_shift_identity",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

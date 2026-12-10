@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "wild-depth-two-input": {
+      "title": "wild depth two input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.WildDepthTwo",
+      "declaration": "Yamamura.Research.WildDepthTwo.reciprocal_pairing",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

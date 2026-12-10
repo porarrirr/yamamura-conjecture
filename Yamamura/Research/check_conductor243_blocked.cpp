@@ -1,8 +1,10 @@
 // Cubic descent adapted from PR #555. Bounded memory: buffered, limb-aligned packing.
 #include <gmpxx.h>
 #include <algorithm>
+#include <chrono>
 #include <cstring>
 #include <limits>
+#include <memory>
 #include <sys/resource.h>
 #include <atomic>
 #include <string>
@@ -27,7 +29,37 @@ static Z gcd(const Z& a, const Z& b) {
   return c;
 }
 
+// Precompute a reciprocal for nonnegative inputs x < 2^k. Put
+// A=2^(b-1), D=2^(k-b+1) and q=floor(floor(x/A)*floor(AD/m)/D).
+// FixedReciprocalBound.bound gives q*m <= x < q*m+3*m.
+struct FixedReciprocal {
+  const Z& m;
+  const U b,k,t;
+  Z mu;
+  explicit FixedReciprocal(const Z&m):
+      m(m),b(mpz_sizeinbase(m.get_mpz_t(),2)),k(2*b+9),t(b-1) {
+    Z n;
+    mpz_setbit(n.get_mpz_t(),k);
+    mpz_tdiv_q(mu.get_mpz_t(),n.get_mpz_t(),m.get_mpz_t());
+  }
+  Z rem(Z x)const {
+    if(x<m)return x;
+    Z q;
+    mpz_tdiv_q_2exp(q.get_mpz_t(),x.get_mpz_t(),t);
+    q*=mu;
+    mpz_tdiv_q_2exp(q.get_mpz_t(),q.get_mpz_t(),k-t);
+    x-=q*m;
+    int corrections=0;
+    while(x>=m && corrections<2){x-=m;corrections++;}
+    check(0<=x&&x<m,"reciprocal remainder correction bound");
+    return x;
+  }
+};
+static const FixedReciprocal* fast_reduction=nullptr;
 static Z reduce(Z x,const Z& U0){
+  if(fast_reduction && &fast_reduction->m==&U0 && x>=0 &&
+      mpz_sizeinbase(x.get_mpz_t(),2)<=fast_reduction->k)
+    return fast_reduction->rem(std::move(x));
   mpz_fdiv_r(x.get_mpz_t(),x.get_mpz_t(),U0.get_mpz_t());
   return x;
 }
@@ -286,22 +318,66 @@ static void actual_fold_controls(const char* path){
     std::cout<<"actual streamed fold p="<<p<<" two branch root products PASS"<<std::endl;
   }
 }
+static void reciprocal_control(const Z& U0){
+  using Clock=std::chrono::steady_clock;
+  const auto setup_start=Clock::now();
+  FixedReciprocal fast(U0);
+  const auto setup_finish=Clock::now();
+  fast_reduction=&fast;
+  gmp_randclass rng(gmp_randinit_mt);rng.seed(243);
+  V cases{0,1,U0-1,U0,U0+1};
+  Z hi;
+  mpz_setbit(hi.get_mpz_t(),fast.k);
+  cases.emplace_back(hi-1);
+  for(U j=0;j<12;j++)
+    cases.emplace_back(Z(rng.get_z_range(U0))*Z(rng.get_z_range(U0))*(j%3==2?27:1));
+  double gmp_seconds=0, reciprocal_seconds=0;
+  for(U j=0;j<cases.size();j++){
+    const Z& x=cases[j];
+    Z want;
+    const auto t0=Clock::now();
+    mpz_fdiv_r(want.get_mpz_t(),x.get_mpz_t(),U0.get_mpz_t());
+    const auto t1=Clock::now();
+    const Z got=reduce(x,U0);
+    const auto t2=Clock::now();
+    check(got==want,"fixed reciprocal versus GMP remainder");
+    if(j>=6){
+      gmp_seconds+=std::chrono::duration<double>(t1-t0).count();
+      reciprocal_seconds+=std::chrono::duration<double>(t2-t1).count();
+    }
+  }
+  fast_reduction=nullptr;
+  std::cout<<"18 fixed reciprocal exact comparisons PASS"<<std::endl;
+  std::cout<<"fixed reciprocal setup "<<std::chrono::duration<double>(setup_finish-setup_start).count()
+           <<"s; twelve generated samples: GMP "<<gmp_seconds
+           <<"s, fixed reciprocal "<<reciprocal_seconds<<"s"<<std::endl;
+}
 int main(int argc,char**argv){
   if(argc==3&&std::string(argv[1])=="--check-fold"){actual_fold_controls(argv[2]);return 0;}
   if(argc==2&&std::string(argv[1])=="--control"){
     for(U cap:{1UL,7UL,14UL,27UL}){lane_cap=cap;controls();}
     return 0;
   }
-  check(argc==4||argc==5,"usage: conductor243 U FOLD243 BRANCH(1|2) [lanes]");
-  if(argc==5)lane_cap=std::stoul(argv[4]);
+  if(argc==3&&std::string(argv[1])=="--check-reciprocal"){
+    reciprocal_control(readone(argv[2]));return 0;
+  }
+  check(argc>=4&&argc<=6,"usage: conductor243 U FOLD243 BRANCH(1|2) [lanes] [--fast]");
+  if(argc>=5)lane_cap=std::stoul(argv[4]);
+  const bool fast=argc==6&&std::string(argv[5])=="--fast";
+  check(argc<6||fast,"use --fast as the sixth argument");
   check(lane_cap>=1&&lane_cap<=27,"lane cap");
   const U which=std::stoul(argv[3]);
   check(which==1||which==2,"branch index");
   const auto U0=readone(argv[1]);
   check(U0>1&&power(mpz_fdiv_ui(U0.get_mpz_t(),7),3,7)==6,"pinned upper invariant");
+  std::unique_ptr<FixedReciprocal> reciprocal;
+  if(fast){
+    reciprocal=std::make_unique<FixedReciprocal>(U0);
+    fast_reduction=reciprocal.get();
+  }
   auto z=canonical(argv[2],U0);
   if(which==2)z=reduce(-1-z,U0);
-  std::cout<<"canonical cubic root; branch "<<which<<"; lane cap "<<lane_cap<<std::endl;
+  std::cout<<"canonical cubic root; branch "<<which<<"; lane cap "<<lane_cap<<(fast?"; fixed reciprocal":"; GMP remainder")<<std::endl;
   const Z value=descent(stream_branch(argv[2],z,U0),Ring{U0,z},true);
   const Z g=gcd(value,U0);
   std::cout<<"full conductor 243 branch "<<which<<" gcd_bits="<<mpz_sizeinbase(g.get_mpz_t(),2)

@@ -79,7 +79,9 @@ static U dig(U n,U p,U pe,U N,U z){
 }
 int main(int argc,char**argv){
  const bool control = argc==2&&std::string(argv[1])=="--control";
- const U A=37,B=control?137:73,n=A*A*B*B,hi=n/2;
+ const bool second = argc==2&&std::string(argv[1])=="--second";
+ ck(argc==1||control||second,"optional --control or --second");
+ const U A=second?53:37,B=second?97:(control?137:73),n=A*A*B*B,hi=n/2;
  std::vector<uint8_t> a(hi+1,1);a[0]=a[1]=0;
  for(U p=2;p<=hi/p;p++)if(a[p])for(U j=p*p;j<=hi;j+=p)a[j]=0;
  for(const U q:{A,B}){
@@ -103,7 +105,10 @@ int main(int argc,char**argv){
     }
    }
   }
-  if(control){
+  if(second){
+   ck(q==53?(c==13495&&hits.empty()):
+      (c==107654&&hits==V{107,6361,2782183,5952007}&&digits==V{28,2640,1732063,5830400}),"second anchor census and digits");
+  }else if(control){
    ck(q==37?(c==52455&&hits==V{391273}&&digits==V{343107}):
       (c==105164&&hits==V{149,149,5477}&&digits==V{125,37,1704}),"control census and digits");
   }else{

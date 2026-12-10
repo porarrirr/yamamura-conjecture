@@ -73,3 +73,7 @@ by C_3, opposite to p=36847. The two rational angular units are 676
 (square) and 305 (nonsquare). Thus C_3C_7 is also globally nontrivial on
 both new windows. The fully-split 189 filter in §5 deliberately misses
 this prime even though the station comes from that very conductor.
+
+## Lean verification status
+
+`Yamamura.Research.KleinInversionFilters` compiles under Lean 4.36 and is kernel-checked: binary field arithmetic modulo `X^6+X+1`, partial row digits, conductor-189 trace rows, the full-trace silence of double inert-direction killing in the real-silent range, Klein mask direction separation, and the p = 701 angular symbol arithmetic. Registered as graph node `klein-inversion-filters-input`. Norm, analytic and recurrence bridges remain written proofs.

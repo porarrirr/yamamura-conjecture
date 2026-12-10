@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "klein-inversion-filters-input": {
+      "title": "klein inversion filters input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.KleinInversionFilters",
+      "declaration": "Yamamura.Research.KleinInversionFilters.silentTrace",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

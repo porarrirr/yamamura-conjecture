@@ -117,3 +117,7 @@ separability assumption and the complete mod-8 product
 expansion. This is not a universal witness selector,
 and it does not identify the guaranteed larger 189 mark
 for n=1750329.
+
+## Lean verification status
+
+`Yamamura.Research.RamifiedLeastSeven` compiles under Lean 4.36 and is kernel-checked: factorwise norm bridge through ramified reductions, ramified degeneracy isolation, exponent grid transport for the periodic Q3 phase pattern, and exact `T = 15` box density dimensions. Registered as graph node `ramified-least-seven-input`. The resultant bridge valuation analysis, above-degree mark, and universal selector remain unformalized.

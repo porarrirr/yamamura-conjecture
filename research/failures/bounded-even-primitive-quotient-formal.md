@@ -39,3 +39,7 @@ quotients to divide \((s^2+1)/2\), so the failure is not vacuous.
 
 This does **not** rule out small orders, unbounded quotients, other
 second-band residues, or the full discriminant conjecture.
+
+## Lean verification status
+
+`Yamamura.Research.PrimitivePlacementCRT` compiles under Lean 4.36 and is kernel-checked: fresh prime divisor construction for quadratic affine candidates, finite formula obstruction, the bounded even quotient obstruction for every `K`, CRT progression high-square placement, and the main theorem — for every `K` and `X` there is a strict third-quarter odd-square root `s ≥ X` at which all plus-one primitive probes with complementary quotient `m ≤ K` are impossible. Registered as graph node `primitive-placement-crt-input`. This excludes only the restricted selector; growing probes and full discriminant claims remain unformalized.

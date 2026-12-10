@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "primitive-placement-crt-input": {
+      "title": "primitive placement crt input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimitivePlacementCRT",
+      "declaration": "Yamamura.Research.PrimitivePlacementCRT.arbitrarily_large_q3_without_bounded_even_quotients",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

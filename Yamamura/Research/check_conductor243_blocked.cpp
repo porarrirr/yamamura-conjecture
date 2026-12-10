@@ -388,4 +388,5 @@ int YAMAMURA_CONDUCTOR243_MAIN(int argc,char**argv){
   struct rusage info{};
   if(getrusage(RUSAGE_SELF,&info)==0)
     std::cout<<"peak resident memory on Linux (KiB): "<<info.ru_maxrss<<std::endl;
+  return 0;
 }

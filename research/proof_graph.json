@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "ramified-sector-jacobi-probe-input": {
+      "title": "ramified sector jacobi probe input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RamifiedSectorJacobiProbe",
+      "declaration": "Yamamura.Research.RamifiedSectorJacobiProbe.tame_sector_unit_signs",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

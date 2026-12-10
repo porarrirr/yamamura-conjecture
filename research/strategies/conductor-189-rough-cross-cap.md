@@ -83,6 +83,42 @@ R_189 of the separate #504 computation. Timings are
 hardware-sensitive; the CLI marks this as an optional
 heavy check.
 
+## Independent exact integer tower and subsequent prime-pool test
+
+The optional exact route uses signed carry-free blocked
+convolutions for the cubic steps instead of reducing
+modulo the rough modulus. In degree 12 write W=zeta_21
+as J*T^5, where J=W^7 (order 3) and T=W^3 (order 7).
+The norm of a+bJ over the T-field is a²−ab+b².
+Then with theta=T+T^-1 and theta³+theta²−2theta−1=0,
+write u+vT over the real cubic field; its norm is
+u²+theta*u*v+v². A last size-3 exact determinant
+finishes the integer R_189. This keeps the high-width
+coefficients out of larger multiplication matrices.
+The modular and exact routes agree in independent
+small cases. For n=1750329 the exact route obtained
+the **272696107-bit R_189** in 226 s before the cross
+gcds, consistent with #504's independently scaled
+bitlength. The literal second route does construct
+R_189; the primary modular route does not.
+
+Once exact R_189 is available, a pool of known primes
+is screened using a single gcd with their product,
+then segment products and individual candidate primes
+to recover any hits. The optional search restricts to
+p>n and p in {1,4,16} mod 63, as in #504. This avoids
+recomputing an algebraic norm per prime batch. For
+survivors it reports the exact norm valuation and the
+dyadic probe's beta mark when constant over the active
+factor. The active polynomial is gcd(Phi_189,A mod p);
+the beta character is evaluated in its finite algebra,
+without lifting a root. Controls recover exactly p=379
+at degree 189 and p=69931 at degree 1701 in their
+specified bounded pools, both with verified beta sign -1.
+A nonconstant sign is reported as such, not resolved
+by the test. The mere existence of a hit would not
+by itself exclude external cancellation.
+
 ## Smaller controls and verification
 
 * At n=189 all six other conductors (3,7,9,21,27,63)
@@ -118,6 +154,8 @@ Replay:
  node Yamamura/Research/check_conductor_189_rough_cross_cap.js
  node Yamamura/Research/check_conductor_189_rough_cross_cap.js --full-1701
  node Yamamura/Research/check_conductor_189_rough_cross_cap.js --target
+ node Yamamura/Research/check_conductor_189_rough_cross_cap.js --exact-target
+ node Yamamura/Research/check_conductor_189_rough_cross_cap.js --exact-scan LOW HIGH
 ```
 Hosted V8 PASS. Lean/cache/test harness/full repository
 verifier NOT RUN. First formal goal: the cyclic modular

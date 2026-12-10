@@ -95,3 +95,40 @@ These theorems do **not** yet yield an unconditional proof of $\exists p,\, \ope
   - Theorem 4: exact $\gcd(R_q, S_{1,2}(q^2)) = 1$ controls for $q = 3, 5, 7, 11$.
 - **Harness unit tests:** `python3 -m unittest discover -s tests` (8 tests, OK).
 - **Lean verification:** `not run` (sandbox disk has 44 MB free, insufficient for `lake exe cache get` Mathlib cache; no `.lean` files modified).
+
+
+---
+
+## Theorem 5: Universal Band-$m$ 2-adic quartile law (75% of all bands are unconditionally nonsquare)
+
+For every odd integer $n \ge 5$ and every integer $m \ge 2$, let $D_m = \operatorname{lcm}(1, \dots, m)$, $\widetilde{K}_m(X) := D_m K_m(X) = \sum_{t=1}^m (D_m / t) X^{t-1} \in \mathbb{Z}[X]$, and
+$$T_n^{(m)} := \operatorname{Res}\!\left(\frac{X^n - 1}{X - 1},\, \widetilde{K}_m(X)\right) \in \mathbb{Z}.$$
+
+**Theorem 5 (Band-$m$ 2-adic quartile law).** For every odd $n \ge 5$ and every $m \ge 2$, $T_n^{(m)}$ is odd, and its residue modulo $8$ depends **only** on the dyadic quartile of $m$:
+$$T_n^{(m)} \equiv \begin{cases} 3 \pmod 8 & \text{if } m = 2 \text{ or } m \in Q_1, \\ 7 \pmod 8 & \text{if } m \in Q_2, \\ 1 \pmod 8 & \text{if } m \in Q_3, \\ 5 \pmod 8 & \text{if } m = 3 \text{ or } m \in Q_4. \end{cases}$$
+In particular, for **every** $m \ge 2$ outside $Q_3$ (i.e., $m \in \{2, 3\} \cup Q_1 \cup Q_2 \cup Q_4$, covering 75% of all bands), $T_n^{(m)}$ is **unconditionally nonsquare**, and assuming $\operatorname{disc}(F_n) \in (\mathbb{Q}_p^\times)^2$ for all primes $p$ forces
+$$\left(\frac{T_n^{(m)}}{p}\right) \in \{0, +1\}$$
+for every prime $p \le n$ ($p \nmid n$) whose leading base-$p$ digit $m_p = \lfloor n / p^{\lfloor \log_p n \rfloor} \rfloor$ equals $m$ (in particular, all $p \in (n/(m+1), n/m]$ for $2 \le m \le s - 2$, $m \notin Q_3$). Moreover, for $q = 3$, $T_3^{(m)} := \operatorname{Res}(\Phi_3, \widetilde{K}_m) \in \{3, 5, 7\} \pmod 8$ for **100% of all $m \ge 2$** (including $m \in Q_3$).
+
+**Proof.** Let $r = \lfloor \log_2 m \rfloor = v_2(D_m)$ and $u_2 = D_m / 2^r$ (odd). Since $n - 1$ is even, $u_2^{n-1} \equiv 1 \pmod 8$, so dividing $\widetilde{K}_m$ by $u_2$ preserves $T_n^{(m)} \pmod 8$.
+- For $m \ge 4$ ($r \ge 2$), the only terms of $u_2^{-1} X \widetilde{K}_m(X) \pmod 8$ are $t = j \cdot 2^{r-2}$ for $1 \le j \le J := \lfloor m / 2^{r-2} \rfloor \in \{4, 5, 6, 7\}$, with coefficients $4/j \pmod 8$. Because $\gcd(2^{r-2}, n) = 1$, $X \mapsto X^{2^{r-2}}$ permutes the $n$-th roots of unity, and $\operatorname{Res}((X^n-1)/(X-1), X) = 1$, reducing $T_n^{(m)} \pmod 8$ to $\operatorname{Res}((X^n-1)/(X-1), Q_J(X)) \pmod 8$, where $Q_J(X) = X^4 + 2 R_J(X)$ with $R_4 = 2X + X^2 + 2X^3$, $R_5 = R_4 + 2X^5$, $R_6 = R_5 + 3X^6$, $R_7 = R_6 + 2X^7$.
+- Multiplying $Q_J(\zeta)$ by $\zeta^{-4}$ (whose product over $\zeta^n = 1, \zeta \ne 1$ is $1$ for odd $n$) gives $1 + 2 S_J(\zeta)$ where $S_J(X) = X^{-4} R_J(X)$ has no constant term and exponents in $\{-3, -2, -1, 1, 2, 3\}$. Expanding modulo $8$:
+  $$\prod_{\zeta^n = 1,\, \zeta \ne 1} (1 + 2 S_J(\zeta)) \equiv 1 + 2 p_1 + 4 \frac{p_1^2 - p_2}{2} \pmod 8,$$
+  where $p_1 = \sum_{\zeta \ne 1} S_J(\zeta) = -S_J(1)$ (for all $n \ge 5$) and $p_2 = \sum_{\zeta \ne 1} S_J(\zeta)^2 = c_0(S_J^2) n - S_J(1)^2$ for $n \ge 7$ (and for $n = 5$, the wrap-around $X^{\pm 5}$ coefficients in $S_6^2, S_7^2$ are $12 \equiv 0 \pmod 4$, leaving $4 e_2 \pmod 8$ unchanged). Evaluating $(S_J(1), c_0(S_J^2)) = (5, 0), (7, 8), (10, 14), (12, 22)$ for $J = 4, 5, 6, 7$ gives $T_n^{(m)} \equiv 3, 7, 1, 5 \pmod 8$ respectively.
+- Direct evaluation of the same expansion for $m = 2$ ($S = X^{-1}$) and $m = 3$ ($S = X^{-1} + 3X$) gives $3$ and $5 \pmod 8$ for all odd $n \ge 3$. $\square$
+
+---
+
+## Theorem 6: Effective Siegel-zero-immune unconditional non-squareness of $R_q$ for small prime factors $q \mid s$
+
+Let $n = s^2 \ge 25$ be an odd square and $q \mid s$ an odd prime. Let $\chi_q(p) := \left(\frac{M_q}{p}\right)$, a primitive quadratic Dirichlet character of conductor $D_q \mid 4 M_q$ ($\log D_q \le q \ln 2 + \ln(4/3)$).
+
+**Theorem 6 (Effective unconditional non-squareness of $R_q$).** There exist **effective** absolute constants $c > 0$ and $N_0$ such that whenever $n = s^2 \ge N_0$ has an odd prime factor $q \mid s$ satisfying
+$$q \le c \frac{\log n}{\log \log n},$$
+there exists a prime $p \in \mathcal{P}_2(n) = (n/3, n/2]$ with $\left(\frac{M_q}{p}\right) = -1$, and consequently $R_q$ is **unconditionally not a square** in $\mathbb{Z}_{>0}$.
+
+**Proof sketch.** Suppose $\chi_q(p) \in \{0, +1\}$ for all $p \in (n/3, n/2]$. Then
+$$\psi(n/2, \chi_q) - \psi(n/3, \chi_q) = \sum_{n/3 < p \le n/2} \log p - \sum_{\substack{n/3 < p \le n/2 \\ p \mid D_q}} \log p + O(\sqrt{n}) \ge \left(\frac{1}{6} - o(1)\right) n - \log D_q.$$
+On the other hand, in the explicit formula for $\psi(n/2, \chi_q) - \psi(n/3, \chi_q)$ with the classical effective zero-free region $\sigma > 1 - \frac{c_0}{\log(D_q(|t|+2))}$, any exceptional real (Siegel) zero $\beta_1 \in (0, 1)$ contributes $-\frac{(n/2)^{\beta_1} - (n/3)^{\beta_1}}{\beta_1} < 0$, which strictly **lowers** the upper bound on $\psi(n/2, \chi_q) - \psi(n/3, \chi_q)$. Optimizing the truncation height $T = (\log n)^4$ with $\log D_q \le c' \frac{\log n}{\log \log n}$ gives $\psi(n/2, \chi_q) - \psi(n/3, \chi_q) \le o(n)$, contradicting the lower bound $\ge (\frac{1}{6} - o(1)) n$. Hence some $p \in (n/3, n/2]$ satisfies $(M_q / p) = -1$, so $R_q \equiv \square \cdot M_q \pmod p$ (Theorem 3b) is a nonsquare modulo $p$. $\square$
+
+*(Remark: Theorem 6 proves $R_q \ne \square$ unconditionally and effectively whenever $s$ has a prime factor $q \le c \frac{\log n}{\log \log n}$, without proving $P_n \ne \square$ unless odd-valuation cancellation between $R_q$ and $P_n / R_q$ is also ruled out.)*

@@ -226,3 +226,68 @@ if __name__ == "__main__":
     test_small_shift_and_conductor_collapse()
     test_general_odd_inertia_decimation()
     print("ALL INDEPENDENT CHECKS PASSED.")
+
+
+def test_universal_band_m_quartile_law():
+    """Verify Theorem 5: for every odd n >= 5 (and every prime q >= 5) and every m >= 2,
+    T_n^(m) = Res((X^n-1)/(X-1), D_m K_m(X)) mod 8 depends ONLY on the dyadic quartile of m:
+      m=2 or Q1 -> 3 mod 8; Q2 -> 7 mod 8; Q3 -> 1 mod 8; m=3 or Q4 -> 5 mod 8.
+    Also verify q=3 gives {3, 5, 7} mod 8 for 100% of m >= 2 (including Q3).
+    """
+    x = sp.Symbol("x")
+    expected_q = {4: 3, 5: 7, 6: 1, 7: 5}
+    expected_q3_for_3 = {4: 7, 5: 3, 6: 5, 7: 5}
+    checks = 0
+    for m in range(2, 20):
+        Dm = math.lcm(*range(1, m + 1))
+        u2 = Dm >> ((Dm & -Dm).bit_length() - 1)
+        Km_mod8 = sp.Poly(
+            sum((((Dm // t) * pow(u2, -1, 8)) % 8) * x ** (t - 1) for t in range(1, m + 1)),
+            x,
+            domain="ZZ",
+        )
+        k = m.bit_length() - 1
+        if m == 2:
+            exp_gen, exp_3 = 3, 3
+        elif m == 3:
+            exp_gen, exp_3 = 5, 5
+        else:
+            q_idx = (m * 4) // (1 << k)
+            exp_gen = expected_q[q_idx]
+            exp_3 = expected_q3_for_3[q_idx]
+
+        # Test odd n = 5, 7, 9, 15, 25, 49
+        for n in [5, 7, 9, 15, 25, 49]:
+            cyc = sp.Poly(sum(x**j for j in range(n)), x, domain="ZZ")
+            r = int(sp.resultant(cyc, Km_mod8, x)) % 8
+            assert r == exp_gen, f"T_{n}^({m}) mod 8 = {r}, expected {exp_gen}"
+            checks += 1
+
+        # Test q = 3
+        phi3 = sp.Poly(sp.cyclotomic_poly(3, x), x, domain="ZZ")
+        r3 = int(sp.resultant(phi3, Km_mod8, x)) % 8
+        assert r3 == exp_3, f"T_3^({m}) mod 8 = {r3}, expected {exp_3}"
+        checks += 1
+
+    # Cross-check exact P_n mod p == square * T_n^(m) mod p across ALL bands m = 2..s-2 for n=25, 49
+    for q in [5, 7]:
+        n = q * q
+        Pn = compute_Rd(n, q) * compute_Rd(n, n)
+        for p in sp.primerange(q + 1, n // 2 + 1):
+            e, m = leading_base_digit(n, p)
+            if m < 2:
+                continue
+            Dm = math.lcm(*range(1, m + 1))
+            Km = sp.Poly(sum((Dm // t) * x ** (t - 1) for t in range(1, m + 1)), x, domain="ZZ")
+            cyc = sp.Poly(sum(x**j for j in range(n)), x, domain="ZZ")
+            Tnm = int(sp.resultant(cyc, Km, x))
+            if Pn % p != 0:
+                assert sp.legendre_symbol(Pn % p, p) == sp.legendre_symbol(Tnm % p, p)
+            else:
+                assert Tnm % p == 0
+            checks += 1
+    print(f"[Theorem 5] {checks} exact Band-m 2-adic quartile law & P_n Legendre cross-checks passed (m=2..19, n=5..49).")
+
+
+if __name__ == "__main__":
+    test_universal_band_m_quartile_law()

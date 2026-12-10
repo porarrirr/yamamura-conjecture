@@ -197,7 +197,24 @@ static P triplePacked(const P&a,const P&b,const P&c){
  }ambient(out);trim(out);return out;
 }
 static P kmul(const P&a,const P&b){return crossPacked(a,b);}
-static P emul(const P&a,const P&b){return red(conv(a,b),cubic,3);}
+static P emulDense(const P&a,const P&b){return red(conv(a,b),cubic,3);}
+static P emul(const P&a,const P&b){
+ if(!std::getenv("YAMA_TOOM_CUBIC")||bits(a)+bits(b)<1000000)return emulDense(a,b);
+ ck(a.size()<=3&&b.size()<=3,"cubic operands");
+ const Z zero=0;
+ auto at=[&](const P&v,size_t j)->const Z&{return j<v.size()?v[j]:zero;};
+ const Z &a0=at(a,0), &a1=at(a,1), &a2=at(a,2);
+ const Z &b0=at(b,0), &b1=at(b,1), &b2=at(b,2);
+ const Z c0=a0*b0,c4=a2*b2;
+ const Z plus=(a0+a1+a2)*(b0+b1+b2);
+ const Z minus=(a0-a1+a2)*(b0-b1+b2);
+ const Z twice=(a0+2*a1+4*a2)*(b0+2*b1+4*b2);
+ auto divex=[](Z x,unsigned den){ck(mpz_divisible_ui_p(x.get_mpz_t(),den),"exact Toom interpolation");
+  mpz_divexact_ui(x.get_mpz_t(),x.get_mpz_t(),den);return x;};
+ const Z c2=divex(plus+minus,2)-c0-c4, u=divex(plus-minus,2);
+ const Z c3=divex(divex(twice-c0-4*c2-16*c4,2)-u,3),c1=u-c3;
+ P out{c0+28*c3,c1+21*c3+28*c4,c2+21*c4};ambient(out);trim(out);return out;
+}
 static P kconj(const P&a,unsigned g){
  P b(63);for(size_t i=0;i<a.size();i++)b[i*g%63]+=a[i];return red(std::move(b),phi,36);
 }
@@ -399,9 +416,11 @@ static P in_real_cubic(P W,unsigned n,int stage,const std::string&cp){
  P{}.swap(W);ambient(coef);note("E(t) bits",bits(coef));
  const P a(coef.begin(),coef.begin()+3),b(coef.begin()+3,coef.begin()+6),c(coef.begin()+6,coef.end());
  const P d=polyAdd(a,c,3),u=polyAdd(polyAdd({},b,3),c,-1);
- P v=emul(a,polyAdd(emul(d,d),emul(b,u),-1));
- v=polyAdd(std::move(v),emul(c,polyAdd(emul(b,d),emul(c,u),-1)));
- v=polyAdd(std::move(v),emul(b,polyAdd(emul(b,b),emul(c,d),-1)),-1);
+ const std::string finalPath=cp.empty()?"":cp+".final";
+ unsigned done=0;P v=readPartial(finalPath,n,done);
+ if(done<1){v=emul(a,polyAdd(emul(d,d),emul(b,u),-1));savePartial(finalPath,n,1,v);}
+ if(done<2){v=polyAdd(std::move(v),emul(c,polyAdd(emul(b,d),emul(c,u),-1)));savePartial(finalPath,n,2,v);}
+ if(done<3){v=polyAdd(std::move(v),emul(b,polyAdd(emul(b,b),emul(c,d),-1)),-1);savePartial(finalPath,n,3,v);}
  v.resize(3);return v;
 }
 static Z strip(Z x,const Z&D){x=abs(x);while(x>1){const Z g=gcd(x,D);if(g==1)break;mpz_divexact(x.get_mpz_t(),x.get_mpz_t(),g.get_mpz_t());}return x;}
@@ -505,6 +524,14 @@ static int runPool(int argc,char**argv){
  ck(G==1,"prime pool exponents");std::cout<<"pool hit count "<<found<<std::endl;return 0;
 }
 int main(int argc,char**argv){
+ if(argc>1&&std::string(argv[1])=="--cubic-control"){
+  ck(std::getenv("YAMA_TOOM_CUBIC"),"enable exact Toom test");
+  const P a={(Z(1)<<510000)+3,-(Z(1)<<610000)+5,(Z(1)<<630000)-13};
+  const P b={-(Z(1)<<550000)+19,(Z(1)<<665000)+29,(Z(1)<<730000)-41};
+  ck(emul(a,b)==emulDense(a,b)&&emul(a,a)==emulDense(a,a),"Toom equals dense cubic quotient");
+  note("cubic Toom controls PASS",2);return 0;
+ }
+
  if(argc>1&&std::string(argv[1])=="--mixed-control"){
   for(unsigned bits:{360000,850000}){
    P a(36),b(36),c(36);
@@ -542,4 +569,5 @@ if(argc>1&&std::string(argv[1])=="--pool")return runPool(argc,argv);
  if(bits(h)<1024)std::cout<<"rough cap "<<h<<std::endl;
  if(n==189||n==1701||n==1750329)ck(h==1,"reference cap not 1");
 }
+
 

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "signed-cubic-root-image-input": {
+      "title": "signed cubic root image input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SignedCubicRootImage",
+      "declaration": "Yamamura.Research.SignedCubicRootImage.cubic_collision_dichotomy",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

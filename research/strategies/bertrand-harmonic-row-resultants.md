@@ -59,3 +59,7 @@ Replay (Python 3.12.16, python-flint 0.9.0):
 Verification: Lean 4.36.0 via Elan, 5,420 jobs, two kernel module replays and eight harness tests passed. The module has four direct and 4,357 transitive imports. Exact Python/FLINT replay took 39.177 seconds wall time, peak child RSS 26,248 KiB.
 
 First remaining obligation: use the exact filters to prove a degree-adaptive noncancellation theorem or a positive source of witnesses. In particular \(t=1\) (fully split) has no second row, so the present proof does not touch that sector.
+
+## Lean verification status
+
+`Yamamura.Research.BertrandHarmonicRows` compiles under Lean 4.36 and is kernel-checked: the row coefficient algebra, monomial collapse of the Bertrand row modulo the unique denominator prime, fixed-size resultant nonvanishing with the degree-loss factor, and the common-root interface. Registered as graph node `bertrand-harmonic-rows-input`. The finite scan, height/depth applications, and the fully split sector remain unformalized.

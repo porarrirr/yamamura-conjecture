@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "third-degree-below-prime-input": {
+      "title": "third degree below prime input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ThirdDegreeBelowPrime189",
+      "declaration": "Yamamura.Research.ThirdDegreeBelowPrime189.valuation_parity_arithmetic",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

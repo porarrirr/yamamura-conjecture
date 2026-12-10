@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "oriented-band-content-input": {
+      "title": "oriented band content signs input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.OrientedBandContentSigns",
+      "declaration": "Yamamura.Research.OrientedBandContentSigns.eval_eq_eval_modByMonic",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

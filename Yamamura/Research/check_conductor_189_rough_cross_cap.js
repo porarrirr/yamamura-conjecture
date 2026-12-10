@@ -307,3 +307,222 @@ if(typeof process!=='undefined'){
   check(k===10,'full complementary control count');
  }
 }
+const bl=x=>{if(!x)return 0;const s=abs(x).toString(16);return (s.length-1)*4+Math.ceil(Math.log2(parseInt(s[0],16)+1));};
+const eye=[1n,0n,0n,1n];
+const mm=([a,b,c,d],[e,f,g,h])=>[a*e+b*g,a*f+b*h,c*e+d*g,c*f+d*h];
+const ordered=(a,b,M)=>{
+ if(a<0n){a=-a;M=[-M[0],-M[1],M[2],M[3]];}
+ if(b<0n){b=-b;M=[M[0],M[1],-M[2],-M[3]];}
+ if(a<b){[a,b]=[b,a];M=[M[2],M[3],M[0],M[1]];}
+ return [a,b,M];
+};
+const apply=(M,a,b)=>ordered(M[0]*a+M[1]*b,M[2]*a+M[3]*b,M);
+const advance=(a,b,M)=>{
+ const q=a/b;return [b,a-q*b,[M[2],M[3],M[0]-q*M[2],M[1]-q*M[3]]];
+};
+const half=(a,b)=>{
+ const n=bl(a),m=n>>1,stop=1n<<BigInt(m);
+ if(b<stop)return eye;
+ let c=a,d=b,M=eye;
+ if(n>768){
+  const k=BigInt(m),A=half(a>>k,b>>k);
+  const [x,y,T]=apply(A,a,b);
+  if(x<a&&y<b){c=x;d=y;M=T;}
+  if(d<stop)return M;
+  [c,d,M]=advance(c,d,M);
+  if(d<stop)return M;
+  const s=bl(c),r=BigInt(Math.max(0,2*m-s));
+  const ch=c>>r,dh=d>>r;
+  if(bl(ch)<n){
+   const B=half(ch,dh),[x,y,T]=apply(B,c,d);
+   if(x<c&&y<d){c=x;d=y;M=mm(T,M);}
+  }
+ }
+ while(d>=stop)[c,d,M]=advance(c,d,M);
+ return M;
+};
+const gcdHalf=(x,y)=>{
+ let a=abs(x),b=abs(y);if(a<b)[a,b]=[b,a];
+ while(b&&bl(a)>1200){
+  const M=half(a,b),[x,y]=apply(M,a,b);
+  if(x<a&&y<b){a=x;b=y;}else [a,b]=[b,a%b];
+ }
+ return gcd0(a,b);
+};
+const exactMul=(a,b)=>{
+ if(!a.length||!b.length)return [];
+ const size=v=>Math.max(...v.map(x=>abs(x).toString(16).length))*4;
+ const w=BigInt(size(a)+size(b)+Math.ceil(Math.log2(Math.min(a.length,b.length)))+2);
+ const base=1n<<w,mask=base-1n,half=base>>1n;
+ const B=Math.max(1,Math.min(Math.max(a.length,b.length),Math.floor(100000000/Number(w))));
+ const pack=a=>{let z=0n;for(let j=a.length-1;j>=0;j--)z=(z<<w)+a[j];return z;};
+ const blocks=a=>Array.from({length:Math.ceil(a.length/B)},(_,j)=>[pack(a.slice(j*B,(j+1)*B)),Math.min(B,a.length-j*B)]);
+ const A=blocks(a),C=a===b?A:blocks(b),v=Array(a.length+b.length-1).fill(0n);
+ for(let i=0;i<A.length;i++)for(let j=a===b?i:0;j<C.length;j++){
+  let z=A[i][0]*C[j][0],factor=a===b&&i!==j?2n:1n,len=A[i][1]+C[j][1]-1;
+  for(let t=0;t<len;t++){let d=z&mask;if(d>=half)d-=base;v[(i+j)*B+t]+=factor*d;z=(z-d)>>w;}
+  check(z===0n,'signed block has no carry');
+ }
+ return v;
+};
+const exactCubic=(A,d)=>{
+ const eq=cyclo(d),m=eq.length-1;
+ const red=a=>trim(reducePoly(a,eq)[0]),mul=(x,y)=>red(exactMul(x,y));
+ const Z=[[],[],[]];A.forEach((x,i)=>Z[i%3].push(x));
+ const [a,b,c]=Z.map(red),cube=x=>mul(mul(x,x),x);
+ const r=[cube(a),red([0n,...cube(b)]),red([0n,0n,...cube(c)]),red([0n,...mul(mul(a,b),c)])];
+ return trim(Array.from({length:m},(_,i)=>(r[0][i]??0n)+(r[1][i]??0n)+(r[2][i]??0n)-3n*(r[3][i]??0n)));
+};
+const down21=(A,report=()=>{})=>{
+ const W=[Array(7).fill(0n),Array(7).fill(0n)];
+ for(let i=0;i<A.length;i++){
+  const a=i%3,b=5*i%7;if(a===2){W[0][b]-=A[i];W[1][b]-=A[i];}else W[a][b]+=A[i];
+ }
+ const r7=x=>trim(reducePoly(x,cyclo(7))[0]);
+ const [a,b]=W.map(r7),ab=exactMul(a,b),aa=exactMul(a,a),bb=exactMul(b,b),v=r7(Array.from({length:Math.max(aa.length,ab.length,bb.length)},(_,i)=>(aa[i]??0n)-(ab[i]??0n)+(bb[i]??0n)));
+ report('K7',v);
+ const poly=[-1n,-2n,1n,1n],red=x=>trim(reducePoly(x,poly)[0]);
+ let x=[1n],y=[],u=[0n,0n,0n],w=[0n,0n,0n];
+ for(let i=0;i<v.length;i++){
+  for(let j=0;j<3;j++){u[j]+=v[i]*(x[j]??0n);w[j]+=v[i]*(y[j]??0n);}
+  const z=Array.from({length:Math.max(x.length,y.length+1)},(_,j)=>(x[j]??0n)+(y[j-1]??0n));
+  [x,y]=[y.map(a=>-a),red(z)];
+ }
+ const uu=exactMul(u,u),uw=[0n,...exactMul(u,w)],ww=exactMul(w,w);
+ const T=red(Array.from({length:Math.max(uu.length,uw.length,ww.length)},(_,i)=>(uu[i]??0n)+(uw[i]??0n)+(ww[i]??0n)));
+ report('real7',T);
+ const M=Array.from({length:3},()=>Array(3).fill(0n));
+ let c=T;
+ for(let i=0;i<3;i++){for(let j=0;j<3;j++)M[j][i]=c[j]??0n;c=red([0n,...c]);}
+ return bareiss(M);
+};
+const fullNormExact=(A,report=()=>{})=>{
+ const B=exactCubic(A,63);report('K63',B);
+ const C=exactCubic(B,21);report('K21',C);
+ return down21(C,report);
+};
+const norm7exact=(A)=>{
+ const v=trim(reducePoly(A,cyclo(7))[0]);
+ const poly=[-1n,-2n,1n,1n],red=x=>trim(reducePoly(x,poly)[0]);
+ let x=[1n],y=[],u=[0n,0n,0n],w=[0n,0n,0n];
+ for(let i=0;i<v.length;i++){
+  for(let j=0;j<3;j++){u[j]+=v[i]*(x[j]??0n);w[j]+=v[i]*(y[j]??0n);}
+  const z=Array.from({length:Math.max(x.length,y.length+1)},(_,j)=>(x[j]??0n)+(y[j-1]??0n));
+  [x,y]=[y.map(a=>-a),red(z)];
+ }
+ const uu=exactMul(u,u),uw=[0n,...exactMul(u,w)],ww=exactMul(w,w);
+ const T=red(Array.from({length:Math.max(uu.length,uw.length,ww.length)},(_,i)=>(uu[i]??0n)+(uw[i]??0n)+(ww[i]??0n)));
+ 
+ const M=Array.from({length:3},()=>Array(3).fill(0n));
+ let c=T;
+ for(let i=0;i<3;i++){for(let j=0;j<3;j++)M[j][i]=c[j]??0n;c=red([0n,...c]);}
+ return bareiss(M);
+};
+
+const bits=x=>{const h=abs(x).toString(16);return h==='0'?0:(h.length-1)*4+Math.ceil(Math.log2(parseInt(h[0],16)+1));};
+const roughFast=(R,D)=>{
+ let m=abs(R),s=0;while(m>1n){const g=gcdHalf(m,D);if(g===1n)break;m/=g;s++;}
+ return [m,s];
+};
+const exactTarget=out=>{
+ const t=Date.now(),n=1750329,{A,D}=cleared(n);
+ out({stage:'cleared',bits:bits(D),ms:Date.now()-t});
+ const R=fullNormExact(A,(name,v)=>out({stage:name,bits:v.reduce((p,x)=>Math.max(p,bits(x)),0),ms:Date.now()-t}));
+ out({stage:'exact R189',bits:bits(R),ms:Date.now()-t});
+ for(const d of [3,7,9]){
+  const x=additiveFold(A,d);let v;
+  if(d===3)v=norm3(A);
+  else if(d===7)v=norm7exact(x);
+  else {const [a,b]=exactCubic(x,3);v=(a??0n)**2n-(a??0n)*(b??0n)+(b??0n)**2n;}
+  const [m,s]=roughFast(v,D);
+  out({stage:'other rough norm',d,bits:bits(m),strips:s,ms:Date.now()-t});
+  const q=gcdHalf(m,R%m);
+  out({stage:'common rough cap',d,bits:bits(q),q:String(q),ms:Date.now()-t});
+ }
+};
+const confirmAlternate=()=>{
+ for(const n of [189,1701]){
+  const {A}=cleared(n),P=fullNormExact(A);
+  check(P===normThreeSeven(189,A),'exact independent full norm');
+  for(const q of [199n,211n,223n,69931n])check(md(P,q)===norm189Reduced(A.map(x=>md(x,q)),q),'exact-to-modular norm');
+  check(norm7exact(additiveFold(A,7))===normInteger(n,7,A),'two exact R7 norms');
+ }
+ for(let j=1;j<=70;j++){
+  const a=5n**BigInt(347+j)+BigInt(j*j),b=7n**BigInt(307+j)+BigInt(j*j*j);
+  check(gcdHalf(a,b)===lgcd(a,b),'recursive gcd checks');
+ }
+};
+confirmAlternate();
+if(typeof process!=='undefined'&&process.argv.includes('--exact-target')){
+ exactTarget(z=>console.log(JSON.stringify(z)));
+}
+
+
+const primePool=(L,U)=>{
+ const a=new Uint8Array(U-L+1);a.fill(1);
+ for(const p of primes(Math.floor(Math.sqrt(U)))){
+  let v=Math.max(p*p,Math.ceil(L/p)*p);for(;v<=U;v+=p)a[v-L]=0;
+ }
+ const out=[];for(const r of [1,4,16])for(let p=L+(r-L%63+63)%63;p<=U;p+=63)if(p>1&&a[p-L])out.push(BigInt(p));
+ return out;
+};
+const markedPoolGcd=(R,L,U,block=2000000)=>{
+ const rows=[];
+ for(let lo=L;lo<=U;lo+=block){
+  const hi=Math.min(U,lo+block-1),P=primePool(lo,hi);
+  if(P.length)rows.push({lo,hi,M:prod(P),count:P.length});
+ }
+ const M=prod(rows.map(x=>x.M)),G=gcdHalf(R,M),primes=[];
+ if(G!==1n)for(const row of rows){
+  const g=gcdHalf(G,row.M);
+  if(g!==1n)for(const p of primePool(row.lo,row.hi))if(g%p===0n)primes.push(String(p));
+ }
+ return {L,U,count:rows.reduce((t,x)=>t+x.count,0),hits:primes,product:String(G)};
+};
+
+const poolControls=()=>{
+ for(const [n,U,want] of [[189,10100,'379'],[1701,70000,'69931']]){
+  const {A}=cleared(n),R=fullNormExact(A),z=markedPoolGcd(R,n+1,U,20000);
+  check(z.hits.join(',')===want,'direct prime product vs known actual station');
+  console.log(JSON.stringify({n,...z}));
+ }
+};
+
+const stationAndMark=(A,p)=>{
+ const a=A.map(x=>md(x,p)),Phi=cyclo(189).map(x=>md(x,p));
+ const rem=(m,w)=>{
+  const v=w.map(x=>md(x,p)),b=bipow(p,m.at(-1),p-2n);
+  for(let i=v.length-m.length;i>=0;i--){
+   const c=v[i+m.length-1]*b%p;
+   if(c)for(let j=0;j<m.length;j++)v[i+j]=md(v[i+j]-c*m[j],p);
+  }
+  return trim(v.slice(0,m.length-1));
+ };
+ let S=Phi;
+ for(let u=rem(S,a);u.length;){const v=rem(u,S);S=u;u=v;}
+ if(S.length<=1)return {degree:0,nonresidueFaces:0};
+ const s=rem.bind(null,S);
+ const mul=(a,b)=>s(exactMul(a,b));
+ const pow=(a,e)=>{let v=[1n];while(e){if(e&1n)v=mul(v,a);a=mul(a,a);e>>=1n;}return v;};
+ const J=[1,2,4,8,16,31,32,47,55,59,61,62];
+ const E=Array(S.length-1).fill(0n);
+ for(const j of J){const a=pow([0n,1n],3n*BigInt(j));for(let i=0;i<a.length;i++)E[i]=(E[i]+a[i])%p;}
+ const E2=mul(E,E),L=E.slice(),u=(p+1n)/2n,K=E.map((a,i)=>md((a-(E2[i]??0n))*u,p));
+ L[0]=(L[0]+1n)%p;K[0]=(K[0]+8n)%p;
+ const W=pow(mul(L,K),(p-1n)/2n);
+ const sign=(W[0]===1n&&W.slice(1).every(x=>x===0n))?1:(W[0]===p-1n&&W.slice(1).every(x=>x===0n))?-1:0;
+ return {degree:S.length-1,markSign:sign,eta:E.map(String),shape:S.map(String)};
+};
+
+poolControls();
+for(const [n,p,w] of [[189,379n,-1],[1701,69931n,-1]]){
+ const z=stationAndMark(cleared(n).A,p);check(z.degree===1&&z.markSign===w,'exact known beta mark');
+}
+if(typeof process!=='undefined'&&process.argv.includes('--exact-scan')){
+ const i=process.argv.indexOf('--exact-scan'),L=Number(process.argv[i+1]),U=Number(process.argv[i+2]);
+ check(Number.isSafeInteger(L)&&Number.isSafeInteger(U)&&L>1750329&&L<=U&&U<=1000000000,'above-degree prime-pool bounds');
+ const t=Date.now(),{A}=cleared(1750329),R=fullNormExact(A);check(bits(R)===272696107,'large exact norm size');
+ const z=markedPoolGcd(R,L,U,20000000);
+ const hitDepth=z.hits.map(p=>{const P=BigInt(p);let v=R,t=0;while(v%P===0n){v/=P;t++;}return {p,v:t,mod189:Number(P%189n),...stationAndMark(A,P)};});
+ console.log(JSON.stringify({...z,hitDepth,ms:Date.now()-t}));
+}

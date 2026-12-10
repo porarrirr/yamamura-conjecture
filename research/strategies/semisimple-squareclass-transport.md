@@ -79,7 +79,7 @@ rho=1 control at (n,p)=(441,11), and repeated K controls
 at (1681,7) and (6889,13). No assumption of squarefree K
 is made. This does not apply when p divides n or a retained
 depth reaches J. Lean, Mathlib cache, project tests and
-verifier NOT RUN. First formal goal: the derivative at
+Lean 4.36.0 compiles `Yamamura.Research.SemisimpleSquareclassTransport` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.SemisimpleSquareclassTransport` and `Yamamura.Target`; import/axiom audit clean).
 an active root and the norm product with multiplicity.
 
 ## Lean verification status

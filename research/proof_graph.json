@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "finite-digit-transport-input": {
+      "title": "finite digit transport input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FiniteDigitTransport",
+      "declaration": "Yamamura.Research.FiniteDigitTransport.prefix_transport",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -24,3 +24,7 @@ lake exe cache get Mathlib.NumberTheory.NumberField.Norm \
 python3 -m unittest discover -s tests
 python3 scripts/verify.py
 ```
+
+## Lean verification status
+
+All five modules compile under Lean 4.36 and are kernel-checked: `CyclotomicResultantIntegralNorm` (resultant equals signed integral norm at primitive roots), `ClearedTruncatedLog` (LCM-cleared harmonic polynomial maps exactly to `D·F_n`), `BinaryMonomialResultant` (binary monomial reduction forces nontrivial conductor resultants nonzero), `ActualBinaryResultant` (nonvanishing actual resultants), and `TruncatedLogConductorProduct` (the conductor product is `D^(n−1)(−1)^(n(n−1)/2)·disc(F_n)/n`, and at odd square degrees an odd prime exponent in its absolute integer product implies the rational discriminant is not a square). Registered as graph nodes `cyclotomic-resultant-integral-norm-input`, `cleared-truncated-log-input`, `binary-monomial-resultant-input`, `actual-binary-resultant-input`, `truncated-log-conductor-product-input`. Existence of a successful probe for every strict-Q3 odd square remains unformalized.

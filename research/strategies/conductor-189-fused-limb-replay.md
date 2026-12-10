@@ -65,3 +65,7 @@ Optional new code saves each of the final three cubic summands to a `checkpoint.
 g++ -O3 -std=c++17 Yamamura/Research/check_189_final_fibers.cpp -lgmpxx -lgmp -o /tmp/check-final-fibers
 /tmp/check-final-fibers /path/to/saved-stage4 /path/to/saved-stage5
 ```
+
+## Lean verification status
+
+`Yamamura.Research.Conductor189FusedNorm` compiles under Lean 4.36 and is kernel-checked: conductor anchor arithmetic at `n = 26040609`, split-prime sieve dimensions for the `p ≡ 1 mod 189` exclusion class, excluded-class congruence arithmetic, and replay dimensions. Registered as graph node `conductor-189-fused-norm-input`. The composite norm gcd computation, tensor contractions, and signed-cap GCD remain unformalized.

@@ -94,7 +94,47 @@ static P conv(const P&a,const P&b){
  }return v;
 }
 static P k63(const P&a){return red(a,phi,36);}
-static P kmul(const P&a,const P&b){return red(conv(a,b),phi,36);}
+
+static P kmul(const P&a,const P&b){
+ if(a.empty()||b.empty())return {};
+ if(bits(a)+bits(b)<1000000)return red(conv(a,b),phi,36);
+ const size_t d=36,w=bits(a)+bits(b)+8;
+ static const auto reductions=[](){
+   std::vector<std::vector<std::pair<size_t,int>>> L(71);
+   for(size_t j=0;j<71;j++){
+    P t(j+1);t[j]=1;t=red(std::move(t),phi,36);
+    for(size_t i=0;i<t.size();i++)if(t[i]!=0)L[j].emplace_back(i,t[i].get_si());
+   }
+   return L;
+ }();
+ // Pack lazily and reduce each digit immediately; do not materialize a
+ // 71-term convolution, or both complete packed inputs, at the large degree.
+ const size_t B=std::max<size_t>(1,std::min(std::max(a.size(),b.size()),1400000000/w));
+ auto pack=[&](const P &v,size_t start){Z z;
+  for(size_t i=std::min(start+B,v.size());i>start;--i){z<<=w;z+=v[i-1];}
+  return z;
+ };
+ P out(d);const Z base=Z(1)<<w;
+ for(size_t i=0;i<a.size();i+=B){
+  const Z A=pack(a,i);
+  for(size_t j=&a==&b?i:0;j<b.size();j+=B){
+   const bool off=&a==&b&&i!=j;
+   Z z=(&a==&b&&i==j)?Z(A*A):Z(A*pack(b,j)),r;
+   const size_t len=std::min(B,a.size()-i)+std::min(B,b.size()-j)-1;
+   for(size_t k=0;k<len;k++){
+    mpz_fdiv_r_2exp(r.get_mpz_t(),z.get_mpz_t(),w);
+    mpz_fdiv_q_2exp(z.get_mpz_t(),z.get_mpz_t(),w);
+    if(mpz_tstbit(r.get_mpz_t(),w-1)){r-=base;z+=1;}
+    for(auto [idx,s]:reductions[i+j+k]){
+     const long c=s*(off?2:1);
+     if(c>0)mpz_addmul_ui(out[idx].get_mpz_t(),r.get_mpz_t(),c);
+     else mpz_submul_ui(out[idx].get_mpz_t(),r.get_mpz_t(),-c);
+    }
+   }ck(z==0,"signed unpack (reduced)");
+  }
+ }
+ trim(out);return out;
+}
 static P emul(const P&a,const P&b){return red(conv(a,b),cubic,3);}
 static P kconj(const P&a,unsigned g){
  P b(63);for(size_t i=0;i<a.size();i++)b[i*g%63]+=a[i];return red(std::move(b),phi,36);
@@ -136,14 +176,18 @@ static P in_real_cubic(P A){
  v.resize(3);return v;
 }
 static Z strip(Z x,const Z&D){x=abs(x);while(x>1){const Z g=gcd(x,D);if(g==1)break;mpz_divexact(x.get_mpz_t(),x.get_mpz_t(),g.get_mpz_t());}return x;}
+
 static Z cap(const P&v,const Z&D){
- const Z g=gcd(gcd(v[0],v[1]),v[2]);ck(g>0,"zero norm element");note("content bits",bits(g));
- const Z a=v[0]/g,b=v[1]/g,c=v[2]/g;
+ const Z &a=v[0],&b=v[1],&c=v[2];
  const Z B=28*c*c-a*b,C=b*b-c*(a+21*c);
  note("quadratic B bits",bits(B));note("quadratic C bits",bits(C));
- const Z h=gcd(B,C);note("raw primitive cap bits",bits(h));
- if(h==0){ck(b==0&&c==0,"both rank quadratics zero");return strip(g,D);}
- return strip(g,D)*strip(strip(h,gcd(b,c)),D);
+ Z h=gcd(B,C);note("raw two-quadratic gcd bits",bits(h));
+ if(h==0){ck(b==0&&c==0&&a!=0,"both rank quadratics zero");return strip(a,D);}
+ h=strip(std::move(h),D);note("rough two-quadratic gcd bits",bits(h));
+ if(h==1)return h;
+ const Z x=a%h,y=b%h,z=c%h;
+ const Z A=(x+21*z)*(x+21*z)-y*(21*y+28*z);
+ return gcd(h,A);
 }
 int main(int argc,char**argv){
  const unsigned n=argc>1?std::stoul(argv[1]):1701;

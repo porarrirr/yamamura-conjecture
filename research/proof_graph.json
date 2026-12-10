@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "small-singular-band-table-input": {
+      "title": "small singular band table input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SmallSingularBandTable",
+      "declaration": "Yamamura.Research.SmallSingularBandTable.exponent_box_census_arithmetic",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

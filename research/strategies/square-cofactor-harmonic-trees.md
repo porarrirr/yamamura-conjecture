@@ -165,8 +165,7 @@ though 7 also divides the degree.
 
 Replay `node Yamamura/Research/check_square_cofactor_harmonic_trees.js`.
 Use `--survey` for p<=547 except 397 and `--extended`
-for 548<=p<=997, and `--more` for 998<=p<=1379 except 1277. Hosted V8 PASS; Lean/cache,
-test suite and full repository verifier NOT RUN. First formal
+for 548<=p<=997, and `--more` for 998<=p<=1379 except 1277. Hosted V8 PASS. Lean 4.36.0 compiles `Yamamura.Research.PureWildNormClasses` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.PureWildNormClasses` and `Yamamura.Target`; import/axiom audit clean). First formal
 goal: the norm of the uniformizer and principal-unit minimum
 comparison after the existing binomial lemma, then the
 integer-valued interpolation and finite extinction certificate.

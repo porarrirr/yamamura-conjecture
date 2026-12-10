@@ -126,3 +126,38 @@ const jet379=()=>{
 };
 
 jet379();
+
+const jetStress=()=>{
+ let cases=0,deeper=0,square=0,nonsquare=0;
+ const vP=(x,p,h)=>{let i=0;while(i<h&&x%p===0n){x/=p;i++;}return i;};
+ const eq=x=>x**3n-21n*x-28n;
+ for(const p0 of primes(600)){
+  if(p0<=3||p0===7)continue;
+  const p=BigInt(p0),m=p**5n,roots=Array.from({length:p0},(_,i)=>BigInt(i)).filter(x=>eq(x)%p===0n);
+  if(roots.length!==3)continue;
+  const lifts=roots.map(x=>{for(let D=p;D<m;D*=p){
+   const a=md((eq(x)/D)*bipow(p,md(3n*x*x-21n,p),p-2n),p);x=md(x-D*a,D*p);
+  }check(eq(x)%m===0n,"lift");return x;});
+  for(let i=0;i<3;i++)for(let k=1;k<=3;k++)for(let mode=0;mode<5;mode++){
+   const P=p**BigInt(k),X=lifts[(i+1)%3],Y=lifts[(i+2)%3];
+   const r=md(lifts[i]+(mode===0?p*P:P),m),T=md(eq(r),m);
+   const div=(x)=>bipow(m,md(x,m),p**4n*(p-1n)-1n);
+   // Different heights, equal height, and exactly one extra cancellation.
+   const q=mode===0?P:mode===1?p*P:mode===2?P:
+      md(T*div((mode===3?X:Y)-r)+p*P,m);
+   const [u,v]=[X,Y].map(x=>md(x*x+r*x+r*r-21n+q,m));
+   const Ku=vP(u,p,5),Kv=vP(v,p,5),K=Math.min(vP(q,p,5),vP(T,p,5));
+   check(K===k&&Math.min(Ku,Kv)===K,"exact minimum over p^5");
+   check(mode<3|| (mode===3?Ku>K&&Kv===K:Kv>K&&Ku===K),"one deeper root");
+   const Q=q/P%p,D=T/P%p,d=md(3n*r*r-21n,p);
+   const out=md(Q*Q+(3n*r*Q*D+D*D)*bipow(p,d,p-2n),p);
+   check(out===u/P*(v/P)%p,"two-jet product at minimum depth");
+   if(!out)deeper++;
+   else if(bipow(p,out,(p-1n)/2n)===1n)square++;
+   else nonsquare++;
+   cases++;
+  }
+ }
+ console.log({depthStress:cases,deeper,square,nonsquare});
+};
+jetStress();

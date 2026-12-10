@@ -47,7 +47,7 @@ With a single arbitrary mod-p representative (a=1), the one-evaluation method re
 
 Hosted V8 tests use the actual normalized harmonic coefficients and exact quotient rings Z/(p^K)[X]/Phi_d(X), with d|n. At each exact xi=X compare two different approximate representatives at a=1,2 and evaluate both directly. All 40 second-, 40 third-, and 40 fourth-order comparisons pass and hit the stated precision exactly (fourth order measured after clearing 6 at 3). These include n=25,p=31 and p=11; n=441,p=7 with orders 3 and 21; n=225,p=3 with orders 5 and 15, including eight sharp quadratic-correction losses at 3; other ramified mixed cases at p=5. For n=225,p=3, order 15, a=1, the valuation of the error is 8 for both zero and quadratic correction, and 9 after the cubic one. All tested identities concern the actual F_n, not synthetic perturbations of its coefficients.
 
-Replay `node Yamamura/Research/check_critical_precision_gain.js`. Node CLI, Lean 4.36/Mathlib, cache, fresh checkout, repository tests and verifier NOT RUN. First formal goals: the Taylor coefficient lower bounds for the divided geometric derivative and the square completion; then the finite etale quotient bridge. Universal pointwise selection and angular noncancellation remain open. No Target, Result, graph, route or CI changes.
+Lean 4.36.0 compiles `Yamamura.Research.CriticalPrecisionGain` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.CriticalPrecisionGain` and `Yamamura.Target`; import/axiom audit clean).
 
 ## Lean verification status
 

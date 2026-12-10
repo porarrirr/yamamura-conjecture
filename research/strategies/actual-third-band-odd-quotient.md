@@ -120,8 +120,7 @@ cyclotomic polynomials, all 242 factors of the old example,
 controls, and the p=29 control.
 `Yamamura/Research/ActualThirdBandOddQuotient.lean` adds
 an ordinary `by decide` candidate for the corrected finite
-seeds, order checks and table. Lean, cache, test harness
-and full verifier NOT RUN; the local bridges remain prose. First formal goal: the
+seeds, order checks and table. Lean 4.36.0 compiles `Yamamura.Research.ActualThirdBandOddQuotient` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (build jobs incl. kernel replays of `Yamamura.Research.ActualThirdBandOddQuotient` and `Yamamura.Target`; import/axiom audit clean). The local bridges remain prose. First formal goal: the
 corrected K_3 seed and the quadratic norm/finite-cycle
 table, then the actual resultant bridge. The complete
 band table does not provide a prime for every prescribed

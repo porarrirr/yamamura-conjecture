@@ -199,3 +199,7 @@ polynomial product after clearing denominators, the affine
 invariance, the period-three identity and the corrected
 19-adic coefficient. The Chebotarev and general local-field
 bridges are mathematical arguments, not Lean declarations.
+
+## Lean verification status
+
+`Yamamura.Research.FrobeniusInversionSupport` compiles under Lean 4.36 and is kernel-checked: affine invariance of translation differences, iterated difference periodicity, the cleared cubic-translate norm product `13/4`, corrected coefficient and old root failure certificates, and three-cycle pair sign arithmetic. Registered as graph node `frobenius-inversion-support-input`. Chebotarev density and local-field bridges remain prose arguments.

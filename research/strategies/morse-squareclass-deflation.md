@@ -95,7 +95,7 @@ The local replay computes the complementary sign both by its
 finite-field discriminant and by distinct-degree parity.
 It lifts xi by powers of the residue variable in the unramified
 quotient, using the fact that powers of p raise precision in
-1+pO. Lean, Mathlib cache, project tests and verifier NOT RUN.
+Lean 4.36.0 compiles `Yamamura.Research.MorseSquareclassDeflation` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.MorseSquareclassDeflation` and `Yamamura.Target`; import/axiom audit clean).
 First formal target: the within-cluster squareclass and the
 finite-field Vandermonde parity; first research gap: prove a
 useful sign restriction on the actual B/curvature data in a

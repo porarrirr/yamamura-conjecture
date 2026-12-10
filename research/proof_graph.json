@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "quartic-signed-monodromy-input": {
+      "title": "quartic signed monodromy input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.QuarticSignedMonodromy",
+      "declaration": "Yamamura.Research.QuarticSignedMonodromy.quartic_collision_dichotomy",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -130,7 +130,7 @@ Hosted V8 PASS: 304 strict nonidentity coefficient-row
 checks, 22 independent tame/identity corrections and two
 pure-wild leading coefficients, folding the original
 harmonic coefficients in the cyclotomic quotients.
-No Lean/cache/test harness/verifier was run.
+Lean 4.36.0 compiles `Yamamura.Research.WildDepthTwo` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.WildDepthTwo` and `Yamamura.Target`; import/axiom audit clean).
 First formal goal: reciprocal shell cancellation and the
 strict valuation comparison, then the pure-wild norm
 bridge. First mathematical goal: determine whether the

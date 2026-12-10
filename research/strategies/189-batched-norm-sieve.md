@@ -134,7 +134,7 @@ Replay `node Yamamura/Research/check_189_batched_norm_sieve.js`.
 The baseline scan is optional (`--wide`), the rest is
 `--extended`, with independent
 small controls and segment-specific `--range LOW HIGH [--crt]`.
-Lean/cache/repo tests/full verifier NOT RUN.
+Lean 4.36.0 compiles `Yamamura.Research.CyclicNormTowerSieve` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.CyclicNormTowerSieve` and `Yamamura.Target`; import/axiom audit clean).
 First formal goal: establish the exact cyclic norm chain
 and no-carry bound, then modular resultants.
 First mathematical goal: find the guaranteed larger prime

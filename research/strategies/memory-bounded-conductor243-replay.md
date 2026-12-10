@@ -189,7 +189,7 @@ also matched one-shot results and direct roots for both branches
 in a toy CRT cofactor, across 32 fresh one-term invocations with
 changing lane widths and alternating reduction backends.
 Both branch journals were byte-identical to their one-shot
-versions, and two changed-fold and two wrong-branch attempts
-were refused. Lean 4.36.0, the eight project tests and the
+versions (branch gcds 487 and 1), and two changed-fold and two
+wrong-branch attempts were refused. Lean 4.36.0, the eight project tests and the
 ordinary verifier (4,200 jobs and kernel replays) passed.
 The large actual branch gcds are still separate computations.

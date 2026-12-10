@@ -195,3 +195,107 @@ if(typeof process!=="undefined"){
   console.log(JSON.stringify(run(lo,hi,process.argv.includes("--crt")?scanCRT:scanNorm)));
  }
 }
+
+const phi21=[1,-1,0,1,-1,0,1,0,-1,1,0,-1,1];
+const modularRing=(d,eq,m)=>{
+ const degree=eq.length-1,ts=eq.flatMap((x,i)=>x&&i<degree?[[i,BigInt(x)]]:[]);
+ const red=a=>{
+  a=a.slice();
+  for(let j=a.length-1;j>=degree;j--)if(a[j]){
+   for(const [i,v] of ts)a[j-degree+i]=cutMod(a[j-degree+i]-v*a[j],m);
+  }
+  return trim(a.slice(0,degree));
+ };
+ const w=BigInt(2*m.toString(2).length+Math.ceil(Math.log2(degree))+1),mask=(1n<<w)-1n;
+ const pack=v=>{let q=0n;for(let i=v.length-1;i>=0;i--)q=(q<<w)|v[i];return q;};
+ const mul=(a,b)=>{
+  if(!a.length||!b.length)return [];
+  let q=pack(a)*pack(b);const z=Array(a.length+b.length-1);
+  for(let i=0;i<z.length;i++){z[i]=(q&mask)%m;q>>=w;}
+  assert(q===0n,'packed relative multiplication');return red(z);
+ };
+ const shift=(v,k)=>red(Array(k).fill(0n).concat(v));
+ const conj=(a,g)=>{
+  const b=Array(d).fill(0n);for(let i=0;i<a.length;i++)b[i*g%d]=a[i];return red(b);
+ };
+ return {red,mul,shift,conj};
+};
+const norm189Reduced=(A,M)=>{
+ const cubic=(v,d,eq)=>{
+  const {red,mul,shift}=modularRing(d,eq,M),z=[[],[],[]];
+  for(let i=0;i<v.length;i++)z[i%3].push(v[i]);
+  const [a,b,c]=z.map(red),cube=x=>mul(mul(x,x),x);
+  const terms=[cube(a),shift(cube(b),1),shift(cube(c),2),shift(mul(mul(a,b),c),1)];
+  return trim(Array.from({length:eq.length-1},(_,i)=>cutMod((terms[0][i]??0n)+(terms[1][i]??0n)+(terms[2][i]??0n)-3n*(terms[3][i]??0n),M)));
+ };
+ let v=cubic(cubic(A,63,phi[63]),21,phi21);
+ const {mul,conj}=modularRing(21,phi21,M);
+ for(const [g,s,r] of [[8,1,2],[10,3,2],[10,1,3]]){
+  let q=v;for(let i=1;i<r;i++)q=mul(q,conj(v,power(g,s*i,21)));v=q;
+ }
+ assert(v.length<=1,'relative norm lands in scalar');return v[0]??0n;
+};
+const scanNormReduced=(C,ps,Q=128)=>{
+ const hit=[];
+ for(let i=0;i<ps.length;i+=Q){
+  const vec=ps.slice(i,i+Q),m=product(vec.map(BigInt));
+  const g=bigGcd(norm189Reduced(foldedMod(C,m),m),m);
+  if(g!==1n)for(const p of vec)if(g%BigInt(p)===0n)hit.push(p);
+ }
+ return {count:ps.length,hit,batches:Math.ceil(ps.length/Q)};
+};
+
+const batchResidueTree=(ms)=>{
+ const levels=[ms];let a=ms;
+ while(a.length>1){const b=[];for(let j=0;j<a.length;j+=2)b.push(a[j]*(a[j+1]??1n));levels.push(b);a=b;}
+ return levels;
+};
+const batchResidues=(z,tree)=>{
+ let a=[z%tree.at(-1)[0]];
+ for(let i=tree.length-2;i>=0;i--){
+  const cur=tree[i],b=Array(cur.length);
+  for(let j=0;j<cur.length;j++)b[j]=a[j>>1]%cur[j];
+  a=b;
+ }
+ return a;
+};
+const scanTreeNorm=(C,ps,Q=128)=>{
+ if(!ps.length)return {count:0,hit:[],batches:0};
+ const bundles=[];for(let i=0;i<ps.length;i+=Q)bundles.push(ps.slice(i,i+Q));
+ const ms=bundles.map(a=>product(a.map(BigInt))),tree=batchResidueTree(ms);
+ const all=C.map(q=>q.map(z=>batchResidues(z,tree)));
+ const hit=[];
+ for(let j=0;j<ms.length;j++){
+  const m=ms[j],P=all.map(a=>a[1][j]),A=all.map(a=>a[0][j]),pref=[1n];
+  for(const q of P)pref.push(pref.at(-1)*q%m);
+  let u=invMod(pref.at(-1),m);
+  for(let i=P.length-1;i>=0;i--){A[i]=A[i]*(u*pref[i]%m)%m;u=u*P[i]%m;}
+  A[0]=(A[0]+1n)%m;
+  const g=bigGcd(norm189Reduced(A,m),m);
+  if(g!==1n)for(const p of bundles[j])if(g%BigInt(p)===0n)hit.push(p);
+ }
+ return {count:ps.length,hit,batches:ms.length};
+};
+{
+ let compared=0;
+ for(const n of [189,567,1701]){
+  const C=prep(n,189);
+  for(const M of [69931n**3n,7001317n**2n,1721n*1733n*1741n*1747n]){
+   const A=foldedMod(C,M);
+   assert(norm189(A,M)===norm189Reduced(A,M),'independent reduced-ring norm');
+   compared++;
+  }
+  const P=[1721,1733,1741,1747,1753,1759,1777,69931];
+  assert(JSON.stringify(scanNorm(C,P,3).hit)===JSON.stringify(scanTreeNorm(C,P,3).hit),'remainder-tree batch control');
+ }
+ console.log(JSON.stringify({alternateTowerComparisons:compared}));
+}
+if(typeof process!=="undefined"&&process.argv.includes("--extended")){
+ const C=prep(1750329,189);let count=0,found=[];
+ for(let lo=17500001;lo<=100000000;lo+=2500000){
+  const hi=Math.min(lo+2499999,100000000),z=scanTreeNorm(C,nicePrimes(lo,hi),128);
+  count+=z.count;found=found.concat(z.hit);console.log(JSON.stringify({lo,hi,...z}));
+ }
+ assert(count===386525&&found.length===0,'all marked primes through 100 million');
+ console.log(JSON.stringify({count,found}));
+}

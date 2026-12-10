@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "odd-residue-projected-census-input": {
+      "title": "odd residue projected census input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.OddResidueProjectedCensus",
+      "declaration": "Yamamura.Research.OddResidueProjectedCensus.witness_order_mod_seven",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

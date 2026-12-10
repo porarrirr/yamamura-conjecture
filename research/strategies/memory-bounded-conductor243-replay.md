@@ -193,3 +193,31 @@ versions (branch gcds 487 and 1), and two changed-fold and two
 wrong-branch attempts were refused. Lean 4.36.0, the eight project tests and the
 ordinary verifier (4,200 jobs and kernel replays) passed.
 The large actual branch gcds are still separate computations.
+
+## Independent unsplit replay option
+
+In \(S[X]/(X^{2h}+X^h+1)\), a product lane at exponent \(k\)
+can first be moved to \(r=k\bmod 3h\). If \(r<2h\), add its
+coefficient to slot \(r\); otherwise subtract it from slots
+\(r-h\) and \(r-2h\). Thus wraparound in the unsplit quotient uses
+only additions/subtractions, not multiplication by a dense root
+\(z\). The new runner uses centered modular representatives,
+bounded limb-aligned signed blocks, and direct lane extraction.
+Lean formalizes the period, the two-slot rule, and the balanced
+carry at a limb boundary in `UnsplitCyclotomicDeposit.lean`.
+
+```sh
+g++ -O3 -std=c++17 -Wall -Wextra Yamamura/Research/check_conductor243_unsplit.cpp \
+  -lgmpxx -lgmp -o /tmp/unsplit-243
+/tmp/unsplit-243 --control
+/tmp/unsplit-243 --check-fold "$FOLD243"
+# A full independent alternative; do not overlap it with either large branch.
+/tmp/unsplit-243 "$U" "$FOLD243" 7 --fast
+```
+
+The limb-aligned version passed 300 independent primitive-root
+norm comparisons at conductors 3 to 243, and nine on the exact
+pinned 243-fold reduced modulo the three comparison primes.
+This is an alternative implementation, not a measured
+end-to-end improvement on the pinned giant modulus. No fully
+unsplit 243 gcd is claimed from these checks.

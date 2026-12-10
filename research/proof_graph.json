@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "split-cubic-modular-input": {
+      "title": "split cubic modular input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SplitCubicModular",
+      "declaration": "Yamamura.Research.SplitCubicModular.norm_cubic",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

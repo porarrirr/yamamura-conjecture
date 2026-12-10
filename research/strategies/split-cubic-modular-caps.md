@@ -151,3 +151,7 @@ For the direct unsplit cross-check, compile
 `/tmp/check_full81_mod_unsplit "$U" "$FOLD81"`. Its terminal
 line is `unsplit full conductor 81 gcd_bits=1 UNIT`. The
 native replay used GCC 14.2.0 and GMP 6.3.0.
+
+## Lean verification status
+
+`Yamamura.Research.SplitCubicModular` compiles under Lean 4.36 and is kernel-checked: the cubic tower norm formula as a determinant, the binomial norm identity with degree control, and base change of the multiplication matrices. Registered as graph node `split-cubic-modular-input`. The conductor-243 relative rows and the independent odd-prime locator remain unformalized.

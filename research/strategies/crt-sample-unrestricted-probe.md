@@ -31,3 +31,7 @@ module. Nor does a tower prove pointwise coverage for all roots.
 Reproduce with `python3 scripts/verify.py`. The small finite-field
 calculation can also be checked by evaluating
 `((pow(-2,43,83)-1)*pow(-3,-1,83))%83` in Python.
+
+## Lean verification status
+
+`Yamamura.Research.CRTSampleUnrestricted` compiles under Lean 4.36 and is kernel-checked: the unrestricted band-two probe `83` at exponent `14` has normalized geometric residue `−1 mod 83`, forcing nonsquare actual discriminants at the CRT sample root and along the whole `s₀ · 83^a` tower including ramification. Registered as graph node `crt-sample-unrestricted-input`. The strict-Q3 subtower rotation argument remains prose.

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "crt-sample-unrestricted-input": {
+      "title": "crt sample unrestricted input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CRTSampleUnrestricted",
+      "declaration": "Yamamura.Research.CRTSampleUnrestricted.all_crt_sample_tower",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "cubic-support-cap-input": {
+      "title": "cubic support cap input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CubicSupportCap",
+      "declaration": "Yamamura.Research.CubicSupportCap.cubic_root_from_norm",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

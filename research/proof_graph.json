@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "prime-sector-aliasing-input": {
+      "title": "prime sector aliasing input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimeSectorAliasing",
+      "declaration": "Yamamura.Research.PrimeSectorAliasing.opposite_243_sectors",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

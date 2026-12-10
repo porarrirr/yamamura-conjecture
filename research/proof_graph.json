@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "harmonic-decimation-input": {
+      "title": "harmonic decimation input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.HarmonicDecimation",
+      "declaration": "Yamamura.Research.HarmonicDecimation.shorter_value_zero",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -71,3 +71,7 @@ Dividing the complete signed above-degree product of #504 by J therefore leaves 
 - The expanded n=26,040,609 replay (`/tmp/check-189-cap 26040609 6 /tmp/coords`) was started; an output is not yet claimed here.
 
 Remaining: external cross-conductor cancellation at the same forcing prime, and a uniform pointwise certificate. Neither follows from the internal result. First formal goal: match the explicit adjugate/rank and the scalar-clear support with #504's actual cubic norm and Hilbert bridge.
+
+## Lean verification status
+
+`Yamamura.Research.Conductor189RankCap` compiles under Lean 4.36 and is kernel-checked: zero-pair factorization at distinct labels, the quadratic cut evaluation, the beta polynomial identity at cubic roots, the angular jet factorization and jet pair identity `x + y = −r`, replay dimension arithmetic, and actual split prime congruences. Registered as graph node `conductor-189-rank-cap-input`. Signed layer removal through the single Jacobi symbol, the rough cap computation, and external conductor parity remain unformalized.

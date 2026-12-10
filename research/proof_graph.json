@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "conductor-189-rank-cap-input": {
+      "title": "conductor 189 rank cap input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.Conductor189RankCap",
+      "declaration": "Yamamura.Research.Conductor189RankCap.jet_pair",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

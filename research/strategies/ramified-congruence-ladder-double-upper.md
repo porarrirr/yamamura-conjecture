@@ -23,7 +23,7 @@ the second in the interchanged class. To see this, express each angular symbol a
 
 Take n=(37*73)^2=7295401. Its dyadic interval is (6291456,7340032). The q-free sector at q=37 uses N=73^2, m=3, e=4; the q-free sector at q=73 uses N=37^2, m=18, e=3. With K_m=sum_(j=1)^m X^(j-1)/j, the reductions of the normalized norms at these two primes are 29 and 42 respectively, both negative Euler symbols. More precisely these are Res(G_N,q^e F_n) mod q; D/q^e only multiplies each by a square unit. Two independent quotient methods agree on the signs: first Euclidean resultants after X^N-1 reduction modulo (X-1)K_m; second original-exponent geometric folding and a multiplication determinant, with the leading factor restored. The Euclidean reduced residues without leading factors are 22 and 30, not the full normalized residues. The two probes are mutual residues. The two odd-order subgroups each have size 9.
 
-For each class, all eligible p<=n/2 were covered by two implementations. For n/2<p<=n, the leading band is 1, so no normalized station occurs. Native replay uses the **original** exponent N for the gcd of X^N-1 and the band polynomial (deleting the identity). A separate hosted JS exact census used the LTE cap r^min(2,v_r(p-1)+floor(log_r(m-1))) for any leading root of order an r-power and degree at most m-1, and returned precisely the same masks. In every reported mask, uniqueness makes the root linear; its depth-one digit is computed both at the original residue representative and at its Hensel lift. Other conductor valuations may be nonzero but are even in the class in question.
+For each class, all eligible p<=n/2 were covered by two implementations. For n/2<p<=n, the leading band is 1, so no normalized station occurs. Native replay uses the **original** exponent N for the gcd of X^N-1 and the band polynomial (deleting the identity). A separate JS census starts with f=ord_r(p). For a leading root of residue degree d<=m−1, require f|d and use v_r(p^d−1)=v_r(p^f−1)+v_r(d/f); hence r^min(2,v_r(p^f−1)+floor(log_r((m−1)/f))) is a valid cap if m−1>=f. It returned the same masks. The simplification using v_r(p−1) is valid only for f=1. In every reported mask, uniqueness makes the root linear; its depth-one digit is computed both at the original residue representative and at its Hensel lift. Other conductor valuations may be nonzero but are even in the class in question.
 
 | Probe q | Eligible lower primes | Complete odd lower witnesses (p,root,first digit) |
 |---:|---:|---|
@@ -44,6 +44,7 @@ A tighter explicit choice is E=73^12−1=22902048046490258711520 and T=295630500
 
 ```sh
 node Yamamura/Research/check_ramified_congruence_ladder.js
+node Yamamura/Research/check_double_ramified_masks.js
 g++ -O3 -std=c++17 Yamamura/Research/check_double_ramified_above.cpp -o /tmp/check-double-ramified
 /tmp/check-double-ramified
 ```

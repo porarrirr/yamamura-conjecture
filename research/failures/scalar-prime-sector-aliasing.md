@@ -76,3 +76,7 @@ example was checked by exact trial division.
 
 This result does not depend on the unfinished conductor-243
 norm calculation and does not add any final proof dependency.
+
+## Lean verification status
+
+`Yamamura.Research.PrimeSectorAliasing` compiles under Lean 4.36 and is kernel-checked: using Mathlib formal Dirichlet and CRT theorems, two squarefree products of distinct larger primes share any fixed unit scalar residue while differing in the 243-split coordinate, each with exactly one 7-nonresidue prime. Registered as graph node `prime-sector-aliasing-input`. Use of actual cyclotomic-ideal data or exact support, rather than scalar residues alone, remains unformalized.

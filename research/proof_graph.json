@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "integral-hermite-decimation-input": {
+      "title": "integral hermite decimation input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.IntegralHermiteDecimation",
+      "declaration": "Yamamura.Research.IntegralHermiteDecimation.rows_mem_ideal_iff_jets",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

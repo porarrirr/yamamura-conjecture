@@ -113,3 +113,7 @@ for an arbitrary prescribed square degree. It supplies a sharper
 practical and exact nonsplit obstruction for the collision-cut approach,
 which must be combined with other support information or with an
 independent nonsquare detector.
+
+## Lean verification status
+
+`Yamamura.Research.IntegralHermiteDecimation` compiles under Lean 4.36 and is kernel-checked: exact grouping of actual harmonic coefficients, the common-source Euler recurrence, jet ideal generation equality at every depth, integer evaluation-grid equivalence at prime powers, and normalized product-content additivity. Registered as graph node `integral-hermite-decimation-input`. The p-adic norm aggregation and fully split collision shortening remain unformalized.

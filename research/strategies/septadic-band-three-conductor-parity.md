@@ -1,6 +1,6 @@
-# Factorwise septadic parity in the third leading band
+# Conductorwise septadic squareclasses in all six leading bands
 
-Refs #1 ([scope 7573418705](https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7573418705)), #13/#510/#512. Mathematical research, exploration. #13 gives the total 7-adic bit; this note gives each actual factor and proves a sharp support restriction.
+Refs #1 ([scope 7573418705](https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7573418705)), #13/#510/#512. Mathematical research, exploration. #13 gives the total 7-adic bit; this note gives each actual factor in bands 3 and 5, proves sharp support restrictions, and combines these with exact formulas for the other four bands.
 
 ## Exact factorwise theorem
 
@@ -138,6 +138,34 @@ n=14325²=205205625 at d=1125=3²*5³, and
 n=1848275²=3416120475625 at d=17875=5³*11*13,
 both have bit 1. No conclusion about their full
 all-conductor cancellations is needed here.
+
+## Synthesis: all six bands for odd squares
+
+Band 1 is factorwise square by monomial reduction.
+Bands 2 and 4 have only conductor 3 when present,
+by #512's exact Möbius check. Bands 3 and 5 use the
+explicit formulas above. In band 6,
+K_6=(X-1)(X+2)^2(X-3)^2. For conductors not pure
+7-powers no factor on this right side vanishes on
+Phi_d, even when 7 divides d (the prime-to-7 order
+is not 1). The two squared factors are harmless.
+Therefore such a conductor has unit class
+[Phi_d(1)]: it is nontrivial precisely for
+d=q^j, q≠7, with q a nonresidue mod 7. Here
+Phi_d(1)=q for prime powers and 1 otherwise,
+by taking the limit of the Möbius product.
+The pure 7-power conductors are all square for
+odd-square degrees by the harmonic-tree result of
+#512 at p=7. Since each prime-power chain in an
+odd square degree has even length, the separate
+nontrivial unit classes in band 6 cancel in total,
+as expected from #13/#32's aggregate statement.
+
+Actual ramified strict-Q3 n=329²=108241 lies in
+band 6. At p=7 the two nontrivial conductor factors
+are exactly 47 and 2209; they cancel. The checker
+also independently computes 148 non-pure band-6
+resultants from their cyclotomic polynomials.
 
 ## Sharp band-3 controls and replay
 

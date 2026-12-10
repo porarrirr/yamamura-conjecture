@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "even-mersenne-availability-input": {
+      "title": "even mersenne availability input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.EvenMersenneAvailability",
+      "declaration": "Yamamura.Research.EvenMersenneAvailability.many_even_detectors",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

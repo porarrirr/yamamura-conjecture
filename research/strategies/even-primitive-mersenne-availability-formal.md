@@ -61,3 +61,7 @@ even-order options at \(s=21\) have complementary quotients 17, 13, and
 1, explaining the finite obstruction structurally. Smaller indices,
 larger complementary quotients, and unrelated detector choices are not
 excluded by this cut.
+
+## Lean verification status
+
+`Yamamura.Research.EvenMersenneAvailability` compiles under Lean 4.36 and is kernel-checked: the mod-8 cyclotomic dichotomy, even-level negative factor extraction, primitive even-order detector existence (`p ≡ 3 mod 8` of exact order `2d`), the many-detector supply bound, half-successor of odd squares, joint cardinal lower bound without double-counting, and the plus-one geometric residue `1/2` including ramified probes. Registered as graph node `even-mersenne-availability-input`. Band placement cuts and uniform detection remain partially prose.

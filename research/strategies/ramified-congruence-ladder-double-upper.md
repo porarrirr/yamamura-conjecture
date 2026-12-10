@@ -32,6 +32,19 @@ For each class, all eligible p<=n/2 were covered by two implementations. For n/2
 
 Both lower counts are even. Each class must have an odd number of witnesses with p>7295401, so there are at least **two distinct above-degree odd-valuation primes**, one in each class, without finding them or factoring a large resultant.
 
+## Second anchor: two upper witnesses and one empty lower class
+
+At n=(53·97)^2=26429881, both full angular residues, 51 modulo 53 and 82 modulo 97, are nonresidues. The probes are mutual residues. The exhaustive low cut in the first class has **no** station among 13,495 eligible primes; in the other class exactly four odd stations occur among 107,654 candidates:
+
+| Prime | Root | First digit |
+|---:|---:|---:|
+| 107 | 33 | 28 |
+| 6361 | 157 | 2640 |
+| 2782183 | 1220247 | 1732063 |
+| 5952007 | 3353039 | 5830400 |
+
+Thus both disjoint classes contain distinct odd-valuation primes above 26429881. This is independent of the preceding anchor. Neither explicit upper prime is located.
+
 ## Control: the upper-prime test works with a positive total sign
 
 At n=(37·137)^2=25694761 (strict Q3), the two full leading residues are 3 modulo 37 (positive Euler symbol) and 89 modulo 137 (negative). Among 52,455 lower candidates in the first class, exactly p=391273 has odd valuation. Thus the *positive* total sign forces at least one further odd witness above n in the first class. Among 105,164 in the second, p=5477 has odd valuation; p=149 has two order-37 roots, 33 and 49, with nonzero first digits 125 and 37, so its total contribution is even. The negative total sign of the second class is already explained below n, and gives no upper-witness conclusion in that class. The reduced raw residue 2 at probe 37 has negative symbol, but that raw residue omits a nontrivial leading factor and must not be substituted for the full residue 3.
@@ -44,6 +57,12 @@ The anchor is interior to both the binary strict-Q3 window and the 73-band. Posi
 
 A tighter explicit choice is E=73^12−1=22902048046490258711520 and T=295630500: the program checks X^E=1 in the quotient by (X−1)K_18, v_37(E)=1, and that 37² has exact order T modulo E/37. With this choice j=53 is the first positive joint return, giving n=73²·37^31336833002, with binary exponent 163247770162 and 73-adic band exponent 26373569817. This is certified by integer interval estimates for logarithms using the atanh series with an explicit geometric tail, not by a floating-point phase test or materializing n.
 
+## A computable forbidden window on the explicit large tower member
+
+The fixed cofactor lets the resultant height argument behind #246 remove an interval whose width is not just a fixed band. If (N=73^2), (pin[n/M,n]), (n>M^2) and the prime is in the 37-inert class, then (p^2>n) and its band index satisfies (mle M). A retained stationary root would imply that (p) divides the nonzero integer norm (operatorname{Res}(Phi_d,L_m K_m)), where (d>1) divides (N) and (L_m=operatorname{lcm}(1,ldots,m)). It is nonzero by the top binary monomial at every root of unity. Every complex conjugate has absolute value at most (m L_m), so the norm is at most ((M4^M)^{N-1}). Here (L_mle 4^m): the quotient (L_m/L_{lceil m/2ceil}) divides the central binomial coefficient by the valuation of each prime power in ((lceil m/2ceil,m]); induction uses the sum of the two equal central coefficients for odd (m). Consequently no prime in that interval is an odd-valuation witness in this class whenever (n/M>(M4^M)^{N-1}).
+
+For the explicit j=53 degree, **M=15,000,000** satisfies this test: (M<2^{24}) and (24+5328(2M+24)<163247770162). Therefore its forced 37-inert odd witness lies either below (n/15,000,000) or above (n). The computation does not eliminate the remaining smaller interval at this tower member.
+
 ## Replay and open obligation
 
 ```sh
@@ -52,7 +71,9 @@ node Yamamura/Research/check_double_ramified_masks.js
 g++ -O3 -std=c++17 Yamamura/Research/check_double_ramified_above.cpp -o /tmp/check-double-ramified
 /tmp/check-double-ramified
 /tmp/check-double-ramified --control
+/tmp/check-double-ramified --second
+node Yamamura/Research/check_double_ramified_masks.js 26429881 53 97
 node Yamamura/Research/check_double_ramified_masks.js 25694761 37 137
 ```
 
-Node v24.22.3; GCC C++17. Exact PASS: 17 integer norms/checks (13 next digits nontrivial), two independent finite-field sector signs, two exhaustive bounded support censuses, four depth-one lifts and exact period divisibility. Lean 4.36.0, cache, project tests and full verifier NOT RUN (Lean unavailable in this checkout). First formal target: norm valuation divisibility under restriction of residue fields, then the two disjoint parity classes. Neither high prime has been located; no pointwise witness selector for arbitrary Q3 squares follows.
+Node v24.22.3; GCC C++17. Exact PASS: 17 integer norms/checks (13 next digits nontrivial), two independent finite-field sector signs, two exhaustive bounded support censuses, four depth-one lifts and exact period divisibility. Lean 4.36.0, cache, project tests and full verifier NOT RUN (Lean unavailable in this checkout). First formal target: norm valuation divisibility under restriction of residue fields, then the two disjoint parity classes. The forced high primes have not been located; no pointwise witness selector for arbitrary Q3 squares follows.

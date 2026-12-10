@@ -245,6 +245,26 @@ def probe(q,p):
     return leg(x),leg(y)
 
 
+def doubling_geom(a,k,p):
+    """Independent geometric sum without division or special residue cases."""
+    v,s=1,0
+    for bit in bin(k)[2:]:
+        s=s*(1+v)%p
+        v=v*v%p
+        if bit=="1":
+            s=(s+v)%p
+            v=v*a%p
+    return v,s
+
+
+def verify_probe(q,p,sign):
+    v,z=doubling_geom(p-2,q,p)
+    _,w=doubling_geom(v,q,p)
+    assert v==pow(p-2,q,p)
+    for value,sgn in zip((z,w),sign):
+        assert pow(value,(p-1)//2,p)==sgn%p
+
+
 def probe_pair(q):
     n=q*q
     rows={}
@@ -270,7 +290,7 @@ def small_exact_probes(q):
     L=lcm(*range(1,n+1))
     f=Poly.from_list([L//i for i in range(n,0,-1)]+[L],x,domain="ZZ")
     values=[int(Poly(cyclotomic_poly(d,x),x,domain="ZZ").resultant(f)) for d in (q,n)]
-    assert gcd(values[1],L)==1
+    assert all(a>0 for a in values) and gcd(values[1],L)==1
     rows={}
     for p in range(3,100,2):
         if not prime(p):
@@ -345,6 +365,7 @@ def main():
                 exceptional.append(q)
             signs, tried=probe_pair(q)
             for (x,y),p in sorted(signs.items()):
+                verify_probe(q,p,(x,y))
                 lean_rows.append((q,x,y,p))
             if q in (5,7):
                 signs=small_exact_probes(q)

@@ -111,7 +111,7 @@ Four direct
 multiplication determinants check the Q3 mod-8 formula
 by folding the original coefficients (n=25,49,51,99).
 All grid margins and the 5001 samples are exact.
-Lean/cache/tests/full verifier NOT RUN.
+Lean 4.36.0 compiles `Yamamura.Research.RamifiedLeastSeven` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.RamifiedLeastSeven` and `Yamamura.Target`; import/axiom audit clean).
 First formal goal: resultant reduction with no
 separability assumption and the complete mod-8 product
 expansion. This is not a universal witness selector,

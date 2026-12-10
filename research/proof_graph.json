@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "ramified19-angular-tower-input": {
+      "title": "ramified 19 angular tower input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.Ramified19AngularTower",
+      "declaration": "Yamamura.Research.Ramified19AngularTower.angular_unit_certificates",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

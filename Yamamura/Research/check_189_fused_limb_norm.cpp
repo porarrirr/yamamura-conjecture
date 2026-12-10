@@ -287,7 +287,7 @@ static P timesVar(const P&v,bool varU){
   for(auto [j,a]:t[i%3+5*(i/3)+(varU?5:1)])w[j]+=v[i]*a;
  ambient(w);trim(w);return w;
 }
-static P doubleNormTensor(P W){
+static P doubleNormTensor(P W,unsigned n=0,const std::string&cp=""){
  const P original=std::getenv("YAMA_TENSOR_CHECK")?W:P{};
  const int Z9[9][2][3]={{{1,0,0},{0,0,0}},{{0,0,0},{1,0,0}},{{-1,0,0},{0,1,0}},{{0,-1,0},{-1,0,1}},{{1,0,-1},{-1,1,0}},{{1,-1,0},{1,-1,0}},{{-1,1,0},{1,0,-1}},{{-1,0,1},{0,-1,0}},{{0,1,0},{-1,0,0}}};
  const int Z7[7][2][3]={{{1,0,0},{0,0,0}},{{0,0,0},{1,0,0}},{{-1,0,0},{0,1,0}},{{0,-1,0},{-1,0,1}},{{1,0,-1},{1,0,-1}},{{-1,0,1},{0,-1,0}},{{0,1,0},{-1,0,0}}};
@@ -318,14 +318,28 @@ static P doubleNormTensor(P W){
  const P &a=q[0],&b=q[1],&c=q[2],&d=q[3];
  // First conjugate on z, leaving v; represent its norm as L0 + L1*v.
  P L0,L1;
+ const std::string zpath=cp.empty()?"":cp+".z";
+ unsigned zdone=0; P zw=readPartial(zpath,n,zdone);
+ if(zdone){ck(zw.size()==18&&zdone<=3,"tensor partial shape");
+  L0.assign(zw.begin(),zw.begin()+9); L1.assign(zw.begin()+9,zw.end());trim(L0);trim(L1);
+ }
+ auto saveZ=[&](unsigned i){
+  P zz(18);
+  for(size_t j=0;j<L0.size();j++)zz[j]=L0[j];
+  for(size_t j=0;j<L1.size();j++)zz[j+9]=L1[j];
+  savePartial(zpath,n,i,zz); note("saved z tensor partial",i);
+ };
  auto square=[&](const P&A,const P&C){
   const P cc=bi(C,C);L0=polyAdd(std::move(L0),bi(A,A));L0=polyAdd(std::move(L0),cc,-1);
   L1=polyAdd(std::move(L1),bi(A,C),2);L1=polyAdd(std::move(L1),timesVar(cc,true));
  };
- square(a,c);square(b,d);
- const P cd=bi(c,d);L0=polyAdd(std::move(L0),timesVar(polyAdd(bi(a,b),cd,-1),false));
- P t0=polyAdd(bi(a,d),bi(b,c));t0=polyAdd(std::move(t0),timesVar(cd,true));
- L1=polyAdd(std::move(L1),timesVar(t0,false));
+ if(zdone<1){square(a,c);saveZ(1);}
+ if(zdone<2){square(b,d);saveZ(2);}
+ if(zdone<3){
+  const P cd=bi(c,d);L0=polyAdd(std::move(L0),timesVar(polyAdd(bi(a,b),cd,-1),false));
+  P t0=polyAdd(bi(a,d),bi(b,c));t0=polyAdd(std::move(t0),timesVar(cd,true));
+  L1=polyAdd(std::move(L1),timesVar(t0,false));saveZ(3);
+ }
  for(auto &p:q)P{}.swap(p);
  note("tensor after z conjugation bits",std::max(bits(L0),bits(L1)));
  P R=polyAdd(bi(L0,L0),bi(L1,L1));R=polyAdd(std::move(R),timesVar(bi(L0,L1),true));
@@ -363,7 +377,7 @@ static P readStage(const std::string&name,unsigned n,int&stage){
 static P in_real_cubic(P W,unsigned n,int stage,const std::string&cp){
  if(stage==5)return W;
  if(stage<2){W=to63(std::move(W),n,cp);note("K63 bits",bits(W));saveStage(cp,n,2,W);if(!cp.empty())remove((cp+".first").c_str());}
- if(stage<=2){W=doubleNormTensor(std::move(W));note("tensor after both conjugations bits",bits(W));saveStage(cp,n,4,W);}
+ if(stage<=2){W=doubleNormTensor(std::move(W),n,cp);note("tensor after both conjugations bits",bits(W));saveStage(cp,n,4,W);}
  else if(stage==3){W=kmul(W,kconj(W,55));note("after 55 bits",bits(W));saveStage(cp,n,4,W);}
  W.resize(36);
  // E(t) basis eta^i t^j, index i+3j. Reconstruct all 36 rows to check extraction.

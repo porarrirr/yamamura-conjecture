@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "universal-band-reduction-input": {
+      "title": "universal band reduction input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.UniversalBandReduction",
+      "declaration": "Yamamura.Research.UniversalBandReduction.controlling_quotient_mod_eight",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

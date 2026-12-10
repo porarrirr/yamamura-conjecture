@@ -82,7 +82,10 @@ lies below X and contains ≫_P √X odd-square degrees, by counting
 odd integer roots in the square-root interval. The total number
 of all odd-square degrees below X is O(√X). This argument gives
 positive lower relative density, not a claim of a limiting
-natural density or a uniform constant over prime banks.
+natural density or a uniform constant over prime banks. The same conclusion
+holds even if only squares of odd primes are counted: the prime
+number theorem counts ≫_P √X/log X prime roots in the full good
+interval below X, and there are O(√X/log X) prime roots total.
 
 ### A quantitative escaping-prime lower bound
 

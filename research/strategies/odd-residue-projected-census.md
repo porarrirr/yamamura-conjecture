@@ -28,3 +28,9 @@ node Yamamura/Research/check_projected_37_stationary_small.js
 ```
 
 The inherited C++ regression runs 311 exact direct-mask comparisons and reproduces both #518 primes and the #522 n=26040609 witness. Additional large-degree candidates are tracked separately. Lean/cache/tests/full verifier NOT RUN. First formal goal: odd-order unramified prime-power lifting and the valuation projection. No witness-existence theorem is claimed.
+
+## Actual above-degree witness at n=15309²
+
+At the third strict-Q3 control n=234365481, p=2219297617 is prime, p≡1 mod3 and p≡5 mod7 (order six modulo 7). Thus N=3^14=4782969, and all orbits with order divisible by 7 have even residue degree. In the projected sector the only stationary point is z=936213578 of exact order N, with F_n(z)/p≡38603528 mod p. **The actual discriminant therefore has odd valuation at this p>n.** This does not claim its exact valuation (the omitted sector is not evaluated), and it is not the conductor-189 mark of #504.
+
+Independent replay `g++ -std=c++17 -O3 Yamamura/Research/check_projected_15309_witness.cpp -o /tmp/check-projected-15309 && /tmp/check-projected-15309` is PASS. It uses a full forward inverse recurrence, standard in-place radix-three DFT, direct polynomial evaluation at four indices, trial primality, and an independent p² inverse lift and Horner sum. All 4,782,968 nonidentity projected roots are checked; the only zero is index 1 when the generator is the given witness. This differs from the streamed inverse and mixed-radix path used to find the prime. The dense inverse table uses about 0.94 GB of payload, unlike the streamed verifier. No Lean claim beyond the earlier NOT RUN applies here.

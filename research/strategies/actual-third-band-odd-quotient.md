@@ -117,8 +117,11 @@ Replay `node Yamamura/Research/check_actual_third_band_odd_quotient.js`.
 Hosted V8 PASS: 360 trace/norm checks, 150 independent
 cyclotomic polynomials, all 242 factors of the old example,
 501 exact support-block sums across seven new strict-Q3
-controls, and the p=29 control. Lean, cache, test harness
-and full verifier NOT RUN. First formal goal: the
+controls, and the p=29 control.
+`Yamamura/Research/ActualThirdBandOddQuotient.lean` adds
+an ordinary `by decide` candidate for the corrected finite
+seeds, order checks and table. Lean, cache, test harness
+and full verifier NOT RUN; the local bridges remain prose. First formal goal: the
 corrected K_3 seed and the quadratic norm/finite-cycle
 table, then the actual resultant bridge. The complete
 band table does not provide a prime for every prescribed

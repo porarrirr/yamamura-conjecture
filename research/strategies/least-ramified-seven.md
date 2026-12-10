@@ -68,18 +68,16 @@ Use n_u=3^6*7^(4+2u), u>=0. Its entire 7-scale moves by
 49^u, so m_7=2 for every u. At u=0 the exact windows
 are (1572864,1835008) for strict Q3, (1594323,3188646)
 for the 3-band.
-The multiplicative margins of n_0 inside these
-windows are strictly greater than 1+(p-1)/B_p
-on both sides for (B_2,B_3)=(21,21).
-Since p^(1/B_p)<=1+(p-1)/B_p by concavity, the windows
-persist whenever u log_p 49 is within 1/B_p of an
+With (B_2,B_3)=(15,12), the exact integer-power tests
+p L^B<n_0^B and p n_0^B<U^B verify both margins.
+Thus the windows persist whenever u log_p 49 is within 1/B_p of an
 integer in both coordinates.
 
 Place the H+1 multiples u(log_p 49)_p, 0<=u<=H,
-in the product torus grid of 441 cells. Subtract
+in the product torus grid of 180 cells. Subtract
 the earliest index in the most occupied cell from
 each index in that cell. There are at least
-ceil((H+1)/441) distinct nonnegative differences,
+ceil((H+1)/180) distinct nonnegative differences,
 and all satisfy the strict margins simultaneously.
 Hence **every finite prefix 0<=u<=H** contains
 at least that many actual strict-Q3 square degrees for

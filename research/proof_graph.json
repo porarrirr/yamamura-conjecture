@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "morse-squareclass-deflation-input": {
+      "title": "morse squareclass deflation input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.MorseSquareclassDeflation",
+      "declaration": "Yamamura.Research.MorseSquareclassDeflation.critical_value_collapse",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

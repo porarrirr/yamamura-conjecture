@@ -36,6 +36,6 @@ g++ -O3 -std=c++17 Yamamura/Research/check_inert7_sector_below.cpp -o /tmp/check
 /tmp/check-inert7 26040609 531441
 ```
 
-Exact arithmetic, Lean/cache/tests/full verifier NOT RUN. The pointwise forcing uses the explicit q-free sign; it is not asserted to be negative in every leading band and is not a uniform proof of Yamamura.
+Exact arithmetic. Lean 4.36.0 now compiles `Yamamura.Research.RamifiedSectorJacobiProbe` with no `sorry`: kernel-checked tame-sector unit signs, retained inert-prime residue classes, anchor conductor dimensions, and exact replay dimensions. Residue-degree norm valuations, angular-unit determinant identities, complete below-degree sieves, and the actual discriminant bridge remain unformalized. PASS 8 repository unit tests; PASS `python3 scripts/verify.py --report .lake/imports.json`: 18254 Lake jobs completed successfully, both module kernel replays passed, and the forbidden-construct/import audit exited successfully. The pointwise forcing uses the explicit q-free sign; it is not asserted to be negative in every leading band and is not a uniform proof of Yamamura.
 
 An additional bounded check at n=1750329 tested the first 1,200 completely split 3-sector inert primes p≡1 mod729 in (n,21027277], all empty. The existence proof is unaffected: it does not require complete splitting or limit the witness to that interval.

@@ -86,8 +86,9 @@ const normUnit=(p,m)=> {
 
 const BOUND=typeof process==="undefined"?128:Number(process.argv[2]??128);
 check(Number.isInteger(BOUND)&&BOUND>0&&BOUND<=1024,"exponent bound");
+const LIMIT=BOUND<=128?89:139;
 const NMAX=3n**BigInt(2*BOUND)*7n**BigInt(2*BOUND),data=[];
-for(let p=5;p<=89;p+=2)if(p!==7){
+for(let p=5;p<=LIMIT;p+=2)if(p!==7){
  let yes=true;for(let q=3;q*q<=p;q+=2)if(p%q===0){yes=false;break;}if(!yes)continue;
  const z=BigInt(p),a=[1n];while(a.at(-1)<=NMAX)a.push(a.at(-1)*z);
  data.push({p,a,by:new Map(),k:0});
@@ -108,5 +109,6 @@ for(let u=1,X=9n;u<=BOUND;u++,X*=9n)for(let v=1,Y=49n;v<=BOUND;v++,Y*=49n){
  }
  if(!done)holes.push([u,v]);
 }
-if(BOUND===128)check(hard===3645&&hit===3645,"entire box regular at p<=89");
+if(BOUND===128)check(hard===3645&&hit===3645,"entire 128-box regular at p<=89");
+if(BOUND===256)check(hard===14578&&hit===14578,"entire 256-box regular at p<=139");
 console.log({bound:BOUND,hard,hit,holes,counts:data.filter(z=>z.k).map(z=>[z.p,z.k])});

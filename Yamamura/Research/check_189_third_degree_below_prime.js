@@ -69,3 +69,60 @@ for(let b=1n;b<=m;b++)shifted=mod(shifted+pow(sz,b,M)*pow(b,p*(p-1n)-1n,M),M);
 check(shifted===high,"independent integer representative at precision p²");
 check(H.reduce((s,c,i)=>mod(s+c*pow(z,BigInt(i))),0n)===0n,"direct leading root evaluation");
 console.log({n:String(n),p:String(p),m:String(m),r:String(r),z:String(z),full,part,high:String(high),lower:String(small),Adivp:String(value/p)});
+
+const gcdpoly=(a,b)=>{while(b.length)[a,b]=[b,rem(a,b)];return a;};
+const powX=(a,e)=>{let y=[1n];while(e){if(e&1n)y=mul(y,a);a=mul(a,a);e>>=1n;}return y;};
+check(gcdpoly(H,trim(H.slice(1).map((x,i)=>x*BigInt(i+1)%p))).length===1,"H squarefree");
+let xp=[0n,1n],degreeCounts=[];
+for(let d=1;d<=11;d++){
+ xp=powX(xp,p);let diff=xp.slice();while(diff.length<2)diff.push(0n);diff[1]=mod(diff[1]-1n);
+ const D=gcdpoly(H,trim(diff)).length-1;
+ const lower=degreeCounts.reduce((q,c,i)=>q+(d%(i+1)===0?(i+1)*c:0),0);
+ check((D-lower)%d===0&&D>=lower,"field factor counts");degreeCounts.push((D-lower)/d);
+}
+check(degreeCounts.join(",")==="1,0,0,0,0,0,0,0,0,1,0","one linear and one irreducible degree ten");
+check((p**10n-1n)%(p-1n)===0n&&((p**10n-1n)/(p-1n))%3n!==0n&&((p**10n-1n)/(p-1n))%7n!==0n,"no extra 3/7 part in degree ten");
+let geom=0n,ww0=1n;
+for(let b=0n;b<m;b++){geom=mod(geom+ww0);ww0=ww0*step%p;}
+check(high%p===0n,"top root at all leading-digit 12 controls");
+const base=Number(mod(high/p-1n+BigInt(full)*geom)),ww=Number(ww0);
+const collect=(each)=>{
+ const bad1=[],bad2=[];let s=0,d=0;
+ const hit=()=>{const a=(base+ww*s)%P;if(a===0)bad2.push(d);if(a===P-1)bad1.push(d);};
+ hit();each(iv=>{d++;s=(s+powers[d%189]*iv)%P;hit();});
+ check(d===P-1,"complete second-digit scan");return [bad1,bad2];
+};
+const digitsA=collect(fn=>{
+ const iv=new Uint32Array(P);iv[1]=1;fn(1);
+ for(let j=2;j<P;j++){iv[j]=P-Math.floor(P/j)*iv[P%j]%P;fn(iv[j]);}
+});
+const digitsB=collect(fn=>{
+ const pre=new Uint32Array(65536),out=new Uint32Array(pre.length);
+ for(let t=1;t<P;t+=pre.length){
+  const len=Math.min(pre.length,P-t);pre[0]=t;
+  for(let j=1;j<len;j++)pre[j]=pre[j-1]*(t+j)%P;
+  let v=Number(pow(BigInt(pre[len-1]),p-2n));
+  for(let j=len-1;j>=0;j--){out[j]=j? v*pre[j-1]%P:v;v=v*(t+j)%P;}
+  check(v===1,"bounded-memory digit inverses");
+  for(let j=0;j<len;j++)fn(out[j]);
+ }
+});
+check(JSON.stringify(digitsA)===JSON.stringify(digitsB),"two independent digit scans agree");
+check(digitsA[0].length===1&&digitsA[0][0]===4976971&&digitsA[1].length===0,"no exceptional second digit at higher exponents");
+check(27n**17n>p*10n**17n,"log p < 17 via e > 27/10");
+check(7n*n<(3200n-7n)*(7n*2n**25n-n)&&7n*n<(3200n-7n)*(n-3n*2n**26n),"dyadic return margin");
+check(17n*n<(576n-17n)*(13n*p-n)&&17n*n<(576n-17n)*(n-12n*p),"base-p return margin");
+check(9n*n>13n*p&&320*576===184320,"grid and positive return e≥2");
+console.log({degreeCounts,badSecondDigitsE1:digitsA[0],badSecondDigitsEge2:digitsA[1],base,ww,grid:184320});
+
+const exactHits=[];
+let nn=n,pe=1n,kexp=0;
+for(let k=0;k<=9286;k++,nn*=9n){
+ while(pe*p<=nn){pe*=p;kexp++;}
+ if(nn/pe!==12n)continue;
+ const bits=nn.toString(2).length,t=1n<<BigInt(bits-1);
+ if(2n*nn<3n*t||4n*nn>=7n*t)continue;
+ exactHits.push({k,e:kexp,bits,d:Number((nn/(pe/p))%p)});
+}
+check(exactHits.map(x=>x.k).join(",")==="0,7473,7732,7991,8250,8509,8768,9027,9286","exact first nine family members through k=9286");
+console.log({exactHits});

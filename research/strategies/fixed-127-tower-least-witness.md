@@ -141,3 +141,7 @@ norm identities in repeated monic quotients. First remaining
 mathematical gap: selecting a non-silent prime for each
 prescribed exponent (and beyond the pure 127 tower); 47 is
 not asserted to work outside the resulting template.
+
+## Lean verification status
+
+`Yamamura.Research.Tower127SilentPool` compiles under Lean 4.36 and is kernel-checked: exponent geometric period cycling, quotient evaluation bridges through repeated monic quotients, and exact local sign certificates — `35` a nonresidue mod 47 (least witness), `37` nonsquare mod 43 with square complete discriminant `4` (the cancellation control), silent pool dimensions. Registered as graph node `tower-127-silent-pool-input`. Witnesses for every prescribed exponent remain unformalized.

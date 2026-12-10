@@ -67,6 +67,28 @@ The cyclic norm algorithm also works modulo prime powers;
 this particular Euclidean splitting argument is only stated
 for squarefree moduli.
 
+## Smaller-ring norm and a second batching layer
+
+The alternative implementation first takes the relative
+cubic norm down 189 -> 63 -> 21. In both steps
+Phi_(3d)(X)=Phi_d(X³), so the incoming polynomial is
+a+bX+cX² in the basis over Y=X³. Multiplication over the
+three cubic conjugates gives
+a³+Y b³+Y² c³−3Yabc. Finish in the degree-12 ring at
+conductor 21 by three small cyclic quotients of degrees
+2,2,3. This agrees with the full degree-108 chain in
+nine further exact residue/prime-power controls.
+
+The manageable-size CRT batch moduli are themselves
+leaves of a remainder tree. For each folded numerator
+and denominator, reduce it once down this tree instead
+of independently reducing the long integer at every
+leaf. Prefix inverses and norm evaluation then operate
+only on the short leaf moduli. This keeps the 2.5-million
+search segments independent. The implementation supports
+the original full chain, the compressed chain, and the
+independent CRT Euclidean control.
+
 ## Exact controls and hard-degree scan
 
 * At n=1701, p=69931 the actual norm of F_n(zeta_189)
@@ -96,11 +118,21 @@ primes through the integer square root of the endpoint).
 Together with #507's 17,986 smaller trials, this excludes all
 82,380 eligible primes from n to 17,500,000. The actual mark
 guaranteed by #504 is therefore larger, not ruled out.
+
+**Extended exact screen:** 85,412 further candidates in
+(17.5M,35M] were checked with the full cyclic norm; 140,950
+in (35M,65M] and 160,163 in (65M,100M] with the smaller
+rings and batch remainder tree. No station in any segment.
+Combined with #507 and the two-method overlap, this excludes
+all **468,905** eligible primes in n<p<=100,000,000.
+The marked prime guaranteed by #504 is larger; existence is
+from the reciprocity argument, not from the finite sieve.
 The product method took about 22 s per segment in the
 parallel hosted scan; the CRT check about 33–35 s.
 
 Replay `node Yamamura/Research/check_189_batched_norm_sieve.js`.
-The bounded scan is optional (`--wide`), with independent
+The baseline scan is optional (`--wide`), the rest is
+`--extended`, with independent
 small controls and segment-specific `--range LOW HIGH [--crt]`.
 Lean/cache/repo tests/full verifier NOT RUN.
 First formal goal: establish the exact cyclic norm chain

@@ -135,7 +135,7 @@ Euclidean resultant, and the first-conductor 43 nonresidue.
 No huge integer discriminant or resultant was evaluated.
 The phase search only suggested h0; all recorded checks are
 exact and independent of rounded logarithms. Lean, cache,
-test suite and repository verifier NOT RUN.
+Lean 4.36.0 compiles `Yamamura.Research.Tower127SilentPool` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.Tower127SilentPool` and `Yamamura.Target`; import/axiom audit clean).
 First formal goal: quotient geometric period, then the
 norm identities in repeated monic quotients. First remaining
 mathematical gap: selecting a non-silent prime for each

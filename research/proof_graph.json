@@ -8,6 +8,24 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "odd-cyclotomic-positivity-input": {
+      "title": "odd cyclotomic positivity input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.OddCyclotomicPositivity",
+      "declaration": "Yamamura.Research.OddCyclotomicPositivity.resultant_nonneg_of_two_lt",
+      "depends_on": [],
+      "linked": []
+    },
+    "band-two-positive-probes-input": {
+      "title": "band two positive probes input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.BandTwoPositiveProbes",
+      "declaration": "Yamamura.Research.BandTwoPositiveProbes.actual_witness_of_geom",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

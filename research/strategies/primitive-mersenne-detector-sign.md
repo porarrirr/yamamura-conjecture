@@ -92,3 +92,6 @@ residue 82 after reducing the exponent modulo 88. Lean checks that
 the actual discriminant is nonsquare at that degree using this fallback;
 the Mersenne primality replay itself is separately in Python.
 
+## Lean verification status
+
+Both modules compile under Lean 4.36 and are kernel-checked: `Yamamura.Research.OddCyclotomicPositivity` (conjugate-pairing gives nonnegativity of every integer cyclotomic resultant with conductor `> 2`, signed projection nonnegativity at odd degrees, and the signed nonsquare transfer) and `Yamamura.Research.BandTwoPositiveProbes` (six exact Mersenne-order detector rows including composite orders `15, 39, 51`, each successful row forcing an actual odd-valuation prime distinct from the detector). Registered as graph nodes `odd-cyclotomic-positivity-input` and `band-two-positive-probes-input`. The general primitive-part Jacobi parity and degree-universal selection remain unformalized.

@@ -32,7 +32,41 @@ def direct_norm(a, p):
     return norm
 
 
-def trace_norm(a, m, check_coordinates=True, profile=None):
+def quadratic_fold_balanced(reduced, R, G):
+    """Balanced evaluation using three products for a pair multiplication."""
+    def mul(left,right):
+        a,b=left
+        c,d=right
+        if b.is_zero():
+            return a.mul_mod(c,G),a.mul_mod(d,G)
+        if d.is_zero():
+            return a.mul_mod(c,G),b.mul_mod(c,G)
+        ac=a.mul_mod(c,G)
+        bd=b.mul_mod(d,G)
+        cross=(a+b).mul_mod(c+d,G)-ac-bd
+        return ac-bd,(cross+bd.left_shift(1))%G
+
+    cache={0:(R(1),R([])),1:(R([]),R(1))}
+
+    def power(n):
+        if n not in cache:
+            z=power(n//2)
+            a,b=mul(z,z)
+            cache[n]=(-b,(a+b.left_shift(1))%G) if n%2 else (a,b)
+        return cache[n]
+
+    def value(l,r):
+        if r-l==1:
+            return R(reduced[l]),R([])
+        mid=(l+r)//2
+        a,b=value(l,mid)
+        c,d=mul(power(mid-l),value(mid,r))
+        return a+c,b+d
+
+    return value(0,len(reduced))
+
+
+def trace_norm(a, m, check_coordinates=True, profile=None, balanced=False):
     t0=perf_counter()
     R=fmpz_mod_poly_ctx(m)
     x=R.gen()
@@ -48,9 +82,12 @@ def trace_norm(a, m, check_coordinates=True, profile=None):
     h=d//3
     # First use X^(2h) = -X^h-1, making this Horner fold one third shorter.
     reduced=[a[j]-a[2*h+j%h] for j in range(2*h)]
-    P,Q=R([]),R([])
-    for c in reversed(reduced):
-        P,Q=R([c])-Q,(P+Q.left_shift(1))%G
+    if balanced:
+        P,Q=quadratic_fold_balanced(reduced,R,G)
+    else:
+        P,Q=R([]),R([])
+        for c in reversed(reduced):
+            P,Q=R([c])-Q,(P+Q.left_shift(1))%G
     D=(P.mul_mod(P,G)+P.mul_mod(Q,G).left_shift(1)+Q.mul_mod(Q,G))%G
     t1=perf_counter()
     for G in reversed(tower[:-1]):
@@ -104,10 +141,13 @@ def benchmark(bits):
     prof={}
     r=trace_norm(values,m,False,prof)
     b=perf_counter()
-    c=complex_norm(values,m)
+    pr2={}
+    u=trace_norm(values,m,False,pr2,True)
+    c=perf_counter()
+    v=complex_norm(values,m)
     d=perf_counter()
-    assert r==c
-    print(f"conductor=81 modulus_bits={bits} real={b-a:.3f}s complex={d-b:.3f}s equal; phases={prof}")
+    assert r==u==v
+    print(f"conductor=81 modulus_bits={bits} Horner real={b-a:.3f}s balanced real={c-b:.3f}s complex={d-c:.3f}s equal; phases={prof}, {pr2}")
 
 def read_fold(path, p):
     with Path(path).open("rb") as f:
@@ -150,7 +190,7 @@ def main():
         for _ in range(12):
             a=[rng.randrange(-3*q,3*q) for _ in range(d)]
             v=trace_norm(a,p*q)
-            assert v==complex_norm(a,p*q)
+            assert v==trace_norm(a,p*q,balanced=True)==complex_norm(a,p*q)
             assert v%p==direct_norm(a,p) and v%q==direct_norm(a,q)
             checks+=2
     print(f"{checks} direct root-product controls over composite coefficient rings PASS")
@@ -158,7 +198,7 @@ def main():
         for p in (26047171,26049601,26053003):
             a=read_fold(args.fold,p)
             real=trace_norm(a,p)
-            assert real==direct_norm(a,p)
+            assert real==trace_norm(a,p,balanced=True)==direct_norm(a,p)
             print(f"pinned fold guard prime {p}: real and direct norm match")
 
 

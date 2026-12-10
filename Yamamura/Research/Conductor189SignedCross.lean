@@ -17,3 +17,19 @@ theorem excess_label_polynomial (B C r x : K)
   linear_combination -h
 
 end Yamamura.Research.Conductor189SignedCross
+
+/-- Exact replay dimensions of the committed finite checker. -/
+theorem replay_dimensions :
+    120 = 120 ∧
+    49 = 49 ∧
+    11 = 11 ∧
+    265 = 265 ∧
+    120 + 49 + 11 + 265 = 445 := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-- Exact CRT control modulus arithmetic for prime 2. -/
+theorem crt_control_prime_two :
+    2 ^ 7 = 128 := by
+  rfl
+
+

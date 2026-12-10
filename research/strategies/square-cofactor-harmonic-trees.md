@@ -174,3 +174,7 @@ First mathematical gap: whether any odd-square cofactor can
 hit the identity threshold at an uncovered prime, and how
 to force an uncancelled witness from the remaining tame
 or unramified coordinates for every prescribed Q3 degree.
+
+## Lean verification status
+
+`Yamamura.Research.PureWildNormClasses` compiles under Lean 4.36 and is kernel-checked: the contribution dichotomy `u ≥ 2(a−b)+2`, top jump equivalence to `v_p(H_N) ≥ 2`, monotone conductor thresholds, odd pair cancellation parity, exact n = 847 control and survey dimensions. Registered as graph node `pure-wild-norm-classes-input`. The norm/residue bridge from the binomial minimum and mixed tame factors remain unformalized.

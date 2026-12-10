@@ -31,4 +31,14 @@ theorem beta_polynomial (r : K) (hr : r^3 - 21*r - 28 = 0) :
     (1+r)*(16+r-r^2) = -4*(r+3) := by
   linear_combination -hr
 
+theorem jet_factor (X r q : K) :
+    (X-r)*(X^2+r*X+r^2-21+q) =
+      (X^3-21*X-28)-(r^3-21*r-28)+q*(X-r) := by
+  ring
+
+theorem jet_pair (x y r q t : K) (h : x+y = -r) :
+    (q*(x-r)-t)*(q*(y-r)-t) =
+      q^2*(x-r)*(y-r)+3*r*q*t+t^2 := by
+  linear_combination (-q*t) * h
+
 end Yamamura.Research.Conductor189RankCap

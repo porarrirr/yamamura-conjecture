@@ -210,4 +210,18 @@ theorem binomial_norm_map {S : Type*} [CommRing S] [Nontrivial R] [Nontrivial S]
   rw [binomial_norm_eq_det z hh, binomial_norm_eq_det (φ z) hh, φ.map_det,
     binomial_matrix_map φ z hh]
 
+
+/-- A monic left argument gives exact resultant base change even when
+the degree of the right argument drops over a composite modulus. -/
+theorem monic_resultant_map {S : Type*} [CommRing S] [Nontrivial S] (φ : R →+* S)
+    {f : R[X]} (hf : f.Monic) (g : R[X]) :
+    (f.map φ).resultant (g.map φ) = φ (f.resultant g) := by
+  have hn : (g.map φ).natDegree ≤ g.natDegree := natDegree_map_le
+  have hm : (f.map φ).natDegree = f.natDegree := hf.natDegree_map φ
+  have he : (f.map φ).coeff (f.map φ).natDegree = 1 := (hf.map φ).coeff_natDegree
+  have H := Polynomial.resultant_add_right_deg (f.map φ) (g.map φ)
+    (f.map φ).natDegree (g.map φ).natDegree (g.natDegree - (g.map φ).natDegree) le_rfl
+  rw [Nat.add_sub_of_le hn, he, one_pow, one_mul] at H
+  rw [← H, hm, Polynomial.resultant_map_map]
+
 end Yamamura.Research.SplitCubicModular

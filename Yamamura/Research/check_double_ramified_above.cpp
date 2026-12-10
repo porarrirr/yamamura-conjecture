@@ -77,25 +77,39 @@ static U dig(U n,U p,U pe,U N,U z){
  ck(a==b&&a%p==0&&a/p!=0,"stationary exact depth one");
  return a/p;
 }
-int main(){
- constexpr U n=7295401,hi=n/2;
+int main(int argc,char**argv){
+ const bool control = argc==2&&std::string(argv[1])=="--control";
+ const U A=37,B=control?137:73,n=A*A*B*B,hi=n/2;
  std::vector<uint8_t> a(hi+1,1);a[0]=a[1]=0;
  for(U p=2;p<=hi/p;p++)if(a[p])for(U j=p*p;j<=hi;j+=p)a[j]=0;
- for(const U q:{37,73}){
-  const U r=2701/q,N=r*r;U c=0;V hits,digits,roots;
-  for(U p=3;p<=hi;p+=2)if(a[p]&&p!=q&&p!=r&&mp(p,(q-1)/2,q)==q-1&&mp(p,9,r)==1){
+ for(const U q:{A,B}){
+  const U r=A*B/q,N=r*r;U c=0;V hits,digits,roots;U odd=r-1;while(odd%2==0)odd/=2;
+  for(U p=3;p<=hi;p+=2)if(a[p]&&p!=q&&p!=r&&mp(p,(q-1)/2,q)==q-1&&mp(p,odd,r)==1){
    c++;
    U pe=p;while(pe<=n/p)pe*=p;
    const U m=n/pe;
    const auto g=mask(N,m,p);
    if(g.size()>1){
-    ck(g.size()==2,"singleton mask");
-    const U z=(p-g[0])%p;ck(mp(z,N,p)==1&&z!=1,"exact nonidentity order divides N");
-    hits.push_back(p);roots.push_back(z);digits.push_back(dig(n,p,pe,N,z));
+    V rr;
+    if(g.size()==2)rr.push_back((p-g[0])%p);
+    else {
+     ck(control&&q==137&&p==149&&g==V{127,67,1},"only expected quadratic control");
+     for(U z=0;z<p;z++)if((z*z+67*z+127)%p==0)rr.push_back(z);
+     ck(rr==V{33,49},"two distinct order-37 roots");
+    }
+    for(const U z:rr){
+     ck(mp(z,N,p)==1&&z!=1,"exact nonidentity order divides N");
+     hits.push_back(p);roots.push_back(z);digits.push_back(dig(n,p,pe,N,z));
+    }
    }
   }
-  ck(q==37?(c==16376&&hits==V{439,1753}):(c==32606&&hits==V{17761,30119}),"complete expected mask list");
-  ck(q==37?digits==V{67,1005}:digits==V{17646,17200},"exact depth-one digits");
+  if(control){
+   ck(q==37?(c==52455&&hits==V{391273}&&digits==V{343107}):
+      (c==105164&&hits==V{149,149,5477}&&digits==V{125,37,1704}),"control census and digits");
+  }else{
+   ck(q==37?(c==16376&&hits==V{439,1753}&&digits==V{67,1005}):
+      (c==32606&&hits==V{17761,30119}&&digits==V{17646,17200}),"anchor census and digits");
+  }
   std::cout<<"q="<<q<<" eligible p<=n/2: "<<c<<" stations:";
   for(U i=0;i<hits.size();i++)std::cout<<" ("<<hits[i]<<","<<roots[i]<<","<<digits[i]<<")";
   std::cout<<std::endl;

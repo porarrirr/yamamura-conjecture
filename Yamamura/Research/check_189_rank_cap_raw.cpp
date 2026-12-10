@@ -63,6 +63,7 @@ static Z product(std::vector<Z> a){
 static void scan(const Z&R,U L,U H){
  ck(L>=190&&L<=H&&H<=4000000000ULL,"scan bounds");
  const auto small=primes(std::sqrt(H)+1);U found=0,count=0;
+ std::vector<U> pool;std::vector<Z> blockProducts;
  const auto t=std::chrono::steady_clock::now();
  for(U l=L;l<=H;l+=20000000){
   const U h=std::min(H,l+19999999),first=l+(190-l%189)%189;
@@ -78,11 +79,16 @@ static void scan(const Z&R,U L,U H){
   }
   std::vector<U>ps;std::vector<Z>v;for(U i=0;i<s.size();i++)if(s[i]){ps.push_back(first+189*i);v.emplace_back(first+189*i);}
   count+=ps.size();
-  const Z g=gcd(R,product(std::move(v)));
-  if(g>1){Z rest=g;for(U p:ps)if(mpz_divisible_ui_p(rest.get_mpz_t(),p)){found++;std::cout<<"HIT "<<p<<std::endl;rest/=p;}ck(rest==1,"prime pool gcd support");}
-  std::cout<<"scan through "<<h<<" primes "<<count<<" hits "<<found<<" seconds "
-    <<std::chrono::duration<double>(std::chrono::steady_clock::now()-t).count()<<std::endl;
+  pool.insert(pool.end(),ps.begin(),ps.end());blockProducts.push_back(product(std::move(v)));
+  if(blockProducts.size()%10==0||h==H)std::cout<<"pool through "<<h<<" primes "<<count<<std::endl;
  }
+ const Z M=product(std::move(blockProducts));
+ Z g=gcd(R,M);
+ if(g>1){for(U p:pool)if(mpz_divisible_ui_p(g.get_mpz_t(),p)){
+   found++;std::cout<<"HIT "<<p<<std::endl;g/=p;
+ }ck(g==1,"prime pool gcd support");}
+ std::cout<<"scan through "<<H<<" primes "<<count<<" hits "<<found<<" seconds "
+   <<std::chrono::duration<double>(std::chrono::steady_clock::now()-t).count()<<std::endl;
 }
 int main(int argc,char**argv){
  ck(argc==3||argc==5,"args n raw [scan-low scan-high]");

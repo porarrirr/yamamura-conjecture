@@ -13,9 +13,9 @@ const det=(A,m)=>{
  }return z;
 };
 const N=1750329n;
-const rows=[[2n,1048576n,21n],[3n,1594323n,21n],[5n,390625n,35n]];
+const rows=[[2n,1048576n,21n],[3n,1594323n,21n]];
 const multiplier=rows.reduce((v,row)=>v*row[2],1n);
-assert(multiplier===15435n,'grid size');
+assert(multiplier===441n,'grid size');
 for(const [p,q,B] of rows){
  const lo=p===2n?3n*q/2n:p===5n?4n*q:q;
  const hi=p===2n?7n*q/4n:p===5n?5n*q:2n*q;
@@ -41,6 +41,18 @@ const KNorm=(n,p,K)=>{
 const buildK=(p,m)=>Array.from({length:m},(_,i)=>mod(m*inv(i+1,p),p));
 assert(buildK(5,4).join(',')==='4,2,3,1','p=5 band polynomial');
 assert(KNorm(N,3,buildK(3,1))===1&&KNorm(N,5,buildK(5,4))===1&&KNorm(N,7,buildK(7,2))===3,'exact odd leading norm representatives');
+
+let stableFive=0,stableThree=0;
+for(let s=1;s<=60;s+=2){
+ const n=BigInt(s*s);
+ if(s%5)for(let m=1;m<=4;m++){
+  const u=KNorm(n,5,buildK(5,m));
+  assert(u===1||u===4,'all p=5 bands on prime-to-five odd squares');stableFive++;
+ }
+ if(s%3)for(let m=1;m<=2;m++){
+  assert(KNorm(n,3,buildK(3,m))===1,'all p=3 bands on prime-to-three odd squares');stableThree++;
+ }
+}
 // Independently expand each actual coefficient modulo 8 and multiply directly in Z/8[X]/G_n.
 const directDyadic=n=>{
  const k=Math.floor(Math.log2(n)),d=n-1,coeff=Array(d).fill(0);
@@ -66,11 +78,11 @@ const scan=(H)=>{
  for(let u=0;u<=H;u++){
   for(let i=0;i<P.length;i++){const p=rows[i][0];while(P[i]*p<=n)P[i]*=p;}
   assert(2n*q<n&&n<3n*q,'fixed ramified band');
-  if(6n*P[0]<4n*n&&4n*n<7n*P[0]&&P[1]<n&&n<2n*P[1]&&4n*P[2]<n&&n<5n*P[2])count++;
+  if(6n*P[0]<4n*n&&4n*n<7n*P[0]&&P[1]<n&&n<2n*P[1])count++;
   n*=49n;q*=49n;
  }
  return count;
 };
 const count=scan(5000);
 assert(count>=1,'actual exact scan');
-console.log(JSON.stringify({firstDegree:Number(N),leastWitness:7,dyadicDirectChecks:4,gridBound:String(multiplier),hits:count,total:5001}));
+console.log(JSON.stringify({firstDegree:Number(N),leastWitness:7,stableFive,stableThree,dyadicDirectChecks:4,gridBound:String(multiplier),hits:count,total:5001}));

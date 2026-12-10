@@ -9,7 +9,7 @@ const mul=(a,b,p)=>{if(!a.length||!b.length)return [];let c=Array(a.length+b.len
 const xpow=(n,h,p)=>{let x=div([0,1],h,p)[1],r=[1];while(n){if(n&1n)r=div(mul(r,x,p),h,p)[1];n>>=1n;if(n)x=div(mul(x,x,p),h,p)[1]}return r};
 const res=(A,B,p)=>{let r=1;for(;;){const a=A.length-1,b=B.length-1;if(b<0)return 0;if(b===0)return r*mp(B[0],a,p)%p;const R=div(A,B,p)[1],c=R.length-1;if(c<0)return 0;r=r*mp(B.at(-1),a-c,p)%p;if(a*b%2)r=(p-r)%p;A=B;B=R}};
 const leads=(n,p)=>{let y=n,e=0;while(y>=p){y/=BigInt(p);e++}return [Number(y),e]};
-const u=(N,m,p)=>{if(m===1)return 1;const K=Array.from({length:m},(_,i)=>mp(i+1,p-2,p));const t=xpow(N,mul([p-1,1],K,p),p);t[0]=((t[0]??0)+p-1)%p;const [g,r]=div(trim(t),[p-1,1],p);ck(!r.length,"exact divide");return res(K,g,p)};
+const u=(N,m,p,restore=false)=>{if(m===1)return 1;const K=Array.from({length:m},(_,i)=>mp(i+1,p-2,p));const t=xpow(N,mul([p-1,1],K,p),p);t[0]=((t[0]??0)+p-1)%p;const [g,r]=div(trim(t),[p-1,1],p);ck(!r.length,"exact divide");const r0=res(K,g,p);return restore&&g.length?r0*mp(K.at(-1),N-BigInt(g.length),p)%p:r0};
 const q3=n=>{let t=1n<<BigInt(n.toString(2).length-1);return 6n*t<4n*n&&4n*n<7n*t};
 const Icheck=(v,s)=>{if(!v)throw Error(s);};
 const Ig=(a,b)=>{while(b)[a,b]=[b,a%b];return a;};
@@ -88,13 +88,13 @@ let n=2701n**2n;ck(q3(n),"strict Q3");
 for(const [p,N,m,e,w,raw] of [[37,5329,3,4,29,22],[73,1369,18,3,42,30]]){
  ck(leads(n,p).join()===[m,e].join(),"exact band");
  const val=norm(fold(N,H(m,p),p),H(m,p),p)*mp(H(m,p).at(-1),N-1,p)%p;
- ck(val===w&&u(BigInt(N),m,p)===raw&&leg(raw,p)===-1&&leg(w,p)===-1,"two independent determinant calculations and negative sign");
+ ck(val===w&&u(BigInt(N),m,p)===raw&&u(BigInt(N),m,p,true)===val&&leg(w,p)===-1,"two independent determinant calculations and negative sign");
  console.log({p,N,m,e,val});
 }
 for(const [p,N,m,e] of [[37,18769,13,4],[137,1369,9,3]]){
  const m2=25694761n;ck(q3(m2)&&leads(m2,p).join()===[m,e].join(),"strict control bands");
  const val=norm(fold(N,H(m,p),p),H(m,p),p)*mp(H(m,p).at(-1),N-1,p)%p;
- ck(val===(p===37?3:89)&&leg(val,p)===(p===37?1:-1),"strict control signs");console.log({control:p,val});
+ ck(val===(p===37?3:89)&&u(BigInt(N),m,p,true)===val&&leg(val,p)===(p===37?1:-1),"strict control signs");console.log({control:p,val});
 }
 ck(leg(37,137)===1&&leg(137,37)===1,"control mutual quadratic residues");
 ck(leg(37,73)===1&&leg(73,37)===1,"mutual quadratic residues");

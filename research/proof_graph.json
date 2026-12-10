@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "conductor-189-rough-cross-cap-input": {
+      "title": "conductor 189 rough cross cap input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.Conductor189RoughCrossCap",
+      "declaration": "Yamamura.Research.Conductor189RoughCrossCap.prime_collision_excluded",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

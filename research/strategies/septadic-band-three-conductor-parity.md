@@ -74,7 +74,72 @@ most one off 3 if 9 divides the conductor. This does
 **not** eliminate cancellation among different surviving
 factors and is not a p>n cap.
 
-## Sharp actual controls and replay
+## Fifth-band extension: a sharp high-5 conductor cut
+
+In leading band 5 replace K_3 by
+K_5=X^4+3X³−3X²−X−2. In its monic quotient over F_7,
+X^2400=1. The exact table computes f_5(t) as the
+Legendre bit of the multiplication determinant of
+X^t−1; it is nonzero for all 1200 odd residues t
+mod 2400. Thus each actual odd conductor unit bit is
+sum_(k|d) mu(k) f_5(d/k), with no split assumption,
+also when 7 divides d. This constructs the factorwise
+table independently of #13's aggregate square-degree
+residue table.
+
+Take a=[3|t], b=min(v_5(t),2). Use the unique
+(-1)^x 5^j mod 32 with j=j0+2j1+4j2. If a=0 include
+the sign bit mod 3. If b=0 write t=2^i mod 25 and
+take the two binary bits of i mod 4, with i mod 5
+held fixed as one of five slices. If b=1 instead take
+the two bits of log_2(t/5) mod 5; if b=2 there are
+no 5-coordinate bits. The exact 14-slice ANF gives
+these maxima for weighted degree (maximum over the
+five slices in columns b=0):
+```
+          b=0  b=1  b=2
+ a=0       8    7    3
+ a=1       7    7    2
+```
+Binary carry weights in j are 1,2,4, in the 4-cycle
+they are 1,2, and the sign weights are 1. Translating
+a coordinate by a group element preserves the
+filtration, and its difference drops one weighted
+degree (each changed bit is a lower-weight carry).
+Consequently eight or more distinct primes off 3,5
+force square when 25 divides d. Without that condition,
+nine or more such primes q with q^4=1 mod 25 force
+square: these primes preserve the extra i mod 5 slice.
+
+There is a much sharper pattern when 125 divides d.
+All squarefree-divisor arguments t retain b=2.
+The unique highest-weight term is j0*j1 when a=0,
+and j1 when a=1. The 5-difference has low shift bit 1.
+Thus:
+- If v_3(d)<=1, three or more distinct primes off
+  3,5 force square. With exactly two, the bit is 1
+  iff both primes are 3 or 5 mod 8. An exponent-one
+  3-difference compares the slices, and the a=1
+  slice vanishes after three differences.
+- If v_3(d)>=2, the additional 3-difference also
+  has low shift bit 1. The bit is exactly 1 when
+  there are no primes off 3,5 and otherwise 0.
+
+For these highest terms the highest part of the
+difference of j0*j1 is b*j1 (b is the low shift bit);
+the next difference has highest part b*b'*j0, and
+then b*b'*b''. The analogous two differences of j1
+give b*b'. The bit of an inverse shift equals that of
+the corresponding prime, which is odd exactly in the
+announced mod-8 classes.
+
+Actual strict-Q3 square controls at band 5:
+n=14325²=205205625 at d=1125=3²*5³, and
+n=1848275²=3416120475625 at d=17875=5³*11*13,
+both have bit 1. No conclusion about their full
+all-conductor cancellations is needed here.
+
+## Sharp band-3 controls and replay
 
 At n=29315²=859369225, d=5*11*13=715 contributes
 the nonresidue 3. At n=83655²=6998159025,
@@ -89,7 +154,9 @@ Replay `node Yamamura/Research/check_septadic_band_three_conductors.js`.
 Hosted V8 PASS: 24 residue classifications, 150 direct
 cyclotomic polynomial comparisons, 15000 exact odd
 conductor checks with 3718 explicit support assertions,
-and two sharp actual degrees. Lean/cache/test harness/
+two sharp band-3 degrees, all 1200 fifth-band unit residues
+and 14 ANF slices, 314 high-5 support assertions and two
+sharp band-5 degrees. Lean/cache/test harness/
 full verifier NOT RUN. First formal goal: the finite ANF
 and weighted difference lemma, then the arithmetic bridge.
 First mathematical goal: use the restricted support to

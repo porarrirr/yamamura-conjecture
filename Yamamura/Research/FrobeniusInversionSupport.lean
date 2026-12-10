@@ -1,5 +1,6 @@
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.CharP.Two
+import Mathlib.Tactic.LinearCombination
 
 namespace Yamamura.Research.FrobeniusInversionSupport
 
@@ -35,24 +36,22 @@ theorem iterateDiff_period (v : Triple) (j : ℕ) :
     iterateDiff (j + 3 + 1) v = iterateDiff (j + 1) v := by
   simp only [iterateDiff, diff_period_after_first]
 
-/-- Euler signs for powers indexed by units of odd residue modulo 18. -/
-theorem nineteen_seed :
-    (((14 : ZMod 19)^1 - 1)^9,
-     ((14 : ZMod 19)^5 - 1)^9,
-     ((14 : ZMod 19)^7 - 1)^9) = (-1, 1, -1) ∧
-    (((14 : ZMod 19)^1 - 1)^9,
-     ((14 : ZMod 19)^7 - 1)^9,
-     ((14 : ZMod 19)^13 - 1)^9) = (-1, -1, 1) := by
+/-- The two cubic translates have norm product 13 after
+    clearing the denominator 2 in each norm. -/
+theorem cubic_translate_product {R : Type*} [CommRing R] (w : R)
+    (hw : w ^ 2 + w + 1 = 0) :
+    (6*w^2 + 3*w + 2) * (6*w^4 + 3*w^2 + 2) = 13 := by
+  linear_combination (36*w^4 - 18*w^3 + 12*w^2 + 15*w - 9) * hw
+
+/-- Check the actual coefficient at p=19 and reject both old roots. -/
+theorem nineteen_coefficient_and_old_roots :
+    (3 : ZMod 19) = 2 * 11 ∧
+    (7 : ZMod 19)^2 + 11*7 + 3 = 15 ∧
+    (14 : ZMod 19)^2 + 11*14 + 3 = 11 := by decide
+
+theorem three_cycle_pair (a b c : ZMod 2) :
+    (iterateDiff 3 (a, b, c)).1 = b + c := by
+  revert a b c
   decide
-
-theorem squarefree_initial :
-    (iterateDiff 1 (1, 0, 1)).1 = 1 ∧
-    (iterateDiff 2 (1, 0, 1)).1 = 0 ∧
-    (iterateDiff 3 (1, 0, 1)).1 = 1 := by decide
-
-theorem terminal_initial :
-    (iterateDiff 1 (1, 1, 0)).1 = 0 ∧
-    (iterateDiff 2 (1, 1, 0)).1 = 1 ∧
-    (iterateDiff 3 (1, 1, 0)).1 = 1 := by decide
 
 end Yamamura.Research.FrobeniusInversionSupport

@@ -2,10 +2,11 @@
 
 Refs #1 ([scope 7573472716](https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7573472716)),
 #208/#306/#320/#513. Mathematical research, exploration. #208/#306 use
-finite differences for second-band characters and #513 gets a sharp cap
-in one septadic band. Here the residual quotient is extracted from each
-actual root of an arbitrary leading-band polynomial. A nontrivial odd
-quotient can invalidate any cap even on actual locally square Q3 degrees.
+finite differences for second-band characters and #513 gets sharp septadic caps. Here the residual quotient is extracted from each
+actual root of an arbitrary leading-band polynomial. The original explicit 19-adic specialization at 63928a0 used the
+wrong harmonic coefficient and is withdrawn (see #515). Below, the
+correct polynomial gives an independent uniform theorem for a
+positive-density set of primes.
 
 ## Rootwise regularization and support theorem
 
@@ -82,75 +83,119 @@ worst max(1,C+1) distinct primes for a *nonzero* bit. This is a
 rootwise criterion, not sufficient for unramified witness
 selection. Its 2-primary hypothesis cannot simply be dropped.
 
-## Actual counterexample to a support cutoff: p=19, band 3
+## Corrected band-3 theorem: positive-density odd quotients
 
-Here K_3=X^2-2X+3=(X-7)(X-14) mod 19, of root orders 3 and 18.
-Restrict to e>=1 and gcd(n,3*19)=1, so no conductor in the
-product is singular. Choose j>=2 distinct primes q_i=5 mod 18,
-and d=product(q_i). The root 7 profile is killed by two
-differences (it is an affine bit on the two residues mod 3).
-For 14, the quotient by +/-1 is a 3-cycle. In the order of
-multiplication by 5, its representatives 1,5,7 have bits
-(1,0,1); multiplication by 7 instead gives 1,7,13, bits
-(1,1,0). Inversion changes no bit for 14 because both -1 and
-14 are nonsquares. For rotation T on a 3-cycle and
-Delta=1+T, Delta^4=Delta in F_2[T]/(T^3-1).
-Thus the actual individual R_d is nonsquare exactly when
-j is 0 or 1 mod 3 (for j>=2).
+Take p>3 with
+```
+ p = 1 mod 9,        (13/p) = -1,        3^((p-1)/3) != 1 mod p.
+```
+The actual band-3 polynomial is K_3(X)=X²+(3/2)X+3,
+since 3*(1+X/2+X²/3)=X²+(3/2)X+3. Its discriminant
+is -39/4. The condition p=1 mod 3 implies -3 is a
+square mod p (the discriminant of the split third
+cyclotomic polynomial), so K_3 is irreducible.
+This specifically corrects the previous X²−2X+3
+calculation at p=19. In particular the old claimed
+locally square control (4715*4429)² is withdrawn; #515
+gives its actual nonsquare unit 12 modulo 19.
 
-Now require n=s^2 with v_(q_i)(s)=1. For a nonempty subset S
-of the q_i, multiply all actual R_c whose exact support is S
-(each chosen prime can occur to exponent 1 or 2). Summing the
-two one-prime differences replaces translations by q and q^2
-with the terminal difference 1+T_(q^2). Therefore the root 7
-is neutral, and the root 14 uses the second three-cycle. For
-k=|S| the **whole support block** is nonsquare exactly when
-k is 2 or 0 mod 3. In particular all singleton blocks are
-square but exponentially many distinct mixed blocks are
-negative: at least 2^(j-2), since any subset of j-2 primes can
-be augmented by zero, one or two of the remaining primes to
-have size 2 mod 3.
+Let alpha be a root in F_(p²), M=p²−1, u=1+M/3 in
+(Z/MZ)^*, and w=alpha^(M/3). The norm of alpha is 3, so
+w=3^((p−1)/3) is a nontrivial third root of unity in F_p.
+Since 9 divides M, u²=1+2M/3 modulo M and u has order 3.
+It follows that alpha^u=w*alpha and alpha^(u²)=w²*alpha.
+Writing B_i=N(w^i*alpha−1), we have
+```
+ B_i = 3 w^(2i) + (3/2) w^i + 1
+ B_1 B_2 = 13/4.
+```
+Indeed 2 B_1 = −4−3w and 2 B_2 = −4−3w², so
+(2 B_1)(2 B_2)=16+12(w+w²)+9w³=13. Thus the
+two translated signs are opposite. This proves a
+nonconstant actual 3-cycle, uniformly for every such p.
+The cases p=19 and p=29 in #515 were finite examples;
+the argument here supplies a simultaneously specified
+positive-density set. It does not assert this sufficient
+criterion characterizes all primes with an odd cycle.
 
-For s=d*r with r=1 mod 18 and gcd(r,3*19*d)=1, the full
-local bit is the bit of G_n(7)G_n(14), where G_n(X) is
-(X^n-1)/(X-1). The root 7 always contributes zero since
-n=1 mod 3. The root 14 contributes exactly when n=13 mod 18,
-i.e. j=2 mod 3. For arbitrarily large j divisible by 3 the
-full discriminant is therefore a square in Q_19 while both
-a genuine individual conductor and an entire block of
-support j are nonsquares there.
+Put f(t)=chi(N(alpha^t−1)) on (Z/MZ)^*. Choose distinct
+primes q_i=u mod M and d=product(q_i), for any desired
+positive j divisible by 3. There are infinitely many
+q_i by Dirichlet's theorem. With T translation by u,
+the bit of actual R_d is (1+T)^j f(1). For positive j
+divisible by 3 it equals f(u)+f(u²)=1. Now let
+s=d*r with r=1 mod (p*M*d). The product over conductors
+with exact support {q_1,...,q_j} is nonsquare as well:
+for each q_i, summing over its allowed exponents 1,2
+telescopes to 1+T². The cube of that difference is
+again T+T². But n=s²=1 mod M. The complete discriminant
+has normalized local class N(G_n(alpha)), where
+G_n=(X^n−1)/(X−1); here it is 1. To see the formula,
+use F'_n=G_n, the square prefactor n (and positive
+discriminant sign factor for odd squares), then the
+leading band reduction above. The K_3-root order cannot
+divide n since n is a unit modulo M and the root is
+not 1. Thus this is a p-adic square with no singular
+unit corrections. For any fixed p,d there are
+arbitrarily large such degrees in strict Q3 and band 3:
+integer rotations by log_2(p) are dense by irrationality.
+Place (7/2)*p^e in a closed interior fraction of Q3
+infinitely often. An interval of positive relative width
+around this center lies in both bands, and its square-root
+interval divided by d has unbounded length. It contains an
+r in the prescribed progression. Consequently no uniform
+support cutoff, even for one such p and a locally square
+degree, is possible. This is not a counterexample to Yamamura.
 
-There are arbitrarily large strict-Q3 degrees in each such
-construction. Take the q_i by Dirichlet's theorem and, for
-arbitrarily large e, arrange 3.5*19^e/2^k in a strict closed
-subinterval of (3/2,7/4), using irrationality of log_2(19)
-and density of its integer rotations. An interval of
-positive relative width around 3.5*19^e then lies in both
-desired bands. The square roots of that interval have
-length tending to infinity. Choose s=d*r there with
-r=1 mod (18*19*d). This also ensures v_(q_i)(s)=1.
-The choice of t/r beyond the distinguished primes does not
-enter any of the associated exact support blocks.
+## A paired, degree-dependent witness criterion
 
-As a concrete cancellation control, n=(4715*4429)^2
-=436088621080225 has a nonsquare conductor 4715, and
-its exact support block on {5,23,41} is also nonsquare;
-the product over *all* conductors is square in Q_19. This does not assert
-that the global rational discriminant is square. This also
-does not rule out any cutoff restricted to septadic band 3.
+For the same p and any two band-3 odd squares n_1,n_2 with
+n_1=u and n_2=u² modulo M, respectively, *exactly one*
+discriminant is nonsquare at p. Indeed their normalized
+units are B_1/B_0 and B_2/B_0, so their product has
+the nonsquare class of 13. Both residue classes contain
+arbitrarily large strict-Q3 band-3 odd squares, as u and
+u² are squares of units, using the same interval argument.
+Equivalently, if n occupies one of the two residue classes,
+a single field Euler evaluation decides which. This can
+transfer a checked local witness or failure to all degrees
+in one of the paired classes; it is not a universal selector.
 
-## Verification and next obligation
+## Density of eligible primes
+
+Apply Chebotarev to
+```
+ L = Q(zeta_9, cuberoot(3), sqrt(13)).
+```
+The cyclotomic field has degree 6 and its only quadratic
+subfield is Q(sqrt(−3)). The real cubic radical generates
+a nonnormal cubic field, so is not in an abelian extension
+of Q. Over Q(zeta_9), adjoining it gives a cyclic extension
+of degree 3, since the base contains the cube roots of unity.
+Adjoining sqrt(13) then gives an independent degree 2:
+it is not in the cyclotomic field and cannot lie in an
+odd-degree extension of that field. Hence [L:Q]=36 and the
+kernel over Q(zeta_9) is C3 times C2. Of that kernel the
+required Frobenius elements are the two nontrivial cubic
+elements with nontrivial quadratic coordinate. For an
+unramified p their descriptions are equivalent to the three
+displayed elementary conditions: the cyclotomic piece gives
+p=1 mod 9, the quadratic piece gives (13/p)=-1, and the cubic
+residue condition follows by reducing Frobenius of cuberoot(3)
+and taking its ratio to the radical. The two-element set
+is conjugacy stable. Its natural density among primes is
+2/36 = 1/18. Chebotarev is used for the supply of primes,
+not to conclude that a prescribed n meets the paired class.
+
+## Replay
 
 Run `python3 Yamamura/Research/check_frobenius_inversion_support.py`
-(Python 3.12.16/SymPy 1.14.0): PASS, 572 direct cyclotomic
-evaluations and 246 exact support-block checks across six
-strict Q3 controls. Targeted Mathlib cache, eight repository
-tests, and the complete local verifier (4,196 Lake jobs,
-both kernel replays) passed under Lean 4.36.0. The Lean
-file verifies the invariant first difference, Euler signs,
-and the periodic difference sequence; the general polynomial and local-field
-bridges are paper arguments. Next: exploit the explicit
-odd-quotient block pattern or an independent norm projection
-rather than assume enough conductor primes force a square
-factor in arbitrary bands. A uniform degree-adaptive witness
-for strict Q3 is still open.
+with SymPy. The test derives the leading coefficient from
+the original harmonic coefficients, checks the two norm
+signs in the quadratic field, replays complete mixed support
+for actual Q3 examples, and checks bounded original-polynomial
+resultants independently. Lean checks the universal
+polynomial product after clearing denominators, the affine
+invariance, the period-three identity and the corrected
+19-adic coefficient. The Chebotarev and general local-field
+bridges are mathematical arguments, not Lean declarations.

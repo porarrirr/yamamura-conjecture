@@ -1,107 +1,146 @@
 #!/usr/bin/env python3
-"""Exact modular tests for root-of-unity unit signs at p=19 (SymPy)."""
+"""Exact checks of the corrected harmonic third-band cubic translates."""
 
-from functools import lru_cache
-from math import gcd, prod
+from itertools import product
+from math import gcd, isqrt, prod
 
-from sympy import cyclotomic_poly, divisors, factorint, isprime, symbols
+from sympy import Poly, isprime, primerange, symbols
 
-P = 19
 X = symbols("x")
 
 
-def bit(u):
-    a = pow(u % P, (P - 1) // 2, P)
-    assert a in (1, P - 1), u
-    return int(a == P - 1)
+class Quadratic:
+    """Arithmetic in F_p[alpha], alpha² + (3/2) alpha + 3 = 0."""
+
+    def __init__(self, p):
+        self.p = p
+        self.c = 3 * pow(2, -1, p) % p
+
+    def mul(self, v, w):
+        a, b = v
+        c, d = w
+        return ((a*c - 3*b*d) % self.p, (a*d + b*c - self.c*b*d) % self.p)
+
+    def power(self, word, exponent):
+        acc = (1, 0)
+        while exponent:
+            if exponent & 1:
+                acc = self.mul(acc, word)
+            word = self.mul(word, word)
+            exponent >>= 1
+        return acc
+
+    def norm(self, v):
+        a, b = v
+        return (a*a - self.c*a*b + 3*b*b) % self.p
+
+    def norm_minus_one(self, t):
+        a, b = self.power((0, 1), t)
+        return self.norm((a-1, b))
+
+    def bit(self, a):
+        euler = pow(a % self.p, (self.p-1)//2, self.p)
+        assert euler in (1, self.p-1)
+        return int(euler != 1)
+
+    def bits_cd(self, primes, exponents):
+        base = prod(q ** (k-1) for q, k in zip(primes, exponents, strict=True))
+        terms = [base]
+        for q in primes:
+            terms += [q*t for t in terms]
+        return sum(self.bit(self.norm_minus_one(t)) for t in terms) % 2
 
 
-@lru_cache(maxsize=None)
-def phi_bit(d, alpha):
-    delta = 0
-    ones = 0
-    terms = [(d, 1)]
-    for q in factorint(d):
-        terms += [(t // q, -mu) for t, mu in terms]
-    for t, mu in terms:
-        value = (pow(alpha, t, P) - 1) % P
-        if value == 0:
-            ones += mu
-            value = t * pow(alpha, -1, P)
-        delta ^= bit(value)
-    assert ones in (0, 1)
-    return None if ones else delta
+def verify_exact_original_resultants(p, field):
+    q = p
+    count = 0
+    for s in range(isqrt(3*q-1)+1, isqrt(4*q-1)+1):
+        if s % 2 == 0:
+            continue
+        n = s*s
+        # Use the ORIGINAL coefficients of p F_n; no K substitution here.
+        a = Poly.from_list(
+            [pow(k//p, -1, p) if k and k % p == 0 else 0
+             for k in range(n, -1, -1)], X, modulus=p)
+        g = Poly.from_list([1]*n, X, modulus=p)
+        r = int(g.resultant(a)) % p
+        unit = (field.norm_minus_one(n) * pow(field.norm_minus_one(1), -1, p)) % p
+        assert r == pow(pow(3, -1, p), n-1, p) * unit % p, (p, n, r, unit)
+        count += 1
+    return count
 
 
-def actual_factor(d):
-    u, v = phi_bit(d, 7), phi_bit(d, 14)
-    assert u is not None and v is not None
-    return u ^ v
-
-
-def odd_four_digits(n):
-    q = 1 << (n.bit_length() - 1)
-    assert 6 * q <= 4 * n < 7 * q
-    a = 1
-    while a * P <= n:
-        a *= P
-    assert a > 1 and 3 * a <= n < 4 * a
-    assert gcd(n, 2 * 3 * P) == 1
-
-
-def whole_bit(n):
-    return bit((pow(7, n, P) - 1) * pow(6, -1, P)) ^ bit(
-        (pow(14, n, P) - 1) * pow(13, -1, P)
-    )
+def make_degree(p, modulus, residue, step):
+    """Find an exact band-3 strict-Q3 degree n=(step*r)^2."""
+    assert isprime(p) and residue % 2 == 1 and modulus % 2 == 0
+    for e in range(1, 121):
+        b = p**e
+        lo, hi = 3*b, 4*b-1
+        for k in range(lo.bit_length()-2, hi.bit_length()):
+            dyadic = 1 << k
+            a = max(lo, (3*dyadic+1)//2)
+            z = min(hi, (7*dyadic-1)//4)
+            if a > z:
+                continue
+            r_min = (isqrt(a-1)+step)//step
+            r = r_min+(residue-r_min) % modulus
+            n = (step*r)**2
+            if n <= z:
+                assert a <= n <= z
+                return n
+    raise AssertionError((p, modulus, residue, step))
 
 
 def main():
-    assert (7 + 14) % 19 == 2 and (7 * 14) % 19 == 3
-    assert [pow(7, j, 19) for j in range(1, 4)] == [7, 11, 1]
-    assert [j for j in range(1, 19) if pow(14, j, 19) == 1] == [18]
-    count = 0
-    for d in (*range(1, 602, 2), 4715):
-        if d % P == 0:
+    eligible = []
+    original = 0
+    for p0 in primerange(7, 6000):
+        p = int(p0)
+        if p % 9 != 1 or pow(13, (p-1)//2, p) != p-1 or pow(3, (p-1)//3, p) == 1:
             continue
-        phi = cyclotomic_poly(d, X, polys=True)
-        for root in (7, 14):
-            v = 0
-            for c in phi.all_coeffs():
-                v = (v * root + int(c)) % P
-            assert phi_bit(d, root) == (bit(v) if v else None), (d, root)
-            count += 1
+        eligible.append(p)
+        K = Quadratic(p)
+        M = p*p-1
+        u = 1+M//3
+        v = u*u % M
+        w = pow(3, (p-1)//3, p)
+        assert pow(K.c*K.c-12, (p-1)//2, p) == p-1
+        assert K.power((0, 1), M//3) == (w, 0)
+        assert w != 1 and pow(w, 3, p) == 1
+        assert v == 1+2*M//3 and pow(u, 3, M) == 1
+        Bs = [K.norm_minus_one(z) for z in (1, u, v)]
+        assert Bs == [(3*pow(w, 2*j, p)+K.c*pow(w, j, p)+1) % p for j in range(3)]
+        assert Bs[1]*Bs[2]*4 % p == 13 % p
+        assert K.bit(Bs[1]) ^ K.bit(Bs[2]) == 1
+        if p < 400:
+            original += verify_exact_original_resultants(p, K)
 
-    all_q = [5, 23, 41, 59, 113, 131, 149]
-    multipliers = [1981, 4429, 26821, 973, 2629, 1621]
-    assert all(q % 18 == 5 and isprime(q) for q in all_q)
-    checks = 0
-    for j, t in enumerate(multipliers, 2):
-        qs = all_q[:j]
+    controls = {
+        19: (1201, 2281, 3001),
+        37: (457, 4561, 7297),
+        109: (51481, 63361, 87121),
+        163: (141697, 221401, 327673),
+    }
+    for p, qs in controls.items():
+        assert p in eligible
+        K = Quadratic(p)
+        M = p*p-1
+        u = 1+M//3
         d = prod(qs)
-        n = (d * t) ** 2
-        assert t % 18 == 1 and gcd(t, d) == 1
-        odd_four_digits(n)
-        assert actual_factor(d) == (j % 3 != 2)
-        direct_n = 0
-        for dd in divisors(n):
-            if dd > 1:
-                direct_n ^= actual_factor(dd)
-        assert direct_n == whole_bit(n) == (j % 3 == 2)
-        nnegative = 0
-        for z in divisors(d):
-            if z == 1:
-                continue
-            fs = list(factorint(z))
-            block = 0
-            for zz in divisors(z * z):
-                if all(zz % q == 0 for q in fs):
-                    block ^= actual_factor(zz)
-            assert block == (len(fs) % 3 != 1)
-            nnegative += block
-            checks += 1
-        assert nnegative >= 2 ** (j - 2)
-    print(f"PASS: {count} direct finite-field cyclotomic evaluations; "
-          f"{checks} exact support-block checks across six strict Q3 controls")
+        assert all(isprime(q) and q % M == u for q in qs)
+        n = make_degree(p, p*M*d, 1, d)
+        assert gcd(n, p*M) == 1 and n % M == 1
+        assert K.bits_cd(qs, (1,1,1)) == 1
+        assert sum(K.bits_cd(qs, ks) for ks in product((1,2), repeat=3)) % 2 == 1
+        assert K.norm_minus_one(n) == K.norm_minus_one(1)
+        n1 = make_degree(p, M, u*u % M, 1)
+        n2 = make_degree(p, M, u, 1)
+        assert n1 % M == u and n2 % M == u*u % M
+        assert K.bit(K.norm_minus_one(n1)) ^ K.bit(K.norm_minus_one(n2)) == 1
+    assert (old := Quadratic(19)).c == 11
+    assert old.norm_minus_one((4715*4429)**2) * pow(old.norm_minus_one(1), -1, 19) % 19 == 12
+    print(f"PASS: {len(eligible)} quadratic sign pairs, {original} original-polynomial "
+          f"resultants, {len(controls)} strict-Q3 cancellation controls and witness pairs")
 
 
 if __name__ == "__main__":

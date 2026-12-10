@@ -182,10 +182,25 @@ static Z cap(const P&v,const Z&D){
  const Z B=28*c*c-a*b,C=b*b-c*(a+21*c);
  note("quadratic B bits",bits(B));note("quadratic C bits",bits(C));
  Z h=gcd(B,C);note("raw two-quadratic gcd bits",bits(h));
- if(h==0){ck(b==0&&c==0&&a!=0,"both rank quadratics zero");return strip(a,D);}
+ if(h==0){
+  ck(b==0&&c==0&&a!=0,"both rank quadratics zero");
+  Z g=strip(a,D);
+  if(g==1)std::cout<<"pair Jacobi 1 (constant)"<<std::endl;
+  else std::cout<<"pair Jacobi not applied (rough content)"<<std::endl;
+  return g;
+ }
  h=strip(std::move(h),D);note("rough two-quadratic gcd bits",bits(h));
- if(h==1)return h;
+ if(h==1){std::cout<<"pair Jacobi 1"<<std::endl;return h;}
  const Z x=a%h,y=b%h,z=c%h;
+ if(gcd(h,gcd(x,z))==1){
+  const Z H=strip(h,z);
+  if(H==1)std::cout<<"pair Jacobi 1"<<std::endl;
+  else{
+   const Z b0=y%H,c0=z%H,s=-2*c0*(b0+3*c0);
+   ck(gcd(s,H)==1,"Jacobi unit");
+   std::cout<<"pair Jacobi "<<mpz_jacobi(s.get_mpz_t(),H.get_mpz_t())<<std::endl;
+  }
+ }else std::cout<<"pair Jacobi not applied (rough content)"<<std::endl;
  const Z A=(x+21*z)*(x+21*z)-y*(21*y+28*z);
  return gcd(h,A);
 }

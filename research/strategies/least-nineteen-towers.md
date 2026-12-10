@@ -124,3 +124,7 @@ and certified signs with the integer grid counting lemma.
 First mathematical gap: select an actual nonsquare prime
 for an arbitrary prescribed Q3 degree; these are fixed
 families and do not address all exponents in either tower.
+
+## Lean verification status
+
+`Yamamura.Research.LeastNineteenTowers` compiles under Lean 4.36 and is kernel-checked: geometric period transport along stride multiples, residue stability of the band-3 class `145`/`25` since `361 = 1 mod 360`, exact period factorization certificates (`80525 = 25 * 3221` with 3221 prime, stride `3220` factorization), and finite grid count arithmetic. Registered as graph node `least-nineteen-towers-input`. The strict-Q3 windows, Hensel squareclass bridges, and the ceil grid counting bound remain unformalized.

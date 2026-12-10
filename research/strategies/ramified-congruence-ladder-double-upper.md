@@ -38,6 +38,8 @@ Keep r=73 and vary n_j=73^2*37^(2(1+Tj)), j>=0. The 37-band 3 and its tame expon
 
 The anchor is interior to both the binary strict-Q3 window and the 73-band. Positive returns of j*(2T log_2 37,2T log_73 37) arbitrarily near zero modulo the two-torus occur infinitely often by elementary simultaneous pigeonhole (if the resulting small return times are bounded, an exact return exists and its multiples work). These returns keep both windows. Thus both unramified-witness types occur for infinitely many strict-Q3 square degrees. The claim that both primes are above degree is **only for the exact anchor**, where the lower cuts were performed.
 
+A tighter explicit choice is E=73^12−1=22902048046490258711520 and T=295630500: the program checks X^E=1 in the quotient by (X−1)K_18, v_37(E)=1, and that 37² has exact order T modulo E/37. With this choice j=53 is the first positive joint return, giving n=73²·37^31336833002, with binary exponent 163247770162 and 73-adic band exponent 26373569817. This is certified by integer interval estimates for logarithms using the atanh series with an explicit geometric tail, not by a floating-point phase test or materializing n.
+
 ## Replay and open obligation
 
 ```sh

@@ -52,6 +52,8 @@ const finite=()=>{
    check(rank===(roots.length?zero.length>=2:all),"rank vs three labels");
    check(rank===(P%p===0n&&e2%p===0n),"rank vs norm/e2");
    const h=newCap(z).cap;
+   const [q0,q1,q2]=rankForms(z),q12=gcdHalf(q1,q2);
+   check(rank===(gcdHalf(q0,q12)%p===0n),"adjugate first-column criterion");
    check(rank===(h%p===0n),"two quadratics + content");
    if(roots.length===3&&zero.length===2){
     const r=roots.find(r=>!zero.includes(r)),beta=x=>md((1n+x)*bipow(p,md((16n+x-x*x)*(p+1n)/2n,p),p-2n),p);

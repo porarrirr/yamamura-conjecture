@@ -160,13 +160,40 @@ condition, and direct modular exponentiation for the sign. This
 is an asymptotic polynomial-in-\(\log T\) bound, not a practical
 claim about the (unknown here) threshold.
 
+## Many distinct local detectors without a coprimality assumption
+
+The prime theorem supplies not just one prime but a pool of size
+\[
+ m\gg \frac{W(T)^{10/11}}{(\log W(T))^{3/2}}
+\]
+of primes in the aligned detector interval, each with the stated
+large-order lower bound after discarding the small-order exceptions.
+Every estimate of the single-detector sign fraction is uniform
+over that pool. For \(8W(T)\le H\le T/20\), at least \(2/5\)
+of the odd roots in the window are certified by each detector,
+for all large \(T\): the lower bound from full periods is
+\(7/16-o(1)\). Let \(N(s)\) count distinct certifying detector
+primes. Averaging **linearly** gives
+\(\operatorname{mean}_s N(s)\ge 2m/5\), with no assumption on
+their periods or correlations. If a fraction \(f\) has
+\(N(s)\ge m/5\), then the mean is at most \(m/5+(4m/5)f\).
+Hence \(f\ge1/4\). The same argument applies for fixed odd \(a\).
+After removing the \(o(H)\) prime roots, at least one fifth of
+the odd composite roots in each such window have
+\(\gg W(T)^{10/11}/(\log W(T))^{3/2}\) distinct local unit-nonsquare
+detectors. These are distinct **local places**, not necessarily
+distinct primes of odd valuation in the rational discriminant.
+The earlier coprimality hurdle concerns increasing the covered
+fraction toward one, not forcing many local places on a positive
+fraction of roots.
+
 ## Reproduction and proof limits
 
 The Lean module verifies the Gaussian residue implication, the
 algebraic prime-power lift, inverse argument and sign reversal,
 the exact finite pairing count, the zero period and its size, the
-Band-2 factorization and band margin, and the scale
-exponent. Lifting and CRT assembly, the analytic prime theorem
+Band-2 factorization and band margin, the finite many-detector
+first-moment bound, and the scale exponent. Lifting and CRT assembly, the analytic prime theorem
 and order count, and the normalized-resultant transfer are the
 mathematics above, not a Lean endpoint. The standard-library
 Python replay independently checks finite signs, zeros, interval
@@ -183,7 +210,8 @@ research imports). On Python 3.12.16, replay checked 55 Gaussian
 primes, 216,268 inverse signs (5,604 negative nonunit classes),
 four nontrivial prime-power lifts, 186 moving windows (20 strict Q3),
 and 33 actual finite-field resultants (14 negative, two zero, 17
-positive) in 1.69s, peak 9,856 KiB.
+positive) plus 28 simultaneous-detector window checks in 0.89 s,
+peak 9,984 KiB.
 
 A precise next hurdle: sign pairing for one detector is exact
 but need not stay within a residue already fixed modulo a common

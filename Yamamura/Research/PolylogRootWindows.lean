@@ -135,4 +135,27 @@ theorem band_two_window {T s A : ℝ} (hn : 0 ≤ T) (hlo : T ≤ s)
 
 theorem detector_scale_exponent : (11 : ℚ) * (1 - 10/11) = 1 := by norm_num
 
+/-- No independence is needed to pass from average detector count to a
+positive fraction of classes with many detectors. -/
+theorem many_detectors_fraction {q : Type*} [Fintype q] (hits : q → ℕ)
+    {m : ℕ} (hm : 0 < m) (hmax : ∀ x, hits x ≤ m)
+    (hmean : 2*m*Fintype.card q ≤ 5*(∑ x, hits x)) :
+    Fintype.card q ≤ 4 * (Finset.univ.filter fun x => m ≤ 5*hits x).card := by
+  classical
+  have hp (x : q) : 5*hits x ≤ m + 4*m * (if m ≤ 5*hits x then 1 else 0) := by
+    by_cases h : m ≤ 5*hits x
+    · have h' : 5*hits x ≤ 5*m := Nat.mul_le_mul_left _ (hmax x)
+      simp [h]
+      omega
+    · simp [h]
+      omega
+  have hs := Finset.sum_le_sum (s := (Finset.univ : Finset q))
+    (fun x _ => hp x)
+  rw [← Finset.mul_sum, Finset.sum_add_distrib, ← Finset.mul_sum] at hs
+  simp only [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, Finset.sum_boole] at hs
+  have hh : m*Fintype.card q ≤
+      m*(4*(Finset.univ.filter fun x => m ≤ 5*hits x).card) := by
+    nlinarith [hs]
+  exact le_of_mul_le_mul_left hh hm
+
 end Yamamura.Research.PolylogRootWindows

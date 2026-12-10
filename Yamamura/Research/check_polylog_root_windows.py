@@ -199,15 +199,38 @@ def whole_resultants(probes):
     return count,strict
 
 
+def multiple_detector_controls(probes):
+    windows=0
+    for p,_ in probes[:30]:
+        for e in (2,3,5):
+            T=isqrt(9*p**e//4)
+            H=T//20
+            L=floor_root(2*T*T//5,e)
+            U=floor_root(T*T//2,e)
+            pool=[q for q,_ in probes if L<q<=U]
+            if len(pool)<2 or H>250_000:
+                continue
+            hits=[sum(s%q!=0 and chi(geom(s,q),q)==-1 for q in pool)
+                  for s in range(T+(1-T%2),T+H+1,2)]
+            N,m=len(hits),len(pool)
+            if hits and 5*sum(hits)>=2*N*m:
+                assert 4*sum(5*v>=m for v in hits)>=N
+                windows+=1
+    assert windows
+    return windows
+
+
 def main():
     probes=detectors(5000)
     signs,nonunits,lifts=check_periods(probes)
     windows,q3=exact_window_controls(probes)
     res,neg3=whole_resultants(probes)
+    multi=multiple_detector_controls(probes)
     print(f"{len(probes)} exact Gaussian primes; {signs} inverse sign controls;"
           f" {nonunits} negative nonunit classes; {lifts} nontrivial prime-power lift cases")
     print(f"{windows} exact moving windows (including {q3} strict Q3);"
-          f" full resultant signs {res}, including {neg3} strict-Q3 negatives")
+          f" full resultant signs {res}, including {neg3} strict-Q3 negatives;"
+          f" {multi} simultaneous-detector window checks")
 
 
 if __name__=="__main__":

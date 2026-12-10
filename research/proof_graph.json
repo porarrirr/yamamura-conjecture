@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "conductor-189-above-degree-input": {
+      "title": "conductor 189 above degree input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.Conductor189AboveDegree",
+      "declaration": "Yamamura.Research.Conductor189AboveDegree.secondSymmetricCap",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

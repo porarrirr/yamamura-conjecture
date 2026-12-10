@@ -150,3 +150,46 @@ samples in the timed replay, GMP reduction took 17.15 s versus
 separate initial timing was 17.67 s versus 12.62 s (1.21 s setup).
 These are measurements of scalar remainders only with concurrent
 work; no end-to-end speedup or completed large branch is implied.
+
+## Follow-up: restart the complete norm at any cubic-term boundary
+
+The restartable replay first adds the mixed term
+\(-3zabc\), then adds \(a^3\), \(zb^3\), and \(z^2c^3\) in that
+order. Once a cube has accumulated, its source vector is no
+longer read and is released. `CubicCheckpointOrder.lean` verifies
+this order, equality after any pause, and the two nontrivial
+release rules in an arbitrary commutative ring. This verifies
+the algebraic schedule, not the native file format.
+
+The replay writes the accumulator, live coefficient vectors and
+term counter into an atomically replaced, synced checkpoint.
+The header binds it to the SHA-256 hashes of both raw input files
+and the branch number. A payload digest catches accidental
+corruption, a lock rejects competing writers, and loading checks
+the stage, vector sizes, and residue ranges. This is a restart
+mechanism, not a proof that an externally manufactured checkpoint
+was computed correctly.
+
+```sh
+g++ -O3 -std=c++17 -Wall -Wextra Yamamura/Research/check_conductor243_checkpoint.cpp \
+  -lgmpxx -lgmp -lcrypto -o /tmp/checkpoint-243
+/tmp/checkpoint-243 --check-journal
+ulimit -c 0
+python3 Yamamura/Research/check_conductor243_checkpoint_cli.py /tmp/checkpoint-243
+# Save after one new term; rerun the same command to advance again.
+/tmp/checkpoint-243 "$U" "$FOLD243" 2 7 --fast --journal "$JOURNAL2" --steps 1
+# Drop --steps to finish with a branch gcd. Do not run both large branches together.
+/tmp/checkpoint-243 "$U" "$FOLD243" 2 7 --fast --journal "$JOURNAL2"
+```
+
+Thirty independent finite-field root products matched after 270
+reopens at term boundaries; wrong input, corrupt and truncated
+files, and competing writers were rejected. The production CLI
+also matched one-shot results and direct roots for both branches
+in a toy CRT cofactor, across 32 fresh one-term invocations with
+changing lane widths and alternating reduction backends.
+Both branch journals were byte-identical to their one-shot
+versions, and two changed-fold and two wrong-branch attempts
+were refused. Lean 4.36.0, the eight project tests and the
+ordinary verifier (4,200 jobs and kernel replays) passed.
+The large actual branch gcds are still separate computations.

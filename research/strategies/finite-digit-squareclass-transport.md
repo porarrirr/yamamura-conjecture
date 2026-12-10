@@ -98,7 +98,7 @@ be checked from the band-2 symbol chi(3(2^n+1)), giving -1.
 This does not settle all exponents of that tower or eliminate
 paired support at other primes. No priority claim on tracing
 a finite degree already covered by another method.
-Lean, Mathlib cache, project tests and verifier NOT RUN.
+Lean 4.36.0 compiles `Yamamura.Research.FiniteDigitTransport` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.FiniteDigitTransport` and `Yamamura.Target`; import/axiom audit clean).
 First formalization: coefficient prefix congruence and the
 quotient-mod-K lemma. Remaining: enforce a useful prefix
 and residue at some prime for each prescribed hard degree.

@@ -230,3 +230,65 @@ same row counts, in measured wall times 0.21 s, 0.256 s,
 1.048 s and 0.755 s respectively. Timings are local and
 vary with concurrent load; the C++ uses lower bounded
 memory, and independently evaluates full p² digits.
+
+## 5. The third concrete #504 degree: a band-2 transfer
+
+The same projective problem at n=234,365,481=15309²
+can be settled without locating an above-degree prime.
+Use p=103,418,533, one of #518's above-degree primes for
+the **smaller** degree 1,750,329. Here 2p≤n<3p and
+p²>n, so the normal integral leading reduction is
+```
+ p F_n(X) = X^p + (1/2) X^(2p)
+          = (1/2) [ X (X+2) ]^p    in F_p[X].
+```
+Indeed precisely the denominators p and 2p survive
+after scaling. Let G_n = F'_n = (X^n−1)/(X−1).
+Since n is an odd square, the discriminant prefactor n
+is a square, the sign is positive, and the scalar
+p^(n−1) used in normalizing the resultant is a square.
+Taking the resultant with monic G_n, its X factor has
+norm one, 1/2 is raised to even degree n−1, and the p-th
+power does not change the quadratic class. The remaining
+local class is G_n(−2). Explicitly:
+```
+ (-2)^n mod p = 85,193,674,
+ G_n(-2) mod p = 75,020,642,
+ 75,020,642^((p-1)/2) mod p = 103,418,532 = -1 mod p.
+```
+It is therefore a nonsquare unit after a square
+normalization. This is an exact witness for the third
+degree, **below** its degree. It neither identifies the
+conductor-189 mark nor forces any above-degree witness at
+this n. Concurrent #523 independently gives a different
+below-degree certificate at p=18,584,749; the band-2
+witness here uses a different prime and a simple
+geometric-series evaluation. All three concrete Q3
+degree controls in #504
+now have independent certificates of nonsquareness,
+but they do not cover arbitrary degrees.
+
+Replay `python3 Yamamura/Research/check_189_square_logderivative.py --band-two-transfer`.
+The accompanying Lean arithmetic checks the prime via
+a Lucas certificate, exact band and Q3 inequalities,
+the modular powers, non-squareness of the residue, and
+the generic band-two resultant identity after leading
+reduction.
+`SingletonCriticalResultant.lean` separately proves the
+prime and prime-square divisibility bridge conditional
+on the supplied linear lift and unit complementary
+resultant; the large numerical masks remain checked by the
+independent exact programs, not asserted as Lean axioms.
+
+As a corollary, the same below-degree prime verifies
+every n*p^(2j), j≥0: the leading exponent becomes
+1+2j while its leading digit remains 2, and the residue
+of the degree modulo p−1 stays unchanged. Infinitely many
+of these square degrees are in strict Q3 by irrationality
+of log_2(p). This gives no uniform selector on the Q3 class.
+
+One fully exhausted upper-degree subgroup screen at this
+n tested the 973 p=1 mod 15309 primes in
+(234365481,400000000]; none had a stationary nonidentity
+root in that subgroup. That negative screen is not the
+basis of the positive band-2 certificate.

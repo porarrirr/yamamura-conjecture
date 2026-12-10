@@ -244,6 +244,19 @@ def witness_26040609():
     print(n,p,z,order,"stationary",total,"depth1Digit",digit,"oddDiscriminantValuation=1")
 
 
+def band_two_transfer():
+    """Band-two witness at n=9*26040609 using an old #518 prime."""
+    n, p = 234365481, 103418533
+    assert n == 15309**2 and 6*2**27 <= 4*n < 7*2**27
+    assert 2*p <= n < 3*p and n < p*p
+    assert all(p%i for i in range(2,isqrt(p)+1))
+    a = pow(-2,n,p)
+    g = (a-1)*pow(-3,-1,p) % p
+    assert (a,g) == (85193674,75020642)
+    assert pow(g,(p-1)//2,p) == p-1
+    print(n,p,"band",2,"residue",g,"nonsquareUnit=1")
+
+
 def scan(n, lo, hi, batch):
     from sympy import isprime
     assert hi <= 10**12 and lo > n and lo <= hi and batch > 0
@@ -283,8 +296,11 @@ if __name__ == '__main__':
     cli.add_argument('--root-divisor', type=int)
     cli.add_argument('--census', type=int, metavar='P')
     cli.add_argument('--witness-26040609', action='store_true')
+    cli.add_argument('--band-two-transfer', action='store_true')
     args = cli.parse_args()
-    if args.witness_26040609:
+    if args.band_two_transfer:
+        band_two_transfer()
+    elif args.witness_26040609:
         witness_26040609()
     elif args.census:
         start = monotonic()

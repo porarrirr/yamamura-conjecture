@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "ramified-congruence-ladder-input": {
+      "title": "ramified congruence ladder input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RamifiedCongruenceLadder",
+      "declaration": "Yamamura.Research.RamifiedCongruenceLadder.ramified_unit_congruences",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

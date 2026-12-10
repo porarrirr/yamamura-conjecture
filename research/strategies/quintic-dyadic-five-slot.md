@@ -55,7 +55,7 @@ The exact lift is the unique q-th root lift mod p²; the checker sums p F_n modu
 
 ## Verification and handoff
 
-Replay `node Yamamura/Research/check_quintic_dyadic_five_slot.js`. Hosted V8 exact replay passed for five multiplication determinants, dyadic lifts and label rows, all 225 nonzero oriented finite-field product checks, 31,360 actual Band-root evaluations and the two full lifts. Node CLI, Lean 4.36, cache, fresh checkout, project tests and verifier NOT RUN. First formal goals: the cyclic convolution/relabeling property and the exact three F_16 support classes, then connect the dyadic/Hilbert interpretation. The unresolved pointwise obstruction is still cancellation between two or four odd places at a rational prime.
+Lean 4.36.0 compiles `Yamamura.Research.QuinticDyadicFiveSlot` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.QuinticDyadicFiveSlot` and `Yamamura.Target`; import/axiom audit clean).
 
 ## Lean verification status
 

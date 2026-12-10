@@ -12,7 +12,8 @@ const xpower=(K,H,p)=>{
  const mul=(a,b)=>{const c=Array(a.length+b.length-1).fill(0);
  for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)c[i+j]+=a[i]*b[j];
  return rem(trim(c.map(x=>x%p)),H,p);};
- let a=[0,1],b=[1];while(K){if(K%2)b=mul(b,a);K=Math.floor(K/2);if(K)a=mul(a,a);}return b;
+ K=BigInt(K);let a=[0,1],b=[1];
+ while(K){if(K&1n)b=mul(b,a);K>>=1n;if(K)a=mul(a,a);}return b;
 };
 const divideX1=(a,p)=>{const c=Array(a.length-1);let v=a.at(-1);
  for(let j=c.length-1;j>=0;j--){c[j]=v;v=mod(a[j]+v,p);}check(!v,"X−1 exact");return c;};
@@ -91,3 +92,18 @@ for(let u=1,a=9n;u<=nrows;u++,a*=9n)
  }
 console.log({box:nrows,hard,covered,newWithoutP43:secondOnly,unresolved:hard-covered,max,
  byPrime:powers.map(x=>[x.p,x.total,x.exclusive,firstPerPrime.get(x.p)]),holes});
+
+const exact=[];
+for(const [p,given] of firstPerPrime){
+ const {n:sn,m,e}=given,n=BigInt(sn),r=by.get(p).get(m),H=Array.from({length:m},(_,i)=>pow(i+1,p-2,p));
+ const a=xpower(n,H,p);a[0]=mod((a[0]??0)-1,p);
+ let h=gcd(H,trim(a),p);if(h.reduce((s,x)=>mod(s+x,p),0)===0)h=divideX1(h,p);
+ check(h.length===2&&h[0]===p-r.z,"actual full root mask in every exhibited prime");
+ const d=Number(n/(BigInt(p)**BigInt(e-1))%BigInt(p)),p2=p*p;
+ const w=pow(r.z,p,p2);let upper=e===1?p:0,y=0;
+ for(let j=1;j<=m;j++)upper=(upper+pow(w,j,p2)*pow(j,p*(p-1)-1,p2))%p2;
+ for(let j=1;j<=m*p+d;j++)if(j%p)y=mod(y+pow(r.z,j,p)*pow(j%p,p-2,p),p);
+ const val0=(upper+p*y)%p2;check(val0%p===0&&val0!==0,"independent actual angular digit");
+ exact.push({p,u:given.u,v:given.v,d,first:val0/p});
+}
+console.log({exactFullMaskControls:exact});

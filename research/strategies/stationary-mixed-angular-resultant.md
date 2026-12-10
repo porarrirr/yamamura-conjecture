@@ -43,7 +43,7 @@ Concrete controls at p=31, n=25:
 * Synthetic repeated angular value in the same split S: F=S²+31·7, with G unchanged. The square pushed-forward characteristic polynomial makes all thirty nonsingular shifts positive and the remaining one deeper.
 * Synthetic active irreducible S=X^5−2 at the same p,n: F=S²+31(1+X), still with this G. All five depths are one, the valuation is exactly 5, and the normalized unit is 15. The pushforward is irreducible of degree five; the 31 shifts have no deeper row and give both characters (10 negative, 21 positive). This is an extension-field control, not an actual numerator.
 
-The exact replay compares the full mixed resultant with an independent p-adic multiplication-matrix determinant, perturbs the coefficient lift of every S in the scan, and checks all three 31-entry shift tables, plus 324 cubic fiber norms. Replay `node Yamamura/Research/check_stationary_mixed_angular.js`. Hosted V8 checks pass. Node CLI, Lean 4.36, cache, fresh checkout, project tests and verifier NOT RUN. First formal obligation: S²|Fbar implies first angular remainder independent of its monic lift; next the multiplicative determinant and pushforward multiplicities. The remaining pointwise task is a constraint on the **actual** H or a distinct noncancellation mechanism, not a restatement of the stationary criterion.
+Lean 4.36.0 compiles `Yamamura.Research.StationaryMixedAngular` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.StationaryMixedAngular` and `Yamamura.Target`; import/axiom audit clean).
 
 ## 4. Bounded actual search (no refutation in this scope)
 

@@ -246,3 +246,22 @@ done
 Prime counts in order:
 `2635727,2633037,2631398,2630216,2629451,2626950,2627191,2625060,`
 `2624700,2621992,2622860,2619812,2618245,2618546,2616791,2616727`.
+
+The faster unsplit leaf uses three length-\(h\) block products
+rather than four. For \(y=X^h\) satisfying \(y^2+y+1=0\),
+\[
+(a+yb)(c+yd)
+  = (ac-bd)+y\bigl((a+b)(c+d)-ac-2bd\bigr).
+\]
+The three-product identity is also verified in
+`UnsplitCyclotomicDeposit.lean`. The faster leaf repeated the
+300 primitive-root checks, nine exact-fold modular checks,
+and 200 exact comparisons of products/squares against the
+earlier direct leaf. On the included synthetic 4,000,000-bit
+modulus, width 54, cap 7, the product took 38.06 s (direct)
+versus 27.04 s (three products); the square took 22.99 s
+versus 17.27 s. Both outputs were identical. The single
+benchmark was run with other work active; it is not a timing
+of the full pinned 243 norm.
+
+Example: `/tmp/unsplit-243 --bench-blocks 4000000`.

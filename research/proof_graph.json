@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "inert-conductor-levels-input": {
+      "title": "inert conductor levels input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.InertConductorLevels",
+      "declaration": "Yamamura.Research.InertConductorLevels.lower_factor_arithmetic",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

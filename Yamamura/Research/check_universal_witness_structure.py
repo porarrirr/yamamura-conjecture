@@ -291,3 +291,46 @@ def test_universal_band_m_quartile_law():
 
 if __name__ == "__main__":
     test_universal_band_m_quartile_law()
+
+
+def test_cauchy_decimation_elimination():
+    """Verify Theorem 7:
+    1. Exact Cauchy kernel and sum(y_k) = (-1)^{t-1} t^{t-1} for t = 3..20.
+    2. Complete factorization of R_9(9): all prime factors r > 9 satisfy 9 | r^f - 1.
+    3. Direct mod-r sweep of R_81(81) for 81 < r < 2000: all divisors satisfy v_3(r^f - 1) >= 3.
+    """
+    from fractions import Fraction
+
+    for t in range(3, 21):
+        yk = [((-1) ** k) * math.comb(t - 1, k) * math.comb((k + 1) * t - 1, t - 1) for k in range(t)]
+        assert sum(yk) == ((-1) ** (t - 1)) * pow(t, t - 1)
+        for b in range(1, t):
+            assert sum(Fraction(yk[k], k * t + b) for k in range(t)) == 0
+
+    R9 = compute_Rd(9, 9)
+    fac9 = sp.factorint(R9)
+    for r in fac9:
+        if r > 9:
+            f = sp.n_order(r, 3)
+            assert (pow(r, f, 9) - 1) % 9 == 0
+
+    x = sp.Symbol("x")
+    found_81 = []
+    for r in sp.primerange(82, 2000):
+        coeffs = [1] + [pow(j, -1, r) for j in range(1, 82)]
+        pF = sp.Poly(list(reversed(coeffs)), x, modulus=r)
+        pPhi = sp.Poly(x**54 + x**27 + 1, x, modulus=r)
+        if sp.gcd(pF, pPhi).degree() > 0:
+            f = sp.n_order(r, 3)
+            val = pow(r, f) - 1
+            v3 = 0
+            while val % 3 == 0:
+                v3 += 1
+                val //= 3
+            assert v3 >= 3
+            found_81.append((r, f, v3))
+    print(f"[Theorem 7] Cauchy kernel/sum identity (t=3..20), complete R_9(9) split check, and R_81(81) sweep ({found_81}) passed.")
+
+
+if __name__ == "__main__":
+    test_cauchy_decimation_elimination()

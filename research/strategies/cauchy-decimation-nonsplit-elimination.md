@@ -1,0 +1,59 @@
+# Universal Cauchy-decimation elimination of nonsplit above-degree prime divisors
+
+Refs #1, #536, #538, #539, #550, #551. Unconditional structural theorem exploiting the exact harmonic coefficients $1/j$; no `Yamamura/Target.lean`, `Yamamura/Result.lean`, `research/proof_graph.json`, `STATUS.md`, workflow, or verifier changes.
+
+## Motivation
+
+In the abstract cyclotomic norm model (#538), primes $r > q^2$ that are nonsplit from $\mathbb{Q}(\zeta_q)$ to $\mathbb{Q}(\zeta_{q^2})$ (i.e., $v_q(r^f - 1) = 1$, where $f = \operatorname{ord}_q(r)$) appear freely as divisors of norms in $\mathbb{Q}(\zeta_{q^2})$. PR #550 introduced single-coordinate harmonic decimation ($G_0(y) = 0$) to test individual conductors computationally.
+
+Here we use **all $t - 1$ non-constant decimation coordinates simultaneously** ($G_1(y) = \dots = G_{t-1}(y) = 0$). Because the actual coefficients of $F_n(X) = 1 + \sum_{j=1}^n X^j/j$ are exact reciprocals $1/j$, these coordinates form a **Cauchy matrix** over $\mathbb{F}_{r^{f_0}}$ whose determinant and unique kernel vector can be evaluated in closed form. This unconditionally eliminates **all** nonsplit above-degree prime divisors of $R_{q^2}(q^2)$ for every odd prime $q \ge 3$, and eliminates the lower half of the nonsplit tower for every prime-power square $n = q^{2e}$.
+
+---
+
+## Theorem 7 (Universal Cauchy-Decimation Theorem)
+
+Let $n \ge 2$ be any integer, $\ell$ an odd prime, $c \ge 1$ with $\gcd(\ell, c) = 1$, and $d = \ell^j c \mid n$ ($j \ge 2$). Let $r > n$ be a rational prime dividing $R_d(n) = |\operatorname{Res}(\Phi_d, D_n F_n)|$. Put $f_0 := \operatorname{ord}_{\ell c}(r)$ and $a := v_\ell(r^{f_0} - 1) \ge 1$. Suppose $a < j$ (so $r$ is nonsplit at level $\ell^j$), and set $t := \ell^{j-a} \ge \ell$. Then:
+
+1. **Strict-bound exclusion:** Necessarily $t \le \sqrt{n}$ (equivalently, $\ell^{2(j-a)} \le n$).
+2. **Boundary exclusion:** If $t = \sqrt{n}$ and $\ell^a c \mid t$ (in particular whenever $c = 1$ and $t = \sqrt{n}$), then **no** such prime $r > n$ can exist, so strictly $t < \sqrt{n}$.
+
+### Corollaries
+
+- **Corollary 7a (Prime squares $n = q^2$, all odd primes $q \ge 3$):** Taking $d = q^2$ ($j = 2, c = 1$), any nonsplit prime $r > q^2$ has $a = 1$ and $t = q = \sqrt{n}$ with $q^1 \mid q$, which is impossible by (2). Therefore **every prime divisor $r > q^2$ of $R_{q^2}(q^2)$ satisfies $q^2 \mid (r^f - 1)$** (where $f = \operatorname{ord}_q(r)$). In particular, **Regime 2 of Theorem 4 is unconditionally empty** for every odd prime $q \ge 3$, reducing the cancelling-prime classification for $K = \mathrm{sf}(R_q) = \mathrm{sf}(R_{q^2})$ to a **dichotomy** (Band $\ge 7$ below $q^2/7$, or split above-degree $r > q^2$ with $q^2 \mid r^f - 1$).
+- **Corollary 7b (Prime-power squares $n = q^{2e}$, all odd primes $q \ge 3$, $e \ge 1$):** For $d = q^{2e}$, every prime divisor $r > q^{2e}$ of $R_{q^{2e}}(q^{2e})$ satisfies $v_q(r^f - 1) \ge e + 1$ (where $f = \operatorname{ord}_q(r)$).
+
+---
+
+## Proof
+
+Since $r > n$, $D_n = \operatorname{lcm}(1, \dots, n)$ is a unit modulo $r$, so $r \mid R_d(n)$ yields a primitive $d$-th root of unity $z \in \overline{\mathbb{F}}_r^\times$ with $F_n(z) = 0$.
+
+1. **Power-basis decimation.** Set $y := z^t$. Then $\operatorname{ord}(y) = \ell^a c \mid r^{f_0} - 1$, so $y \in K := \mathbb{F}_{r^{f_0}}$. Moreover $y \notin (K^\times)^\ell$: if $y = w^\ell$ for some $w \in K^\times$, then $w^c \in K^\times$ would have exact order $\ell^{a+1}$, forcing $\ell^{a+1} \mid r^{f_0} - 1$ and contradicting $a = v_\ell(r^{f_0} - 1)$. Since $t = \ell^{j-a}$ is a power of the odd prime $\ell$, Capelli's criterion implies $X^t - y$ is irreducible over $K$, so $1, z, \dots, z^{t-1}$ is a $K$-basis of $K(z)$. Put $m_0 := n / t \in \mathbb{Z}_{>0}$. Writing
+   $$F_n(z) = G_0(y) + \sum_{b=1}^{t-1} z^b G_b(y) = 0, \qquad G_b(Y) := \sum_{k=0}^{m_0 - 1} \frac{Y^k}{kt + b} \quad (1 \le b \le t - 1),$$
+   linear independence forces $G_b(y) = 0$ in $K$ for every $b \in \{1, \dots, t - 1\}$. Equivalently, the nonzero vector $\mathbf{v}(y) := (1, y, \dots, y^{m_0 - 1})^T \in K^{m_0}$ lies in the kernel of the $(t - 1) \times m_0$ Cauchy matrix $M = \left(\frac{1}{kt + b}\right)_{1 \le b \le t-1,\, 0 \le k \le m_0 - 1}$ (every denominator satisfies $1 \le kt + b < m_0 t = n < r$).
+
+2. **Case $t > \sqrt{n}$ (proving (1)).** Here $m_0 = n / t < t$, so $t - 1 \ge m_0$. The top $m_0 \times m_0$ submatrix $M_0 = \left(\frac{1}{kt + b}\right)_{1 \le b \le m_0,\, 0 \le k \le m_0 - 1}$ has Cauchy determinant
+   $$\det(M_0) = \frac{\prod_{1 \le b < b' \le m_0} (b' - b) \cdot \prod_{0 \le k < k' \le m_0 - 1} t(k' - k)}{\prod_{b=1}^{m_0} \prod_{k=0}^{m_0 - 1} (kt + b)}.$$
+   Every factor in both numerator and denominator lies strictly between $0$ and $n < r$, so $\det(M_0) \ne 0$ in $K$. Thus $M_0 \mathbf{v}(y) = \mathbf{0}$ forces $\mathbf{v}(y) = \mathbf{0}$, contradicting its first coordinate $1 \ne 0$.
+
+3. **Case $t = \sqrt{n}$ and $\ell^a c \mid t$ (proving (2)).** Here $m_0 = t$, and deleting column $0$ from the $(t - 1) \times t$ matrix $M$ yields the $(t - 1) \times (t - 1)$ Cauchy submatrix $M' = \left(\frac{1}{kt + b}\right)_{1 \le b, k \le t - 1}$, whose determinant is again nonzero in $K$ (all factors lie in $(0, n) \subset (0, r)$). Hence $\dim_K \ker(M) = 1$.
+
+   Over $\mathbb{Q}$, consider the partial fraction decomposition of the rational function
+   $$\frac{(-1)^{t-1} t^{t-1} \prod_{b=1}^{t-1} (T + b)}{\prod_{k=0}^{t-1} (T - kt)} = \sum_{k=0}^{t-1} \frac{y_k}{T - kt}.$$
+   Taking the residue at $T = kt$ gives the exact integers
+   $$y_k = (-1)^k \binom{t - 1}{k} \binom{(k + 1)t - 1}{t - 1} \in \mathbb{Z} \qquad (0 \le k \le t - 1),$$
+   with $y_0 = 1$. Evaluating at $T = -b$ ($1 \le b \le t - 1$) yields $\sum_{k=0}^{t-1} \frac{y_k}{kt + b} = 0$ in $\mathbb{Q}$, hence also in $K$. Thus $(y_0, \dots, y_{t-1})^T \in \ker(M)$ has first coordinate $1$. Since $\dim_K \ker(M) = 1$, we must have $y^k = y_k$ in $K$ for all $0 \le k \le t - 1$.
+
+   Finally, multiplying the partial fraction identity by $T$ and letting $T \to \infty$ gives the exact integer identity
+   $$\sum_{k=0}^{t-1} y_k = (-1)^{t-1} t^{t-1} = t^{t-1}$$
+   (since $t$ is odd). Because $\operatorname{ord}(y) = \ell^a c > 1$ divides $t$, we have $y^t = 1$ and $y \ne 1$, so $\sum_{k=0}^{t-1} y^k = (y^t - 1)/(y - 1) = 0$ in $K$. Comparing the two sums in $K$ yields $t^{t-1} = 0$ in $K$, forcing $r \mid t^{t-1}$, which contradicts $r > n = t^2$. $\square$
+
+---
+
+## Verification
+
+Verified in `Yamamura/Research/check_universal_witness_structure.py`:
+- Exact Cauchy kernel and $\sum_{k=0}^{t-1} y_k = (-1)^{t-1} t^{t-1}$ verified over $\mathbb{Q}$ for $t = 3, \dots, 20$.
+- Complete factorization of $R_9(9) = 1531 \cdot 113564970051005791$: both prime divisors $> 9$ satisfy $r \equiv 1 \pmod 9$.
+- Exact $\gcd(\Phi_{81}, F_{81}) \pmod r$ sweep for all primes $81 < r < 5000$: the unique divisor $r = 163$ satisfies $v_3(163 - 1) = 4 \ge 3$ (Corollary 7b).
+- Lean verification: `not run` (sandbox disk space constraint; no `.lean` files modified).

@@ -45,12 +45,24 @@ The full actual normalized harmonic values at p=379, computed independently thro
 
 Both are the actual marked pair from #504; both relevant relative depths are one. This is a comparison with direct split-label products and interpolation, not a replacement for the full-discriminant angular units in #504.
 
+## Remove the hypothetical even pairs with a single Jacobi symbol
+
+This filter works without factoring the quadratic gcd. Suppose the content g=gcd(a,b,c) has no prime divisor above n. Let M be gcd(B,C) stripped of all primes at most n, including all their powers, and let H be M stripped further of all prime powers at primes dividing c. The content hypothesis can itself be checked by gcd(a,c,M)=1; C≡b² when c≡0. The supported case B=C=0 is a nonzero constant, which has no above-degree parity contributions if its content is n-smooth.
+
+Each prime of H has exactly two zero labels and a surviving label; the unramified cubic E is cyclic, so a root r=b/c over F_p implies complete splitting. The jet formula shows v_p(H)=min(d₁,d₂), where d₁,d₂ are the actual two depths. Let J be the Jacobi symbol
+```
+J = (-2c(b+3c) / H),       J=1 if H=1.
+```
+The numerator is coprime to H: at a prime of H, c is a unit and r=−3 would contradict f(−3)=8. At each prime of H, M and H have the same exponent. Thus J equals the product of the signed contributions of the first min(d₁,d₂) valuation layers at *both* labels. Primes split in E but not in B have even depths by #504 and contribute +1 to J, so the symbol need not filter their residue classes.
+
+Dividing the complete signed above-degree product of #504 by J therefore leaves **only primes of odd rational valuation of the isolated 189 norm**: for a pair, the two reduced depths after subtraction are (0,d₂−d₁), in suitable order, and only the larger-depth label can contribute; a one-label prime already has that property. In particular, a signed residual unequal to J certifies an above-degree prime with odd rational valuation even when the rough internal gcd is nontrivial. If J equals the residual, the test is inconclusive. This still cannot exclude external cancellation in the full discriminant. This conclusion concerns the exact pairs, not just two roots that vanish modulo p.
+
 ## Replay
 
 - Native GMP arithmetic: `g++ -O3 -std=c++17 -pthread Yamamura/Research/check_189_rank_cap.cpp -lgmpxx -lgmp -o /tmp/check-189-cap`.
 - Run `/tmp/check-189-cap 1701` (also 189 or 1750329). A fourth argument, after the worker count, writes the three GMP raw integers in power-basis order, scaled by 18³.
 - Independent split-label replay: `g++ -O3 -std=c++17 Yamamura/Research/check_189_rank_cap_raw.cpp -lgmpxx -lgmp -o /tmp/check-189-cap-raw`, then `/tmp/check-189-cap-raw 1701 /tmp/coords` after `/tmp/check-189-cap 1701 4 /tmp/coords`. It reconstructs the reciprocal coefficients mod three different primes, enumerates all 108 order-189 roots, and independently compares the **three separate** 36-term products with the exact E coordinates. Optional trailing bounds scan split p≡1 (mod 189) by prime-product gcd; absence in such a scan does not exclude nonsplit primes or primes outside the range.
-- `node Yamamura/Research/check_189_rank_cap_finite.js`: 9,104 independent modular cases (306 rank-one marked tests), the actual p=379 leading-band product, and both complete two-digit harmonic checks. A further 1,530 Hensel-lifted depth controls modulo p⁵ include 615 deeper cases. The Lean candidate covers elementary polynomial identities only; Lean/cache/tests/full verifier not run.
+- `node Yamamura/Research/check_189_rank_cap_finite.js`: 9,104 independent modular cases (306 rank-one marked tests), the actual p=379 leading-band product, and both complete two-digit harmonic checks. A further 1,530 Hensel-lifted depth controls modulo p⁵ include 615 deeper cases and check the signed parity removal; a composite CRT control with modulus 223102515839034259 returns Jacobi −1. The Lean candidate covers elementary polynomial identities only; Lean/cache/tests/full verifier not run.
 
 ### Observed exact controls
 

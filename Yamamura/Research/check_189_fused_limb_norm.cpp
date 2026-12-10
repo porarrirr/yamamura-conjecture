@@ -230,7 +230,14 @@ static P to63(P A,unsigned n,const std::string&cp){
  if(done<1)add(triplePacked(a,a,a),1,0,1);
  if(done<2)add(triplePacked(b,b,b),1,1,2);
  if(done<3)add(triplePacked(c,c,c),1,2,3);
- if(done<4)add(triplePacked(a,b,c),-3,1,4);
+ if(done<4&&std::getenv("YAMA_MIX_SEQUENTIAL")){
+  const std::string abpath=cp.empty()?"":cp+".ab";
+  unsigned abdone=0;P ab=readPartial(abpath,n,abdone);
+  if(!abdone){ab=crossPacked(a,b);savePartial(abpath,n,1,ab);note("saved separate mixed ab",bits(ab));}
+  P abc=crossPacked(ab,c);
+  if(std::getenv("YAMA_MIX_CHECK"))ck(abc==triplePacked(a,b,c),"exact dual mixed product");
+  add(std::move(abc),-3,1,4);
+ }else if(done<4)add(triplePacked(a,b,c),-3,1,4);
  return W;
 }
 static const auto& biTable(){
@@ -483,7 +490,23 @@ static int runPool(int argc,char**argv){
  }
  ck(G==1,"prime pool exponents");std::cout<<"pool hit count "<<found<<std::endl;return 0;
 }
-int main(int argc,char**argv){if(argc>1&&std::string(argv[1])=="--pool")return runPool(argc,argv);
+int main(int argc,char**argv){
+ if(argc>1&&std::string(argv[1])=="--mixed-control"){
+  for(unsigned bits:{360000,850000}){
+   P a(36),b(36),c(36);
+   for(unsigned i=0;i<36;i++){
+    a[i]=(Z(1)<<(bits-37*i))+(i*i+49);if(i%3==1)a[i]=-a[i];
+    b[i]=(Z(1)<<(bits-19*i))-(i*i*i+73);if(i%5==2)b[i]=-b[i];
+    c[i]=(Z(1)<<(bits-101*i))+(103-i*i);if(i%7==2)c[i]=-c[i];
+   }
+   const P seq=crossPacked(crossPacked(a,b),c),fused=triplePacked(a,b,c);
+   ck(seq==fused,"mixed sequential versus fused all coordinates");
+   const P direct=red(conv(red(conv(a,b),phi,36),c),phi,36);
+   ck(direct==seq,"mixed sequential versus dense all coordinates");note("mixed control PASS",bits);
+  }
+  return 0;
+ }
+if(argc>1&&std::string(argv[1])=="--pool")return runPool(argc,argv);
  const unsigned n=argc>1?std::stoul(argv[1]):1701;
  ck(n>=189&&n%189==0&&n<=234365481,"replay degree range");
  const unsigned threads=argc>2?std::stoul(argv[2]):4;
@@ -505,3 +528,4 @@ int main(int argc,char**argv){if(argc>1&&std::string(argv[1])=="--pool")return r
  if(bits(h)<1024)std::cout<<"rough cap "<<h<<std::endl;
  if(n==189||n==1701||n==1750329)ck(h==1,"reference cap not 1");
 }
+

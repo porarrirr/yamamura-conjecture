@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "cyclotomic-angular-norm-input": {
+      "title": "cyclotomic angular norm input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CyclotomicAngularNorm",
+      "declaration": "Yamamura.Research.CyclotomicAngularNorm.ideal_angular",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

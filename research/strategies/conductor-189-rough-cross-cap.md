@@ -8,8 +8,7 @@ At actual strict-Q3 n=1750329, **no rational prime p>n
 can divide both R_3 and R_189**. Thus #504's forced
 above-degree conductor-189 odd valuation at this degree
 cannot be canceled by conductor 3, irrespective of that
-prime's angular unit or deeper valuation. The other
-32 complementary conductors are not excluded here.
+prime's angular unit or deeper valuation. The separate exact route below also excludes conductor 7. The other 31 complementary conductors are not ruled out by these pairwise gcds.
 This is not the first non-square certificate for
 this degree; #181 already uses the different prime 7.
 
@@ -96,7 +95,10 @@ u²+theta*u*v+v². A last size-3 exact determinant
 finishes the integer R_189. This keeps the high-width
 coefficients out of larger multiplication matrices.
 The modular and exact routes agree in independent
-small cases. For n=1750329 the exact route obtained
+small cases. The large exact route independently repeats
+rough gcd 1 for conductor 3 and gives a 15149763-bit
+rough modulus for conductor 7, also with gcd 1 (684 s
+through the two checks in the initial run). For n=1750329 the exact route obtained
 the **272696107-bit R_189** in 226 s before the cross
 gcds, consistent with #504's independently scaled
 bitlength. The literal second route does construct
@@ -108,7 +110,9 @@ then segment products and individual candidate primes
 to recover any hits. The optional search restricts to
 p>n and p in {1,4,16} mod 63, as in #504. This avoids
 recomputing an algebraic norm per prime batch. For
-survivors it reports the exact norm valuation and the
+survivors it reports the exact norm valuation, the bounded
+complete binomial mask when the base-root degree permits,
+and the
 dyadic probe's beta mark when constant over the active
 factor. The active polynomial is gcd(Phi_189,A mod p);
 the beta character is evaluated in its finite algebra,
@@ -159,8 +163,8 @@ Replay:
 ```
 Hosted V8 PASS. Lean/cache/test harness/full repository
 verifier NOT RUN. First formal goal: the cyclic modular
-norm and exact rough-gcd equivalence. First mathematical
-goal: exclude the remaining 32 complementary conductors
-at n=1750329 or uniformly bound the relevant rough
-collision caps. Eliminating one complement is not a
-pointwise witness selection theorem.
+norm and exact rough-gcd equivalence. The exact search was carried out through 500M and gave
+two marked primes; see [#518](https://github.com/porarrirr/yamamura-conjecture/pull/518)
+for the independently verified p² evaluations and complete
+masks. Pairwise gcd exclusions and one successful degree
+are not a pointwise witness selection theorem.

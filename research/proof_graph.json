@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "cubic-cut-single-pair-input": {
+      "title": "cubic cut single pair input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CubicCutSinglePair",
+      "declaration": "Yamamura.Research.CubicCutSinglePair.cubic_factor_nonneg",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "tower-127-silent-pool-input": {
+      "title": "127 tower silent pool input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.Tower127SilentPool",
+      "declaration": "Yamamura.Research.Tower127SilentPool.local_sign_certificates",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

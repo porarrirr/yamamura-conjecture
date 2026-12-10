@@ -278,3 +278,7 @@ that exact depth. Specializing \((b,A,J)=(3,5,12)\) and the
 period to \(p-1\) gives `candidate_mod729`. It is a
 conditional implication, not a proof of the two missing full
 243 branch gcds.
+
+## Lean verification status
+
+`Yamamura.Research.CubicCheckpointOrder`, `FixedReciprocalBound`, `PackedNormLanes`, `RelativeSectorClosure` and `UnsplitCyclotomicDeposit` compile under Lean 4.36 and are kernel-checked: balanced packing/carry and lane extraction of polynomial products, the reciprocal correction bound, cubic checkpoint resume algebra, the conditional 729-sector inference, and cyclotomic scatter multiplication. Registered as graph nodes `cubic-checkpoint-order-input`, `fixed-reciprocal-bound-input`, `packed-norm-lanes-input`, `relative-sector-closure-input` and `unsplit-cyclotomic-deposit-input`. The giant native gcds and the complete conductor-243 gcd remain unformalized.

@@ -8,6 +8,51 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "cubic-checkpoint-order-input": {
+      "title": "cubic checkpoint order input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CubicCheckpointOrder",
+      "declaration": "Yamamura.Research.CubicCheckpointOrder.resume",
+      "depends_on": [],
+      "linked": []
+    },
+    "fixed-reciprocal-bound-input": {
+      "title": "fixed reciprocal bound input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FixedReciprocalBound",
+      "declaration": "Yamamura.Research.FixedReciprocalBound.bound",
+      "depends_on": [],
+      "linked": []
+    },
+    "packed-norm-lanes-input": {
+      "title": "packed norm lanes input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PackedNormLanes",
+      "declaration": "Yamamura.Research.PackedNormLanes.coeff_mul_extract",
+      "depends_on": [],
+      "linked": []
+    },
+    "relative-sector-closure-input": {
+      "title": "relative sector closure input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RelativeSectorClosure",
+      "declaration": "Yamamura.Research.RelativeSectorClosure.candidate_mod729",
+      "depends_on": [],
+      "linked": []
+    },
+    "unsplit-cyclotomic-deposit-input": {
+      "title": "unsplit cyclotomic deposit input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.UnsplitCyclotomicDeposit",
+      "declaration": "Yamamura.Research.UnsplitCyclotomicDeposit.period",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

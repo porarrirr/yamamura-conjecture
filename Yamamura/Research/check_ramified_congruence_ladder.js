@@ -98,6 +98,13 @@ for(const [p,N,m,e] of [[37,18769,13,4],[137,1369,9,3]]){
 }
 ck(leg(37,137)===1&&leg(137,37)===1,"control mutual quadratic residues");
 ck(leg(37,73)===1&&leg(73,37)===1,"mutual quadratic residues");
+ck(leg(53,97)===1&&leg(97,53)===1,"second mutual quadratic residues");
+for(const [p,N,m,e,w] of [[53,9409,3,4,51],[97,2809,28,3,82]]){
+ const m2=26429881n;ck(q3(m2)&&leads(m2,p).join()===[m,e].join(),"second bands");
+ const val=norm(fold(N,H(m,p),p),H(m,p),p)*mp(H(m,p).at(-1),N-1,p)%p;
+ ck(val===w&&u(BigInt(N),m,p,true)===val&&leg(val,p)===-1,"second anchor signs");
+ console.log({second:p,val});
+}
 // Exact integer determinant data: test higher modulus, not just Euler signs.
 let co=0,sh=0;
 for(const [n,d,rs] of [[21,21,[3,7]],[63,21,[3,7]],[63,63,[3,7]],[81,81,[3]],[45,45,[3,5]],[147,147,[3,7]],[55,55,[5,11]],[165,55,[5,11]],[189,63,[3,7]]]){
@@ -156,3 +163,6 @@ for(let j=1n;j<=53n;j++){
 }
 ck(found.join(";")==="53,15668416501,163247770162,26373569817","first explicit nonseed with both bands");
 console.log("Second tower example: j=53; prime exponent 31336833002; binary and 73 exponents verified by integer intervals.");
+
+const gapM=15000000n,gapK=163247770162n;
+ck(gapM<(1n<<24n)&&2n*24n<gapK&&24n+(5329n-1n)*(2n*gapM+24n)<gapK,"verified forbidden-window height margins");

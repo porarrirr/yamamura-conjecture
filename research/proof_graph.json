@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "effective-prefix-density-input": {
+      "title": "effective prefix density input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.EffectivePrefixDensity",
+      "declaration": "Yamamura.Research.EffectivePrefixDensity.grid_hit_transport",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

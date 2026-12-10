@@ -166,3 +166,7 @@ module verifies the necessary two-root implication, not
 only the underlying symbolic formula. Exact proofs of the
 remaining numerical cut for arbitrary degree, and a
 pointwise witness for every Q3 square, remain open.
+
+## Lean verification status
+
+`Yamamura.Research.Conductor189ProperDivisorCut` compiles under Lean 4.36 and is kernel-checked: common-prime exclusion through gcd cuts, scaled support invariance, exponent folding, the cubic multiplication determinant identity, the quadratic prem evaluation, and the necessary two-root implication killing the quadratic cut. Registered as graph node `conductor-189-proper-divisor-cut-input`. The large integer cap computation and uniform witness selection remain unformalized.

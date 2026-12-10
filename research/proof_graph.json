@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "conductor-189-proper-divisor-cut-input": {
+      "title": "conductor 189 proper divisor cut input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.Conductor189ProperDivisorCut",
+      "declaration": "Yamamura.Research.Conductor189ProperDivisorCut.two_roots_kill_quadratic_cut",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

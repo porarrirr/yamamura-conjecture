@@ -48,3 +48,7 @@ needed here and is not a Lean claim in this module.
 \(s=1279\) to that placement assertion for this family, and uses an
 unrestricted second-band prime instead. The count alone does not resolve
 the fixed conjecture.
+
+## Lean verification status
+
+`Yamamura.Research.PrimitiveMersenneAvailability` compiles under Lean 4.36 and is kernel-checked: the exact mod-12 cyclotomic dichotomy for odd indices, negative-character factor extraction, order computation by characteristic-p expansion, uniqueness and largest-prime form of the possible imprimitive factor, and the refined supply bound — at least `(2^k − 1) − |E(s)|` distinct primes with odd squarefree exact order dividing `s` and nonsquare `2/3`. Registered as graph node `primitive-mersenne-availability-input`. Band placement for prescribed degrees remains unformalized.

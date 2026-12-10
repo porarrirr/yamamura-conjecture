@@ -78,3 +78,16 @@ $$v_q\!\left(r^{\operatorname{ord}_q(r)} - 1\right) \ge e + 1, \qquad \text{henc
 2. **Corollary 8a (Unconditional Band 1..3 exclusion from $R_{q^2}(q^2)$):** For every odd prime $q \ge 3$ and every prime $r \le q^2$ with $m_r = \lfloor q^2 / r^{e_r} \rfloor \le 3$ (in particular **every prime $r \in (q^2/4, q^2]$**), $r \nmid R_{q^2}(q^2)$.
    *Proof:* If $r \mid R_{q^2}(q^2)$, Theorem 8 gives $r \ne q$ and $f = \operatorname{ord}_{q^2}(r) \le m_r - 1 \le 2$. If $f = 1$, then $q^2 \mid (r - 1) \implies r \ge 2q^2 + 1 > q^2$. If $f = 2$, then $q^2 \mid (r^2 - 1) = (r - 1)(r + 1)$, so $q^2 \mid (r + 1) \implies r \ge q^2 - 1 > q^2/2$, forcing $m_r = 1$ and $f \le 0$, contradiction. $\square$
    Consequently, $v_p(P_{q^2}) = v_p(R_q)$ identically for every prime $p \in (q^2/4, q^2]$.
+
+
+---
+
+## Generalization of Theorem 8 to arbitrary degrees $n$ and mixed conductors $d = \ell^j c \mid n$
+
+The same two-case proof (Theorem 7 for $r > n$, and $r > m_r \ge \operatorname{ord}_d(r) + 1 > \sqrt{n} \implies r^2 > n \implies e_r = 1 \implies m_r < \sqrt{n}$ for $r < n$) applies verbatim to **any** degree $n \ge 2$ and **any** conductor $d = \ell^j c \mid n$ ($\ell$ odd prime, $\gcd(\ell, c) = 1$, $j \ge 2$):
+
+**Theorem 8' (General Global Splitting Bound).** For every integer $n \ge 2$, every conductor $d = \ell^j c \mid n$ ($\ell$ odd prime, $\gcd(\ell, c) = 1$, $j \ge 2$), and **every** rational prime $r \mid R_d(n)$ with $r \nmid n$, put $f_0 := \operatorname{ord}_{\ell c}(r)$ and $a := v_\ell(r^{f_0} - 1) \ge 1$. If $a < j$, then:
+1. Necessarily $\ell^{j - a} \le \sqrt{n}$.
+2. If $\ell^{j - a} = \sqrt{n}$ and $\ell^a c \mid \sqrt{n}$, no such prime $r$ exists, so strictly $\ell^{j - a} < \sqrt{n}$.
+
+In particular, for any composite odd square $n = s^2$ whose largest prime-power factor $\ell^e \parallel s$ satisfies $\ell^e > s / \ell^e$ (i.e., $\ell^{2e} > s$), every prime divisor $r \nmid n$ of $R_{\ell^{2e} c}(n)$ (above or below $n$) satisfies $\ell^{2e - a} \le s$, unconditionally eliminating all nonsplit strata with $\ell^a < \ell^{2e}/s$.

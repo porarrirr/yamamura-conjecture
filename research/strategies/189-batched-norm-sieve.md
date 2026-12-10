@@ -141,3 +141,7 @@ First mathematical goal: find the guaranteed larger prime
 or avoid isolating it via a rigorous upper bound for the
 actual complementary collision cap. The exhaustive search
 over a finite interval is not a separator at all primes.
+
+## Lean verification status
+
+`Yamamura.Research.CyclicNormTowerSieve` compiles under Lean 4.36 and is kernel-checked: norm tower telescoping over the conjugate tree — the `189 → 63 → 21` layer factorization, CRT coprimality split/join for nonunit pivots, unit screen invisibility at conductor 189, and exact sieve dimensions. Registered as graph node `cyclic-norm-tower-sieve-input`. Finding the marked prime or the complementary collision cap remains unformalized.

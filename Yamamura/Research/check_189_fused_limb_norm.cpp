@@ -444,6 +444,23 @@ static P poolA(const std::string&file,unsigned n,const Z&mod){
  for(auto &y:a){ck(mpz_inp_raw(x.get_mpz_t(),f)>0,"harmonic digit input");mpz_tdiv_r(y.get_mpz_t(),x.get_mpz_t(),mod.get_mpz_t());}
  ck(fgetc(f)==EOF&&!fclose(f),"harmonic file consumed");return a;
 }
+
+static unsigned long directSplitNorm(const P&a,unsigned p){
+ unsigned long w=0;
+ for(unsigned long g=2;!w;g++){
+  const auto y=mpow(g,(p-1)/189,p);
+  if(mpow(y,63,p)!=1&&mpow(y,27,p)!=1)w=y;
+ }
+ ck(mpow(w,189,p)==1,"exact split primitive root");
+ std::vector<unsigned long> coeff;for(const auto&v:a)coeff.push_back(mpz_fdiv_ui(v.get_mpz_t(),p));
+ unsigned long R=1;
+ for(unsigned j=1;j<189;j++)if(j%3&&j%7){
+  const auto t=mpow(w,j,p);unsigned long b=0;
+  for(int i=int(coeff.size())-1;i>=0;i--)b=(b*t+coeff[i])%p;
+  R=R*b%p;
+ }
+ return R*mpow(18,9,p)%p;
+}
 static int runPool(int argc,char**argv){
  ck(argc==6,"--pool n folded-a-stage1-or-minus lo hi");
  const unsigned n=std::stoul(argv[2]),lo=std::stoul(argv[4]),hi=std::stoul(argv[5]);
@@ -452,9 +469,13 @@ static int runPool(int argc,char**argv){
  note("split primes",ps.size());
  P zs;for(auto p:ps)zs.emplace_back(p);const Z M=product(std::move(zs));poolMod=&M;note("pool modulus bits",bits(M));
  P a=poolA(argv[3],n,M);note("harmonic a mod M bits",bits(a));
+ std::vector<std::pair<unsigned,unsigned long>> controls;
+ for(auto p:{ps.front(),ps[ps.size()/2],ps.back()})controls.emplace_back(p,directSplitNorm(a,p));
  const P v=in_real_cubic(std::move(a),n,1,"");const Z &x=v[0],&y=v[1],&z=v[2];
  const Z B=28*z*z-x*y,C=y*y-z*(x+21*z),A=(x+21*z)*(x+21*z)-y*(21*y+28*z);
- Z G=gcd(M,x*A+28*z*B+28*y*C);
+ const Z result=x*A+28*z*B+28*y*C;
+ for(auto [p,v0]:controls){ck(mpz_fdiv_ui(result.get_mpz_t(),p)==v0,"independent full order-189 residue");note("independent residue prime",p);}
+ Z G=gcd(M,result);
  note("pool gcd bits",bits(G));unsigned found=0;
  for(auto p:ps)if(mpz_divisible_ui_p(G.get_mpz_t(),p)){
   std::cout<<"HIT "<<p<<std::endl;

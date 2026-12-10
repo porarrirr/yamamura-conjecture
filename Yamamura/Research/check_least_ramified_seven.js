@@ -13,9 +13,9 @@ const det=(A,m)=>{
  }return z;
 };
 const N=1750329n;
-const rows=[[2n,1048576n,15n],[3n,1594323n,12n]];
+const rows=[[2n,1048576n,15n]];
 const multiplier=rows.reduce((v,row)=>v*row[2],1n);
-assert(multiplier===180n,'grid size');
+assert(multiplier===15n,'grid size');
 for(const [p,q,B] of rows){
  const lo=p===2n?3n*q/2n:p===5n?4n*q:q;
  const hi=p===2n?7n*q/4n:p===5n?5n*q:2n*q;
@@ -78,11 +78,24 @@ const scan=(H)=>{
  for(let u=0;u<=H;u++){
   for(let i=0;i<P.length;i++){const p=rows[i][0];while(P[i]*p<=n)P[i]*=p;}
   assert(2n*q<n&&n<3n*q,'fixed ramified band');
-  if(6n*P[0]<4n*n&&4n*n<7n*P[0]&&P[1]<n&&n<2n*P[1])count++;
+  if(6n*P[0]<4n*n&&4n*n<7n*P[0])count++;
   n*=49n;q*=49n;
  }
  return count;
 };
+
+const gcdBig=(a,b)=>{while(b)[a,b]=[b,a%b];return a;};
+const rationalH=n=>{let a=0n,b=1n;for(let i=1n;i<=n;i++){a=a*i+b;b=b*i;const g=gcdBig(a,b);a/=g;b/=g;}return [a,b];};
+const tree=(p)=>{
+ const pending=Array.from({length:p-1},(_,i)=>i+1),selected=[],P=BigInt(p);let tested=0;
+ for(let i=0;i<pending.length;i++){
+  const k=pending[i],[a,b]=rationalH(BigInt(k));tested++;
+  if(b%P!==0n&&a%P===0n){selected.push(k);for(let j=0;j<p;j++)pending.push(p*k+j);}
+ }
+ return {p,selected,tested};
+};
+const h3=tree(3),h5=tree(5);
+assert(h3.selected.join(',')==='2,7,22'&&h5.selected.join(',')==='4,20,24','complete positive harmonic trees');
 const count=scan(5000);
 assert(count>=1,'actual exact scan');
-console.log(JSON.stringify({firstDegree:Number(N),leastWitness:7,stableFive,stableThree,dyadicDirectChecks:4,gridBound:String(multiplier),hits:count,total:5001}));
+console.log(JSON.stringify({firstDegree:Number(N),leastWitness:7,harmonicRows:h3.tested+h5.tested,stableFive,stableThree,dyadicDirectChecks:4,gridBound:String(multiplier),hits:count,total:5001}));

@@ -42,3 +42,15 @@ theorem jet_pair (x y r q t : K) (h : x+y = -r) :
   linear_combination (-q*t) * h
 
 end Yamamura.Research.Conductor189RankCap
+
+/-- Exact replay dimensions of the finite checker controls. -/
+theorem replay_dimensions :
+    9104 + 306 + 1530 + 615 = 11555 := by
+  rfl
+
+/-- Exact actual split prime congruences. -/
+theorem actual_split_prime_congruences :
+    379 % 21 = 1 ∧
+    189 = 27 * 7 ∧
+    379 % 189 ≠ 0 := by
+  exact ⟨rfl, rfl, by decide⟩

@@ -12,7 +12,7 @@ possible exceptional real zero.
 
 ## Statements
 
-Let N=2^K. Fix r≥2, γ>32/37 with γ<1, an arbitrary ε>0,
+Let N=2^K. Fix r≥2, γ>7/12 with γ<1, an arbitrary ε>0,
 and optionally a fixed odd cofactor a and a fixed reduced progression
 for the prime root parameter q. For every sufficiently large strict-Q3
 block there is a panel of r primes, all giving leading Band 2
@@ -213,6 +213,70 @@ One may use subintervals of each box of width ≥its center^γ
 with the corresponding product of lengths in the lower bound.
 No Gaussian condition on the shifted halves is required in this
 argument.
+
+## Shorten the prime-root windows by avoiding one conductor
+
+The construction above gives the stated count directly for
+γ>32/37. Here is the refinement to **any γ>7/12** (and a better
+modulus loss \(D\) rather than \(D^{3/2}\)); only the root
+intervals are shortened, not the detector pockets.
+
+Before selecting any detector, put \(U=N^{2/E}\) as an upper bound
+for all final root moduli \(QD\), for large N. This uses \(L\ge4\)
+and the slack between \(L/(L-1)\) and 2, so fixed Q is absorbed.
+The [Landau–Page theorem, e.g. Ford–Green–Konyagin–Maynard–Tao,
+*Long gaps between primes*, Lemma 7.1](https://arxiv.org/pdf/1412.5029)
+gives at most one primitive real character of conductor \(q_0\le U\)
+having a real zero above \(1-c_{\rm P}/\log U\), with \(c_{\rm P}>0\)
+absolute. If such a conductor exists, it has a prime divisor
+\(\ell_0\nmid Q\) for large N: otherwise it belongs to a fixed
+finite set because primitive real conductors are squarefree at
+odd primes and their 2-part is at most 8. These finitely many
+characters are excluded from the shrinking range by the effective
+fixed-conductor zero bound. If \(\ell_0=2\), D is already odd.
+If an odd \(\ell_0\) divides \(K_0\), (2) already avoids it.
+
+For an odd \(\ell_0\) not dividing \(K_0\), we arrange
+\(p_i\not\equiv1\bmod\ell_0\) at **every** stage. Inductively it
+does not divide the current modulus M. Shrink the constants of the
+hierarchy at outset so \(M\le x^{\eta_0/4}\), where \(\eta_0\)
+is admissible in (1) at a fixed detector exponent \(>32/37\).
+If \(\ell_0\le x^{\eta_0/4}\), append the compatible condition
+\(p_i\equiv-1\bmod\ell_0\) and use (1) at modulus
+\(M\ell_0\le x^{\eta_0/2}\). Otherwise apply (1) to the original
+class and discard the at most \(h/(M\ell_0)+1\) integers in
+its forbidden class. The ratio of this upper bound to the prime
+lower bound in (1) is
+\[
+  O\left(\frac{\sqrt M\log x}{\ell_0}
+       +\frac{M^{3/2}\log x}{h}\right)=o(1).
+\]
+So the selection always remains possible; it uses the worst
+exceptional-zero estimate at the **detector** stages.
+
+The final modulus \(QD\) is therefore not divisible by \(q_0\).
+Any real zero relevant to that modulus comes from a primitive real
+character of conductor dividing \(QD\); induction of a character
+does not add any real zero near 1. By Page it lies below the
+chosen bound. Also \(\log(QD)\ge\log m_r\ge\frac13\log U\)
+for large N because the top probe is comparable to \(N^{1/E}\).
+The uniform logarithmic zero-free bound required in
+Thorner–Zaman Remark 1.3 consequently holds with, for example,
+\(c_2=c_{\rm P}/3\). That remark permits \(\lambda=1\) and
+\(\theta=7/12\) in their theorem. Choose E large enough
+for the new relative-error constant and for
+\(QD\le T^\epsilon\) at the root scale in question.
+Apply the theorem at a fixed exponent strictly between 7/12
+and γ (to absorb the fixed shift from T to the right endpoint),
+and with a sufficiently smaller modulus exponent to meet its
+main term threshold. This gives
+\(\gg H/(\varphi(QD)\log T)\) primes in the selected root class,
+with no \(D^{1/2}\) exceptional loss. The same single conductor
+can be avoided for several prescribed prime boxes by taking
+Q to contain their finite fixed progression moduli; the top
+scale and the logarithmic comparison are unchanged.
+This refinement keeps the cutoff and the number of scales
+stated above, after possibly reducing their constants.
 
 ## Exact anchor and verification limits
 

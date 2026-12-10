@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "actual-angular-selector-input": {
+      "title": "actual angular selector input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ActualAngularSelector",
+      "declaration": "Yamamura.Research.ActualAngularSelector.discriminant_not_square_of_actual_projected_residue",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

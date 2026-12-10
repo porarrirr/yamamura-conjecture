@@ -128,6 +128,31 @@ and its transfer to pure-wild squareclasses, not priority on
 enumerating the full J_p. The larger p=397 tree is not used.
 Larger prime sets are not covered by inference from these data.
 
+## In contrast: the septadic band-2 and band-4 witness is tame
+
+For any odd n with leading band 2 or 4 at p=7, every
+actual conductor class at 7 is a unit square except
+d=3 when 3 divides n. In band 2 the relevant root of
+K_m is x=5, and in band 4 it is x=3 with the extra
+order-two root of even multiplicity. Both x have order 6.
+The leading Frobenius formula represents R_d by
+Phi_d(x) up to a nonzero square: the monomial and
+even-degree normalizations do not change it. This
+resultant argument remains valid when 7 divides d.
+For odd e, x^e-1 is never zero and is a nonresidue
+modulo 7 precisely when 3 divides e. Thus the
+Möbius product for Phi_d(x) has character exponent
+```
+ sum_(e|d,3|e) mu(d/e) = [d=3] (mod 2).
+```
+When 3 divides d this is the sum of mu over the
+divisors of d/3; otherwise it is empty. The exact
+check includes 188 direct-cyclotomic comparisons and
+194 actual conductor cells in representative degrees.
+In particular #510's ramified-prime witness at 7
+arises entirely from the **tame conductor 3**, even
+though 7 also divides the degree.
+
 ## Verification and remaining gap
 
 Replay `node Yamamura/Research/check_square_cofactor_harmonic_trees.js`.

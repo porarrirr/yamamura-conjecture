@@ -21,7 +21,7 @@ static V read(const char* path,U n,U stage,size_t sz,U p){
 static U ev(const V&a,U x,U p){U b=0;for(auto j=a.rbegin();j!=a.rend();++j)b=(W(b)*x+*j)%p;return b;}
 int main(int c,char**v){
  ck(c==3,"exact stage1 and stage2 paths");
- for(U p:{103418533ULL,438521581ULL,3999999379ULL}){
+ for(U p:{103418533ULL,438521581ULL,3999996379ULL}){
   ck((p-1)%189==0,"split-control congruence");
   for(U i=2;i<=p/i;i++)ck(p%i!=0,"prime");
   const V a=read(v[1],26040609,1,189,p),w=read(v[2],26040609,2,36,p);

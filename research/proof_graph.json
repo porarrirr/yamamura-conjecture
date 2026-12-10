@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "neutral-band-kummer-input": {
+      "title": "neutral band kummer input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.NeutralBandKummer",
+      "declaration": "Yamamura.Research.NeutralBandKummer.topPower",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

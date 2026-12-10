@@ -114,3 +114,7 @@ lake env lean Yamamura/Research/NeutralBandKummer.lean
 python3 -m unittest discover -s tests
 python3 scripts/verify.py
 ```
+
+## Lean verification status
+
+`Yamamura.Research.NeutralBandKummer` compiles under Lean 4.36 and is kernel-checked: a residue-degree prime power in the upper half `(n/2, n]` is itself the leading power — the neutral leading band input — even scalar squareclass collapse, neutral ratio extraction, zero-column invariance, cubic orientation changes, and double-difference vanishing requiring complete splitting. Registered as graph node `neutral-band-kummer-input`. The Thorner–Zaman analytic theorem and local-to-global arithmetic transfer remain written proofs.

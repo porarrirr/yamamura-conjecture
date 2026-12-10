@@ -51,7 +51,7 @@ Both centered elementary-symmetric dual large sieves work verbatim with this new
 
 ## Verification and remaining work
 
-Hosted V8 exact finite controls: {"cubic":172748,"collisions":1948,"shift":11688,"even":16320,"band":480,"multiplier":288,"quarticImage":26,"quarticSigned":48}. They check reflected intersections, the cubic collision conic, actual second-band sign symmetry and the transfer inequality; the Band-3 norm and deck computations are independently replayed in #460. None of the analytic estimates is machine-verified. Replay `node Yamamura/Research/check_signed_cubic_root_images.js`. Node CLI, Lean 4.36, cache, fresh checkout, project tests and verifier NOT RUN. First formal obligation: the two-to-one reflection bound and the cubic conic fiber count; then carry the explicit Weil assumptions to the existing large sieve. Pointwise elimination of the sparse exceptional set remains open.
+Lean 4.36.0 compiles `Yamamura.Research.SignedCubicRootImage` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.SignedCubicRootImage` and `Yamamura.Target`; import/axiom audit clean).
 
 ## Lean verification status
 

@@ -73,7 +73,7 @@ windows are strictly greater than 1+(p-1)/B_p
 on both sides for (B_2,B_3)=(21,21).
 Since p^(1/B_p)<=1+(p-1)/B_p by concavity, the windows
 persist whenever u log_p 49 is within 1/B_p of an
-integer in all three coordinates.
+integer in both coordinates.
 
 Place the H+1 multiples u(log_p 49)_p, 0<=u<=H,
 in the product torus grid of 441 cells. Subtract

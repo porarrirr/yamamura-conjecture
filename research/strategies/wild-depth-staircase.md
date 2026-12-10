@@ -56,3 +56,7 @@ where the inverse exponent is modulo \(N\). For \(r\ge1\), the inner sum has val
 ## Verification scope
 
 The supporting Lean file proves the actual residue polynomial has order 1, 2 or 3 over a general residue field, the ternary degree-one case, the exact interval count, and the period-four/two-step parity arithmetic. The weighted reciprocal p-adic estimate, its identification with the residue polynomial in the cyclotomic field, and the local norm comparison are written proofs, not Lean theorems. The Python replay directly folds the original summands in the tame and wild cyclotomic quotients, independently checking their fractional leading orders, including \(p=11\) at a nonsplit order-3 finite-log zero and \(p=59\) at the split order-29 finite-log zero with residue \(4\).
+
+## Lean verification status
+
+`Yamamura.Research.WildDepthStaircase` compiles under Lean 4.36 and is kernel-checked: active level thresholds and counts, period-four and two-step toggle arithmetic for the finite-log zero staircase, and the residual polynomial trailing-degree wild coefficients in odd characteristic — the first #131 residue-field obligation. Registered as graph node `wild-depth-staircase-input`. The reciprocal p-adic precision lemma, cyclotomic identification, and norm/discriminant bridge remain written proofs.

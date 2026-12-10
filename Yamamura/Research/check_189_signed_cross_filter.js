@@ -89,7 +89,7 @@ const cert=(Y0,X0,ds0,exps0)=>{
  }
  check(J===j0&&J1===j1&&J2===j2,"independent sign products");
  check(!square||residual===J*J1*J2,"no false square obstruction");
- return {residual,J,J1,J2,square,markedOddCross,obstruction:residual!==J*J1*J2};
+ return {residual,J,J1,J2,square,markedOddCross,obstruction:residual!==J*J1*J2,bothNontrivial:H>1n&&G>1n};
 };
 let tests=0,square=0,obstructions=0,cross=0;
 for(let k=0;k<120;k++){
@@ -104,7 +104,7 @@ for(let k=0;k<120;k++){
   for(let j=0;j<3;j++)Y[j]+=M*mod((x[j]-Y[j])*mu,m);M*=m;X*=p**BigInt(e[i]);
  }
  const r=cert(Y,X,ds,e);
- tests++;if(r.square)square++;if(r.obstruction)obstructions++;cross+=r.markedOddCross;
+ tests++;if(r.square)square++;if(r.obstruction){obstructions++;check(r.bothNontrivial,"mismatch with both caps nontrivial");}cross+=r.markedOddCross;
 }
 check(square>0&&obstructions>0&&cross>0,"nontrivial square and mismatched signed cases");
 console.log({tests,square,obstructions,markedOddCross:cross});

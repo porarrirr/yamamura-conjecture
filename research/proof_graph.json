@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "truncated-cauchy-band-input": {
+      "title": "truncated cauchy band input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TruncatedCauchyBand",
+      "declaration": "Yamamura.Research.TruncatedCauchyBand.geometric_poles",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -52,3 +52,7 @@ Replay:
 Lean 4.36.0 via Elan: project verifier PASS, 4,210 build jobs, two kernel module replays and eight harness tests. The module has five direct and 3,521 transitive imports.
 
 The missing uniform step is to bound the rough part of the simultaneous arithmetic numerators as \(t\) grows, or recover an actual uncancelled odd valuation by another route. Excluding a potential orbit does not create an active orbit and does not solve the fully split case.
+
+## Lean verification status
+
+`Yamamura.Research.TruncatedCauchyBand` compiles under Lean 4.36 and is kernel-checked: numerator degree control, evaluation at the poles, finite-difference cut, and the geometric pole identity between the two recovered weights in the mixed f=1 sector. Registered as graph node `truncated-cauchy-band-input`. Control of unbounded t, the fully split sector, and the real positivity proof remain unformalized.

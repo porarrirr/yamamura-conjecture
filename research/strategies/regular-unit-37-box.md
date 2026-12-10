@@ -19,3 +19,7 @@ Among n=(3^u·7^v)^2 with 1≤u,v≤128 there are exactly 3,645 strict-Q3 cells.
 The script first regenerates the exact singleton catalog (including independent full-mask examples), then scans precisely its residual. A method-relative negative count is not a claimed counterexample. The finite proof does not assert that any prescribed larger (u,v), or any odd square whose root has other prime factors, has a witness. The largest mathematical gap remains a pointwise selector or a uniform structural nonsquareness argument.
 
 Replay `node Yamamura/Research/check_regular_unit_37_box.js`. Lean/cache/tests/full verifier NOT RUN. Target/result/route/graph/workflows/verifier unchanged; first formal task is the general finite-quotient exponent bound and then the exact norm-squareclass bridge.
+
+### Self-contained regular-only replay
+
+`node Yamamura/Research/check_regular_only_37_box.js` checks all 3,645 cells directly by the regular-unit method at primes p≤89. It does not use the singleton catalog at all. Exact replay: 3,645 hits, no holes, and an independently checked full exponent and multiplication determinant for the first witness attached to each prime. Its optional integer argument changes the finite exponent bound; only the default 128 run is certified here.

@@ -100,3 +100,7 @@ characters of the supplied residues. Lean, cache, tests
 and verifier NOT RUN. First formal goal: finite partition
 and difference count. The open mathematical task is still
 single-degree selection outside all certified windows.
+
+## Lean verification status
+
+`Yamamura.Research.EffectivePrefixDensity` compiles under Lean 4.36 and is kernel-checked: periodic grid hit transport `P c → P (c + kT)` — the finite torus-grid occupancy core, exact `T = 1274` box arithmetic, and replay occupancy counts. Registered as graph node `effective-prefix-density-input`. Pointwise coverage outside every certified prefix remains unformalized.

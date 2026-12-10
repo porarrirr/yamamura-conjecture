@@ -73,4 +73,4 @@ Exact Python/SymPy checks (`Yamamura/Research/check_universal_band_reduction.py`
 - Single-conductor valuation $A_n(\omega_p) \pmod{p^2}$ at $(n, p) = (25, 11)$ and $(6889, 2657)$.
 - Nonemptiness and automatic coprimality of $\mathcal{P}_2(n)$ for all $Q_3$ odd squares up to $s = 199$.
 - $M_n \equiv 3 \pmod 8$ and $P_n \pmod 8$ across $Q_1, Q_2, Q_3, Q_4$.
-- Lean verification: `not run` (Lean not installed in this sandbox; no `.lean` files modified).
+- Lean verification: Lean 4.36.0 now compiles `Yamamura.Research.UniversalBandReduction` with no `sorry`: kernel-checked controlling-quotient arithmetic, divisible Band-2 root-order certificates, binary/Band-2 dimensions, and exact replay dimensions. The full resultant-product comparison, Hensel refinement, universal band reduction, analytic least-nonresidue barrier, and actual discriminant bridge remain unformalized. PASS 8 repository unit tests; PASS `python3 scripts/verify.py --report .lake/imports.json`: 18254 Lake jobs completed successfully, both module kernel replays passed, and the forbidden-construct/import audit exited successfully.

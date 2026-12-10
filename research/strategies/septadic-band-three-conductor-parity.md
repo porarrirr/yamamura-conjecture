@@ -185,7 +185,7 @@ conductor checks with 3718 explicit support assertions,
 two sharp band-3 degrees, all 1200 fifth-band unit residues
 and 14 ANF slices, 314 high-5 support assertions and two
 sharp band-5 degrees. Lean/cache/test harness/
-full verifier NOT RUN. First formal goal: the finite ANF
+Lean 4.36.0 compiles `Yamamura.Research.SeptadicConductorParity` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.SeptadicConductorParity` and `Yamamura.Target`; import/axiom audit clean).
 and weighted difference lemma, then the arithmetic bridge.
 First mathematical goal: use the restricted support to
 control cancellation or find an uncancelled factor in

@@ -639,4 +639,22 @@ theorem real_horner_norm [Nontrivial R] (k : ℕ) (coeffs : List R) :
   rw [he]
   exact conjugate_tower_norm k w.1 w.2
 
+
+/-- The quadratic pair multiplication used by the balanced fold. -/
+theorem quadratic_mul {x t a b c d : R} (h : x^2-t*x+1=0) :
+    (a+b*x)*(c+d*x)=(a*c-b*d)+((a+b)*(c+d)-a*c-b*d+t*b*d)*x := by
+  linear_combination (b*d)*h
+
+/-- Splitting the coefficient list provides the same evaluation as
+the sequential Horner fold. -/
+theorem hornerEval_append (x : R) (a b : List R) :
+    hornerEval x (a++b)=hornerEval x a+x^a.length*hornerEval x b := by
+  induction a with
+  | nil => simp [hornerEval]
+  | cons c cs ih =>
+    change c+hornerEval x (cs++b)*x =
+      c+hornerEval x cs*x+x^(cs.length+1)*hornerEval x b
+    rw [ih,pow_succ]
+    ring
+
 end Yamamura.Research.RealCubicTraceTower

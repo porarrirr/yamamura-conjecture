@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "pure-wild-norm-classes-input": {
+      "title": "pure wild norm classes input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PureWildNormClasses",
+      "declaration": "Yamamura.Research.PureWildNormClasses.threshold_monotone",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

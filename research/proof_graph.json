@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "regular-unit-37-box-input": {
+      "title": "regular unit 37 box input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RegularUnit37Box",
+      "declaration": "Yamamura.Research.RegularUnit37Box.exponent_box_dimensions",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

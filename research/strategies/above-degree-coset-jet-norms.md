@@ -160,3 +160,7 @@ The open mathematical obligation is still an uncancelled
 189-marked prime for the hard odd-square degree 1750329,
 or an independent rational witness; the finite controls
 are not a theorem about that degree.
+
+## Lean verification status
+
+`Yamamura.Research.CosetJetInversion` compiles under Lean 4.36 and is kernel-checked: alternating binomial finite-difference cancellation `∑ (−1)^j C(J,j) = 0` — the compressed jet kernel, triangular diagonal unit-product inversion (the `p`-unimodular transform input), and exact jet/scan control dimensions. Registered as graph node `coset-jet-inversion-input`. The integral ideal identity and isolation of the larger marked prime remain unformalized.

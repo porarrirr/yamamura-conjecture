@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "conductor-189-fused-norm-input": {
+      "title": "conductor 189 fused norm input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.Conductor189FusedNorm",
+      "declaration": "Yamamura.Research.Conductor189FusedNorm.split_prime_sieve_dimensions",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

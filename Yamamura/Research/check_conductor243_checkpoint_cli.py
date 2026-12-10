@@ -1,5 +1,5 @@
 """Exercise the production checkpoint CLI in distinct OS processes on a toy fold."""
-from math import gcd
+from math import gcd, isqrt
 from pathlib import Path
 import re
 import struct
@@ -9,7 +9,7 @@ import tempfile
 
 
 def prime(n):
-    return n > 1 and all(n % k for k in range(2, int(n**0.5) + 1))
+    return n > 1 and all(n % k for k in range(2, isqrt(n) + 1))
 
 
 def raw(n):
@@ -41,6 +41,14 @@ def main():
         c = (i * i * 137 + 17 * i + 23) % 2741 - 1370
         coeff[i] -= c
         coeff[i + 3] += c
+    # Force a known nonunit in branch 1 modulo p, without changing q
+    # or the affine canonical-root relation modulo Phi_3.
+    val = 0
+    for c in reversed(coeff):
+        val = (val * r + c) % p
+    delta = crt(-val * pow(pow(r, 3, p) - 1, -1, p) % p, 0)
+    coeff[0] -= delta
+    coeff[3] += delta
     coeff = [v % modulus + modulus for v in coeff]
 
     def direct(p0, r0, branch):
@@ -87,6 +95,8 @@ def main():
                     assert expect.search(result.stdout) is None
             value = crt(direct(p, r, branch), direct(q, s, branch))
             g = gcd(value, modulus)
+            if branch == 1:
+                assert g == p
             assert expect.search(result.stdout).groups() == (
                 str(branch), str(g.bit_length()), "UNIT" if g == 1 else "NONUNIT"
             )

@@ -81,3 +81,7 @@ independent modular coefficient checks) took 5m39s. The optional
 test is the complementary fully split conductor 81 and the higher
 strata with \(v_3(p-1)\ge4\). No final discriminant endpoint, universal
 prime selection, or numerical localization is claimed.
+
+## Lean verification status
+
+`Yamamura.Research.CubicSupportCap` compiles under Lean 4.36 and is kernel-checked: the canonical cubic root mechanism from norm cancellation, separation of the two branches, prime congruence of cubic roots modulo p, and the finite relative-sector stratum caps. Registered as graph node `cubic-support-cap-input`. Locating the odd-valuation prime of U outside the 81-split sector and the million-bit arithmetic remain unformalized.

@@ -161,8 +161,7 @@ Replay:
  node Yamamura/Research/check_conductor_189_rough_cross_cap.js --exact-target
  node Yamamura/Research/check_conductor_189_rough_cross_cap.js --exact-scan LOW HIGH
 ```
-Hosted V8 PASS. Lean/cache/test harness/full repository
-verifier NOT RUN. First formal goal: the cyclic modular
+Hosted V8 PASS. Lean 4.36.0 compiles `Yamamura.Research.CrossCapLowConductors` with no `sorry`: kernel-checked strict-Q3 anchor factorization, cross-cap bit-length dimensions, small-anchor divisibility, and exact replay dimensions. Cyclic norm arithmetic, exact rough-gcd equivalence, the huge integer norm computation, and the discriminant bridge remain unformalized. PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.CrossCapLowConductors` and `Yamamura.Target`; import/axiom audit clean). First formal goal: the cyclic modular
 norm and exact rough-gcd equivalence. The exact search was carried out through 500M and gave
 two marked primes; see [#518](https://github.com/porarrirr/yamamura-conjecture/pull/518)
 for the independently verified p² evaluations and complete

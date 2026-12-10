@@ -334,3 +334,48 @@ def test_cauchy_decimation_elimination():
 
 if __name__ == "__main__":
     test_cauchy_decimation_elimination()
+
+
+def test_global_splitting_and_band13_exclusion():
+    """Verify Theorem 8 & Corollary 8a: no prime r < q^2 with m_r <= 3 divides R_{q^2}(q^2),
+    and every prime r < q^2 dividing R_{q^2}(q^2) (exhaustive for 3 <= q <= 23) satisfies
+    q^2 | r^{ord_q(r)} - 1."""
+    x = sp.Symbol("x")
+
+    def poly_powmod(base, exp, mod_poly, p):
+        res = sp.Poly(1, x, modulus=p)
+        b = base % mod_poly
+        while exp > 0:
+            if exp & 1:
+                res = (res * b) % mod_poly
+            b = (b * b) % mod_poly
+            exp >>= 1
+        return res
+
+    checked = 0
+    hits = []
+    for q in sp.primerange(3, 24):
+        n = q * q
+        for r in sp.primerange(3, n):
+            if r == q:
+                continue
+            e, m = leading_base_digit(n, r)
+            if m == 1:
+                continue
+            coeffs = [pow(t, -1, r) for t in range(1, m + 1)]
+            pK = sp.Poly(list(reversed(coeffs)), x, modulus=r)
+            xq = poly_powmod(sp.Poly(x, x, modulus=r), q, pK, r)
+            xq2 = poly_powmod(xq, q, pK, r)
+            g_q2 = sp.gcd(pK, xq2 - sp.Poly(1, x, modulus=r))
+            g_q = sp.gcd(pK, xq - sp.Poly(1, x, modulus=r))
+            if g_q2.degree() > g_q.degree():
+                f = sp.n_order(r, q)
+                assert (pow(r, f, n) - 1) % n == 0
+                assert m >= 4
+                hits.append((q, r, m, f))
+            checked += 1
+    print(f"[Theorem 8] Exhaustive below-degree check across {checked} pairs (3 <= q <= 23, r < q^2) passed; divisors found: {hits}.")
+
+
+if __name__ == "__main__":
+    test_global_splitting_and_band13_exclusion()

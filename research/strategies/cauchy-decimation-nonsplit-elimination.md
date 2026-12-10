@@ -57,3 +57,24 @@ Verified in `Yamamura/Research/check_universal_witness_structure.py`:
 - Complete factorization of $R_9(9) = 1531 \cdot 113564970051005791$: both prime divisors $> 9$ satisfy $r \equiv 1 \pmod 9$.
 - Exact $\gcd(\Phi_{81}, F_{81}) \pmod r$ sweep for all primes $81 < r < 5000$: the unique divisor $r = 163$ satisfies $v_3(163 - 1) = 4 \ge 3$ (Corollary 7b).
 - Lean verification: `not run` (sandbox disk space constraint; no `.lean` files modified).
+
+
+---
+
+## Theorem 8: Global universal splitting bound for $R_{q^{2e}}(q^{2e})$ (all primes $r$, no size restriction)
+
+Combining Corollary 7b (for $r > q^{2e}$) with the Band-$m$ degree bound $\operatorname{ord}_{q^{2e}}(r) \le m - 1$ (for $r < q^{2e}$) removes the $r > n$ hypothesis completely:
+
+**Theorem 8 (Global Universal Splitting Bound).** Let $q \ge 3$ be any odd prime and $e \ge 1$ any integer. Then **every** rational prime $r$ dividing $R_{q^{2e}}(q^{2e})$ (whether $r < q^{2e}$ or $r > q^{2e}$) satisfies $r \notin \{2, q\}$ and
+$$v_q\!\left(r^{\operatorname{ord}_q(r)} - 1\right) \ge e + 1, \qquad \text{hence } r^{q - 1} \equiv 1 \pmod{q^{e+1}}.$$
+
+**Proof.** Since $R_{q^{2e}}(q^{2e})$ is odd and $\equiv 1 \pmod{q^{2e}}$ (PR #536), $r \notin \{2, q\}$. Put $f := \operatorname{ord}_q(r)$ and $a := v_q(r^f - 1) \ge 1$.
+- If $r > q^{2e}$, Corollary 7b gives $a \ge e + 1$.
+- If $r < q^{2e}$, put $e_r = \lfloor \log_r(q^{2e}) \rfloor \ge 1$ and $m = \lfloor q^{2e} / r^{e_r} \rfloor$. Then $1 \le m \le r - 1$ (since $r^{e_r + 1} > q^{2e}$). Because $r \ne q$, $r \mid R_{q^{2e}}(q^{2e})$ forces $K_m(X) \pmod r$ (degree $m - 1$) to have an irreducible factor of degree $\operatorname{ord}_{q^{2e}}(r)$, so $r > m \ge \operatorname{ord}_{q^{2e}}(r) + 1$. If $a \le e$, then $\operatorname{ord}_{q^{2e}}(r) = f q^{2e - a} \ge q^e$, so $r > q^e$, which forces $r^2 > q^{2e}$ and hence $e_r = 1$. Then $m = \lfloor q^{2e} / r \rfloor < q^e$, contradicting $m \ge q^e + 1$. Thus $a \ge e + 1$ in all cases. $\square$
+
+### Corollaries for prime squares ($e = 1$, $n = q^2$)
+
+1. **Global Wieferich-type splitting:** Every rational prime $r$ dividing $R_{q^2}(q^2)$ satisfies $\operatorname{ord}_{q^2}(r) = \operatorname{ord}_q(r)$ and $r^{q-1} \equiv 1 \pmod{q^2}$.
+2. **Corollary 8a (Unconditional Band 1..3 exclusion from $R_{q^2}(q^2)$):** For every odd prime $q \ge 3$ and every prime $r \le q^2$ with $m_r = \lfloor q^2 / r^{e_r} \rfloor \le 3$ (in particular **every prime $r \in (q^2/4, q^2]$**), $r \nmid R_{q^2}(q^2)$.
+   *Proof:* If $r \mid R_{q^2}(q^2)$, Theorem 8 gives $r \ne q$ and $f = \operatorname{ord}_{q^2}(r) \le m_r - 1 \le 2$. If $f = 1$, then $q^2 \mid (r - 1) \implies r \ge 2q^2 + 1 > q^2$. If $f = 2$, then $q^2 \mid (r^2 - 1) = (r - 1)(r + 1)$, so $q^2 \mid (r + 1) \implies r \ge q^2 - 1 > q^2/2$, forcing $m_r = 1$ and $f \le 0$, contradiction. $\square$
+   Consequently, $v_p(P_{q^2}) = v_p(R_q)$ identically for every prime $p \in (q^2/4, q^2]$.

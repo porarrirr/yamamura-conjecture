@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "bertrand-harmonic-rows-input": {
+      "title": "bertrand harmonic rows input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.BertrandHarmonicRows",
+      "declaration": "Yamamura.Research.BertrandHarmonicRows.bertrand_pair_nonzero_mod",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

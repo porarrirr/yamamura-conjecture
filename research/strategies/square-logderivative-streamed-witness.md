@@ -292,3 +292,7 @@ n tested the 973 p=1 mod 15309 primes in
 (234365481,400000000]; none had a stationary nonidentity
 root in that subgroup. That negative screen is not the
 basis of the positive band-2 certificate.
+
+## Lean verification status
+
+Three modules compile under Lean 4.36 and are kernel-checked: `Yamamura.Research.StreamedStationaryIdentities` (composite-ring scale rows, binomial folding, batch inverse steps, corrected inverse identities), `Yamamura.Research.SingletonCriticalResultant` (factor resultant bridge, prime and prime-square divisibility criteria), and `Yamamura.Research.BandTwoTransfer234365481` (Lucas-certified primality of `103418533`, band arithmetic, base power and Euler non-square power checks for the `15309²` transfer). Registered as graph nodes `streamed-stationary-identities-input`, `singleton-critical-resultant-input`, `band-two-transfer-input`. The large computational census, square-block folding at scale, and pointwise witness selection remain unformalized.

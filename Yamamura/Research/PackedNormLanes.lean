@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Polynomial.Eval.Degree
 import Mathlib.Data.Nat.Digits.Lemmas
 import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.Ring
 
 namespace Yamamura.Research.PackedNormLanes
 
@@ -84,5 +85,52 @@ theorem safeCoeffMul (p q : ℕ[X]) {L A B b : ℕ} (hp : p.natDegree < L)
     (p.eval b * q.eval b) / b^k % b = (p*q).coeff k :=
   coeff_mul_extract p q (Nat.zero_lt_of_lt hb) (Nat.lt_succ_self _)
     (fun i _ => (convolution_le p q hp hA hB i).trans_lt hb) k (Nat.lt_succ_of_le hk)
+
+
+/-- The low balanced digit chosen by the sign bit of a base-2w lane. -/
+def signedDigit (w x : ℤ) : ℤ :=
+  let r := x % (2*w)
+  if r < w then r else r - 2*w
+
+/-- The signed implementation subtracts the balanced digit before dividing,
+so truncating division is exact even if the higher packed digits are negative. -/
+theorem signedDigit_step {w c y : ℤ} (hw : 0 < w) (hc : -w ≤ c) (hc' : c < w) :
+    signedDigit w (c+2*w*y) = c ∧
+      (c+2*w*y-signedDigit w (c+2*w*y)) / (2*w) = y := by
+  have hc0 : signedDigit w (c+2*w*y) = c := by
+    unfold signedDigit
+    rw [Int.add_mul_emod_self_left]
+    by_cases h : 0 ≤ c
+    · rw [Int.emod_eq_of_lt h (by omega), ite_eq_left hc']
+    · have H : c % (2*w) = c+2*w := by
+        calc
+          c % (2*w) = ((c+2*w)+(2*w)*(-1)) % (2*w) := by congr 1; ring
+          _ = (c+2*w) % (2*w) := Int.add_mul_emod_self_left _ _ _
+          _ = _ := Int.emod_eq_of_lt (by omega) (by omega)
+      rw [H, ite_eq_right (by omega)]
+      ring
+  refine ⟨hc0, ?_⟩
+  rw [hc0, show c+2*w*y-c = (2*w)*y by ring, Int.mul_ediv_cancel_left _ (by omega)]
+
+def signedPack (b : ℤ) : List ℤ → ℤ
+  | [] => 0
+  | x::xs => x + b * signedPack b xs
+
+def signedDecode (w : ℤ) (x : ℤ) : ℕ → List ℤ
+  | 0 => []
+  | n+1 => let c := signedDigit w x; c :: signedDecode w ((x-c)/(2*w)) n
+
+theorem signedDecode_pack {w : ℤ} (hw : 0 < w) (a : List ℤ)
+    (ha : ∀ j ∈ a, -w ≤ j ∧ j < w) :
+    signedDecode w (signedPack (2*w) a) a.length = a := by
+  induction a with
+  | nil => rfl
+  | cons c t ih =>
+    obtain ⟨h₁,h₂⟩ := ha c List.mem_cons_self
+    have H := signedDigit_step (y:=signedPack (2*w) t) hw h₁ h₂
+    have Hq : (c+2*w*signedPack (2*w) t-c)/(2*w) = signedPack (2*w) t := by
+      simpa only [H.1] using H.2
+    simp only [signedDecode,signedPack,List.length_cons,H.1,Hq]
+    rw [ih (fun j hj => ha j (List.mem_cons_of_mem c hj))]
 
 end Yamamura.Research.PackedNormLanes

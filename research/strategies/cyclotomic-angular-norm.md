@@ -66,3 +66,7 @@ lake exe cache get
 python3 -m unittest discover -s tests
 python3 scripts/verify.py
 ```
+
+## Lean verification status
+
+`Yamamura.Research.CyclotomicAngularNorm` compiles under Lean 4.36 and is kernel-checked: inertia degree equals tame order in cyclotomic fields, ideal norm factorization divisibility, the prime ideal angular congruence — positive q-normalized absolute norm is `1 mod q^b` when `q^b ∣ d`, including mixed ramification, the ideal-level and primary-component versions, and the selector bridge extracting a nonsquare-residue prime with odd valuation. Registered as graph node `cyclotomic-angular-norm-input`. The harmonic resultant-to-norm identification and the existence of a suitable q at every Q3 odd square remain unformalized.

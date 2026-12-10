@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "primitive-mersenne-availability-input": {
+      "title": "primitive mersenne availability input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimitiveMersenneAvailability",
+      "declaration": "Yamamura.Research.PrimitiveMersenneAvailability.exists_primitive_or_exception",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "partial-inversion-jets-input": {
+      "title": "partial inversion jets input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PartialInversionJets",
+      "declaration": "Yamamura.PartialInversionJets.scalar_span_eq",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -138,3 +138,7 @@ identity jump can occur for odd-square cofactors and find
 a witness selector for the remaining degrees outside
 this ramified criterion. #483 rules out a ramified-only
 selector in general.
+
+## Lean verification status
+
+`Yamamura.Research.WildDepthTwo` compiles under Lean 4.36 and is kernel-checked: reciprocal shell cancellation `x⁻¹−y⁻¹ = (y−x)/(xy)`, inverse pairing `j⁻¹+(N−j)⁻¹ = N/(j(N−j))` — the short reciprocal correction kernel, depth strict separation `h+2 < h+2(a−b)+2`, even tower gap parity, and exact `n = 7·11⁴` control dimensions. Registered as graph node `wild-depth-two-input`. Square-cofactor boundary determination and pure-wild norm bridges remain unformalized.

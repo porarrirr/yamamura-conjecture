@@ -209,3 +209,31 @@ if(typeof process!=='undefined'){
    console.log(JSON.stringify(harmonicTree(p,t,'newton')));
  }
 }
+
+const septadicCheck=()=>{
+ const mod7=x=>Number(mod(BigInt(x),7n));
+ const mob=d=>{let s=1;for(let p=2;p*p<=d;p++)if(d%p===0){d/=p;s=-s;if(d%p===0)return 0;}return d>1?-s:s;};
+ const pow=(a,b)=>{let z=1;while(b){if(b%2)z=z*a%7;a=a*a%7;b=Math.floor(b/2);}return z;};
+ const divs=n=>{const a=[];for(let d=1;d*d<=n;d++)if(n%d===0){a.push(d);if(d*d!==n)a.push(n/d);}return a;};
+ const evalPhi=(d,x)=>{let z=1;for(const k of divs(d)){const t=mob(d/k),w=mod7(pow(x,k)-1);
+   check(w!==0,'odd conductor at order six');if(t)z=z*(t>0?w:Number(inv(BigInt(w),7n)))%7;
+ }return z;};
+ const monos=[[6,1]];let small=0,all=0;
+ // Independently construct Phi_d modulo 7 from X^d-1 for d <= 189.
+ for(let d=1;d<=189;d++){
+  const A=Array(d+1).fill(0);A[0]=6;A[d]=1;let a=A;
+  for(const e of divs(d).filter(e=>e<d).sort((x,y)=>x-y)){
+   const b=monos[e],q=Array(a.length-b.length+1).fill(0);
+   for(let j=q.length-1;j>=0;j--){const k=a[j+b.length-1];q[j]=k;for(let i=0;i<b.length;i++)a[i+j]=mod7(a[i+j]-k*b[i]);}
+   check(a.every(x=>x===0),'exact cyclotomic division');a=q;
+  }
+  monos[d]=a;
+  if(d%2&&d>1)for(const x of [3,5]){let z=0;for(let i=a.length-1;i>=0;i--)z=mod7(z*x+a[i]);check(z===evalPhi(d,x),'independent resultant evaluation');small++;}
+ }
+ for(const n of [189,441,1750329,1750329*49])for(const d of divs(n))if(d>1)for(const x of [3,5]){
+  check((pow(evalPhi(d,x),3)===6)===(d===3),'lone conductor 3');
+  all++;
+ }
+ console.log(JSON.stringify({septadicSmall:small,septadicTowerCells:all}));
+};
+septadicCheck();

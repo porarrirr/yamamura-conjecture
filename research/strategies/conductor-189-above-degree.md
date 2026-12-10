@@ -37,3 +37,37 @@ A coarse, factorization-free sufficient bound is now isolated. Write P=N_E/Q Y a
 `python3 Yamamura/Research/check_189_above_degree.py` verifies the exact period identities and the first two scans; add `--wide` for the full third and fourth scans. Uses python-flint 0.9.0, only the fixed-degree polynomial Φ_189 (folded at X^189−1), with a sieve filtered to the three rational residue classes; the number-field identity for Y, and reciprocity bridge are paper arguments. The same beta already allows an [actual fully split marked cancelled pair](../failures/q3-189-marked-split-pair.md) below the degree. The above-degree restriction is therefore essential for any possible uniform rescue.
 
 The local Hilbert-symbol convention is as in [Milne, Class Field Theory](https://www.jmilne.org/math/CourseNotes/CFT.pdf), the product formula for the norm residue symbol. Local finite residue and square-symbol data are verified independently and the marked-pair data are also kernel-checked in Lean 4.
+
+## Exact internal cap removal at n=1,750,329
+
+For this degree the **internal** gcd(P,e_2(Y)) is n-smooth. The exact replay
+forms D (2,524,964 bits), then the 189 progression sums
+`sum_{k≡a (mod 189),1≤k≤n} 1/k` by balanced rational summation. It embeds
+the resulting cleared polynomial A in K_189. To keep memory bounded,
+the first cubic norm uses the formula
+`N(a+bz+cz²)=a³+b³w+c³w²−3abcw` for z³=w, then takes the
+τ_3 and τ_7 quadratic norms in K_63. The remaining odd field is
+E(t), t=ζ_9+ζ_9⁻¹ with t³−3t+1=0. The replay verifies the exact
+change of basis there and uses the determinant of multiplication on
+(1,t,t²) to get Y. The final E calculation gives the norm P and
+the second symmetric coefficient; all added scalar factors have
+prime divisors ≤n. It cross-checks the tower against independent
+cyclotomic resultants modulo three primes and an exact direct
+resultant on the small arithmetic control n=189.
+
+At n=1,750,329 the scaled norm and second coefficient have
+272,696,151 and 181,797,438 bits, respectively. Their gcd has
+only 31 bits and **one gcd strip by D leaves 1**. Thus at this
+degree no p>n can hit two different 189 cubic labels. Combined with
+the signed above-degree certificate, this proves the **rational
+conductor-189 norm P itself has odd valuation at some p>n**.
+It is not just nontrivial relative to E. Under a square hypothesis
+for the whole discriminant only an actual cross-conductor cancellation
+at that same prime can remain; the complementary gcd with X is
+not computed here. The other two degrees above still admit both
+collision alternatives.
+
+Reproduce with `python3 Yamamura/Research/check_189_exact_internal_cap.py`
+(about four minutes in the development run); pass `189` for the
+small direct-resultant control. The coefficient/norm/gcd replay is
+exact integer arithmetic, not a Lean verification of this large instance.

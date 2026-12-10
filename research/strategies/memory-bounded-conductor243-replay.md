@@ -1,0 +1,126 @@
+# Memory-bounded conductor 243 replay at 5103²
+
+Refs #1 (scope 7580331363), #525, #537, #550, #553 and #555.
+Here \(n=26\,040\,609=5103^2\) and \(U\) is the pinned upper \(R_3\)
+cofactor. All exact arithmetic below is reproducible C++/GMP, not
+a Lean proof of any of the enormous integral inputs or outputs.
+
+## Exact prime windows
+
+A further 85,159,699 eligible primes \(12\,000\,000\,000<p\le
+20\,000\,000\,000\) were tested across 16 disjoint windows for
+\(p\equiv1\bmod 3\) and \(p\bmod7\in\{3,5,6\}\).
+The 12–16 billion and 16–20 billion counts were 42,807,236 and
+42,352,463 respectively. Every pool gcd was 1. Together with #537
+and #555 and the negative 7-symbol of \(U\), an odd-valuation
+7-nonresidue factor of **\(R_3\)** must therefore occur above
+**twenty billion**. This is not an identified prime or a lower
+bound for a confirmed surviving factor of the discriminant.
+
+## Exact relative rows at \(a=5\)
+
+The earlier \(j=12\) row was already covered by #553. For every
+listed row the native program computed the whole exact
+shortened norm and compared it with two original-sum modular
+primitive-root products. Each gcd with \(U\) was 1.
+
+| \(j\) | \(t\) | \(n/t\) | norm bits |
+|---:|---:|---:|---:|
+| 11 | 729 | 35721 | 8343172 |
+| 10 | 243 | 107163 | 25057912 |
+| 9 | 81 | 321489 | 75159786 |
+| 8 | 27 | 964467 | 225409035 |
+| 7 | 9 | 2893401 | 676273354 |
+
+The largest remaining relative row is (j=6,t=3,n/t=8680203).
+The original large signed packing run terminated with exit 137.
+The bounded signed replay runs separately; no result for this
+row is asserted at this checkpoint.
+
+## Complete conductor and memory limits
+
+The exact 243-fold checkpoint was reconstructed from the original
+harmonic sums and has 1,141,126,806 bytes. Its 243 integer entries
+agree modulo each of 26047171, 26049601 and 26053003 with the
+original-degree harmonic inverses and LCM computation. Projection
+to the earlier 81-fold checkpoint agrees in all 81 exact entries.
+The separate staged-fold audit compares both branches against
+primitive-root products at all three control primes.
+
+The unblocked complete-conductor run and one concurrent blocked run
+terminated with exit 137 before finishing. The revised leaf kernel
+packs nonnegative coefficients into limb-aligned blocks. In a
+subproduct each positional digit sums at most the block width
+many terms, and the chosen lane width bounds it strictly.
+For each block diagonal \(s=i+j\), at most two blocks of output
+coefficients overlap. After summing the subproducts with \(i+j=s\),
+the lower block of coefficients is final and can be scattered
+directly into the degree-\(d\) quotient by \(X^d-z\), before
+starting the next diagonal. This avoids materializing a wide
+array of unreduced convolution coefficients of size \(2d-1\).
+Squaring enumerates the upper triangle and duplicates only
+off-diagonal subproducts. Per-block width can be bounded
+explicitly. The same native descent as #555 applies in the
+successive cubic quotients.
+
+The modulo-\(U\) split at 81 has now independently given two unit
+branch gcds, agreeing with the unsplit #555 computation. At 243,
+the exact 243-fold input and the six modular branch controls are
+verified. The bounded second branch is executing the first
+cubic descent stage; **neither complete 243 branch is claimed**.
+There is no inference of a 729-sector cap from partial rows.
+
+`PackedNormLanes.lean` proves the general no-carry coefficient
+extraction theorem: if a block has at most \(L\) slots and the
+two factors have coefficient bounds \(A,B\), the convolution
+coefficients are at most \(LAB\). Base \(b>LAB\) allows each
+coefficient to be extracted from the product of the packed
+integers by division and remainder. The module does not verify
+GMP limb allocation, memory peaks, the block dispatcher or the
+actual numeric inputs. 320 small composite-ring controls and
+144 packed/dense comparisons exercised four block sizes.
+The relative signed-blocked routine was also checked against
+18 dense exact products and squares.
+
+## Reproduction
+
+SHA-256:
+
+- Upper raw \(U\): `e807662be4d29369206517025e56f4ee098871c9d734cac8d26bfbde6aae0ab3`.
+- Earlier exact 81-fold checkpoint: `cb4bf96c6fe6f8167b7d8712fd3a62112d24689149d84c88b5eef077c80c73af`.
+- Exact new 243-fold checkpoint: `bc2f0c42428f149720265ba0fcafda7baf74940fe9f88a30b290de66b44298f0`.
+
+```sh
+for name in prepare_conductor243 check_conductor243_blocked check_r3_relative_blocked; do
+  g++ -O3 -std=c++17 -pthread "Yamamura/Research/$name.cpp" -lgmpxx -lgmp -o "/tmp/$name"
+done
+/tmp/prepare_conductor243 "$FOLD81" "$FOLD243"
+/tmp/check_conductor243_blocked --control
+/tmp/check_conductor243_blocked --check-fold "$FOLD243"
+/tmp/check_r3_relative_blocked --control-packed
+for j in 11 10 9 8 7 6; do
+  /tmp/check_r3_relative_blocked "$U" 5 "$j" 26040609
+done
+# Run these separately on a limited-memory host.
+/tmp/check_conductor243_blocked "$U" "$FOLD243" 1 9
+/tmp/check_conductor243_blocked "$U" "$FOLD243" 2 9
+```
+
+For the two additional prime windows, use the #537 source
+`Yamamura/Research/check_inert7_small_conductor.cpp` in commit
+`e10f04ad34e79ba94fbd35d579970fa56007e3e7` and replace only
+`hi<=4000000000ULL` with `hi<=24000000000ULL`. Its
+`--pool-r3 "$U" lo hi` mode used inclusive half-billion windows
+with `hi=12500000000,13000000000,...,20000000000`. The trimmed preparation script reconstructed every byte of the
+original 243-fold input; its 58-second replay rechecked all
+coefficient controls. The small signed row j=11 was also rerun
+with the bounded version and reproduced the exact gcd and bit
+length. The native replay used GCC 14.2.0 and GMP 6.3.0. The verification build uses
+Lean/Mathlib 4.36.0, Python harness tests and ordinary
+`scripts/verify.py`; the final conjecture is open.
+
+The next unresolved tests are the final relative row and both
+actual complete 243 branch gcds. If they are all units, combine
+with #553/#555 to restrict the remaining sector to p≡1 mod729.
+If not, report the resulting common factor rather than claiming
+an exclusion. All-degree selection remains separate.

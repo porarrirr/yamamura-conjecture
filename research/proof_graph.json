@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "fourth-singular-band-input": {
+      "title": "fourth singular band input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FourthSingularBand189",
+      "declaration": "Yamamura.Research.FourthSingularBand189.representative_second_digits_nonzero",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

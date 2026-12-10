@@ -41,7 +41,7 @@ These cases exhaust even quartics with b!=0 and d'!=0, including ramification ov
 
 ## Verification and handoff
 
-Replay `node Yamamura/Research/check_quartic_signed_monodromy.js`. Hosted exact V8 checks: {"rows":266,"cubicCritRows":266,"arithmetic":200,"power":266,"generic":1330,"minPrime":101,"cosetTables":5}. Includes explicit D_4 and Frobenius-coset tables, direct signed-image counts in both ramification-overlap regimes, independent power collapse, repeated-critical quartic and five Morse degrees per prime. Finite counts check the proposed constants against exact data; they do not prove the Chebotarev theorem or verify Lean. Node CLI, fresh checkout, Lean 4.36, Mathlib cache, project tests and full verifier NOT RUN. First formal goal: the two D_4 fixed-point tables and central twist, then the tame local inertia and Chebotarev transfer. The missing mathematical obligation remains universal pointwise nonsquareness, not the value-set estimates.
+Lean 4.36.0 compiles `Yamamura.Research.QuarticSignedMonodromy` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.QuarticSignedMonodromy` and `Yamamura.Target`; import/axiom audit clean).
 
 ## Lean verification status
 

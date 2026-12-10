@@ -51,3 +51,7 @@ lake exe cache get
 python3 -m unittest discover -s tests
 python3 scripts/verify.py
 ```
+
+## Lean verification status
+
+`Yamamura.Research.ActualAngularBlockCut` compiles under Lean 4.36 and is kernel-checked: block nonvanishing and factorization over conductor indices, the certificate-to-odd-prime-exponent implication `exists_of_certificate`, injectivity of the distinct odd-valuation prime family from pairwise disjoint certified blocks (surviving even when the total angular sign is `+1`), and the batched coprime cutoff forcing witnesses above the cap. Registered as graph node `actual-angular-block-cut-input`. Certified negative blocks for every Q3 odd square and degree-adaptive witnesses remain unformalized.

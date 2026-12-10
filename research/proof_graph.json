@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "actual-angular-block-cut-input": {
+      "title": "actual angular block cut input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ActualAngularBlockCut",
+      "declaration": "Yamamura.Research.ActualAngularBlockCut.injective_of_certificates",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

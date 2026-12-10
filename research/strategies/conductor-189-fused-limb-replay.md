@@ -43,3 +43,5 @@ g++ -O3 -std=c++17 Yamamura/Research/check_189_stage2_fibers.cpp -lgmpxx -lgmp -
 /tmp/check-fibers /path/to/saved-stage1 /path/to/saved-stage2
 YAMA_PACK_BITS=20000000 /tmp/check-189-fused --mixed-control
 ```
+
+The independent original fused mixed route then completed and its full exact n=26,040,609 stage-2 file was **byte-identical** (same SHA-256) to the sequential route. The original route logged the completed mixed term at 1,108.7 s vs 233.1 s in the sequential run. These are observed wall times with overlapping jobs, not a controlled speed benchmark.

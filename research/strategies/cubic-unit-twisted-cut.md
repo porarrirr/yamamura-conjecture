@@ -63,3 +63,7 @@ Removing all three of these explicit contributions as well still leaves \(R_A=01
 ## Verification and open obligation
 
 Run the exact replay with Python 3 and python-flint 0.9, then the standard Lean verifier. The Lean file checks the finite two-plane mark criterion and residual arithmetic, not Kummer theory, Hilbert reciprocity or the cyclotomic norm bridge. A new selection target is to control rational parity or the angular bit on off-diagonal actual columns, not to prove that all signed columns are odd. The resulting second global constraint can also be applied after subtracting known angular-square obstructions on diagonal conductors whenever one has a suitable dyadic generator.
+
+## Lean verification status
+
+`Yamamura.Research.CubicUnitTwist` compiles under Lean 4.36 and is kernel-checked: finite sign arithmetic for unit twists — the twisted mark selection criterion showing invisibility at original ratios but visibility at twisted indices — and exact residual arithmetic for the n = 327² columns. Registered as graph node `cubic-unit-twist-input`. Kummer/Hilbert and local discriminant bridges remain unformalized.

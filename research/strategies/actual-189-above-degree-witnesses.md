@@ -25,7 +25,7 @@ Therefore all other stationary values are units. Scaling to actual R_d by L_n=lc
 
 ## Verification and remaining scope
 
-Replay `node Yamamura/Research/check_actual_189_above_degree_witness.js`. Hosted V8 PASS (a few seconds; no huge integer norm is needed). Lean/cache/tests/full verifier NOT RUN. First formal goal: the binomial orbit-degree bridge, exact modular masks, and stationary Taylor. The degree n=1750329 is now settled for the above-degree approach. For other Q3 odd squares, a degree-adaptive witness or proof excluding actual cap collisions remains open.
+Lean 4.36.0 compiles `Yamamura.Research.Actual189AboveDegreeWitness` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (18,254 build jobs; kernel replays of `Yamamura.Research.Actual189AboveDegreeWitness` and `Yamamura.Target`; import/axiom audit clean).
 
 ## Lean verification status
 

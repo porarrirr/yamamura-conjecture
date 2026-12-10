@@ -131,6 +131,21 @@ This shifts the finite lower bound for the marked prime
 to p>1800000, not a conclusion about the uncomputed
 external collision. To replay add `--scan`.
 
+**Balanced-remainder supplement.** Fold the actual rational coefficient
+sums by residue mod 189 once. In each progression store P=product
+of denominators and Q=P times its reciprocal sum; joining two blocks
+uses (P1 P2, Q1 P2+Q2 P1), with no gcd or rounding. A prime-product
+remainder tree reduces these exact pairs for the whole prime pool;
+batch inversion costs one inverse per prime for the tested row, and
+p>n guarantees the denominators are units. This independently checks
+both relative sectors; the nonconstant rows are computed only for
+surviving masks. With `--wide` the scan has **17,986** qualifying primes
+in n<p<=5,000,000 (5,958 with relative degree 1; 12,028 with relative
+degree 3) and still no conductor-189 station. Hosted V8 run took about
+29 s. A separate non-tree batch scan agreed up to 3,300,000. Thus the
+marked prime guaranteed by #504 satisfies **p>5,000,000**; its external
+collision is still not ruled out.
+
 ## Verification and remaining obligation
 
 Replay `node Yamamura/Research/check_189_cross_label_jets.js`.

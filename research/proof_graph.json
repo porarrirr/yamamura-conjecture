@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "coset-jet-inversion-input": {
+      "title": "coset jet inversion input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CosetJetInversion",
+      "declaration": "Yamamura.Research.CosetJetInversion.alternating_binomial_cancellation",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

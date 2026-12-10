@@ -124,3 +124,29 @@ actual complete 243 branch gcds. If they are all units, combine
 with #553/#555 to restrict the remaining sector to p≡1 mod729.
 If not, report the resulting common factor rather than claiming
 an exclusion. All-degree selection remains separate.
+
+## Follow-up: fixed reciprocal and signed lane verification
+
+The optional `--fast` path precomputes
+\(\mu=\lfloor AD/U\rfloor\) with \(A=2^{b-1}\), \(AD=2^{2b+9}\)
+and \(b=\operatorname{bits}(U)\). For \(0\le x<AD\), compute
+\(q=\lfloor\lfloor x/A\rfloor\mu/D\rfloor\). The theorem
+`FixedReciprocalBound.bound` proves \(qU\le x<qU+3U\),
+so at most two subtractions normalize \(x-qU\).
+Out-of-range and negative arguments still use ordinary GMP reduction.
+`PackedNormLanes.signedDecode_pack` also verifies sequential
+balanced digit extraction for the signed shortened-norm path.
+
+```sh
+/tmp/check_conductor243_blocked --check-reciprocal "$U"
+# Optional, after the comparison command has passed:
+/tmp/check_conductor243_blocked "$U" "$FOLD243" 1 9 --fast
+```
+
+On the pinned modulus, 18 exact comparisons matched GMP, including
+six boundary cases and 12 generated operands. For the latter 12
+samples in the timed replay, GMP reduction took 17.15 s versus
+14.45 s for the fixed reciprocal (1.48 s one-time setup). A
+separate initial timing was 17.67 s versus 12.62 s (1.21 s setup).
+These are measurements of scalar remainders only with concurrent
+work; no end-to-end speedup or completed large branch is implied.

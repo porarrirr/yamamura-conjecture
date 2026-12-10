@@ -31,3 +31,15 @@ The optional mode `--pool n stage1-checkpoint-or-minus lo hi` finds exactly whic
 Disjoint exact product-gcd runs through 3,500,000,000 exclude **1,533,482** primes p≡1 mod 189 above n=26,040,609 (every completed segment had gcd 1). The last segment to 4,000,000,000 was restarted separately after interruption; do not count it until the gcd finishes. The integer replay with the reduced limb bound has now saved its first cubic summand as well as the exact harmonic vector. At the n=1750329 positive control the same composite method reproduces both #518 primes from 190,692 split primes in (100M,500M] in about 45 s, with three direct split norm residues agreeing independently.
 
 The final disjoint segment (3,500,000,000,4,000,000,000] completed successfully: 210,033 primes, 6,679,689-bit modulus, exact support gcd 1. Direct resultant residue controls independently matched at 3500002549, 3749450797, 3999996379. The resulting total is **1,743,515 fully split primes checked and excluded through 4,000,000,000**, not an exclusion of the other splitting classes and not a global statement. The full exact integer cap is separate.
+
+### Exact stage 2 now durable
+
+The indivisible mixed triple can instead take two exact reduced products, first ab then (ab)c, by setting `YAMA_MIX_SEQUENTIAL=1`. Associativity in Z[X]/Phi_63 makes it equal to the fused product. The intermediate `checkpoint.ab` is atomically saved and reused. The default fused route is unchanged. `YAMA_MIX_CHECK=1` compares the routes whenever the mixed term is recomputed, and `--mixed-control` compares both with plain dense convolution coefficient by coefficient. This passed actual small reference degrees 189/1701 and artificial signed 360,000- and 850,000-bit coefficient controls (both above the packed path threshold for the triple).
+
+The exact n=26,040,609 replay resumed after three cubic terms. With `YAMA_MIX_SEQUENTIAL=1 YAMA_PACK_BITS=1200000000`, the separate ab checkpoint hit 75,135,853 bits at 91.6 s, and the mixed term completed and stage 2 (36 coefficients, 112,703,779 bits maximum) was saved at 233.7 s. Hash of the preserved exact stage-2 file: `f480788f00309d3851c021d68b7c6c0dc3087797538be4cd071c3d0e2bb7faf8`. The separate `check_189_stage2_fibers.cpp` evaluated all 36 primitive norm fibers directly as products of three original root evaluations at each of 103418533, 438521581 and 3999996379. All 108 agree. Copy/hardlink the stage-2 file before subsequent stages overwrite it if reproducing this separate check. Rank-nine contractions and the final integer cap are separate steps; stage-2 success alone does not determine the cap.
+
+```sh
+g++ -O3 -std=c++17 Yamamura/Research/check_189_stage2_fibers.cpp -lgmpxx -lgmp -o /tmp/check-fibers
+/tmp/check-fibers /path/to/saved-stage1 /path/to/saved-stage2
+YAMA_PACK_BITS=20000000 /tmp/check-189-fused --mixed-control
+```

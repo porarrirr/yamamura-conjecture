@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "angular-collision-cap-input": {
+      "title": "angular collision cap input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AngularCollisionCap",
+      "declaration": "Yamamura.Research.AngularCollisionCap.distinct_upper_witnesses",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

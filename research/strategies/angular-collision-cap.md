@@ -73,3 +73,7 @@ The unresolved step is to guarantee a negative collision component
 for arbitrary Q3 odd squares, or an alternative all-degree witness.
 This example shows that a detector prime need not detect the total
 unit, and a complete high-conductor norm need not be evaluated.
+
+## Lean verification status
+
+`Yamamura.Research.AngularCollisionCap` compiles under Lean 4.36 and is kernel-checked: the distinct upper witnesses theorem — coprime blocks with negative character each supply a distinct odd-valuation prime, and square arithmetic at `327²`. Registered as graph node `angular-collision-cap-input`. The exact batched gcd census, large resultant computation, and the general `n = 9q²` transfer remain unformalized.

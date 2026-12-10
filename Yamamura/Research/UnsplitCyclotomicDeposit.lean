@@ -43,4 +43,18 @@ theorem deposit {x : R} {h : ℕ} (rel : x^(2*h)+x^h+1=0) (k : ℕ) :
     rw [Hr]
     exact high_deposit rel
 
+
+/-- One absolute-value limb lane plus the incoming carry gives a signed
+lane and an outgoing carry. This includes the boundary r + carry = 2*w. -/
+theorem balanced_carry {w r carry : ℤ} (hw : 0 < w)
+    (hr : 0 ≤ r) (hr' : r < 2*w) (hc : 0 ≤ carry) (hc' : carry ≤ 1) :
+    let next : ℤ := if w ≤ r+carry then 1 else 0
+    let digit := r+carry-2*w*next
+    0 ≤ next ∧ next ≤ 1 ∧ -w ≤ digit ∧ digit < w ∧
+      r+carry=digit+2*w*next := by
+  dsimp
+  split
+  · omega
+  · omega
+
 end Yamamura.Research.UnsplitCyclotomicDeposit

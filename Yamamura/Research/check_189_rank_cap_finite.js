@@ -155,9 +155,49 @@ const jetStress=()=>{
    if(!out)deeper++;
    else if(bipow(p,out,(p-1n)/2n)===1n)square++;
    else nonsquare++;
+
+   if(Ku<5&&Kv<5){
+    const chi=x=>bipow(p,md(-2n*(x+3n),p),(p-1n)/2n)===1n?1:-1;
+    const sign=(Ku%2?chi(X):1)*(Kv%2?chi(Y):1);
+    const paired=(K%2?chi(r):1);
+    const rest=(Math.abs(Ku-Kv)%2?(Ku>Kv?chi(X):chi(Y)):1);
+    check(chi(X)*chi(Y)===chi(r)&&sign===paired*rest,"paired Jacobi parity removal");
+   }
    cases++;
   }
  }
  console.log({depthStress:cases,deeper,square,nonsquare});
 };
 jetStress();
+
+const jacobi=(v,m)=>{
+ let a=md(v,m),n=m,s=1;
+ while(a){
+  while(a%2n===0n){a/=2n;if([3n,5n].includes(n%8n))s=-s;}
+  if(a%4n===3n&&n%4n===3n)s=-s;
+  [a,n]=[n%a,a];
+ }
+ return n===1n?s:0;
+};
+const compositeMarks=()=>{
+ let a=1n,b=0n,c=1n,M=1n,H=1n,expected=1;
+ const ps=[379n,757n,1009n];
+ const exp=[1n,2n,3n];
+ for(let i=0;i<ps.length;i++){
+  const p=ps[i],k=exp[i],m=p**(k+1n),
+    roots=Array.from({length:Number(p)},(_,j)=>BigInt(j)).filter(x=>(x**3n-21n*x-28n)%p===0n);
+  check(roots.length===3,"split CRT control");
+  let r=i===0?roots.find(x=>bipow(p,md(-2n*(x+3n),p),(p-1n)/2n)===p-1n):roots.find(x=>bipow(p,md(-2n*(x+3n),p),(p-1n)/2n)===1n);
+  for(let p0=p;p0<m;p0*=p)
+    r=md(r-p0*md(((r**3n-21n*r-28n)/p0)*bipow(p,md(3n*r*r-21n,p),p-2n),p),p0*p);
+  const x=md(r*r-21n+p**k,m),am=bipow(m,M,p**k*(p-1n)-1n);
+  a+=M*md((x-a)*am,m);b+=M*md((r-b)*am,m);M*=m;
+  H*=p**k;
+  if(k%2n)expected*=bipow(p,md(-2n*(r+3n),p),(p-1n)/2n)===1n?1:-1;
+ }
+ const [,B,C]=rankForms([a,b,c]),m=gcdHalf(M,gcdHalf(B,C));
+ check(m===H&&gcdHalf(a,gcdHalf(c,m))===1n,"composite signed gcd support");
+ check(expected===-1&&jacobi(-2n*c*(b+3n*c),H)===expected,"composite factorization-free mark");
+ console.log({jacobiModulus:String(H),jacobi:expected});
+};
+compositeMarks();

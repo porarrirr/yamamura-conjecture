@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "ramified-least-seven-input": {
+      "title": "ramified least seven input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RamifiedLeastSeven",
+      "declaration": "Yamamura.Research.RamifiedLeastSeven.exponent_grid_transport",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

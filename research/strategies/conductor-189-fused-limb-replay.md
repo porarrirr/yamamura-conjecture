@@ -45,3 +45,12 @@ YAMA_PACK_BITS=20000000 /tmp/check-189-fused --mixed-control
 ```
 
 The independent original fused mixed route then completed and its full exact n=26,040,609 stage-2 file was **byte-identical** (same SHA-256) to the sequential route. The original route logged the completed mixed term at 1,108.7 s vs 233.1 s in the sequential run. These are observed wall times with overlapping jobs, not a controlled speed benchmark.
+
+### Exact rank-nine contractions and durable stage 4
+
+The first tensor involution now saves each of its two square contributions and then its mixed contribution in `checkpoint.z` (two nine-coordinate vectors). The exact n=26,040,609 run saved all three substeps and completed both rank-nine contractions, with maximum 450,815,115 bits and atomic stage-4 persistence. The independent `check_189_tensor_fibers.cpp` directly compared W(x)W(x^8)W(x^55)W(x^62) to the exact stage-4 output for all 36 primitive 63rd roots at each of 103418533, 438521581 and 3999996379. All 108 comparisons agree. The preserved raw stage-4 SHA-256 is `4ff79b3efc57dddf88454ff078fd6cb6b3febf74221706d7f2342b272f5ad687`. This is distinct from the stage-2 independent check. The final cubic projection/GCD is still a separate phase and the signed cap is not inferred from stage 4.
+
+```sh
+g++ -O3 -std=c++17 Yamamura/Research/check_189_tensor_fibers.cpp -lgmpxx -lgmp -o /tmp/check-tensor-fibers
+/tmp/check-tensor-fibers /path/to/saved-stage2 /path/to/saved-stage4
+```

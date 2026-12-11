@@ -68,3 +68,6 @@ Each of the four fixed prime/congruence witnesses gives infinitely many genuine 
 The Lean module checks trace recurrence, exponent/opposite-sign implications, no conjugate swapping, strong simultaneous-order divisibility, offset constants and cofactor inequalities. Splitting over the number field, LTE/CZ and full discriminant assembly are mathematical prose. The exact checker uses the 2 by 2 multiplication determinant of the actual quadratic, binary geometric sums, prime-power period checks, and a complete sieve for the Band-2 inverse at \(1815^2\).
 
 Run `python3 Yamamura/Research/check_third_band_inverse_trace.py`, `lake env lean Yamamura/Research/ThirdBandInverseTrace.lean`, `python3 -m unittest discover -s tests` and `python3 scripts/verify.py`. The next pointwise requirement is existence and alignment of a shifted-period prime in a degree-dependent sector, or a non-period-based proof; the [combined inverse-only obstruction](../failures/third-band-inverse-only.md) rules out simply swapping Band 2 for Band 3.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.ThirdBandInverseTrace` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

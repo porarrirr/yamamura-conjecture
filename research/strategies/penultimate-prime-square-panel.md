@@ -50,3 +50,7 @@ The pointwise remainder is concrete: the $(+,+)$ classes alone occupy $163/648$ 
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PenultimatePrimeSquarePanel` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.PenultimatePrimeSquarePanel` compiles under Lean 4.36 and is kernel-checked: shared-cell sign balance, CRT coverage arithmetic `485/648`, seed-window data, and the adjacent p−3 strict-Q3 obstruction behind the joint angular panel. Registered as graph node `penultimate-prime-square-panel-input`. The local/analytic linkage and recurrence arguments remain unformalized.

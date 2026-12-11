@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "saturated-short-cauchy-cut-input": {
+      "title": "saturated short cauchy cut input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SaturatedShortCauchyCut",
+      "declaration": "Yamamura.Research.SaturatedShortCauchyCut.short_boundary_not_zero",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "inert-band3-jet-input": {
+      "title": "inert band3 jet input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.InertBandThreeJet",
+      "declaration": "Yamamura.Research.InertBandThreeJet.firstDigitCounts",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

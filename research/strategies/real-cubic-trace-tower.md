@@ -92,3 +92,7 @@ path or evidence of an acceleration at the giant inputs.
 
 The ordinary verifier rerun (4,202 jobs, kernel and axiom audit)
 and eight tests passed with the two additional Lean lemmas.
+
+## Lean verification status
+
+`Yamamura.Research.RealCubicTraceTower` compiles under Lean 4.36 and is kernel-checked: the cyclotomic/real-quadratic algebra equivalence over an arbitrary commutative base ring, Horner folding, norm transfer to the half-degree real trace ring, and the sparse depressed-cubic norm step. Registered as graph node `real-cubic-trace-tower-input`. Large-input speedup and the pinned conductor-243 gcd remain unformalized.

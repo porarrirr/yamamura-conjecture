@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "gaussian-packet-rank-gap-input": {
+      "title": "gaussian packet rank gap input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.GaussianPacketRankGap",
+      "declaration": "Yamamura.Research.GaussianPacketRankGap.distinctSupport",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

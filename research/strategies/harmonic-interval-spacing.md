@@ -42,3 +42,6 @@ The next obligation remains to guarantee a suitable prime and a surviving nonsqu
 ## Lean verification status
 
 `Yamamura.Research.HarmonicIntervalSpacing` compiles under Lean 4.36 and is kernel-checked: extra-layer capacity, the odd-relative-degree spacing `t(h+1)f+h+1`, short-window disjointness arithmetic, and the strict-Q3 anchors behind the torsion bonus and orbit-wise spacing theorem. Registered as graph node `harmonic-interval-spacing-input`. The Euler linkage and exact-multiplicity arguments remain unformalized.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.HarmonicIntervalSpacing` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

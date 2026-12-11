@@ -57,3 +57,7 @@ and then run \(\texttt{python3 Yamamura/Research/check\_split\_band3\_jet.py /tm
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.SplitBandThreeJet` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.SplitBandThreeJet` compiles under Lean 4.36 and is kernel-checked: paired squareclass cell counts, the repeated-13 control, anchor parity certificates and the prime anchor quartile range behind the split Band-3 jet resolution. Registered as graph node `split-band3-jet-input`. The full digit-tree pruning argument remains unformalized.

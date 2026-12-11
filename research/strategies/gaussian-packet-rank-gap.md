@@ -38,3 +38,6 @@ Exact Python tests: 2,140 progression windows (1,835 with two moving probes, 305
     python3 scripts/verify.py
 
 Next obligation: turn these simultaneous nearby-root conclusions into a certificate at a prescribed root, or find a different pointwise mechanism for the two actual packets.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.GaussianPacketRankGap` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

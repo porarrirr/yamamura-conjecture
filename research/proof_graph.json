@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "complete-q3-finite-rank-input": {
+      "title": "complete q3 finite rank input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CompleteQ3",
+      "declaration": "Yamamura.Research.CompleteQ3.two_distinct_coordinates",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -8,6 +8,24 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "translated-torsion-cut-input": {
+      "title": "translated torsion cut input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TranslatedTorsionCut",
+      "declaration": "Yamamura.Research.TranslatedTorsionCut.gap_two_no_pair",
+      "depends_on": [],
+      "linked": []
+    },
+    "translated-torsion-cut-anchor-input": {
+      "title": "translated torsion cut anchor input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TranslatedTorsionCutAnchor",
+      "declaration": "Yamamura.Research.TranslatedTorsionCut.Anchor.proper_cross_edge",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

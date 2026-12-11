@@ -225,3 +225,7 @@ the joint-sign symmetries, their quotient-rank consequence and the
 valuation-row combinatorics. The analytic, cyclotomic norm and
 large-prime assemblies are separate paper arguments, not a Lean
 endpoint.
+
+## Lean verification status
+
+`Yamamura.Research.TwoTowerSquareclassRank` compiles under Lean 4.36 and is kernel-checked: geometric ratios and inversion, four-sign coverage on root-residue cycles, rank modulo a fixed base signature, parity-row extraction, and anchor arithmetic. Registered as graph node `two-tower-squareclass-rank-input`. The density and full arithmetic assembly remain unformalized.

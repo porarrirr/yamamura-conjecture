@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "two-tower-squareclass-rank-input": {
+      "title": "two tower squareclass rank input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TwoTowerSquareclassRank",
+      "declaration": "Yamamura.TwoTowerSquareclassRank.independent_modulo_fixed_base_signature",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

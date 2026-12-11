@@ -4,7 +4,7 @@ from math import isqrt
 from time import monotonic
 from resource import RUSAGE_SELF, getrusage
 
-from flint import nmod_poly
+from flint import fmpz_mod_poly_ctx, nmod_poly
 from sympy import isprime, primerange
 
 
@@ -248,6 +248,7 @@ def twin_failure():
     u=int(rr.resultant(H))*pow(int(H.leading_coefficient()),n-1-rr.degree(),ell)%ell
     assert u==6==(pow(2,n,ell)+1)*pow(3,-1,ell)*pow(2,1-n,ell)%ell
     assert pow(u,(ell-1)//2,ell)==ell-1
+    twin_failure_inflation(n,q)
     print("twin failure",n,p,q,"square units",qminus[1],qplus[1],
           "independent actual witness p=13, unit",u,flush=True)
 
@@ -269,6 +270,125 @@ def small():
             assert w==value(pol,pow(xT,-1,m),m)
             count+=1
     print("exact residue/weighted/angular comparisons:",count,flush=True)
+
+
+def stable_inflation_examples():
+    """Original-denominator pure beta sanity checks of bound v>a+1."""
+    count=0
+    for p,m in ((7,3),(11,5),(13,3),(19,9),(7,15)):
+        assert m%p
+        a,b=0,m
+        while b>=p:a,b=a+1,b//p
+        k=2
+        e=p**k
+        M=p**(a+2)
+        C=fmpz_mod_poly_ctx(M)
+        cyclo=C([int(i%p==0) for i in range(e-p+1)])
+        roots=[r for r in range(1,p) if pow(r,m,p)==1]
+        assert roots
+        for r in roots:
+            alpha=teich(r,p,a+2)
+            q=[0]*e
+            z=1
+            for j in range(1,m*e+1):
+                z=z*alpha%M
+                u,v=j,0
+                while u%p==0:u//=p; v+=1
+                q[j%e]=(q[j%e]+z*p**(a+k-v)*pow(u,-1,M))%M
+            y=pow(alpha,e,M)
+            G=0
+            for j in range(m,0,-1):
+                u,v=j,0
+                while u%p==0:u//=p;v+=1
+                G=(G*y+p**(a-v)*pow(u,-1,M))%M
+            G=G*y%M
+            q[0]=(q[0]-G)%M
+            diff=C(q)%cyclo
+            assert all(int(v)%p**(a+1)==0 for v in diff.coeffs())
+            assert int(diff(1))%M==0
+            count+=1
+    print("original-denominator wild-shell controls:",count,flush=True)
+
+
+def check_next_shell():
+    """Direct beta-polynomial check of corrected tame depth a+2."""
+    count=0
+    for p,m in ((7,3),(7,15),(11,5),(13,3)):
+        a,b=0,m
+        while b>=p:a,b=a+1,b//p
+        k=3
+        e=p**k
+        M=p**(a+3)
+        C=fmpz_mod_poly_ctx(M)
+        cyc=C([int(i%(p**(k-1))==0) for i in range(e-p**(k-1)+1)])
+        for r in range(2,p):
+            if pow(r,m,p)!=1:continue
+            alpha=teich(r,p,a+3)
+            coeffs=[0]*e
+            power=1
+            for j in range(1,m*e+1):
+                power=power*alpha%M
+                u,v=j,0
+                while u%p==0:u//=p;v+=1
+                coeffs[j%e]=(coeffs[j%e]+power*p**(a+k-v)*pow(u,-1,M))%M
+            y=pow(alpha,e,M)
+            w=pow(alpha,e//p,p)
+            G=0
+            for j in range(m,0,-1):
+                u,v=j,0
+                while u%p==0:u//=p;v+=1
+                G=(G*y+p**(a-v)*pow(u,-1,M))%M
+            G=G*y%M
+            d=sum(pow(w,j,p)*pow(j,-2,p) for j in range(1,p))%p
+            predicted=(G-p**(a+2)*m*pow(y-1,-1,p)*d)%M
+            coeffs[0]=(coeffs[0]-predicted)%M
+            diff=C(coeffs)%cyc
+            assert all(int(c)%p**(a+2)==0 for c in diff.coeffs())
+            assert int(diff(1))%M==0
+            count+=1
+    print("nonidentity depth-a+2 shell comparisons:",count,flush=True)
+
+
+def actual_boundary_corrections():
+    p=11
+    for m,a,raw,want in ((85,1,4,2),(475,2,6,0)):
+        z=teich(3,p,a+3)
+        M=p**(a+3)
+        g=0
+        for j in range(m,0,-1):
+            u,d=j,0
+            while u%p==0:u//=p;d+=1
+            g=(g*z+p**(a-d)*pow(u,-1,M))%M
+        g=g*z%M
+        D=sum(pow(3,j,p)*pow(j,-2,p) for j in range(1,p))%p
+        correction=(m*pow(2,-1,p)*D)%p
+        assert pow(z,m,M)==1 and g==p**(a+2)*raw
+        assert (g-p**(a+2)*correction)%M==p**(a+2)*want
+    print("boundary actual corrections at 11: m=85 unit 4 -> 2; m=475 digit 6 -> 0",flush=True)
+
+
+def twin_failure_inflation(n,p):
+    H=harmonic(n,p)-1
+    assert int(H(1))==713730
+    S=nmod_poly([1]*n,p)
+    G=S.gcd(H)
+    r=1669601
+    assert G==nmod_poly([-r,1],p)
+    other=int((S//G).resultant(H))
+    assert other==929942
+    m=p*p
+    root=teich(r,p,2)
+    assert pow(root,n,m)==1
+    digit=(value(lift_polynomial(n,p),root,m)-1)%m
+    assert digit==p*992280
+    unit=other*(digit//p)%p
+    assert unit==188507 and pow(unit,(p-1)//2,p)==p-1
+    both=n*p**94
+    assert strict_q3(both) and both.bit_length()-1==1973
+    assert 2*13**533<=both<3*13**533 and both%12==n%12
+    assert (pow(2,both,13)+1)*pow(3,-1,13)*pow(2,1-both,13)%13==6
+    print("inflation of the split twin failure:",n,p,"tame root",r,
+          "depth-one digit",digit//p,"full normalized unit",unit,flush=True)
 
 
 def general_split_filter():
@@ -319,6 +439,9 @@ if __name__=="__main__":
     polynomial_transport()
     small()
     general_split_filter()
+    stable_inflation_examples()
+    check_next_shell()
+    actual_boundary_corrections()
     anchors()
     twin_failure()
     print(f"{monotonic()-t:.2f} seconds; {getrusage(RUSAGE_SELF).ru_maxrss} KiB peak RSS")

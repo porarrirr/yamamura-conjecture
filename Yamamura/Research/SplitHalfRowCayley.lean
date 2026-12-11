@@ -95,6 +95,29 @@ theorem twinFailureArithmetic :
       (486654 : ZMod 1808801)^2=374383 ∧
       (442758 : ZMod 1808803)^2=195030 ∧ (6 : ZMod 13)^6=-1 := by decide +kernel
 
+/-- The first omitted shell is a complete geometric block. -/
+theorem completeBlock {K : Type*} [Field K] (m : ℕ) (z H : K)
+    (hz : z^m=1) (hn : z≠1) :
+    (∑ i ∈ Finset.range m, z^i)*H=0 := by
+  have h : (∑ i ∈ Finset.range m, z^i)*(z-1)=0 := by
+    rw [geom_sum_mul, hz, sub_self]
+  rw [(mul_eq_zero.mp h).resolve_right (sub_ne_zero.mpr hn), zero_mul]
+
+theorem inflationAnchorArithmetic :
+    ((929942 * 992280 : ℕ) % 1808803 = 188507) ∧
+    (1669601 : ZMod 1808803)^904401 = 1 ∧
+    (188507 : ZMod 1808803)^904401 = -1 := by decide +kernel
+
+theorem inflatedStrictQ3 :
+    let n : ℕ := 904401 * 1808803^10
+    6 * 2^227 ≤ 4*n ∧ 4*n < 7*2^227 := by decide +kernel
+
+theorem simultaneousInflatedAnchor :
+    let n : ℕ := 904401 * 1808803^94
+    6 * 2^1973 ≤ 4*n ∧ 4*n < 7*2^1973 ∧
+      2*13^533 ≤ n ∧ n < 3*13^533 ∧ n % 12 = 904401 % 12 := by
+  decide +kernel
+
 end Yamamura.Research.SplitHalfRowCayley
 
 open Polynomial BigOperators Finset

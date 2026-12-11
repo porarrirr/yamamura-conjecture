@@ -201,6 +201,111 @@ quotient and by evaluating $S_N(-2)$). Thus this is a
 counterexample to the joint selector only, never to the
 conjecture.
 
+## The failed split prime becomes a witness on its whole ramified tower
+
+There is a general shallow constant-free transfer, including
+positive depths. Let $p$ be odd, $m$ odd and prime to $p$,
+$a=\lfloor\log_p m\rfloor$, and $G=p^a(F_m-1)$. Suppose
+every $G(\alpha)$, $\alpha\in\mu_m$ including the identity,
+is nonzero of depth at most $a+1$. For every even $k\ge2$,
+the full discriminant of $F_{mp^k}$ has the same squareclass
+over $\mathbb Q_p$ as the full discriminant of $F_m-1$.
+
+Indeed write a critical root as $\alpha\beta$ with
+$\beta^{p^k}=1$. The terms of $p^{a+k}F_{mp^k}(\alpha\beta)$
+whose index is divisible by $p^k$ give exactly
+$G(\alpha^{p^k})$. Its constant term $p^{a+k}$ and terms
+with index valuation below $k-1$ have valuation at least $a+2$.
+The first omitted shell consists of indices
+$p^{k-1}(p j+r)$, $0\le j<m$, $1\le r<p$. Each has the
+common scale $p^{a+1}$. Its residue after division by this
+scale is
+$$
+ \left(\sum_{j=0}^{m-1}y^j\right)L(w),\qquad
+ w=\overline{\alpha}^{\,p^{k-1}},\quad y=w^p .
+$$
+Here $\overline\beta=1$. The product is zero, by a geometric
+sum for $\alpha\ne1$, and by $L(1)=0$ for $\alpha=1$.
+Thus the total error has valuation **strictly** greater than
+$a+1$ even at ramified $\beta$. This yields the correct depth
+and leading unit whenever the stated shallow condition holds.
+Simply transferring the constant-one $F_m$ would be false.
+
+For squareclasses, divide the true normalized product by
+its product of tame approximations. The ratio is rational
+$p$-adically by Galois invariance and is a unit congruent to
+1 modulo $p$, hence a square. The Frobenius power permutes
+the tame roots. The tame identity occurs $p^k-1$ times (even),
+and all other tame factors occur $p^k$ times (odd). The
+discriminant prefactors give the same squareclass because
+$k$ is even and both degrees are odd. This proves the
+transfer, without assuming the tame factors are units.
+
+There is also a corrected next shell at every nonidentity
+tame root when $k\ge3$. Use $w=\alpha^{p^{k-1}}$ and $y=w^p$
+before reduction. Expand
+$(p j+r)^{-1}\equiv r^{-1}-p j r^{-2}\pmod{p^2}$.
+The first term cancels *exactly* at every wild root because
+its block multiplier is $\sum y^j=0$; the wild part in
+$r$ is independent of $j$. The second gives
+$$
+ p^{a+k}F_{mp^k}(\alpha\beta)
+ \equiv G(y)-p^{a+2}\frac{m}{y-1}D_2(\overline w)
+       \pmod{\mathfrak p^{>a+2}},
+ \quad \alpha\ne1. \tag{7}
+$$
+The notation on the right means error of valuation strictly
+greater than $a+2$, not necessarily the next integral power.
+Use any unramified lift of $D_2(\overline w)$. Here
+$\sum j y^j=m/(y-1)$, the shell at $k-2$ vanishes at this
+precision by the geometric sum over $mp$ blocks, and the
+constant has depth at least $a+3$. On reindexing by $y$,
+$w$ is its inverse Frobenius image, so the corrected tame
+list in (7) is independent of $k$. If each corrected
+nonidentity value has depth at most $a+2$ and $G(1)$ has
+depth at most $a+1$, the same squareclass argument yields
+a stationary full squareclass for every even $k\ge4$.
+The restriction at the pure identity is important; (7)
+does not assert this next precision there.
+
+This correction is necessary on actual inputs: at $p=11$,
+$m=85$, and the order-five Teichmüller lift of 3, the first
+boundary digit changes from 4 to 2, switching the factor's
+unit character. At $m=475$ and the same prime and root it
+changes from 6 to 0, recovering the deep branch of #630.
+These two controls concern a local factor, not a square
+degree or a full discriminant witness.
+
+At the very twin failure $m=951^2$, $p=1808803$, this
+constant-free product has exactly one singular residue,
+1669601, whose first lift digit is 992280. The other
+critical roots multiply to 929942 modulo $p$ and the
+identity has residue 713730. The full normalized unit
+188507 is nonsquare and the depth sum is odd. Therefore
+every $m p^{2h}$, $h\ge1$, has odd full valuation at this
+same $p$ (and a nonsquare normalized unit). The original
+degree had square unit at $p$; it was the constant change
+under inflation that switched the behavior. This family
+visits strict Q3 infinitely often; the term with $h=5$ is
+already in strict-Q3 block 227. This does not choose a
+witness at a new prescribed degree, since it only transfers
+from a verified constant-free seed.
+
+There are even infinitely many strict-Q3 members of this
+one tower with **both** $p=1808803$ and 13 as witnesses.
+The 13-adic part only needs leading Band 2, since
+$m p^{2h}\equiv m\bmod12$, $13$ does not divide the degree,
+and the normalized formula
+$2^{1-N}(2^N+1)/3\bmod13$ depends only on $N\bmod12$ and
+equals 6. The seed $m$ lies in the interiors of both
+its dyadic Q3 interval and its base-13 Band 2 interval.
+Apply simultaneous recurrence to the two fractional
+coordinates of $2h\log_2 p$ and $2h\log_{13}p$;
+both can return arbitrarily close to integers
+infinitely often, with no log-independence assumption.
+For example $h=47$ is in strict-Q3 block 1973 and
+has base-13 height 533, both exact integer inequalities.
+
 ## Replay
 
     python3 Yamamura/Research/check_split_half_row_cayley.py

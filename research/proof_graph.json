@@ -8,6 +8,24 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "packet-rank-family-dual-input": {
+      "title": "packet rank family dual input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PacketRankFamilyDual",
+      "declaration": "Yamamura.PacketRankFamilyDual.high_nontrivial",
+      "depends_on": [],
+      "linked": []
+    },
+    "packet-rank-family-masks-input": {
+      "title": "packet rank family masks input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PacketRankFamilyMasks",
+      "declaration": "Yamamura.PacketRankFamilyDual.packet_masks_1693",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

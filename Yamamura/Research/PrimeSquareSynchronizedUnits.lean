@@ -1,12 +1,14 @@
 module
 
-import Mathlib.Algebra.Field.GeomSum
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.Field.GeomSum
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+
+public section
 
 namespace Yamamura.Research.PrimeSquareSynchronizedUnits
 

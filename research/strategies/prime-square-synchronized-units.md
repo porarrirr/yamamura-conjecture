@@ -167,3 +167,7 @@ prime root, which one imposed progression cannot do.
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PrimeSquareSynchronizedUnits` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,206 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.PrimeSquareSynchronizedUnits` compiles under Lean 4.36 and is kernel-checked: period transport, geometric negative/positive unit signs, square scaling, checked large primalities, and anchor arithmetic behind the synchronized prime-square moving panels. Registered as graph node `prime-square-synchronized-units-input`. The analytic prime distribution and discriminant linkage remain unformalized.

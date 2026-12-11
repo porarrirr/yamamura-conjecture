@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "all-gap-reciprocal-dynamics-input": {
+      "title": "all gap reciprocal dynamics input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ReciprocalDynamics",
+      "declaration": "Yamamura.Research.ReciprocalDynamics.repeated_powers_are_torsion",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

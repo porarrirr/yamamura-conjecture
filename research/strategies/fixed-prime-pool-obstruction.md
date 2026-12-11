@@ -136,3 +136,7 @@ explicit six-odd-prime example. The compact torus and
 p-adic assembly are proved above and are not linked Lean
 endpoints. A proof still needs a degree-adaptive method
 with an unbounded supply of primes, or a different route.
+
+## Lean verification status
+
+`Yamamura.Research.FixedPrimePoolObstruction` compiles under Lean 4.36 and is kernel-checked: the Band-1 monomial resultant over arbitrary commutative rings, the integer window implication, and exact exponent-window controls. Registered as graph node `fixed-prime-pool-obstruction-input`. Simultaneous recurrence of `log_p 2` and the p-adic discriminant-square conclusions remain unformalized.

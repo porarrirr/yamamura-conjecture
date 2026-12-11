@@ -102,3 +102,7 @@ assembly are separate verified calculations and a paper proof, not
 a Lean endpoint. The reason there are so few lower collisions here
 is special to these actual numbers; extending the cutoff to arbitrary
 degree is open.
+
+## Lean verification status
+
+`Yamamura.Research.AboveDegreePacketRank` compiles under Lean 4.36 and is kernel-checked: the cubic norm identity, correction-independent rank forcing three independent valuation rows, and anchor arithmetic. Registered as graph node `above-degree-packet-rank-input`. The exhaustive prime scans, Teichmüller enumeration, and general cancellation remain unformalized.

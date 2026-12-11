@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "above-degree-packet-rank-input": {
+      "title": "above degree packet rank input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AboveDegreePacketRank",
+      "declaration": "Yamamura.AboveDegreePacketRank.corrected_signatures_force_rank",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

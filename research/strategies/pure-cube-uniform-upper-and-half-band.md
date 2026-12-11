@@ -87,3 +87,6 @@ python3 scripts/verify.py
 
 The Lean file checks the Newton degree-set incompatibility, Cauchy and exponential integer budgets, small Bézout and nonsquare identities, and explicit roots/lift arithmetic; the Newton and Frobenius theorems, height bounds, and angular computations are prose and independent exact arithmetic, not a linked Lean endpoint. Remaining: force a different local witness at arbitrary prescribed degrees, rather than expecting the residual split prime to survive.
 
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PureCubeUniformUpper` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (5,908 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

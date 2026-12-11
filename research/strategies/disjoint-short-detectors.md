@@ -389,3 +389,7 @@ For the pointwise limit of this method see
 The next genuinely different obligation is to control a short
 incomplete product cycle or give a separate detector for its
 specific exceptional degree.
+
+## Lean verification status
+
+`Yamamura.Research.DisjointShortDetectors` compiles under Lean 4.36 and is kernel-checked: exact Euler/Selberg local identities, product counting, reciprocity for forbidden primes, parity-support escape, four-sign coverage, and rank-two extraction. Registered as graph node `disjoint-short-detectors-input`. The analytic sieve modification and full discriminant assembly remain unformalized.

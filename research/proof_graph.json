@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "disjoint-short-detectors-input": {
+      "title": "disjoint short detectors input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.DisjointShortDetectors",
+      "declaration": "Yamamura.Research.DisjointShortDetectors.finite_miss_product",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

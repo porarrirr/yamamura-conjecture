@@ -8,6 +8,24 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "hierarchical-large-support-input": {
+      "title": "hierarchical large support input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.HierarchicalLargeSupport",
+      "declaration": "Yamamura.Research.HierarchicalLargeSupport.geometric_budget",
+      "depends_on": [],
+      "linked": []
+    },
+    "hierarchical-large-support-anchor-input": {
+      "title": "hierarchical large support anchor input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.HierarchicalLargeSupportAnchor",
+      "declaration": "Yamamura.Research.HierarchicalLargeSupport.Anchor.primeRoot_prime",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

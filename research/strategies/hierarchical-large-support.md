@@ -310,3 +310,7 @@ prescribed odd-square degree, not a larger family of certificates.
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.HierarchicalLargeSupport`, `Yamamura.Research.HierarchicalLargeSupportAnchor` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,216 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.HierarchicalLargeSupport` and `.HierarchicalLargeSupportAnchor` compile under Lean 4.36 and are kernel-checked: the hierarchy geometric budget, signed exponent rows, abstract rank criterion, the kernel-verified Pocklington primalities of both probes and the 1,084-digit prime root, CRT/band/Euler arithmetic at the K=7200 anchor. Registered as graph nodes `hierarchical-large-support-input` and `hierarchical-large-support-anchor-input`. The analytic prime estimates and resultant link remain unformalized.

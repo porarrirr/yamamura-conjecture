@@ -54,3 +54,6 @@ python3 scripts/verify.py
 ```
 
 The first unresolved obligation remains a degree-adaptive choice of prime. For this route a concrete question is whether deeper tame centers can be replaced by a uniform, computable correction when $v_p(S_m(alpha))ge1$.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.ShallowRamificationInflation` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

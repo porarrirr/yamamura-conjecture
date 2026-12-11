@@ -283,3 +283,7 @@ are written proofs, not a Lean endpoint. Run
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.NearRootTorsionGap` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.NearRootTorsionGap` compiles under Lean 4.36 and is kernel-checked: residue-product packing, narrow-interval modular injectivity, the residue pair budget, conductor graph degree constraints, and folded lift arithmetic. Registered as graph node `near-root-torsion-gap-input`. Prime distribution, actual norm linkage, and the infinite-family construction remain unformalized.

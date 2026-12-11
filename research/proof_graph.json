@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "near-root-torsion-gap-input": {
+      "title": "near root torsion gap input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.NearRootTorsionGap",
+      "declaration": "Yamamura.Research.NearRootTorsionGap.residue_pair_budget",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

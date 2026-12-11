@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "moving-band-odd-sieve-input": {
+      "title": "moving band odd sieve input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.MovingBandOddSieve",
+      "declaration": "Yamamura.Research.MovingBandOddSieve.gap_roots_bound",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

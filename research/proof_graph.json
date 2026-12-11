@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "positive-upper-character-input": {
+      "title": "positive upper character input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PositiveUpperCharacter",
+      "declaration": "Yamamura.PositiveUpperCharacter.companion",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

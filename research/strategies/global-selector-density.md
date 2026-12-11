@@ -346,3 +346,7 @@ scaled gap 319043316682811 > 262142. The C++ eleven-band count
 was independently replayed from the pinned source. No natural
 density, effective cutoff in the dyadic index, or proof of
 the fixed theorem is claimed.
+
+## Lean verification status
+
+`Yamamura.Research.GlobalSelectorDensity` compiles under Lean 4.36 and is kernel-checked: the exact Band-2 residue class criterion modulo 23, the resonance enclosure implication, moment and inclusion-exclusion inequalities, and the rational density margins behind the global majority bounds. Registered as graph node `global-selector-density-input`. The norm lift, Fourier and analytic distribution arguments remain unformalized.

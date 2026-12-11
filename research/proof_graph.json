@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "global-selector-density-input": {
+      "title": "global selector density input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.GlobalSelectorDensity",
+      "declaration": "Yamamura.Research.GlobalSelectorDensity.band_two_sign23",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

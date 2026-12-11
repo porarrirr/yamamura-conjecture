@@ -38,3 +38,6 @@ Lean checks the odd endpoints, exclusion of the adjacent odd roots, total degree
     python3 scripts/verify.py
 
 First unresolved goal: an odd-valuation or nonsquare-unit witness at every prescribed strict-Q3 degree outside the finite range. An extension of the scan, by itself, cannot discharge that universal quantifier.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PackedQ3Deeper` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

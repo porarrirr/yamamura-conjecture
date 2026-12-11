@@ -59,3 +59,6 @@ Actual anchor: \(t=127,m=81,p=11177,b=10460\), with the strict-Q3 degree \(n=120
 Replay with \(\texttt{python3 Yamamura/Research/check_saturated_short_cut.py}\) (Python 3.12.16, SymPy 1.14.0, python-flint 0.9.0; 3.61 s, 90,068 KiB), \(\texttt{python3 -m unittest discover -s tests}\) and \(\texttt{python3 scripts/verify.py}\). Lean checks the field-identity implication, contradiction modulo \(p\), mixed digit inequality and numerical anchor. The integral certificate, small prime-support ledgers, harmonic base expansion, and transfer to a norm are replayable exact arithmetic and written arguments, not all Lean declarations.
 
 **First residual goal:** for one more unsaturated short row the numerator has one undetermined linear factor. Eliminate its coefficients jointly with \(y,\lambda\) without using rank alone. Fully split sectors, higher leading digits, and existence of a surviving nonsquare witness for each degree are unaffected by the present cut.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.SaturatedShortCauchyCut` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

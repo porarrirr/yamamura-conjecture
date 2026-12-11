@@ -118,3 +118,6 @@ not linked Lean endpoints.
 ## Lean verification status
 
 `Yamamura.Research.PolynomialValuationEscape` compiles under Lean 4.36 and is kernel-checked: the cyclotomic irreducible degree constraint `q^j ∣ p^d − 1` at a collision, zero-resultant extraction, and the finite support budget. Registered as graph node `polynomial-valuation-escape-input`. Discriminant assembly and the analytic counting argument remain unformalized.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PolynomialValuationEscape` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (5,716 build jobs; kernel replays of `Yamamura.Research.PolynomialValuationEscape` and `Yamamura.Target`; import/axiom audit clean).

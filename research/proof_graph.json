@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "polylog-root-windows-input": {
+      "title": "polylog root windows input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PolylogRootWindows",
+      "declaration": "Yamamura.Research.PolylogRootWindows.inversion_reverses_sign",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

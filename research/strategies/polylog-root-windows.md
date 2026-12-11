@@ -221,3 +221,7 @@ the map fixes only the zero class there. To amplify the
 polylogarithmic-window fraction, find multiple adaptive detectors
 with disjoint periods (or prove genuine conditional sign balance).
 No such selection or balance is assumed here.
+
+## Lean verification status
+
+`Yamamura.Research.PolylogRootWindows` compiles under Lean 4.36 and is kernel-checked: the Gaussian residue implication, prime-power lift identity, geometric sign inversion pairing including nonunit root classes, exact finite split, and the many-detector first-moment bound. Registered as graph node `polylog-root-windows-input`. The analytic assembly and pointwise selection remain unformalized.

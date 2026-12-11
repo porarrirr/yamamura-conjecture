@@ -126,3 +126,6 @@ tests, audit and 4 direct / 2,879 transitive research imports.
 Probe ordering is a certificate design choice: [an ascending
 probe control](../failures/ascending-packed-masks.md) left 36
 roots in the first block uncertified by its stored masks.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PackedQ3` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,200 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

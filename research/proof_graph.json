@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "inverse-order-atoms-input": {
+      "title": "inverse order atoms input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.InverseOrderAtoms",
+      "declaration": "Yamamura.Research.InverseOrderAtoms.atom_root_exact_order",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

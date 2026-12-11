@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "packed-q3-erasure-input": {
+      "title": "packed q3 erasure input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PackedQ3",
+      "declaration": "Yamamura.Research.PackedQ3.three_masks_force_independence",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

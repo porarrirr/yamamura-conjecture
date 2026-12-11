@@ -129,3 +129,7 @@ roots in the first block uncertified by its stored masks.
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PackedQ3` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,200 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.PackedQ3` compiles under Lean 4.36 and is kernel-checked: three-mask independence forcing rank two beyond the cutoff, erasure Boolean logic, and exact interval counts behind the sixteen-block certificate. Registered as graph node `packed-q3-erasure-input`. The exhaustive bit-packed sweep itself is external exact computation and remains unformalized.

@@ -77,3 +77,6 @@ python3 scripts/verify.py
 Lean 4.36.0/Mathlib 4.36.0: verifier build of 5,908 jobs, both replays, eight unit tests; seven direct and 4,664 transitive imports. Python 3.12.16: 180 atom residues, 3,414 offset-class signs, 100 aggregate signs, eight actual resultant replays, the five inverse misses and the aggregate size obstruction.
 
 No universal inverse-order selection is possible. For the degrees ruled out in the companion failure note, an adaptive selector must allow exponents other than \(-1\), or use another leading band and a new pointwise argument.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.InverseOrderAtoms` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (5,908 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "higher-band-frobenius-input": {
+      "title": "higher band frobenius input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.HigherBandFrobenius",
+      "declaration": "Yamamura.Research.HigherBandFrobenius.periodic_vanishing_sup",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

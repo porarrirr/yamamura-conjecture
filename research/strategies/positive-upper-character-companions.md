@@ -89,3 +89,7 @@ python3 scripts/verify.py
 Lean verifies the parity ledger, disjoint companion extraction, and the Eisenstein coordinate arithmetic. The number-field linkage, root calculations, and full integer sieve are separate proof and exact external certificates. The first remaining obligation for a pointwise approach is to force a seed odd row or a negative sign *uniformly*, including fully split upper sectors, or to find an independent global noncancellation argument. A joint positive sign is now an exact counterexample to a negative-sign-only selector, not a counterexample to Yamamura.
 
 Recorded runs: Python 3.12.16 / python-flint 0.9.0, 40.68 seconds including startup and the billion cutoff, 36,492 KiB peak RSS; the p=883 full-resultant control was also replayed separately. Lean/Mathlib 4.36.0: targeted cache, 8 tests, 4,198 build jobs, both kernel replays and the verifier audit passed. The research module has 5 direct and 2,837 transitive imports. The fixed target was not changed and remains open.
+
+## Lean verification status
+
+`Yamamura.Research.PositiveUpperCharacter` compiles under Lean 4.36 and is kernel-checked: the character ledger, companion count forcing a second surviving odd prime in a positive sector, disjoint-sector separation, and the ramification-coordinate calculation. Registered as graph node `positive-upper-character-input`. The cyclotomic assembly and the large numeric scans remain unformalized.

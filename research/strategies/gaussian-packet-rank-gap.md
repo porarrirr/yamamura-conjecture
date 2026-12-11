@@ -41,3 +41,7 @@ Next obligation: turn these simultaneous nearby-root conclusions into a certific
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.GaussianPacketRankGap` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.GaussianPacketRankGap` compiles under Lean 4.36 and is kernel-checked: witness row independence, distinct-support extraction, and moving-anchor arithmetic behind the shorter rank-two root windows. Registered as graph node `gaussian-packet-rank-gap-input`. The lattice, sieve, and discriminant linkage remain unformalized.

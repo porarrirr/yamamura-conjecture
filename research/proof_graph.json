@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "upper-tame-odd-part-input": {
+      "title": "upper tame odd part input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.UpperTameOddPart",
+      "declaration": "Yamamura.UpperTameOddPart.cubic_shortlist_at_most_one",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

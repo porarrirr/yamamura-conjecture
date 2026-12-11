@@ -91,3 +91,7 @@ jobs, kernel replay and axiom/import audit); eight Python harness
 tests passed. Native checks and the resource observations are
 not kernel inputs. The remaining substantive numeric question is
 whether the two complete conductor-243 branch gcds are units.
+
+## Lean verification status
+
+`Yamamura.Research.FoldedBezoutCertificate` compiles under Lean 4.36 and is kernel-checked: a checked inverse of the folded polynomial modulo `X^162+X^81+1` transports through the 243-fold to a Bézout identity, and monic base change gives the integral resultant coprimality. Registered as graph node `folded-bezout-certificate-input`. The full pinned inverse and the giant gcd evaluations remain unformalized.

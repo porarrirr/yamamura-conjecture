@@ -86,3 +86,7 @@ python3 scripts/verify.py
 ```
 
 Lean 4.36.0 ordinary project verifier PASS (4,196 jobs, both kernel replays, eight tests; eight direct and 3,394 transitive imports for the new module). Lean verifies the modular reciprocal periodicity and factorization in \(\mathbb Z/p^L\), common mixed annihilator, inverse block correction, weighted geometric factor, exponent precision bound, exact remainder in each expanded exponent class, and determinant identity-perturbation unit transfer. The assembly with actual rational harmonic coefficients, Smith modules and pure norm comparison is the paper proof and exact Python/FLINT checks. Python 3.12.16 / python-flint 0.9.0: the full extended exact replay took 10.25 s and 30,556 KiB peak RSS. The remaining essential gap is to choose a ramified or unramified prime whose retained tame/pure squareclass is nonsquare at *each* prescribed remaining Q3 square; finite prefix repetition is not a witness selector.
+
+## Lean verification status
+
+`Yamamura.Research.MixedRamifiedDescent` compiles under Lean 4.36 and is kernel-checked: periodic reciprocal blocks, the common mixed geometric annihilator of all discarded denominator layers, reciprocal correction, the weighted geometric factor, exact expanded monic remainders, and determinant unit transfer. Registered as graph node `mixed-ramified-descent-input`. The local-field precision assembly and the exact numerical towers remain unformalized.

@@ -57,3 +57,6 @@ The exact Python checker enumerates 4,434 collisions in 816 individual or paired
     python3 scripts/verify.py
 
 Next: turn the orbit resolution data into a sign surviving all factors, or select a regular witness at every prescribed prime-square degree. These results alone do neither.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.JointHarmonicPrefix` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

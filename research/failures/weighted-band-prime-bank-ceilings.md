@@ -93,3 +93,7 @@ Lean checks the geometric-period identity and its resultant consequence (includi
 The first remaining obligation is constructive in the opposite direction: prove a degree-uniform way to find a surviving larger prime, or a genuinely global obstruction to squareness. Item 2 is not a lower bound on the least *local* witness; item 1 is not a lower bound valid at every degree. Neither result estimates how often the full discriminant is rationally square, or implies that a prime with odd valuation exists at every constructed degree.
 
 Recorded replay: Python 3.12.16 / SymPy 1.14.0, 1.10 s elapsed including startup, 45,444 KiB peak RSS. Lean and Mathlib 4.36.0: 8 tests, 5,690 build jobs, both kernel replays and the verifier audit passed. The module has 7 direct and 4,555 transitive imports; the fixed target remains unchanged and open.
+
+## Lean verification status
+
+`Yamamura.Research.WeightedBandPrimeBank` compiles under Lean 4.36 and is kernel-checked: geometric evaluation and exact prime-power resultant units in the base field, period-product bounds, degree exclusion, and the full 2-part order argument. Registered as graph node `weighted-band-prime-bank-input`. The measure argument, the cyclotomic setup, and the Thorner–Zaman application remain unformalized.

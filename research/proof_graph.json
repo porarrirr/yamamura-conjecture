@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "fractional-band-projection-input": {
+      "title": "fractional band projection input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FractionalBandProjection",
+      "declaration": "Yamamura.Research.FractionalBandProjection.projection_window",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

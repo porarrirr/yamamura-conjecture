@@ -5,6 +5,8 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Data.ZMod.Basic
 
+public section
+
 namespace Yamamura.Research.SaturatedShortCauchyCut
 
 /-- The two localized minors force the very small linear obstruction. -/

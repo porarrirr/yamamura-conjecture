@@ -62,3 +62,7 @@ Replay with \(\texttt{python3 Yamamura/Research/check_saturated_short_cut.py}\) 
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.SaturatedShortCauchyCut` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.SaturatedShortCauchyCut` compiles under Lean 4.36 and is kernel-checked: the arithmetic cut, short boundary nonvanishing `0<3m−1<p`, the stronger mixed bound `2b≥t²+4t+1`, and the strict-Q3 anchor behind the complementary saturated band exclusion. Registered as graph node `saturated-short-cauchy-cut-input`. The numerator argument, moment-ideal equalities, and norm transfer remain unformalized.

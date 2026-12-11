@@ -88,3 +88,7 @@ Run \(\texttt{python3 Yamamura/Research/check_overlap_harmonic_lanes.py}\) with 
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.HarmonicNumeratorOverlap` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of `Yamamura.Research.HarmonicNumeratorOverlap` and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.HarmonicNumeratorOverlap` compiles under Lean 4.36 and is kernel-checked: the kernel-to-minor overlap implication, common-root preservation, prime support splitting, interpolation incompatibility, and the digit bound `2b≥t²+24t−19` arithmetic behind the 96 interior band exclusions. Registered as graph node `harmonic-numerator-overlap-input`. The numerator derivation, resultant certificates, and rank ledgers remain unformalized.

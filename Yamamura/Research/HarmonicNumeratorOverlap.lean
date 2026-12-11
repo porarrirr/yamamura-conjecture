@@ -6,6 +6,8 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 
+public section
+
 namespace Yamamura.Research.HarmonicNumeratorOverlap
 
 /-- Coefficient extraction from the numerator overlap yields a kernel;

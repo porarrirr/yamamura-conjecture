@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "harmonic-numerator-overlap-input": {
+      "title": "harmonic numerator overlap input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.HarmonicNumeratorOverlap",
+      "declaration": "Yamamura.Research.HarmonicNumeratorOverlap.incompatible_overlap",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

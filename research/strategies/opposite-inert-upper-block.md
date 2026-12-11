@@ -88,3 +88,7 @@ python3 scripts/verify.py
 The controls at \(21^2,1323^2,7203^2\) have positive upper 3-symbol; \(21^2\) also gives a negative upper 7-symbol. The complementary positive-axis controls show that the extraction is not automatically negative. Lean checks the opposite-residue prime extraction, parity elimination of all complementary orders, the complete-block-and-tail summation identity, and the anchor integer residues. The actual finite scan and lift, the cyclotomic norm/valuation linkage and the torus recurrence are exact external arithmetic and written mathematics, not a linked target proof. The remaining task is to force a useful upper-axis sign or some other noncancelling witness uniformly at every unresolved Q3 degree.
 
 Recorded full exact replay (`--controls --7203`): Python 3.12.16, python-flint 0.9.0, 144.3 s wall time, 75,164 KiB peak RSS. Lean and Mathlib 4.36.0: 8 unit tests passed, 4,196 build jobs passed, both the research module and fixed target passed kernel replay. The verifier reports 6 direct and 2,901 transitive imports for the research module; the fixed target is unchanged and stays open.
+
+## Lean verification status
+
+`Yamamura.Research.OppositeInertUpperBlock` compiles under Lean 4.36 and is kernel-checked: the abstract signed extraction/parity and block-fold identities, even-degree forcing on the three/seven axes, and odd-prime survival under opposite upper residues. Registered as graph node `opposite-inert-upper-block-input`. The full cyclotomic argument, residue-gcd scans, and uniform witness selection remain unformalized.

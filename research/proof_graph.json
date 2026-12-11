@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "prime-square-synchronized-units-input": {
+      "title": "prime square synchronized units input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimeSquareSynchronizedUnits",
+      "declaration": "Yamamura.Research.PrimeSquareSynchronizedUnits.geometric_negative_unit",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

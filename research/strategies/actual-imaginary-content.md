@@ -78,6 +78,21 @@ needs their large integer coefficients. The reciprocal
 norm and power-basis identities above are established
 without change to the actual polynomial or conductor.
 
+A coefficient-height accounting explains the gain independently
+of the benchmark. For H-bit input coefficients, after m
+conjugates the reduced coefficients have O(m(H+log q)) bits:
+one convolution and the cyclotomic fold cost only an O(log q)
+height increment per factor, and automorphisms are permutations
+followed by a fold. The direct q²-field product can hold
+O(q²) coefficients after O(q²) conjugates. Staging holds
+O(q²) coefficients after at most q conjugates, then O(q)
+coefficients after O(q²) conjugates. Thus the coefficient
+payload bound falls from O(q⁴(H+log q)) to O(q³(H+log q)).
+This is not a bound on the peak allocation of a particular
+multiplication routine. Even the elementary bound L_n≤n!
+gives H=O(q² log q) for the actual inputs.
+
+
 The replay constructs both actual quadratic pairs via this
 tower calculation, checks the final coefficient pattern against
 the Gaussian period, and independently redoes orbit products
@@ -87,10 +102,11 @@ norm equals the staged result as well. A baseline without
 the final invariant-coordinate optimization was killed with
 exit 137 for q=79 in the available ~10 GiB environment;
 the projected convolution reduces this peak without changing
-the result. The integer multiplication itself can also use
-contiguous coefficient blocks, accumulating the products with
-X^d=1 before the cyclotomic fold. This bounds large packing
-workspaces. There is no claim that this alone scales to q=167.
+the result. The successful q=79 run measured 7,930,912 KiB RSS
+and should be replayed alone on a machine with adequate headroom.
+Repeating concurrently with other work, even with experimental
+coefficient tiling, also hit exit 137 in this environment. There
+is no claim that this alone scales to q=167.
 
 ## Exact localized success, not a finite-degree extension
 

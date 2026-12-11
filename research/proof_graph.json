@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "relative-torsion-norm-cut-input": {
+      "title": "relative torsion norm cut input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RelativeTorsionNormCut",
+      "declaration": "Yamamura.Research.RelativeTorsionNormCut.relativeNormOne",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -38,3 +38,7 @@ Next unresolved goal: force a negative unit at some degree-adapted prime in a ce
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.RelativeTorsionNormCut` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.RelativeTorsionNormCut` compiles under Lean 4.36 and is kernel-checked: coprime-order relative norm-one cancellation, reciprocal pairing, and surviving exponent arithmetic behind the composite-Frobenius exclusion extending Bands 1–9 below the root. Registered as graph node `relative-torsion-norm-cut-input`. The analytic and resultant linkage remain unformalized.

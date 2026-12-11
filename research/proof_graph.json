@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "above-degree-relative-input": {
+      "title": "above degree relative input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AboveDegreeRelative",
+      "declaration": "Yamamura.Research.AboveDegreeRelative.numerator_nonzero",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

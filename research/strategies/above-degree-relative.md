@@ -148,3 +148,7 @@ The outstanding obligation is **existence** of a suitable odd full
 valuation or nonsquare unit for each strict-Q3 odd square. This removes
 a block from some cancellation equations but does not assert that a
 prime with a surviving lower-conductor witness exists at every degree.
+
+## Lean verification status
+
+`Yamamura.Research.AboveDegreeRelative` compiles under Lean 4.36 and is kernel-checked: the row numerator degree drop, clearing, nonzero and root-count argument, geometric zero, and exact modular data behind the joint residue-degree support criterion `t²+[Fp(x):Fp]≤n`. Registered as graph node `above-degree-relative-input`. The basis derivation, order lifting, and full conductor linkage remain unformalized.

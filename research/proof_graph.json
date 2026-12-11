@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "third-band-inverse-trace-input": {
+      "title": "third band inverse trace input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ThirdBandInverseTrace",
+      "declaration": "Yamamura.Research.ThirdBandInverseTrace.double_period_iff_trace",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

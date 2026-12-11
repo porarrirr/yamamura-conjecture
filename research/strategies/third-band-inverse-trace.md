@@ -71,3 +71,7 @@ Run `python3 Yamamura/Research/check_third_band_inverse_trace.py`, `lake env lea
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.ThirdBandInverseTrace` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.ThirdBandInverseTrace` compiles under Lean 4.36 and is kernel-checked: the integral trace pair recurrence, double-period/trace equivalence reducing inverse probes to the gcd `G_M = gcd(3^M+1, T_M)`, no-interchange of opposite powers, and simultaneous-period gcd arithmetic. Registered as graph node `third-band-inverse-trace-input`. The S-unit application, local-to-global assembly, and degree-adaptive selection remain unformalized.

@@ -307,3 +307,6 @@ The --generate option regenerates the finite anchor, not the
 asymptotic theorem, and does not use probable primality as proof.
 The fundamental remaining obligation is a witness at every
 prescribed odd-square degree, not a larger family of certificates.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.HierarchicalLargeSupport`, `Yamamura.Research.HierarchicalLargeSupportAnchor` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,216 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

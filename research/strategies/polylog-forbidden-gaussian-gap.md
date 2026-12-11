@@ -59,3 +59,6 @@ The remaining pointwise gap is a witness at the prescribed degree. The cutoff al
 ## Lean verification status
 
 `Yamamura.Research.PolylogForbiddenGaussianGap` compiles under Lean 4.36 and is kernel-checked: omitted-class Euler factor algebra, deleted Euler factor identities, weight-at-one corrections, and exact anchor bands/congruences behind the growing forbidden-cutoff Gaussian sieve. Registered as graph node `polylog-forbidden-gaussian-gap-input`. The sieve uniformity and discriminant bridge remain unformalized.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PolylogForbiddenGaussianGap` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

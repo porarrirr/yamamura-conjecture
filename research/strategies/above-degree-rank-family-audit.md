@@ -143,3 +143,7 @@ asymptotic or final conjecture claim follows from the finite audit.
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PacketRankFamilyDual`, `Yamamura.Research.PacketRankFamilyMasks` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,198 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.PacketRankFamilyDual` and `Yamamura.Research.PacketRankFamilyMasks` compile under Lean 4.36 and are kernel-checked: the abstract high/low annihilation lemma and all 112 packed dual character tests excluding every nonzero packet mask. Registered as graph nodes `packet-rank-family-dual-input` and `packet-rank-family-masks-input`. The valuation-transfer and exhaustive support search remain unformalized.

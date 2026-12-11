@@ -89,3 +89,7 @@ Lean checks the private square reflection, nonzero mixed sign transfer, finite p
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PrivateOrderLogCut`, `Yamamura.Research.PrivateOrderLogCutAnchor` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,206 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.PrivateOrderLogCut` and `.PrivateOrderLogCutAnchor` compile under Lean 4.36 and are kernel-checked: erasure counting and the pattern union bound forcing large odd support, reflection lemmas, analytic budgets, exact dual masks with all probe primalities at the singular K=34 anchor. Registered as graph nodes `private-order-log-cut-input` and `private-order-log-cut-anchor-input`. The analytic proof and discriminant connection remain unformalized.

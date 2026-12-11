@@ -100,3 +100,7 @@ An unrestricted kernel at \(c=2g-2\) would not yet contradict the sample count: 
 Replay \(\texttt{python3 Yamamura/Research/check_reflected_harmonic_prefix.py}\), \(\texttt{lake exe cache get}\), \(\texttt{python3 -m unittest discover -s tests}\), and \(\texttt{python3 scripts/verify.py}\). Lean checks the small-degree periodic rational obstruction, numerator divisibility/degree comparison, paired-factor algebra, sample inequality, and two exact strict-Q3 controls. The full harmonic interpolation/reflection and cyclotomic transfer remain written mathematics with exact executable control calculations. Exact Python 3.12.16/python-flint 0.9.0 replay: 42.60 s, 30,608 KiB; Lean/Mathlib 4.36 ordinary verifier: 4,196 jobs, both kernel replays and eight unit tests.
 
 **First residual goal:** force the degree drop in actual remaining probes, or handle the saturated case at \(c=2(t-q)-2\) directly. A useful global advance would be a prime choice delivering a surviving nonsquare witness rather than only removing a possible cancellation source. Fully split and general far-prime sectors remain open.
+
+## Lean verification status
+
+`Yamamura.Research.ReflectedHarmonicPrefix` compiles under Lean 4.36 and is kernel-checked: the low-degree rational periodicity obstruction, reduced numerator degree implication, reflection pair algebra, extra-layer arithmetic, and control data behind the moving-window leading-band full-rank exclusion. Registered as graph node `reflected-harmonic-prefix-input`. The full interpolation and cyclotomic transfer remain unformalized.

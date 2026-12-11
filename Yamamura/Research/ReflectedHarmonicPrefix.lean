@@ -6,6 +6,8 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
 
+public section
+
 namespace Yamamura.Research.ReflectedHarmonicPrefix
 
 open Polynomial

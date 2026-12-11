@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "reflected-harmonic-prefix-input": {
+      "title": "reflected harmonic prefix input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ReflectedHarmonicPrefix",
+      "declaration": "Yamamura.Research.ReflectedHarmonicPrefix.small_shift_periodic_constant",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

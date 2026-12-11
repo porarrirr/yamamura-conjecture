@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "packed-q3-next-input": {
+      "title": "packed q3 next input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PackedQ3Next",
+      "declaration": "Yamamura.Research.PackedQ3Next.endpointArithmetic",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

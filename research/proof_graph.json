@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "growing-subroot-bands-input": {
+      "title": "growing subroot bands input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.GrowingSubrootBands",
+      "declaration": "Yamamura.Research.GrowingSubrootBands.product_residue_packing",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -72,3 +72,6 @@ python3 scripts/verify.py
 
 The Lean module verifies the integer Cauchy-budget implications, proper-divisor transfer, compact finite-subcover step, power arithmetic, the explicit candidate list and all period and sign rows. The Cauchy/Frobenius bridge, fixed-progression prime distribution, phase verification and norm linkage are ordinary mathematical proof and exact executable arithmetic. The full all-degree target and cancellation of the remaining pure/mixed packets are open.
 
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.TowerRankStrictlyAbove` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,258 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

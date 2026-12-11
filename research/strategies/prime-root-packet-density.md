@@ -341,3 +341,6 @@ five distinct finite Q3 panels and the concrete pointwise miss.
 
     python3 Yamamura/Research/check_prime_root_packet_density.py
     python3 scripts/verify.py
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PrimeRootPacketDensity` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,202 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

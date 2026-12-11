@@ -303,3 +303,6 @@ Truncated Logarithmic Polynomials*](https://math.colgate.edu/~integers/z39/z39.p
 
 The prime-distribution step uses the classical [Chebotarev density
 theorem](https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf).
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.HigherBandFrobenius` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,198 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

@@ -41,15 +41,35 @@ def sigma(A, u, d, q, Ctor=fmpz_poly):
     return fold(Ctor(c),d,q,Ctor)
 
 
+def mul_fold(A, B, d, q, Ctor):
+    """Bound the FLINT packing workspace without changing the arithmetic."""
+    if Ctor is not fmpz_poly or d < 3000:
+        return fold(A*B,d,q,Ctor)
+    av,bv = A.coeffs(),B.coeffs()
+    bits = max(c.bit_length() for c in av) + max(c.bit_length() for c in bv) + 32
+    chunk = max(256,1_000_000_000//bits)
+    if max(len(av),len(bv)) <= chunk:
+        return fold(A*B,d,q,Ctor)
+    aa = [Ctor(av[j:j+chunk]) for j in range(0,len(av),chunk)]
+    bb = [Ctor(bv[j:j+chunk]) for j in range(0,len(bv),chunk)]
+    del av,bv
+    out = [0]*d
+    for i,a in enumerate(aa):
+        for j,b in enumerate(bb):
+            lo = (i+j)*chunk
+            for k,c in enumerate((a*b).coeffs()):
+                out[(lo+k)%d] += c
+    return fold(Ctor(out),d,q,Ctor)
+
 def orbit_norm(A, gen, order, d, q, Ctor=fmpz_poly):
     """Successive doubling of a consecutive orbit product."""
     if order == 1:
         return A
     k = order//2
     B = orbit_norm(A,gen,k,d,q,Ctor)
-    C = fold(B*sigma(B,pow(gen,k,d),d,q,Ctor),d,q,Ctor)
+    C = mul_fold(B,sigma(B,pow(gen,k,d),d,q,Ctor),d,q,Ctor)
     if order % 2:
-        C = fold(C*sigma(A,pow(gen,2*k,d),d,q,Ctor),d,q,Ctor)
+        C = mul_fold(C,sigma(A,pow(gen,2*k,d),d,q,Ctor),d,q,Ctor)
     return C
 
 
@@ -59,7 +79,7 @@ def kernel_descent(A, q, Ctor=fmpz_poly):
     gen = 1+q
     k = (q-1)//2
     B = orbit_norm(A,gen,k,d,q,Ctor)
-    C = fold(B*sigma(A,pow(gen,k,d),d,q,Ctor),d,q,Ctor)
+    C = mul_fold(B,sigma(A,pow(gen,k,d),d,q,Ctor),d,q,Ctor)
     C = sigma(C,pow(gen,k,d),d,q,Ctor)
     bv,cv = B.coeffs(),C.coeffs()
     small = Ctor([])
@@ -235,12 +255,43 @@ def fully_split_private_lifts():
         print("upper private lift",q,p,x,w,digit,flush=True)
 
 
+def shifted_opposite_control():
+    # This is a different polynomial, explicitly not the Yamamura input.
+    q,p,t = 79,37447,568057
+    n,m = q*q,p*p
+    assert q3(n) and isprime(p) and p == 6*n+1 and t % 24 == 1
+    assert pow(q,(p-1)//2,p) == p-1
+    z = nmod_poly([0,1],p)
+    S = (z**n-1)//(z-1)
+    H = nmod_poly([t%p]+[pow(j,-1,p) for j in range(1,n+1)],p)
+    assert S.gcd(H-(t%p-1)) == 1
+    D = S.gcd(H)
+    xs = (27003,9496)
+    assert D == (z-xs[0])*(z-xs[1])
+    G = 729
+    assert pow(G,n,p) == 1 and pow(G,q,p) != 1
+    digits = []
+    for j,x in zip((25,453),xs):
+        assert pow(G,j,p) == x and j % q != 0
+        assert pow(j%q,(q-1)//2,q) == (1 if j == 25 else q-1)
+        w = pow(x,p,m)
+        assert pow(w,n,m) == 1 and pow(w,q,m) != 1
+        v = (t+sum(pow(w,i,m)*pow(i,-1,m) for i in range(1,n+1))) % m
+        assert v % p == 0 and v != 0
+        digits.append(v//p)
+    regular = int((S//D).resultant(H))
+    assert digits == [21462,14890] and regular == 28664
+    assert pow(regular*digits[0]*digits[1] % p,(p-1)//2,p) == 1
+    print("shifted opposite control",p,t,xs,digits,regular,flush=True)
+
+
 if __name__ == "__main__":
     p = ArgumentParser()
     p.add_argument("q", nargs="*", type=int, default=[7,11,23])
     p.add_argument("--no-modular", action="store_true")
     args = p.parse_args()
     fully_split_private_lifts()
+    shifted_opposite_control()
     for q in args.q:
         run(q,verify=not args.no_modular)
         if q == 79:

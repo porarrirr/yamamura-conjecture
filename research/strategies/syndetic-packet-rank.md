@@ -78,3 +78,7 @@ python3 scripts/verify.py
 Python 3.12.16/SymPy 1.14.0 exact replay passed in 3.52 s, including 494 affine exceptional-sign checks. Lean/Mathlib 4.36 verifies the inverse and telescoping formulae, augmented rank, the exceptional affine-kernel argument, the compact finite-subcover gap step, and the ten anchor masks and phase arithmetic. Ordinary verifier passed 4,258 jobs, both kernel replays, the import/axiom audit, and eight unit tests (8 direct, 2,991 transitive imports for the new module). The analytic prime distribution, choices of anchors, orbit closure, and connection to the full discriminant are mathematical proofs in this note, not a Lean endpoint.
 
 This proves growing rank on a single constructed strict-Q3 tower and a pointwise estimate for partial packet rank; it does not tell which probe works on a prescribed arbitrary degree, or separate primes above a moving cutoff. The next pointwise obligation is to replace the free-CRT anchor/recurrence stage by an actual detector or independent noncancellation argument at the given degree.
+
+## Lean verification status
+
+`Yamamura.Research.SyndeticPacketRank` compiles under Lean 4.36 and is kernel-checked: geometric inversions and telescoping, rank augmentation over `ZMod 2`, the affine-kernel and compact finite-subcover arguments, anchor row masks, and phase arithmetic. Registered as graph node `syndetic-packet-rank-input`. The prime distribution input, orbit construction, and full discriminant linkage remain unformalized.

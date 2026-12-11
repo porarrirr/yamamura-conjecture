@@ -37,3 +37,7 @@ python3 scripts/verify.py
 ```
 
 The first open obligation is to choose an actual degree-adaptive prime and combine conductor exclusions with a surviving odd valuation or nonsquare unit for the **full** discriminant. A possible next step for small residue degree is to constrain the common gcd of the independent jets rather than treating their capacities separately.
+
+## Lean verification status
+
+`Yamamura.Research.ClippedHarmonicFibre` compiles under Lean 4.36 and is kernel-checked: polynomial capacity, diagonal Euler-test algebra, and the two-block arithmetic behind the below-degree fibre bound `(t−r)f≤q−1` and `rf≤q`. Registered as graph node `clipped-harmonic-fibre-input`. General Euler interpolation and band transfer remain unformalized.

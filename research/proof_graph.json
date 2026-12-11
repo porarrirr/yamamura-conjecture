@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "clipped-harmonic-fibre-input": {
+      "title": "clipped harmonic fibre input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ClippedHarmonicFibre",
+      "declaration": "Yamamura.Research.ClippedHarmonicFibre.degree_capacity",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

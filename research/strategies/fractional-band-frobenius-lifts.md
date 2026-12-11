@@ -176,3 +176,6 @@ prime where an actual full valuation is odd or an angular unit is not
 square. Rational edges enlarge the feasible set of exact singular
 tests, but primality and negative signs at an admissible edge are
 still unproved for arbitrary input.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.FractionalBandProjection` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,198 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

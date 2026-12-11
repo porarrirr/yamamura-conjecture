@@ -59,3 +59,7 @@ The first remaining obligation is to make this finite certification pointwise ov
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.StratifiedRamifiedSquareclass` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.StratifiedRamifiedSquareclass` compiles under Lean 4.36 and is kernel-checked: the monic Hensel product correction step, mixed-depth index arithmetic, odd-sector partition, and normalization parity behind the whole ramified discriminant class solver. Registered as graph node `stratified-ramified-squareclass-input`. The local-field descent and stationary-height theorem remain unformalized.

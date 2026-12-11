@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "stratified-ramified-squareclass-input": {
+      "title": "stratified ramified squareclass input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.StratifiedRamifiedSquareclass",
+      "declaration": "Yamamura.Research.StratifiedRamifiedSquareclass.hensel_product_step",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -60,3 +60,7 @@ Next: turn the orbit resolution data into a sign surviving all factors, or selec
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.JointHarmonicPrefix` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.JointHarmonicPrefix` compiles under Lean 4.36 and is kernel-checked: the divisibility degree obstruction `gapTooShort`, penultimate ratio injectivity, the packed-fibre saving bound (at most one consecutive gap can save diameter) and anchor signs at 47/83. Registered as graph node `joint-harmonic-prefix-input`. The joint harmonic prefix bound in full generality remains unformalized.

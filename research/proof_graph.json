@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "first-interior-band-cut-input": {
+      "title": "first interior band cut input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FirstInteriorBandCut",
+      "declaration": "Yamamura.Research.FirstInteriorBandCut.necessary_digit",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

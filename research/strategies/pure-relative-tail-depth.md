@@ -65,3 +65,7 @@ The FLINT replay computes \(U\) from the original coefficients, the relative pro
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PureRelativeTailDepth` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.PureRelativeTailDepth` compiles under Lean 4.36 and is kernel-checked: the reciprocal pair identity, the distinct-weight non-cancellation theorem across uniformizer indices, cubic-term depth inequalities, ordinary controls and the exceptional 37 anchor. Registered as graph node `pure-relative-tail-depth-input`. The full pure relative tail depth bound remains unformalized.

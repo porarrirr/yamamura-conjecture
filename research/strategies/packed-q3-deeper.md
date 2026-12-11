@@ -40,4 +40,7 @@ Lean checks the odd endpoints, exclusion of the adjacent odd roots, total degree
 First unresolved goal: an odd-valuation or nonsquare-unit witness at every prescribed strict-Q3 degree outside the finite range. An extension of the scan, by itself, cannot discharge that universal quantifier.
 
 
-Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PackedQ3Deeper` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.PackedQ3Deeper` compiles under Lean 4.36 and is kernel-checked: odd endpoints, adjacent-root exclusion windows, exact per-block odd-square counts totalling 13,402,272,837, and the three-functional binary-line obstruction. Registered as graph node `packed-q3-deeper-input`. The external scan rows and resultant identities remain unformalized.

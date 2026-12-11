@@ -57,3 +57,6 @@ python3 scripts/verify.py
 
 The group-theoretic endpoint, prime-adic norm reduction and actual low-support enumeration are not formalized by these mask checks. The pointwise remaining obligation is to guarantee the two measured signs (or a single negative full row) after quotienting low support for any specified degree, not merely after a finite block search.
 
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PrimeSquareBlockDual` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

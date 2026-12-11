@@ -42,3 +42,7 @@ python3 scripts/verify.py
 ```
 
 Lean 4.36.0 ordinary project verifier PASS (4,216 jobs, kernel replays of the new module and fixed Target, and audit); eight repository tests passed. The combined exact run used Python 3.12.16, python-flint 0.9.0 and SymPy 1.14.0 and took 41.94 s (95,176 KiB peak RSS). The finite arithmetic is exact Python/FLINT, separate from Lean. No modifications to the target, result, proof graph, workflow or verifier. First unresolved obligation for the general route: prove that every still-unresolved degree has a negative block character or an actual local witness; the positive upper chars at 2629² are a concrete reason not to assert a universal negative-sign rule.
+
+## Lean verification status
+
+`Yamamura.Research.UpperBlockOddWitness` compiles under Lean 4.36 and is kernel-checked: negative-character prime extraction and its survival under even complementary valuations. Registered as graph node `upper-block-odd-witness-input`. The uniform multiplier family construction and the actual witness applications remain unformalized.

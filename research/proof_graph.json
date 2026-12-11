@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "upper-block-odd-witness-input": {
+      "title": "upper block odd witness input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.UpperBlockOddWitness",
+      "declaration": "Yamamura.Research.UpperBlockOddWitness.odd_prime_survives_complement",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -35,3 +35,6 @@ Lean checks the coprime order cancellation, reciprocal specialization, and the t
     python3 scripts/verify.py
 
 Next unresolved goal: force a negative unit at some degree-adapted prime in a certified nonvanishing region, or control the remaining prime-degree orbit contributions above it.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.RelativeTorsionNormCut` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

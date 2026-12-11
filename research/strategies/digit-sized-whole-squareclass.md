@@ -37,3 +37,7 @@ First unresolved: use the now degree-independent test to force a useful *moving*
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.DigitSizedWholeSquareclass` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.DigitSizedWholeSquareclass` compiles under Lean 4.36 and is kernel-checked: the cyclic quotient derivative identity, cyclic exponent reduction, and digit-sized modulus bound `b+z+1≤2b` behind whole ramified squareclass computation in small quotients. Registered as graph node `digit-sized-whole-squareclass-input`. The local-field linkage remains unformalized.

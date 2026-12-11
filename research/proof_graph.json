@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "digit-sized-whole-squareclass-input": {
+      "title": "digit sized whole squareclass input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.DigitSizedWholeSquareclass",
+      "declaration": "Yamamura.Research.DigitSizedWholeSquareclass.cyclic_quotient_derivative",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

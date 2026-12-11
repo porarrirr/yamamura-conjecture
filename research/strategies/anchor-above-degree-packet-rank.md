@@ -106,3 +106,6 @@ degree is open.
 ## Lean verification status
 
 `Yamamura.Research.AboveDegreePacketRank` compiles under Lean 4.36 and is kernel-checked: the cubic norm identity, correction-independent rank forcing three independent valuation rows, and anchor arithmetic. Registered as graph node `above-degree-packet-rank-input`. The exhaustive prime scans, Teichmüller enumeration, and general cancellation remain unformalized.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.AboveDegreePacketRank` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

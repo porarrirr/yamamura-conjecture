@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "folded-bezout-certificate-input": {
+      "title": "folded bezout certificate input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FoldedBezoutCertificate",
+      "declaration": "Yamamura.Research.FoldedBezoutCertificate.coprime_resultant_of_folded_inverse",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

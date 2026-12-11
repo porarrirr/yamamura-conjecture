@@ -227,6 +227,10 @@ def small_screen(s):
         b=n
         while b>=p:b//=p
         if b==1:continue
+        if b==2 and p!=3:
+            if pow(-2,n,p)==1:
+                seen.append((p,1))
+            continue
         H=nmod_poly([0]+[pow(j,-1,p) for j in range(1,b+1)],p)
         X=nmod_poly([0,1],p)
         _,r=power_sum(X,n,H)
@@ -449,6 +453,14 @@ if __name__=="__main__":
             replay_soft(s,rows)
         hard_controls()
         print(f"total {monotonic()-start:.2f} s; {getrusage(RUSAGE_SELF).ru_maxrss} KiB peak RSS",flush=True)
+    elif sys.argv[1:]==["--wide-composite"]:
+        import json
+        from pathlib import Path
+        rows=json.loads(Path(__file__).with_name("square_root_wide_composite.json").read_text())
+        assert len(rows)==26
+        replay_soft(165,rows)
+        print(f"wide composite {monotonic()-start:.2f} s; "
+              f"{getrusage(RUSAGE_SELF).ru_maxrss} KiB peak RSS",flush=True)
     else:
         for s in map(int,sys.argv[1:]):
             assert strict_q3(s*s)

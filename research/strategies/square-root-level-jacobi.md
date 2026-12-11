@@ -213,9 +213,63 @@ python-flint 0.9.0 and SymPy 1.14.0 replay: 40.50 seconds,
 5910 build jobs, both kernel replays. Research imports:
 11 direct, 4665 transitive.
 
+## Prime rows and higher-dimensional certificates
+
+The row construction separates into two parts: evaluation of actual norms
+and the quadratic character used to read them. An auxiliary rational prime
+$\ell\equiv1\pmod8$, coprime to the product, can replace the composite
+denominator in the second part without any splitting condition:
+$\left(\frac{W_i}{\ell}\right)=\prod_{p\text{ odd}}
+\left(\frac{\ell}{p}\right)^{v_p(W_i)}$. This has the same screened
+row space as the composite method. Indeed, prescribe $\ell\equiv1\pmod{8s}$
+and prescribe a nonzero residue with any desired quadratic sign at each
+remaining prime of the finite actual support and the screen (use positive
+signs on the screen). CRT and Dirichlet give a prime in that class avoiding
+the finite support. A desired sign can only conflict with the $8s$ condition
+at primes already screened; the screen may include all odd primes dividing
+$s$. In particular every above-degree odd rational parity column occurs.
+The proof uses neither singleton separation in a splitting field nor the
+Weil bound, but, like the composite converse, does not force that a column
+is nonzero.
+
+For prime probes below the degree, write $b=\lfloor n/\ell^a\rfloor$
+where $\ell^a\le n<\ell^{a+1}$. The residue of $A$ is a nonzero scalar
+times $H_b^{\ell^a}$ with $H_b=X+\cdots+X^b/b$. Neither the scalar (even
+conductor degree) nor the odd exponent changes a Legendre sign. If
+$R=S_d\bmod H_b$ is nonzero and $u=\operatorname{lc}(H_b)$, the cumulative
+resultant is
+$\operatorname{Res}(S_d,H_b)=u^{d-1-\deg R}\operatorname{Res}(H_b,R)$,
+since $d-1$ is even. Binary doubling computes the small remainder, without
+constructing $A$ and often without constructing $S_d$. Above the degree
+one can instead use $F_n$ modulo $\ell$. A zero resultant disqualifies
+the probe. Multiplying cumulative signs by previously obtained
+proper-divisor signs isolates each conductor.
+
+The independent exact prime replay certifies full above-degree rank at:
+
+| odd root | degree | rank | distinct prime probes used | small-prime screen size |
+|---:|---:|---:|---:|---:|
+| 165 | 27225 | 26/26 | 37 | 14 |
+| 231 | 53361 | 26/26 | 39 | 16 |
+| 1785 | 3186225 | 80/80 | 128 | 48 |
+
+All probes for the last row are at most 4049. Each nonempty subset of
+conductor factors has a product with some odd valuation at a prime
+**above its degree**. In particular this holds for the actual total
+product. Rank 80 requires at least 80 independent rational prime
+columns across the individual factors; it does *not* assert 80
+odd-valuation primes in the total product, nor private prime columns.
+At root 165 a separate composite-denominator computation also has
+rank 26. The JSON certificates carry the exact probe combinations and
+the prime replay independently recomputes their signs; the companion
+Lean file checks the binary basis claims by kernel evaluation. Neither
+method factors any full resultant.
+
 ## Replay and remaining gap
 
     python3 Yamamura/Research/check_square_root_jacobi.py
+    python3 Yamamura/Research/check_square_root_prime_rows.py
+    python3 Yamamura/Research/check_square_root_jacobi.py --wide-composite  # optional longer replay
     python3 -m unittest discover -s tests
     python3 scripts/verify.py
 

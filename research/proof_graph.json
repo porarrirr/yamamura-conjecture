@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "joint-survivor-angular-panel-input": {
+      "title": "joint survivor angular panel input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.JointSurvivorAngularPanel",
+      "declaration": "Yamamura.Research.JointSurvivorAngularPanel.exactFraction",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

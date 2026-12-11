@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "real-cubic-trace-tower-input": {
+      "title": "real cubic trace tower input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RealCubicTraceTower",
+      "declaration": "Yamamura.Research.RealCubicTraceTower.depressed_cubic_norm",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

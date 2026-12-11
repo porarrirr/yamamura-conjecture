@@ -8,6 +8,24 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "additive-four-root-cut-input": {
+      "title": "additive four root cut input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AdditiveFourRootCut",
+      "declaration": "Yamamura.Research.AdditiveFourRootCut.gap_two_no_proper_pair",
+      "depends_on": [],
+      "linked": []
+    },
+    "additive-four-root-cut-anchor-input": {
+      "title": "additive four root cut anchor input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AdditiveFourRootCutAnchor",
+      "declaration": "Yamamura.Research.AdditiveFourRootCut.Anchor.order_and_pair_sums",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

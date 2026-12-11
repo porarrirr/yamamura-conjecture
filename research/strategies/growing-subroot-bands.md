@@ -267,3 +267,7 @@ at a prescribed degree. See the companion failure note.
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.GrowingSubrootBands` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,202 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.GrowingSubrootBands` compiles under Lean 4.36 and is kernel-checked: the all-t product-box injection/packing bound, group order and conductor divisibility, depth envelopes, norm/orbit arithmetic, and the upper-edge anchor residues behind the growing-band torsion exclusion below prime roots. Registered as graph node `growing-subroot-bands-input`. Analytic counts, discriminant linkage, and the exact compound extension remain unformalized.

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "split-band3-jet-input": {
+      "title": "split band3 jet input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SplitBandThreeJet",
+      "declaration": "Yamamura.Research.SplitBandThreeJet.pairedCounts",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

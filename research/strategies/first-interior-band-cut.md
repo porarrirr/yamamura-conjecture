@@ -164,3 +164,7 @@ python3 scripts/verify.py
 three in the middle and grows thereafter. A further bound on nonsplit
 support cannot substitute for a degree-adaptive witness or global
 noncancellation argument. No full-squareclass claim follows here.
+
+## Lean verification status
+
+`Yamamura.Research.FirstInteriorBandCut` compiles under Lean 4.36 and is kernel-checked: the matrix implication for nonzero coordinates, interior-lane arithmetic, the necessary digit bound `2b≥t²+8t−3`, and control parameters behind the first two interior quotient lane exclusions. Registered as graph node `first-interior-band-cut-input`. The moment/resultant identities and harmonic-root transfer remain unformalized.

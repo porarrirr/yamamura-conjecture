@@ -306,3 +306,7 @@ theorem](https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf).
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.HigherBandFrobenius` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,198 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.HigherBandFrobenius` compiles under Lean 4.36 and is kernel-checked: the cubic cycle algebra, star coordinates, cycle support/zero-evaluation identities, integer shift/exponent identities, and exact diagonal exclusion. Registered as graph node `higher-band-frobenius-input`. The isolation certificates, sign-rank applications, and moving-band escape assembly remain unformalized.

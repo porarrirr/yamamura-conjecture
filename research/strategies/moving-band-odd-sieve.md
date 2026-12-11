@@ -170,3 +170,6 @@ In particular a prime-square degree $n=q^2$ with $q>\max p$
 cannot use one of these odd valuation certificates: then
 $1<d_p<p<q$ cannot divide $q^2$. The same local unit might still
 be nonsquare; that is a separate moving-sign problem.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.MovingBandOddSieve` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,198 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

@@ -223,3 +223,7 @@ nonzero condition on the whole band has been established.
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.NearRootReciprocalTail` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.NearRootReciprocalTail` compiles under Lean 4.36 and is kernel-checked: the tail differential and its differentiated form, companion root count `2r+1 ≤ p+t`, band algebra, parameter budget, and Euler controls. Registered as graph node `near-root-reciprocal-tail-input`. The Stepanov bound, field/analytic linkage, and sign selection remain unformalized.

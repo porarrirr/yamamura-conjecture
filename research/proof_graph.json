@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "explicit-above-degree-prime-input": {
+      "title": "explicit above degree prime input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ExplicitAboveDegreePrime",
+      "declaration": "Yamamura.ExplicitAboveDegreePrime.depth_one_of_congruent_product",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

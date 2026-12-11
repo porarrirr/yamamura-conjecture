@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "monotone-real-trace-input": {
+      "title": "monotone real trace input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.MonotoneRealTrace",
+      "declaration": "Yamamura.Research.MonotoneRealTrace.ker_strict",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

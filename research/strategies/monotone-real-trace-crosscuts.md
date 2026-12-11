@@ -79,3 +79,7 @@ Replay:
 Verification: Lean 4.36.0 via Elan, 6,020 build jobs, two kernel module replays, and eight harness tests passed; ten direct and 4,575 transitive imports. Exact checker: 5.337 seconds wall, 116,648 KiB peak child RSS, Python 3.12.16, python-flint 0.9.0 and SymPy 1.14.0.
 
 The missing uniform obligation is still to obtain an odd-valuation prime that escapes the complementary cuts for every Q3 odd square, not simply to calculate the cuts at more individual degrees.
+
+## Lean verification status
+
+`Yamamura.Research.MonotoneRealTrace` compiles under Lean 4.36 and is kernel-checked: positivity of the resolvent denominator, strict monotone separation of the real trace kernel, the complex resolvent realness on the unit circle, the double-resolvent algebra, and strict-Q3 arithmetic. Registered as graph node `monotone-real-trace-input`. The double-integral assembly, integrality in the trace field, and the degree-adaptive escape remain unformalized.

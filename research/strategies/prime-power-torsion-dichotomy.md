@@ -44,3 +44,6 @@ The root \(4\) of the repeated factor has order \(5\), so the only active roots 
 
 Run the Python/FLINT replay, Lean module and ordinary project verifier. Lean covers the dimensional obstruction, candidate band exclusions, and exact anchor arithmetic; the field, resultant and norm linkage is the written proof. This does not construct a nonsquare prime for an arbitrary prescribed \(q^2\); the next step is uniform control of the split contributions or of the regular-unit signs.
 
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PrimePowerTorsionDichotomy` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

@@ -173,3 +173,7 @@ fixed finite bank from settling all blocks.
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.InversePrimeSquareDensity` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,216 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.InversePrimeSquareDensity` compiles under Lean 4.36 and is kernel-checked: sign inversion, opposite angular units, exact opposite-fiber counting `balanced_counts`, period arithmetic, and the eight witness primes covering all 284 seed degrees of the K=25 block. Registered as graph node `inverse-prime-square-density-input`. The full resultant linkage, analytic selection, and torus recurrence remain unformalized.

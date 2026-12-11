@@ -90,3 +90,7 @@ A fixed finite list of prime-edge \(r\)'s still cannot cover all \(s\): for each
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.ShiftedPeriodDepthCuts` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.ShiftedPeriodDepthCuts` compiles under Lean 4.36 and is kernel-checked: order and packing arithmetic, the rational-gap cofactor cuts, and Frobenius-edge algebra with constant recurrence. Registered as graph node `shifted-period-depth-cuts-input`. The analytic bounds and full discriminant application remain unformalized.

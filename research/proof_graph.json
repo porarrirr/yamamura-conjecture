@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "shifted-period-depth-cuts-input": {
+      "title": "shifted period depth cuts input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ShiftedPeriodDepthCuts",
+      "declaration": "Yamamura.Research.ShiftedPeriodDepthCuts.rational_gap",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

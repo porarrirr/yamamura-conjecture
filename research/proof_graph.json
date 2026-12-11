@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "infinite-band-two-detectors-input": {
+      "title": "infinite band two detectors input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.InfiniteBandTwoDetectors",
+      "declaration": "Yamamura.InfiniteBandTwoDetectors.detector_exact_order",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

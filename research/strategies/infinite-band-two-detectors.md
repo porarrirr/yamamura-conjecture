@@ -237,3 +237,7 @@ signs, seven independent actual normalized folds, and the rational
 margin. Lean verifies existence of the detector divisor and inversion
 of the geometric numerator. The density, field-valuation and
 analytic estimates are paper mathematics, not linked Lean endpoints.
+
+## Lean verification status
+
+`Yamamura.Research.InfiniteBandTwoDetectors` compiles under Lean 4.36 and is kernel-checked: existence of a 3-mod-4 prime divisor of `(2^l+1)/3` for `l ≡ 1 mod 4`, its exact order-l detector property, inversion opposite-sign pairing, and the exact rational margins. Registered as graph node `infinite-band-two-detectors-input`. The logarithmic flow density argument and the moving-window conclusions remain unformalized.

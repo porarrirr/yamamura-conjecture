@@ -90,3 +90,7 @@ The Lean file checks the Newton degree-set incompatibility, Cauchy and exponenti
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PureCubeUniformUpper` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (5,908 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.PureCubeUniformUpper` compiles under Lean 4.36 and is kernel-checked: disjoint proper degrees, the compressed Cauchy/digit budgets, the exponential cutoff conflict, short Bézout identities, exact root orders of the strict-Q3 collision, and the p=113 arithmetic. Registered as graph node `pure-cube-uniform-upper-input`. The Newton/Frobenius/half-band linkage and full angular computation remain unformalized.

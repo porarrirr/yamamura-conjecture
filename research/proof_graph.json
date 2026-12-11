@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "pure-cube-uniform-upper-input": {
+      "title": "pure cube uniform upper input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PureCubeUniformUpper",
+      "declaration": "Yamamura.PureCubeUniformUpper.exponential_bounds_conflict",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

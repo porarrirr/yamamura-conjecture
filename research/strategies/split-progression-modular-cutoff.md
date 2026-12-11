@@ -164,6 +164,35 @@ and any auxiliary prime showing a nonsquare residual after
 removing the known small odd-valuation primes. No exact integer
 resultant or global factorization is required.
 
+## Character-directed extension from one to ten billion
+
+The mod-3 argument needs only primes $p\equiv2\bmod3$.
+In the interval $(10^9,10^{10}]$, an exact block-product gcd
+sieve of the much smaller lower norm (816,773 bits) finds no
+divisor among all 4,929,044 additional lower split primes.
+For the upper packet do not compute its norm or scan the
+other mod-3 class. Among the 29,710 additional upper split
+primes $p\equiv2\bmod3$, the exact cyclic DFT finds no
+primitive critical zero. Thus the odd full prime congruent to
+167 modulo 498 actually exceeds $10^{10}$. The odd upper prime
+in the class 27557 modulo 41334 likewise exceeds $10^{10}$.
+
+The two parity vectors above $10^{10}$ are still independent.
+The lower one is unchanged from above $10^9$, with characters
+$(+,-)$ at $(3,11)$. The upper one remains negative at 3;
+any odd primes dropped from its interval lie in the positive
+mod-3 class. This proves at least two distinct primes beyond
+$10^{10}$ with odd valuation in at least one packet. It does
+not prove all odd upper valuations are absent from that
+interval, and does not assert two odd valuations of the full
+discriminant beyond $10^{10}$. After the main replay,
+
+    python3 Yamamura/Research/check_q83_congruence_tail.py --sieve /tmp/yam-split-sieve
+
+The separate upper tail DFT run took 407.24 seconds. The main
+certificate through one billion does not require this optional
+extension or the exact lower norm.
+
 ## Three ramified families from the named lower witnesses
 
 For $p=167,997,2657$, the original normalization exponent is $a=1$,

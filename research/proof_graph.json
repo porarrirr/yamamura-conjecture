@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "reciprocal-newton-escape-input": {
+      "title": "reciprocal newton escape input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ReciprocalNewtonEscape",
+      "declaration": "Yamamura.Research.ReciprocalNewtonEscape.same_deep_coordinate_contradiction",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

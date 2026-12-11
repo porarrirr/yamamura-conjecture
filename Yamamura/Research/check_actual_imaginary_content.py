@@ -264,7 +264,10 @@ def shifted_opposite_control():
     z = nmod_poly([0,1],p)
     S = (z**n-1)//(z-1)
     H = nmod_poly([t%p]+[pow(j,-1,p) for j in range(1,n+1)],p)
-    assert S.gcd(H-(t%p-1)) == 1
+    actual = H-(t%p-1)
+    assert S.gcd(actual) == 1
+    actual_unit = int(S.resultant(actual))
+    assert actual_unit == 15325 and pow(actual_unit,(p-1)//2,p) == p-1
     D = S.gcd(H)
     xs = (27003,9496)
     assert D == (z-xs[0])*(z-xs[1])
@@ -282,7 +285,7 @@ def shifted_opposite_control():
     regular = int((S//D).resultant(H))
     assert digits == [21462,14890] and regular == 28664
     assert pow(regular*digits[0]*digits[1] % p,(p-1)//2,p) == 1
-    print("shifted opposite control",p,t,xs,digits,regular,flush=True)
+    print("shifted opposite control",p,t,xs,digits,regular,"actual nonsquare unit",actual_unit,flush=True)
 
 
 if __name__ == "__main__":

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "mixed-ramified-descent-input": {
+      "title": "mixed ramified descent input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.MixedRamifiedDescent",
+      "declaration": "Yamamura.Research.MixedRamifiedDescent.common_mixed_factor",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

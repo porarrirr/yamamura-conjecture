@@ -187,6 +187,52 @@ rotation $2\log_2 p$. There is no analogous assertion here for
 the above-degree prime 978239, whose original constant is 1
 rather than $p$.
 
+## Infinitely many strict-Q3 squares with all three witnesses at once
+
+The three separate ramified towers can be synchronized, without
+assuming rational independence of reciprocals of logarithms.
+Let $p_i=167,997,2657$, with leading bands $b_i=41,6,2$.
+Set $M_i=\operatorname{lcm}_{1\le f\le b_i}(p_i^f-1)$,
+$M=\operatorname{lcm}_i M_i$, and $P=p_1p_2p_3$.
+The nine finite gates $\gcd(p_j,M_i)=1$ hold (including the
+trivial self-gates); Lean and the exact script check all exponents
+in the stated ranges. Fix $e=\varphi(M)$, and take
+$t=P^e u$ with $u\equiv1\bmod PM$. Then $t/p_i^e\equiv1\bmod M_i$
+and $v_{p_i}(t)=e$ for all $i$. For $n=N t^2$, its tame part at
+$p_i$ is therefore $N$ modulo $M_i$. Every nonzero root of
+$L_{b_i}$ has residue degree at most $b_i$, hence order dividing
+$M_i$. This preserves exactly the seed's eligible leading roots.
+
+Choose $\delta>0$ with
+$2\delta<\min(\log((N+1)/N),\log((7\cdot 2^{12}/4)/N))$.
+Simultaneous Dirichlet approximation (or a direct box
+pigeonhole argument) gives arbitrarily large real $y$ within
+$\delta/4$ of integer multiples $k_i\log p_i$ and $K\log 2$
+simultaneously. Indeed take integers approximating the
+corresponding fractional parts to arbitrarily small precision;
+either the integers are unbounded or one is an exact common
+return and its multiples suffice. Round
+$\exp((y+\delta)/2)/P^e$ to a positive $u\equiv1\bmod PM$.
+For sufficiently large $y$ the resulting
+$2\log t$ differs from $y+\delta$ by less than $\delta/4$.
+Thus $\lfloor n/p_i^{k_i}\rfloor=N$ for every $i$, and
+$n/2^K$ lies between $N$ and $N\exp(2\delta)$, so $n$ lies in
+strict Q3. Also $k_i\ge2e$ eventually.
+
+At $p_i$ the normalization exponent is $k_i+1$. Modulo $p_i^2$
+only indices divisible by $p_i^{k_i}$ need be kept, and they
+reindex through the original degree $N$. At the unique eligible
+split tame root the Teichmüller lift is fixed under $p_i$-powering,
+so the same shifted nonzero digit $54,995,223$ occurs
+respectively. Wild roots have order dividing $p_i^{2e}$ and
+are invisible at these indices. Thus exactly $p_i^{2e}$ critical
+points have normalized valuation one, all others being units.
+The original discriminant valuation is
+$2e-(k_i+1)(n-1)+p_i^{2e}$, odd at each $p_i$.
+This gives infinitely many actual strict-Q3 odd squares with all
+three specified odd-valuation primes, in contrast to lifting
+one $p_i$ at a time.
+
 ## Replay and boundary
 
     git fetch https://github.com/porarrirr/yamamura-conjecture.git 5f082b8eb5022dcbf618ec52028458c8aea58100

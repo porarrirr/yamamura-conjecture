@@ -242,6 +242,12 @@ def main():
                     h-=1
                 v=(v+p**h*pow(u,-1,p*p)*pow(z,i*shift,p*p))%(p*p)
             assert v==p*((digit-1)%p)!=0
+    # The wild primes can coexist without entering each other's tame period.
+    # The common t≡1 construction only needs these finite nondivisibility gates.
+    for p,b in ((167,41),(997,6),(2657,2)):
+        for v in (167,997,2657):
+            assert all(pow(p,f,v)!=1 for f in range(1,b+1))
+    print("simultaneous ramified families: all 9 tame-period coprimality gates",flush=True)
     print(f"total {monotonic()-t:.2f} s, peak {getrusage(RUSAGE_SELF).ru_maxrss} KiB",flush=True)
 
 

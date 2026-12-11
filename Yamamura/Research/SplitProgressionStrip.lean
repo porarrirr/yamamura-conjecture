@@ -96,6 +96,14 @@ theorem oppositeRows (a b : ZMod 2)
     (h1 : 0*a + 1*b = 0) (h2 : 1*a + 0*b = 0) : a = 0 ∧ b = 0 := by
   exact ⟨by simpa using h2, by simpa using h1⟩
 
+def coprimePeriodGate (p q b : ℕ) : Bool :=
+  (List.range b).all fun f => decide (p ^ (f+1) % q ≠ 1)
+
+theorem simultaneousPeriodGates :
+    List.all [167,997,2657] (fun q =>
+      coprimePeriodGate 167 q 41 && coprimePeriodGate 997 q 6 &&
+        coprimePeriodGate 2657 q 2) = true := by decide +kernel
+
 theorem exactCutoffs :
     let n := (83 : ℕ)^2
     6 * 2^12 ≤ 4*n ∧ 4*n < 7 * 2^12 ∧

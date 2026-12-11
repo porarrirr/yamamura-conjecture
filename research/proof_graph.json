@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "band2-angular-jet-input": {
+      "title": "band2 angular jet input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.BandTwoAngularJet",
+      "declaration": "Yamamura.Research.BandTwoAngularJet.thirdPrecisionCounts",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

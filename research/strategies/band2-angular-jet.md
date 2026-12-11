@@ -50,3 +50,7 @@ Next obligation: use tame singularity at a degree-adapted prime with a specific 
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.BandTwoAngularJet` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.BandTwoAngularJet` compiles under Lean 4.36 and is kernel-checked: the mod-11 finite-log prefix table and fibre bound, the stable-depth third-digit classification over all 121 residue classes (3 vanished / 88 split / 13 and 17 angular classes), anchor digits and third-quartile windows. Registered as graph node `band2-angular-jet-input`. The digit-tree pruning of the full singular Band-2 angular squareclass remains unformalized.

@@ -47,3 +47,6 @@ Run the Python checker with FLINT and SymPy. It compares the first-digit identit
 
 Next obligation: use tame singularity at a degree-adapted prime with a specific surviving angular digit, or combine with regular probes. At \(p=11\) this singular branch requires \(5\mid s\), so it cannot settle arbitrary prescribed prime-square roots.
 
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.BandTwoAngularJet` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

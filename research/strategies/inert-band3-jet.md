@@ -60,3 +60,6 @@ Both are strict-Q3. For either seed, \(s_a=s\,179^a+534\) stays odd and divisibl
 
 Replay the exact Python/FLINT checker. It independently lifts the order-801 root by Newton, checks the whole dense degree-96921 branch and the complementary resultant over the residue field, compares all 179 stable vector cells, checks the first higher-child increment, and checks actual strict-Q3 and transported classes. Lean checks the finite ring arithmetic, root powers, fibre size and cell classification; the resultant, Frobenius and norm linkage is the written proof. Target, Result and proof graph are untouched. The main unresolved obligation is a regular or split singular probe for every prescribed prime root, or eventual global control of surviving odd valuations.
 
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.InertBandThreeJet` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

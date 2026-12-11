@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "harmonic-pure-packet-input": {
+      "title": "harmonic pure packet input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.HarmonicPurePacket",
+      "declaration": "Yamamura.Research.HarmonicPurePacket.packet_mod_two",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

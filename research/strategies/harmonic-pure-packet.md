@@ -180,3 +180,7 @@ in prose and checked by independent exact resultants, not
 asserted as Lean endpoints. A singular nonidentity tame
 root still requires a mixed norm computation. The arbitrary
 strict-Q3 degree remains open.
+
+## Lean verification status
+
+`Yamamura.Research.HarmonicPurePacket` compiles under Lean 4.36 and is kernel-checked: reciprocal shift cancellation, parity and layer counting behind the exact pure valuation `e+2(J−j+1)−1+1/(q−1)`, the finite 3/5 harmonic trees and quinary factors. Registered as graph node `harmonic-pure-packet-input`. The local-field valuation proof and the discriminant squareclass conclusions in Q3 and Q5 remain unformalized.

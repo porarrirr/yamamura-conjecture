@@ -41,35 +41,15 @@ def sigma(A, u, d, q, Ctor=fmpz_poly):
     return fold(Ctor(c),d,q,Ctor)
 
 
-def mul_fold(A, B, d, q, Ctor):
-    """Bound the FLINT packing workspace without changing the arithmetic."""
-    if Ctor is not fmpz_poly or d < 3000:
-        return fold(A*B,d,q,Ctor)
-    av,bv = A.coeffs(),B.coeffs()
-    bits = max(c.bit_length() for c in av) + max(c.bit_length() for c in bv) + 32
-    chunk = max(256,1_000_000_000//bits)
-    if max(len(av),len(bv)) <= chunk:
-        return fold(A*B,d,q,Ctor)
-    aa = [Ctor(av[j:j+chunk]) for j in range(0,len(av),chunk)]
-    bb = [Ctor(bv[j:j+chunk]) for j in range(0,len(bv),chunk)]
-    del av,bv
-    out = [0]*d
-    for i,a in enumerate(aa):
-        for j,b in enumerate(bb):
-            lo = (i+j)*chunk
-            for k,c in enumerate((a*b).coeffs()):
-                out[(lo+k)%d] += c
-    return fold(Ctor(out),d,q,Ctor)
-
 def orbit_norm(A, gen, order, d, q, Ctor=fmpz_poly):
     """Successive doubling of a consecutive orbit product."""
     if order == 1:
         return A
     k = order//2
     B = orbit_norm(A,gen,k,d,q,Ctor)
-    C = mul_fold(B,sigma(B,pow(gen,k,d),d,q,Ctor),d,q,Ctor)
+    C = fold(B*sigma(B,pow(gen,k,d),d,q,Ctor),d,q,Ctor)
     if order % 2:
-        C = mul_fold(C,sigma(A,pow(gen,2*k,d),d,q,Ctor),d,q,Ctor)
+        C = fold(C*sigma(A,pow(gen,2*k,d),d,q,Ctor),d,q,Ctor)
     return C
 
 
@@ -79,7 +59,7 @@ def kernel_descent(A, q, Ctor=fmpz_poly):
     gen = 1+q
     k = (q-1)//2
     B = orbit_norm(A,gen,k,d,q,Ctor)
-    C = mul_fold(B,sigma(A,pow(gen,k,d),d,q,Ctor),d,q,Ctor)
+    C = fold(B*sigma(A,pow(gen,k,d),d,q,Ctor),d,q,Ctor)
     C = sigma(C,pow(gen,k,d),d,q,Ctor)
     bv,cv = B.coeffs(),C.coeffs()
     small = Ctor([])

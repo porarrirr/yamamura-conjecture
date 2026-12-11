@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "least-odd-survivor-witness-input": {
+      "title": "least odd survivor witness input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.LeastOddSurvivorWitness",
+      "declaration": "Yamamura.Research.LeastOddSurvivorWitness.squareExponentTransport",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

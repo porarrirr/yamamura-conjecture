@@ -170,3 +170,6 @@ a proof that the selected prime order panels can avoid their
 joint positive classes for a prescribed root. The recurrent result
 deliberately leaves exact CRT failure classes, and #573 precludes a
 fixed finite bank from settling all blocks.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.InversePrimeSquareDensity` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,216 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

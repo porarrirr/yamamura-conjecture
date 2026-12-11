@@ -47,3 +47,7 @@ Run the Python/FLINT replay, Lean module and ordinary project verifier. Lean cov
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PrimePowerTorsionDichotomy` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.PrimePowerTorsionDichotomy` compiles under Lean 4.36 and is kernel-checked: the general binomial band-exclusion theorem `cannotFitBinomial`, alignment certificates for the four odd prime-power torsion candidates, the strict-Q3 Band-5 higher anchor range, and the unshifted angular norm sign. Registered as graph node `prime-power-torsion-dichotomy-input`. The full prime-power harmonic torsion dichotomy remains unformalized.

@@ -55,3 +55,7 @@ python3 scripts/verify.py
 ```
 
 The remaining obligation is a pointwise selector: find a prime with a surviving class for each degree, including degrees outside all these angular cylinders.
+
+## Lean verification status
+
+`Yamamura.Research.MaximalDigitAngular` compiles under Lean 4.36 and is kernel-checked: signed-ratio inversion pairing, angular cancellation algebra, nonsquareness of 8 mod 11, and the strict-Q3 controls behind maximal-digit angular witnesses. Registered as graph node `maximal-digit-angular-input`. Angular descent and the infinite-family linkage remain unformalized.

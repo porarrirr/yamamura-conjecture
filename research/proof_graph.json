@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "maximal-digit-angular-input": {
+      "title": "maximal digit angular input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.MaximalDigitAngular",
+      "declaration": "Yamamura.Research.MaximalDigitAngular.angular_cancellation",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

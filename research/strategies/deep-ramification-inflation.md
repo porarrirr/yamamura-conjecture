@@ -57,3 +57,7 @@ Next, combine this exact mixed-packet formula with the surviving tame angular no
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.DeepRamificationInflation` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.DeepRamificationInflation` compiles under Lean 4.36 and is kernel-checked: the field jet trichotomy, integer threshold implications, and packet-count arithmetic behind the mixed wild norm squareclass classification `v_p=2s+u/(p−1)`. Registered as graph node `deep-ramification-inflation-input`. The valuation/norm descent and Eisenstein linkage remain unformalized.

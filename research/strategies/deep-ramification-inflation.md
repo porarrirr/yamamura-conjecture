@@ -54,3 +54,6 @@ python3 scripts/verify.py
 ```
 
 Next, combine this exact mixed-packet formula with the surviving tame angular norm and the pure factor, or obtain a pointwise selector; no all-degree conclusion is claimed.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.DeepRamificationInflation` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

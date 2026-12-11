@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "gaussian-square-root-gap-input": {
+      "title": "gaussian square root gap input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.GaussianSquareRootGap",
+      "declaration": "Yamamura.Research.GaussianSquareRootGap.survivesThree",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

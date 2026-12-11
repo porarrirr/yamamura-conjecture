@@ -39,3 +39,7 @@ Next obligation: an actual witness at a prescribed \(s\), rather than inside a s
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.GaussianSquareRootGap` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.GaussianSquareRootGap` compiles under Lean 4.36 and is kernel-checked: orthogonal lattice-distance arithmetic, squared-error bounds, four-slot avoidance `survivesThree`, and the explicit anchor behind the square-root-period witness gap. Registered as graph node `gaussian-square-root-gap-input`. The lattice/sieve/discriminant linkage remain unformalized.

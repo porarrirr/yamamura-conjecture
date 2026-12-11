@@ -165,3 +165,7 @@ normalized folds. Lean checks the factorizations and residue
 values in Bands 2 and 3, two nonsquares, the residue-class count
 and the exact rational margin. The big table and analytic/field
 arguments remain separate from the Lean endpoint.
+
+## Lean verification status
+
+`Yamamura.Research.ElevenPrimeSquareSector` compiles under Lean 4.36 and is kernel-checked: the low-band factorizations and residues modulo 11, the geometric period recurrence of order-5 roots, the negative-class bands 2/3 character transfer, and the rational fifth-root margin. Registered as graph node `eleven-prime-square-sector-input`. Field transfer, the complete ten-band table, and the distribution argument remain unformalized.

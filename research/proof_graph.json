@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "eleven-prime-square-sector-input": {
+      "title": "eleven prime square sector input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ElevenPrimeSquareSector",
+      "declaration": "Yamamura.ElevenPrimeSquareSector.band3_negative",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

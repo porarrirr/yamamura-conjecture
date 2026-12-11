@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "weighted-band-prime-bank-input": {
+      "title": "weighted band prime bank input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.WeightedBandPrimeBank",
+      "declaration": "Yamamura.WeightedBandPrimeBank.split_prime_power_resultant_one",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "square-root-edge-input": {
+      "title": "square root edge input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SquareRootEdge",
+      "declaration": "Yamamura.Research.SquareRootEdge.upper_frobenius",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -213,3 +213,7 @@ See the companion failure note for a pointwise obstruction.
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.SquareRootEdge` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,202 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.SquareRootEdge` compiles under Lean 4.36 and is kernel-checked: the square-root edge band and exponent arithmetic, lower/upper Frobenius power identities, trace and cubic determinants, and order-independence controls behind the pointwise fixed-band torsion exclusion. Registered as graph node `square-root-edge-input`. The analytic pointwise bounds, discriminant linkage, and Chebotarev densities remain unformalized.

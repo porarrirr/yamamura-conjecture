@@ -55,3 +55,7 @@ python3 scripts/verify.py
 ```
 
 Lean 4.36.0 ordinary verifier PASS (4,196 jobs, two kernel replays and eight tests). Each of the 19 small norm rows is matched against an independent four-by-four companion multiplication determinant. Exact finite-field checks cover the factorization, cubic order and both angular examples. Lean checks the coefficient multiplication, Q3/leading-digit arithmetic and opposite squareclasses of the displayed unit residues; the cyclotomic norm bridge and rotation argument are the paper proof, not a linked target. Remaining gap: force at least one nonsquare local class for all Q3 odd squares, including those outside this specific ramified band and its positive-character cases.
+
+## Lean verification status
+
+`Yamamura.Research.RamifiedNineteenBandSix` compiles under Lean 4.36 and is kernel-checked: the Band-6 factor coefficients, the strict same-prefix examples, the universal valuation-parity dichotomy `J − (e+J)(n−1) + 2·19^J` even iff `J` even at odd `n`, and the multiplicative squareclass transfer (nonsquare times nonzero square is nonsquare). Registered as graph node `ramified-nineteen-band-six-input`. The local norm proof and the infinite-family rotation argument remain unformalized.

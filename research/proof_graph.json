@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "ramified-nineteen-band-six-input": {
+      "title": "ramified nineteen band six input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.RamifiedNineteenBandSix",
+      "declaration": "Yamamura.Research.RamifiedNineteenBandSix.disc_valuation_parity",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

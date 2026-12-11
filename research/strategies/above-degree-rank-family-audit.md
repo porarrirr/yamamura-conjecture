@@ -140,3 +140,6 @@ all 112 packed target/low/dual dot products. The supports,
 finite-field observations, and cyclotomic valuation transfer are
 separate exact computation and written mathematics. No uniform
 asymptotic or final conjecture claim follows from the finite audit.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PacketRankFamilyDual`, `Yamamura.Research.PacketRankFamilyMasks` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,198 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

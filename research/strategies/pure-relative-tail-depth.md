@@ -62,3 +62,6 @@ obtained from the first two logarithmic derivatives of \((X^q-1)/(X-1)\) at 1. T
 
 The FLINT replay computes \(U\) from the original coefficients, the relative product independently over all \(q\) substitutions, the leading error and the absolute resultants. It uses the Eisenstein uniformizer basis to read exact rational valuations; distinct basis indices have distinct fractional weights. Twelve tests through \(q=37,m=4\) (maximum \(q^m=1369\), not all pairs) include the exceptional moment and depth-three/four controls. Run \(\texttt{python3 Yamamura/Research/check\_pure\_tail\_depth.py}\) and the ordinary project verifier. Lean covers the moment arithmetic, reciprocal pairing, noncollision of valuation weights, and the bound on higher product terms; the cyclotomic/trace linkage is written mathematics. First remaining obligation: relate the high-order decimated norm to the other **actual** conductor factors in a way that forces an odd rational valuation or nonsquare unit for each prescribed degree.
 
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PureRelativeTailDepth` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "dyadic-packet-high-rank-input": {
+      "title": "dyadic packet high rank input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.DyadicPacketHighRank",
+      "declaration": "Yamamura.Research.DyadicPacketHighRank.exact_seed_rows",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

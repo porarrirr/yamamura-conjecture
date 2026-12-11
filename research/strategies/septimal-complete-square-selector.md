@@ -156,3 +156,6 @@ or resolve the rational conjecture.
 ## Lean verification status
 
 `Yamamura.Research.SeptimalSquareSelector` compiles under Lean 4.36 and is kernel-checked: the leading harmonic identities in characteristic 7, the half-order residue identities for bands 3 and 5, and the exact weighted count behind the 77/150 root-density. Registered as graph node `septimal-square-selector-input`. The local-square classification assembly and the density analysis remain unformalized.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.SeptimalSquareSelector` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

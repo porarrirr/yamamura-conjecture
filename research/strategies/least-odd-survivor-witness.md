@@ -30,3 +30,7 @@ First unresolved obligation: select an odd witness on the other root classes wit
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.LeastOddSurvivorWitness` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.LeastOddSurvivorWitness` compiles under Lean 4.36 and is kernel-checked: square-exponent residue transport, reduced root classes, shared band arithmetic, and the four witness character certificates (least odd nonsquare primes 17/19/23/37). Registered as graph node `least-odd-survivor-witness-input`. The local norm linkage and recurrence/PNT transfer remain unformalized.

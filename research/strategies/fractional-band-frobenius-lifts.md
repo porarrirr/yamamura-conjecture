@@ -179,3 +179,7 @@ still unproved for arbitrary input.
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.FractionalBandProjection` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,198 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.FractionalBandProjection` compiles under Lean 4.36 and is kernel-checked: the fractional projection residue/exponent identities, projection window arithmetic, modular powering, and the inverse Frobenius support cap input. Registered as graph node `fractional-band-projection-input`. The local/resultant arguments and inverse-support theorem remain unformalized.

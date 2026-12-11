@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "near-root-reciprocal-tail-input": {
+      "title": "near root reciprocal tail input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.NearRootReciprocalTail",
+      "declaration": "Yamamura.Research.NearRootReciprocalTail.tail_differential",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

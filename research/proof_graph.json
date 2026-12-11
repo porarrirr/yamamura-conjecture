@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "pure-relative-tail-depth-input": {
+      "title": "pure relative tail depth input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PureRelativeTailDepth",
+      "declaration": "Yamamura.Research.PureRelativeTailDepth.distinctWeights",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

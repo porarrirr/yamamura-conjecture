@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "signed-frobenius-collapse-input": {
+      "title": "signed frobenius collapse input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SignedFrobeniusCollapse",
+      "declaration": "Yamamura.Research.SignedFrobeniusCollapse.inverse_frobenius_geom",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

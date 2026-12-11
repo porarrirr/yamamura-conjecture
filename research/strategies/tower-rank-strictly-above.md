@@ -75,3 +75,7 @@ The Lean module verifies the integer Cauchy-budget implications, proper-divisor 
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.TowerRankStrictlyAbove` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,258 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.TowerRankStrictlyAbove` compiles under Lean 4.36 and is kernel-checked: the row-count budget, proper-divisor forcing from the exponent period, compact finite cover, and explicit residues. Registered as graph node `tower-rank-strictly-above-input`. The Cauchy/Frobenius/cyclotomic bridge, prime distribution, and phase bounds remain unformalized.

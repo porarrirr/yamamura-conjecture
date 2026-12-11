@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "tower-rank-strictly-above-input": {
+      "title": "tower rank strictly above input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TowerRankStrictlyAbove",
+      "declaration": "Yamamura.TowerRankStrictlyAbove.proper_divisor_from_period",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

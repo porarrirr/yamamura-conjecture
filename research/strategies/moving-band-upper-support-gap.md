@@ -90,3 +90,6 @@ python3 scripts/verify.py
 
 Lean verifies the strict complex norm bound for the actual harmonic leading polynomial, the compact budget arithmetic, the complement and derivative implications, and the order-one Band-2 nonresidue arithmetic. The cyclotomic bridge, resultant height and cutoff applications are prose; the finite exclusions are exact executable arithmetic, not a linked Lean target. The forbidden window is *below degree*. The proof does not force a negative full row at an arbitrary input, or prevent low-prime and above-degree split cancellation. Next: use the gap to constrain parity combinations across these two remaining ranges.
 
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.SplitPairProductCuts` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (5,908 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

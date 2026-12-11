@@ -59,3 +59,6 @@ The remaining obligation is a pointwise selector: find a prime with a surviving 
 ## Lean verification status
 
 `Yamamura.Research.MaximalDigitAngular` compiles under Lean 4.36 and is kernel-checked: signed-ratio inversion pairing, angular cancellation algebra, nonsquareness of 8 mod 11, and the strict-Q3 controls behind maximal-digit angular witnesses. Registered as graph node `maximal-digit-angular-input`. Angular descent and the infinite-family linkage remain unformalized.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.MaximalDigitAngular` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

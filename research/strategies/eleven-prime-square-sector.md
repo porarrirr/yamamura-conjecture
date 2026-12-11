@@ -169,3 +169,6 @@ arguments remain separate from the Lean endpoint.
 ## Lean verification status
 
 `Yamamura.Research.ElevenPrimeSquareSector` compiles under Lean 4.36 and is kernel-checked: the low-band factorizations and residues modulo 11, the geometric period recurrence of order-5 roots, the negative-class bands 2/3 character transfer, and the rational fifth-root margin. Registered as graph node `eleven-prime-square-sector-input`. Field transfer, the complete ten-band table, and the distribution argument remain unformalized.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.ElevenPrimeSquareSector` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,198 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

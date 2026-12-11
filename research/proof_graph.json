@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "shallow-ramification-inflation-input": {
+      "title": "shallow ramification inflation input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ShallowRamificationInflation",
+      "declaration": "Yamamura.Research.ShallowRamificationInflation.inflated_product",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

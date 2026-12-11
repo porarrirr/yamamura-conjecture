@@ -34,3 +34,6 @@ python3 scripts/verify.py
 ```
 
 First unresolved: use the now degree-independent test to force a useful *moving* prime, especially for prime-square degrees whose single ramified prime cannot be expected to witness nonsquareness.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.DigitSizedWholeSquareclass` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

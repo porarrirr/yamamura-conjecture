@@ -97,3 +97,6 @@ Recorded replay: Python 3.12.16 / SymPy 1.14.0, 1.10 s elapsed including startup
 ## Lean verification status
 
 `Yamamura.Research.WeightedBandPrimeBank` compiles under Lean 4.36 and is kernel-checked: geometric evaluation and exact prime-power resultant units in the base field, period-product bounds, degree exclusion, and the full 2-part order argument. Registered as graph node `weighted-band-prime-bank-input`. The measure argument, the cyclotomic setup, and the Thorner–Zaman application remain unformalized.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.WeightedBandPrimeBank` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (5,690 build jobs; kernel replays of `Yamamura.Research.WeightedBandPrimeBank` and `Yamamura.Target`; import/axiom audit clean).

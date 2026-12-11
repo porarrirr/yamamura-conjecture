@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "joint-harmonic-prefix-input": {
+      "title": "joint harmonic prefix input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.JointHarmonicPrefix",
+      "declaration": "Yamamura.Research.JointHarmonicPrefix.packedFibre",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "polynomial-sector-witness-input": {
+      "title": "polynomial sector witness input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PolynomialSectorWitness",
+      "declaration": "Yamamura.Research.PolynomialSectorWitness.large_odd_of_sign",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -208,3 +208,7 @@ At \(A>1\) the \(B_5\) cost must be divided by root mass of order
   39 primitive-order controls in 0.16 s (peak 59,440 KiB).
   A separate exact resultant at degree 25 has negative sector sign
   and no odd sector valuation at any prime up through 50,000.
+
+## Lean verification status
+
+`Yamamura.Research.PolynomialSectorWitness` compiles under Lean 4.36 and is kernel-checked: primitive-factor capture at a collision, the exact paired Band-3 geometric residue, the abstract sign/parity transfer forcing a large odd prime, and the numerical margins. Registered as graph node `polynomial-sector-witness-input`. Number-field and prime-counting arguments remain unformalized.

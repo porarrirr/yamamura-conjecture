@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "prime-power-torsion-dichotomy-input": {
+      "title": "prime power torsion dichotomy input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimePowerTorsionDichotomy",
+      "declaration": "Yamamura.Research.PrimePowerTorsionDichotomy.cannotFitBinomial",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -264,3 +264,6 @@ resultants without the harmonic formula for a small panel.
 
 Neither counting nor nonvanishing gives the negative unit required
 at a prescribed degree. See the companion failure note.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.GrowingSubrootBands` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,202 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

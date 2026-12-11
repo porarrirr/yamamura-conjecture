@@ -142,3 +142,7 @@ density steps are the mathematical argument above, not linked Lean
 endpoints. The next pointwise obstruction is to cover the primes with
 positive character for a fixed seed and degrees without a qualifying
 dominant prime power. These facts do not settle arbitrary Q3 odd squares.
+
+## Lean verification status
+
+`Yamamura.Research.ConstantFreeSeedTowers` compiles under Lean 4.36 and is kernel-checked: truncation of the harmonic product, the moment identity, and the dyadic quartile residue arithmetic `(3,7,1,5) mod 8` behind the half-density prime towers. Registered as graph node `constant-free-seed-towers-input`. Cyclotomic transfer, the density statements, and explicit valuation primes remain unformalized.

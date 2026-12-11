@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "constant-free-seed-towers-input": {
+      "title": "constant free seed towers input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ConstantFreeSeedTowers",
+      "declaration": "Yamamura.Research.ConstantFreeSeedTowers.moment_square",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -15,7 +15,7 @@ Q, BASE, LIMIT = 83, 10**9, 10**10
 
 def candidate_blocks(sieve,d,only_mod_three):
     with Popen([str(sieve),str(d),str(LIMIT)],stdout=PIPE) as process:
-        while raw:=process.stdout.read(32768*8):
+        while raw:=process.stdout.read(8192*8):
             block=[p for (p,) in iter_unpack("<Q",raw) if p>BASE and (not only_mod_three or p%3==2)]
             assert all(p<=LIMIT and p%d==1 for p in block)
             if block:

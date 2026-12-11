@@ -114,3 +114,7 @@ Lean checks the irreducible-divisor degree argument, zero-resultant
 criterion and finite distinct-prime budget. The reduction from
 the actual discriminant and the analytic count are paper proofs,
 not linked Lean endpoints.
+
+## Lean verification status
+
+`Yamamura.Research.PolynomialValuationEscape` compiles under Lean 4.36 and is kernel-checked: the cyclotomic irreducible degree constraint `q^j ∣ p^d − 1` at a collision, zero-resultant extraction, and the finite support budget. Registered as graph node `polynomial-valuation-escape-input`. Discriminant assembly and the analytic counting argument remain unformalized.

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "polynomial-valuation-escape-input": {
+      "title": "polynomial valuation escape input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PolynomialValuationEscape",
+      "declaration": "Yamamura.PolynomialValuationEscape.conductor_dvd_of_resultant_zero",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

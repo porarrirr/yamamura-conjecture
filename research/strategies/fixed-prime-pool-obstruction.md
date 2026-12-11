@@ -140,3 +140,6 @@ with an unbounded supply of primes, or a different route.
 ## Lean verification status
 
 `Yamamura.Research.FixedPrimePoolObstruction` compiles under Lean 4.36 and is kernel-checked: the Band-1 monomial resultant over arbitrary commutative rings, the integer window implication, and exact exponent-window controls. Registered as graph node `fixed-prime-pool-obstruction-input`. Simultaneous recurrence of `log_p 2` and the p-adic discriminant-square conclusions remain unformalized.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.FixedPrimePoolObstruction` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,200 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

@@ -41,3 +41,6 @@ The first open obligation is to choose an actual degree-adaptive prime and combi
 ## Lean verification status
 
 `Yamamura.Research.ClippedHarmonicFibre` compiles under Lean 4.36 and is kernel-checked: polynomial capacity, diagonal Euler-test algebra, and the two-block arithmetic behind the below-degree fibre bound `(t−r)f≤q−1` and `rf≤q`. Registered as graph node `clipped-harmonic-fibre-input`. General Euler interpolation and band transfer remain unformalized.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.ClippedHarmonicFibre` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

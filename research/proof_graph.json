@@ -8,6 +8,24 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "near-square-cauchy-cut-input": {
+      "title": "near square cauchy cut input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.NearSquareCauchyCut",
+      "declaration": "Yamamura.Research.NearSquareCauchyCut.no_large_row_congruence",
+      "depends_on": [],
+      "linked": []
+    },
+    "near-square-cauchy-cut-anchor-input": {
+      "title": "near square cauchy cut anchor input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.NearSquareCauchyCutAnchor",
+      "declaration": "Yamamura.Research.NearSquareCauchyCut.Anchor.nongeometric_kernel",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

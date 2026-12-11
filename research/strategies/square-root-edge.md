@@ -210,3 +210,6 @@ polynomial comparisons with:
     python3 Yamamura/Research/check_square_root_edge.py
     python3 scripts/verify.py
 See the companion failure note for a pointwise obstruction.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.SquareRootEdge` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,202 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

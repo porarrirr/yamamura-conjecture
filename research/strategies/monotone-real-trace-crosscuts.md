@@ -83,3 +83,6 @@ The missing uniform obligation is still to obtain an odd-valuation prime that es
 ## Lean verification status
 
 `Yamamura.Research.MonotoneRealTrace` compiles under Lean 4.36 and is kernel-checked: positivity of the resolvent denominator, strict monotone separation of the real trace kernel, the complex resolvent realness on the unit circle, the double-resolvent algebra, and strict-Q3 arithmetic. Registered as graph node `monotone-real-trace-input`. The double-integral assembly, integrality in the trace field, and the degree-adaptive escape remain unformalized.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.MonotoneRealTrace` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (6,020 build jobs; kernel replays of `Yamamura.Research.MonotoneRealTrace` and `Yamamura.Target`; import/axiom audit clean).

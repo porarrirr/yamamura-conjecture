@@ -50,3 +50,6 @@ For \(s=83\), the nuisance character row at \(2657\) equals the row at \(2297\),
 \]
 The replay computes 11 dense FLINT resultants from the original integer-source polynomial and both packet divisors, including the double-zero control, and exhaustively tests exact product-class CRT models over micro-panels at \(3,5,7\). The Lean module checks the complete local Boolean compatibility table and both rescued coordinate contradictions; the resultant and CRT linkage is the written proof above. Run the ordinary verifier separately. No full conjecture or eventual pointwise selector is asserted. Next obligation: extract genuinely new constraints from the first nonzero angular digit at erased coordinates, or produce a regular probe for every given root.
 
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.BandTwoPartialErasure` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

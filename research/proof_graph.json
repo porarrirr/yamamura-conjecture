@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "binomial-fiber-multiplicity-input": {
+      "title": "binomial fiber multiplicity input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.BinomialFiberMultiplicity",
+      "declaration": "Yamamura.Research.BinomialFiberMultiplicity.interpolate",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

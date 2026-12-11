@@ -149,3 +149,7 @@ python3 scripts/verify.py
 **Remaining:** a pointwise selector that guarantees an odd valuation or
 a nonsquare angular unit in the full discriminant for every Q3 odd
 square. More support exclusions alone cannot imply existence.
+
+## Lean verification status
+
+`Yamamura.Research.BinomialFiberMultiplicity` compiles under Lean 4.36 and is kernel-checked: the inverse falling-factorial interpolation basis change, diagonal/off-diagonal operator algebra, omitted-degree packing, and multiplicity bridges behind the exact fiber compression `(t+1)f≤q`. Registered as graph node `binomial-fiber-multiplicity-input`. The Euler linkage derivation, unramified valuation identity, and resultant arithmetic remain unformalized.

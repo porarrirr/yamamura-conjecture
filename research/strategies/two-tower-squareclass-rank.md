@@ -229,3 +229,6 @@ endpoint.
 ## Lean verification status
 
 `Yamamura.Research.TwoTowerSquareclassRank` compiles under Lean 4.36 and is kernel-checked: geometric ratios and inversion, four-sign coverage on root-residue cycles, rank modulo a fixed base signature, parity-row extraction, and anchor arithmetic. Registered as graph node `two-tower-squareclass-rank-input`. The density and full arithmetic assembly remain unformalized.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.TwoTowerSquareclassRank` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (5,686 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

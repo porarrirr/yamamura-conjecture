@@ -26,3 +26,6 @@ Lean verifies the weighted table, survivor split, exact ratio and seed-band ineq
     python3 scripts/verify.py
 
 The next obligation is not another unconditional density calculation. Force a moving witness on the explicit all-positive classes, or obtain a contradiction from their simultaneous local-square conditions. The positive classes here have positive limiting density, not just a finite numerical fluctuation.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.JointSurvivorAngularPanel` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

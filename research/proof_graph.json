@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "inverse-prime-square-density-input": {
+      "title": "inverse prime square density input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.InversePrimeSquareDensity",
+      "declaration": "Yamamura.Research.InversePrimeSquareDensity.balanced_counts",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

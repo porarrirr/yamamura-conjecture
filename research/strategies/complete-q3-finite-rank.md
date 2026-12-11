@@ -116,3 +116,7 @@ peak. Lean/Mathlib 4.36 ordinary verifier: 4,200 build jobs,
 two kernel replays, 6 direct/2,886 transitive research imports,
 eight Python tests and audit. The verifier still reports the target
 open; strict --require-result was not applicable.
+
+## Lean verification status
+
+`Yamamura.Research.CompleteQ3` compiles under Lean 4.36 and is kernel-checked: negative-support coordinate extraction, two distinct parity-participating coordinates from rank two, modular exponent recurrences, safe-prime congruence, and the exact root counts behind the 27-block certificate. Registered as graph node `complete-q3-finite-rank-input`. The exhaustive sweep itself is external exact computation and remains unformalized.

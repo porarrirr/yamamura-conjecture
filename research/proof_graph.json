@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "deep-ramification-inflation-input": {
+      "title": "deep ramification inflation input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.DeepRamificationInflation",
+      "declaration": "Yamamura.Research.DeepRamificationInflation.jet_trichotomy",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

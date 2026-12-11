@@ -227,3 +227,7 @@ over the rationals. Total 17.32 s, 39,776 KiB peak.
 Lean/Mathlib 4.36 ordinary verifier passed: 4,196 jobs,
 both kernel replays, import/axiom audit and eight tests.
 Research module: 6 direct and 2,638 transitive imports.
+
+## Lean verification status
+
+`Yamamura.Research.ReciprocalNewtonEscape` compiles under Lean 4.36 and is kernel-checked: the weighted binomial identity, second-degree weight estimates, deep-depth uniqueness and the same-deep-coordinate contradiction behind the elementary 2-adic escape sharpening of the reciprocal collision bound. Registered as graph node `reciprocal-newton-escape-input`. The local-field argument and discriminant link remain unformalized.

@@ -87,7 +87,10 @@ norm equals the staged result as well. A baseline without
 the final invariant-coordinate optimization was killed with
 exit 137 for q=79 in the available ~10 GiB environment;
 the projected convolution reduces this peak without changing
-the result. There is no claim that this alone scales to q=167.
+the result. The integer multiplication itself can also use
+contiguous coefficient blocks, accumulating the products with
+X^d=1 before the cyclotomic fold. This bounds large packing
+workspaces. There is no claim that this alone scales to q=167.
 
 ## Exact localized success, not a finite-degree extension
 
@@ -102,7 +105,11 @@ The saturated private rational lower parts are nonsquares
 in all five computations; at 79² the private part has
 701,806 bits. This directly discharges the actual content
 obligation at the anchor (which was already covered by
-other methods), not a universal primitivity statement.
+other methods), not a universal primitivity statement. In particular
+at these two Q3 degrees there is no inert prime of the full norm
+and no prime with both projected places active, even above the
+degree: either would make the computed g divisible by that prime.
+The ramified prime q and the prime 2 are units.
 
 At q=7,11,23 the replay also recomputes the upper projection
 *only modulo the exact lower norm*, in a possibly composite
@@ -141,6 +148,20 @@ even though the prime is fully split. These are explicit
 upper-conductor certificates at already covered degrees
 and do not imply a private split witness for any prescribed q.
 
+
+## Failure of a derivative-only primitivity proof
+
+See [the explicit shifted countermodel](../failures/imaginary-content-derivative-only.md).
+At the **same** Q3 degree 79², the marked split prime
+37447=6n+1 becomes active in both opposite quadratic
+labels of the upper conductor when the constant is changed
+to 568057. The two depths are exactly one, and the full
+local resultant is square. The derivative and both leading
+2- and 3-adic data are unchanged. This does not refute any
+claim about the actual constant-one polynomial, for which
+the exact content is 1. It rules out claiming that the
+stationary derivative or the low local signatures alone
+exclude all the required opposite-label activity.
 
 ## Replay and outstanding proof obligation
 

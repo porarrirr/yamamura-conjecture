@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "septimal-square-selector-input": {
+      "title": "septimal square selector input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SeptimalSquareSelector",
+      "declaration": "Yamamura.Research.SeptimalSquareSelector.band5_half_order",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

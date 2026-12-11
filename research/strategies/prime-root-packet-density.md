@@ -344,3 +344,7 @@ five distinct finite Q3 panels and the concrete pointwise miss.
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PrimeRootPacketDensity` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,202 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.PrimeRootPacketDensity` compiles under Lean 4.36 and is kernel-checked: unit-group CRT fiber transport, four-phase opposite counting, the exact rank-two count `1−3·2^(−r)+2·4^(−r)`, independence of two observations, and anchor arithmetic behind the every-block density-one theorem on prime roots. Registered as graph node `prime-root-packet-density-input`. The analytic uniform sieve and discriminant linkage remain unformalized.

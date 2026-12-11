@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "prime-root-packet-density-input": {
+      "title": "prime root packet density input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimeRootPacketDensity",
+      "declaration": "Yamamura.Research.PrimeRootPacketDensity.rank_two_count",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "polylog-forbidden-gaussian-gap-input": {
+      "title": "polylog forbidden gaussian gap input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PolylogForbiddenGaussianGap",
+      "declaration": "Yamamura.Research.PolylogForbiddenGaussianGap.deletedEulerFactor",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

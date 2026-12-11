@@ -225,3 +225,6 @@ No such selection or balance is assumed here.
 ## Lean verification status
 
 `Yamamura.Research.PolylogRootWindows` compiles under Lean 4.36 and is kernel-checked: the Gaussian residue implication, prime-power lift identity, geometric sign inversion pairing including nonunit root classes, exact finite split, and the many-detector first-moment bound. Registered as graph node `polylog-root-windows-input`. The analytic assembly and pointwise selection remain unformalized.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PolylogRootWindows` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,232 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

@@ -54,3 +54,6 @@ Replay from the root:
 \]
 and then run \(\texttt{python3 Yamamura/Research/check\_split\_band3\_jet.py /tmp/band3-tail}\), \(\texttt{python3 scripts/verify.py}\). Python checks dense FLINT complementary resultants for each branch, Hensel evaluations and both source-degree controls for the first two prime-square rows. Lean checks the first-level finite arithmetic and explicit anchors; the general local linkage and the finite search are not Lean theorems. Next: an unconditional pointwise existence theorem for a split or regular witness at every prescribed prime root, not merely detection when a rare singular probe exists.
 
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.SplitBandThreeJet` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

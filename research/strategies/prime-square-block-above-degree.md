@@ -60,3 +60,7 @@ The group-theoretic endpoint, prime-adic norm reduction and actual low-support e
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PrimeSquareBlockDual` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.PrimeSquareBlockDual` compiles under Lean 4.36 and is kernel-checked: the dual-mask rank implication forcing above-degree independent rows, shortlist pressure bounds, upper relative split, and the ring logarithmic-derivative identity behind the multipoint fold. Registered as graph node `prime-square-block-dual-input`. The actual norm linkage and exhaustive low-support scan remain unformalized.

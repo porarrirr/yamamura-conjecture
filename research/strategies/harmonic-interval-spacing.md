@@ -38,3 +38,7 @@ python3 scripts/verify.py
 ```
 
 The next obligation remains to guarantee a suitable prime and a surviving nonsquare contribution at every prescribed degree. A concrete follow-up is to combine conductor packing with one independently known odd valuation for a moving prime, to rule out its competing conductor orbits in the same degree window.
+
+## Lean verification status
+
+`Yamamura.Research.HarmonicIntervalSpacing` compiles under Lean 4.36 and is kernel-checked: extra-layer capacity, the odd-relative-degree spacing `t(h+1)f+h+1`, short-window disjointness arithmetic, and the strict-Q3 anchors behind the torsion bonus and orbit-wise spacing theorem. Registered as graph node `harmonic-interval-spacing-input`. The Euler linkage and exact-multiplicity arguments remain unformalized.

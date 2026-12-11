@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "harmonic-interval-spacing-input": {
+      "title": "harmonic interval spacing input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.HarmonicIntervalSpacing",
+      "declaration": "Yamamura.Research.HarmonicIntervalSpacing.odd_gap",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

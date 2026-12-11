@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "reciprocal-midpoint-jet-input": {
+      "title": "reciprocal midpoint jet input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ReciprocalMidpointJet",
+      "declaration": "Yamamura.Research.ReciprocalMidpointJet.traceCoordinates",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

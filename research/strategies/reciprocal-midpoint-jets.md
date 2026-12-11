@@ -63,3 +63,7 @@ Lean verifies scalar algebra bridges; norm/trace identification, the Frobenius p
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.ReciprocalMidpointJet` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.ReciprocalMidpointJet` compiles under Lean 4.36 and is kernel-checked: normalized norm invariance, the midpoint trace-coordinate identity, factor parametrization of the hyperbola, reciprocal shadow-pair invariance and the square shadow product. Registered as graph node `reciprocal-midpoint-jet-input`. The reciprocal midpoint jet depth computation remains unformalized.

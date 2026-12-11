@@ -60,3 +60,6 @@ Replay:
     python3 scripts/verify.py
 
 Lean verifies scalar algebra bridges; norm/trace identification, the Frobenius product, and the factor count are written proofs. The remaining pointwise obstacle is to find a useful prime and band for each prescribed root rather than assuming a highest-band cell is available.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.ReciprocalMidpointJet` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

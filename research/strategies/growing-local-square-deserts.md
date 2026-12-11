@@ -185,3 +185,7 @@ odd-square degree, including those that defeat the growing prime bank.
 - Lean/Mathlib 4.36 ordinary verifier passed with 4,204 build
   jobs; both kernel replays, eight tests and import/axiom audit.
   Research imports: 4 direct / 3,280 transitive.
+
+## Lean verification status
+
+`Yamamura.Research.GrowingLocalDeserts` compiles under Lean 4.36 and is kernel-checked: root-period and identity-root algebra, geometric evaluation to 1 at harmonic roots, square scaling, dyadic modulo-8 arithmetic, and the K=250000 anchor residues behind the growing local-square desert construction. Registered as graph node `growing-local-deserts-input`. The analytic count, local-field linkage, and integer reconstruction remain unformalized.

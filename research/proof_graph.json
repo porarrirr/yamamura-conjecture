@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "growing-local-deserts-input": {
+      "title": "growing local deserts input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.GrowingLocalDeserts",
+      "declaration": "Yamamura.Research.GrowingLocalDeserts.period_value",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

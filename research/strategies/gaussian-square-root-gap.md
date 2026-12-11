@@ -36,3 +36,6 @@ The replay constructs the Gaussian bases and rounds with exact integers. It chec
     python3 scripts/verify.py
 
 Next obligation: an actual witness at a prescribed \(s\), rather than inside a shrinking relative neighborhood. Multi-detector counts or a better covering constant alone cannot remove the inverse-pair obstruction.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.GaussianSquareRootGap` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

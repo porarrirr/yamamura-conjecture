@@ -53,3 +53,7 @@ The replay computes 11 dense FLINT resultants from the original integer-source p
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.BandTwoPartialErasure` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.BandTwoPartialErasure` compiles under Lean 4.36 and is kernel-checked: coordinate-erasure compatibility for product/first/second signs and the exact s=83/s=165 nuisance-row consistency and incompatibility certificates. Registered as graph node `band2-partial-packet-erasure-input`. The residue-only limit argument beyond these finite rows remains unformalized.

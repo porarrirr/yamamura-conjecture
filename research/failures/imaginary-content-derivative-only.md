@@ -36,7 +36,11 @@ No assertion is made about global squareness of this
 shifted example. The opposite labels are **within** the
 upper packet, not the cross-conductor shifted collisions
 of #336. The actual constant-one content at the same
-degree is 1, and is not contradicted.
+degree is 1, and is not contradicted. At this very
+prime the actual nonidentity gcd is 1 and the actual
+full resultant residue is 15325, a nonsquare unit.
+Thus the shift changes an actual angular witness into
+a square local class with paired positive depths.
 
 Replay the function shifted_opposite_control in
 \`Yamamura/Research/check_actual_imaginary_content.py\`.

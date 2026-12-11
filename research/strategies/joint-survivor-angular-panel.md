@@ -29,3 +29,7 @@ The next obligation is not another unconditional density calculation. Force a mo
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.JointSurvivorAngularPanel` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.JointSurvivorAngularPanel` compiles under Lean 4.36 and is kernel-checked: the joint signed table, survivor splitting, exact coverage fraction `1133/1296`, and seed-interval arithmetic behind the three-prime weighted CRT join. Registered as graph node `joint-survivor-angular-panel-input`. The local linkage and PNT transfer remain unformalized.

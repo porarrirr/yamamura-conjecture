@@ -289,3 +289,6 @@ The first unresolved obligation is a pointwise negative full sign
 or an odd full valuation at each Q3 degree. The independent square
 block only forces crossings into nonsquare conductors under a
 hypothetical full square; it does not eliminate those crossings.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.MixedSquareAtomRank` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,204 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

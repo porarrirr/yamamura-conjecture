@@ -87,6 +87,17 @@ polynomial above. All zeros in the entire two scans are:
 | lower | 2657 | 2655 | 224 |
 | upper | 978239 | 469002 | 803435 |
 
+There is an independent optional upper evaluator which avoids a
+gcd altogether. At a split prime let $\zeta$ have order $N$,
+$u=(N+1)/2$, and fold the normalized coefficients modulo
+$X^N-1$ to $a_j$, $0\le j<N$. Form the cyclic convolution of
+$a_j\zeta^{u j^2}$ with $\zeta^{-u j^2}$ in $\mathbf F_p$.
+Its coefficient at $k$, multiplied by $\zeta^{u k^2}$, is
+$F_N(\zeta^k)$, by $jk=u(j^2+k^2-(j-k)^2)\bmod N$.
+Read only the indices not divisible by $q$. This is exact
+finite-field Bluestein summation, and the checker compares it
+against literal evaluations in 20 small controls.
+
 The other packet is regular at each of these primes. At each
 root evaluate $p^aF_N$ at its Teichmüller lift modulo $p^2$, with
 $a=0$ above degree. The displayed digits are the values after
@@ -188,6 +199,8 @@ rather than $p$.
 Python 3.12.16, python-flint 0.9.0, SymPy 1.14.0, GCC 14.2.0.
 Use --cutoff 47458321 for the shorter independent support replay, or
 --skip-moment-replay if the pinned moment certificate was already run.
+The alternative --upper-dft computes the upper roots by one cyclic
+convolution per prime; the default is the separate gcd route.
 Lean checks the progression arithmetic, parity cutoff, residual
 nonsquareness and prime support modulo 3, the rank-two test, and anchor arithmetic. The cyclotomic
 link, prime scan, and local digit arithmetic are separate proofs

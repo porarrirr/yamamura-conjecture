@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 from math import prod
 from pathlib import Path
+from random import Random
 from resource import RUSAGE_SELF, getrusage
 from struct import iter_unpack
 from subprocess import check_output
@@ -90,7 +91,51 @@ def critical_lift(q,p,r,top):
     return raw//p
 
 
-def exact_modular_sweep(exe,q,T):
+def upper_dft_roots(q,p,H):
+    """All primitive zeros via exact cyclic Bluestein, independently of gcd."""
+    n=q*q
+    assert (p-1)%n==0 and H.degree()==n
+    for g in range(2,p):
+        z=pow(g,(p-1)//n,p)
+        if pow(z,q,p)!=1:
+            break
+    assert pow(z,n,p)==1 and pow(z,q,p)!=1
+    w=pow(z,(n+1)//2,p)
+    zi,wi=pow(z,-1,p),pow(w,-1,p)
+    a=[int(c) for c in H.coeffs()]
+    a[0]=(a[0]+a.pop())%p
+    plus,minus=[1]*n,[1]*n
+    for j in range(1,n):
+        plus[j]=plus[j-1]*w%p
+        minus[j]=minus[j-1]*wi%p
+        w=w*z%p
+        wi=wi*zi%p
+    P=nmod_poly([x*y%p for x,y in zip(a,plus)],p)
+    Q=nmod_poly(minus,p)
+    product=P*Q
+    circular=product.truncate(n)+product.right_shift(n)
+    return [pow(z,k,p) for k in range(1,n) if k%q and not circular[k]]
+
+
+def check_dft():
+    random=Random(83)
+    count=0
+    for q in (3,5,7,11):
+        n=q*q
+        p=next(p for p in primerange(n+1,5000) if (p-1)%n==0)
+        x=nmod_poly([0,1],p)
+        primitive=[r for r in range(1,p) if pow(r,n,p)==1 and pow(r,q,p)!=1]
+        controls=[x**n-1, x**n-1+(x-primitive[0])*(x-primitive[-1])]
+        controls.extend(nmod_poly([random.randrange(p) for _ in range(n)]+[1],p)
+                        for _ in range(3))
+        for H in controls:
+            direct=[r for r in primitive if H(r)==0]
+            assert sorted(upper_dft_roots(q,p,H))==direct
+            count+=1
+    print(f"upper cyclic DFT: {count} direct-evaluation controls",flush=True)
+
+
+def exact_modular_sweep(exe,q,T,upper_dft=False):
     n=q*q
     lower_raw=check_output([str(exe),str(q),str(T),"lower83"],text=True).splitlines()
     low_rows=[tuple(map(int,r.split())) for r in lower_raw[:-1]]
@@ -110,7 +155,13 @@ def exact_modular_sweep(exe,q,T):
     upper=[]
     for (p,) in iter_unpack("<Q",top_raw):
         assert p>n
-        J=harmonic_mod(n,p).gcd(conductor(q,p,True))
+        H=harmonic_mod(n,p)
+        if upper_dft:
+            roots=upper_dft_roots(q,p,H)
+            assert len(roots)<=1
+            upper.extend((p,r) for r in roots)
+            continue
+        J=H.gcd(conductor(q,p,True))
         if J.degree()<=0:
             continue
         assert J.degree()==1, (p,J)
@@ -151,11 +202,13 @@ def main():
     parser.add_argument("--smoke",action="store_true")
     parser.add_argument("--skip-moment-replay",action="store_true",
                         help="reuse the pinned #674 upper odd-sector certificate")
+    parser.add_argument("--upper-dft",action="store_true")
     parser.add_argument("--cutoff",type=int,choices=(83**4,10**9),default=10**9)
     args=parser.parse_args()
     t=monotonic()
     ideal=pinned(args.ideal,"yam_ideal",IDEAL_BLOB)
     check_sieves(args.sieve)
+    check_dft()
     if args.smoke:
         return
 
@@ -164,7 +217,7 @@ def main():
     assert ideal.lower_odd(q,2)==1
     if not args.skip_moment_replay:
         assert ideal.exact(q,2,True)==(1,1)
-    rows=exact_modular_sweep(args.sieve,q,args.cutoff)
+    rows=exact_modular_sweep(args.sieve,q,args.cutoff,args.upper_dft)
     assert rows==[(167,147,55),(997,798,996),(2657,2655,224),(978239,469002,803435)]
     low=[p for p,_,_ in rows[:3]]
     high=[rows[3][0]]

@@ -63,3 +63,7 @@ Replay the exact Python/FLINT checker. It independently lifts the order-801 root
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.InertBandThreeJet` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.InertBandThreeJet` compiles under Lean 4.36 and is kernel-checked: root-pair order certificates at 179 and its squared lift, the stable-cell jet classification over all 179 cells (93 square / 86 nonsquare / none vanished), anchor quartiles and the exact fibre table. Registered as graph node `inert-band3-jet-input`. The full inert Band-3 squareclass resolution remains unformalized.

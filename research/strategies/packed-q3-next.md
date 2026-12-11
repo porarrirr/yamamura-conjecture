@@ -38,3 +38,7 @@ Even a complete finite range leaves the unbounded pointwise obligation unchanged
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PackedQ3Next` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.PackedQ3Next` compiles under Lean 4.36 and is kernel-checked: odd endpoints and adjacent-root exclusion windows for dyadic blocks K=74/75, exact odd-square counts totalling 16,280,239,834, the three-functional binary-line obstruction and the outside-forcing mask lemma. Registered as graph node `packed-q3-next-input`. The external scan rows remain unformalized.

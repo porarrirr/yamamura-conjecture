@@ -152,3 +152,7 @@ proofs, not linked Lean endpoints. This rules out a fixed
 small-prime strategy for some whole blocks; it does not
 provide the needed degree-adaptive prime for those blocks
 or resolve the rational conjecture.
+
+## Lean verification status
+
+`Yamamura.Research.SeptimalSquareSelector` compiles under Lean 4.36 and is kernel-checked: the leading harmonic identities in characteristic 7, the half-order residue identities for bands 3 and 5, and the exact weighted count behind the 77/150 root-density. Registered as graph node `septimal-square-selector-input`. The local-square classification assembly and the density analysis remain unformalized.

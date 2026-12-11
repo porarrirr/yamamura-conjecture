@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "split-pair-product-cuts-input": {
+      "title": "split pair product cuts input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SplitPairProductCuts",
+      "declaration": "Yamamura.SplitPairProductCuts.geometric_depth_cut",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

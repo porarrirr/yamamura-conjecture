@@ -93,3 +93,7 @@ Lean verifies the strict complex norm bound for the actual harmonic leading poly
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.SplitPairProductCuts` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (5,908 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.SplitPairProductCuts` compiles under Lean 4.36 and is kernel-checked: complement product carrying, chain steps, double-root evaluation, gcd cuts, and the geometric depth cut behind the moving-band support gap. Registered as graph node `split-pair-product-cuts-input`. Cyclotomic/resultant-height linkage and the asymptotic conclusions remain unformalized.

@@ -80,3 +80,7 @@ No universal inverse-order selection is possible. For the degrees ruled out in t
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.InverseOrderAtoms` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (5,908 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.InverseOrderAtoms` compiles under Lean 4.36 and is kernel-checked: the mod-8 residue forcing of `Φ_{2d}(2)`, exact order-d roots of the atom, the inverse offset geometric criterion, parity-product arithmetic, and cofactor equivalences. Registered as graph node `inverse-order-atoms-input`. Integral Möbius/Jacobi assembly and the complete discriminant argument remain unformalized.

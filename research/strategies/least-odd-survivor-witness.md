@@ -27,3 +27,6 @@ Lean checks exponent transport, reduced residues, anchor bands and the four fina
     python3 scripts/verify.py
 
 First unresolved obligation: select an odd witness on the other root classes without extending a fixed list indefinitely. In particular, #607's density-one theorem still permits pointwise exceptions; the exact witnesses here do not close that gap.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.LeastOddSurvivorWitness` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

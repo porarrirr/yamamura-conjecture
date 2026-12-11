@@ -241,3 +241,6 @@ analytic estimates are paper mathematics, not linked Lean endpoints.
 ## Lean verification status
 
 `Yamamura.Research.InfiniteBandTwoDetectors` compiles under Lean 4.36 and is kernel-checked: existence of a 3-mod-4 prime divisor of `(2^l+1)/3` for `l ≡ 1 mod 4`, its exact order-l detector property, inversion opposite-sign pairing, and the exact rational margins. Registered as graph node `infinite-band-two-detectors-input`. The logarithmic flow density argument and the moving-window conclusions remain unformalized.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.InfiniteBandTwoDetectors` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,200 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

@@ -55,3 +55,7 @@ The exact replay tests local Euler and inverse-factor identities at 302 odd prim
     python3 scripts/verify.py
 
 The remaining pointwise gap is a witness at the prescribed degree. The cutoff also cannot be raised by these estimates to a primorial beyond fixed logarithmic powers of the detector scale without revisiting the short-interval remainder.
+
+## Lean verification status
+
+`Yamamura.Research.PolylogForbiddenGaussianGap` compiles under Lean 4.36 and is kernel-checked: omitted-class Euler factor algebra, deleted Euler factor identities, weight-at-one corrections, and exact anchor bands/congruences behind the growing forbidden-cutoff Gaussian sieve. Registered as graph node `polylog-forbidden-gaussian-gap-input`. The sieve uniformity and discriminant bridge remain unformalized.

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "penultimate-prime-square-panel-input": {
+      "title": "penultimate prime square panel input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PenultimatePrimeSquarePanel",
+      "declaration": "Yamamura.Research.PenultimatePrimeSquarePanel.shared_cell_balance",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

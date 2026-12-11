@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "mixed-square-atom-rank-input": {
+      "title": "mixed square atom rank input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.MixedSquareAtomRank",
+      "declaration": "Yamamura.Research.MixedSquareAtomRank.triangular_rank",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

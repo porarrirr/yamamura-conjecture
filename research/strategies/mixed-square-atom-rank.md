@@ -292,3 +292,7 @@ hypothetical full square; it does not eliminate those crossings.
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.MixedSquareAtomRank` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,204 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.MixedSquareAtomRank` compiles under Lean 4.36 and is kernel-checked: dyadic separation of the exact denominator, radical deficit arithmetic, triangular rank of balanced indices, odd numerator preservation, and the marked Band-2 arithmetic behind the mixed square conductor ranks. Registered as graph node `mixed-square-atom-rank-input`. The analytic majorant and rank-128 conductor arguments remain unformalized.

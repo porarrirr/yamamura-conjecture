@@ -197,3 +197,7 @@ collision exclusion by itself does neither.
   both kernel replays and the import/axiom audit, with
   6 direct and 2,900 transitive research imports. Eight
   repository tests passed. There is no final endpoint.
+
+## Lean verification status
+
+`Yamamura.Research.ReciprocalDynamics` compiles under Lean 4.36 and is kernel-checked: reciprocal trace recursion and doubling, torsion propagation under repeated powers, signed harmonic triple terms, and the abstract height computation behind the all-even-gap reciprocal collision bound. Registered as graph node `all-gap-reciprocal-dynamics-input`. The 2-adic dominance argument, Voutier height bound, and discriminant linkage remain unformalized.

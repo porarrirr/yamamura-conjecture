@@ -56,3 +56,6 @@ python3 scripts/verify.py
 ```
 
 The first remaining obligation is to make this finite certification pointwise over every odd square: neither finding a ramified prime nor resolving its local class guarantees a surviving nonsquare, as the deep cancellation example shows.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.StratifiedRamifiedSquareclass` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

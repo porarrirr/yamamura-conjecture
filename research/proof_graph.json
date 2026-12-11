@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "coset-cofactor-jets-input": {
+      "title": "coset cofactor jets input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CosetCofactorJets",
+      "declaration": "Yamamura.Research.CosetCofactorJets.shifted_jet_uniqueness",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

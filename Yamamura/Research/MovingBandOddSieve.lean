@@ -1,10 +1,12 @@
 module
 
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.FieldSimp
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.FieldSimp
+
+public section
 
 namespace Yamamura.Research.MovingBandOddSieve
 

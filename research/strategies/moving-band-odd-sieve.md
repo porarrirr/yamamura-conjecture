@@ -173,3 +173,7 @@ be nonsquare; that is a separate moving-sign problem.
 
 
 Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.MovingBandOddSieve` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,198 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).
+
+## Lean verification status
+
+`Yamamura.Research.MovingBandOddSieve` compiles under Lean 4.36 and is kernel-checked: the cleared rational-sum degree/root bound `gap_roots_bound`, gap budgets, band/valuation parity, and the 12 anchor digits behind the synchronized moving-prime blockwise theorem. Registered as graph node `moving-band-odd-sieve-input`. The analytic prime theorem and full local linkage remain unformalized.

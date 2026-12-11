@@ -47,3 +47,6 @@ python3 scripts/verify.py
 ```
 
 The pointwise remainder is concrete: the $(+,+)$ classes alone occupy $163/648$ of these windows, and this pair of leading bands does not occur in every block. One needs a moving prime or a structural witness that covers the survivors.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.PenultimatePrimeSquarePanel` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

@@ -220,3 +220,6 @@ at least one prime at every prescribed degree, or derive an odd
 valuation by a different argument. The pointwise prime and the
 large core are now guaranteed; no uniform parity of the core or
 nonzero condition on the whole band has been established.
+
+
+Lean verification record: Lean 4.36.0 compiles `Yamamura.Research.NearRootReciprocalTail` with no `sorry`; PASS 8 repository unit tests; full `python3 scripts/verify.py --report .lake/imports.json` PASS (4,196 build jobs; kernel replays of the research module(s) and `Yamamura.Target`; import/axiom audit clean).

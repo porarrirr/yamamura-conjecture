@@ -196,12 +196,13 @@ Set $M_i=\operatorname{lcm}_{1\le f\le b_i}(p_i^f-1)$,
 $M=\operatorname{lcm}_i M_i$, and $P=p_1p_2p_3$.
 The nine finite gates $\gcd(p_j,M_i)=1$ hold (including the
 trivial self-gates); Lean and the exact script check all exponents
-in the stated ranges. Fix $e=\varphi(M)$, and take
-$t=P^e u$ with $u\equiv1\bmod PM$. Then $t/p_i^e\equiv1\bmod M_i$
-and $v_{p_i}(t)=e$ for all $i$. For $n=N t^2$, its tame part at
-$p_i$ is therefore $N$ modulo $M_i$. Every nonzero root of
-$L_{b_i}$ has residue degree at most $b_i$, hence order dividing
-$M_i$. This preserves exactly the seed's eligible leading roots.
+in the stated ranges. Take $t=P u$ with $u\equiv1\bmod PM$.
+Here $t$ is odd because $M$ is even. Then $v_{p_i}(t)=1$ and $t/p_i$ is coprime to $M_i$.
+At $n=N t^2$, the tame part at $p_i$ is $N(t/p_i)^2$.
+Every nonzero root of $L_{b_i}$ has degree at most $b_i$ and
+order dividing $M_i$. Since the tamely added factor $(t/p_i)^2$
+is coprime to $M_i$, divisibility by any such order is unchanged.
+This preserves exactly the seed's eligible leading roots.
 
 Choose $\delta>0$ with
 $2\delta<\min(\log((N+1)/N),\log((7\cdot 2^{12}/4)/N))$.
@@ -212,23 +213,23 @@ simultaneously. Indeed take integers approximating the
 corresponding fractional parts to arbitrarily small precision;
 either the integers are unbounded or one is an exact common
 return and its multiples suffice. Round
-$\exp((y+\delta)/2)/P^e$ to a positive $u\equiv1\bmod PM$.
+$\exp((y+\delta)/2)/P$ to a positive $u\equiv1\bmod PM$.
 For sufficiently large $y$ the resulting
 $2\log t$ differs from $y+\delta$ by less than $\delta/4$.
 Thus $\lfloor n/p_i^{k_i}\rfloor=N$ for every $i$, and
 $n/2^K$ lies between $N$ and $N\exp(2\delta)$, so $n$ lies in
-strict Q3. Also $k_i\ge2e$ eventually.
+strict Q3. Also $k_i\ge2$ eventually.
 
 At $p_i$ the normalization exponent is $k_i+1$. Modulo $p_i^2$
 only indices divisible by $p_i^{k_i}$ need be kept, and they
 reindex through the original degree $N$. At the unique eligible
 split tame root the Teichmüller lift is fixed under $p_i$-powering,
 so the same shifted nonzero digit $54,995,223$ occurs
-respectively. Wild roots have order dividing $p_i^{2e}$ and
-are invisible at these indices. Thus exactly $p_i^{2e}$ critical
+respectively. Wild roots have order dividing $p_i^2$ and
+are invisible at these indices. Thus exactly $p_i^2$ critical
 points have normalized valuation one, all others being units.
 The original discriminant valuation is
-$2e-(k_i+1)(n-1)+p_i^{2e}$, odd at each $p_i$.
+$2-(k_i+1)(n-1)+p_i^2$, odd at each $p_i$.
 This gives infinitely many actual strict-Q3 odd squares with all
 three specified odd-valuation primes, in contrast to lifting
 one $p_i$ at a time.

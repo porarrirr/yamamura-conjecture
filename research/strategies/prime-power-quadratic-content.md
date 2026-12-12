@@ -164,3 +164,137 @@ independent modular relative norms in six actual degrees,
 including \(3^8\) and \(13^4\). Lean checks the dyadic
 identity and the even count; field and resultant
 arguments are written above. Target unchanged.
+
+## The \(q=3\) boundary and two actual cancellation families
+
+A single prime in the bad-content sector is possible on the
+fixed harmonic input, even with a locally square determinant.
+At \(n=3^{90}\), \(p=163\) (band 8), there are just two
+depth-one split contacts, with order-\(3\) projections
+\(104,58\bmod163\), mutually inverse. Both embeddings of
+the Eisenstein quadratic field are met, so \(v_{163}(g)=1\).
+Here \((3/163)=-1\), the full angular unit is \(58\) (square)
+and the ordered Hasse pair is \((+,-)\).
+At \(n=3^{114}\) and the same \(p\) (band 19), the two
+depth-one contacts project to \(104,104\), so \(v_{163}(g)=0\).
+The full angular unit is \(22\) (square) and the ordered Hasse
+pair is \((-,+)\). These are local conditions only.
+At the actual \(3^{56},p=17\), band 7 has a single irreducible
+quadratic of order 9 and depth one; \(v_{17}(g)=1\), and
+the full angular unit \(7\bmod17\) is nonsquare. Thus the
+ten-band inert exclusion really needs the restriction \(q\ge5\).
+
+For the two split examples the same local behavior occurs
+at infinitely many strict-Q3 exponents of 3. Here is the
+recurrence without any assumption of independence of
+logarithms. Fix \(E_0=90\) or \(114\), \(p=163\), and the
+exact initial first two base-\(p\) digits of \(3^{E_0}\).
+For a monic leading band polynomial of degree \(b\)
+and its two-root contact factor, the regular unit
+can be read from \(X^{3^E}\) modulo their product times
+\(X-1\). The nonzero roots of this modulus have orders
+dividing \(\operatorname{lcm}_{d\le b+2}(p^d-1)\),
+and all multiplicities are \(<p\). Thus it suffices to
+preserve \(3^E\bmod L\) where \(L=p\operatorname{lcm}_{d\le b+2}(p^d-1)\).
+The \(3\)-part of \(L\) is less than \(3^{E_0}\): indeed
+each \(v_3(p^d-1)=v_3(p-1)+v_3(d)\le6\).
+Preserve the prime-to-3 part by taking \(E-E_0\) a
+multiple of its multiplicative order for 3 and taking
+that increment even. This keeps the contacts and regular unit.
+
+For the lifted split roots Teichmüller powers of \(p\)
+act as the identity, and after stripping the maximal
+power of \(p\) the value modulo \(p^2\) depends just on
+the first two base-\(p\) digits (the normalized constant
+is zero). Along the indicated progression, simultaneous
+returns of \(E\log_p3\) and \(E\log_2 3\) modulo 1 near
+their starting values occur for arbitrarily large \(E\),
+by compactness of the two-dimensional torus. For example,
+subtract two terms in the same cell of an arbitrarily
+fine finite partition, choosing increasingly separated
+terms, or use exact period if the orbit is finite.
+A sufficiently small return preserves the two leading
+digits and strict Q3 because \(E_0\) is strictly inside
+both relevant intervals and \(p\nmid3^{E_0}\).
+This propagates the opposite-side and same-side examples
+separately. Therefore neither the existence of a local
+square nor the ordered local signs allow either side of
+the content test to be suppressed. An argument about
+the **combined** sites is still necessary.
+
+The additional Python controls lift each split/non-split
+contact modulo \(p^2\), compute the exact complementary
+resultant, and check the unit, quadratic side and two signs.
+No new Lean claims are used by this follow-up.
+
+## Uniform growing top-layer inert cutoff
+
+Write the degree as \(n=q^E\) and fix a top distance \(J\ge0\)
+with \(E>2J\). Suppose \(p\le n\) is inert in \(k\) and a
+contact of order \(d=q^j\), \(j\ge E-J\), has residue degree
+\(f=2r\) satisfying \(r\le\nu=\lfloor\log_p n\rfloor\).
+Then \(p^r+1\equiv0\bmod q^j\), so \(p^\nu\ge q^j-1\)
+and the leading band is at most \(q^{E-j}\le q^J\):
+\(n/(q^j-1)<q^{E-j}+1\) since \(2j>E\).
+The bound on bands also has the elementary Lean inequality
+`band_from_conductor`. The reciprocal resultant bound above
+now gives
+\[
+                    p\le B=2^{11(q^J)^2}.
+\]
+Indeed \(m<b\), \(L_b\le4^{2b}\), and
+\(2m\log_2 L_b+m^2\log_2 5<11b^2\).
+
+On the other hand, let \(2r_0=\operatorname{ord}_q(p)\).
+The kernel of \((\mathbb Z/q^j)^\times\to
+(\mathbb Z/q)^\times\) is a \(q\)-group, so
+\(r=r_0q^s\). Since \(p^{r_0}\equiv-1\bmod q\)
+and \(q\) is odd, lifting the exponent gives
+\(v_q(p^r+1)=v_q(p^{r_0}+1)+s\). Consequently
+\[
+ q^{E-J}\le q^j
+ \le (p^{r_0}+1)q^s
+ \le (B^{(q-1)/2}+1)\, E\lceil\log_2 q\rceil .
+ \tag{2}
+\]
+This is a numerical obstruction independent of \(p\).
+For every fixed \(q,J\), (2) fails for all sufficiently
+large \(E\). More generally it fails on
+\(J\le \tfrac12\log_q E-O_q(1)\) once \(E\) is large,
+because the logarithm of \(B\) has size \(O(q^{2J})\).
+Thus **all** inert contacts with \(f/2\le\nu\) in
+a growing top range of conductors are excluded, rather
+than just the quadratic residue degree or a fixed
+list of primes. This complements the \(p\equiv1\bmod q\)
+cutoff of [#598](https://github.com/porarrirr/yamamura-conjecture/pull/598),
+without addressing the remaining \(f/2>\nu\) sector or
+split-prime opposite-half contributions.
+
+**Both local tests can pass at the very same actual site.**
+At \(n=3^{1102}\), \(p=163\), the exact band is 31, the
+two contacts are \(X^2+104X+81\), and their order-\(3\)
+projections are \(104,58\), on opposite sides. Both depths
+are one; \(v_{163}(g)=1\) and \((3/163)=-1\). The complementary
+unit is \(47\), the full angular unit \(77\) is square,
+and the ordered Hasse pair is the required \((-,+)\).
+This fulfills the square, both sign, and bad-content
+patterns **at that site**, on an unshifted actual input.
+It does not assert that conditions at all other sites
+agree. Indeed \(p=29\) gives an independent nonsquare:
+band 6 has no contact and the normalized full angular
+unit is \(2\), a nonresidue.
+
+The same argument for torus returns applies with \(E_0=1102\).
+At \(163\) allow \(b+2=33\) in the period bound, giving
+\(v_3(L)\le7\). Multiply the finite congruence modulus
+by \(29\operatorname{lcm}_{d\le7}(29^d-1)\); its
+\(3\)-part is also bounded far below \(E_0\).
+Add \(\log_{29}3\) to the two torus coordinates, which
+preserves the first band at the independent prime.
+The paired false local signal and the independent true
+rational witness therefore persist together at infinitely
+many actual strict-Q3 powers of 3. This rules out a proof
+that uses just the existence of a locally square site
+with both ordered signs and its required content bit
+to infer the all-site incompatibility without checking
+the other places.

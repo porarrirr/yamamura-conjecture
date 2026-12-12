@@ -136,6 +136,65 @@ is genuinely needed. The shift is not a counterexample
 to the original polynomial; it rules out omitting the
 correction in this broader identity.
 
+### More than inversion: all involutions at tame primes
+
+For a mixed conductor, even residue degree does **not**
+necessarily put inversion in the decomposition group.
+For example at \(d=15,p=11\), the degree is 2 but
+the Frobenius involution is 11, not \(-1\bmod15\).
+Nevertheless **all even-residue-degree tame support
+can be removed squareclass-preservingly**.
+
+In a fixed odd cyclotomic conductor let
+\(H=\mathrm{Gal}(K_d/\mathbf Q)[2]\), the subgroup of
+elements of order dividing two. Starting with the
+integral harmonic ideal, process all nonidentity
+\(\sigma\in H\) in any fixed order. At each step, remove
+\(\gcd(I,\sigma I)\) only away from primes ramifying in
+\(K_d\), and continue with the residual integral ideal.
+Each removed tame norm is square: nonfixed prime pairs
+remove the same minimum depth on both sides; a fixed
+prime has \(\sigma\) in its unramified cyclic
+decomposition group, so its residue degree is even.
+Equivalently the stable tame gcd ideal descends to
+the index-two fixed field. Ramified factors can be
+left unchanged in these additional steps.
+
+After processing \(\sigma\), the residual ideal is
+tame-coprime to its \(\sigma\)-translate and subsequent
+divisions cannot restore a common prime. At an even
+residue degree the corresponding cyclic decomposition
+group has a nontrivial involution; its step deletes
+that whole tame support. At odd residue degree the
+action of \(H\) is free, and distinct primes in one
+\(H\)-orbit are related by an involution. The residual
+ideal thus has at most one prime in each such orbit.
+The residual ideal may depend on the order of peeling,
+but its rational norm squareclass does not. This is
+valid for every odd-square degree; it still allows
+overlap between different orbits or different
+conductors, and does not imply a private odd witness.
+
+For the fixed field \(F=K_d^H\), the surviving tame
+primes split completely in \(K_d/F\), since their
+odd-order decomposition subgroup meets \(H\) trivially.
+The sparse property makes norm to \(F\) parity-faithful
+for the surviving **ideals**: each prime of \(F\)
+receives at most one residual valuation, with relative
+residue degree one. Thus one can take a factor-\(|H|\)
+field degree reduction without creating another tame
+cancellation there. Projection from \(F\) down to
+\(\mathbf Q\) can still add different prime valuations.
+
+There are 900 exact decomposition-coset controls over
+nine conductors, with 730 even-degree deletions and
+170 odd-degree sparsity checks. These are valuation
+models, not searches for harmonic counterexamples.
+At \((d,p)=(15,11)\), a single prime ideal persists
+under inversion-only peeling and disappears under
+the actual Frobenius involution, demonstrating the
+different scope of the two reductions.
+
 ## An unconditional global angular formula
 
 Write \(T_o=T/2^{v_2(T)}\) and let

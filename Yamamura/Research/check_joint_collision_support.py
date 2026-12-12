@@ -209,5 +209,5 @@ if __name__=="__main__":
     actual_two_contacts()
     for q in args.q:
         data=exact(q,check_direct=q<=7)
-        if q in (5,7,29,41):
+        if q in (5,7,29,41,59):
             assert data==(1,1,1,True)

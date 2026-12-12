@@ -125,6 +125,14 @@ def upper_control(n,p,M,reflected):
     else:
         assert E==g
     assert E.degree()*(len(C)+1)<=I.degree()
+    if reflected:
+        revI=reverse(I,p)
+        Z=I+x*revI
+        assert M*x*Z.derivative()==(n+M)*x*revI
+        assert (n+M)%p
+        EZ=euler_gcd(Z,p,len(C)+2).gcd(torsion)
+        assert not (EZ % g)
+        assert g.degree()*(2*M+1)<=v+1
     return g
 
 
@@ -232,12 +240,15 @@ def examples():
         Q=lower_control(b,p,M,refl)
         assert radical_degree(Q)<=cap
         print("strict pooled cut:", n,p,ds,req,cap,"actual compressed radical degree",radical_degree(Q))
-    for n,d,p in ((441,49,443),(3249,3249,3257),(441,441,457),(12321,12321,12401)):
+    for n,d,p in ((441,49,443),(3249,3249,3257),(441,441,457),(441,441,487),(12321,12321,12401),(14161,14161,14633)):
         assert strict_q3(n) and n%d==0 and isprime(p) and p>n
         f,M,R=odd_contact_requirement(d,p,True)
         v=n//M
         assert (M+1)*R<=v  # previous multiplicity bound does not exclude the pair
-        assert p-n<M or v<2*M*R
+        assert p-n<M or v+1<(2*M+1)*R
+        if n==14161:
+            assert (2*M-1)*R<=v-1 and 2*M*R<=v
+            assert M*R<=p-n and 3*M*R<=n+1
         assert primitive_gcd(n,d,p,True,True).degree()==0
         assert upper_control(n,p,M,True).degree()<R
         print("strict above-degree cut:", n,d,p,f,M,R,v,"gap",p-n)

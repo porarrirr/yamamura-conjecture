@@ -1,6 +1,6 @@
 # Pooled Euler multiplicity bounds for reciprocal harmonic fibres
 
-[Scope on #1](https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7640156428), research on the exploration node target. Related #79 (Cauchy rank), #625 (above-degree ordinary Euler integration), #660 (effective CRT kernel), #679 (reciprocal support), #698 (limits of sign-only noncancellation), and #701 (prime-power Cauchy refinements). No change to the fixed theorem or selected route.
+[Scope on #1](https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7640156428), research on the exploration node target. Related #79 (Cauchy rank), #84 (reflected homogeneous rows above degree), #625 (above-degree ordinary Euler integration), #660 (effective CRT kernel), #679 (reciprocal support), #698 (limits of sign-only noncancellation), and #701 (prime-power Cauchy refinements). No change to the fixed theorem or selected route.
 
 The new point is a **multiplicity budget shared by all actual conductors**. Incomplete harmonic rows below the degree admit separate integrations; reflection makes their multiplicity larger if an inverse fibre also survives. Above the degree, reflection can be integrated jointly with the real constant-one row, or yields an exact contradiction when the prime is very close to the degree.
 
@@ -76,13 +76,47 @@ Consequently the complete reciprocal fibres above degree have
 $$
 2M R\le v=n/M,\qquad\text{equivalently }2M^2R\le n .
 $$
-With no reflection the same integration uses just offsets $1-M,\ldots,0$ and recovers #625's $(M+1)R\le v$. Thus the new estimate actually sharpens the former multiplicity bound, even when the latter is pooled across conductors. At $M=1$ there is no improvement; in particular this does not settle primitive fully split pairs.
+With no reflection the same integration uses just offsets $1-M,\ldots,0$ and recovers #625's $(M+1)R\le v$. The homogeneous reflected rows by themselves give #84's
+$(2M-1)R\le v-1$ in this separated range. The extra constant-one row
+was not included there. In the short-gap branch one may also use
+#657's trace-gap budget, which already excludes these shapes by a
+different argument; the direct argument here shows the explicit
+role of the constant.
+
+There is a further symmetrization. Put $B=(D Q_C)/Y$, of degree
+$v-1$. Its coefficient of $Y^j$ is the inverse product of the
+homogeneous-row denominators at $j$. Reflection permutes the
+$2M-2$ homogeneous offsets and changes all denominator signs
+under $j\mapsto v-1-j$. Therefore $B$ is reciprocal. Define
+$$
+Z=Q_C+Y^{v+1}Q_C(1/Y).
+$$
+Its derivative in Euler notation satisfies the exact identity
+$D Z=M(v+1)Y^{v+1}Q_C(1/Y)$: the two $YB$ terms cancel. The scalar
+$M(v+1)=n+M$ is nonzero mod $p$ because $p\ge n+M$ and $n+M$ is
+even. Both summands vanish at each reciprocal fibre. The derivative
+has multiplicity exactly $2M$ there, so $Z$ has multiplicity exactly
+$2M+1$. Its degree is $v+1$ since $Q_C(0)\ne0$. This sharpens the pooled bound to
+$$
+                      (2M+1) R\le v+1.
+$$
+For $M=1$ this recovers the familiar global reciprocal triple
+capacity of #673; it does not exclude a lone split pair. The
+[arbitrary-rotation reflection](reflected-arbitrary-rotations.md)
+makes a distinct conditional cut for fully split configurations.
 
 ## Strict controls and exact replay
 
 * Below degree at actual Q3 $n=441$, $p=29$, $d=63$, one has $b=15$, $M=3$, $f=6$. The earlier additive Cauchy bound allows this candidate; the single short polynomial now needs multiplicity 3 at both descended roots, beyond its degree 4. At $13225,229,d=575$ the ordinary Euler budget permits the orbit but reflection excludes it (the orbit is inverse-stable).
 * At $441,43$, conductors 9 and 63 could each fit the ordinary budget, but cannot coexist. At $3249,113$ the reciprocal bound allows either conductor 9 or 171 separately, but not both. These are global pointwise exclusions of pooled shapes, not verified active collisions.
-* Above degree at $441,457$ the primitive conductor 441 has $f=21$, $M=7$, two inverse orbits would contribute $R=6$, and $v=63$. The previous pooled ordinary bound gives 48 versus 63; the new requirement is 84. At $3249,3257$ the primitive reciprocal pair passes the earlier budget but is excluded by the constant-row contradiction. Full primitive gcds independently confirm the stated exclusions.
+* Above degree at $441,457$ the primitive conductor 441 has $f=21$, $M=7$, two inverse orbits would contribute $R=6$, and $v=63$. The previous pooled ordinary bound gives 48 versus 63; the new requirement is 84. At $3249,3257$ the primitive reciprocal pair passes the earlier budget but is excluded by the constant-row contradiction. For a strict improvement even over #84 and #657, at actual Q3
+$n=14161=119^2$, $p=14633$, $d=14161$, one has $f=204$,
+$M=17$, $v=833$, and proposed reciprocal union $R=24$.
+The #84 budget gives $792\le832$, the un-symmetrized test gives
+$816\le833$, the global reciprocal triple count passes, and the
+short-gap budget gives $408\le472$. Symmetrization instead needs
+$840\le834$ and excludes the pair. Full primitive gcds independently
+confirm the exclusions.
 * Over $\mathbb F_{179}$ the genuine harmonic row $H_{154}$ has a complete $M=3$ fibre above $y=103$, but not its inverse. This even-order $y$ is **not** a Yamamura odd-degree example; it controls the need for the reciprocal hypothesis.
 
 Replay with CPython, SymPy and python-flint:

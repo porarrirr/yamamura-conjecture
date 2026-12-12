@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.Algebra.Order.Group.Multiset
 public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.FieldSimp
 
 @[expose] public section
 
@@ -13,6 +14,34 @@ open Polynomial
 /-- The Euler operator used by the integrated harmonic rows. -/
 noncomputable def euler {K : Type*} [Field K] (P : K[X]) : K[X] :=
   derivative P * X
+
+/-- Euler differentiation is diagonal in the monomial basis. -/
+theorem coeff_euler {K : Type*} [Field K] (P : K[X]) (j : ℕ) :
+    (euler P).coeff j = (j : K) * P.coeff j := by
+  cases j with
+  | zero => simp [euler]
+  | succ j =>
+    rw [euler, coeff_mul_X, coeff_derivative]; simp [mul_comm]
+
+noncomputable def shiftedEuler {K : Type*} [Field K] (M a : K) (P : K[X]) :
+    K[X] := C M * euler P + C a * P
+
+noncomputable def applyOffsets {K : Type*} [Field K] (M : K)
+    (offsets : List K) (P : K[X]) : K[X] :=
+  offsets.foldr (shiftedEuler M) P
+
+/-- The coefficient action underlying each deleted-pole row identity. -/
+theorem coeff_applyOffsets {K : Type*} [Field K] (M : K)
+    (offsets : List K) (P : K[X]) (j : ℕ) :
+    (applyOffsets M offsets P).coeff j =
+      (offsets.map (fun a => M*(j : K)+a)).prod * P.coeff j := by
+  induction offsets with
+  | nil => simp [applyOffsets]
+  | cons a as ih =>
+    simp only [applyOffsets, List.foldr_cons, shiftedEuler, coeff_add, coeff_C_mul,
+      coeff_euler, List.map_cons, List.prod_cons] at ih ⊢
+    rw [ih]
+    ring
 
 /-- At a nonzero point, vanishing Euler jets imply vanishing derivative jets. -/
 theorem eval_iterate_derivative_of_euler_jets
@@ -117,5 +146,24 @@ theorem pooled_pair_exclusion :
 
 theorem above_reciprocal_strict_cut : (7+1)*6 ≤ 441/7 ∧
     441/7 < 2*7*6 := by decide +kernel
+
+theorem reciprocal_symmetrization_strict_cut :
+    (2*17-1)*24 ≤ 14161/17-1 ∧
+    2*17*24 ≤ 14161/17 ∧
+    14161/17+1 < (2*17+1)*24 := by decide +kernel
+
+/-- The leading-jet cancellation at an arbitrary pair of reciprocal
+    rotation intersections leaves this nonzero next coefficient. -/
+theorem reflected_slope_difference {K : Type*} [Field K]
+    (n k x a : K) (h : k+2 ≠ 0) :
+    ((n-1)*x-2*a)/(k+2) -
+      ((n-1)*x-((n-1-2*k)*x+2*a)/(k+2)) = -k*(n+1)*x/(k+2) := by
+  field_simp
+  ring
+
+/-- The leading Euler scalar in the final symmetrization cannot be the
+    residue characteristic in the separated, odd-degree regime. -/
+theorem n_add_M_lt_p (n M p : ℕ) (hn : n%2=1) (hM : M%2=1) (hp : p%2=1)
+    (hgap : n+M ≤ p) : n+M < p := by omega
 
 end Yamamura.Research.ReflectedEulerCapacity

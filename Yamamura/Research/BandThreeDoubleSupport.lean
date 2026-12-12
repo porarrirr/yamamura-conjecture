@@ -42,4 +42,19 @@ theorem quadratic_multiplication {R : Type*} [CommRing R]
     (a+b*u)*(c+d*u) = (a*c-48*b*d)+(a*d+b*c-6*b*d)*u := by
   linear_combination b*d*hu
 
+/-- In mixed degree A*q^E, the full q-order case has a bounded
+cofactor, uniformly in q. -/
+theorem bounded_top_cofactors {A q E p : ℕ} (hp : 1 < p)
+    (hbound : p ≤ A*q^E) (hd : q^E ∣ p-1) :
+    ∃ k, 0 < k ∧ k < A ∧ p = k*q^E+1 := by
+  obtain ⟨k,hk⟩ := hd
+  rw [Nat.mul_comm] at hk
+  have hp' : p = k*q^E+1 := by omega
+  have hlt : k*q^E < A*q^E := by omega
+  refine ⟨k, ?_, Nat.lt_of_mul_lt_mul_right hlt, hp'⟩
+  by_contra! hh
+  have hz : k = 0 := by omega
+  simp [hz] at hp'
+  omega
+
 end Yamamura.Research.BandThreeDoubleSupport

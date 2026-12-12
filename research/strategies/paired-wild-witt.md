@@ -320,3 +320,65 @@ relative-sign contributions come from the tame angular data, odd
 angular orders with odd scalar-prefix length, or a singular identity
 fibre; the even-angular anomaly above is not a new relative sign. The separate p=179 witness
 in these constructed examples is not such a universal selector.
+
+## 3. An arbitrarily large extra degree prime can be forced either way
+
+The same strict-Q3 pattern can be arranged with precisely one
+unbounded prime in the square root, and its local squareclass
+can be prescribed as either square or nonsquare. The other
+prime factors of the degree are fixed. This is stronger than
+allowing an arbitrary composite root progression, but does not
+claim that all the fixed degree primes are locally square.
+
+In the earlier CRT let T=lcm(2,all P_p/p), K be the seed root
+residue, and set
+```
+D0=gcd(T,K)=3*5*7*13*29
+D=D0*59*131*211=64555970115
+m=D^2=4167473277488773113225.
+```
+We want the root to be D z with z prime. The target congruence
+Dz=K mod T reduces by D0; both D/D0 and K/D0 are units modulo
+T/D0. Append the earlier local congruences for z modulo each
+of 59,131,211,179, retaining exact exponent two at the first
+three and no division at 179. The resulting progression is
+reduced, and its modulus is prime to 1049 (exact certificate
+in the checker). The same log-phase return intervals apply;
+they have fixed proportional width and need no added p-clock
+for the unbounded new prime.
+
+Let R=Res(S_m,F_m-1), a fixed positive rational number. It is
+nonzero: the nonzero roots of F_m-1 have modulus greater than
+one by the strict coefficient ratios of its quotient by X,
+and the stationary roots pair by complex conjugation.
+For every sufficiently large prime z not dividing its numerator
+or denominator, n=m z² has maximal denominator exponent two at
+z. On a tame center y the normalized weight z² F_n reduces to
+(F_m-1)(y^(z²)), including at y=1. There are no nonidentity
+contacts when z does not divide R, and identity is regular
+apart from finitely many z dividing the numerator of F_m(1)-1.
+So its wild stack adds only square factors. The resulting
+full local determinant has even valuation and character exactly
+(R/z), since m itself is square. This uses the actual constant
+one at degree n, not a change of the target polynomial;
+the constant drops only in this particular normalization.
+
+At ell=1049 the constant-zero polynomial for m has a
+nonzero unique leading contact -2 (order 131), since its
+leading band is 2. The exact normalized coefficient evaluated
+at its Teichmüller lift modulo ell² is ell*806, so the depth is
+one. Every other center is regular and ell does not divide m.
+Consequently the valuation of R is 1-7(m-1), **odd**. This check
+does not factor the enormous rational norm. It makes the
+quadratic character of R independent of the fixed progression:
+fix any compatible unit lift modulo 4 and all the primes
+dividing the squareclass of R other than 1049. Then choose a
+square or nonsquare residue modulo 1049 to select either sign,
+by quadratic reciprocity. The modulus is finite even without
+computing the other prime factors of R.
+
+The prime number theorem in this one fixed progression supplies
+z in each sufficiently late return interval. At both choices,
+59,131,211 still have the original locally square Hasse
+profile and 179 is still an independent nonsquare witness.
+The unbounded degree prime z can add evidence, but need not.

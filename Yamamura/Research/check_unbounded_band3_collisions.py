@@ -39,6 +39,7 @@ if __name__=="__main__":
     assert 6*2**17<4*m+2<7*2**17 and K%2 and K%D==0
     ps=[p for p,*_ in rows]+[ell]
     assert M==2*D*prod(ps) and gcd(D,prod(ps))==1 and all(K%p==1 for p in ps)
+    assert gcd((58427-1)//2,227985784010710)==1
     assert max(ps)<2*min(ps) and all(prime(p) for p in ps)
     assert ell%24==7 and 4*ell<2*m+1<6*ell
     assert pow(2,D,ell)==1 and char(2*pow(3,-1,ell),ell)==-1

@@ -145,20 +145,22 @@ def degree25():
 def homogeneous_high_depth():
     p=31
     X=Z([0,1])
-    for e in (2,3,4):
-        a,b=p**e*14,p**e*10
+    for e,f in ((2,2),(3,3),(4,4),(1,3),(2,4)):
+        a,b=p**e*14,p**f*10
         D0=a*b
         B1=a*(X-4)+b*(X-2)
         B2=(X-2)*(X-4)
-        E=gcd(D0,content(B1))
-        # Select only the p-primary part of the synthetic model's support.
-        E=gcd(p**(2*e),E)
-        assert E==p**e and E**2==p**(2*e)
+        W=p**(e+f)
+        E=gcd(W,content(B1))
+        assert E==p**min(e,f)
+        assert (E**2==W)==(e==f)
+        assert ((W//E**2)==1)==(e==f)
+        assert (e+f)%2==0
         d=4
         j=(jacobi_symbol(-d,E),jacobi_symbol(-int(B2(1))*d,E))
         s,*_=hsign([D0,int(B1[1]),1],lambda i:[Z([D0]),B1,B2][i],p)
         assert j==s==((-1,1) if e%2 else (1,1))
-    print("homogeneous common depths 2,3,4: gcd certificate and Jacobi parity passed",flush=True)
+    print("homogeneous and mixed pairs: gcd certificate and Jacobi parity passed",flush=True)
 
 
 def actual_heterogeneous():

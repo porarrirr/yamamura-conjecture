@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "smooth-grh-bandtwo-cyclotomic-order": {
+      "title": "Band-2 cyclotomic exact-order uniqueness",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.BandTwoCyclotomicOrder",
+      "declaration": "Yamamura.Research.BandTwoCyclotomicOrder.bandTwo_order_collision_unique",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

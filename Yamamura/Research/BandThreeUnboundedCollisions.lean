@@ -42,4 +42,7 @@ theorem fixture_primes :
     Nat.Prime 58427 ∧ Nat.Prime 59183 ∧ Nat.Prime 60383 ∧
     Nat.Prime 61007 ∧ Nat.Prime 62171 ∧ Nat.Prime 76159 := by norm_num
 
+theorem compatible_nonsplit_modulus :
+    Nat.gcd ((58427-1)/2) 227985784010710 = 1 := by decide +kernel
+
 end Yamamura.Research.BandThreeUnboundedCollisions

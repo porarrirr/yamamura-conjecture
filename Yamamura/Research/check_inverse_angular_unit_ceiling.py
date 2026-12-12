@@ -131,6 +131,33 @@ def composite_unit_controls():
     print(f"{cases} exact inverse-field character controls")
 
 
+def split_real_controls():
+    d=15
+    cases=0
+    for p in (19,31,61):
+        X=nmod_poly([0,1],p)
+        for J,e in (X**d-1).factor()[1]:
+            if any(X.pow_mod(k,J)==1 for k in (1,3,5)):continue
+            f=J.degree()
+            x=X%J
+            y=x.pow_mod(p**f-2,J)
+            assert y not in [x.pow_mod(p**j,J) for j in range(f)]
+            delta=char((-1)**f,p)
+            def bit(a):return char(int(J.resultant(a%J)),p)
+            # Correct U_2 by the odd-order monomial; it becomes real.
+            wx=(1+x)*x.pow_mod(-pow(2,-1,d)%d,J)%J
+            wy=(1+y)*y.pow_mod(-pow(2,-1,d)%d,J)%J
+            assert wx==wy and bit(1-x)*bit(1-y)==delta
+            for a in range(2):
+                for b in range(2):
+                    assert bit(wx)**a*bit(wy)**b==bit(wx)**((a+b)%2)
+                    if a==b==1:
+                        assert bit(1-x)**a*bit(1-y)**b==delta
+                    cases+=1
+    assert cases==80
+    print(f"{cases} exact mixed-involution and split conjugation folds")
+
+
 if __name__=="__main__":
     S0=1<<(N.bit_length()-1)
     assert 6*S0<4*N<7*S0
@@ -138,3 +165,4 @@ if __name__=="__main__":
     norm_probe(4602,222979,18,966,35074,198830,29877,65)
     norm_probe(10302,1117279,16,304,851958,961755,212996,70)
     composite_unit_controls()
+    split_real_controls()

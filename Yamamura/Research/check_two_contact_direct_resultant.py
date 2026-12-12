@@ -110,8 +110,12 @@ def literal_small_pencils():
     (W,J,Q),(W1,H,X2),(W2,K,K2)=vv
     assert W==W1==W2 and W.gcd(J)==31
     assert J.gcd(H).gcd(31)==31 and (J//31)%31!=0
-    delta=((Q+X2-K2)**2-4*Q*X2)%31
+    linear=Q+X2-K2
+    delta=(linear**2-4*Q*X2)%31
     assert chi(delta,31)==1
+    numerator=Q*H**2-linear*H*J+X2*J**2
+    quotient,remainder=divmod(numerator,W)
+    assert not remainder and quotient%31==(-delta)%31
     unit=W//(31*31)
     assert W%(31*31)==0 and chi(unit,31)==-1
     print('literal n=25 scalar corank-two jets check; p=31 square hypothesis fails')

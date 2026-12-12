@@ -223,7 +223,12 @@ every case. This excludes all nonlifted support at p>n
 in the three packets 6241, 18723 and 56169 **without** any
 lower contact hypothesis. In contrast, the earlier #711
 row cut was on the residual support of the conductor-79 norm.
-This calculation does not exclude the stable-order sector.
+The complementary tame p<=n sector is also empty: the degree
+of H_b/X is at least q ord_q(p) for any q-growth contact,
+leaving just p=317, b=177. The exact short gcd with X^n−1
+is entirely removed by the gcd with X^(n/q)−1. Thus the
+three high packets have no q-order growth at any p∤2n.
+Neither check excludes the stable-order sector.
 
 Consequently, if the new mixed companion does not split
 at 6241, its upper layer is a unit and its odd projected

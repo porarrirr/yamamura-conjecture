@@ -115,7 +115,11 @@ roots, eventually containing an odd \(s'\equiv s\bmod M\).
 The three signed Laurent evaluations and two opposite
 content contributions then recur on the actual strict-Q3
 degrees \(n'=(s')^2\). The third prime continues to
-certify nonsquareness. No independence of reciprocal
+certify nonsquareness. The root set actually has positive lower
+relative density among positive odd integers: below every large
+endpoint there is a full favorable log window within bounded
+multiplicative distance, contributing a fixed positive proportion
+of roots in the fixed progression. No independence of reciprocal
 logarithms, prime distribution, or high-degree norm
 factorization is required for this argument.
 
@@ -123,10 +127,12 @@ factorization is required for this argument.
 
 Run python3 Yamamura/Research/check_actual_opposite_shared_content.py
 with Python 3.12, FLINT 0.9 and SymPy 1.14. Full short gcds,
-orders, actual lift digits and two angular computations pass;
-Lean checks modular digits, labels and arithmetic pieces as stated in the
-PR verification, including unit residues and the two parity
-channels. The prime-place and infinite recurrence arguments
+orders, actual lift digits and two angular computations pass.
+The script additionally constructs and verifies an 838361-bit
+return of the same arithmetic template, using integer endpoints
+and residual periods so no giant polynomial is needed. Lean checks
+normalized digits, labels, unit residues and the two parity channels. The prime-place
+linkage and infinite recurrence arguments
 are written.
 
 The actual shared-odd pair and opposite difference-two

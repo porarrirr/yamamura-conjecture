@@ -1,0 +1,155 @@
+# Packet-wise collision and sign ledger
+
+[Issue #1 scope](https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7660927947).
+Combines the geometric packet criterion of [#848](https://github.com/porarrirr/yamamura-conjecture/pull/848)
+with the two singleton-jet signs of [#847](https://github.com/porarrirr/yamamura-conjecture/pull/847).
+This is exact arithmetic for the actual harmonic weights; it does not predict
+the outcome for every strict-third-quartile degree.
+
+## Support and incremental composition
+
+Set $A=\operatorname{lcm}(1,\ldots,n)F_n$. For each included conductor
+$d_i>1$ dividing $n$, write $W_i=\operatorname{Res}(\Phi_{d_i},A)>0$
+and let $J_i,J'_i$ be the first jets in directions $1,1-X$.
+At odd $p\nmid n$ the roots in the packets are disjoint and separable.
+If $p\mid W_i$, the nonvanishing of $J_i$ detects a unique zero.
+The other direction does not vanish at any of these roots. This
+discussion assumes $W_i\ne0$ and uses the positive norm, as in the data.
+
+Let $D_i$ be the full factor of $W_i$ supported on $2n$ and $M_i=W_i/D_i$.
+The internal and cross carriers for packet $i$ are
+$$ I_i=\gcd(M_i,J_i),\qquad X_i=\gcd(M_i,\prod_{j\ne i}M_j). $$
+The prime support of $I_iX_i$ consists of precisely the primes dividing
+this packet that have at least two geometric zeros in the union of
+the included packets. No multiplicity of a root of $A$ is counted twice.
+Let $C_i$ be the full divisor of $M_i$ supported on $I_iX_i$ and $U_i=M_i/C_i$.
+The $U_i$ are pairwise coprime, odd, and coprime to every $D_j C_j$.
+Saturate by starting with $\gcd(M_i,I_iX_i)$ and iterating
+$x\mapsto\gcd(M_i,x^2)$. This doubles supported exponents until stability.
+
+A remainder tree avoids one exclusion product per packet or one cross gcd
+per pair: for $P=\prod_i M_i$,
+$$ X_i=\gcd(M_i,(P\bmod M_i^2)/M_i). $$
+Each remainder passes from the squared parent modulus to the squared child.
+The division is exact even with repeated prime factors. A newly added packet
+can change an old singleton into a collision; incomplete data cannot freeze
+singleton supports. Exact checks for included pairs, however, stay valid.
+To extend a previously certified prefix with product $P$, it suffices to
+test $\gcd(M_{\rm new},P)$ and the new internal gcd. If both are 1, the
+new complete prefix has the old collision support, and the only
+checkpoint needed for its next support extension is $PM_{\rm new}$.
+If not 1, the resulting gcd carries the primes requiring local tests.
+
+## Both signs without the assembled jets
+
+At a prime of $U_i$, $W_i$ vanishes and all other $W_j$ are units.
+The product rule gives
+$$ J\equiv J_i\prod_{j\ne i}W_j\pmod p,\qquad
+   J'\equiv J'_i\prod_{j\ne i}W_j\pmod p. $$
+This suffices for Jacobi symbols at any depth. Put $B_i=D_i C_i$,
+$V=\prod_i B_i$, and $e=\#\{i:U_i\equiv3\bmod4\}$.
+Pairing the two cross-singleton symbols by quadratic reciprocity gives
+$$ T=(-1)^{\binom e2}\prod_i\prod_{j\ne i}(B_j/U_i)
+    =(-1)^{\binom e2}\prod_i (V/U_i)(B_i/U_i). $$
+The own symbol is its own inverse. Compute $V\bmod U_i$ with a remainder
+tree; $V$ contains no singleton factors. The two singleton symbols of
+the assembled polynomial and their product are exactly
+$$ S_0=T\prod_i(J_i/U_i),\qquad S_1=T\prod_i(J'_i/U_i),\qquad
+    S_0 S_1=\prod_i(J_iJ'_i/U_i). $$
+The ratio needs no cross-character values, only their support. If
+$\prod_i C_i$ is square, one can replace $V$ in $T$ by $D=\prod_i D_i$.
+This shortcut must not be applied on the strength of a low-prime census.
+
+## Replacing the twisted jet by a singleton root certificate
+
+For every $p\mid U_i$, the unique zero has a simple cyclotomic root in
+$\mathbb F_p$ with a unique lift $\tilde z_p$ to $\mathbb Z_p$.
+The other values are units, so $v_p(W_i)=v_p(A(\tilde z_p))$.
+CRT gives a unique $Z_i\bmod U_i$ with $\Phi_{d_i}(Z_i)=A(Z_i)=0$.
+A common root certificate reduces to the unique contact at every $p\mid U_i$.
+In the first jet only the replaced contact value survives, so
+$J'_i/J_i=1-Z_i$ modulo those primes, giving
+$$ S_0S_1=\prod_i\left(\frac{1-Z_i}{U_i}\right). $$
+Thus a root certificate replaces $J'_i$. In fact the ideal generated
+by $A,\Phi_{d_i}$ in $(\mathbb Z/U_i)[X]$ is $(X-Z_i)$: dividing both
+by the monic linear factor, the other cyclotomic factor and the quotient
+of $A$ have no common root in any residue field. Their resultant is
+therefore a unit, giving a Bézout combination. The replay tests this
+root-based ratio by evaluating both polynomials modulo the entire
+unfactored singleton divisor. It generates the candidate root from
+the weighted jets as in [#849](https://github.com/porarrirr/yamamura-conjecture/pull/849);
+it does not claim a faster universal root-finding algorithm.
+
+For the **complete** strict-Q3 odd-square ledger, [#847](https://github.com/porarrirr/yamamura-conjecture/pull/847)
+identifies the odd collision products as $(-S_0,S_1)$, including degree
+primes under that work's local hypotheses. So a negative ratio excludes the
+simultaneous scenario immediately. If positive, test one individual symbol
+as well. For tame local squares, $\prod_i C_i$ must be square, and the
+residual congruence of #847 uses $\prod_i D_i U_i\bmod B$ for any carrier
+$B$ of the complete tame collision support. Compute this residue packet by
+packet. Degree-prime local squares are separate. None of these identities
+allows a proper subset to act as the full ledger.
+
+## Verification
+
+Use Python 3.12.16, Python-FLINT 0.9.0 / FLINT 3.6.0, and SymPy 1.14.0.
+Fetch the pinned commit from the repository if it is not already in the clone.
+The helper content hash is checked before import.
+
+    git show 623363f23b00f41cfdc1ba65fb51883cb81a3daa:Yamamura/Research/check_tensor_cyclotomic_collision_cuts.py >/tmp/tensor.py
+    python3 Yamamura/Research/check_packet_collision_ledger.py /tmp/tensor.py
+
+240 deterministic controls compare the remainder tree with direct products,
+and compare both Jacobi symbols with the direct assembled jets. Five
+complete harmonic norms and both jets at degrees 9,25,49,81,225 provide
+polynomial controls: each residue is checked using a resultant and trace
+of an inverse over a finite field. Their respective singleton pairs are
+$(+,-),(-,-),(-,+),(-,+),(-,+)$. These are not complete signs at 231²,
+and the strict-Q3 reciprocity formula is not used outside that quartile.
+At 25 the collision part is precisely 31², but the residual product is
+15 mod 31, a nonsquare. Even collision norm and positive ratio do not
+imply local squares.
+
+Lean checks the batch-gcd identity, the surviving jet term over general
+commutative rings, cancellation of the common ratio factor, and the
+Jacobi reciprocity product for a pair of singleton divisors. The remaining
+global reciprocity assembly and geometric support arguments are written proofs.
+
+
+## Actual unbounded-prime cut at $n=231^2$
+
+Starting with the 18 conductors through 847 from #848, the two new packets
+1089 and 1617 each have internal gcd 1 and cross gcd 1 against the full
+prime-to-$2n$ product of the preceding packets. This is stronger than their
+previous order-three cross checks (#849/#853). The prefix product for the
+first extension has 190,893,774 bits. Both internal and cross tests are
+ordinary exact gcds on the unfactored integers. The complete **20-packet**
+union therefore has tame collision support exactly $\{43\}$; it is the
+old order-7/order-21 cross case. This statement has no bound on the prime.
+It is not an exclusion of the six omitted conductors
+2541, 4851, 5929, 7623, 17787, and 53361.
+
+| New conductor | Bits of $W_i$ | Bits of $J_i$ | SHA-256 of unsigned big-endian $W_i$ |
+|---|---:|---:|---|
+| 1089 | 50,802,491 | 50,725,527 | aeb66d33e17dab2f5e13257ddda9eb96392a91e0fd1256e9de69abcb7846a67f |
+| 1617 | 64,657,715 | 64,580,751 | cad0a398f334f27f2826d9bf2fe73e704e9d0e307a7da7ae8f6138a811dde65c |
+
+The first-jet SHA-256 digests are
+b07469ad54257ec366209a223e2c6341d0f17b1a23b9ee30fb4c236f3e9e1b54 and
+4456658295ce3923f4c46a4f610813add062bd3c57392230588b5739f7e11d92.
+Independent modular controls compare resultant and first jet for every
+included packet. Fresh replay (reuses exact per-packet checkpoints
+on a second run):
+
+    TENSOR_BLOCK_BYTES=33554432 python3 Yamamura/Research/check_packet_collision_ledger.py \
+      /tmp/tensor.py --records /tmp/records-231 --through 1617 --replay --seal-through 847
+
+The complete unresolved claim is whether the omitted packets have any
+further collision with one another, internally, or with this certified
+prefix. If there are no further odd collision places at the actual degree,
+the local tests and signs at $\{3,11,43\}$ from
+[#846](https://github.com/porarrirr/yamamura-conjecture/pull/846)
+would contradict the proposed simultaneous *exclusion*, not the Yamamura
+conjecture. If there are further places, their local square classes and
+both signs must be tested before drawing a conclusion.
+

@@ -400,7 +400,7 @@ def audit(n,limit,store):
         if store:
             write_record(store/f"packet-{d}.tensor",d,(Z([W]),Z([J])))
         out.append((d,W))
-    if n==53361 and limit==693:
+    if n==53361 and limit==847:
         assert hits==[(7,21,43)],hits
 
 

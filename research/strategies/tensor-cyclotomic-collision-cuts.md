@@ -106,17 +106,17 @@ It does not require enumerating primes. A partial conductor cut is exact
 for collisions among its own roots, but does not rule out cross terms
 with any omitted conductor. Degree primes need the separate ramified test.
 
-For $n=231^2=53361$, the exact cut through $d=693$ gives no internal
+For $n=231^2=53361$, the exact cut through $d=847$ gives no internal
 prime outside $\{3,7,11\}$; the only nontrivial cross GCD after removing
 these three prime divisors of $n$ is $43$, between $d=7$ and $21$.
 In particular this part is an **unbounded-in-prime** result, not a
 statement that the whole degree has no other collision prime.
-The 17 checked conductors are
-\(3,7,9,11,21,33,49,63,77,99,121,147,231,363,441,539,693\).
-The \(d=693\) integers have bit lengths 27,710,449 and 27,633,484 and
+The 18 checked conductors are
+\(3,7,9,11,21,33,49,63,77,99,121,147,231,363,441,539,693,847\).
+The \(d=847\) integers have bit lengths 50,802,491 and 50,725,527 and
 unsigned big-endian SHA-256 digests
-\`bc4919fccd07fffc969f1c7958c2c0b1b93698907e0233fb6d56aa96aab44a55\`
-and \`cc9d4e0a42f0b7fb753f7fa6e508feb139cde447fa40e6c58b795dfaf5edeb53\`,
+\`241f8c35a0b7618e824a9041beea867938ab8a2a8c2257432afeb3e6cfaf13d7\`
+and \`0f01812cfe0404f46580e4a6555956e2ecf235dc9efbe6ca8a3fe94947cccadd\`,
 respectively.
 At $n=231^2,237^2$ another, disjoint check screens all 2,257 eligible
 pairs $10^5<p\le10^8$, $p^2=1\bmod n$, finding no geometric
@@ -128,10 +128,10 @@ anything about colliders outside these cuts.
 
 ## Reproduction
 
-From the repository root with Python-FLINT and SymPy:
+From the repository root (tested on Python 3.12.16, Python-FLINT 0.9.0, SymPy 1.14.0):
 ```sh
 python3 Yamamura/Research/check_tensor_cyclotomic_collision_cuts.py
-python3 Yamamura/Research/check_tensor_cyclotomic_collision_cuts.py --audit-231-through 693
+python3 Yamamura/Research/check_tensor_cyclotomic_collision_cuts.py --audit-231-through 847
 python3 Yamamura/Research/check_tensor_cyclotomic_collision_cuts.py --involution-bank 100000000
 python3 Yamamura/Research/check_tensor_cyclotomic_collision_cuts.py --odd-order-bank 100000000
 ```
@@ -150,8 +150,8 @@ missing conductors. The expensive top-conductor run is
 resume a completed relative step with `--top-231 --resume PATH --checkpoint PATH`.
 Its results are not assumed here. The exact all-conductor union, including
 above-degree colliders, and the resulting all-site local-and-sign question
-remain open for the anchor. In particular, the nine conductors
-\(847,1089,1617,2541,4851,5929,7623,17787,53361\) are not included in the
+remain open for the anchor. In particular, the eight conductors
+\(1089,1617,2541,4851,5929,7623,17787,53361\) are not included in the
 complete cut above. If the final odd collision set is exactly
 \(\{3,11,43\}\), #846 gives a counterexample to the proposed simultaneous
 exclusion, **not** a counterexample to the Yamamura conjecture. A new

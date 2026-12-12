@@ -101,7 +101,8 @@ def orbit_dyadic(n, c, d, kind):
 
 
 TESTS = ((3,"two"), (57,"two"), (19,"minus"), (3,"minus"),
-         (57,"minus"), (171,"plus"), (9,"minus"), (171,"neg"), (19,"plus"))
+         (57,"minus"), (171,"plus"), (9,"minus"), (171,"neg"), (19,"plus"),
+         (0,"minus"))
 
 
 def target_bits(n):
@@ -111,7 +112,13 @@ def target_bits(n):
     c = (L//M - 1)//2 % 2
     h = 0
     for i, (d, kind) in enumerate(TESTS):
-        if kind == "two":
+        if d == 0:
+            # The global uniformizer over all conductors; the large-order
+            # trace leaves the closed Ramanujan sum after inverse pairing.
+            bit = sum(int(mobius(e)) + c*int(totient(e))//2
+                      for e in divisors(n)[1:]) % 2
+            assert bit == 1
+        elif kind == "two":
             bit = int(rat_curve_mod8(d) == 5)
         else:
             bit = orbit_dyadic(n, c, d, kind)
@@ -132,13 +139,13 @@ def row_pool(p, n, ds):
         assert all(pow(z, d//q, p) != 1 for q in factorint(d))
         bits = 0
         for i, (e, kind) in enumerate(TESTS):
-            if d == e:
+            if d == e or e == 0:
                 b = {"two":2, "minus":1-z, "plus":1+z, "neg":-1}[kind]
                 assert b % p
                 bits |= (pow(b, half, p) == p-1) << i
         return bits
 
-    hits = [d for d in ds if any(d == e for e, _ in TESTS)]
+    hits = [d for d in ds if any(d == e or e == 0 for e, _ in TESTS)]
     paired = {d for d in ds if exceptional(d) and
               (d in hits or (3*d if d % 9 else d//3) in hits)}
     relevant = set(hits) | paired
@@ -193,7 +200,7 @@ def validate(n, h, cert):
         x, y = pow(g, (p-1)//d*a, p), pow(g, (p-1)//e*b, p)
         # Independent direct field evaluation at the two given sites.
         def test_value(conductor, z, target, kind):
-            if conductor != target:
+            if target != 0 and conductor != target:
                 return 1
             if kind == "two":
                 return 2
@@ -210,6 +217,30 @@ def validate(n, h, cert):
         assert actual == row
         total ^= row
     assert total == h
+
+
+def hasse_replay(cert):
+    """Explicit p-square determinant with a tunable first Hasse sign."""
+    U = V = 1
+    for i, (p,g,d,a,e,b,row) in enumerate(cert):
+        def leg(x):
+            assert x % p
+            return 1 if pow(x % p, (p-1)//2, p) == 1 else -1
+        # Mark two sites as p and p*u, take the compensating unit 1/u
+        # at a third site of the same component (all others have unit 1).
+        wanted_u = -1 if i == 0 else 1
+        u = 1 if leg(-1) == wanted_u else g
+        x = pow(g, (p-1)//d*a, p)
+        y = pow(g, (p-1)//e*b, p)
+        assert u*pow(u,-1,p) % p == 1
+        epsilon_u = leg(-u)
+        epsilon_v = leg(-u*(1-x)*(1-y))
+        assert epsilon_u == wanted_u
+        assert (epsilon_u != epsilon_v) == bool(row & 512)
+        U *= epsilon_u
+        V *= epsilon_v
+    assert (U,V) == (-1,1)
+    return U,V
 
 
 if __name__ == "__main__":
@@ -241,4 +272,5 @@ if __name__ == "__main__":
     # Both independent dyadic 2-probes require a cross-conductor pair.
     assert h & 3 == 3
     assert all((r[-1] & 3) == 0 for r in cert if r[2] == r[4])
+    print("Simultaneous synthetic Hasse products:", hasse_replay(cert))
     print(f"Replay {monotonic()-t:.2f} s")

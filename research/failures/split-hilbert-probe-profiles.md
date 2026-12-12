@@ -61,14 +61,67 @@ For fixed finite $S$, the product of the $S$-unit groups of the $K_d$ modulo squ
 
 For each component one may restrict the pairs to **any fixed connected graph on its labels**: annihilating its rows forces coherence along paths. In particular one may take edges from chosen generators of the individual cyclotomic Galois groups, plus just one bridge between each $3u$ and $9u$. A single generator connects all labels in a cyclic prime-power conductor, and every such edge joins opposite quadratic labels there. This says nothing about availability of those pair types on actual harmonic support.
 
-### Exact nine-probe example
+### Exact ten-probe and Hasse example
 
 At the actual Q3 degree $57^2=3249$ take probes supported in one conductor at a time, in order:
 $$
 (3,2),\ (57,2),\ (19,1-z),\ (3,1-z),\ (57,1-z),\
 (171,1+z),\ (9,1-z),\ (171,-1),\ (19,1+z).
 $$
-The replay computes the actual target bits using mod-8 norms and trace evaluations over the dyadic residue fields (the unit pairing formula in #689). Their packed integer is 31. Independently evaluating residues at four synthetic split primes gives rows $9,144,4,130$, with XOR 31. The primes are 32491, 71479, 77977 and 162451, all $1\pmod{3249}$. They use conductor pairs $3,9$; $57,171$; $19,19$; and $57,171$. Neither rational-2 probe can be matched by same-conductor pairs alone. There is **no claim of harmonic vanishing** at these primes.
+The tenth probe is $1-z$ across all conductors together. The replay computes the actual target bits using mod-8 norms and trace evaluations over the dyadic residue fields (the unit pairing formula in #689). Their packed integer is 543. Independently evaluating residues at four synthetic split primes gives rows $521,656,516,130$, with XOR 543. The primes are 32491, 71479, 77977 and 162451, all $1\pmod{3249}$. They use conductor pairs $3,9$; $57,171$; $19,19$; and $57,171$. Neither rational-2 probe can be matched by same-conductor pairs alone. The augmented replay also recovers both Hasse products $(-1,+1)$ using the construction below. There is **no claim of harmonic vanishing** at these primes.
+
+## 4. The same profiles can match both trace-form Hasse products
+
+Write $U=T_A$, $V=T_{(1-z)A}$ under the rational isometries of #693. Append the single global fixed probe $1-z$ before constructing the preceding profiles. Its actual dyadic sign is $-1$: by the inverse pairing of #689 the conductor bit is $\mu(d)+c\varphi(d)/2$ for the common $c=(L_n/M-1)/2\bmod2$. Summing over $d>1$ gives $-1$ modulo 2 since $\sum_{d>1}\mu(d)=-1$ and $\sum_{d>1}\varphi(d)/2=(n-1)/2$ is even. Thus the chosen pairs must include at least one prime and satisfy
+$$
+\prod_p \chi_p((1-x_p)(1-y_p))=-1
+$$
+for their two marked sites $x_p,y_p$.
+
+At a chosen $p$ use the local values $p,pu$ at the marked sites and the compensating unit $u^{-1}$ at a third, unmarked site. We can choose this third site in the same canonical component as the pair, even when a within-conductor pair occurs at conductor 3, because its component contains conductor 9. Every singleton has at least four sites. Keep all others at 1. The norm is still $p^2$ and all fixed unit-probe symbols at $p$ are unchanged. The two local forms are diagonal at the fully split prime; with exactly two odd-depth entries their signs are
+$$
+\epsilon_p(U)=\chi_p(-u),\qquad
+\epsilon_p(V)=\chi_p(-u)\chi_p((1-x_p)(1-y_p)).
+$$
+The units at even depth do not affect these formulas, so choose one negative $\epsilon_p(U)$ and make the others positive. Both full odd-place products are then exactly the required $(-1,+1)$ of #693.
+
+At unselected odd primes the baseline local values are all 1. The integral form with cyclic coefficient pairing of #693 is unimodular there, and the other form adds at most one corank at a degree prime (multiplication by $1-X$); both determinants are squares, so both Hasse signs of this baseline are positive. At the dyadic places retain the actual $A_d$, and at infinity use any nonzero values (each complex summand has signature $(1,1)$). The profile therefore satisfies the two trace-form product equations **and** the fixed Hilbert equations simultaneously, with rational determinant locally square everywhere. At every selected prime it also satisfies the square-determinant hyperplane correction in #693. This is a local countermodel to the inference from these equations alone, not an algebraic harmonic polynomial.
+
+## 5. Exact deformation with the entire collision support fully split
+
+The synthetic construction does not keep the harmonic derivative.
+There is also a stricter, derivative-preserving obstruction. At degree
+25, #335 already found the locally square shift 64 at $p=151$. We
+keep that local shift and certify the complete odd collision support
+by a different CRT choice of the constant. This is the fully
+level-split analogue of the $p=31$ construction in #695.
+
+For $A_1=L F_{25}$ let $P(T)=\operatorname{Res}(S_{25},A_1+T)$.
+Its critical-value discriminant $\Delta(P)$ is nonzero and has
+19124 bits. At $p\nmid25$ a collision requires a repeated zero of
+the reduced pencil, so it lies in the support of $\Delta(P)$.
+At constant 1 the exact gcd of the first two coefficients of $P$
+is 31. Choose $c$ to be 1 modulo $8$ and the part of $\Delta(P)$
+away from $2,31,151$; avoid all contacts at 31; and take
+$c\equiv64\pmod{151^2}$. A compatible congruence keeps
+$c\equiv1\pmod{4572551^2}$ to preserve an isolated odd valuation.
+The only degree prime 5 has monomial reduction. The complete collision
+gcd against $\Delta(P)$ is exactly 151 for the constructed constant
+(and the support stays the same throughout its CRT progression).
+
+Now $151\equiv1\pmod{25}$. Both genuine contact depths at 151 are one,
+and the normalized full units of $U,V$ are 20 and 47, respectively
+squares there. The exact Hasse products on the complete collision
+support are $(-1,+1)$, independently replayed by the residual formula
+and exact trace matrices. The original derivative and every
+nonconstant coefficient are unchanged. **The constant is not 1**;
+the rational discriminant of the deformation is still nonsquare at
+4572551. Thus even requiring all actual deformation collisions to be
+fully split does not rescue a derivative-only sign argument.
+
+The [residual Frobenius formula](../strategies/collision-residual-frobenius.md)
+identifies a genuinely arithmetic restriction for actual coefficients
+at above-degree primes, beyond this local countermodel.
 
 ## Boundary and reproducibility
 
@@ -77,6 +130,8 @@ The obstruction applies to fixed probes for a prescribed $n$, not to additional 
 References for standard inputs: [Milne, Class Field Theory, Chebotarev density theorem](https://www.math.mcgill.ca/darmon/courses/18-19/cft/refs/milne.pdf#page=263), and the standard local Hilbert norm/projection formulas. Lean checks the row-span inference, mod-8 arithmetic, and the four finite split rows; Chebotarev, the local norm linkage and the expansion at actual critical roots are written proofs.
 
     python3 Yamamura/Research/check_split_probe_obstruction.py
+    python3 Yamamura/Research/check_collision_residual_frobenius.py
+    python3 Yamamura/Research/check_fully_split_collision_shift.py
     lake exe cache get
     python3 -m unittest discover -s tests
     python3 scripts/verify.py

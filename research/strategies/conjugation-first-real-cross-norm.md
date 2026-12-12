@@ -107,3 +107,62 @@ route reproduced the known unit gcd in 97.72 s with
 end-to-end arithmetic control, not a faster-runtime claim.
 The target unit gcds for 5929, 17787, and 53361 must be
 reported separately after they complete.
+
+## Word-sized CRT for the initial wild contraction
+
+A separate checkpoint interface avoids multiplying large
+integer polynomials in the first \(q=7\) contraction.
+Fold \(A=L_nF_n\) modulo the root period \(d\); write
+\(B=\mathrm{Norm}_{K_d/K_{d/q}}(A)\) in its integral power basis.
+For each auxiliary word-sized prime \(\ell>n\), form the
+folded harmonic coefficients by the ordinary inverse recurrence
+in \(\mathbb F_\ell\), descend the exact relative norm, and
+keep only the coefficients at exponents divisible by \(q\).
+A binary CRT tree reconstructs the individual signed
+coefficients of \(B\).
+
+Here is the exact height budget. If \(2^h>L_n(n+1)\),
+every coefficient of the folded input has magnitude
+less than \(2^h\). The unprojected circular \(q\)-fold
+product has coefficient magnitude at most
+\(d^{q-1}2^{qh}\). Reduction by the stride representation
+of \(\Phi_d\) handles at most \(\mathrm{rad}(d)\) monomials
+for each stride. Let \(C\) bound the largest coefficient
+of \(X^i\bmod\Phi_{\mathrm{rad}(d)}\) for
+\(0\le i<\mathrm{rad}(d)\). The same bound times
+\(\mathrm{rad}(d)\,C\) holds after projection. Auxiliary
+product greater than twice this bound certifies exact
+signed reconstruction, not only residue agreement.
+Unused small prime checks corroborate each reconstructed
+coordinate.
+
+An independent small full norm control at \(n=441,d=147\)
+passed. A conservative \(d=5929\) first-stage height budget is
+539018 bits. The refined circular \(\ell^1\) bound is 538940 bits. A representative 96-word-prime sample produced
+660 residue coordinates per prime and a 5761-bit CRT
+modulus in 3.57 seconds under concurrent load; this is a
+benchmark, not a complete norm certificate. The actual
+mode requires the full CRT product and a completed tail
+norm at conductor 847 before recording a gcd.
+
+Replay:
+**python3 Yamamura/Research/check_wild_cross_crt_stage.py**
+for the small exact control, **--bench 96** for the
+representative stage, and **--actual** for the full cut.
+
+The complete first contraction at the actual 5929 input was
+reconstructed from 8,984 word primes in 246.06 s, including
+three unused-prime coefficient checks. Its resulting normal
+polynomial at conductor 847 has degree 659 and height
+538815 bits. This is the exact first stage, not by itself a
+unit gcd against the conductor-33 modulus.
+
+For the ternary companion the height argument can be applied
+after multiplying the two or six conjugates of the primitive
+3-part. Use the circular coefficient one-norm bound
+\(L_n(n+1)\) before projection; the 3-part product is integral
+and still counted by its complex absolute coefficient sum.
+This yields 1077870 and 3233590 bit budgets for the respective
+first \(7\)-contractions at 17787 and 53361. Both generalized
+CRT interfaces agree with complete exact norm controls at
+147 and 441. Do not count a partly sampled CRT stack.

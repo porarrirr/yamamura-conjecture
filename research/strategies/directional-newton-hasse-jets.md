@@ -222,6 +222,121 @@ homogeneous subblock. For \(s\ge3\) the nonhomogeneous
 remainder still needs the general vertex rule or another
 certificate selecting the odd labels.
 
+## One aggregate sign ratio at all depths, without factoring
+
+The full aggregate ratio \(\prod_p\epsilon_p(V)/\epsilon_p(U)\)
+over any supplied tame support has a factorization-free formula
+even when **no** depth homogeneity holds. Let \(W_{\mathcal S}\)
+be the full part of \(W\) supported on the selected primes,
+for instance the saturated complete collision block \(W_{\ge2}\).
+Consider the integer matrix of multiplication by \(A\) in
+the power basis of \(\mathbf Z[X]/G\). Let \(D_i\) be its
+\(i\)-th determinantal divisor (the product of the first \(i\)
+positive Smith invariants, with \(D_0=1\)). Set
+\[
+  C_j=\gcd(W_{\mathcal S},D_{m-j}),\qquad
+  M_j=C_{j-1}C_{j+1}/C_j^2\quad(1\le j\le m),
+  \qquad C_{m+1}=1 .
+\]
+At \(p\in\mathcal S\) evaluation at the distinct torsion roots
+is a unimodular Vandermonde change over the unramified
+splitting ring, and multiplication becomes diagonal there.
+Consequently \(v_p(C_j)=s_j\), independently of any cancellation
+in the scalar jets, and
+\(v_p(M_j)=d_j-d_{j+1}\), with \(d_{m+1}=0\).
+In particular each \(M_j\) is integral and only **Newton
+vertices** can lie in its support. Every coefficient of \(B_j\)
+is divisible by \(C_j\) and the leading normalized coefficient
+is a unit at the primes of \(M_j\). Put
+\(Q_j=B_j/C_j\) and \(\ell_j=K_j/C_j\). Then
+\[
+ \boxed{\quad
+   \prod_{p\in\mathcal S}\frac{\epsilon_p(V)}{\epsilon_p(U)}
+           =\prod_{j=1}^m\left(\frac{\ell_j Q_j(1)}{M_j}\right).
+ \quad}
+\]
+Indeed, at each \(p\), the monic prefix of roots at vertex
+\(j\) is \(Q_j/\ell_j\bmod p\), regardless of the prime-to-\(p\)
+scalar in \(C_j\). A root at position \(i\) occurs in these
+prefixes with total exponent
+\(\sum_{j\ge i}(d_j-d_{j+1})=d_i\), yielding exactly its
+odd-depth character. Quadratic symbols are unchanged by
+inverting \(\ell_j\). Similarly
+\(\prod_j(\operatorname{disc}Q_j/M_j)\) gives the product
+of Frobenius-discriminant factors of the odd-depth root
+sets; disjoint stratum crossing resultants are squares.
+
+This formula requires no local-square assumption and does not
+need a squarefree radical. For the exact complete collision
+support, if the ratio is \(+1\), the required \((-1,+1)\)
+pair is ruled out immediately, even at mixed depths. It
+does not guarantee that the ratio is \(+1\) at all degrees.
+The ratio formula alone does not evaluate the first sign;
+the next reciprocity identity supplies it whenever all selected
+valuations are even. A large
+Smith calculation can be expensive; this is an exact
+factorization-free reduction, not a complexity claim.
+
+### Both aggregate signs at arbitrary depth when the support norm is square
+
+The remaining first sign also has a factorization-free
+formula if \(W_{\mathcal S}\) is a square integer, i.e. all
+selected rational valuations are even. If it is not a square,
+an odd valuation already refutes simultaneous local squareness.
+Let \(D'_i=C_{i-1}/C_i\) and define \(h_i\in\{0,1\}\) by
+\((-1)^{h_i}=(-1/D'_i)\), a Jacobi symbol. Let \(h=\sum_i h_i\)
+as an ordinary integer. With the normalized polynomials and
+leaders above, the exact product of first Hasse signs is
+\[
+ \boxed{\quad
+   \prod_{p\in\mathcal S}\epsilon_p(U)
+    =(-1)^{h(h-1)/2}
+       \prod_{j=1}^{m}
+          \left(\frac{\ell_0\ell_j\,\operatorname{disc}Q_j}{M_j}\right).
+ \quad}
+\]
+Multiply by the previous ratio to obtain the second product.
+This uses even total **valuation**, not a square angular unit.
+
+Here is the reciprocity correction that makes this possible.
+The angular character of the first \(j\) roots is the
+character of \(a_0/a_j\); across \(j\) it is weighted by the
+gap \(d_j-d_{j+1}\) to keep odd depths. At \(p\), the ratio
+\(a_0/a_j\) differs from \(\ell_0/\ell_j\) by the \(p\)-unit
+part of \(C_0/C_j\). The exponent with which a distinct
+\(p'\) enters this omitted factor, after summing over \(j\),
+is exactly
+\[
+ \sum_j(d_j(p)-d_{j+1}(p))\sum_{i\le j}d_i(p')
+             =\sum_i d_i(p)d_i(p').
+\]
+It is symmetric in \(p,p'\). Quadratic reciprocity turns the
+whole omitted ordered-pair product into sign exponent
+\(\sum_{p<p'}\delta_p\delta_{p'}x(p)\cdot x(p')\), where
+\(x_i(p)=d_i(p)\bmod2\) and \(\delta_p=(-1/p)\) in bits.
+The local tame Hasse prefactor contributes
+\(\sum_p\delta_p\binom{|x(p)|}{2}\). For the binary quadratic
+form \(Q(x)=\sum_{i<j}x_ix_j\), polarization on even-weight
+vectors is the dot product, since the product of the two
+weight parities vanishes. Each \(x(p)\) is even-weight here.
+Thus these two contributions combine to
+\(Q(\sum_p\delta_p x(p))\). The coordinates of that sum are
+exactly the bits \(h_i\), so the total sign is
+\((-1)^{h(h-1)/2}\). This proves the formula. A synthetic two-prime control at
+11 and 19 uses distinct even-weight depth vectors with odd dot
+product, so both the reciprocity and polarization corrections
+are actually exercised. An actual Smith computation checks
+the ratio and first sign for the two degree-25 controls.
+
+Taking \(\mathcal S\) to be the saturated collision support
+now supplies a single exact factorization-free diagnostic
+at arbitrary depths: either an odd valuation is detected, or
+both actual aggregate Hasse signs are determined. If the
+pair differs from \((-1,+1)\), the simultaneous scenario is
+excluded. If it agrees, the separate angular-square conditions
+at every collision prime may still fail. Neither this criterion
+nor its odd-depth recovery proves the exclusion at all degrees.
+
 ## Exact controls
 
 * At the actual degree 25, the complete first-jet gcd is 31

@@ -171,7 +171,8 @@ def scalar_value(n,p,w):
 def actual_two_contacts():
     controls=[
         (3593,7187,4707,955,1322,4877,5195,2007,4929,3191,False,11,8),
-        (7129,28517,9056,5365,1540,13442,8113,11705,10275,12686,True,29,18)]
+        (7129,28517,9056,5365,1540,13442,8113,11705,10275,12686,True,29,18),
+        (21569,172553,162015,6160,49084,25797,84388,7981,131356,92761,True,13,8)]
     for q,p,z,j,y,x1,x2,U,V,unit,sq,other_p,other_unit in controls:
         assert isprime(q) and isprime(p) and isprime(other_p)
         n=q*q

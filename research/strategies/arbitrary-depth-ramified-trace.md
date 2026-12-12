@@ -1,11 +1,13 @@
 # All-depth ramified trace compression at every odd degree prime
 
-Scope #1 comment 7649134034. This removes the denominator-gap
-hypothesis from the computational reduction of #700/#704 at
-degree primes. It does not remove all those primes from the
-global conditions: their shortened local forms can still have
-nontrivial Hasse signs. No fixed target, Result, graph or route
-change.
+Scope #1 comment 7649134034. The harmonic all-depth reduction
+itself is already in #705, with a more efficient harmonic-specific
+twisted-moment evaluator, and the norm-unit statement is already
+in #388/#631. The distinct results here are an alternative
+arbitrary-weight proof via odd-degree squareclass descent, the
+closed paired identity Hasse formula below, and independent full
+trace Gram tests. Degree primes can still have nontrivial Hasse
+signs. No fixed target, Result, graph or route change.
 
 Let p be odd, n=p^s m with p∤m, and K the unramified field of
 a tame stationary orbit y^m=1. Each wild conductor p^j contributes

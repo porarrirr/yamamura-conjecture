@@ -330,3 +330,51 @@ the optional **--split-control** checks all 444 fully split
 primes of form \(k\cdot25281+1\), \(1\le k\le5000\); none has
 a primitive contact. This is bounded negative evidence,
 not an exclusion of all fully split primes.
+
+## 6. Actual inert exclusion and full local witness at \(231^2\)
+
+At \(n=53361=231^2\), select the conductor \(d=33\) and
+\(E=\mathbb Q(\sqrt{33})\). For \(a=3,b=1\), the nonzero tame
+resultant at 11 is \(R_{11}=8\), a nonresidue, and
+\((3/11)=+1\). The only unramified contact through degree
+is \(p=20857\), with \(H_2\)'s root \(-2\), of order 33.
+The unit twist ratio there is
+\((1-(-2)^3)/(1-(-2))=3\), a square. This contributes \(+1\)
+to the quotient at **any** depth. Thus §3 works also here:
+the exact requirement is unit residue at the ramified places
+and a trivial lower quotient product away from them, not
+absence of lower contacts. Section 5 would force an above-degree
+inert mixed prime if the rational packet valuations were all even.
+
+Let \(A=L_nF_n(z)\), with the least common multiple denominator
+\(L_n\). It differs from \(B\) by an above-degree unit, so their
+valuations agree there. The exact relative norm \(C=N_{K/E}(A)\)
+has content 1 in the integral power basis of \(K\).
+The computation uses the order-five subgroup and inversion
+to form the ten conjugate product modulo \(\Phi_{33}\).
+Since \(\mathbb Z[z]\) is the full ring of integers, content
+1 excludes an inert prime dividing \(C\): an inert prime of
+\(E\) above \(\ell\) is \(\ell\mathcal O_E\), which would put
+\(C\) in \(\ell\mathcal O_K\). Therefore there is an odd rational
+valuation **above** degree in the conductor-33 norm. The exact
+\(1,539,471\)-bit rational norm confirms this separately: only
+\(20857^1\) lies through degree, and the remaining integer is
+not a square. Three independent modular conjugate-product and
+resultant checks corroborate the relative norm.
+
+There is also a direct **full** rational discriminant witness
+at the below-degree prime 20857. The complete stationary
+polynomial \((X^{53361}-1)/(X-1)\) has exactly one contact with
+the leading digit of \(20857F_{53361}\) in the algebraic
+closure, namely \(-2\). Its lift modulo \(20857^2\) is
+151692959. Horner and independent folding by order 33 both
+give normalized divided digit 7591, nonzero. The valuation
+of the complete cleared critical product is one; the rational
+discriminant has odd valuation since \(n\) is a square and
+there are \(n-1\) critical values. This does not identify an
+above-degree prime or prove that the above-degree contribution
+of the conductor-33 packet avoids all other packets.
+
+Replay: **python3 Yamamura/Research/check_inert_angular_content.py**.
+The kernel checks the band and root-order arithmetic; the full
+modular harmonic evaluation and integer norm are exact Python.

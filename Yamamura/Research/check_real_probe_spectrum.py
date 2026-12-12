@@ -107,7 +107,67 @@ def guard_filter():
     print("exact filter kernel, minimum nonzero weight 7, equality line shapes")
 
 
+def q113_residual():
+    q, n, m = 113, 113**2, 56
+    assert isprime(q) and pow(3, 56, q) == q-1 and pow(3, 16, q) != 1
+    low = []
+    for p in primerange(3, n+1):
+        if p % q != 1:
+            continue
+        x = nmod_poly([0, 1], p)
+        power = p
+        while power*p <= n:
+            power *= p
+        b = n//power
+        h = nmod_poly([0]+[pow(j,-1,p) for j in range(1,b+1)],p)
+        g = h.gcd(x.pow_mod(n,h)-1)
+        if g(1)==0:
+            g //= x-1
+        if g.degree():
+            low.append((p, g.degree(), int(g[0])))
+    assert low == [(227,1,91)]
+    total = nmod_poly([], 2)
+    cyc = X**m + 1
+    diff = X**8 + 1
+    psi = (X**7+1)//(X+1)
+    assert cyc.gcd(diff)*psi**8 == cyc
+    for p, root, mask, digit in (
+        (227,136,0xddc87b6b74d0a1,None),
+        (8878411,7201161,0x174dfaf308712a,3178407),
+    ):
+        assert isprime(p) and p % q == 1 and p % n != 1
+        x = nmod_poly([0, 1], p)
+        b = n//p
+        if p > n:
+            f = nmod_poly([1]+[pow(j,-1,p) for j in range(1,n+1)],p)
+            assert f.gcd((x**n-1)//(x-1)) == x-root
+        else:
+            assert p*p > n and b < q
+        p2 = p*p
+        lift = pow(root,p,p2)
+        assert pow(lift,q,p2)==1
+        v,z = (p if p<=n else 1),1
+        for j in range(1,n+1):
+            z=z*lift%p2
+            coef = (pow(j,-1,p2) if p>n else
+                    p*pow(j,-1,p2) if j%p else pow(j//p,-1,p2))
+            v += coef*z
+        assert v%p2 != 0 and v%p == 0
+        if digit is not None:
+            assert v%p2==digit*p
+        angular = [int(pow(1+pow(root,pow(3,i,q),p),(p-1)//2,p)==p-1)
+                   for i in range(m)]
+        w = diff*nmod_poly(angular,2)%cyc
+        assert bits([int(w[i]) for i in range(m)])==mask
+        total += w
+    assert bits([int(total[i]) for i in range(m)])==0xca8581987ca18b
+    assert total.gcd(psi**8)==1
+    print("113² residual lower unit word: weight 24, coprime to full Phi_7^8")
+
+
 if __name__ == "__main__":
     low_support()
     anchor()
     guard_filter()
+
+    q113_residual()

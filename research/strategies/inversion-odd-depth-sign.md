@@ -112,6 +112,52 @@ assume ramified positivity for arbitrary degrees. Oddness of
 the inverter power cannot be dropped: a primitive factor of
 \(X^{25}-1\) over \(\mathbb F_3\) has ratio \(-1\).
 
+## Orientation-free quartic certificate at \(p\equiv1\bmod4\)
+
+The residual can be computed in the trace coordinate without
+choosing an oriented lift \(z\) over its trace. Let \(R(Y)\)
+have one root \(z+z^{-1}\) for each root \(z\) of \(C\), so
+\(R\) is squarefree and \(\deg R=t\). For two roots of \(C\),
+\[
+  (z+z^{-1})-(w+w^{-1})=(z-w)(1-(zw)^{-1}).
+\]
+The product of the unit factors \(1-(zw)^{-1}\) over all
+unordered pairs is Frobenius invariant and nonzero, since
+\(C\) has no inverse pair. Thus \(\operatorname{disc}R\) and
+\(\operatorname{disc}C\) have the same squareclass, with an
+explicit square quotient. Also,
+\[
+ C(1)^2=(-1)^tR(2)\prod_{C(z)=0} z.
+\]
+The root product lies in \(\mathbb F_p^\times\) and has odd
+order. If \(p\equiv1\bmod4\), its order divides \((p-1)/4\);
+therefore \(\chi(C(1))=\bigl((-1)^t R(2)\bigr)^{(p-1)/4}\).
+This exponent is evaluated in \(\mathbb F_p\) and is always
+\(\pm1\) for the trace polynomials here. In particular the
+twisted sign is exactly
+\[
+ \epsilon_p(V)=
+ \chi\bigl(a^t b\operatorname{disc}R\bigr)
+       \bigl((-1)^tR(2)\bigr)^{(p-1)/4}.
+\]
+This still needs the angular units; it removes the orientation
+choice, not the local-square requirement.
+
+One can construct \(R\) using only polynomial arithmetic in
+the trace coordinate and no factorization. The monic reciprocal
+polynomial \(g g^*\) satisfies
+\(g(X)g^*(X)=X^{\deg g}Q(X+X^{-1})\).
+Recover \(Q\) by expanding symmetric powers with
+\(D_0=2,D_1=Y,D_{j+1}=YD_j-D_{j-1}\), so
+\(D_j(X+X^{-1})=X^j+X^{-j}\).
+Its roots have multiplicity exactly two for the complete pairs
+and exactly one for the asymmetric roots; hence
+\(R=Q/\gcd(Q,Q')^2\) since the characteristic is odd.
+The qualification \(p\equiv1\bmod4\) is essential for orientation
+independence in this formula: over \(\mathbb F_7\) the roots 2
+and 4 have odd order and the same trace, but \(1-2\) is a
+nonsquare and \(1-4\) is a square.
+
 ## Checks and the residual obligation
 
 The Python-FLINT replay checks 6,397 exact finite-field subsets
@@ -131,8 +177,8 @@ Replay:
 python3 Yamamura/Research/check_inversion_odd_depth_sign.py
 ```
 
-The Lean file checks the three underlying reciprocal product
-identities and the binomial parity identity, not the p-adic,
+The Lean file checks the underlying reciprocal and trace
+product identities and the binomial parity identity, not the p-adic,
 Frobenius, or local-global conclusions. Further work must
 control the asymmetric odd-depth factors, the angular unit
 \(b\), and the remaining possible collision primes in the

@@ -22,6 +22,17 @@ theorem reciprocal_cross_resultant {R : Type*} [CommRing R]
     (a*b - (a+b)*(c+d) + (c+d)^2 - 1)*ha +
       ((a+b)^2 - 2*a*b - (a+b)*(c+d) + c*d + 1)*hc
 
+/-- The square of the oriented value at 1 is a trace value times a unit. -/
+theorem oriented_square_eval_one {R : Type*} [CommRing R] (a b : R)
+    (h : a*b = 1) : (1-a)^2 = -a*(2-(a+b)) := by
+  linear_combination -h
+
+/-- Passing from a root to its trace changes a cross difference by a unit. -/
+theorem oriented_trace_difference {R : Type*} [CommRing R]
+    (a b ai bi : R) (ha : a*ai = 1) (hb : b*bi = 1) :
+    (a+ai)-(b+bi) = (a-b)*(1-ai*bi) := by
+  linear_combination bi*ha - ai*hb
+
 /-- The signed discriminant's pair contribution cancels when an
 even-degree inversion-stable block is removed from the twisted sign. -/
 theorem binomial_parity_cut (t h : ℕ) :

@@ -1,3 +1,7 @@
+  File "<stdin>", line 2
+    s=open(p).read().replace('This strengthens the full-fibre constant-row screen of
+                             ^
+SyntaxError: unterminated string literal (detected at line 2)
 # A vanishing root sum excludes every full relative Frobenius at prime squares
 
 [Scope #1](https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7654082943).

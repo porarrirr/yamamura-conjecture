@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "sign-involution-input": {
+      "title": "sign involution input for joint sign balance",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SignInvolutionInput",
+      "declaration": "Yamamura.Research.SignInvolutionInput.pow_four_eq_one_of_sq_neg_one",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

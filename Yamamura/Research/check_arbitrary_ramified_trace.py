@@ -151,6 +151,27 @@ if __name__ == "__main__":
                 assert one[:2]==two[:2]==(r%2,0)
                 assert one[2]^two[2]==(r*neg(-1,p)+sum(neg(a,p) for a in aa))%2
     print("270 identity-layer determinant and paired Hasse product controls")
+    for p in (3,5,7,11):
+        for s in (2,4):
+            for l in range(s+1):
+                for h in (s,s+1):
+                    for scale in range(1,p):
+                        d=max(0,h+s-2*l)
+                        unit=2%p
+                        agg=[[],[]]
+                        for j in range(1,s+1):
+                            E=p**(j-1)*(p-1)
+                            even=j<=l
+                            alpha=(-1)**d*unit if even else scale*(-1)**(h+1)
+                            c=(p-1)*(-1)**(j-1)*alpha%p
+                            for k in (0,1):
+                                lines=[(0,c),(1,-c%p)] if even!=bool(k) else []
+                                agg[k]+=lines+[(0,t) for _ in range((E-len(lines))//2)
+                                              for t in (1,p-1)]
+                        one,two=[invariants(D,p) for D in agg]
+                        assert one==(l%2,0,l*(neg(unit,p)+d*neg(-1,p))%2)
+                        assert two==(l%2,0,(s-l)*(neg(scale,p)+(l+h+1)*neg(-1,p))%2)
+    print("352 harmonic-prefix controls for both closed individual signs")
     for n,p,y0 in ((25,5,1),(225,3,1),(225,5,1),(441,7,2)):
         y=pow(y0,p**9,p**10)
         h=n; s=0

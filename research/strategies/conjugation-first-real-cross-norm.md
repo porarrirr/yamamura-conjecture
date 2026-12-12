@@ -291,3 +291,44 @@ cases, including nonunit overlap with nonsquare remainder
 and total removal. The actual command prints the additional
 private-cofactor check only on nonunit return; it is relative
 to that one packet unless the rest have already been excluded.
+
+### Completed conductor-53361 cut
+
+The split-field replay used all 53,894 auxiliary primes. The
+signed 847-stage reconstruction has degree 659 and maximum
+coefficient height 3,232,886 bits, below the 3,233,590-bit
+height bound. The reconstruction, including the independent
+three-prime reference checks, took 547.26 s. Its local
+checkpoint had SHA-256
+`90b74b3623e517c7ad609b76c30b3c5b63eda25b9c30035bda370c6e98572920`.
+The modular tail completed with exit 0 and
+**CRT cross 53361 gcd bits 1**; total wall time was
+13 min 21.749 s. Thus the last full cross gcd is one.
+Replay the split `--actual --ternary 2 --workers 8` command above.
+
+### Odd private discriminant valuation at \(231^2\)
+
+Combining the 21 unit cuts from #776, the 7623 cut in this
+PR, and the three CRT tower cuts, every other packet is
+coprime to \(Q=W_{33}/20857\). This includes all 25 other
+nontrivial orders \(d\mid53361\), not only the candidate
+primes in a finite range. The separate chart also excludes
+every prime \(p\le 10^9\) from \(Q\) and certifies one
+geometric contact at every prime divisor of \(Q\).
+
+The exact residue \(Q\equiv 5\pmod8\) gives an odd-valuation
+prime \(p\mid Q\) with \((2/p)=-1\) by multiplicativity of
+the supplementary quadratic character. Since \(p\equiv
+1\pmod{33}\) in the chart, one can require
+\(p\equiv67\) or \(133\pmod{264}\).
+At \(p\) all the other packets and the factors \(20857\),
+\(n\), and \(L_n\) are units. The monic derivative
+\(F_n'=(X^n-1)/(X-1)\) gives the discriminant, up to the
+usual sign, as \(n\prod_{d\mid n,\ d>1}W_d/L_n^{n-1}\).
+Thus the valuation of the full rational discriminant at
+this \(p>10^9\) is odd, with no cross-order cancellation.
+This existence proof does not identify \(p\) and does not
+claim that an odd witness is above \(10^{10}\). There were
+already separate witnesses for this degree; the new result
+isolates the entire high conductor-33 support. It does not
+supply a pointwise selector for an arbitrary Q3 odd square.

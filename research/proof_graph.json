@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "real-relative-matching-input": {
+      "title": "real relative matching lcm input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimeSquareRealRelativeMatching",
+      "declaration": "Yamamura.Research.PrimeSquareRealRelativeMatching.matching_fold_dvd_gcd",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -166,3 +166,15 @@ This yields 1077870 and 3233590 bit budgets for the respective
 first \(7\)-contractions at 17787 and 53361. Both generalized
 CRT interfaces agree with complete exact norm controls at
 147 and 441. Do not count a partly sampled CRT stack.
+
+### Completed conductor-5929 cut
+
+The actual run completed the modular norm at conductor 847 after
+the signed CRT reconstruction. The exact output is **CRT cross
+5929 gcd bits 1**: the gcd is one, and no prime dividing the
+conductor-33 high modulus occurs in the conductor-5929 packet.
+There are now unit cross certificates for 23 of the 25 other
+packets. Only 17787 and 53361 still need full cross cuts.
+No lifetime or parity claim is made about the unresolved
+intersection. This run needed no factorization of \(Q\) and did
+not expand the absolute integer norm \(W_{5929}\).

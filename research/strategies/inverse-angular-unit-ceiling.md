@@ -25,6 +25,22 @@ The global unit specialization is exact:
 
 For the two harmonic trace forms with square local determinant, the ratio is the product of the $(1-z)$ characters on the odd-depth parts. Consequently adding more global unit probes, circular or otherwise, cannot extract another row from inverse sites distinct from those old ratio contributions. This is a limitation on one strategy, not on global probes with nontrivial valuations.
 
+### Exact folding at split real places as well
+
+There is a complementary statement at all odd tame primes, including mixed involutions (even Frobenius order without inversion). Let $B=N_{K/L}(A)$ as below. Every symmetric principal probe can be written, modulo an odd-order monomial square, as
+$$
+ u=(1-z)^\delta w,\qquad w\in L^\times,\quad\delta\in\{0,1\}.
+$$
+Indeed the corrected sign of $1-z$ is anti-real, so dividing by it in the anti-real case leaves a real probe. If $u$ is a unit at $p\nmid d$, then so is $w$. At each rational odd tame $p$ one has
+$$
+ \prod_{P\mid p}(A,u)_P
+  =\left(\prod_{Q\mid p}(B,w)_Q\right)
+      \left(\prod_{P\mid p}(A,1-z)_P\right)^\delta .
+$$
+For a split real place this follows by multiplying the symbols of the two conjugate places with the same real probe. At an inverse real place the $w$ character is trivial and $B$ has even depth, so both real-probe expressions are positive. This proves the identity here without any global assumptions on $A$.
+
+In particular **every such unit-probe equation at every tame prime uses only the odd-depth profile of the real norm plus the one absolute twist**. At a split real place the real profile retains only the sum of the two conjugate depths modulo two, never their individual values; it forgets the matched odd/odd pairs. If additionally $\chi_{\mathbb F_{p^f}}(-1)=+1$, the $1-z$ characters on the two conjugate places agree, so the absolute twist does not detect those matched odd/odd pairs either. When that character is $-1$, a matched odd pair contributes $-1$ only through the absolute twist column. Mixed involutions have even $f$ and therefore fall in the first case. This identifies exactly what enlarging the probe list within symmetric locally-unit ideals cannot add even **away** from the inverse primes. It does not constrain probes whose own valuation overlaps a harmonic contact, such as the real transport below.
+
 ## 2. Constructive real transport of the angular unit
 
 Put $y=z+z^{-1}$ and $B=N_{K/L}(A(z))$ where $A=L_n F_n$. In fact the following works for any $A(z)\ne0$. Assume that at one inverse site $P$ of $L$ above an odd $p\nmid d$, the leading unit of $B$ is nonsquare. Its valuation is even, because the residue extension $K/L$ there is unramified quadratic. If a contact weight upstairs is $p^a v$, the relevant residue is $N(\bar v)$, so it remembers the angular unit, not just $a\bmod2$.

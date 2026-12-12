@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "band-one-content-sieve-input": {
+      "title": "band one content sieve input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.BandOneContentSieve",
+      "declaration": "Yamamura.Research.BandOneContentSieve.odd_order_is_square",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -254,3 +254,62 @@ those primes. Thus there is a uniform local exclusion
 of an unequal sign at this full-band prime, not a
 claim that the two global signs cannot come from
 other primes.
+
+## Two-scalar angular formula on an actual rational full-band class
+
+For a rational stationary root \(x\in\mathbb F_p\setminus
+\{0,1\}\) in the full leading band \(b=p-1\), and
+\(\nu\ge2\), the first divided normalized value can be
+recovered from two scalar finite functions, and the same
+two determine the angles at its Möbius transforms.
+Put
+\[
+ \mathcal B(Z)=\frac{1-Z^p-(1-Z)^p}{p}\in\mathbb Z[Z],
+ \quad
+ B(x)=\mathcal B(\tilde x)/p\bmod p,
+ \quad D(x)=\sum_{j=1}^{p-1}x^j/j^2 \pmod p.
+\]
+Here \(B(x)\) is defined because \(\Lambda(x)=0\). The lift
+\(\tilde x\bmod p^2\) is arbitrary: \(\mathcal B'\bmod p=
+\Lambda'\) vanishes at rational nonidentity roots.
+For second digit \(t\), the angular formula is
+\[
+               u_t(x)=B(x)-D(1-x)+\sum_{j=1}^t x^j/j .
+               \tag{2}
+\]
+In fact
+\(\mathcal B=\sum_{j<p}Z^j/j-pT\bmod p^2\) with
+\(T=\sum_{j<p}H_{j-1}Z^j/j\), by expanding the binomial
+coefficients.
+Over \(\mathbb F_p\), \(T'=\Lambda/(1-Z)\) and
+\(D'=\Lambda/Z\), so
+\(T=-D(1-Z)\) by \(\Lambda(1-Z)=\Lambda(Z)\),
+degree \(<p\) and \(D(1)=0\).
+At a rational Teichmüller root, all the extra full
+\(p\)-blocks in the normalized evaluation vanish
+modulo \(p^2\) because each is \(p\) times a scalar
+multiple of \(\Lambda(x)\); the terminal block
+contributes exactly \(p\sum_{j\le t}x^j/j\).
+This proves (2) for the actual two-digit lift.
+
+There is no extra unknown dilogarithm per orbit.
+Reflection gives \(D(x^{-1})=x^{-1}D(x)\) at rational
+\(x\). Comparing the low-degree part of
+\(\Lambda^2/2\) with the reflected high part (the
+coefficient at \(p\) is zero) gives the finite identity
+\(\Lambda(x)^2/2=\!-\!x D(x)-(1-x)D(1-x)\).
+Thus \(D(1-x)=-xD(x)/(1-x)\) at these contacts.
+Also \(B(1-x)=B(x)\), \(B(x^{-1})=-B(x)/x\) from
+the integer binomial-quotient symmetries before
+reduction. This supplies all six values of (2)
+from a representative's \(B,D\) and the known
+short digit sums. For \(t=0\), in particular,
+if the angle vanishes at both \(x\) and \(x^{-1}\)
+then both \(B(x)\) and \(D(x)\) vanish and the
+entire rational \(S_3\) orbit has next-digit zero.
+This is a genuine coupling of deep contacts,
+but it does not determine the parity past the
+first vanishing digit or imply a squareclass sign.
+The Python checker independently verifies (2)
+on the two actual \(p=59\) classes for four
+second digits (48 exact lift controls).

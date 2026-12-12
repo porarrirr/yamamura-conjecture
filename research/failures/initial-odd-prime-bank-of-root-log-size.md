@@ -1,0 +1,5 @@
+# An initial odd-prime bank of root-log size is not a universal selector
+
+Rejected route on #1: certify every sufficiently large odd square in strict Q3 by finding a nonsquare local discriminant at an odd prime at most `floor(sqrt(log M)/4)`, where M is the dyadic block base. Even allowing *complete* local arithmetic and both angular and valuation tests, each sufficiently large block contains an actual odd square where every selected prime is a square. The small-prime silence here comes from a contact-free identity-phase constraint in each actual harmonic residue field, not parity cancellation or a Band-1-only hypothesis. The leading bands need not coincide. See [proof and exact controls](../strategies/all-band-local-silence.md).
+
+The result neither makes the rational discriminant square nor claims compatibility with a prescribed bank of positive shared-odd contacts such as #858. To retry a prime selection approach, allow primes outside the initial range and choose them using the prescribed degree, not by expanding a bounded small-prime test alone.

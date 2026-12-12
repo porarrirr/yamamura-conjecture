@@ -177,6 +177,28 @@ def phase_transport(q,S,R,k,rows):
     return out
 
 
+def base_powers(q,S,R):
+    res=fmpz_mod_ctx(2*S)
+    z=res(int(R+S if R%2==0 else R))
+    yp=[res(1)]
+    for j in range(1,q):yp.append(yp[-1]*z)
+    return [fmpz(int(a)) for a in yp]
+
+
+def eval_transported(q,S,k,table,powers):
+    """Fuse the phase monomial with the original small-denominator sums."""
+    M=2*S
+    result=[]
+    for f in table:
+        row=[None]*q
+        for r,(scale,vals) in enumerate(f):
+            h,i=divmod(k*r,q)
+            v=sum((c*powers[(k*j+h)%q] for j,c in enumerate(vals) if c),fmpz(0))
+            row[i]=((v%M)*scale)%M
+        result.append(row)
+    return result
+
+
 def checkpoint_io(where,q,S,R,t,rot):
     path=Path(where)
     size=((2*S).bit_length()+7)//8
@@ -241,7 +263,9 @@ def controls():
             y=pow(omega,k,S)
             a=eval_factored(q,S,y,table)
             independent=independent*fibre(q,S,y,omega,a,t)%S
-            rows.append(phase_transport(q,S,omega,k,a))
+            transported=phase_transport(q,S,omega,k,a)
+            assert transported==eval_transported(q,S,k,table,base_powers(q,S,omega))
+            rows.append(transported)
         assert fibre(q,S,omega,omega,None,t,bundle=rows)==independent
     with TemporaryDirectory() as d:
         path=Path(d)/'small.bin'
@@ -277,7 +301,9 @@ def actual_field_controls():
                 expected=expected*int(A(u*pow(z,j,p)%p))%p
         assert got==expected
         target=target*expected%p
-        groups.append(phase_transport(q,S,R,k,block))
+        transported=phase_transport(q,S,R,k,block)
+        assert transported==eval_transported(q,S,k,table,base_powers(q,S,R))
+        groups.append(transported)
     assert fibre(q,S,R,R,None,0,bundle=groups)==target
     print('actual 56169 coefficients checked by 1422 direct roots over F_112339',flush=True)
 
@@ -319,10 +345,10 @@ if __name__=='__main__':
                 if args.checkpoint:
                     read,save=checkpoint_io(args.checkpoint,m.D,S,R,t,args.rotation)
                     if Path(args.checkpoint).exists():done,seed=read()
+                powers=base_powers(m.D,S,R)
                 def rows():
                     for k in args.rotation[done:]:
-                        a=eval_factored(m.D,S,pow(R,k,S),F)
-                        yield phase_transport(m.D,S,R,k,a)
+                        yield eval_transported(m.D,S,k,F,powers)
                         print('bundled tame norm',t,k,round(monotonic()-tick,2),flush=True)
                 def record(i,B):
                     count=done+i

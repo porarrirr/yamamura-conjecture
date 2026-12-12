@@ -166,3 +166,51 @@ multiples of \(p\). In particular a mixed contact needs
 \(p^2\mid D_{b,f}\), as well as \(p\mid D_{b,2f}\).
 The proof of the fourteen-band exclusion intentionally
 uses only the weaker gcd condition (1).
+
+## Stronger consequences for all contacts in the same range
+
+The argument with two disjoint \(f\)-orbits does not
+require that they come from different packets. If
+there is one upper contact, the order condition
+\(q^2\mid p^f-1\) is already available, and a second
+orbit in *either* packet imposes exactly the same
+sieve (1). Hence at any below-degree upper-supported
+prime in bands \(b\le14\), the upper orbit is the
+**only** orbit in both packets. This makes any such
+contact of odd residue degree and odd depth an
+independent rational witness.
+
+The one-orbit necessary condition \(p\mid D_{b,f}\)
+already gives the same growing bound
+\(\log_2 q<5b^2 2^b\) for the existence of **any**
+below-degree upper contact, not just mixed ones.
+In bands 1–7 the one-orbit determinant factorization
+is small enough to give complete exclusion uniformly:
+the only numerical candidate is \((b,f,p,q)=(6,4,7,5)\),
+but its actual band is 3, not 6. This is separate from
+the larger 14-band collision/isolation result.
+
+Combining the isolation with the **even-orbit** screen
+of [#809](https://github.com/porarrirr/yamamura-conjecture/pull/809)
+gives a direct statement about the square-case signs.
+That screen checked all even Frobenius contact orbits
+of odd \(q\)-power order, not just primes inert in the
+quadratic subfield: any even cyclic Frobenius subgroup
+contains inversion. In bands \(b\le10\) and \(q\ge5\)
+its only even-degree candidate at a reciprocal pair
+was \(b=6,p=19,q=5\), with root order 5, not 25.
+This is not in its actual band at \(n=q^2=25\) either.
+For \(q=3,n=9\) the tame primes below degree have band 1.
+Thus whenever the upper packet actually contributes
+at \(b\le10\), there is exactly one contact orbit and
+its residue degree is odd. A locally square determinant
+then requires **even** contact depth. The regular part
+has only unit orthogonal weights and the contact block
+has even depth; the two ordered odd-prime Hasse signs
+are consequently both trivial (the derivative twist
+\(1-X\) is a unit on the whole tame cyclotomic algebra).
+So these upper-supported below-degree primes cannot
+supply either negative sign in the simultaneous square
+scenario. This is a local isolation implication, not
+a claim that the remaining bands or the lower-only
+sectors cannot supply the global signs.

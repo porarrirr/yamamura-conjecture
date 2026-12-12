@@ -74,9 +74,7 @@ def anchor_7307():
 
 
 def synthetic():
-    # eta^2 + eta + 2 = 0 at q=7; beta=1+2eta; C=-5 beta^2.
-    # C=35 as beta^2=-7. This has too much ramified content, so
-    # use beta=1+4eta, which has unit reduction at 7 and 2.
+    # eta^2 + eta + 2 = 0 at q=7; beta=1+4eta; C=-5 beta^2.
     a,b=155,40
     norm=a*a-a*b+2*b*b
     assert isqrt(norm)**2==norm and gcd(a,b)==5
@@ -84,6 +82,42 @@ def synthetic():
     assert character(7,5)==-1
     print("q=7 synthetic square norm: dyadic and ramified data alone do not prove nonsquare")
 
+
+
+def dyadic_mod8(q):
+    n=q*q
+    M=1<<(n.bit_length()-1)
+    assert 6*M<4*n<7*M
+    # The odd normalization scalar disappears in the even total exponent.
+    coeff=[0]*(n+1)
+    coeff[M]=1
+    coeff[M//2]=2
+    coeff[3*M//2]=6
+    for j in (1,3,5):
+        coeff[j*M//4]=4
+    h=[j for j in range(1,q) if character(j,q)==1]
+    Phi=nmod_poly([1]*q,8)
+    Phi2=nmod_poly([int(j%q==0) for j in range(n-q+1)],8)
+    A=nmod_poly(coeff,8)
+    def compose(a,u,order,P):
+        c=[0]*order
+        for j,v in enumerate(a):
+            c[j*u%order]=(c[j*u%order]+int(v))%8
+        return nmod_poly(c,8)%P
+    alpha=A%Phi2
+    for u in range(1,q):
+        alpha=(alpha*compose(A,1+u*q,n,Phi2))%Phi2
+    assert all(not v or i%q==0 for i,v in enumerate(alpha))
+    B=(A*nmod_poly([alpha[q*j] for j in range(q-1)],8))%Phi
+    C=nmod_poly([1],8)
+    for u in h:
+        C=(C*compose(B,u,q,Phi))%Phi
+    if q%4==1:
+        t=1+4*(character(-3,q)==-1)
+    else:
+        t=-1+4*(character(-6,q)==-1)
+    assert C==t%8
+    return t%8
 
 if __name__=="__main__":
     g,W=exact_period(5)
@@ -93,3 +127,5 @@ if __name__=="__main__":
     exact_period(11)
     synthetic()
     anchor_7307()
+    for q in (5,7,29,41,59,79,83,113,163):
+        print(f"q={q}: exact independent quadratic content word C mod 8 = {dyadic_mod8(q)}")

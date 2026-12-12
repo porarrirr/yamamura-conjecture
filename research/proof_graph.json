@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "half-orbit-central-plateau-contradiction": {
+      "title": "half-orbit central plateau contradiction",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.HalfOrbitReciprocal",
+      "declaration": "Yamamura.Research.halfOrbitCentralPlateauFalse",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

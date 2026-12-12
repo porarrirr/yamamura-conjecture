@@ -139,3 +139,38 @@ character disagreement, or a pointwise nonsquare.
   classification, restriction to leading exponent one and
   the cleared quadratic multiplication formula. The number
   field, group and subspace theorem bridges above are written.
+
+## Fixed mixed cofactor and fixed exponent
+
+The same proof gives logarithmic product o(q^(E−1)) and
+count o(q^(E−1)/log q) at n=Aq^E, for any *fixed* odd A
+and fixed even E≥2, as the odd prime q tends to infinity.
+In particular it applies with the original o(q) strength
+to every fixed odd square cofactor A times q².
+The condition on the verified fixed bands is unchanged.
+
+To see this, take q∤A and q>b, and write the order of a
+contact as s q^j with s|A, 0≤j≤E. If j=0 the contact gives
+a fixed nonzero cyclotomic resultant obstruction, since
+the harmonic roots have modulus greater than one. If
+j>0 but p≢1 mod q, then the product on its Frobenius orbit
+has order dividing A: the q-primary contribution to the
+norm is killed by the geometric sum, since p−1 is prime
+to q. Such an orbit again forces p into a fixed finite
+set, by applying the A-th power to a characteristic-zero
+subset product. There is no new orbit assumption on its
+A-primary part.
+
+In the remaining cases, the Frobenius order on the
+q-primary part is a power of q because p≡1 mod q. It
+divides f≤b−1, so it is one; in particular q^j divides
+p−1. If any contact has j=E then p=k q^E+1, with
+1≤k<A by p≤n. This contributes at most A−1 primes and
+O_A,E(log q) logarithmic weight. Excluding these and the
+fixed exceptional primes, any pair of stationary roots
+has both orders dividing A q^(E−1). Apply exactly the
+same Corvaja–Zannier bound to the exponent A q^(E−1).
+Each remaining p exceeds q, which gives the count bound.
+The original pure q² proof has the additional sharper
+leading-exponent-one statement; that is not claimed for
+mixed degrees.

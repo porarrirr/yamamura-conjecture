@@ -128,3 +128,8 @@ if __name__=="__main__":
     reference(ss)
     actual_anchor(ss)
     mixed_inertia()
+    for k in range(2,9):
+        kernel=[w for w in product((-1,1),repeat=k)
+                if all(w[0]*v==1 for v in w[1:])]
+        assert kernel==[(-1,)*k,(1,)*k]
+    print("only global signs split in the full pairwise quadratic field",flush=True)

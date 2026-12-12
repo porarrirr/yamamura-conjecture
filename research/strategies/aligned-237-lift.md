@@ -27,6 +27,10 @@ For each \(p\mid S\) the order-\(q\) root \(R\) and its distinct powers modulo \
 \]
 which is odd if both arguments are odd. Therefore a *square* gcd is sufficient to forbid odd cancellation via that fibre at any prime occurring oddly in \(S\); being 1 is stronger but not necessary. In particular a certificate that all \(3(q-1)\) fibre gcds are squares would give a full odd valuation from the already verified nonsquare \(S\) without identifying a rational prime. This is a precise arithmetic endpoint, not established by a partial set of fibre checks.
 
+## Actual computed fibres
+
+The exact residual has 6,318,822 bits. At \(t=1,k=1\) the gcd is **1**: no prime of the residual conductor-79 norm can also have a conductor-6241 contact projecting back to that same lower residue root. The original lower coordinate reconstruction took 131.07 s. A complete centered-integer fibre calculation took 332.18 s on the cached residual, including 29.98 s for its denominator-factored evaluation. The observed full-\(L\) evaluation of that fibre took 128.50 s in the initial run; these timings are not controlled parallel-performance comparisons. The new result does not exclude other phases or claim a further full odd witness.
+
 ## Replay
 
 Use Python 3.12 and python-flint 0.9.0. The script checks the SHA-256 of the immutable lower-cofactor dependency before loading it. A fresh replay is

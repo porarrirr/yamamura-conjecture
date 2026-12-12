@@ -17,4 +17,15 @@ theorem three_dyadic_word {R : Type*} [CommRing R]
 odd unit exponents at an even power of an odd q. -/
 theorem even_packet_count (e : Nat) : 2*e+1 = 2*(e+1)-1 := by omega
 
+/-- If a prime-power stride is within one of the high conductor,
+the normalized leading band is no larger than the relative degree. -/
+theorem band_from_conductor (A K P b : Nat)
+    (hA : A ≤ P+1) (hK : K+1 < A) (hb : b*P ≤ A*K) : b ≤ K := by
+  by_contra! hn
+  have hp : (K+1)*P ≤ A*K :=
+    le_trans (Nat.mul_le_mul_right P (by omega)) hb
+  have hh := Nat.mul_le_mul_left (K+1) hA
+  rw [Nat.mul_add, Nat.mul_one, Nat.add_mul, Nat.one_mul, Nat.mul_comm K A] at hh
+  omega
+
 end Yamamura.Research.PrimePowerQuadraticContent

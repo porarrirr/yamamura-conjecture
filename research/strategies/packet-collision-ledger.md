@@ -262,3 +262,18 @@ passed `lake exe cache get`, 8 unit tests, and `python3 scripts/verify.py`
 large integer arithmetic is exact Python/FLINT, not a Lean theorem.
 
 [Scope for this extension](https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7661866231).
+
+### Kernel-checked product carrier
+
+`gcd_product_residue` moves the two remainders outside the exact gcd.
+`union_gcd_criterion` proves equivalence of the single gcd-one test
+with both gcd-one tests, including the zero-input boundary cases.
+Moreover, `prime_dvd_union_gcd` proves that for each natural prime the
+new carrier is divisible by it if and only if it divides the new
+packet and at least one of the jet or the preceding product.
+These are exact statements in Lean, not probabilistic checks.
+When starting from a signed jet, its sign does not affect the support.
+Lean/Mathlib 4.36.0, fresh reconstructed checkout: cache, eight unit
+tests, 5910 build jobs and both module replays pass.
+The certificate values themselves are still computed by exact FLINT.
+The remaining conductor cuts are not implied by these lemmas.

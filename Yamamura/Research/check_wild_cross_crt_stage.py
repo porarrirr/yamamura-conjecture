@@ -1,6 +1,9 @@
 """Exact first 7-contraction by many word-size residue fields and a CRT tree."""
+from ctypes import CDLL, POINTER, c_int, c_uint64
+from functools import cache
 from hashlib import sha256
 from pathlib import Path
+from os import environ
 from math import prod
 from multiprocessing import Pool
 from sys import argv
@@ -70,6 +73,45 @@ def residue_job(task):
     return p,[int(B[i*q]) for i in range(C.degree()//q)]
 
 
+@cache
+def split_engine(path):
+    fn=CDLL(path).split_coeffs
+    fn.argtypes=[c_int,c_int,c_int,c_int,c_uint64,c_uint64,POINTER(c_uint64)]
+    fn.restype=c_int
+    return fn
+
+
+def split_residue_job(task):
+    n,d,q,p,k=task
+    e=d//q
+    B=(c_uint64*e)()
+    fn=split_engine(environ["YAM_SPLIT_DFT"])
+    assert fn(n,d,q,k,p,int(L(n)%p),B)==1
+    C=nmod_poly(phi(e),p)
+    T=nmod_poly(list(B),p)%C
+    return p,[int(T[j]) for j in range(C.degree())]
+
+
+def split_primes(count,d):
+    step=2*d
+    p=(2**60//step)*step+1
+    for _ in range(count):
+        p+=step
+        while not fmpz(p).is_prime():
+            p+=step
+        assert p<2**61
+        yield p
+
+
+def split_controls():
+    for n,d,q,k in [(441,147,7,0),(147,49,7,1),(441,49,7,2),
+                    (N,5929,7,0),(N,5929,7,1),(N,5929,7,2)]:
+        for p in split_primes(8,d*3**k):
+            t=(n,d,q,p,k)
+            assert split_residue_job(t)==residue_job(t)
+    print("48 split CRT/reference residue comparisons passed",flush=True)
+
+
 def compose(A,B):
     P,a=A; R,b=B
     inv=fmpz(pow(int(P%R),-1,int(R)))
@@ -91,8 +133,13 @@ def crt_stage(n,d,q,workers=5,bench=None,k=0):
     t=monotonic()
     print("CRT stage n,d,q",n,d,q,"bound",B,"moduli",count,flush=True)
     stack=[]
+    split=bool(environ.get("YAM_SPLIT_DFT"))
+    job=split_residue_job if split else residue_job
+    ps=split_primes(count,d*3**k) if split else primes(count)
+    if split:
+        print("split-field DFT backend",flush=True)
     with Pool(workers) as pool:
-        for j,(p,row) in enumerate(pool.imap(residue_job,((n,d,q,p,k) for p in primes(count)),chunksize=10)):
+        for j,(p,row) in enumerate(pool.imap(job,((n,d,q,p,k) for p in ps),chunksize=10)):
             level=0
             x=(fmpz(p),[fmpz(a) for a in row])
             while stack and stack[-1][0]==level:
@@ -158,8 +205,10 @@ def opt(label,default=None):
 
 
 if __name__=="__main__":
-    if "--bench" in argv:
-        crt_stage(N,5929,7,workers=4,bench=int(argv[argv.index("--bench")+1]))
+    if "--split-controls" in argv:
+        split_controls()
+    elif "--bench" in argv:
+        crt_stage(N,5929,7,workers=int(opt("--workers",4)),bench=int(opt("--bench")),k=int(opt("--ternary",0)))
     elif "--actual" in argv:
         Q=chart_modulus()
         a=int(opt("--ternary",0))

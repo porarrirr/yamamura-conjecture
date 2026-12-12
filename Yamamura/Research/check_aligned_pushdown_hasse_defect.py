@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """An aligned fixed-coefficient collision and its relative character words."""
-from math import lcm
+from math import gcd, lcm
 from flint import nmod_poly
 
 q,p,E,b,t=37,5477,57634,293,1979
@@ -86,6 +86,26 @@ def finite_fibres():
     print(f"{checks} exact odd-fibre product and word tests")
 
 
+def composite_exponent_fibres():
+    p,s=1801,15
+    # Algebraic replay only; 225 is not a strict-Q3 anchor.
+    n=s*s
+    z0=next(x for x in range(2,p) if pow(x,n,p)==1
+            and pow(x,n//3,p)!=1 and pow(x,n//5,p)!=1)
+    checks=0
+    for d in (9,25,45,75,225):
+        z=pow(z0,n//d,p);h=d//gcd(d,s)
+        for a in range(1,s):
+            if gcd(a,s)!=1:continue
+            values=[(1-pow(z,a+k*s,p))*pow(1-z,-1,p)%p for k in range(s)]
+            product=1
+            for v in values:product=product*v%p
+            assert product==pow(1-pow(z,a*h,p),s//h,p)*pow(1-z,-s,p)%p
+            checks+=1
+    assert checks==40
+    print("40 exact composite exponent-fibre checks")
+
+
 def actual_anchor():
     M=1<<(n.bit_length()-1)
     assert 6*M<4*n<7*M
@@ -124,4 +144,5 @@ def actual_anchor():
 
 if __name__=="__main__":
     finite_fibres()
+    composite_exponent_fibres()
     actual_anchor()

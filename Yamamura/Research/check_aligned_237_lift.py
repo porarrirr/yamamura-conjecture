@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
-from math import lcm
+from math import isqrt,lcm
 import json
 from time import monotonic
 from tempfile import TemporaryDirectory
@@ -59,9 +59,12 @@ def fibre(q,S,y,omega,rows,tame,bundle=None,seed=None,on_product=None):
         u,v=mul(a[0],b[0]),mul(a[1],b[1])
         w=mul(a[0]+a[1],b[0]+b[1])
         return u-v,w-u-2*v
-    def cube(a):return mul2(a,mul2(a,a))
+    def square2(a):
+        u,v=a
+        return mul(u-v,u+v),mul(v,2*u-v)
+    def cube(a):return mul2(a,square2(a))
     def c3(a):return -a[1],a[0]-a[1]
-    def quadratic(u,v):return mul(u,u)-mul(u,v)+mul(v,v)
+    def quadratic(u,v):return mul(u-v,u-v)+mul(u,v)
     def tame_product(rows):
         A=[ctx([int(x)%M for x in row]) for row in rows]
         if tame==1:
@@ -250,6 +253,34 @@ def controls():
         assert fibre(q,S,omega,omega,None,t,bundle=rows[done:],seed=seed)==independent
     print('24 independent lifted tame-resultant controls; nine row-factor, four phase-bundle and one atomic resume checks',flush=True)
 
+def actual_field_controls():
+    q,p,n=79,112339,56169
+    assert p==2*n+1 and all(p%d for d in range(2,isqrt(p)+1))
+    x=pow(4,9,p)
+    y=pow(x,q,p)
+    z=pow(4,q*q,p)
+    assert pow(x,q*q,p)==1 and y!=1 and pow(z,9,p)==1 and pow(z,3,p)!=1
+    L=fmpz(lcm(*range(1,n+1)))
+    Lp=int(L%p)
+    A=nmod_poly([Lp]+[Lp*pow(j,-1,p)%p for j in range(1,n+1)],p)
+    S,R=fmpz(p),fmpz(y)
+    table=prepare_harmonic_rows(n,q,L,9)
+    groups=[]
+    target=1
+    for k in (1,78):
+        block=eval_factored(q,S,pow(R,k,S),table)
+        got=fibre(q,S,pow(R,k,S),R,block,0)
+        expected=1
+        for i in range(q):
+            u=pow(x,k+q*i,p)
+            for j in range(9):
+                expected=expected*int(A(u*pow(z,j,p)%p))%p
+        assert got==expected
+        target=target*expected%p
+        groups.append(phase_transport(q,S,R,k,block))
+    assert fibre(q,S,R,R,None,0,bundle=groups)==target
+    print('actual 56169 coefficients checked by 1422 direct roots over F_112339',flush=True)
+
 
 if __name__=='__main__':
     cli=ArgumentParser()
@@ -267,6 +298,7 @@ if __name__=='__main__':
     assert not args.checkpoint or (args.bundle and len(args.tame)==1)
     assert args.stop_after is None or (args.checkpoint and args.stop_after>0)
     controls()
+    actual_field_controls()
     if not args.dependency:raise SystemExit(0)
     else:
         m=dependency(args.dependency)

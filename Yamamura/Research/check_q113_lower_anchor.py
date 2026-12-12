@@ -5,7 +5,7 @@ from hashlib import sha1
 from runpy import run_path
 from time import monotonic
 
-from flint import fmpz, fmpz_poly, fmpz_mod_ctx
+from flint import fmpz, fmpz_poly, fmpz_mod_ctx, fmpz_mod_poly_ctx
 from sympy import isprime, primitive_root
 
 from check_q113_modular_cross import data
@@ -73,10 +73,52 @@ def phase_gcds(D,W,R,q):
     return out
 
 
+def phase_bundle(q,M,r,indices):
+    """Division-free targeted test; units transport all specified phases."""
+    _,c=data(q)
+    t=monotonic()
+    C=fmpz_mod_poly_ctx(M)
+    residue=fmpz_mod_ctx(M)
+    h=C([-r]+[0]*(q-1)+[1])
+    powers=[fmpz(1)]
+    for _ in range(q):
+        powers.append(powers[-1]*r%M)
+    assert powers.pop()==1
+
+    def fold(k):
+        coeff=[fmpz(0)]*q
+        for i,x in enumerate(c):
+            j,b=divmod(i*k,q)
+            coeff[b]+=x*powers[j%q]
+        return C([x%M for x in coeff])
+
+    A=C([1])
+    for k in indices:
+        assert k%q!=0
+        A=A*fold(k)%h
+    print("targeted phases folded",indices,round(monotonic()-t,3),flush=True)
+
+    def shift(F,k):
+        return C([F[i]*residue(powers[i*k%q]) for i in range(q)])
+
+    def orbit(F,m):
+        if m==1:return F
+        x=orbit(F,m//2)
+        z=x*shift(x,m//2)%h
+        return z*shift(F,m-1)%h if m%2 else z
+
+    U=orbit(A,q)
+    assert U.degree()<=0
+    out=fmpz(int(U[0])).gcd(M)
+    print("targeted phase bundle gcd",indices,out,round(monotonic()-t,3),flush=True)
+    return out
+
+
 def main():
     p=ArgumentParser()
     p.add_argument("--q",type=int,default=113)
     p.add_argument("--base",type=Path,required=True)
+    p.add_argument("--phase",type=int,action="append",default=[])
     p.add_argument("--row",type=Path,help="fresh relative carry row from check_q113_modular_cross.py")
     a=p.parse_args()
     blob=a.base.read_bytes()
@@ -84,6 +126,9 @@ def main():
         "fac88980c13c7dcf3abaef5249d571297b2c99bd")
     assert phase_gcds(fmpz_poly([-1775,1]),fmpz(3751),fmpz(202),5)==[121,31,1,1]
     W,R=anchor(a.q,run_path(str(a.base)))
+    if a.phase:
+        z=phase_bundle(a.q,W,R,a.phase)
+        if a.q in (7,113) and a.phase==[1,-1]: assert z==1
     if a.row:
         D=fmpz_poly([fmpz(int(s,16)) for s in a.row.read_text().splitlines()])
         output=phase_gcds(D,W,R,a.q)

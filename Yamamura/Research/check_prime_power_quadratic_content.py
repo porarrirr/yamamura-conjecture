@@ -6,7 +6,7 @@ from sympy import factorint, isprime
 
 
 def char(a,q):
-    r=pow(a%q,(q-1)//2,q)
+    r=pow(int(a)%q,(q-1)//2,q)
     return -1 if r==q-1 else r
 
 
@@ -122,7 +122,89 @@ def reciprocal_bands():
     print("Actual split reciprocal collision: n=5^142, p=19, band 6, same quadratic side")
 
 
+
+def actual_cube_eisenstein(E,p,expected):
+    n=3**E
+    M=1<<(n.bit_length()-1)
+    assert 6*M<4*n<7*M and isprime(p)
+    pe=p
+    while pe*p<=n:pe*=p
+    b=n//pe
+    P=nmod_poly([0]+[pow(j,-1,p) for j in range(1,b+1)],p)
+    X=nmod_poly([0,1],p)
+    G=P.gcd(X.pow_mod(n,P)-1)
+    if G(1)==0:
+        G=G//(X-1)
+    assert G.degree()==2
+    k=n-1-G.degree()
+    lc=int(P.leading_coefficient())
+    PM=P*pow(lc,-1,p)
+    H,rem=divmod(X.pow_mod(n,(X-1)*G*PM)-1,(X-1)*G)
+    assert not rem
+    R=int(PM.resultant(H))*pow(lc,k,p)*(-1)**(k*b%2)%p
+    units,orients=[],[]
+    for f,_ in G.factor()[1]:
+        F=nmod_poly(list(map(int,f)),p*p)
+        XX=nmod_poly([0,1],p*p)
+        z=XX.pow_mod(p**f.degree(),F)
+        step=pe//p
+        t=nmod_poly([1],p*p)
+        ys=z.pow_mod(step,F)
+        s=nmod_poly([0],p*p)
+        for i in range(1,n//step+1):
+            t=t*ys%F
+            if i%p:
+                s+=p*pow(i,-1,p*p)*t
+            else:
+                s+=pow(i//p,-1,p*p)*t
+        s+=pe
+        assert all(int(v)%p==0 for v in s)
+        u=nmod_poly([int(v)//p for v in s],p)
+        assert u
+        units.append(int(f.resultant(u)))
+        zj=X%f
+        assert zj!=1
+        while zj!=1:
+            r=zj
+            zj=zj.pow_mod(3,f)
+        orients.append(r)
+    U=R*prod(units)%p
+    inert=len(units)==1
+    if inert:
+        orient="inert"
+    elif orients[0]==orients[1]:
+        orient="same"
+    else:
+        assert int(orients[0][0])*int(orients[1][0])%p==1
+        orient="opposite"
+    content_v=0 if orient=="same" else 1
+    first=char(-R,p)*(-1 if inert else 1)
+    signs=(first,first*char(G(1),p)) if char(U,p)==1 else None
+    actual=(b,orient,content_v,R,U,signs)
+    assert actual==expected,actual
+    print(f"n=3^{E}, p={p} exact arithmetic: {actual}")
+
+
 if __name__=="__main__":
     reciprocal_bands()
     for q,e in ((3,4),(5,1),(7,1),(13,2),(29,1),(41,1)):
         direct(q,e)
+    actual_cube_eisenstein(56,17,(7,"inert",1,14,7,None))
+    actual_cube_eisenstein(90,163,(8,"opposite",1,86,58,(1,-1)))
+    actual_cube_eisenstein(114,163,(19,"same",0,35,22,(-1,1)))
+    actual_cube_eisenstein(1102,163,(31,"opposite",1,47,77,(-1,1)))
+    n,p=3**1102,29
+    pe=p
+    while pe*p<=n:
+        pe*=p
+    assert n//pe==6
+    X=nmod_poly([0,1],p)
+    B=nmod_poly([0]+[pow(j,-1,p) for j in range(1,7)],p)
+    assert B.gcd(X.pow_mod(n,B)-1)==1
+    c=int(B.leading_coefficient())
+    B*=pow(c,-1,p)
+    S,rem=divmod(X.pow_mod(n,(X-1)*B)-1,X-1)
+    assert not rem
+    unit=int(B.resultant(S))*pow(c,n-1,p)%p
+    assert unit==2 and char(unit,p)==-1
+    print("n=3^1102: independent nonsquare at p=29, band 6 angular unit 2")

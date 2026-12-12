@@ -2,7 +2,7 @@
 from argparse import ArgumentParser
 from array import array
 from math import lcm, prod
-from subprocess import Popen, PIPE
+from subprocess import Popen, PIPE, check_output
 from time import monotonic
 from flint import fmpz, fmpz_poly, nmod_poly
 from sympy import isprime, primerange
@@ -16,9 +16,10 @@ HIGH={
     129403:(51852,711,101097),
     238897:(218336,711,219382),
     1064269:(222958,9,109456),
+    170184871:(130856998,9,7539589),
     1324158817:(216181932,79,408145211)}
-PROBES=(5,7,11,13,17,23,29,41)
-MASKS=(53,36,10,18,167,160,30,226)
+PROBES=(5,7,11,13,17,23,31,41)
+MASKS=(53,38,8,18,167,162,21,226)
 
 
 def normalized_band(p):
@@ -96,6 +97,9 @@ def check_high():
         if p==1064269:
             assert p%3==1 and p%79==60 and pow(p,39,79)==78
             assert w==224038425879
+        if p==170184871:
+            assert p%3==1 and p%79==69 and pow(p,39,79)==78
+            assert w==3935727792728488
         print("full private witness",p,d,x,u,flush=True)
 
 
@@ -114,10 +118,19 @@ def low_norms():
         while w%p==0:w//=p;k+=1
         return k
     assert [val(w,3) for w in ans]==[2,6]
+    assert ans[0].gcd(ans[1])==9
+    U=ans[0]//61
+    V=ans[1]//(19*73*1064269)
+    assert (int(U%79),int(V%79))==(43,3)
+    assert pow(int(U%79),39,79)==pow(int(V%79),39,79)==78
     p=1064269
     assert [val(w,p) for w in ans]==[0,1]
     assert int(ans[1]%(p*p))==401687048670
-    print("exact low norms: 3-depths 2,6; new prime depths 0,1",flush=True)
+    p=170184871
+    assert [val(w,p) for w in ans]==[0,1]
+    assert int(ans[1]%(p*p))==26680972090583884
+    assert int((V//p)%79)==55 and pow(55,39,79)==1
+    print("exact low norms: 3-depths 2,6; new prime depths 0,1; gcd 9; both residual characters negative",flush=True)
     return ans
 
 
@@ -151,16 +164,22 @@ def character_matrix():
         basis[residual.bit_length()]=residual
         print("probe",p,values,"parity mask",mask,"pivot",residual,flush=True)
     assert tuple(masks)==MASKS and len(basis)==8
-    assert [p for p,v in zip(PROBES,masks) if v.bit_count()%2]==[17]
+    assert [p for p,v in zip(PROBES,masks) if v.bit_count()%2]==[7,11,17,23,31]
 
 
-def sector_discovery(binary,ans):
-    # Optional exact replay of the search that found 1064269.
+def sector_discovery(binary,ans,bound):
+    # Independent small progression and segment-boundary controls.
+    for test in (1009,20003,(1<<20)+17):
+        ground=[p for p in primerange(3,test+1) if p%3==1 and pow(p,39,79)==78]
+        z=array("I")
+        z.frombytes(check_output([binary,str(test)]))
+        assert list(z)==ground
+    # Optional exact replay of the search that found the two new primes.
     B=ans[0]*ans[1]//(19*61*73)
     assert int(B%79)==77 and pow(int(B%79),39,79)==78
     start=monotonic()
     found=[]; count=0
-    with Popen([binary,str(10**8)],stdout=PIPE) as pipe:
+    with Popen([binary,str(bound)],stdout=PIPE) as pipe:
         while True:
             data=pipe.stdout.read(4*4096)
             if not data:break
@@ -175,17 +194,23 @@ def sector_discovery(binary,ans):
                 while B%p==0:B//=p;k+=1
                 found.append((p,k))
         assert pipe.wait()==0
-    assert count==1440582 and found==[(1064269,1)]
-    assert pow(int(B%79),39,79)==1
+    if bound==10**8:
+        assert count==1440582 and found==[(1064269,1)]
+        assert pow(int(B%79),39,79)==1
+    else:
+        assert bound==10**9 and count==12711947
+        assert found==[(1064269,1),(170184871,1)]
+        assert pow(int(B%79),39,79)==78
     print("sector sieve",count,found,f"{monotonic()-start:.2f}s",flush=True)
 
 
 if __name__=="__main__":
     p=ArgumentParser()
     p.add_argument("--sector-sieve")
+    p.add_argument("--sector-bound",type=int,choices=(10**8,10**9),default=10**9)
     a=p.parse_args()
     check_low()
     check_high()
     ans=low_norms()
     character_matrix()
-    if a.sector_sieve:sector_discovery(a.sector_sieve,ans)
+    if a.sector_sieve:sector_discovery(a.sector_sieve,ans,a.sector_bound)

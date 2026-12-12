@@ -108,7 +108,7 @@ forces a prime \(>10^{11}\) of odd **rational valuation of
 \(W_{79}\)**. The exact gcds of \(W_{79}\) with the conductor-3,
 conductor-9 and conductor-237 norms are all 1. Thus cancellation of this further
 witness, if any, is confined to conductors
-\(711,6241,18723,56169\). Odd valuation of the full
+\(711,6241,18723,56169\) before the additional cuts below. Odd valuation of the full
 discriminant is proved only for the explicitly recovered prime.
 
 ## Verification and next obligation
@@ -155,7 +155,81 @@ and checks the two known root residues. The 78 values \(R^a\) therefore split
 higher conductors in small blocks over the *known* modulus
 \(W_{79}/(1423\cdot1324158817)\), without constructing the full
 large norms; for example at 6241 use the blocks
-\(X^{79}-R^a\). A nonunit pivot should be retained as a
+\(X^{79}-R^a\). The tests below use this verified root splitting. A nonunit
+pivot in future modular Euclidean work should be retained as a
 candidate gcd, not interpreted as a collision until a modular
-root test confirms it. This proposed cross-layer screen is not
-part of the verified results above.
+root test confirms it.
+
+## Root-coordinate cuts for the remaining companion
+
+Put \(U=W_{79}/(1423\cdot1324158817)\). Work modulo the full
+\(W_{79}\), where the arithmetic context is inexpensive to
+initialize because a small factor is known, and take the final
+gcd modulo \(U\). For conductor 711, write a primitive root as
+\(\xi T\) with \(\xi\) of order 79 and \(T\) of order 9.
+Fold \(A(\xi T)\) in the \(T\)-exponent modulo 9, set
+\(T^3=\omega\), and write it as \(a+bT+cT^2\) with coefficients
+in the \(\omega\)-algebra. Its norm to that algebra is
+\(a^3+b^3\omega+c^3\omega^2-3abc\omega\). Next take the
+quadratic norm \(u^2-uv+v^2\) of \(u+v\omega\) to obtain
+\(B(\xi)\) in the cyclotomic 79-algebra. The absolute
+conductor-711 norm is \(\prod_{i=1}^{78}B(R^i)\) modulo \(U\).
+Its gcd with \(U\) is **1**, which removes this entire
+conductor for the further companion.
+
+For conductor 6241, restrict to \(p\equiv1\bmod79\) but
+\(p\not\equiv1\bmod6241\). If \(z\) is a primitive 6241st
+root and \(y=z^{79}\), its \(\mathbf F_p\)-conjugates form
+the irreducible binomial \(X^{79}-y\). A contact forces
+every coefficient of the remainder of \(A\) modulo this
+binomial to vanish. The linear coefficient is
+\[
+ B_1(y)=\sum_{\substack{1\le j\le n\\j\equiv1\ (79)}}
+            (L_n/j)y^{(j-1)/79}.
+\]
+Fold its powers modulo 79. The computed gcd of
+\(\prod_{i=1}^{78}B_1(R^i)\) with \(U\) is **1**.
+This removes the nonsplit case only, not primes
+\(p\equiv1\bmod6241\).
+
+The same cut extends to order \(6241t\) for \(t=3,9\).
+Write the root as \(\xi T\) of orders 6241 and \(t\).
+The order of Frobenius on \(T\) divides 6, whereas its
+order on the lift \(\xi\) is 79. A power of Frobenius
+therefore traverses every root of \(X^{79}-y\), with
+\(y=\xi^{79}\) and \(T\) held fixed. The linear
+coefficient is now \(B_1(y,T)\), obtained by multiplying
+each summand above by \(T^j\). Take its norm first
+in the tame order-3 or order-9 factor and then multiply
+the resulting polynomial over \(R^i\). This tests the
+complete nonsplit high-layer support for that coefficient.
+Both gcds (for 18723 and 56169) are also 1. Consequently,
+**every** prime divisor of the residual conductor-79 norm
+not split at 6241 is isolated from all other conductors.
+If one such prime has odd valuation, it is a full
+discriminant witness. The residual nonsquare proof does
+not yet force an odd exponent at a prime of this type.
+All possible cancellation of the unidentified witness is
+now confined to primes split at 6241 and to the three
+conductors 6241, 18723 and 56169.
+
+Both products are evaluated by one cyclic convolution per
+polynomial, using \(ij=(i^2+j^2-(i-j)^2)/2\bmod79\).
+Multiply coefficient \(j\) by \(R^{j^2/2}\), convolve with
+\(R^{-k^2/2}\), then multiply output \(i\) by \(R^{i^2/2}\).
+This identity is valid over the composite modulus without
+any field inversions. The conductor-711 gcd was independently
+replayed using monic-tree multipoint evaluation. Use
+`--cross-higher` for the chirp-convolution replay (348.52 s and peak 2,673,588 KiB
+with the exact norm and root coordinate already computed).
+
+For primes fully split at 6241 the linear-coefficient
+argument does not suffice. A possible direct continuation
+at order \(79^2\) is to work in \(X^{79}=y\) and compute
+the product of all translates \(A(R^j X)\).
+Writing \(P_t(X)=\prod_{j=0}^{t-1}A(R^j X)\), the identity
+\(P_{2t}(X)=P_t(X)P_t(R^tX)\) permits binary doubling rather
+than 79 independent multiplications. The final product is
+constant in \(X\) and gives the relative norm at \(y\).
+This still needs a scalable implementation across all 78
+lower roots and extensions by the tame factors 3 and 9.

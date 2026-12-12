@@ -193,12 +193,95 @@ def cross_gcd(W, L, d):
         folded[j%d] += L//j
     return W.gcd(phi.resultant(fmpz_poly(folded)%phi))
 
+def relative_tame_79(L, tame, linear_only=False):
+    """Norm from an order-3 or order-9 factor in the order-79 algebra."""
+    phi = fmpz_poly([1]*D)
+    A = [[fmpz(0)]*D for _ in range(tame)]
+    if linear_only:
+        for j in range(1,N+1,D):
+            A[j%tame][(j//D)%D] += L//j
+    else:
+        A[0][0] = L
+        for j in range(1,N+1):
+            A[j%tame][j%D] += L//j
+    A = [fmpz_poly(row)%phi for row in A]
+    if tame == 3:
+        u,v = A[0]-A[2],A[1]-A[2]
+        return list((u*u-u*v+v*v)%phi)
+    assert tame == 9
+
+    def plus(a,b):
+        return a[0]+b[0],a[1]+b[1]
+
+    def minus(a,b):
+        return a[0]-b[0],a[1]-b[1]
+
+    def times(a,b):
+        u,v = (a[0]*b[0])%phi,(a[1]*b[1])%phi
+        w = ((a[0]+a[1])*(b[0]+b[1]))%phi
+        return u-v,w-u-2*v
+
+    def cube(a):
+        return times(a,times(a,a))
+
+    def omega(a):
+        return -a[1],a[0]-a[1]
+
+    a,b,c = [(A[j]-A[j+6],A[j+3]-A[j+6]) for j in range(3)]
+    three = omega(times(times(a,b),c))
+    u,v = minus(plus(plus(cube(a),omega(cube(b))),omega(omega(cube(c)))),
+                (3*three[0],3*three[1]))
+    return list((u*u-u*v+v*v)%phi)
+
+
+def cross_high(L,W,R):
+    """Use the known complete lower root splitting, then a cyclic convolution."""
+    S = W//(ANCHOR*P)
+    residue = fmpz_mod_ctx(W)
+    powers = [residue(1)]
+    for _ in range(1,D):
+        powers.append(powers[-1]*R)
+    ctx = fmpz_mod_poly_ctx(W)
+    X = ctx([0,1])
+    half = pow(2,-1,D)
+    chirp = ctx([int(powers[-half*k*k%D]) for k in range(D)])
+
+    def check(coefficients):
+        adj = ctx([int(residue(b)*powers[half*j*j%D]) for j,b in enumerate(coefficients)])
+        convolved = adj.mul_mod(chirp,X**D-1)
+        values = [residue(int(convolved[i]))*powers[half*i*i%D] for i in range(D)]
+        for i in (1,36):
+            expected = residue(0)
+            for b in reversed(coefficients):
+                expected = expected*powers[i]+b
+            assert expected == values[i]
+        result = residue(1)
+        for value in values[1:]:
+            result *= value
+        return S.gcd(fmpz(int(result))),values
+
+    g,values = check(relative_tame_79(L,9))
+    assert g==1 and [i for i in range(1,D) if int(values[i])%ANCHOR==0]==[14]
+    assert all(int(values[i])%P for i in range(1,D))
+
+    B1 = [fmpz(0)]*D
+    for j in range(1,N+1,D):
+        B1[(j//D)%D] += L//j
+    h,_ = check(B1)
+    assert h==1
+    print("cross 711 and non-fully-split 6241 excluded for the residual norm",flush=True)
+    for d,tame in ((18723,3),(56169,9)):
+        c,_ = check(relative_tame_79(L,tame,linear_only=True))
+        print("high conductor not split at 6241:",d,"support gcd bit length",c.bit_length(),flush=True)
+        assert c == 1
+
 
 def main():
     start = perf_counter()
     cli = ArgumentParser()
     cli.add_argument("--screen", action="store_true")
     cli.add_argument("--collision", action="store_true")
+    cli.add_argument("--cross-higher", action="store_true", help="include the CRT cross-layer screen")
     cli.add_argument("--cross-237", action="store_true", help="slower degree-156 exact norm")
     args = cli.parse_args()
     m = 1<<(N.bit_length()-1)
@@ -211,14 +294,14 @@ def main():
     assert raw_row(b,5)==(0,0,0,1,1,1,0,1)
     assert sum(raw_row(a,5)+raw_row(b,5))%2==1
     print("full valuation-one witness verified",P,ROOT,DIGIT,flush=True)
-    if args.screen or args.collision or args.cross_237:
+    if args.screen or args.collision or args.cross_237 or args.cross_higher:
         L,A = coefficients()
         W = norm(A)
     if args.screen:
         count,hits = screen(W,CUTOFF)
         assert count == 52_791_745 and hits == [P]
         print("split primes through cutoff",CUTOFF,count,hits,flush=True)
-    if args.collision:
+    if args.collision or args.cross_higher:
         j,jx = trace_numerators(L,A,W)
         g = W.gcd(j)
         assert g == 1
@@ -235,6 +318,8 @@ def main():
         assert not quotient.is_square()
         assert cross_gcd(W,L,3) == cross_gcd(W,L,9) == 1
         print("conductor collision gcd",g,"; residual exact nonsquare and small cross gcds checked",flush=True)
+    if args.cross_higher:
+        cross_high(L,W,R)
     if args.cross_237:
         assert cross_gcd(W,L,237) == 1
         print("conductor-237 cross gcd 1",flush=True)

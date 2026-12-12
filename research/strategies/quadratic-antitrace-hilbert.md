@@ -193,6 +193,49 @@ not from all earlier unknown cofactors at this same degree.
 The opposite-packet character is new information and the
 full collision gcd is a dependency, not rebuilt by this replay.
 
+### Signed packet separation above \(10^{10}\) at \(79^2\)
+
+The optional exact replay strengthens the cutoff and actually fixes
+a packet for the signed residual. Write \(W_L=N_k(L)\),
+\(W_U=N_k(U)\). Compute both quadratic period coefficients in the
+basis \(1,\eta\), where \(\eta^2=-\eta-20\) and \(t=2\eta+1\).
+For \(C=a+b\eta\), its probe is \(79b\). The lower and upper norm
+bit sizes are 701,806 and 55,442,837, the known two jets being
+unnecessary for this calculation. With \(M_L=W_L/317\) and
+\(M_U=W_U/137303\), the exact Jacobi products are:
+
+| Remaining isolated packet | \(R_{C_+}\) | \(R_{C_-}\) | Swapped product |
+| --- | ---: | ---: | ---: |
+| Lower | \(+1\) | \(-1\) | \(-1=(W_U/M_L)\) |
+| Upper | \(+1\) | \(+1\) | \(+1=(-W_L/M_U)\) |
+
+The swapped deficit therefore actually remains in the **lower**
+packet: some prime dividing \(M_L\) occurs oddly and has
+\((W_U/p)=-1\). Independently, \(M_U\) is nonsquare. The count
+of all primes in the complete splitting progressions through
+\(10^{10}\) is 5,835,367 for the lower packet and 73,916 for the
+upper; each remaining cofactor is coprime to its entire progression
+product. This proves **two distinct private odd-valuation primes
+above \(10^{10}\)**, one in each packet, with the stated nonresidue
+tag on the lower one. They may coincide with earlier unidentified
+witnesses at this degree. The assertion that these progressions
+cover all primes in the cofactors still uses the exact #787 cut.
+
+Optional replay: `python3 Yamamura/Research/check_q79_antitrace_packet_cofactors.py`.
+Set `YAMAMURA_JET_BLOCK_BYTES=125829120` as in #787. Put the exact
+[relative-channel helper](https://github.com/porarrirr/yamamura-conjecture/blob/ff88c4d61935246ae023278fcbeb65d603c02b2c/Yamamura/Research/check_q79_relative_base.py)
+and the [degree-six period helper of #787](https://github.com/porarrirr/yamamura-conjecture/blob/b75c5d0d487192674bed845758d3aaa7ff8ccc78/Yamamura/Research/check_q79_period_compression.py)
+on `PYTHONPATH`. The script rebuilds the upper relative constant
+or accepts its exact coefficient list as a one-integer-per-line
+cache. It checks both full-norm SHA-256 digests, the exact packet
+coprimality, depth-one removals of the identified primes, Jacobi
+symbols and the complete progression products. The lower and
+upper norm digests are
+`d112af1865162bfffefc906aadb9dd792816fb1f662c6021b2dcdec165e8a3a9`
+and
+`93d5eb992d73244ac18b808ba447be8c405a8a94abb4f36d0b12d8697a680304`.
+This optional integer work and its range are not Lean proofs.
+
 **The inert contribution is actual at \(3^{54}\).** At \(p=11\),
 inert in \(k=\mathbf Q(\zeta_3)\), the sole geometric contact
 factor is \(X^2+X+1\) (two roots), with divided digit \(4+6X\)

@@ -298,3 +298,118 @@ that uses just the existence of a locally square site
 with both ordered signs and its required content bit
 to infer the all-site incompatibility without checking
 the other places.
+
+## Unconditional below-degree inert exclusion in the top three cube layers
+
+For \(q=3\) and \(E\ge8\), no inert \(p\le3^E\) gives
+**any contact** in the layers \(j=E,E-1,E-2\).
+This does not require \(f/2\le\nu\).
+Here is the extra residue-orbit argument.
+
+In general if \(r_0=\operatorname{ord}_q(p)/2\le\nu\),
+the same lifting-the-exponent identity and the even
+cofactor of \(q^{v_q(p^{r_0}+1)}\) in \(p^{r_0}+1\) give
+\[
+ 4r_0q^j\le (p^{r_0}+1)(b-1)
+       \le (p^\nu+1)(b-1)<p^\nu b\le n.
+\]
+For the first bound use \(2r_0q^s=f\le b-1\);
+the strict bound uses \(b<p\le p^\nu\).
+For \(q=3\) an inert \(p\) has \(r_0=1\), so both
+highest layers are impossible. In the third layer
+\(n=9d\), \(d=3^{E-2}\); the first inequality forces
+\(4p^\nu\le9(p+1)\). Because \(p\ge5\), this
+forces \(\nu=1\).
+
+Suppose \(x\) is a contact in this third layer, with
+residue degree \(2r=2\cdot3^s\), and put \(y=x^r\).
+Then \(y\) has exact order \(d/r\) and lies in
+\(\mathbb F_{p^2}\setminus\mathbb F_p\).
+The extension \(\mathbb F_p(x)/\mathbb F_p(y)\) has
+degree \(r\). Group the coefficients of \(H_b\) by
+their exponent modulo \(r\). Each of the \(r\) rows,
+\[
+            \sum_{k:\ a+kr\le b} \frac{Y^k}{a+kr},
+            \qquad a=1,\ldots,r,
+\]
+must vanish at \(Y=y\). They are all nonempty because
+\(b-1\ge2r\). A nonzero constant or linear row cannot
+vanish at the quadratic \(y\), so \(b\ge3r\).
+Now \(k'=(p+1)r/d\) is a positive even integer:
+\(d/r\mid p+1\) and is odd. Also
+\[
+            k'\le (p+1)b/(3d)\le3(1+1/p)<4.
+\]
+Thus \(k'=2\), so \(p+1=2d/r\) and \(b<6r\).
+
+If \(r\ge27\), one of the at most two row lengths occurs
+at least 14 times, whereas each length is at most 6.
+Choose as many rows of that length as columns.
+Their Cauchy matrix is invertible over \(\mathbb F_p\):
+the row offsets \(a\) are distinct, the column offsets
+\(kr\) are distinct, and all denominators \(a+kr\)
+are nonzero and at most \(b<p\). This contradicts
+the common vanishing (the first monomial is \(1\)).
+Hence \(r=1,3,9\). For \(E\ge8\) the bound
+\(p\ge2\cdot3^4-1=161\) gives exact
+\(b=(9r-1)/2\). For \(r=9\) the five length-four rows
+again give a Cauchy contradiction. For \(r=1\) the
+distinct reciprocal factor for band 4 has only primes
+\(3,5,7\), but \(p\ge161\).
+For \(r=3\), \(b=13\), the rows \(a=2,3\) have the
+two cubics of #598 with the integer Bézout constant
+\(340816=2^4\,7\,17\,179\) (identity Lean-checked here).
+But \(p=2\cdot3^{E-3}-1\ge485\). This completes the
+inert exclusion. Combining with the \(p\equiv1\bmod3\)
+analysis in #598, the only below-degree odd support
+left in the three top conductor layers is their
+third-layer split candidate \(p=1+2\cdot3^{E-2}\).
+Other conductors and above-degree primes can still
+cancel it; no statement here proves the full degree
+\(3^E\) nonsquare.
+
+## Growing below-degree inert cutoff for cubes, without the residue-degree restriction
+
+For \(q=3\), the row argument also removes the restriction
+\(f/2\le\nu\) from the growing top cutoff. An explicit
+sufficient condition for no inert contact at any
+\(j\ge E-J\) is \(E\ge 2J+48(3^J)^2+3\).
+To see this, write \(M=3^J\). The inequalities above
+give \(4p^\nu\le M(p+1)\). If \(\nu\ge2\), then
+\(p\le 3M/10\) (use \(p+1\le6p/5\)), and
+\(n<p^{\nu+1}\le Mp(p+1)/4<M^3\), a contradiction.
+Hence \(\nu=1\).
+
+With \(d=3^j\), \(r=3^s\) and \(d/r\mid p+1\), put
+\(k'=(p+1)r/d\), even and at least 2. Then
+\(b\le \frac{M}{2}(1+1/p)r\le (3M/5)r\).
+The row lengths are at most \(L=\lceil3M/5\rceil\).
+Cauchy invertibility as above forces \(r<2L\le4M\)
+(otherwise at least \(L\) rows share a length).
+In particular \(p+1\ge2d/r>3^{E-2J}/2\).
+For \(r=1\) use the earlier reciprocal resultant bound
+with \(b\le M\). For \(r\ge3\), keep the three rows with
+indices \((r/3),2(r/3),r\) and multiply by \(r/3\).
+These are precisely the step-3 harmonic rows with cutoff
+\(b'=\lfloor3b/r\rfloor\), where \(9\le b'\le 2M\);
+the lower bound follows from the quadratic obstruction
+to rows of length one or two (\(b\ge3r\)).
+The three rational rows have no common root: use the
+two-prime Newton polygon argument and the \(b'=10\)
+Bézout control of #598, section 1 (the \(b'=9\) case
+is also covered there).
+
+Clearing denominators by \(L_{b'}\le2^{4b'}\), choose
+a combination \(G=F_2+cF_3\) with \(0\le c\le\deg F_1\)
+avoiding the complex roots of the first row. There is
+at most one forbidden \(c\) per root. The nonzero
+integer \(\operatorname{Res}(F_1,G)\) is divisible by
+\(p\); the row \(\ell_1\)-norms are bounded by \(2^{5b'}\)
+and \(2^{6b'+1}\), respectively, so the Sylvester bound
+is \(2^{12b'^2}\le 2^{48M^2}\).
+The lower bound on \(p\) contradicts this under the
+displayed sufficient condition. Thus both inert and
+nonsplit \(p\equiv1\bmod3\) sectors can be removed below
+degree through a growing range of top conductors,
+leaving genuinely split primes and the lower layers.
+This still cannot guarantee an isolated odd witness.

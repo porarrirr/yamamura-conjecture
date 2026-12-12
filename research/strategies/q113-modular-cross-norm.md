@@ -1,0 +1,104 @@
+# Private actual harmonic support at 113²
+
+Scope: [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7646897600), target/exploration. Mathematical research, not an endpoint. The all-prime lower splitting premise is the actual CM inversion and order-seven moment calculation of [#723](https://github.com/porarrirr/yamamura-conjecture/pull/723); the change here is the explicit private prime, the residual screen after removing it, and a modular relative-resultant cross test. Credit [#717](https://github.com/porarrirr/yamamura-conjecture/pull/717) for the prior p=227 witness and [#694](https://github.com/porarrirr/yamamura-conjecture/pull/694) for screened Jacobi rank.
+
+Let q=113 and n=q². This lies in strict Q3: 12288 ≤ 12769 < 14336.
+Use A=L F_n, where L=lcm(1,…,n). Replace the term L X^n/n
+by L/n at n-th roots of unity. Define W_j=Res(Φ_j,A).
+The monic derivative is (X^n−1)/(X−1), so
+`disc(F_n)=n L^{1−n} W_q W_(q²)` here. The prefactor is a rational
+square; below-degree primes in L change valuations by even integers.
+
+## Completed exact certificates
+
+* The complete vector of positive-depth rational primes at or below n in
+  W_q is (227), with valuation one; W_(q²) has no such primes. This is
+  checked by ordinary polynomial gcds **and** sparse Frobenius reductions.
+  For p≠q, set e to the largest p-power ≤n. Reducing A modulo p amounts,
+  up to a nonzero scalar, to the Frobenius substitution X↦X^e in
+  `sum_(j=1)^floor(n/e) X^j/j`. This substitution permutes each
+  squarefree conductor root set. At q the reduction is constant nonzero.
+* The prime **8878411** (>n) gives the full critical gcd X+1677250 over
+  F_p, so the only singular root is 7201161, of order q. Its Hensel lift
+  modulo p² is 22263803612324, and the exact A value there is
+  61045423688865 = p·6875715, nonzero modulo p². All other factors
+  of the critical polynomial are units in the resultant. Thus the
+  **rational discriminant has valuation exactly one** here, with no upper
+  cancellation. At p=227 the residue 136 lifts to 24198, giving
+  `A(24198)/227 ≡ 176 mod 227` in the L-cleared normalization.
+* Remove 227 and 8878411 from W_q. For
+  `R=(W_q/(227·8878411), W_(q²))`, ordinary modular resultants give
+  `R=(8642,8534) mod 12781` and `R=(3292,8043) mod 12791`.
+  Their respective nonsquare bits are (0,1) and (1,0).
+  These two rows have rank two. Some prime >n other than 8878411
+  is odd in the full discriminant; at least two distinct additional
+  primes are odd in one or both individual packets, not necessarily both
+  odd in the full product. A column is one rational prime and gives both
+  packet parity bits; a single column cannot span both detector rows.
+* The exact lower W_q has 2,065,898 bits. The progression sieve and batch
+  gcds over all 454035 split primes (p≡1 mod 113) through 10⁹ give only
+  (227,1) and (8878411,1). All prime divisors of W_q split by #723.
+  The remaining lower norm is nonsquare modulo 12791, so there is an
+  odd lower prime >10⁹. This use of #723 and the sieve alone gives no
+  information about its upper depth.
+
+## Modular cross test
+
+For any odd prime q, take `X=ζ_(q²)` and `Y=X^q`. Put
+`σ(X)=X^(1+q)`, h=(q−1)/2, and `B=product_(j=0)^(h−1) σ^j A`.
+Then
+`N_(Q(X)/Q(Y))(A)= B · σ^h(B · σ^h A)`.
+Regard the factors as q rows indexed by powers X^i, with coefficients
+in the Y algebra. For the zero row of the product only (i,q−i) are
+needed, with one carry Y if i≠0. The other rows vanish in the relative
+norm because 1,X,…,X^(q−1) is a basis over Q(Y) and the product is
+fixed by σ. Write D for that row reduced by Φ_q.
+The upper integer norm is Res(Φ_q,D) by norm transitivity. To determine
+its gcd with the actual lower norm it suffices to work modulo W_q,
+including its entire prime powers, not merely modulo sampled primes.
+
+A polynomial Euclidean step `f=t g+r`, with unit leading coefficient
+of g and nonzero r, gives
+`Res(f,g)=(-1)^(deg f deg g) lc(g)^(deg f−deg r) Res(g,r)`.
+Modulo a composite integer the identity applies with the recorded
+degrees: division only by units; equivalently scale g to monic and use
+resultant invariance on adding a multiple of g. For the three unrelated
+prime controls, compare the relative-row resultant to the full upper
+Sylvester resultant. A nonunit division is a blocked Euclidean
+certificate, not evidence of a collision. The code does not claim a
+unit gcd until it computes one. At this revision the q=113 full cross
+computation is still open; none of the checked certificates above uses it.
+The optional division-free orbit fallback computes the same residue when
+a composite-ring Euclidean pivot is not a unit.
+
+## Replay
+
+Python 3.12.16, python-flint 0.9.0 and SymPy 1.14.0.
+
+```sh
+python3 Yamamura/Research/check_q113_private.py --lower-sieve 1000000000
+git fetch origin 5548c68e8543ab396a3666d4a6a2a6a2fdbace30
+git show 5548c68e8543ab396a3666d4a6a2a6a2fdbace30:Yamamura/Research/check_exact_upper_primitive.py > /tmp/q113-pr723.py
+python3 Yamamura/Research/check_q113_modular_cross.py --base /tmp/q113-pr723.py --q 7
+python3 Yamamura/Research/check_q113_modular_cross.py --base /tmp/q113-pr723.py --row .lake/q113-wild.hex
+python3 -m unittest discover -s tests
+python3 scripts/verify.py
+```
+
+The helper's blob SHA is enforced. Use a fresh row path for an independent
+full replay. The small q=7 replay agrees exactly with the full integer
+upper resultant. The Lean module checks the modular Bézout step, the
+monic resultant unit implication, the concrete primality, the four
+quadratic character powers, and the actual denominator-inverted Horner
+evaluation at the displayed lift: 28219203671277 = 8878411·3178407.
+All 12769 modular inverses are checked through 49 blocks of 256 and a
+final block of 225. The full critical gcd, norm residues, sieve and
+number-field linkage are written proof and Python/FLINT, not kernel-
+computed claims. The exact Python main certificate (including the sieve
+to 10⁹) took 66.408 s; eight repository unit tests and the Lean 4.36
+ordinary verifier (4202 jobs, both kernel replays) passed.
+
+First unresolved point: whether the same actual harmonic exclusion
+survives for arbitrary prescribed q (rather than this finite anchor),
+including both upper/lower cancellations and two positive depths in one
+layer. This cross test only addresses the former.

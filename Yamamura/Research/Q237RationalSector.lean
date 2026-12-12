@@ -14,7 +14,7 @@ theorem evenResidueDegree (f v : ℕ) (hf : f % 2 = 0) :
   decide
 
 /-- The masks of the eight verified residue-character rows. -/
-def masks : List Nat := [53,36,10,18,167,160,30,226]
+def masks : List Nat := [53,38,8,18,167,162,21,226]
 
 def dot (r x : Nat) : Bool :=
   ((List.range 8).foldl

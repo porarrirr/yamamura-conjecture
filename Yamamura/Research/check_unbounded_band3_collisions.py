@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exact five-prime seed for the Band-3 recurrence construction."""
 from math import gcd,isqrt,lcm,prod
+from fractions import Fraction
 from sympy import factorint
 
 m=212992
@@ -35,6 +36,48 @@ def exact_depths(p,x,y):
     assert a and b and a%p==b%p==0
     return a//p,b//p
 
+# Compact exact five-site degree: Nstar=(2*m+1) 2**(T-1);
+# s is the least root in K mod M strictly above sqrt(Nstar).
+T=3596574045186763937892992768355339597327950890675859225
+EXPS=(
+ 227137494857336485386514431611470843027359666217154830,
+ 226871747897672794054854471065902368606514637974552169,
+ 226458060912422042815431376220739080447455188186853458,
+ 226246764951779236927282972805057474069439696906952700,
+ 225859356801199188637748381538864279503943291106575234,
+ 221781748191931653419813913883260734656748416139899236,
+)
+
+def log1_2_interval(x):
+    assert 1<=x<=2
+    z=(x-1)/(x+1)
+    J=110
+    r=sum(2*z**(2*j+1)/(2*j+1) for j in range(J))
+    tail=2*z**(2*J+1)/((2*J+1)*(1-z*z))
+    return r,r+tail
+
+def integer_log_interval(n):
+    a=n.bit_length()-1
+    b,c=log1_2_interval(Fraction(n,2**a))
+    d,e=log1_2_interval(Fraction(2))
+    return a*d+b,a*e+c
+
+def concise_return(ps):
+    d,e=integer_log_interval(2)
+    rad=Fraction(1,32*m)
+    for p,i in zip(ps,EXPS):
+        a,b=integer_log_interval(p)
+        assert -rad < T*d-i*b <= T*e-i*a < rad
+    # The total relative CRT rounding error is <= 2u+u²,
+    # where u=M/sqrt(Nstar); the following conservative bound suffices.
+    assert T>1000 and M<2**188 and Fraction(3,2**312)<Fraction(1,16*m)
+    s0=Fraction(2*m+1,2)
+    assert m<s0*(1-rad)
+    assert s0*(1+2*rad)*(1+Fraction(1,16*m))<m+1
+    assert 2*ell<m<m+1<3*ell
+    assert Fraction(3,2)*2**17<s0<(Fraction(7,4)*2**17)/(1+Fraction(1,16*m))
+    print("exact compressed five-site degree: dyadic return exponent",T)
+
 if __name__=="__main__":
     assert 6*2**17<4*m+2<7*2**17 and K%2 and K%D==0
     ps=[p for p,*_ in rows]+[ell]
@@ -61,4 +104,5 @@ if __name__=="__main__":
         assert char(-singular,p)*char((1-x)*(1-y),p)==1
         print(p,(x,y),digits,"unit square; Hasse (-,+)")
     assert lcm(*orders,38079)==D and pow(2,38079,ell)==1
+    concise_return(ps)
     print("five marked sites with product (-,+), outside Band-2 nonresidue at",ell)

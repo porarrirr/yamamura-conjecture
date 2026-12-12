@@ -221,3 +221,112 @@ First unresolved goal: eliminate \(E/\mathbb Q\) cancellation
 at the actual above-degree support. Next replay: run the checker
 with **--cases-only**, then test actual orbit projections without
 assuming a singleton.
+
+## 5. Two-prime projections and the exact inert-only sector
+
+There is no need to keep the entire maximal real 2-primary
+subfield when \(d\) has many primes. For a marked \(p_0\) and any
+other prime \(t\mid d\), put \(d'=p_0^{v_{p_0}(d)}t^{v_t(d)}\).
+Take \(a=m_{p_0}\) and \(b=d/d'\), so the twist orders are the
+pure \(p_0\)-power and \(d'\), respectively. The same above-degree
+sign is negative (the composite twist activates no ramified
+indicator) and the sine ratio is already in
+\(\mathbb Q(\zeta_{d'})^+\). Averaging by its odd subgroup
+forces an odd norm valuation in the real 2-primary field
+for this *pair*. When \(p_0,t\equiv3\bmod4\) this field is
+just \(\mathbb Q(\sqrt{p_0 t})\). Different companions
+may yield different rational primes.
+
+A stronger rational alternative holds in that case. Let
+\(q,r\equiv3\bmod4\) be the two primes, put
+\(Q=q^i,\ S=r^j\) for their full powers in \(d\), and let
+\(E=\mathbb Q(\sqrt{qr})\), \(L=\mathbb Q(\sqrt{-q},\sqrt{-r})\).
+For the \(q\)- and \(r\)-primary twists compared to the mixed one,
+the rational norm squareclasses of the two projected real
+weights are respectively
+\[
+   D_q=q(q/r),\qquad D_r=-r(q/r).
+\]
+Here is the norm computation, with \(\alpha(u)=u^{-1}-u\).
+On a pure \(q^i\)-factor, the odd norm to the imaginary quadratic
+is \(\pm\sqrt{-q}\): its conjugate is minus itself, and its
+absolute norm is \(q\) by the cyclotomic unit formula.
+Likewise for \(r^j\). Extra pure-factor multiplicities in
+projection to \(L\) are odd. For a mixed root \(xy\), with
+\(x,y\) primitive \(Q,S\), the relative sine norm over the
+\(Q\)-factor is
+\[
+  \prod_{x\ {\rm primitive}\ Q}\alpha(xy)
+       =\frac{\alpha(y^Q)}{\alpha(y^{Q/q})}.
+\]
+Indeed the numerator product of \(1-x^2 y^2\) is
+\(\Phi_Q(y^2)=(1-y^{2Q})/(1-y^{2Q/q})\) and the monomial
+prefactor is \(y^{-\varphi(Q)}\). The remaining odd norm to
+\(\mathbb Q(\sqrt{-r})\) is \((q/r)\), since the two pure sine
+norms are conjugates under the power maps \(Q,Q/q\).
+Thus \(N_{L/\mathbb Q(\sqrt{-r})}\) of the mixed projected sine
+is \((q/r)\); the corresponding norms of the \(q\)- and \(r\)-
+primary projected sines have squareclasses \(q\) and \(-r\).
+The real ratios belong to \(E\), and their norms along this
+same involution are exactly the two stated rational norms.
+This also works inside the larger conductor by choosing the
+two-prime subfield and the mixed reference twist as above.
+
+Assume that the **one conductor's** rational norm has even
+valuation at every \(\ell>n\). For each of these pair fields
+let \(\mathcal C\) consist of rational \(\ell>n\) where the
+relative norm to \(E\) has odd valuation at some place.
+At a split prime both places must be odd; at an inert prime
+one odd place contributes even rational valuation. In both
+cases the angular character product at that prime is exactly
+\((N_{E/\mathbb Q}w/\ell)\). Thus the two simultaneous equations are
+\[
+ \prod_{\ell\in\mathcal C}(D_q/\ell)=(R_q/q),\qquad
+ \prod_{\ell\in\mathcal C}(D_r/\ell)=(R_r/r).
+\]
+If \(\ell\) splits in \(E\) and \((-q/\ell)=(-r/\ell)=-1\),
+the relative residue degree over \(E\) is even, so it cannot
+belong to \(\mathcal C\). Indeed the Frobenius in \(K\) has
+even order and the \(E\)-degree is one. At the other split
+sector both imaginary labels are \(+1\).
+
+In particular, if the companion is a quadratic residue
+modulo the marked prime, the weight's norm squareclass is
+minus that marked prime. For example if \((q/r)=+1\) and
+\((R_r/r)=-1\), then \(D_r=-r\). The split sector cannot
+contribute a negative factor. Under the even rational
+valuation hypothesis, an **odd** number of actual \(\ell>n\)
+must therefore be inert in \(E\), with
+\[
+ (-r/\ell)=-1,\qquad (-q/\ell)=+1,\qquad
+ v_{\mathfrak q}(N_{K/E}(B))\ \text{odd}.
+\]
+Equivalently, there is either a rational odd valuation in
+this conductor above degree, or a genuine mixed nonsplit
+contact with the prescribed orientation and odd relative
+depth. No fully split double contact, however labeled or
+lifted, can substitute for this second branch. This does not
+exclude the mixed branch itself nor any cancellation between
+different rational conductor norms. For opposite reciprocity
+sign, a split prime with both branches odd can still supply
+the mark. Products of only these angular ratios in one pair
+field, with square rational norm, have positive high product:
+the exponents of the two independent prime norm classes
+must both be even. More weights of exactly this type do not
+close the rational step without an actual support restriction.
+
+Two exact controls of the inert-only alternative:
+\(103041=321^2\) at \(r=107,q=3,R_r=63\), and
+\(223729=473^2\) at \(r=43,q=11,R_r=18\).
+Both through-degree screens have no primitive contact and
+both marked companion symbols are \(+1\). For fast replay
+use \(\Phi_{(qr)^2}(X)=\Phi_{qr}(X^{qr})\), reduce modulo the
+short harmonic digit, and keep the leading-coefficient
+power in the resultant after Euclidean reduction.
+The checker also directly tests the two real norm signs via
+sine-floor parity in multiple squarefree and nonsquarefree
+conductors. For the separate quartic \(25281\) fixture,
+the optional **--split-control** checks all 444 fully split
+primes of form \(k\cdot25281+1\), \(1\le k\le5000\); none has
+a primitive contact. This is bounded negative evidence,
+not an exclusion of all fully split primes.

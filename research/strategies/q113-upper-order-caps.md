@@ -83,6 +83,8 @@ complete order-seven real coset. Therefore **any nonzero actual
 upper real valuation parity word has a nonzero primitive component**.
 This excludes the silent real-word mechanism globally at this
 degree, not merely in the lower residual sector handled by #733.
+The [fine-conductor consequence](q113-full-lift-silence.md)
+extends the exclusion upstairs to the full 113² valuation word.
 It does not say that every angular multiplier is a unit: an actual
 nonzero parity word can still be killed by a zero divisor coming
 from a probe. Nor does it show that there is only one contact at an
@@ -133,9 +135,9 @@ of either valuation parity.
   tails in 142.744 s (negative) and 130.155 s (positive), including
   comparison of the full arithmetic sieve lists against an
   independent deterministic primality list.
-- Lean 4.36 / Mathlib 4.36: eight harness tests, 4206 ordinary build jobs
-  and both kernel replays pass. Lean checks the separable moment
-  linear algebra, cap divisor and real-row obstruction; the large
+- Lean 4.36 / Mathlib 4.36: eight harness tests, 4212 ordinary build jobs
+  and all four kernel replays pass. Lean checks the separable moment
+  linear algebra, cap divisor, real rows and wild rectangle; the large
   integer norms, sieve and number-field linkage are exact computation
   and written mathematics.
 

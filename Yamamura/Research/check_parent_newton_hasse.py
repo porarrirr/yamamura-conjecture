@@ -338,7 +338,36 @@ def odd_parent_inverse_check(R,S,Z,A,f,H):
         assert rho*leg(-1,p)**(nu//2)==leg(-1,p)**(D//2%2)*angular
     return odd_l,odd_u,even_two
 
-def replay(q, p, mode, seed=0, shift=0):
+def inverse_gcd_check(R,S,Z,A,f,H):
+    n,p = len(Z),R.p
+    O = list(orbits(range(1,n),p,n))
+    labels = {x:k for k,L in enumerate(O) for x in L}
+    G,C,theta = 0,0,1
+    for L in O:
+        x,g = L[0],len(L)
+        y = O[labels[-x % n]][0]
+        a,b = R.value(A[x]),R.value(A[y])
+        if x==y:
+            assert g%2==0 and f%2==0
+            G += g*a
+        elif x<y:
+            assert g%2 and f%2
+            G += 2*g*min(a,b)
+            C += g*abs(a-b)
+            if (a-b)%2:
+                z = Z[x if a>b else y]
+                e = S.power(R.reduce(R.sub(R.one,z)),(p**g-1)//2)
+                assert e in (S.one,S.at(-1))
+                theta *= 1 if e==S.one else -1
+    assert G%2==0 and G+C==H[0][0] and G//2%f==0
+    t = p**(G//2)
+    q = isqrt(n)
+    assert t%q in (1,q-1)
+    sigma = 1 if t%q==1 else -1
+    assert H[0][2]*H[1][2]==sigma*leg(-1,p)**(G//2)*theta
+    return G,C
+
+def replay(q, p, mode, seed=0, shift=0, return_ideal=False):
     n = q*q
     assert q != p and p%2 and isprime(p) and isprime(q)
     f, e = int(n_order(p,q)), int(n_order(p,n))
@@ -432,7 +461,9 @@ def replay(q, p, mode, seed=0, shift=0):
             if square:
                 assert leg(-m,p)==H[w][2]
         case = "vertical" if len(hitrows)==1 else "horizontal"
-    return f,e,H,sum(a>0 for a in weights),square,case
+    g,c = inverse_gcd_check(R,S,Z,A,f,H)
+    result = (f,e,H,sum(a>0 for a in weights),square,case)
+    return (result,(g,c)) if return_ideal else result
 
 def global_fold_controls():
     """Formal square-model inputs, not claims that actual W is square."""

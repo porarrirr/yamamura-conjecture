@@ -28,4 +28,11 @@ theorem band_from_conductor (A K P b : Nat)
   rw [Nat.mul_add, Nat.mul_one, Nat.add_mul, Nat.one_mul, Nat.mul_comm K A] at hh
   omega
 
+/-- The two length-four rows of the only remaining inert third-layer
+candidate are coprime at every prime exceeding 179. -/
+theorem cubic_inert_rows {R : Type*} [CommRing R] (y : R) :
+    (-93*y^2-814*y+5554)*(40*y^3+55*y^2+88*y+220)
+      + (1240*y^2+10905*y-73422)*(3*y^3+4*y^2+6*y+12)
+        = 340816 := by ring
+
 end Yamamura.Research.PrimePowerQuadraticContent

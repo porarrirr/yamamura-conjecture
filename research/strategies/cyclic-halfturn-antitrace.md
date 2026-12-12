@@ -125,6 +125,48 @@ and depth one, but square rational units \(16,11\bmod19\);
 both probes are positive there. The construction does not
 impose the sign merely by contact shape.
 
+### The residue-degree-two seed persists on an infinite actual tower
+
+Keep \(p=19\), and put
+\[
+   B=19\operatorname{lcm}_{1\le j\le5}(19^j-1),\quad
+   J=\operatorname{ord}_{B/5}(5),\quad T_0=360J.
+\]
+In the replay \(J=81900\) and \(T_0=29484000\). The polynomial \(H_6/X\) has degree five and nonzero constant
+term. Hence the order of \(X\) in its finite quotient ring
+divides \(B\): the semisimple residue factors have degrees at
+most five and a single 19th power kills their nilpotent ideals.
+The missing factor \(X\) just evaluates positive powers to zero.
+Also \(v_5(B)=1\), since the only positive even \(j\le5\) are
+2 and 4, and neither adds a factor of 5 to \(19^2-1=360\).
+Thus \(5^a\bmod B\) is periodic once \(a\ge1\), and
+\(X^{5^{j-1}}\bmod H_6\) is periodic in \(j\ge2\) with period \(J\).
+The leading-coefficient and sign corrections in the regular
+resultant depend only on the exponent modulo \(18\) and 2;
+these are periodic along the same tail because \(18\mid B/5\)
+and the exponent is odd. Each branch's tail product over one
+period is a unit of \(\mathbf F_{19^2}\), so 360 complete cycles
+give unit one. Therefore along \(a=378+T_0k\), once the leading
+two digits and \(e\bmod2\) are retained, the contact factor and
+the whole pair of regular orbit products are exactly those at
+the anchor. The divided digit stays unchanged, since the
+retained terms are indexed by multiples of \(19^{e-1}\)
+and at a fifth root their powers depend only on \(e\bmod2\).
+
+There are arbitrarily large such \(k\) also in strict Q3:
+the simultaneous rotation by
+\((T_0\log_2 5,T_0\log_{19^2}5)\) returns to the anchor's open
+neighborhood in the two-torus. This keeps the dyadic quartile,
+the parity of \(e\), and
+\(\lfloor 5^a/19^{e-1}\rfloor=116\), all interior at the anchor.
+The recurrence holds in the compact closure of the orbit and
+uses no logarithmic independence claim. On this infinite
+subsequence the actual quartic probe is negative at \(19\),
+both quadratic probes are trivial there, and a separate rational
+nonsquare place in the specified residue sectors is forced at
+each degree. This is still a variable-degree family, not a
+statement for every prescribed degree.
+
 ## Exact computation and audit boundary
 
 The stationary screen is the gcd of the leading harmonic

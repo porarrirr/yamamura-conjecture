@@ -216,3 +216,20 @@ guaranteed additional odd ideal valuation by another contact
 of the same or a different conductor at that rational prime.
 None of the examples settles this at arbitrary prescribed
 Q3 odd-square degree.
+
+## Full odd-order primitive projection for arbitrary q
+
+The completely split restriction is not specific to q=3 or 5
+if one retains more twists. The unit group modulo q^j is cyclic.
+Use a generator of its **entire odd-order subgroup**, of order
+L'=q^(j-1) times the odd part of q-1, in place of 1+q.
+The even residue-degree sector is still identically zero by
+inversion. In the odd residue-degree sector Frobenius itself
+belongs to this subgroup; every nonidentity Frobenius induces
+a nontrivial shift and is annihilated by projection modulo
+Phi_(L'). Thus the same outside-word theorem forces
+p=1 mod q^j for every odd q, provided the richer primitive
+projection is nonzero. In the two replayed towers and the
+degree-6561 example L'=L, so none of the certificates changes.
+This uniform restriction does not assert a nonzero primitive
+word for any newly prescribed degree or packet.

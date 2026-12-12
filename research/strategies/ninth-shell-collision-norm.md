@@ -115,3 +115,45 @@ The optional `--shell-checkpoints DIR` records the two-cubic output and
 each subsequent absolute-descent step atomically. Use the same checkpoint
 directory to resume; the final pair is still checked against direct
 finite-field resultants and inverse traces.
+
+## Direct primitive-ninth packet (avoids forming the three-packet bundle)
+
+There is a separate exact route to \(W_{9m},J_{9m}\) alone, rather than
+forming the larger bundle and dividing. Put \(Y=X^9\) at a primitive
+\(9m\) root, choose \(a=9^{-1}\pmod m\), and set
+\(\omega=X Y^{-a}\), a primitive ninth root. Write
+\(B_i=Y^{ai}A_i(Y)\). With \(\eta=\omega^3\), the three coefficients
+in \(1,\omega,\omega^2\) are
+\[
+ U_t=B_t+\eta B_{t+3}+\eta^2 B_{t+6}
+ =(B_t-B_{t+6})+(B_{t+3}-B_{t+6})\eta,\quad 0\le t<3.
+\]
+Use the cubic norm and constant-direction jet in
+\(\omega^3=\eta\), over \(R[\eta]/(\eta^2+\eta+1)\).
+Then apply the quadratic norm to the resulting value and jet.
+For a value \(x+y\eta\) and jet \(z+w\eta\), the pair over \(R\) is
+\[
+ \bigl(x^2-xy+y^2,\;(2x-y)z+(2y-x)w\bigr).
+\]
+The fibre consists of the six primitive ninth roots and no others.
+The method never divides by an earlier packet and works integrally
+in the lower cyclotomic algebra throughout. The unchanged Lean module
+checks the cubic, quadratic and first-jet identities; the CRT change
+of root and transitivity argument here are written mathematics.
+
+For the large run, the individual reduced quadratic-algebra products
+are saved atomically in a dedicated fresh directory for the specified
+degree and conductor. The checker compares both exact outputs and restarted
+outputs with the two generic cyclotomic descents on 30 deterministic cases,
+using several lower conductors, including 49. This validates the replay
+route rather than an absolute collision result at \(n=231^2\).
+For the large primitive packet use:
+
+    TENSOR_BLOCK_BYTES=33554432 python3 Yamamura/Research/check_primitive_ninth_relative_norm.py \
+      /tmp/tensor.py --n 53361 --m 5929 --parts /tmp/primitive-53361-parts \
+      --output /tmp/relative-53361-at-5929.tensor
+
+Use new parts directories when the input changes. The exact output on
+this path is a relative norm and jet at conductor 5929; finish the descent
+to \(\mathbb Z\) and the two GCD tests before inferring all-prime support.
+[Scope](https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7662145848).

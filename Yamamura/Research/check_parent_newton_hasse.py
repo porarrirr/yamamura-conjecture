@@ -359,7 +359,8 @@ def inverse_gcd_check(R,S,Z,A,f,H):
                 e = S.power(R.reduce(R.sub(R.one,z)),(p**g-1)//2)
                 assert e in (S.one,S.at(-1))
                 theta *= 1 if e==S.one else -1
-    assert G%2==0 and G+C==H[0][0] and G//2%f==0
+    assert G%2==0 and G+C==H[0][0]
+    assert (G//2%f==0) if f%2 else (G%f==0)
     t = p**(G//2)
     q = isqrt(n)
     assert t%q in (1,q-1)

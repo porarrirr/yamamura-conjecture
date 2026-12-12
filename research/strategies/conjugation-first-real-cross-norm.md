@@ -1,0 +1,109 @@
+# Conjugation-first exact norms on the remaining mixed tower
+
+[Scope on #1](https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7651198575).
+Refs #24 (exact real trace norm), #755 (conductor norm descent),
+#776 and #777 (conductor-33 high modulus and cross support).
+The aim here is a resource-bounded, exact norm interface for
+the three remaining packets \(5929,17787,53361\) at \(231^2\).
+The general discriminant parity problem is not asserted solved.
+
+Let \(A=L_nF_n\) and \(Q\) be the 1,539,456-bit high
+conductor-33 norm from #776. A modular computation of
+\(W_d=\operatorname{Res}(\Phi_d,A)\) suffices: \(\gcd(W_d,Q)=1\)
+excludes **every** overlap prime, not just a finite range.
+At the starting point the 22 other packets are already excluded
+and #777 isolates a prime above \(10^{10}\) but does not determine
+its depth parity. The present reduction applies to all residues
+modulo the true \(Q\), without assuming \(Q\) prime.
+
+## 1. Close complex conjugation first
+
+In \(K_d=\mathbb Q(\zeta_d)\), first replace \(A(\zeta_d)\) by
+\[
+  B=A(\zeta_d)A(\zeta_d^{-1}),\qquad
+  N_{K_d/\mathbb Q}(A(\zeta_d))=N_{K_d^+/\mathbb Q}(B).
+\]
+Compute \(B\) by a circular autocorrelation, keeping only the
+nonnegative differences; each omitted negative difference is
+represented by the matching reciprocal term. Store symmetric
+vectors as \(c_0+\sum_{i>0}c_i(X^i+X^{-i})\), \(i\le(d-1)/2\),
+modulo the root period and the cyclotomic polynomial. A product
+needs the ordinary and reversed convolutions:
+\[
+  (X^i+X^{-i})(X^j+X^{-j})
+     =(X^{i+j}+X^{-i-j})+(X^{i-j}+X^{j-i}).
+\]
+Wrap the indices by \(X^d=1\), counting the zero difference
+twice. This stores only one reciprocal half between products
+and allows the two convolutions to be built sequentially.
+
+Reduce by modulus stride using
+\(\Phi_d(X)=\Phi_{\mathrm{rad}(d)}(X^{d/\mathrm{rad}(d)})\).
+The representative obtained from normal-basis reduction
+need not be literally symmetric in its coefficients. Repack
+it by adding its conjugate, **not** by dividing by 2
+prematurely modulo \(Q\). This doubles the actual field
+element, since that element is real. Every product and
+normalization tracks its scalar exponent of 2, which is
+removed exactly at the terminal scalar. This avoids
+artificially converting small odd coefficients to large
+half-\(Q\) residues. The tagged computation is valid over
+a composite modulus, as 2 is a unit there.
+
+## 2. Keep the odd relative contractions in the half ring
+
+For a repeated prime \(p^2\mid d\), use the order-\(p\)
+automorphism \(X\mapsto X^{1+d/p}\). It fixes \(X^p\)
+and acts on the stored symmetric modes by a permutation.
+The cyclotomic extension and the real extension both have
+degree \(p\); the same orbit product is the real relative
+norm. After multiplication, its normal-basis representative
+has only exponents divisible by \(p\), since it lies in the
+image of \(X^p\) and \(\Phi_d=\Phi_{d/p}(X^p)\).
+Contract these coordinates to \(d/p\) and keep the tags.
+At squarefree \(d\) enumerate the units modulo inversion
+and take the remaining norm by subgroup cosets.
+
+For 17787 and 53361, first use #777's ternary tensor contraction
+on \(3D\) or \(9D\) down to \(D=5929\), then switch to the new
+real representation. A separate export of the intermediate
+ternary weight avoids having to take its absolute norm in the
+full degree-4620 ring. An optional block-size rule uses the
+actual input coefficient widths. The conservative option
+keeps only temporary convolution slices instead of persistent
+copies.
+
+## 3. Replays
+
+Exact comparisons against the separate full cyclotomic norm:
+52 direct symmetric-norm checks and 20 combined ternary/real
+checks, including composite moduli with prime powers. Both
+the ordinary route and the conservative/adaptive route were
+exercised. Python uses 3.12.16, python-flint 0.9.0, SymPy 1.14.0.
+Lean checks the Laurent product, conjugate invariance and
+scalar-tag arithmetic, not the full number-field reduction
+or the large arithmetic.
+
+- **python3 Yamamura/Research/check_real_half_packet_norm.py --controls**
+- **python3 Yamamura/Research/check_real_half_packet_norm.py --controls --conserve --adaptive**
+- **python3 Yamamura/Research/check_real_half_packet_norm.py 5929**
+- **python3 Yamamura/Research/check_real_half_packet_norm.py 17787**
+- **python3 Yamamura/Research/check_real_half_packet_norm.py --conserve --adaptive 53361**
+
+Only an exact returned unit gcd resolves a packet. A successful
+conjugation or wild contraction by itself does not.
+
+An optional squared-tail mode stops the real recursion below
+degree cut-off 900. If \(C\) is the then-current real element,
+\(N_{K/\mathbb Q}(C)=N_{K^+/\mathbb Q}(C)^2\). Thus an ordinary
+tail norm, ignoring the unit tag of 2, has the same rational
+prime support. This mode certifies support only, not the
+unscaled residue value. Its support equivalence is checked in
+the small controls.
+
+On the actual conductor 847, the conservative/adaptive real
+route reproduced the known unit gcd in 97.72 s with
+1,449,020 KiB peak RSS under concurrent load. This is an
+end-to-end arithmetic control, not a faster-runtime claim.
+The target unit gcds for 5929, 17787, and 53361 must be
+reported separately after they complete.

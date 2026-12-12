@@ -111,4 +111,20 @@ theorem determinant_bit (r e o : ZMod 2) :
 theorem resultant_exponent (n t : ℤ) :
     (n-1-t) - t + 2 - (n-2*t) = 1 := by ring
 
+/-- The skew sign from a tame even-contact block cancels its Hasse sign. -/
+theorem even_contact_exponent (k : ℤ) :
+    k*(2*k-1)+k = 2*k^2 := by ring
+
+/-- Valuation in the two Jordan blocks of a ramified trace pairing. -/
+theorem ramified_jordan_valuation (e q r : ℕ) (h : r ≤ e) :
+    q*(e-r)+(q+1)*r = q*e+r := by
+  calc
+    _ = q*((e-r)+r)+r := by ring
+    _ = _ := by rw [Nat.sub_add_cancel h]
+
+theorem large_tame_anchor_characters :
+    Nat.powMod 337 51149 102299 = 1 ∧
+    Nat.powMod (337*74651) 51149 102299 = 102298 ∧
+    Nat.powMod 56322 51149 102299 = 1 := by decide +kernel
+
 end Yamamura.Research.SplitProbeObstruction

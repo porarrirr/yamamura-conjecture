@@ -67,3 +67,55 @@ The independent executable constructs integer cyclic trace pairings and computes
     python3 scripts/verify.py
 
 Next: use the actual residual Frobenius signs on the collision support of #697 to exclude the paired products, together with whatever corrections are needed at primes at most the degree. The formulas give a check or reduction of those actual signs, not a theorem that they never match.
+
+## Tame primes below the degree: a small geometric remainder
+
+For odd $p\nmid n$, including $p\le n$, take any exact reduction
+$\bar A=\gamma P^e$ over $\mathbb F_p$ with $\gamma$ a unit and $e$ odd.
+For $p\le n$ choose $e=p^{v_p(L)}$, $P=H_b=\sum_{j=1}^b X^j/j$,
+$b=\lfloor n/e\rfloor$, and $\gamma=L/e\bmod p$.
+Define $T=\gcd(G,P)$, $H=G/T$, $K=P/T$ and $J,E,t,r,\mathcal U_E$ as
+above. Then a single formula valid throughout the tame sector is
+$$
+d_0(U)\sim
+\Delta(G)(\gamma n)^t(-1)^{t(t-1)/2}
+\,T(1)\operatorname{Res}(H,K)\,\Delta(E)\mathcal U_E,\qquad
+d_0(V)\sim d_0(U)\,n/J(1).
+$$
+Indeed $\operatorname{Res}(H,T)\sim
+n^t(-1)^{t(t-1)/2}T(1)\Delta(T)$ by evaluating $H(a)=G'(a)/T'(a)$ at
+all roots of $T$: the signs from interchanging $H,T$ and replacing
+$a-1$ by $1-a$ cancel, since $\deg H=n-1-t$. The odd exponent $e$
+does not change a character, and $\Delta(H)\sim\Delta(G)\Delta(T)$
+removes the second factor $\Delta(T)$. The even-depth factors then
+give the displayed result. For an odd square with locally square
+determinant and all positive depths odd, $t=r$ is even and this
+simplifies to
+$$
+\epsilon_p(U)=\chi_p\big(T(1)\operatorname{Res}(H,K)\big),\qquad
+\epsilon_p(V)=\chi_p\big(\operatorname{Res}(H,K)\big).
+$$
+Here $t(t-1)/2$ and $r/2$ have the same parity. The leading digit of
+$L$ and all lifted angular values disappear from these two signs,
+conditional on the specified odd depths and local square.
+
+The large degree never enters the polynomial arithmetic directly.
+Compute $G\bmod P$ by geometric binary doubling. This remainder is
+divisible by $T$; dividing it by $T$ gives $R=H\bmod K$ with the
+small degree of $K$. With $a=\operatorname{lc}K$, recover the exact
+resultant as
+$$
+\operatorname{Res}(H,K)=
+(-1)^{\deg H\deg K}a^{\deg H-\deg R}\operatorname{Res}(K,R).
+$$
+At the genuine Q3 degree $7307^2=53,392,249$, $p=102299$ of #695, the
+calculation uses $b=521$ only. It obtains $T(1)=74651$, the deflated
+resultant 337, the leading values 93088 and 33108 by residue-class
+grouping, and the square unit 56322. This independently gives
+$(-1,+1)$ at that actual prime. It does not assert those products
+on the entire collision support at that degree.
+
+    python3 Yamamura/Research/check_collision_tame_remainder.py
+
+The [ramified packet formula](ramified-collision-trace-jordan.md)
+handles odd primes dividing the degree separately.

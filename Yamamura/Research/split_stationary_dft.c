@@ -55,29 +55,53 @@ int main(int argc,char **argv){
  table[0]=(table[0]+1)%p;
  U omega=power(r,q);
  for(U i=0;i<q;i++){w[i]=power(omega,((W)i*i*((q+1)/2))%q);wi[i]=power(w[i],q-1);}
- nmod_poly_t a,b,out;nmod_poly_init(a,p);nmod_poly_init(b,p);nmod_poly_init(out,p);
+ nmod_poly_t b; nmod_poly_init(b,p);
  for(U i=0;i<q;i++)nmod_poly_set_coeff_ui(b,i,wi[i]);
+ U roots=0,check=0;
+#ifdef _OPENMP
+ #pragma omp parallel
+#endif
+ {
+ nmod_poly_t a,out;nmod_poly_init(a,p);nmod_poly_init(out,p);
+#ifdef _OPENMP
+ #pragma omp for schedule(static)
+#endif
  for(U c=0;c<q;c++){
   for(U d=0;d<q;d++)nmod_poly_set_coeff_ui(a,d,table[c+q*d]);
   apply(out,a,b,w,q); for(U j=0;j<q;j++)table[c+q*j]=val(out,w,j,q);
  }
- fprintf(stderr,"first transform %.2f cpu sec\n",(double)clock()/CLOCKS_PER_SEC);
- U twist=1, roots=0,check=0;
- for(U j=0;j<q;j++,twist=mul(twist,r)){
+ U check_local=0, roots_local=0;
+#ifdef _OPENMP
+ #pragma omp for schedule(static)
+#endif
+ for(U j=0;j<q;j++){
+  U twist=power(r,j);
   U t=1;for(U c=0;c<q;c++,t=mul(t,twist))nmod_poly_set_coeff_ui(a,c,mul(t,table[c+q*j]));
   apply(out,a,b,w,q);
   for(U k=0;k<q;k++){
    U i=j+q*k,u=val(out,w,k,q);
-   check=(check+u)%p;
+   check_local=(check_local+u)%p;
    if(u%prime==0&&i) {
+#ifdef _OPENMP
+    #pragma omp critical(split_output)
+#endif
+    {
     printf("root %" PRIu64 " index %" PRIu64 " order %" PRIu64,power(r,i)%prime,i,j?n:q);
     if(lift)printf(" digit %" PRIu64,u/prime);
-    putchar('\n');fflush(stdout);roots++;
+    putchar('\n');fflush(stdout);
+    }
+    roots_local++;
    }
   }
  }
- /* Sum over all points = n times folded constant. */
+#ifdef _OPENMP
+ #pragma omp critical(split_output)
+#endif
+ {check=(check+check_local)%p; roots+=roots_local;}
+ nmod_poly_clear(a);nmod_poly_clear(out);
+ }
+  /* Sum over all points = n times folded constant. */
  assert(check==(n+1)%p);
  printf("roots %" PRIu64 " cpu %.2f sec\n",roots,(double)clock()/CLOCKS_PER_SEC);
- nmod_poly_clear(a);nmod_poly_clear(b);nmod_poly_clear(out);free(table);free(w);free(wi);
+ nmod_poly_clear(b);free(table);free(w);free(wi);
 }

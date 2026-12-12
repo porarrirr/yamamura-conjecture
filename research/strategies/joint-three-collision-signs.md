@@ -65,8 +65,7 @@ contacts have depth one over their unramified residue fields.
 | 131 | 58,9; orders 5,65 | 68,103 | 94 / 61 / 101 | (−,−) |
 | 211 | 188,36; orders 5,105 | 7,15 | 143 / 105 / 34 | (−,−) |
 
-All three full valuations are exactly two and all three full
-unit classes are squares. The split labels at 131 agree in
+All three LCM-cleared critical-product valuations are exactly two, and all three normalized full unit classes are squares. At each tame prime p the unscaled rational discriminant has valuation 2−a(n−1), where p^a is the maximal p-power at most n, which is even. The split labels at 131 agree in
 Q(sqrt(5)), and the labels at 211 are opposite; both have
 chi(2)=−1. Thus both actual shared-odd compensating channels
 of #758 coexist with the genuinely mixed nonsplit involution

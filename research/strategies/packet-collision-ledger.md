@@ -207,3 +207,58 @@ large optional replay.
 
 The relative input comes from the above ascending descent at conductor
 11, not the original harmonic polynomial folded straight to order 11.
+
+### Nonconsecutive exact extension: 7623 (23 of 26 packets)
+
+At the same degree, the order-7623 packet is disjoint from every earlier
+packet in the 22-element sealed cut, and has no internal tame collision.
+The exact prime-to-`2n` GCDs are
+
+    GCD(M_7623, J_7623) = 1
+    GCD(M_7623, P_22)   = 1,   P_22 has 601,932,103 bits.
+
+The augmented product $P_{23}=P_{22}M_{7623}$ has 906,747,043 bits.
+This certifies all odd primes prime to $n$ **on this 23-packet union**;
+the only collision remains 43 (orders 7 and 21). The unresolved packets
+are now 5929, 17787 and 53361, including all their cross contacts.
+The proposed simultaneous local-square and two-sign exclusion is not yet
+proved or refuted.
+
+| Quantity | Bits | SHA-256, unsigned big-endian magnitude |
+|---|---:|---|
+| Norm W_7623 | 304,814,941 | a7ee6fed6688c72116155ad2cb8509dfee1904ad30af763d3579a315db11c940 |
+| Constant-direction jet J_7623 | 304,737,979 | 66aa95031ec703b56674865f10b7693500f8a3365b0beb407f89f74ad16ee9db |
+
+The relative conductor-11 input passes direct finite-field tests at
+998244353, 1000000007 and 1000000009 by multiplying the 396 translates
+fixing the exact embedded conductor-11 root. This method uses neither
+the tensor encoding nor the projected closing product. It tests both
+the norm and first jet; it is a modular replay control, not a substitute
+for the integral computation. The real degree-five terminal determinant
+and first jet took 212.220 s with peak 2,304,140 KiB. The ordinary
+norm/jet controls also passed on the absolute integers. Two independent
+rolling-cut replays on the integers confirmed the GCDs, one taking
+191.733 s including the product update. The pending large conductor
+17787 already has a verified relative reduction to 5929, but no absolute
+support claim is made for it.
+
+`--extension-packets` appends explicit distinct conductors to the sealed
+prefix in the listed order. This permits finishing 7623 before 5929
+without silently claiming 5929. In extension-only mode the support test
+can use one GCD: for positive $M$, a prime dividing $M$ divides
+$(J\bmod M)(P\bmod M)\bmod M$ exactly when it divides $J$ or $P$.
+The checker splits into separate GCDs if that union carrier is nontrivial.
+
+    python3 Yamamura/Research/check_packet_collision_ledger.py /tmp/tensor.py \
+      --records /tmp/records-231 --through 7623 --seal-through 4851 \
+      --extension-only --extension-packets 7623
+
+    python3 Yamamura/Research/check_packet_collision_ledger.py /tmp/tensor.py \
+      --validate-relative 7623 /tmp/relative-7623-at-11.tensor
+
+The earlier Lean logic is unchanged. The clean reconstructed pinned tree
+passed `lake exe cache get`, 8 unit tests, and `python3 scripts/verify.py`
+(Lean/Mathlib 4.36.0, 5910 build jobs, both project kernel replays). The
+large integer arithmetic is exact Python/FLINT, not a Lean theorem.
+
+[Scope for this extension](https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7661866231).

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "prime-square-block-dual-input": {
+      "title": "prime square block dual input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimeSquareBlockDual",
+      "declaration": "Yamamura.PrimeSquareBlockDual.above_independent",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

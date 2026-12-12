@@ -1,7 +1,7 @@
 """Independent two-packet companion at 237², including Cauchy caps."""
 from math import lcm
 from flint import fmpz, fmpz_poly, nmod_poly
-from sympy import Poly, Symbol, cyclotomic_poly, isprime, primerange, primitive_root
+from sympy import Poly, Symbol, cyclotomic_poly, divisors, isprime, primerange, primitive_root
 from check_full_mixed_sylow_projection import fold,rot
 
 
@@ -87,6 +87,32 @@ def low_pair():
     print("237² exact below-degree pair tests",checks,flush=True)
 
 
+def low_growth_cap():
+    """Complete tame low order-jump screen, independent of lower support."""
+    q,n=79,237**2
+    orders=divisors(q-1)
+    checks=[]
+    for p in primerange(3,n+1):
+        if n%p==0:
+            continue
+        f=next(f for f in orders if pow(p,f,q)==1)
+        if pow(p,f,q*q)==1:
+            continue
+        P=p
+        while P*p<=n:P*=p
+        b=n//P
+        if b-1<q*f:
+            continue
+        X=nmod_poly([0,1],p)
+        H=nmod_poly([pow(i,-1,p) for i in range(1,b+1)],p)
+        A=H.gcd(X.pow_mod(n,H)-1)
+        if A.degree()>0:
+            assert (A//A.gcd(X.pow_mod(n//q,A)-1)).degree()==0
+        checks.append((p,f,b))
+    assert checks==[(317,1,177)]
+    print("complete tame low growth screen:",checks,flush=True)
+
+
 def cauchy_cap():
     q,n=79,237**2
     X=Symbol("x")
@@ -123,4 +149,5 @@ def cauchy_cap():
 if __name__=="__main__":
     anchored_sec()
     low_pair()
+    low_growth_cap()
     cauchy_cap()

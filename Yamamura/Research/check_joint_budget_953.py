@@ -73,6 +73,16 @@ def ledger():
     assert all(z[0][1]==z[1][1]==1 or
                (z[0][1]==0 and z[1][:2]==(7,1)) for z in completions)
     print("two-site ledgers",sorted(completions),flush=True)
+    # Abstract local depths show that the three-site lower bound is
+    # sharp at the aggregate ledger level, even with the mod-32 bit.
+    # Rows (r mod16, a,b,c,d); first row is the actual 1907 shape.
+    rows=((3,1,1,0,0),(3,1,0,0,1),(5,1,0,0,3),(7,1,0,1,0))
+    gp=prod(r**min(a+c,b+d) for r,a,b,c,d in rows)
+    gm=prod(r**min(b+c,a+d) for r,a,b,c,d in rows)
+    root=prod(r**((a+b+c+d)//2) for r,a,b,c,d in rows)
+    assert gp%8==gm%8==5 and root%16==7
+    assert all((a+b)%2==(c+d)%2==1 for r,a,b,c,d in rows[1:])
+    print("abstract three-site completion matches the full root residue",flush=True)
 
 
 def square_model():

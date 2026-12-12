@@ -86,6 +86,20 @@ at 113², by the no-order-jump bound of #660. Since q is not 3, the first progre
 on all positive common valuations, not a claim that such a
 prime exists or that the upper odd sector is empty.
 
+At 233² the degree-8 CM period/half cap is 1 (120.97 s).
+The slower full computation at that degree exited 137 and is not
+used. Its two lower order-29 moment norms have gcd 64, which
+excludes all odd primes in that order sector. Therefore *all*
+lower prime divisors at 233² split at conductor 233 as well;
+any inter-layer common prime is fully split at 233² and at least
+4·233²+1. Here 233² lies in an upper Q3 sub-band, so a hypothetical
+even-order imbalance from the #722 criterion could only come from
+the upper factor; it cannot be combined with any lower contact.
+The independent below-degree scan of the marked even sector
+(14 eligible gcds at q=233, 3 at q=113) has no contact, so such
+a 233² square-case prime must also be above the degree. The
+marked odd-order sector is separate and is not ruled out.
+
 ## Upper content by exact carry
 
 To obtain the actual upper quadratic coordinates, work integrally,
@@ -102,7 +116,7 @@ cases also use a direct exact upper resultant.
 
 Replay `python3 Yamamura/Research/check_exact_upper_primitive.py`
 and the optional arguments `83`, `--lower-even --block 64 41 113`,
-`--lower-even --period --block 128 41 113`,
+`--lower-even --period --block 128 41 113 233`,
 `--lower-odd --block 64 83 113 233`. Python 3.12/FLINT 0.9/SymPy
 1.14. The final mathematical step remains to bound the actual
 same-place paired support uniformly, especially in the completely

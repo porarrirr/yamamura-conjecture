@@ -214,8 +214,6 @@ python3 Yamamura/Research/check_q113_streamed_carry.py --stage half --checkpoint
 python3 Yamamura/Research/check_q113_streamed_carry.py --stage carry --threads 1 --block 1792 --half .lake/q113-half.bin --row .lake/q113-separated-wild.hex
 python3 Yamamura/Research/check_q113_lower_anchor.py --base /tmp/q113-pr723.py --row .lake/q113-separated-wild.hex
 python3 Yamamura/Research/check_q113_upper_odd_batch.py --row .lake/q113-separated-wild.hex
-python3 Yamamura/Research/check_q113_modular_cross.py --base /tmp/q113-pr723.py --row .lake/q113-wild.hex
-python3 Yamamura/Research/check_q113_lower_anchor.py --base /tmp/q113-pr723.py --row .lake/q113-wild.hex
 python3 -m unittest discover -s tests
 python3 scripts/verify.py
 ```
@@ -223,7 +221,7 @@ python3 scripts/verify.py
 The helper's blob SHA is enforced. Use a fresh row path for an independent
 full replay. The small q=7 replay agrees exactly with the full integer
 upper resultant. The Lean module checks the modular Bézout step, the
-monic resultant unit implication, the concrete primality, the four
+monic resultant unit implication, the evaluation isomorphism and capped phase sums, the concrete primality, the four
 quadratic character powers, and the actual denominator-inverted Horner
 evaluation at the displayed lift: 28219203671277 = 8878411·3178407.
 All 12769 modular inverses are checked through 49 blocks of 256 and a

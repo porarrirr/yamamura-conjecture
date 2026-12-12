@@ -211,12 +211,74 @@ def controls():
     print("actual normalized direct Gram controls", tests8, tests_odd, "mixed/purely wild/identity", mixed,wild,identity,flush=True)
 
 
+def leading_square_fast(n, d, p):
+    """For a square of squarefree d0 use Phi_d(X)=Phi_d0(X^d0).
+    Reduce it modulo short H before computing the exact resultant."""
+    fac = factorint(d)
+    assert all(k == 2 for k in fac.values())
+    d0 = 1
+    for q in fac:
+        d0 *= int(q)
+    deg = int(totient(d))
+    b, nu = digit(n, p)
+    if b == 1:
+        return 1, b, nu
+    H = nmod_poly([0] + [pow(j, -1, p) for j in range(1, b + 1)], p)
+    C = nmod_poly(phi(d0),p)
+    if b >= deg//2:
+        X = nmod_poly([0,1], p)
+        return int(C.compose(X**d0).resultant(H)), b, nu
+    X = nmod_poly([0,1],p)
+    c = int(H[b])
+    monic_H = H * pow(c,-1,p)
+    remainder = C.compose_mod(X.pow_mod(d0,monic_H),monic_H)
+    return (int(H.resultant(remainder))*pow(c,deg-remainder.degree(),p)%p if remainder else 0), b, nu
+
+
+def primitive_bounded_search(n, limit):
+    """Optional bounded split control. A negative scan is not an all-prime result."""
+    from sympy import isprime
+    C = phi(n)
+    tested = 0
+    for t in range(2,limit+1,2):
+        p = t*n+1
+        if not isprime(p):
+            continue
+        coeff = [1]*(n+1)
+        for j in range(2,n+1):
+            coeff[j] = -(p//j)*coeff[p%j] % p
+        G = nmod_poly(coeff,p).gcd(nmod_poly(C,p))
+        assert G.degree()==0,(n,p,G)
+        tested += 1
+    return tested
+
+
+def quadratic_norm_controls():
+    # Compute the signs of the real norm by exact sine-floor parity.
+    # Both exponents are odd, so the choice of half-root prefactors cancels.
+    checks = 0
+    for q,r in [(3,7),(3,11),(3,19),(3,107),(7,11),(7,19),(11,43)]:
+        L = character(q,r)
+        for i,j in [(1,1),(1,2),(2,1),(2,2)]:
+            A,B = q**i,r**j
+            d = A*B
+            units = [k for k in range(1,(d+1)//2) if gcd(k,d)==1]
+            for a,sign in ((A,-L),(B,L),(q,1 if i>1 else -L),
+                            (r,1 if j>1 else L),(A*r,-L if j>1 else 1)):
+                if a%d==0:
+                    continue
+                got = (-1)**(sum((a*k)//d for k in units)%2)
+                assert got==sign,(q,r,i,j,a,got,sign)
+                checks += 1
+    print("independent exact sine-norm sign controls",checks,flush=True)
+
+
 def composite_square_screen(n, d):
     assert len(factorint(d)) > 1 and all(k % 2 == 0 for k in factorint(d).values())
     P, missing, ramified, negative = 1, [], {}, []
     for p in primerange(3, n+1):
         m, k = tame(d,p)
-        R, b, nu = leading(n,m,p)
+        R, b, nu = (leading_square_fast(n,d,p) if m==d and d>=103041 else leading(n,m,p))
         if not R:
             missing.append(p)
             continue
@@ -254,3 +316,14 @@ if __name__=="__main__":
     assert casework(3249,3249)[:2] == (-1,{1:-1,9:1,361:-1})
     assert casework(13225,13225)[:2] == (-1,{1:-1,25:-1,529:1})
     assert casework(25281,25281)[:2] == (1,{1:1,9:-1,2809:1})
+
+    quadratic_norm_controls()
+    U,V,rows=casework(103041,103041)
+    assert V[1]*V[9] == -1 and rows[107][2:4] == (63,-1)
+    assert character(3,107)==1
+    U,V,rows=casework(223729,223729)
+    assert V[1]*V[121] == -1 and rows[43][2:4] == (18,-1)
+    assert character(11,43)==1
+    if "--split-control" in argv:
+        assert primitive_bounded_search(25281,5000)==444
+        print("25281 primitive split control: 444 empty gcds, 1 <= k <= 5000",flush=True)

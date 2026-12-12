@@ -144,6 +144,43 @@ selected primes increase. Rearranging gives the claimed
 lower bound on the actual collision count on a subsequence.
 No short prime intervals or GRH are used.
 
+## Keep the nonsplit square site at 59 while adding arbitrarily many pairs
+
+The same unbounded count can be imposed **on the actual nonsplit
+family of #759**, preserving full local squareness and Hasse
+(−,+) at 59 and the separate nonsquare witness at 47. Let
+M_0=227985784010710 be its square-root modulus. In the Chebotarev
+selection for the new Band-3 primes, additionally prescribe
+p≡58427 mod M_0. This is compatible: the explicit prime 58427 from
+the table below already has both odd-order roots splitting in
+the required field and the prescribed (−1,22) characters. It is
+unramified in the compositum with Q(ζ_(M_0)): it is coprime to
+M_0, and the quartic 2T⁴+3T²+6 has four simple roots modulo it.
+Thus its actual Frobenius class in the compositum gives precisely
+these simultaneous requirements, and occurs with positive density.
+The compatibility check gcd((58427−1)/2,M_0)=1 ensures the
+new odd root-order modulus D is coprime to M_0.
+
+Instead of the dyadic reference x0 used above, take x0 at a late
+interior reference window of #759, with a fixed positive relative
+margin at 2, 59 and 47. Such windows have bounded log gaps by the
+same compact recurrence. Choose the new primes proportionally
+close to x0/3.5, and choose the common second digit m in a fixed
+smaller proportional interval about x0. The O(k x0^(2/3))
+bad-index bound holds in that interval as before. Since D is
+coprime to M_0 and the new large primes, impose s congruent to
+the #759 root modulo M_0, s≡0 modulo D, and s≡1 modulo each new
+prime. Then revisit the joint log windows, including the parity
+clock at 59 and first band at 47. This produces a positive lower
+relative density within the new CRT class. It keeps the genuine
+nonsplit square match at 59 and at least k split depth-one
+pairs at other actual collision primes. The newly added pairs
+need not be locally square; if one is not, it is an additional
+outside obstruction. The separate 47 obstruction is always
+present. Bounded relative spacing of the reference windows lets
+the same quantitative lower bound be obtained here, with different
+fixed constants and two more clocks.
+
 ## Five square sites in the same actual CRT family
 
 Take the common reference m=212992 and ell=76159, with the

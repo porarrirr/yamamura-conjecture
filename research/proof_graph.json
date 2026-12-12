@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "safe-edge-two-digit-input": {
+      "title": "safe edge two digit input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SafeEdgeTwoDigit",
+      "declaration": "Yamamura.Research.SafeEdgeTwoDigit.first_reciprocal_expansion",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

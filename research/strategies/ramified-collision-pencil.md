@@ -35,10 +35,9 @@ unit. Therefore the equality between order of zero and corank still
 holds. Explicitly set k=deg gcd(S_m,H_b), where S_m=(X^m-1)/(X-1), and
 u=1 if H_b(1)=0, zero otherwise. The two coranks for A and
 (1-X)A are
-[
-  r= a k+(a-1)u,qquad r'=r+(1-u)
-  quad (a>1).
-]
+$
+  r=ak+(a-1)u,\qquad r'=r+(1-u)\quad (a>1).
+$
 Multiplication by 1-X kills one dimension in the identity block if A
 was a unit there, and changes no kernel size elsewhere. Since n is an
 odd square and a>1, a>=9, so r is zero or at least eight; therefore
@@ -48,9 +47,9 @@ the multiplications. The first two coefficients vanish modulo p
 exactly when T^2 divides the reduced monic pencil, proving the claim.
 
 Equivalently, at a degree prime the full characteristic pencil satisfies
-[
- (T+A(1))D(T) =operatorname{Res}_X(X^m-1,A+T)^a pmod p.
-]
+$
+ (T+A(1))D(T)=\operatorname{Res}_X(X^m-1,A+T)^a\pmod p.
+$
 At the actual strict-Q3 degree n=117²=13689 and p=3, a=81,
 e=6561, and b=2. Here H_2=X-X² over F_3, so both coranks are
 80. Therefore degree-prime collisions genuinely occur, and the

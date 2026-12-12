@@ -58,4 +58,6 @@ theorem septimal_seventeen_odd_weight (r s : ℤ)
   exact odd_weight_of_two_nonconstant_margins 7 17 r s
     (by decide) (by decide) (by decide) (by decide) hr hr' hs hs' hodd
 
+example : 2*41+83-4 = 161 ∧ 2*29+59-4 = 113 := by decide
+
 end Yamamura.Research.TwoOddAxisSilence

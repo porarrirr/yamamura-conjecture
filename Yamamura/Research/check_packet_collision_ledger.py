@@ -118,6 +118,14 @@ def controls(mod):
                for e in rows(n, n)]
         for e, val in zip(rows(n, n), row, strict=True):
             mod.modular_packet_controls(n, e, val, L)
+        if n in (9,25):
+            from tempfile import TemporaryDirectory
+            with TemporaryDirectory() as tmp:
+                p = Path(tmp)/"relative.tensor"
+                for e, r in zip(rows(n,n), row, strict=True):
+                    p.unlink(missing_ok=True)
+                    assert checkpointed_packet(mod,n,e,L,p) == r[:2]
+                    assert checkpointed_packet(mod,n,e,L,p) == r[:2]
         a, b, ratio = check_symbols(n, row)
         _, _, _, _, _, singles = incidence(n, row)
         root_symbols = []
@@ -160,7 +168,22 @@ def check_symbols(n, row):
     return a,b,ratio
 
 
-def exact_cut(mod, store, through, replay, pairwise, seal_through):
+def checkpointed_packet(mod, n, e, L, p):
+    if p.exists():
+        d, values = mod.read_record(p)
+        assert d >= 1 and e % d == 0 and len(values) == 2
+    elif e % 9 == 0:
+        d = e//3
+        values = mod.wild_cubic(mod.tensor(d), *mod.harmonic_sections(n, e, 3))
+        mod.write_record(p, d, values)
+    else:
+        d = e
+        values = (mod.tensor(d).reduce(mod.harmonic(n, d, L)), fmpz_poly([1]))
+        mod.write_record(p, d, values)
+    return mod.resume_norm(d, values, p)
+
+
+def exact_cut(mod, store, through, replay, pairwise, seal_through, checkpoints, extension_only):
     L = lcm(*range(1, N+1))
     ds = rows(N, through)
     store.mkdir(parents=True, exist_ok=True)
@@ -169,7 +192,12 @@ def exact_cut(mod, store, through, replay, pairwise, seal_through):
         t = monotonic()
         p = store/f"packet-{e}.tensor"
         if replay and not p.exists():
-            val = mod.norm(e, (mod.harmonic(N, e, L), fmpz_poly([1])), trace=True)
+            if checkpoints is not None:
+                checkpoints.mkdir(parents=True, exist_ok=True)
+                val = checkpointed_packet(mod, N, e, L, checkpoints/f"relative-{N}-{e}.tensor")
+            else:
+                val = mod.norm(e, (mod.harmonic(N, e, L), fmpz_poly([1])), trace=True)
+            assert mod.modular_packet_controls(N, e, val, L) >= 2
             mod.write_record(p, e, tuple(fmpz_poly([x]) for x in val))
         d, polys = mod.read_record(p)
         assert d == e and len(polys) >= 2 and all(f.degree() <= 0 for f in polys)
@@ -178,16 +206,25 @@ def exact_cut(mod, store, through, replay, pairwise, seal_through):
         assert mod.modular_packet_controls(N, e, vals, L) >= 2
         row.append(vals)
         print(e, [(x.bit_length(), mod.digest(x)) for x in vals], round(monotonic()-t, 3), flush=True)
-    t = monotonic()
-    _, m, internal, cross, _, _ = incidence(N, row)
-    print("batch incidence seconds", round(monotonic()-t, 3), flush=True)
-    assert all(g == 1 for g in internal), list(zip(ds, internal))
-    assert [(e, int(g)) for e, g in zip(ds, cross, strict=True) if g != 1] == [(7, 43), (21, 43)]
+    if extension_only:
+        assert seal_through in (847, 1617) and through > seal_through
+        assert not pairwise
+        m = [w//full_part(w, 2*N) for w, _ in row]
+        print("assumed exact prefix through", seal_through, flush=True)
+    else:
+        t = monotonic()
+        _, m, internal, cross, _, _ = incidence(N, row)
+        print("batch incidence seconds", round(monotonic()-t, 3), flush=True)
+        assert all(g == 1 for g in internal), list(zip(ds, internal))
+        assert [(e, int(g)) for e, g in zip(ds, cross, strict=True)
+                if g != 1] == [(7, 43), (21, 43)]
     if seal_through:
         t = monotonic()
         prefix = prod(x for e,x in zip(ds,m,strict=True) if e <= seal_through)
-        for e,x in zip(ds,m,strict=True):
+        for e,x,(_,jet) in zip(ds,m,row,strict=True):
             if e > seal_through:
+                if extension_only:
+                    assert x.gcd(jet) == 1
                 g = x.gcd(prefix)
                 assert g == 1, (e,g)
                 prefix *= x
@@ -200,7 +237,7 @@ def exact_cut(mod, store, through, replay, pairwise, seal_through):
         assert exact == [(7,21,43)]
         print("direct pairwise seconds", round(monotonic()-t, 3), flush=True)
     missing = sorted(set(rows(N,N))-set(ds))
-    print("completed packets", len(ds), "tame collision support {43} on checked packets",
+    print("conditionally extended packets" if extension_only else "completed packets", len(ds), "tame collision support {43} on checked packets",
           "missing packets", missing, flush=True)
 
 
@@ -208,12 +245,15 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(__doc__)
     p.add_argument("dependency", type=Path)
     p.add_argument("--records", type=Path)
+    p.add_argument("--checkpoints", type=Path, help="atomic relative checkpoints for --replay")
     p.add_argument("--through", type=int, default=1089)
     p.add_argument("--replay", action="store_true", help="compute missing packet records")
     p.add_argument("--pairwise", action="store_true")
     p.add_argument("--seal-through", type=int, help="also check extension gcds against prefix products")
+    p.add_argument("--extension-only", action="store_true", help="trust the named prefix proof and recheck added packets only")
     opt = p.parse_args()
     mod = helper(opt.dependency)
     controls(mod)
     if opt.records:
-        exact_cut(mod, opt.records, opt.through, opt.replay, opt.pairwise, opt.seal_through)
+        exact_cut(mod, opt.records, opt.through, opt.replay, opt.pairwise, opt.seal_through,
+                  opt.checkpoints, opt.extension_only)

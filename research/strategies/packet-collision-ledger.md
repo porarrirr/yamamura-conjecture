@@ -118,31 +118,37 @@ global reciprocity assembly and geometric support arguments are written proofs.
 
 ## Actual unbounded-prime cut at $n=231^2$
 
-Starting with the 18 conductors through 847 from #848, the two new packets
-1089 and 1617 each have internal gcd 1 and cross gcd 1 against the full
+Starting with the 18 conductors through 847 from #848, the three new packets
+1089, 1617 and 2541 each have internal gcd 1 and cross gcd 1 against the full
 prime-to-$2n$ product of the preceding packets. This is stronger than their
 previous order-three cross checks (#849/#853). The prefix product for the
 first extension has 190,893,774 bits. Both internal and cross tests are
-ordinary exact gcds on the unfactored integers. The complete **20-packet**
+ordinary exact gcds on the unfactored integers. The complete **21-packet**
 union therefore has tame collision support exactly $\{43\}$; it is the
 old order-7/order-21 cross case. This statement has no bound on the prime.
-It is not an exclusion of the six omitted conductors
-2541, 4851, 5929, 7623, 17787, and 53361.
+It is not an exclusion of the five omitted conductors
+4851, 5929, 7623, 17787, and 53361.
 
 | New conductor | Bits of $W_i$ | Bits of $J_i$ | SHA-256 of unsigned big-endian $W_i$ |
 |---|---:|---:|---|
 | 1089 | 50,802,491 | 50,725,527 | aeb66d33e17dab2f5e13257ddda9eb96392a91e0fd1256e9de69abcb7846a67f |
 | 1617 | 64,657,715 | 64,580,751 | cad0a398f334f27f2826d9bf2fe73e704e9d0e307a7da7ae8f6138a811dde65c |
+| 2541 | 101,604,981 | 101,528,017 | a084a6d3d0edb52d16f1d4479d3f60f8645b661113392dda0ae37c6ad84afcc2 |
 
-The first-jet SHA-256 digests are
-b07469ad54257ec366209a223e2c6341d0f17b1a23b9ee30fb4c236f3e9e1b54 and
-4456658295ce3923f4c46a4f610813add062bd3c57392230588b5739f7e11d92.
+The SHA-256 digests for the unsigned big-endian magnitudes of the first jets are
+b07469ad54257ec366209a223e2c6341d0f17b1a23b9ee30fb4c236f3e9e1b54,
+4456658295ce3923f4c46a4f610813add062bd3c57392230588b5739f7e11d92, and
+b0717cc79c34a5290f79e3982e6d29b0574767b426a6777ecdb3cb2c298e1917.
+A complete independent batch join passed through 1617 (158.943 s under
+contention); adding 2541 took 52.873 s for the internal and rolling
+cross gcds with modular controls. The 2541 relative norm itself took
+373.368 s under contention, not an isolated speed benchmark.
 Independent modular controls compare resultant and first jet for every
 included packet. Fresh replay (reuses exact per-packet checkpoints
 on a second run):
 
     TENSOR_BLOCK_BYTES=33554432 python3 Yamamura/Research/check_packet_collision_ledger.py \
-      /tmp/tensor.py --records /tmp/records-231 --through 1617 --replay --seal-through 847
+      /tmp/tensor.py --records /tmp/records-231 --through 2541 --replay --seal-through 847
 
 The complete unresolved claim is whether the omitted packets have any
 further collision with one another, internally, or with this certified
@@ -153,3 +159,14 @@ would contradict the proposed simultaneous *exclusion*, not the Yamamura
 conjecture. If there are further places, their local square classes and
 both signs must be tested before drawing a conclusion.
 
+
+
+For a known exact prefix, add `--extension-only --seal-through 1617` with
+a larger `--through`. The checker marks its reliance on that prefix and
+checks each new internal gcd and its cross gcd against the total prior
+product. Omit `--extension-only` for an independent batch check.
+With `--replay --checkpoints /tmp/checkpoints-231`, each completed
+relative step is written atomically. A conductor divisible by 9 starts
+with the exact cubic section descent; the next run can resume a
+completed step. Replays at 9 and 25 test this checkpoint path and
+reopening the saved last step against the direct packet results.

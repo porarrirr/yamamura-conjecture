@@ -47,3 +47,43 @@ sum; it is not an actual harmonic contact. The actual q113 method
 excludes full cosets at that different degree using trace and
 conjugate-cell caps. Establishing suitable actual line caps at
 953² (or, instead, a stronger universal selector) remains open.
+
+## Actual line-free applications at 59² and 83²
+
+The prerequisite of this weight bound can already be certified
+for fine upper words at these two different safe-prime degrees.
+Let (q=59) or (83), (q-1=2ell), and use the imaginary
+quadratic subfield of the full q² cyclotomic field. The exact
+upper quadratic content is 1 by the upper-content certificate
+in [#674](https://github.com/porarrirr/yamamura-conjecture/pull/674)
+at 59² and [#729](https://github.com/porarrirr/yamamura-conjecture/pull/729)
+at 83². At a split rational prime the two components of the norm
+cannot both vanish: evaluating the integral quadratic coordinates
+at the two distinct roots would make both coefficients divisible
+by p. Thus the fine real contacts all lift into a **single**
+complex orientation at each p. All upper primes split completely
+in both cases by those same certificates.
+
+The full-q² tame trace moment ideal of #674 has index 1 away from
+q for each of these two actual polynomials. A full real
+order-(ell) line would lift, by the common orientation, to a
+full complex tame orbit of positive-depth roots. Both trace
+moments would vanish at its relative place, contradicting the
+unit ideal. A full real order-q line would instead give a full
+complex wild fibre; this is excluded by the Cauchy numerator
+argument in the [full-lift note](q113-full-lift-silence.md).
+Here all upper supporting p are larger than q² because they
+split fully. Hence each actual fine word is line-free on both
+axes, regardless of its parity.
+
+It follows that an **odd rational upper valuation** whose fine
+primitive component is zero requires at least **113** odd real
+branches at 59² and at least **161** at 83². These are actual
+arithmetic prerequisites followed by a conditional alternative:
+we do not assert that such a silent prime exists or that fine
+silence is excluded at either of these degrees. In contrast,
+the additional empty-column property in the 113² calculation
+rules it out entirely. The dependencies are the immutable
+[#674 source](https://github.com/porarrirr/yamamura-conjecture/tree/5f082b8eb5022dcbf618ec52028458c8aea58100)
+and [#729 source](https://github.com/porarrirr/yamamura-conjecture/tree/4f06b7ca4b9bfb6520b680907b582f58e1097416);
+their large arithmetic is used, not rerun here.

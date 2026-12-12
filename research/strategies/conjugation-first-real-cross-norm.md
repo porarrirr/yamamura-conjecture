@@ -157,13 +157,19 @@ polynomial at conductor 847 has degree 659 and height
 538815 bits. This is the exact first stage, not by itself a
 unit gcd against the conductor-33 modulus.
 
-For the ternary companion the height argument can be applied
-after multiplying the two or six conjugates of the primitive
-3-part. Use the circular coefficient one-norm bound
-\(L_n(n+1)\) before projection; the 3-part product is integral
-and still counted by its complex absolute coefficient sum.
-This yields 1077870 and 3233590 bit budgets for the respective
-first \(7\)-contractions at 17787 and 53361. Both generalized
+For a ternary companion, first take the conjugate product in the
+circular tensor ring with periods \(d\) and \(m=3^k\), before
+imposing either cyclotomic relation. Every automorphism permutes
+the modes. The coefficient one-norm is submultiplicative and
+bounded by \((L_n(n+1))^{7\varphi(m)}\) for the two relative norms
+together. In the primitive 3-part basis, the constant coordinate
+is the circular row indexed 0 minus the one indexed \(2m/3\),
+because \(\Phi_m(Y)=1+Y^{m/3}+Y^{2m/3}\). These were disjoint
+rows; taking their difference does not increase the one-norm.
+All other coordinates are zero after projection to the primitive
+\(d\)-part, by relative norm invariance. This proves the height
+budgets 1077870 and 3233590 bits after applying the stride
+remainder estimate above. Both generalized
 CRT interfaces agree with complete exact norm controls at
 147 and 441. Do not count a partly sampled CRT stack.
 
@@ -232,3 +238,15 @@ python3 Yamamura/Research/check_wild_cross_crt_stage.py --actual --ternary 2 --w
 The 48 coordinate-wise comparisons include every ternary layer
 at the actual degree 53361, and independently smaller degrees.
 The benchmark does not certify the final gcd.
+
+For conductor 53361, a 200-prime split sample (one worker)
+reconstructed 660 coefficient residues modulo a 12,001-bit
+product in 3.88 s under concurrent load. The 48 checks also passed
+with the C undefined-behavior sanitizer enabled. Under the split
+backend, all three full small CRT-and-tail controls agree with the
+independent direct norm. In Lean 4.36, `SplitFourierCoefficient.scaled_inverse`
+checks the inverse character sum without assuming division, while
+`PrivateOddNormPrime.exists_large_private_odd` converts a coprime
+nonsquare factor and a small-prime exclusion into a private odd
+valuation. Neither lemma claims to verify the C implementation, the
+large integer computations, or the final discriminant theorem.

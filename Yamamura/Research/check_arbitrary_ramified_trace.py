@@ -119,6 +119,57 @@ def harmonic(n,p,j,y):
     return fmpz_poly(c)
 
 
+def unramified_gram(B,P):
+    f=P.degree(); T=fmpz_poly([0,1])
+    def trace(C):
+        return sum(((C*T**i)%P)[i] for i in range(f))
+    return [[int(trace(B*T**(i+j))) for j in range(f)] for i in range(f)]
+
+
+def kronecker(A,B):
+    d=len(A); f=len(B)
+    return [[A[i][j]*B[k][l] for j in range(d) for l in range(f)]
+            for i in range(d) for k in range(f)]
+
+
+def blocksum(A,B):
+    return [u+[0]*len(B) for u in A]+[[0]*len(A)+v for v in B]
+
+
+def check_unramified_stacks(rng):
+    p=3; t=fmpz_poly([0,1]); lam=1-t
+    for P in (fmpz_poly([-2,0,1]),fmpz_poly([-1,-1,0,1])):
+        f=P.degree()
+        assert all(P(a)%p for a in range(p))  # irreducible in degree 2 or 3
+        delta=int(fmpz_mat(unramified_gram(fmpz_poly([1]),P)).det())%p
+        assert neg(delta,p)==(f-1)%2
+        for _ in range(8):
+            gamma=fmpz_poly([rng.randrange(p) for _ in range(f)])
+            if gamma.is_zero():gamma=fmpz_poly([1])
+            gdet=int(fmpz_mat(unramified_gram(gamma,P)).det())%p
+            cg=neg(gdet*delta,p)
+            mats=[[],[]]; r=0; ang=0
+            for j in (1,2):
+                d=rng.randrange(8); A=lam**d*(1+lam)
+                B=fmpz_poly([rng.randrange(p) for _ in range(f)])
+                if B.is_zero():B=fmpz_poly([1])
+                X=trace_gram_direct(A,p,j)
+                for k in (0,1):
+                    C=B if not k else (B*gamma)%P
+                    mats[k]=blocksum(mats[k],kronecker(X,unramified_gram(C,P)))
+                if d%2==0:
+                    r+=1
+                    bdet=int(fmpz_mat(unramified_gram(B,P)).det())%p
+                    a=angular(A,p,j)[1]
+                    ang+=neg(bdet*delta,p)+f*neg((-1)**(j-1)*a,p)
+            I,J=[invariants(diag_integral(M,p),p) for M in mats]
+            F=f*r
+            q=(F*(F-1)//2*neg(-1,p)+r*(f-1)+ang)%2
+            assert I==(F%2,0,q)
+            assert J==(F%2,0,(q+r*cg)%2)
+    print("16 direct unramified-stack Gram and Hasse ratio controls")
+
+
 if __name__ == "__main__":
     rng=Random(8722)
     t=fmpz_poly([0,1]); lam=1-t
@@ -172,6 +223,7 @@ if __name__ == "__main__":
                         assert one==(l%2,0,l*(neg(unit,p)+d*neg(-1,p))%2)
                         assert two==(l%2,0,(s-l)*(neg(scale,p)+(l+h+1)*neg(-1,p))%2)
     print("352 harmonic-prefix controls for both closed individual signs")
+    check_unramified_stacks(rng)
     for n,p,y0 in ((25,5,1),(225,3,1),(225,5,1),(441,7,2)):
         y=pow(y0,p**9,p**10)
         h=n; s=0
@@ -193,11 +245,13 @@ if __name__ == "__main__":
     M=p**10
     ys=[pow(a,p**9,M) for a in range(1,p) if pow(a,9,p)==1]
     assert len(ys)==9
-    ds=[[],[]]; vt=[0,0]
+    ds=[[],[]]; vt=[0,0]; markers=[]; identity=None
     for y in ys:
+        r=0; identity_block=[[],[]]
         assert pow(y,9,M)==1
         if y!=1:
             s=int(sum(harmonic(n,p,1,y).coeffs()))%M
+            tame_depth=vunit(s,p)[0]
             for k,z in enumerate((s,s*(1-y)%M)):
                 d,u=vunit(z,p)
                 vt[k]+=d; ds[k].append((d,u))
@@ -206,7 +260,19 @@ if __name__ == "__main__":
             for k,P in enumerate((A,A*(1-y*t))):
                 d,u=angular(P,p,j)
                 assert d//(p**(j-1)*(p-1))<10
-                vt[k]+=d; ds[k]+=compressed(P,p,j)
+                vt[k]+=d
+                D=compressed(P,p,j)
+                ds[k]+=D
+                if y==1:
+                    identity_block[k]+=D
+                if k==0:
+                    r+=int(d%2==0)
+        if y==1:
+            identity=invariants(identity_block[0],p)[2]^invariants(identity_block[1],p)[2]
+        else:
+            markers.append((neg(1-y,p),r,tame_depth))
+    I,J=[invariants(D,p) for D in ds]
+    assert I[2]^J[2]==(identity+sum(g*(r+vt[0]-d) for g,r,d in markers))%2
     print("actual all tame orbits", n,p,vt,[invariants(D,p) for D in ds])
     assert vt==[1369,1371]
     assert [invariants(D,p) for D in ds]==[(1,0,1),(1,0,1)]

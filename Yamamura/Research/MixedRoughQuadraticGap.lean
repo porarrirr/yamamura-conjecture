@@ -34,9 +34,7 @@ theorem quadratic_sign_gate (a b : Bool) : (! (a.xor b)) = (a == b) := by
 CRT sign agrees with the reference sign. -/
 theorem pairwise_sign_gate (a : Bool) (s : List Bool) :
     s.all (fun b => !(a.xor b)) = s.all (fun b => a==b) := by
-  induction s with
-  | nil => rfl
-  | cons b s ih => simp only [List.all_cons,quadratic_sign_gate,ih]
+  simp only [quadratic_sign_gate]
 
 /-- If the upper branches are units both marks see only the lower two
 depths, and reflection does not change the difference-two flag. -/

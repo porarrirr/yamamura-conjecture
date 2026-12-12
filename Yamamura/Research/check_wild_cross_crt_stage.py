@@ -1,0 +1,140 @@
+"""Exact first 7-contraction by many word-size residue fields and a CRT tree."""
+from itertools import islice
+from math import prod
+from multiprocessing import Pool
+from sys import argv
+from time import monotonic
+from flint import fmpz,fmpz_poly,nmod_poly
+from sympy import factorint,nextprime
+from check_frobenius_row_cross_cut import N,L,phi,rel_norm,chart_modulus
+from check_real_half_packet_norm import real_norm
+
+
+def target_bound(n,d,q,k=0):
+    rad=prod(factorint(d))
+    C=fmpz_poly(phi(rad))
+    x=fmpz_poly([0,1])
+    extra=max((abs(a).bit_length() for i in range(rad)
+               for a in ((x**i)%C).coeffs()),default=1)
+    # Folded numerator coefficients are bounded by L*(n+1). Every cyclic
+    # product coefficient sees at most d^(q-1) terms. Per stride the
+    # final cyclotomic remainder is a sum of at most rad monomial remainders.
+    e=1 if k==0 else 2*3**(k-1)
+    return q*e*(L(n).bit_length()+(n+1).bit_length())+rad.bit_length()+extra+2
+
+
+def residue_job(task):
+    n,d,q,p,k=task
+    m=3**k
+    c=[[0]*d for _ in range(m)]; c[0][0]=1
+    v=[1]*(n+1)
+    for j in range(2,n+1):
+        v[j]=-(p//j)*v[p%j]%p
+    for j in range(1,n+1):c[j%m][j%d]+=v[j]
+    l=int(L(n)%p)
+    C=nmod_poly(phi(d),p)
+    rows=[nmod_poly([z*l%p for z in a],p)%C for a in c]
+    if k==0:
+        A=rows[0]
+    elif k==1:
+        u,v=rows[0]-rows[2], rows[1]-rows[2]
+        A=(u*u-u*v+v*v)%C
+    else:
+        assert k==2
+        def lift(i):return rows[i]-rows[i+6],rows[i+3]-rows[i+6]
+        def mul(U,V):
+            a,b=U;x,y=V
+            f=a*x% C;g=b*y% C
+            h=(a+b)*(x+y)% C
+            return (f-g)%C,(h-f-2*g)%C
+        def cube3(U):return mul(mul(U,U),U)
+        def multw(U):return -U[1],U[0]-U[1]
+        a,b,c=[lift(i) for i in range(3)]
+        S0,S1=zip(cube3(a),multw(cube3(b)),multw(multw(cube3(c))))
+        u,w=sum(S0),sum(S1)
+        v,z=multw(mul(mul(a,b),c))
+        u,w=(u-3*v)%C,(w-3*z)%C
+        A=(u*u-u*w+w*w)%C
+    def auto(A,g):
+        v=[0]*d
+        for i,z in enumerate(A.coeffs()):v[i*g%d]=int(z)
+        return nmod_poly(v,p)%C
+    def orb(A,g,k):
+        if k==1:return A
+        j=k//2; B=orb(A,g,j)
+        T=(B*auto(B,pow(g,j,d)))%C
+        return (T*auto(A,pow(g,k-1,d)))%C if k%2 else T
+    B=orb(A,1+d//q,q)
+    assert all(int(z)==0 for i,z in enumerate(B.coeffs()) if i%q)
+    return p,[int(B[i*q]) for i in range(C.degree()//q)]
+
+
+def compose(A,B):
+    P,a=A; R,b=B
+    inv=fmpz(pow(int(P%R),-1,int(R)))
+    return P*R,[x+P*((y-x)*inv%R) for x,y in zip(a,b)]
+
+
+def primes(k):
+    x=2**60+7
+    for _ in range(k):
+        x=int(nextprime(x))
+        yield x
+
+
+def crt_stage(n,d,q,workers=5,bench=None,k=0):
+    B=target_bound(n,d,q,k)
+    count=(B+61)//60
+    if bench is not None:
+        count=bench
+    t=monotonic()
+    print("CRT stage n,d,q",n,d,q,"bound",B,"moduli",count,flush=True)
+    stack=[]
+    with Pool(workers) as pool:
+        for j,(p,row) in enumerate(pool.imap(residue_job,((n,d,q,p,k) for p in primes(count)),chunksize=10)):
+            level=0
+            x=(fmpz(p),[fmpz(a) for a in row])
+            while stack and stack[-1][0]==level:
+                _,a=stack.pop()
+                x=compose(a,x)
+                level+=1
+            stack.append((level,x))
+            if j%500==499:
+                print("CRT progress",j+1,round(monotonic()-t,2),flush=True)
+    _,Z=stack.pop()
+    while stack:
+        _,U=stack.pop();Z=compose(U,Z)
+    M,z=Z
+    if bench is not None:
+        print("benchmark modulus bits/coefficient count/seconds",M.bit_length(),len(z),round(monotonic()-t,2),flush=True)
+        return None
+    assert M.bit_length()>B+1
+    H=M//2
+    A=fmpz_poly([x if x<=H else x-M for x in z])
+    assert A.height_bits()<B
+    # Independent unused numerical field probes verify the reconstruction.
+    for p in (1000003,1000033,1000037):
+        _,a=residue_job((n,d,q,p,k))
+        assert all(int(A[j]%p)==v for j,v in enumerate(a))
+    print("exact CRT reconstructed",A.degree(),A.height_bits(),round(monotonic()-t,2),flush=True)
+    return A
+
+
+if __name__=="__main__":
+    if "--bench" in argv:
+        crt_stage(N,5929,7,workers=4,bench=int(argv[argv.index("--bench")+1]))
+    elif "--actual" in argv:
+        Q=chart_modulus()
+        a=int(argv[argv.index("--ternary")+1]) if "--ternary" in argv else 0
+        k=int(argv[argv.index("--workers")+1]) if "--workers" in argv else 5
+        B=crt_stage(N,5929,7,workers=k,k=a)
+        W=rel_norm(847,B,Q)
+        print("CRT cross",5929*3**a,"gcd bits",Q.gcd(W).bit_length(),flush=True)
+    else:
+        from check_frobenius_row_cross_cut import original
+        B=crt_stage(441,147,7,workers=2)
+        assert rel_norm(21,B)==rel_norm(147,original(441,147))
+        for a in [1,2]:
+            n=49*3**a
+            B=crt_stage(n,49,7,workers=2,k=a)
+            assert rel_norm(7,B)==rel_norm(n,original(n,n))

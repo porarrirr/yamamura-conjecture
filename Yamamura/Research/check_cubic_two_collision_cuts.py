@@ -175,6 +175,18 @@ def prime_square_normjet(A,J,q,level):
     return T[0],U[0]
 
 
+def audit_squares(qs):
+    # A falsification panel for the top isolation condition; unlike
+    # prime_square_controls, this need not assume Q3 or coprimality.
+    for q in qs:
+        assert isprime(q) and q%2
+        _,A=harmonic(q*q)
+        H,J=prime_square_normjet(A,fmpz_poly([1]),q,2)
+        W,D=prime_square_normjet(A,fmpz_poly([1]),q,1)
+        print("audited square",q,"same/cross top gcds",H.gcd(J),H.gcd(W),
+              "same lower gcd",W.gcd(D),flush=True)
+
+
 def prime_square_controls(qs,bound):
     for q in qs:
         assert isprime(q)
@@ -326,11 +338,14 @@ if __name__=="__main__":
     par.add_argument("--half-stride-bound",type=int,default=50000)
     par.add_argument("--independent",action="store_true")
     par.add_argument("--prime-squares",nargs="+",type=int)
+    par.add_argument("--audit-squares",nargs="+",type=int)
     par.add_argument("--all-levels",action="store_true")
     par.add_argument("--angular-root",action="store_true")
     par.add_argument("--square-bound",type=int,default=1000000000)
     args=par.parse_args()
-    if args.prime_squares:
+    if args.audit_squares:
+        audit_squares(args.audit_squares)
+    elif args.prime_squares:
         prime_square_controls(args.prime_squares,args.square_bound)
     else:
         quick_controls()

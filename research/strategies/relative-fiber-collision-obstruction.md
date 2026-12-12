@@ -273,3 +273,18 @@ polynomial multiplication for nine actual strict-Q3
 prime squares. The Lean addition checks reciprocal-pair
 multiplication in characteristic dividing 8. The period
 sums and the uniform word are written arguments.
+
+**Strict gain at the known degree \(41^2\).** The independent
+exact nested norm computation gives \(g=1\), so both
+the modulo-4 content condition and the earlier Jacobi
+condition pass. But \(q=41\equiv1\bmod8\), and the direct
+modular norm confirms \(C\equiv5\bmod8\). Since 2 splits
+in \(\mathbb Q(\sqrt{41})\), a square rational norm would
+require \(C/g\) to be a square of a unit at both dyadic
+places, impossible at residue 5. The rational norm alone
+has square class \(5^2\equiv1\bmod8\) at 2. This supplies
+a different certificate for an already-known degree,
+not new degree coverage. The optional uncompressed
+integer resultant cross-check inside the checker is
+omitted only at 41; the two nested norm products and
+coefficient content there are exact over the integers.

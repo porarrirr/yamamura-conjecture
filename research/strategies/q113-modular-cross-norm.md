@@ -40,7 +40,9 @@ square; below-degree primes in L change valuations by even integers.
   (227,1) and (8878411,1). All prime divisors of W_q split by #723.
   The remaining lower norm is nonsquare modulo 12791, so there is an
   odd lower prime >10⁹. This use of #723 and the sieve alone gives no
-  information about its upper depth.
+  information about its upper depth. Because the only lower primes
+through 10⁹ are both certified upper units, there is no common
+prime at or below that bound.
 
 ## Modular cross test
 
@@ -67,7 +69,9 @@ prime controls, compare the relative-row resultant to the full upper
 Sylvester resultant. A nonunit division is a blocked Euclidean
 certificate, not evidence of a collision. The code does not claim a
 unit gcd until it computes one. At this revision the q=113 full cross
-computation is still open; none of the checked certificates above uses it.
+computation is still open: the first high-block run exited 137 before
+producing a carry row. No certificate follows from that resource failure.
+None of the checked certificates above uses the full cross result.
 The optional division-free orbit fallback computes the same residue when
 a composite-ring Euclidean pivot is not a unit.
 

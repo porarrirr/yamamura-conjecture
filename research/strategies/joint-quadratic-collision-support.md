@@ -97,7 +97,10 @@ needs neither an identified witness prime nor the full integer W_2.
 Exact controls at q=5,7,29,41 give G=C_same=C_opposite=1 and
 nonsquare U (138, 427, 34055 and 97522 bits respectively). These
 are global coprimality certificates including all above-degree primes,
-not a census of prime candidates or new coverage claims.
+not a census of prime candidates or new coverage claims. Optional
+q=59 gives the same exact certificate with 290151-bit U (153.17 s).
+The next optional run, q=83, was killed with exit 137 and is not
+claimed as a completed computation.
 
 ## Actual depth-two defect is compatible with a local square
 
@@ -110,8 +113,11 @@ no upper contact (indeed the order jumps). The normalized lower and
 upper units are 11705 and 10275; their product is 12686, a square
 modulo p. Both Hasse signs of #693 are negative at that place, so it
 does not explain the two global signs by itself. At a different prime
-29 the unit is 18, a nonresidue, which independently proves the
-discriminant is not a rational square at this degree.
+29 the leading band is 2, so the unit is the product of
+1+z/2 over all nonidentity n-th roots z: (2^n+1)/(3·2^(n−1)).
+Using n=9 mod 28 gives 18, a nonresidue modulo 29. This
+independently proves the discriminant is not a rational square
+at this degree.
 
 At q=3593 (=17 mod 24) and p=7187 the two roots 4707 and 1322
 again have the same quadratic label, with digits 4877 and 5195.

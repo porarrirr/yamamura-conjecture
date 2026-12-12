@@ -123,6 +123,82 @@ even valuation the beta^r drops out. This is a formula for the
 identity orbit, not a claim that the other tame orbits have
 sign + or that the global signs are independent.
 
+## Stacks over one nonidentity orbit: exact ratio of the two signs
+
+For s even, fix an unramified orbit of degree f and suppose r of
+its s ramified layers have even depth. Here use only the j≥1
+stack, not its independent j=0 tame line. Put beta=chi_p(−1) and
+let chi_K denote the quadratic character of the residue field.
+For one weight the stack determinant class is p^(f r), and its
+Hasse sign is exactly
+
+    beta^binom(f r,2) (−1)^(r(f−1)) ∏_(d_j even) chi_K(u_j).
+
+Indeed group the surviving unit lines into a single unit form Q
+of dimension f r over Q_p; the other lines form −p Q. The unit
+form Q has Hasse +1, and epsilon(Q ⊕ (−p)Q) is
+beta^binom(f r,2) chi_p(det Q). Each trace unit line contributes
+the residue-field trace determinant character (−1)^(f−1), the
+factor chi_K(e)=beta^f, and chi_K(u_j). The trace determinant
+character is the Frobenius sign of an f-cycle (by the square of
+the finite-field Vandermonde). All transferred hyperbolics
+together have determinant (−1)^(f r) up to squares, since
+Σ E_j=p^s−1 is a multiple of eight. Their cross Hilbert sign is
+beta^(f r), canceling the beta^(f r) from the e factors.
+
+For y≠1 the second harmonic weight multiplies all the u_j by
+the same residue 1−y and preserves r. Thus the ratio of the
+two Hasse signs of its ramified stack is simply
+
+    chi_K(1−y)^r.
+
+In particular opposite signs in a stack with square
+determinant require **f even, r odd, chi_K(1−y)=−1**. With
+#705's harmonic layer profile, angular order 2 gives r=s even,
+and angular order 1 or 3 gives r equal to the scalar-prefix
+length. Thus no odd-residue-degree nonidentity ramified stack
+with square determinant can supply opposite signs. This is
+a sector exclusion, not a two-sign theorem for the whole p:
+the j=0 term and stacks whose nonsquare determinants cancel
+each other remain. When taking the ratio between whole stacks
+their unchanged determinant classes make the cross Hilbert
+factors cancel, so these ratios can be combined exactly.
+
+Including the nonidentity j=0 lines gives another useful identity.
+Write V for the valuation of the full first determinant, d_y for
+v_p(A(y)) on the tame line, and gamma_y=chi_K(1−y). The ratio of
+the two full signs at this degree prime is
+
+    (identity sign ratio) · ∏_(y≠1) gamma_y^(r_y + V − d_y).
+
+In fact scaling a degree-f unramified trace line of depth d by
+1−y changes its Hasse sign by gamma_y^(d(f−1)) and changes its
+determinant by that unit class. The cross Hilbert symbols with
+all other lines and stacks supply gamma_y^(V−f d). Unit-unit
+symbols are + at odd p, so multiple scaling factors combine
+without extra terms. Add r_y from the wild stack. The identity
+determinant class is unchanged, because s is even, and the
+product of determinant twists on the tame lines is m, a square.
+When the full determinant is a local square V is even, so each
+exponent in the product reduces to r_y+d_y modulo 2. The formula
+does not assert that these remaining angular markers all vanish.
+In particular an entire nonidentity orbit (including its tame line)
+of odd residue degree cannot have unequal signs if its own
+determinant valuation is even: that valuation has parity
+f(r_y+d_y), so the exponent r_y+d_y vanishes. A negative full ratio
+with a square determinant must therefore come from an even-degree
+orbit, cancellation among odd-degree orbit valuations, or a
+nonsquare identity fibre that is compensated elsewhere.
+
+For the self-reciprocal even-degree case there is also a closed
+marker. If Frobenius to the f/2 power sends y to y^−1, put
+Q=p^(f/2), and choose the unique square root z of y in its
+odd-order subgroup. Then 1−y=z(z^−1−z);
+(z^−1−z)^(Q−1)=−1, and z itself has trivial quadratic
+character. Hence gamma_y=(−1)^((Q+1)/2). This rules out this
+orbit's relative sign contribution whenever Q≡3 mod 4,
+independently of all depths.
+
 ## Harmonic consequence: remove any square identity fibre
 
 Use the identity-layer digit theorem of #705 for the unscaled
@@ -192,7 +268,7 @@ valuation with the compressed prediction. It includes 126
 deep synthetic weighted Gram comparisons (some depths above
 three wild basis lengths, with both parity and orientation),
 eight individual actual harmonic branches at n=25,225,441,
-and 270 identity-layer determinant and paired-Hasse controls. A separate all-orbit calculation at n=111²,p=37 gives exact norm valuations 1369 and 1371 for the two weights, normalized determinant square unit in both, and both actual odd-place Hasse signs −1.
+270 identity-layer determinant and paired-Hasse controls, 352 harmonic-prefix sign controls, and 16 direct unramified-stack Gram comparisons. A separate all-orbit calculation at n=111²,p=37 gives exact norm valuations 1369 and 1371 for the two weights, normalized determinant square unit in both, and both actual odd-place Hasse signs −1.
 The synthetic coefficients are not harmonic counterexamples.
 Lean checks odd-power squareclass algebra, the pairing
 arithmetic and uniqueness of the Eisenstein index. The local

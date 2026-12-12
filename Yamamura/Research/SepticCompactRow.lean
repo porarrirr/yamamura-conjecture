@@ -52,4 +52,17 @@ theorem weighted_trace_coordinate {I K : Type*} [DecidableEq I] [CommSemiring K]
 theorem chirp_identity {R : Type*} [CommRing R] (a b : R) :
     2*a*b = a^2+b^2-(a-b)^2 := by ring
 
+
+/-- Clearing the denominators of a Cauchy sum and evaluating at one of its
+poles retains exactly the omitted-pole term. -/
+theorem cauchy_pole {I K : Type*} [DecidableEq I] [CommRing K]
+    (H : Finset I) (a b : I → K) {i : I} (hi : i ∈ H) :
+    (∑ j ∈ H, a j * cofactor H (fun k => b k - b i) j) =
+      a i * cofactor H (fun k => b k - b i) i := by
+  apply Finset.sum_eq_single i
+  · intro j _ hne
+    rw [vanish_other_cofactor H (fun k => b k - b i) hi hne.symm (sub_self _),
+      mul_zero]
+  · exact fun h => (h hi).elim
+
 end Yamamura.Research.SepticCompactRow

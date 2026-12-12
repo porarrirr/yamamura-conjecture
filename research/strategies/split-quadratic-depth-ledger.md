@@ -164,7 +164,7 @@ has 753 bits set and SHA-256
 (unsigned big endian). The projection forces another prime
 p>45,205,291, p=1 mod 6561, with an odd top ideal valuation.
 The extended exact top census runs through **656,100,001**
-(100,000 strides), testing 8,362 split primes, and still finds
+(100,000 strides), testing 7,757 split primes, and still finds
 just the same first contact. Thus the same reasoning raises the
 bound on the second prime to p>656,100,001. The rational
 valuation at this other prime is not inferred.

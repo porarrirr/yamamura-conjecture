@@ -1,4 +1,4 @@
-# Neutrality of the wild identity fibre at depth one
+# Neutrality of the wild identity fibre through the denominator gap
 
 Refs #1 ([scope](https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7639774475)), #569, #693, #695, #697. Exploration, actual constant one.
 
@@ -9,8 +9,8 @@ of \(p\) at most \(n\), \(b=\lfloor n/e\rfloor\), and
 The trace forms for \(U,V\) in #693 have weights \(A(z)\) and
 \((1-z)A(z)\) on the nonidentity \(n\)-th roots.
 
-**Uniform local reduction.** If \(H_b(1)=0\bmod p\) and
-\(v_p(A(1))=1\), the wild identity fibre (the nontrivial \(a\)-th roots)
+**Uniform local reduction.** Put \(s=v_p(n)\) and \(d=v_p(A(1))\).
+If \(1\le d\le h-s+1\), the wild identity fibre (the nontrivial \(a\)-th roots)
 contributes square determinant and Hasse sign \(+1\) to **both** forms.
 This statement still holds if other fibres are non-unimodular; the
 identity fibre can be removed without changing either local invariant.
@@ -20,13 +20,15 @@ supply the negative sign required on the entire collision set.
 
 ## The identity fibre
 
-Reduce \(A\) modulo \(X^a-1\). Its coefficients are divisible by \(p\):
-\(A\bmod p=(L/e)H_b^e\), \(e\ge a\) is a power of \(p\), and
-\(X^e=1\) in the cyclic quotient. Write the cyclic representative
-as \(p B\). Then \(B(1)\) is a unit by the valuation hypothesis.
+Reduce \(A\) modulo \(X^a-1\) and \(p^d\). Each surviving nonconstant
+term \(L X^j/j\) has \(h-v_p(j)<d\), hence
+\(v_p(j)\ge h-d+1\ge s\). It becomes constant in the cyclic quotient,
+and the entire constant is \(A(1)\equiv0mod p^d\).
+Thus the integral cyclic representative is \(p^d B\).
+Its evaluation \(B(1)\) is a unit by the definition of \(d\).
 In each field of the identity fibre the coordinate \(z\) reduces to
 1. Thus \(B(z)/B(1)\) has residue 1 and is a square by Hensel's lemma
-in odd residual characteristic. Put \(c=p B(1)\). The two trace forms
+in odd residual characteristic. Put \(c=p^d B(1)\). The two trace forms
 on this fibre are \(cT_1\) and \(cT_{1-z}\) in the critical algebra of
 \(S_a=(X^a-1)/(X-1)\).
 
@@ -50,7 +52,7 @@ Both dimensions are \(a-1\equiv0\bmod8\). Scaling a diagonal
 a square-determinant form of Hasse \(+1\) leaves both invariants of
 the companion unchanged, without any assumption on the companion.
 
-## The other fibres and a two-digit entry test
+## The other fibres and a two-digit depth-one entry test
 
 The tame \(m\)-th roots are obtained in an étale unramified integer
 algebra. For each Frobenius orbit with representative \(y\ne1\),
@@ -84,6 +86,10 @@ this identity fibre, not other ramified or tame collision primes.
 At \(115^2=13225,p=5\) and \(117^2=13689,p=3\) the gcd hypothesis
 holds, depth is one, and the full local Hasse pair is \((+1,+1)\).
 Their wild identity dimensions are 24 and 80 respectively.
+The strict-Q3 degree \(225^2=50625\) at \(p=3\) has **depth two**,
+with bound \(h-s+1=6\); the same neutrality applies. The exact
+identity determinants have valuations 164 and 160 for \(U,V\),
+respectively, and both normalized units are 1 mod 3.
 Exact modular Hankel diagonalization on those fibre dimensions
 independently gives the same pair. In particular the positive
 ramified corank at 3 in #697 contributes no negative sign.
@@ -106,4 +112,4 @@ Replay with Python 3.12.16/python-flint 0.9:
 Lean checks the dimension and scalar-pair parity arithmetic,
 not the local field decomposition. Open: eliminate simultaneous
 matching signs at arbitrary remaining tame collision primes
-and at deeper ramified blocks not covered by depth one.
+and at ramified blocks beyond the denominator-gap bound.

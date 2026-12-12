@@ -66,6 +66,46 @@ def check(s,p,root_lower,roots_upper,want_angles):
     return total
 
 
+def alternating_trace(q,p):
+    X=nmod_poly([0,1],p)
+    H=nmod_poly([1]*q,p)
+    vals=[]
+    for h,e0 in H.factor()[1]:
+        a=X%h
+        f=h.degree()
+        assert (p**f-1)%(q*q)==0
+        def vec(inverse):
+            V=[nmod_poly([0],p) for _ in range(q)]
+            for j in range(q*q+1):
+                e,r=divmod((-1 if inverse else 1)*j,q)
+                c=pow(j,-1,p) if j else 1
+                V[r]=(V[r]+c*a.pow_mod(e%q,h))%h
+            return V
+        b,hf=vec(False),vec(True)
+        g=b.copy()
+        for j,v in enumerate(hf):
+            e,r=divmod(j+p,q)
+            g[r]=(g[r]+a.pow_mod(e%q,h)*v)%h
+        M=[[(g[(r-j)%q]*(a if j>r else 1))%h for j in range(q)]+[b[r]]
+           for r in range(q)]
+        for j in range(q):
+            i=next(i for i in range(j,q) if M[i][j])
+            M[i],M[j]=M[j],M[i]
+            v=M[j][j].pow_mod(p**f-2,h)
+            M[j]=[(v*t)%h for t in M[j]]
+            for i in range(q):
+                if i==j:continue
+                z=M[i][j]
+                M[i]=[(x-z*y)%h for x,y in zip(M[i],M[j])]
+        tr=q*M[0][-1]%h
+        assert tr.degree()>0 or int(tr[0])>q
+        vals.append(tuple(map(int,tr)))
+    print(f"q={q}, p={p}: all relative-split degree-{q} covering traces fail: {vals}")
+    return vals
+
+
 if __name__=="__main__":
     check(5,11,9,(),[5])
     assert check(3579,19,7,(17,),[4,18])==4
+    alternating_trace(5,43)
+    alternating_trace(7,67)

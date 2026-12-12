@@ -44,6 +44,13 @@ without assuming the latter is prime or squarefree. -/
 theorem even_modulus_projection {n a : ℕ} (h : 2 * n ∣ a) : n ∣ a :=
   dvd_trans (dvd_mul_left n 2) h
 
+/-- A nonsquare residue cannot belong to an odd-order cyclic orbit. -/
+theorem odd_torsion_is_square {G : Type*} [Monoid G]
+    (x : G) (k : ℕ) (h : x ^ (2 * k + 1) = 1) : ∃ y, y * y = x := by
+  refine ⟨x ^ (k + 1), ?_⟩
+  rw [← pow_add, show k + 1 + (k + 1) = (2 * k + 1) + 1 by omega,
+      pow_succ, h, one_mul]
+
 example : (53361 : ℕ) = 3^2 * 7^2 * 11^2 ∧ 847 = 7 * 11^2 ∧ 33 = 3 * 11 :=
   by decide
 

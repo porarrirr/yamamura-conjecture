@@ -8,6 +8,33 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "harmonic-antiderivative-geometric": {
+      "title": "調和多項式の微分は幾何多項式",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SingularCyclotomicTaylor",
+      "declaration": "Yamamura.derivative_harmonicPoly",
+      "depends_on": [],
+      "linked": []
+    },
+    "geometric-series-factorization": {
+      "title": "幾何級数の因数分解",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SingularCyclotomicTaylor",
+      "declaration": "Yamamura.geomPolyQ_mul_X_sub_one",
+      "depends_on": [],
+      "linked": []
+    },
+    "shifted-geometric-series-factorization": {
+      "title": "shifted幾何級数のX倍分解",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SingularCyclotomicTaylor",
+      "declaration": "Yamamura.shifted_geomPolyQ_mul_X",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -1,5 +1,6 @@
 """Exact first 7-contraction by many word-size residue fields and a CRT tree."""
-from itertools import islice
+from hashlib import sha256
+from pathlib import Path
 from math import prod
 from multiprocessing import Pool
 from sys import argv
@@ -120,14 +121,57 @@ def crt_stage(n,d,q,workers=5,bench=None,k=0):
     return A
 
 
+def save_stage(path,n,d,q,k,B):
+    path=Path(path)
+    temp=path.with_suffix(path.suffix+".tmp")
+    digest=sha256()
+    with temp.open("wb") as f:
+        def put(line):
+            f.write(line);digest.update(line)
+        put(f"{n} {d} {q} {k}\n".encode("ascii"))
+        for a in B.coeffs():
+            put((format(int(a),"x")+"\n").encode("ascii"))
+    temp.replace(path)
+    return digest.hexdigest()
+
+
+def load_stage(path,n,d,q,k,expected):
+    digest=sha256()
+    c=[]
+    with Path(path).open("rb") as f:
+        header=f.readline();digest.update(header)
+        assert header.decode("ascii").split()==[str(v) for v in (n,d,q,k)]
+        for line in f:
+            digest.update(line)
+            c.append(int(line,16))
+    assert digest.hexdigest()==expected
+    A=fmpz_poly(c)
+    assert A.height_bits()<target_bound(n,d,q,k)
+    for p in (1000003,1000033,1000037):
+        _,a=residue_job((n,d,q,p,k))
+        assert A.degree()<len(a) and all(int(A[j]%p)==v for j,v in enumerate(a))
+    return A
+
+
+def opt(label,default=None):
+    return argv[argv.index(label)+1] if label in argv else default
+
+
 if __name__=="__main__":
     if "--bench" in argv:
         crt_stage(N,5929,7,workers=4,bench=int(argv[argv.index("--bench")+1]))
     elif "--actual" in argv:
         Q=chart_modulus()
-        a=int(argv[argv.index("--ternary")+1]) if "--ternary" in argv else 0
-        k=int(argv[argv.index("--workers")+1]) if "--workers" in argv else 5
-        B=crt_stage(N,5929,7,workers=k,k=a)
+        a=int(opt("--ternary",0))
+        workers=int(opt("--workers",5))
+        if "--resume" in argv:
+            assert opt("--stage-sha256")
+            B=load_stage(opt("--resume"),N,5929,7,a,opt("--stage-sha256"))
+        else:
+            B=crt_stage(N,5929,7,workers=workers,k=a)
+            if opt("--stage-output"):
+                digest=save_stage(opt("--stage-output"),N,5929,7,a,B)
+                print("exact local stage SHA256",digest,flush=True)
         W=rel_norm(847,B,Q)
         print("CRT cross",5929*3**a,"gcd bits",Q.gcd(W).bit_length(),flush=True)
     else:

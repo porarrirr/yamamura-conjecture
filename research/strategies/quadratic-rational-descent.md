@@ -224,9 +224,12 @@ It even supplies the \((-,+)\) Hasse pair of #693:
 in the valuation-odd block the sign input is
 \(-551\cdot404\), a nonresidue, and the additional factor
 \((1-1461)(1-1094)=1528\bmod p\) flips the sign.
-This is not a rational-square counterexample. It shows the
-need for the **global content residue**, rather than a
-blanket exclusion of locally square, opposite branches.
+This is not a rational-square counterexample: an independent
+exact witness at 19 uses the \(19^4\)-normalized resultant,
+whose unit is 12 modulo 19, a nonresidue. The \(p=1907\)
+example shows the need for the **global content residue**,
+rather than a blanket exclusion of locally square, opposite
+branches.
 
 There is a concrete new global constraint at this very degree.
 Since \(v_{1907}(g)=1\), if the rational discriminant were

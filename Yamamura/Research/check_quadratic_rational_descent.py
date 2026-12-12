@@ -198,6 +198,17 @@ def square_compatible_pair():
     assert unit==313 and 816**2%p==unit
     assert pow(-551*404%p,(p-1)//2,p)==p-1
     assert pow(-551*404*int(C(1))%p,(p-1)//2,p)==1
+    # Independent one-place witness at the same degree. The p^4-scaled
+    # polynomial modulo 19 is the Frobenius power of the short H_6.
+    p1=19
+    b1,K1=first_harmonic(p1,n)
+    assert b1==6 and p1**4==130321<=n<p1**5
+    Y=nmod_poly([0,1],p1)
+    H1=Y*K1
+    rem1=(Y.pow_mod(n,(Y-1)*H1)-1)//(Y-1)
+    unit1=pow(int(H1[b1]),n-1-rem1.degree(),p1)*int(H1.resultant(rem1))%p1
+    assert unit1==12 and pow(unit1,(p1-1)//2,p1)==p1-1
+    print("953²: independent full rational nonsquare unit at 19:",unit1,flush=True)
     print("953²: two opposite branches at 1907, full p-adic square, Hasse (-,+);",
           "129 + 78 eligible below-degree gcds, no other contact at p≡3,5,7 mod 8",flush=True)
 

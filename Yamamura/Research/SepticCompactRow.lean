@@ -65,4 +65,13 @@ theorem cauchy_pole {I K : Type*} [DecidableEq I] [CommRing K]
       mul_zero]
   · exact fun h => (h hi).elim
 
+
+/-- The two active sites with alternate angular bits have zero self word
+at every shift in characteristic two. -/
+theorem alternate_self_word {R : Type*} [CommRing R] (k : R) (h : (2 : R) = 0) :
+    k+(k+1)+(-k)+(1-k)=0 := by
+  calc
+    _ = 2 := by ring
+    _ = 0 := h
+
 end Yamamura.Research.SepticCompactRow

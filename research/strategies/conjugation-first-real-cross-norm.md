@@ -187,3 +187,48 @@ by the original run. The reader checks configuration, hash,
 coefficient height, and three unused primes. This is local
 checkpoint integrity, not a substitute for a full CRT replay
 from untrusted data. No large intermediate is committed.
+
+## Independent split-field transform backend
+
+For the same first-stage polynomial, one can instead choose primes
+\(\ell\equiv1\pmod{D}\), \(D=3^k d\), with \(d=5929\), and evaluate at
+the primitive \(D\)-th roots directly. This changes the **auxiliary**
+prime set, not the support primes being tested. Let \(m=3^k\),
+\(e=d/7\), and take \(\zeta\) of order \(D\). The reference coordinates
+use \(X=\zeta^m\), \(\omega=\zeta^d\), and \(Y=X^7\). For a primitive
+base index \(h\bmod e\), precisely the primitive indices
+\(i\equiv h\pmod e\) lift it. Thus the relative norm at \(Y^h\) is
+the product of the folded harmonic evaluations at
+\(\zeta^{(m+d)i}\) over those indices, with the scalar contribution
+\(L_n^{7\varphi(m)}\). Here \(m+d\) is a unit modulo \(D\),
+so all lifts appear once and in the same coordinates as in the
+reference ternary tensor contraction.
+
+Assign zero values to nonprimitive \(e\)-th roots and perform the
+inverse discrete Fourier transform over \(\mathbb F_\ell\).
+The interpolant of degree below \(e\) agrees with the relative norm
+at every primitive root; the two therefore have the same reduction
+modulo \(\Phi_e\). Values at omitted roots impose no extra constraints
+on the remainder. Every prime is greater than \(n\), so the harmonic
+denominators, transform length, and roots-of-unity orbit are valid.
+The C forward transform evaluates only primitive indices; at every
+recursive divisor of \(D\), the image of a primitive index is still
+primitive. A radix is at most 11 and a residue is below \(2^{61}\),
+so the unsigned 128-bit dot accumulations fit with room to spare.
+The older Python-FLINT tensor backend remains the default and checks
+three extra primes after the exact-height CRT reconstruction.
+
+Replay from the repository root (GCC 14.2.0 on x86-64 was used):
+
+```sh
+cc -O3 -Wall -Wextra -Werror -fPIC -shared \
+  Yamamura/Research/wild_cross_split_dft.c -o /tmp/yam-split-dft.so
+export YAM_SPLIT_DFT=/tmp/yam-split-dft.so
+python3 Yamamura/Research/check_wild_cross_crt_stage.py --split-controls
+python3 Yamamura/Research/check_wild_cross_crt_stage.py --bench 200 --ternary 2 --workers 1
+python3 Yamamura/Research/check_wild_cross_crt_stage.py --actual --ternary 2 --workers 8
+```
+
+The 48 coordinate-wise comparisons include every ternary layer
+at the actual degree 53361, and independently smaller degrees.
+The benchmark does not certify the final gcd.

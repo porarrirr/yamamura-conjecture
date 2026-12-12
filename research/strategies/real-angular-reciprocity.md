@@ -275,7 +275,7 @@ reported constant-one degree \(1315485^2\) at \(p=811\)
 (#782). The two primitive contacts have orders 135 and
 405, depths one, and real-pivot characters +1 and -1;
 neither inverse is a contact. The complete scalar
-normalized unit in this replay is 558, square mod 811,
+normalized unit in this replay is 170, square mod 811,
 and the total valuation is even. This is a genuine
 cross-conductor cancellation of a marked angular
 prime, not a counterexample to the conjecture.

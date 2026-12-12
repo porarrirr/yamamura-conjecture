@@ -79,4 +79,9 @@ example : (77 : ℕ)^65 % 131 = 1 := by decide
 example : (65 : ℕ)^105 % 211 = 1 := by decide
 example : (176 : ℕ)^89 % 179 = 178 := by decide
 
+example : (3 * 5 * 7 * 13 * 29 * 59 * 131 * 211 : ℕ)^2 =
+    4167473277488773113225 := by decide
+example : (4167473277488773113225 : ℕ) / 1049^7 = 2 := by decide
+example : (845494 : ℕ) = 1049 * 806 := by decide
+
 end Yamamura.Research.PairedWildWitt

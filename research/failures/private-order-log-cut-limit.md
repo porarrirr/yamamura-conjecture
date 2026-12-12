@@ -1,0 +1,11 @@
+# Limits of the polylogarithmic private-order panel
+
+Ref [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) and the companion [strategy](../strategies/private-order-log-cut.md). Scope: private reflection and bounded squareclass support in strict-Q3 odd squares. These are limits of the auxiliary argument, not counterexamples to Yamamura.
+
+1. **Dropping the odd-order requirement does not preserve the reflection argument.** At $p=47$, $r=-2$ has order $46$, private $Q=23>47^{3/5}$ and $b=2$. Take the odd baseline, so $u=-1$, and $h=2$ of order $23$. For every $t$, $x=h^t$ is square and not $-1$. The first-packet sign is $\chi_{47}((1+x)/3)$. Its product with the sign at $-t$ is $+1$ since $(1+x)(1+x^{-1})=(1+x)^2/x$. Thus not even one reflection pair is opposite. This does not show that the first packet has a biased marginal here. It rules out the inference of opposite pairs from the existence of a large private prime factor alone. Requiring $p\equiv3\bmod8$ ensures odd order and still admits the short-interval shifted-prime argument.
+
+2. **Singular rows cannot be identified with positive rows in a nuisance test.** If a predicted column is negative at a probe but the actual value has a square factor divisible by that probe, the observed angular character is zero, not positive. In the exact Q3 check at $s=160647$, both packets vanish in the normalized reduction at $p=107099$ (its private $Q=53549$), but the three remaining projected tests all succeed after erasure. The reduction only uses nonsingular rows; the valuation at the erased probe is not asserted.
+
+3. **The improved counting exponent is not a pointwise result.** The general private-fiber bound yields an upper count of order $H\exp(-c\log H/\log\log N)$ before arithmetic progression savings. This grows even as a proportion tends to zero. Reducing the interval to one specified root violates the size requirements needed for the CRT product to fit. To finish the problem one needs a separate mechanism for all roots that evade the projected tests. The pointwise goal is not changed.
+
+Replay: python3 Yamamura/Research/check_private_order_log_cut.py; python3 scripts/verify.py. Exact checks address the auxiliary arithmetic and masking; distribution estimates are mathematical prose.

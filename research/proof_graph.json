@@ -8,6 +8,24 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "private-order-log-cut-input": {
+      "title": "private order log cut input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrivateOrderLogCut",
+      "declaration": "Yamamura.Research.PrivateOrderLogCut.pattern_union_bound",
+      "depends_on": [],
+      "linked": []
+    },
+    "private-order-log-cut-anchor-input": {
+      "title": "private order log cut anchor input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrivateOrderLogCutAnchor",
+      "declaration": "Yamamura.Research.PrivateOrderLogCut.Anchor.probes_and_erasure",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

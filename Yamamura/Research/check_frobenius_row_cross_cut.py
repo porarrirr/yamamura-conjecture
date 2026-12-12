@@ -129,9 +129,9 @@ def tame7_norm(n,e,Q):
 def synthetic_parity_limit(Q):
     # Satisfies the measured low congruences, but the sole unlifted
     # support has even depth. This is not another actual harmonic value.
-    a,b=1001385001,1000412029
+    a,b=10000610929,10000918621
     w=fmpz(a)**2*b
-    assert isprime(a) and isprime(b) and min(a,b)>10**9
+    assert isprime(a) and isprime(b) and min(a,b)>10**10
     assert a%121==12 and b%N==1 and a%33==b%33==1
     assert w%N==Q%N and w%8==Q%8 and not w.is_square()
     print("synthetic parity limit matches N and 8 residues",flush=True)

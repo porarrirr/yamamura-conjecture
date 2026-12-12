@@ -63,7 +63,14 @@ def sign(n,p):
         c[0]=L%mod
         for j in range(1,n+1):
             c[j%a]=(c[j%a]+(L//j)%mod)%mod
-        assert sum(c) % (p*p) != 0 and sum(c) % p == 0
+        d=0
+        total=sum(c)
+        assert total
+        while total%p==0:
+            total//=p
+            d+=1
+        assert all(x%p**d==0 for x in c)
+        assert 1<=d and a*p**(d-1)<=n
         out=[]
         for weights in ((1,-2,1),(1,-1)):
             h=[sum(w*c[(i-j)%a] for j,w in enumerate(weights))%mod for i in range(a)]
@@ -112,7 +119,7 @@ def tame_companion():
 
 if __name__=="__main__":
     for n,p,a,v in ((225,3,9,8),(115**2,5,25,24),(117**2,3,81,80),
-                    (231**2,3,9,8),(237**2,3,9,8)):
+                    (225**2,3,81,160),(231**2,3,9,8),(237**2,3,9,8)):
         actual,precision,rows=sign(n,p)
         assert actual==a and rows==[(v+sum(1 for j in range(1,a.bit_length()) if a%p**j==0),1,1),(v,1,1)]
         print(n,p,actual,precision,rows,flush=True)

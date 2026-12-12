@@ -1,4 +1,4 @@
-# A new private conductor-9 prime and full residual rank at 237²
+# Two new private conductor-9 primes and full residual rank at 237²
 
 Refs [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1),
 [#709](https://github.com/porarrirr/yamamura-conjecture/pull/709),
@@ -48,9 +48,37 @@ gives the single root 222958 of order 9. Its n-torsion lift
 modulo p² is 224038425879, and direct evaluation gives
 F_n(lift)/p=109456 modulo p. This is a genuine full rational
 odd witness, not a lower or upper ideal with possibly cancelled
-norm. The three previously known above-degree witnesses
+norm. The same sector gives p=**170184871**: the whole critical
+gcd is the singleton order-9 root 130856998, whose lift is
+3935727792728488 and divided digit is 7539589. Its residue
+69 modulo 79 is also a nonresidue, and the low norm depths
+are independently 0 and 1. The three previously known above-degree witnesses
 129403, 238897 and 1324158817 are replayed by the same full
 gcd and first lift digit.
+
+### Two more full odd primes, beyond the bounded search
+
+The exact gcd of W_3 and W_9 is **9**. After removing
+the recorded odd factors separately, W_3/61 and
+W_9/(19·73·1064269) are 43 and 3 mod 79, respectively,
+both nonresidues. Each therefore has an odd-valuation
+prime in the nonresidue-79 sector. Since these residual
+norms are coprime away from 3, the two primes are distinct
+and cannot cancel across the two low packets. Higher
+packets have even valuations there by the residue-degree
+argument. The exact sector sieve through 10^8 found
+only the newly explicit p=1064269 before it was removed.
+Consequently **two distinct further primes above 10^8**
+give odd full-discriminant valuations, one from each of
+the conductor-3 and conductor-9 packets, outside the
+first four explicit primes. The bigger sector sieve through
+10^9 finds exactly 1064269 and 170184871, both at conductor 9.
+The conductor-3 residual still has character −1 at 79,
+so its full odd prime is **above 10^9**, different from all
+five explicit primes. At the intermediate stage after
+removing only 1064269, the product of the two residual
+norms is a square modulo 79: testing the product alone
+would have lost both witnesses.
 
 ## Complete below-degree parity, not just a progression screen
 
@@ -82,12 +110,12 @@ at or below n in each separate packet.
 ## Residual parity matrix forces another full odd prime
 
 From each W_d remove one copy of each prime of known odd
-valuation through n and each of the four verified above-degree
+valuation through n and each of the five verified above-degree
 primes in its own packet. Call the quotients R_d. None of the
 removed primes is an odd divisor of any R_d. All odd support
-of R_d comes from primes above n not in the four witnesses.
+of R_d comes from primes above n not among the five witnesses.
 
-For the auxiliary primes 5,7,11,13,17,23,29,41, compute the
+For the auxiliary primes 5,7,11,13,17,23,31,41, compute the
 residue resultants of the same H_b rows for each packet.
 The P-th power does not change the resultant in F_p;
 the omitted clearing scalar (L/P)^phi(d) is a square.
@@ -95,19 +123,20 @@ Divide by the recorded removed primes before taking the
 quadratic character. The masks (bits follow the order of the
 eight conductors) are
 
-    53,36,10,18,167,160,30,226.
+    53,38,8,18,167,162,21,226.
 
 They have rank 8 over F₂. Thus **every nonempty subproduct**
 of the residual eight actual factors is nonsquare. In particular
 their full product is a nonresidue at 17 (mask 167 of odd
 weight). This proves one more full odd rational valuation
-at a prime p>56169, distinct from all four explicit witnesses,
-with (p/17)=−1. Its identity is not claimed.
+at a prime p>56169, distinct from all five explicit witnesses,
+with (p/17)=−1. Its identity is not claimed, and it could be one of the
+unlocated conductor-3 witness already forced above.
 
 In addition, the character matrix factors through the
 valuation-parity vectors of the primes of the R_d. Rank 8
 forces at least eight distinct rational primes above n,
-outside the four removed ones, with odd valuation in at
+outside the five removed ones, with odd valuation in at
 least one packet. It does **not** imply eight further odd
 full-discriminant valuations; a rank direction with an even
 number of odd packet coordinates can cancel in the full product.
@@ -121,9 +150,11 @@ Optional discovery replay:
     g++ -O3 -std=c++17 Yamamura/Research/sieve_q237_nonsquare_sector.cpp -o /tmp/yam-sector-sieve
     python3 Yamamura/Research/check_q237_rational_sector_rank.py --sector-sieve /tmp/yam-sector-sieve
 
-The sieve processes exactly 1440582 eligible primes <=10^8
-via product gcds of the small exact low norms. It is not needed
-to check the explicit prime or the forced existence. Lean checks
+The default sieve processes 12711947 eligible primes <=10^9
+via product gcds of the small exact low norms. Use
+`--sector-bound 100000000` for the shorter 1440582-prime
+replay. It is not needed to check the explicit primes or
+the basic forced existence above n, only the stated larger cutoff. Lean checks
 the even-residue parity and full-rank finite word; the actual
 valuation computations and norm/character link are written
 mathematics and exact arithmetic. The 79-sector does not control

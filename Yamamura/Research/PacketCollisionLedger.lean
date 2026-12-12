@@ -15,6 +15,23 @@ theorem cross_gcd_from_remainder (m a : ℕ) (hm : 0 < m) :
   rw [Nat.mul_mod_mul_left, Nat.mul_div_cancel_left _ hm]
   exact (Nat.gcd_comm _ _).trans (Nat.gcd_rec m a).symm
 
+/-- Reduction modulo the new packet does not change the union carrier. -/
+theorem gcd_product_residue (m j p : ℕ) :
+    m.gcd ((j % m * (p % m)) % m) = m.gcd (j * p) := by
+  rw [← Nat.mul_mod]
+  exact (Nat.gcd_comm _ _).trans (Nat.gcd_rec m (j * p)).symm
+
+/-- One gcd against the product residue certifies both packet cuts. -/
+theorem union_gcd_criterion (m j p : ℕ) :
+    m.gcd ((j % m * (p % m)) % m) = 1 ↔ m.gcd j = 1 ∧ m.gcd p = 1 := by
+  rw [gcd_product_residue]
+  exact Nat.coprime_mul_iff_right
+
+/-- The carrier contains exactly the primes dividing either of the two cuts. -/
+theorem prime_dvd_union_gcd (m j p q : ℕ) (hq : q.Prime) :
+    q ∣ m.gcd ((j % m * (p % m)) % m) ↔ q ∣ m ∧ (q ∣ j ∨ q ∣ p) := by
+  rw [gcd_product_residue, Nat.dvd_gcd_iff, hq.dvd_mul]
+
 /-- On a zero-valued packet, every other first-jet summand vanishes. -/
 theorem jet_at_zero_packet {ι R : Type*} [DecidableEq ι] [CommRing R]
     (s : Finset ι) (w j : ι → R) {i : ι} (hi : i ∈ s) (hz : w i = 0) :

@@ -70,6 +70,7 @@ def alternating_trace(q,p):
     X=nmod_poly([0,1],p)
     H=nmod_poly([1]*q,p)
     vals=[]
+    defects=[]
     for h,e0 in H.factor()[1]:
         a=X%h
         f=h.degree()
@@ -100,7 +101,11 @@ def alternating_trace(q,p):
         tr=q*M[0][-1]%h
         assert tr.degree()>0 or int(tr[0])>q
         vals.append(tuple(map(int,tr)))
-    print(f"q={q}, p={p}: all relative-split degree-{q} covering traces fail: {vals}")
+        U=[row[-1] for row in M]
+        defect=q*(U[0]*U[0]-U[0]+a*sum(U[j]*U[q-j] for j in range(1,q)))%h
+        assert defect
+        defects.append(tuple(map(int,defect)))
+    print(f"q={q}, p={p}: all relative-split degree-{q} covering traces fail: {vals}; defects {defects}")
     return vals
 
 

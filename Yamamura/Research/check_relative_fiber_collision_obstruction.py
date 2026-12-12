@@ -16,21 +16,25 @@ def sub_mod(a, exponent, order, phi):
     return fmpz_poly(cs) % phi
 
 
-def exact_period(q):
+def balanced(items,phi):
+    while len(items)>1:
+        items=[(items[i]*items[i+1])%phi if i+1<len(items) else items[i]
+               for i in range(0,len(items),2)]
+    return items[0]
+
+
+def exact_period(q, check_uncompressed=True):
     n=q*q
     hs=[j for j in range(1,q) if character(j,q)==1]
     Phi=fmpz_poly([1]*q)
     Phi2=fmpz_poly([int(j%q==0) for j in range(n-q+1)])
     L=lcm(*range(1,n+1))
     A=fmpz_poly([L]+[L//j for j in range(1,n+1)])
-    alpha=A%Phi2
-    for u in range(1,q):
-        alpha=(alpha*sub_mod(A,1+u*q,n,Phi2))%Phi2
+    AU=A%Phi2
+    alpha=balanced([sub_mod(AU,1+u*q,n,Phi2) for u in range(q)],Phi2)
     assert all(not c or i%q==0 for i,c in enumerate(alpha))
     B=(A*fmpz_poly([alpha[q*j] for j in range(q-1)]))%Phi
-    C=fmpz_poly([1])
-    for u in hs:
-        C=(C*sub_mod(B,u,q,Phi))%Phi
+    C=balanced([sub_mod(B,u,q,Phi) for u in hs],Phi)
     eta=fmpz_poly([int(j in hs) for j in range(q)]) % Phi
     D=q if q%4==1 else -q
     c=(1-D)//4
@@ -40,12 +44,13 @@ def exact_period(q):
     a=int(C[0]-b*eta[0])
     assert C==a+b*eta
     norm=a*a-a*b+c*b*b
-    assert norm==int(Phi.resultant(A))*int(Phi2.resultant(A))
+    if check_uncompressed:
+        assert norm==int(Phi.resultant(A))*int(Phi2.resultant(A))
     g=gcd(a,b)
     if (lambda m: 6*m<4*n<7*m)(1<<(n.bit_length()-1)):
         assert (a%4,b%4)==(D//q%4,0)
         assert character(a-b*pow(2,-1,q),q)==1
-    print(f"q={q}: exact quadratic norm match, content = {g}")
+    print(f"q={q}: exact quadratic norm, content = {g}")
     return g,norm
 
 
@@ -125,6 +130,9 @@ if __name__=="__main__":
     g,W=exact_period(7)
     assert g==1 and isqrt(W)**2!=W
     exact_period(11)
+    g,_=exact_period(41,check_uncompressed=False)
+    assert g==1 and dyadic_mod8(41)==5
+    print("q=41: strict modulo-8 exclusion (g=1, C=5 mod 8)")
     synthetic()
     anchor_7307()
     for q in (5,7,29,41,59,79,83,113,163):

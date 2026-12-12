@@ -66,7 +66,7 @@ def remove(p,q):
 def helper(p):
     from hashlib import sha256
     from importlib.util import module_from_spec, spec_from_file_location
-    assert sha256(p.read_bytes()).hexdigest()=="a56dd8411cdaba0c82a69e3318b3046452f687f100766a3a65b7b9ebf63344e8"
+    assert sha256(p.read_bytes()).hexdigest()=="3aeb4b281f2195439d982e22b2e7f333afeb312ea118f28ef8ff38ecaef9ed30"
     mod=spec_from_file_location("pinned_tensor_shell",p)
     module=module_from_spec(mod)
     mod.loader.exec_module(module)

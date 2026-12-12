@@ -45,3 +45,5 @@ The Lean kernel checks the geometric-sum Frobenius identity, the finite-field pe
 At K=32768, the checker selects an actual 9865-digit degree n with local squares at every odd prime through 173 (31 selected primes are in bands above one). The next successful witness in the exact ascending outside-panel check is p=191, normalized nonresidue 76. The eight example panels each have a separate exact nonsquare unit outside the panel. Reproduction also checks 196 literal reductions against the compressed path, five directly computed rational discriminants, and 447 factor-field Frobenius controls.
 
 Next obligation: for an already prescribed strict-Q3 odd square from the residual of #796, force an odd-prime witness by its arithmetic, regardless of how many initial odd primes are contact-free squares or how many actual shared-odd collision sites occur outside that range. An initial growing bank cannot by itself discharge that obligation.
+
+The same evaluator also gives an [eight-place angular cube with fixed positive collisions](joint-gap-angular-cube.md), a separate exact experiment with the #858 leading windows.

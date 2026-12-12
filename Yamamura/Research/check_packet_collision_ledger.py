@@ -194,9 +194,14 @@ def checkpointed_packet(mod, n, e, L, p, ascending=False):
     return tuple(f[0] for f in values)
 
 
-def exact_cut(mod, store, through, replay, pairwise, seal_through, checkpoints, extension_only, ascending):
+def exact_cut(mod, store, through, replay, pairwise, seal_through, checkpoints, extension_only, ascending, extension_packets=None):
     L = lcm(*range(1, N+1))
     ds = rows(N, through)
+    if extension_packets is not None:
+        assert extension_only and seal_through is not None
+        assert len(extension_packets) == len(set(extension_packets))
+        assert all(e in ds and e > seal_through for e in extension_packets)
+        ds = rows(N, seal_through) + extension_packets
     store.mkdir(parents=True, exist_ok=True)
     row = []
     for e in ds:
@@ -234,12 +239,18 @@ def exact_cut(mod, store, through, replay, pairwise, seal_through, checkpoints, 
         prefix = prod(x for e,x in zip(ds,m,strict=True) if e <= seal_through)
         for e,x,(_,jet) in zip(ds,m,row,strict=True):
             if e > seal_through:
+                # A single GCD tests the union of the internal and cross
+                # prime supports. Split the two carriers only on failure.
                 if extension_only:
-                    assert x.gcd(jet) == 1
-                g = x.gcd(prefix)
-                assert g == 1, (e,g)
+                    g = x.gcd((jet % x) * (prefix % x) % x)
+                    if g != 1:
+                        raise ArithmeticError((e, x.gcd(jet), x.gcd(prefix)))
+                    print("extension internal/cross gcd", e, "1", flush=True)
+                else:
+                    g = x.gcd(prefix)
+                    assert g == 1, (e,g)
+                    print("extension cross gcd", e, "1", flush=True)
                 prefix *= x
-                print("extension cross gcd", e, "1", flush=True)
         print("extension seconds", round(monotonic()-t, 3), flush=True)
     if pairwise:
         t = monotonic()
@@ -252,6 +263,42 @@ def exact_cut(mod, store, through, replay, pairwise, seal_through, checkpoints, 
           "missing packets", missing, flush=True)
 
 
+def validate_relative(n,d,e,expected,prime=998244353):
+    from flint import nmod_poly as P
+    from math import gcd
+    p=prime; assert p>n and e>0 and d%e==0
+    r=d//e
+    ds=list(map(int,divisors(d)))
+    x=P([0,1],p); C={}
+    for f in ds:
+        z=x**f-1
+        for j in ds:
+            if j>=f:break
+            if f%j==0:z,rem=divmod(z,C[j]); assert not rem
+        C[f]=z
+    M=C[d]
+    # Cancel global denominator in the input and restore it via modular scaling.
+    from math import lcm
+    L=lcm(*range(1,n+1))%p
+    a=[0]*d; a[0]=L; inv=[0,1]+[0]*(n-1)
+    for i in range(1,n+1):
+        if i>1:inv[i]=-(p//i)*inv[p%i]%p
+        a[i%d]=(a[i%d]+L*inv[i])%p
+    V=P([1],p); J=P([0],p); group=0
+    for u in range(1,d+1,e):
+        if gcd(u,d)!=1:continue
+        group+=1
+        w=[0]*d
+        for i,c in enumerate(a):w[i*u%d]=c
+        w=P(w,p)%M
+        V,J=(V*w)%M, (J*w+V)%M
+    assert group*C[e].degree()==M.degree()
+    for polynomial,w in zip(expected,(V,J),strict=True):
+        target=[0]*d
+        for i,c in enumerate(polynomial):target[i*r%d]=(target[i*r%d]+int(c%p))%p
+        assert P(target,p)%M==w, (n,d,e,p)
+    return group
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(__doc__)
     p.add_argument("dependency", type=Path)
@@ -262,10 +309,20 @@ if __name__ == "__main__":
     p.add_argument("--replay", action="store_true", help="compute missing packet records")
     p.add_argument("--pairwise", action="store_true")
     p.add_argument("--seal-through", type=int, help="also check extension gcds against prefix products")
+    p.add_argument("--extension-packets", nargs="+", type=int,
+                   help="check only these distinct packets above the sealed prefix, in this order")
     p.add_argument("--extension-only", action="store_true", help="trust the named prefix proof and recheck added packets only")
+    p.add_argument("--validate-relative", nargs=2, metavar=("CONDUCTOR", "RECORD"),
+                   help="check a partial norm and jet via independent finite-field orbit products")
     opt = p.parse_args()
     mod = helper(opt.dependency)
     controls(mod)
+    if opt.validate_relative:
+        conductor, record = opt.validate_relative
+        e, polys = mod.read_record(Path(record))
+        for prime in (998244353, 1000000007, 1000000009):
+            group = validate_relative(N, int(conductor), e, polys, prime)
+            print("relative controls", conductor, e, prime, "orbit size", group, flush=True)
     if opt.records:
         exact_cut(mod, opt.records, opt.through, opt.replay, opt.pairwise, opt.seal_through,
-                  opt.checkpoints, opt.extension_only, opt.ascending)
+                  opt.checkpoints, opt.extension_only, opt.ascending, opt.extension_packets)

@@ -179,4 +179,33 @@ theorem angular_third_weight {K : Type*} [Field K] (b : K) (hb : b≠0) :
   field_simp
   ring
 
+/-- Independently check the two-coordinate unit norm on an irreducible
+Band-3 branch. -/
+theorem quadratic_residue_norm {R : Type*} [CommRing R]
+    (x y a b u v : R) (h₁ : x+y= -a) (h₂ : x*y=b) :
+    (u+v*x)*(u+v*y)=u^2-a*u*v+b*v^2 := by
+  linear_combination (u*v)*h₁+(v^2)*h₂
+
+example : (56871 : ℕ)^2 = 3234310641 ∧
+    (38 : ℕ)^89 % 179 = 178 := by decide
+
+/-- At a tame prime below (q^2) the leading band is strictly shorter
+than q. It is less than p, and if p>q its denominator already exceeds q. -/
+theorem tame_prime_square_short {p q P : ℕ}
+    (hP : p ≤ P) (hpq : p ≠ q) (hb : q*q/P < p) (hq : 0<q) :
+    q*q/P < q := by
+  rcases Nat.lt_or_gt_of_ne hpq with h | h
+  · exact hb.trans h
+  · have hp0 : 0 < P := hq.trans (h.trans_le hP)
+    apply (Nat.div_lt_iff_lt_mul hp0).mpr
+    exact Nat.mul_lt_mul_of_pos_left (h.trans_le hP) hq
+
+/-- In the maximal odd parent degree there is room for only one
+geometric Frobenius orbit across both conductors. -/
+theorem no_two_maximal_odd_orbits {q f b c : ℕ}
+    (hq : q=2*f+1) (hb : b<q) (hf : 0<f) (hc : c*f≤b-1) : c≤1 := by
+  by_contra! h
+  have hs := Nat.mul_le_mul_right f h
+  omega
+
 end Yamamura.Research.BandTwoZeroDigit

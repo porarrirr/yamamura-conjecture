@@ -200,12 +200,38 @@ def load_stage(path,n,d,q,k,expected):
     return A
 
 
+def private_cofactor(Q,R):
+    """Remove the entire prime-power support of R from Q, without factoring."""
+    assert Q>0
+    G=Q.gcd(R)
+    S=G
+    while True:
+        T=Q.gcd(S*S)
+        if T==S:
+            break
+        assert T>S and T%S==0
+        S=T
+    assert Q%S==0 and S%G==0
+    C=Q//S
+    assert C.gcd(S*R)==1
+    return C
+
+
+def peel_controls():
+    for A,R,C in [(3**12*5*7**2,3*11,5*7**2),(45,15,1),(65,1,65),
+                  (65,0,1),(3**7*7**4*29**3,3*7**2,29**3),(1,77,1)]:
+        assert private_cofactor(fmpz(A),fmpz(R))==C
+    print("six support saturation controls passed",flush=True)
+
+
 def opt(label,default=None):
     return argv[argv.index(label)+1] if label in argv else default
 
 
 if __name__=="__main__":
-    if "--split-controls" in argv:
+    if "--peel-controls" in argv:
+        peel_controls()
+    elif "--split-controls" in argv:
         split_controls()
     elif "--bench" in argv:
         crt_stage(N,5929,7,workers=int(opt("--workers",4)),bench=int(opt("--bench")),k=int(opt("--ternary",0)))
@@ -222,7 +248,12 @@ if __name__=="__main__":
                 digest=save_stage(opt("--stage-output"),N,5929,7,a,B)
                 print("exact local stage SHA256",digest,flush=True)
         W=rel_norm(847,B,Q)
-        print("CRT cross",5929*3**a,"gcd bits",Q.gcd(W).bit_length(),flush=True)
+        G=Q.gcd(W)
+        print("CRT cross",5929*3**a,"gcd bits",G.bit_length(),flush=True)
+        if G>1:
+            C=private_cofactor(Q,W)
+            print("private relative to this packet: bits/nonsquare",
+                  C.bit_length(),not C.is_square(),flush=True)
     else:
         from check_frobenius_row_cross_cut import original
         B=crt_stage(441,147,7,workers=2)

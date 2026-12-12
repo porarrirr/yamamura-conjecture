@@ -344,3 +344,12 @@ minimal-weight subset, the odd relative trace parity,
 the pair-product/total-twist simplification, and the
 rational difference-2-mod-4 equivalence. The unramified
 trace and Hilbert-symbol links are the written proof above.
+
+## Inverse-ideal follow-up
+
+[Peeling the inverse common ideal](inverse-primitive-ideal.md)
+makes the last ratio unconditional. The even-depth common
+part is the square of a half-dimension real ideal index,
+and the remaining primitive norm has the same rational
+squareclass as the original. The real Horner step and
+the two generator-recovery equations are kernel checked.

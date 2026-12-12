@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "lte-valuation-input": {
+      "title": "LTE valuation input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.LteValuationInput",
+      "declaration": "Yamamura.Research.LteValuationInput.factorization_prime_pow_self",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

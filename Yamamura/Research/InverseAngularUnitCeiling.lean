@@ -14,7 +14,7 @@ theorem anti_euler {F : Type*} [Field F] (u : F) (m : ℕ)
   rw [pow_mul, h]
 
 def mpow (m a k : ℕ) : ℕ :=
-  ((List.range 19).foldl (fun (r, b, e) _ =>
+  ((List.range 20).foldl (fun (r, b, e) _ =>
     ((if e % 2 = 1 then r*b else r) % m, b*b % m, e/2))
     (1, a, k)).1
 
@@ -27,5 +27,11 @@ theorem real_probe_norm : 4602^2+4602-1 = 5*19*222979 := by decide
 theorem dual_anchor :
     mpow 222979 35074 111489 = 222978 ∧
     mpow 222979 198830 111489 = 222978 := by decide
+
+theorem real_probe_counter_norm : 10302^2+10302-1 = 5*19*1117279 := by decide
+
+theorem dual_counter_anchor :
+    mpow 1117279 851958 558639 = 1117278 ∧
+    mpow 1117279 961755 558639 = 1 := by decide
 
 end Yamamura.Research.InverseAngularUnitCeiling

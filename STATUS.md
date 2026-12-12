@@ -16,7 +16,13 @@
 
 ## 経路外の成果・候補
 
-記録なし。
+| 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
+| --- | --- | --- | --- |
+| cyclotomic resultant integral norm input (`cyclotomic-resultant-integral-norm-input`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.CyclotomicResultantIntegralNorm.rational_resultant_eq_norm` | — |
+| cleared truncated log input (`cleared-truncated-log-input`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ClearedTruncatedLog.map_integralPoly` | — |
+| binary monomial resultant input (`binary-monomial-resultant-input`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.BinaryMonomialResultant.resultant_ne_zero_of_binary_monomial` | — |
+| actual binary resultant input (`actual-binary-resultant-input`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み・依存未解消 | `Yamamura.Research.ClearedTruncatedLog.nonzero_actual_resultant` | `binary-monomial-resultant-input` (予定), `cleared-truncated-log-input` (予定) |
+| truncated log conductor product input (`truncated-log-conductor-product-input`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み・依存未解消 | `Yamamura.Research.TruncatedLogConductorProduct.discr_not_isSquare_of_odd_conductorProduct` | `cleared-truncated-log-input` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

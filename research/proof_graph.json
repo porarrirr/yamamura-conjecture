@@ -8,6 +8,56 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "cyclotomic-resultant-integral-norm-input": {
+      "title": "cyclotomic resultant integral norm input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CyclotomicResultantIntegralNorm",
+      "declaration": "Yamamura.Research.CyclotomicResultantIntegralNorm.rational_resultant_eq_norm",
+      "depends_on": [],
+      "linked": []
+    },
+    "cleared-truncated-log-input": {
+      "title": "cleared truncated log input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ClearedTruncatedLog",
+      "declaration": "Yamamura.Research.ClearedTruncatedLog.map_integralPoly",
+      "depends_on": [],
+      "linked": []
+    },
+    "binary-monomial-resultant-input": {
+      "title": "binary monomial resultant input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.BinaryMonomialResultant",
+      "declaration": "Yamamura.Research.BinaryMonomialResultant.resultant_ne_zero_of_binary_monomial",
+      "depends_on": [],
+      "linked": []
+    },
+    "actual-binary-resultant-input": {
+      "title": "actual binary resultant input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ActualBinaryResultant",
+      "declaration": "Yamamura.Research.ClearedTruncatedLog.nonzero_actual_resultant",
+      "depends_on": [
+        "binary-monomial-resultant-input",
+        "cleared-truncated-log-input"
+      ],
+      "linked": []
+    },
+    "truncated-log-conductor-product-input": {
+      "title": "truncated log conductor product input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.TruncatedLogConductorProduct",
+      "declaration": "Yamamura.Research.TruncatedLogConductorProduct.discr_not_isSquare_of_odd_conductorProduct",
+      "depends_on": [
+        "cleared-truncated-log-input"
+      ],
+      "linked": []
     }
   }
 }

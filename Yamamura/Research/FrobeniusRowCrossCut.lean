@@ -52,6 +52,13 @@ theorem gaussian_trace_product {R : Type*} [CommRing R]
     (a+s*b)*(a-s*b) = a^2+7*b^2 := by
   linear_combination -(b^2)*h
 
+/-- A tame cubic root and its conjugate give the quadratic norm
+used for the 3- and 9-multipliers of conductor 5929. -/
+theorem ternary_quadratic_product {R : Type*} [CommRing R]
+    (a b k : R) (h : k ^ 2 + k + 1 = 0) :
+    (a+k*b)*(a+k^2*b) = a^2-a*b+b^2 := by
+  linear_combination (a*b+b^2*k-b^2)*h
+
 example : (53361 : ℕ) / 11 = 4851 ∧
     5929 / 11 = 539 ∧ 7623 / 11 = 693 ∧ 17787 / 11 = 1617 := by decide
 

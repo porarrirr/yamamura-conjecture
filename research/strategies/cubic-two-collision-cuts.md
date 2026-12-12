@@ -170,11 +170,16 @@ smaller-prime witnesses for these degrees.
 | 7 | 1,211,179 | none | 8 mod 11 |
 | 29 | 62,534 | none | 2 mod 11 |
 | 41 | 31,077 | none | 2 mod 3 |
+| 59 | 14,867 | none | 7 mod 11 |
 
 The generalized replay is
 ~~~sh
-python3 Yamamura/Research/check_cubic_two_collision_cuts.py --prime-squares 5 7 29 41
+python3 Yamamura/Research/check_cubic_two_collision_cuts.py --prime-squares 5 7 29 41 59
 ~~~
+The q=59 top norm has 17,119,012 bits. Two concurrent early
+implementations were stopped or exceeded memory; the optimized
+sparse-reduction replay run in isolation completed successfully
+in 143.7 s for its norm and cuts, with both gcds equal to one.
 The algorithm does not claim that either gcd is one at an
 untested prime square.
 
@@ -247,3 +252,24 @@ common prime in pure-prime towers. The open question is to
 extend an *isolated nonsquare cofactor* test far enough to
 cover all prescribed degrees, without assuming that all
 contacts always separate as they do at this particular degree.
+
+### Bounded falsification attempt, not a uniform assertion
+
+The two top collision gcds are one for every odd prime q<=59,
+including the eleven non-Q3 prime squares in that range. This
+was an exact search for a counterexample to top isolation at
+prime squares, not a search over individual candidate primes.
+It found none in that range. Reproduce the separate check with
+
+~~~sh
+python3 Yamamura/Research/check_cubic_two_collision_cuts.py --audit-squares \
+  3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59
+~~~
+
+The finite pattern does not establish top isolation uniformly,
+and a whole-degree collision-free hypothesis is already false
+at n=25 in the lower packet (p=31, as in #805), as well as at
+large pure powers in #812. A next structural obligation is to
+control only the top split collisions, or only those that can
+actually absorb a high odd valuation, rather than assert that
+all packets everywhere are disjoint.

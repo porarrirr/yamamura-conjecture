@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "charge-digit-input": {
+      "title": "fourth-digit charge algebra input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.ChargeDigitInput",
+      "declaration": "Yamamura.Research.ChargeDigitInput.charge_pow",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

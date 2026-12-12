@@ -2,7 +2,7 @@
 """Directional Newton areal certificates and exact Hasse signs."""
 from fractions import Fraction
 from math import gcd,lcm
-from flint import fmpz_poly as Z, nmod_poly as F
+from flint import fmpz_poly as Z, nmod_poly as F, fmpz_mat
 from sympy import jacobi_symbol
 
 
@@ -114,6 +114,60 @@ def content(f):
     return g
 
 
+def smith_ratio(G,A,support,P):
+    m=G.degree()
+    X=Z([0,1])
+    cols=[A*X**j % G for j in range(m)]
+    S=fmpz_mat([[int(c[i]) for c in cols] for i in range(m)]).snf()
+    determinants=[1]
+    for j in range(m):
+        assert S[j,j]
+        determinants.append(determinants[-1]*abs(int(S[j,j])))
+    c=[gcd(support,z) for z in determinants[::-1]]+[1]
+    result=1
+    first=1
+    h=sum(jacobi_symbol(-1,c[j-1]//c[j])==-1 for j in range(1,m+1))
+    pref=(-1)**(h*(h-1)//2)
+    leading0=int(G.resultant(A))//c[0]
+    active=[]
+    for j in range(1,m+1):
+        u,r=divmod(c[j-1]*c[j+1],c[j]**2)
+        assert r==0
+        if u==1:
+            continue
+        Q=P(j)
+        assert all(int(a)%c[j]==0 for a in Q)
+        Q=Z([int(a)//c[j] for a in Q])
+        assert gcd(int(Q[j]*Q(1)),u)==1
+        result*=int(jacobi_symbol(int(Q[j]*Q(1)),u))
+        disc=int(Q.resultant(Q.derivative()))*(-1)**(j*(j-1)//2)//int(Q[j])
+        first*=int(jacobi_symbol(leading0*int(Q[j])*disc,u))
+        active.append((j,u))
+    return result,active,pref*first
+
+
+def cross_prime_reciprocity_control():
+    from sympy.ntheory.modular import crt
+    X=Z([0,1])
+    roots=(2,3,4,5)
+    ms=(11**5,19**5)
+    M=ms[0]*ms[1]
+    G=Z([1])
+    for x in roots:G*=X-x
+    A=Z([])
+    for x,a,b in zip(roots,(3,2,1,0),(2,1,1,0)):
+        c=int(crt(ms,[11**a,19**b])[0])
+        N,R=divmod(G,X-x)
+        assert R.is_zero()
+        A+=c*pow(int(N(x)),-1,M)*N
+    A=Z([int(c)%M for c in A])
+    K,P=scalar_and_jet(G,A)
+    s0=hsign(K,P,11)[0][0];s1=hsign(K,P,19)[0][0]
+    assert s0==s1==-1
+    assert smith_ratio(G,A,11**6*19**4,P)[2]==s0*s1
+    print("two-prime reciprocity and polarization control passed",flush=True)
+
+
 def degree25():
     n=25;p=31
     L=lcm(*range(1,n+1))
@@ -127,6 +181,7 @@ def degree25():
         Q=P(2)
         E=gcd(31**2,content(P(1)))
         assert E==31 and E**2==31**2
+        assert smith_ratio(G,A+shift,31**2,P)==(-1,[(2,31)],out[0])
         d=-int(Q.resultant(Q.derivative()))//int(Q[2])
         signed=(jacobi_symbol(-int(Q[2])*d,E),jacobi_symbol(-int(Q(1))*d,E))
         mu=jacobi_symbol(int(W)//(31**2),E)
@@ -250,6 +305,7 @@ def actual_inert_degree_two():
 
 if __name__=='__main__':
     degree25()
+    cross_prime_reciprocity_control()
     homogeneous_high_depth()
     actual_heterogeneous()
     actual_inert_degree_two()

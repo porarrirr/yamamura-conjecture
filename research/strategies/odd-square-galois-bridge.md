@@ -96,7 +96,8 @@ python3 scripts/verify.py --report .lake/odd-square-imports.json
 使用素数は227個、最大は6869、$p\mid m$ は3,855件。範囲の差、重複、誤った判定はエラーとなる。
 依存モジュールのビルド後、4個の区間モジュールを合わせたローカルの
 `/usr/bin/time -l lake build` は35.80秒、報告された最大 RSS は1,218,576,384バイト。
-各区間モジュールが直接 import するのは `OddSquareCheck` のみである。
+各区間モジュールの明示的な import は `OddSquareCheck` であり、検証レポートの集計では直接2、推移的4,563。
+全体の再検査と公理監査は353.12秒、報告された最大 RSS は3,028,582,400バイト。
 
 ## 再利用した Lean ソース
 

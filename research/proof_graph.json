@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "real-cross-pencil-input": {
+      "title": "real cross pencil input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PrimeSquareRealCrossPencil",
+      "declaration": "Yamamura.Research.PrimeSquareRealCrossPencil.linear_pencil_zero_iff",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

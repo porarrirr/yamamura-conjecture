@@ -123,6 +123,44 @@ even valuation the beta^r drops out. This is a formula for the
 identity orbit, not a claim that the other tame orbits have
 sign + or that the global signs are independent.
 
+## Harmonic consequence: remove any square identity fibre
+
+Use the identity-layer digit theorem of #705 for the unscaled
+normalization A_0=p^h F_n and write A=lambda_0 A_0 with
+lambda_0=L_n/p^h a p-unit. Let d=v_p(A(1)), let
+u=p^(−d)A(1), and put W_j=h+s−2j+1 at y=1. The scalar
+layers, with d≤W_j, form an initial segment j≤l. On them
+the initial digit alpha_j has class (−1)^d u and the depth
+in lambda is even. On the other layers the #705 angular
+order is 1. Its identity twisted moment is mQ(T) with
+Q'(1)=−1 and T=t_j^(p^(j−1)). Thus the leading term is
+lambda_0 m p^W_j (1−T); since (1−T)/lambda^(p^(j−1))
+has residue 1, the initial digit is
+lambda_0 m (−1)^W_j, and the depth is odd.
+
+Now n is an odd square, so m is a square and s is even.
+One obtains the following *individual* Hasse signs on the
+whole actual identity fibre, not just their product:
+
+    epsilon_U = (chi_p(u) beta^d)^l,
+    epsilon_V = chi_p(lambda_0)^(s−l) beta^((s−l)(l+h+1)).
+
+Indeed the (−1)^(j−1) orientation factors in the scalar prefix
+sum to binom(l,2), canceling the first pair-count exponent.
+In the angular suffix their exponent sum is
+(s−l)l+binom(s−l,2), and all W_j have parity h+1.
+The determinant class of the identity fibre is p^l for
+both forms. **If the identity fibre is locally square, both
+of its Hasse signs are +1 at every depth.** It may therefore
+be removed from both forms even in the presence of arbitrary
+other ramified or tame contacts; a square determinant causes
+no cross Hilbert factor. This is the all-depth extension of
+the identity *removal* of #700, as a consequence of #705
+and the new closed sign identities. If l is odd, the identity
+fibre by itself is not square and its determinant and signs
+must still be retained when testing cancellation with other
+fibres. There is no claim that l is always even.
+
 ## First digit, without taking a norm
 
 Write the coefficient in the integral Eisenstein basis

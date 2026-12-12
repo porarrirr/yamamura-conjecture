@@ -101,20 +101,45 @@ evaluated on exactly the tame corank-two sector. Higher ranks,
 primes dividing $n$, and primes with nonsquare determinant
 must not be silently included.
 
-For a more direct quadratic relation, in the idealized leading
-two-slot word $J=R(a+b)$ and $H=R(xb+ya)$ one has
+## An exact integral norm identity for the same word
+
+Write $J=J(1)$, $H=J(X)$, and $s_2=R_2+X_2-K_2$. In
+characteristic zero the following quotient is an **integer**:
 $$
- H^2-(x+y)HJ+xyJ^2=-(x-y)^2R^2ab.
+ \mathcal N=\frac{R_2 H^2-s_2 HJ+X_2 J^2}{W}.
 $$
-This holds as an algebraic identity; the additional full-packet
-terms at higher precision have not been discarded in any stronger
-claim. The formula therefore exposes a quadratic *contact* word
-whose actual arithmetic may be studied instead of the original
-near-full Gram determinants.
+To see this without dividing local valuations, index all critical
+roots $x_i$ with weights $a_i$. Write
+$S_j=\sum_i x_i^j/a_i$, so $J=WS_0,H=WS_1$.
+The expanded quotient is
+$$
+ \sum_{i<j}\ \sum_{k\ne i,\;\ell\ne j}
+       (x_k-x_i)(x_\ell-x_j)\frac{W^2}{a_i a_j a_k a_\ell}.
+$$
+Every coefficient denominator cancels integrally since no index
+in a term occurs more than twice. The quotient is a rational
+algebraic integer. At any tame corank-two prime it reduces to
+$-\mathcal D$: for a nonzero residue term both contact indices
+must occur twice, so they must be exactly $i,j$ and $k=j,\ell=i$.
+The remaining factor is the square of the regular product.
+Thus $v_p(R_2H^2-s_2HJ+X_2J^2)=v_p(W)$ at all these primes,
+irrespective of which first jet cancels. This strengthens the
+leading two-slot identity by keeping all terms of the full packet.
+
+Completing the square gives the exact global relation
+$$
+          (2R_2H-s_2J)^2-\mathcal D J^2=4R_2 W\mathcal N .
+$$
+Under a global square hypothesis its right-hand squareclass is
+$R_2\mathcal N$; at a corank-two place this reduces to
+$-R_2\mathcal D$, the first Jacobi numerator. The identity does
+not itself force a Jacobi sign at that place; it gives an
+actual integral link for further global work rather than treating
+the contact coefficients as independent arbitrary units.
 
 ## Checks
 
-The executable performs short exact $p^2$ Hensel folds for the
+A literal integer characteristic-pencil check at actual $n=25$ verifies the quotient and its residue at $31$; the discriminant there is not locally square, so it is not included in the sign-pair formula. The executable also performs short exact $p^2$ Hensel folds for the
 two contacts and computes the regular resultant independently.
 It checks the two characters also from the determinant of the
 order-two contact trace Gram. Cases:

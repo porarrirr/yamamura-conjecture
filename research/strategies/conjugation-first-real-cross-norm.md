@@ -250,3 +250,21 @@ checks the inverse character sum without assuming division, while
 nonsquare factor and a small-prime exclusion into a private odd
 valuation. Neither lemma claims to verify the C implementation, the
 large integer computations, or the final discriminant theorem.
+
+### Completed conductor-17787 cut
+
+The original word-prime tensor backend completed the exact
+17787 to 847 contraction with 17,965 auxiliary primes. The
+signed reconstruction has degree 659 and coefficient height
+1,077,629 bits, below the 1,077,870-bit bound. It took 446.83 s
+through the independent three-prime checks. The locally saved
+stage SHA-256 was
+`f15e6eda8c6aea8f22ff4db9e98965f15dabab80cc6b113909c2d119a64b85dd`.
+The conductor-847 modular tail completed successfully:
+**CRT cross 17787 gcd bits 1**, in 10 min 55.944 s total.
+Thus \(\gcd(Q,W_{17787})=1\) exactly. Of the 25 other packets,
+24 are now fully excluded. The only remaining full gcd is
+at conductor 53361; no new parity conclusion is drawn yet.
+
+Replay using the original backend, without `YAM_SPLIT_DFT`:
+`python3 Yamamura/Research/check_wild_cross_crt_stage.py --actual --ternary 1 --workers 8`.

@@ -162,6 +162,37 @@ The criterion is an unbounded, pointwise reduction
 particularly for composite primitive conductors, not a
 universal nonsquareness conclusion.
 
+### A direct through-degree screen for the normalized forms
+
+At an odd \(p\le n\) not dividing \(d\), let \(\nu\) be the largest
+denominator valuation and \(H_b\) its normalized leading digit.
+If \(\gcd(\overline{\Phi_d},H_b)=1\), the integral normalized
+trace \(T_{p^\nu F_n}\) is unimodular, with determinant unit
+\(\Delta_U=\operatorname{disc}(\Phi_d)\operatorname{Res}(\Phi_d,H_b)\)
+modulo \(p\); for \(V\) multiply by \(\Phi_d(1)\).
+Removing the odd-prime scale \(p^\nu\) and restoring the
+global dyadic scale \(M\) gives the exact local normalized sign
+\[
+     \epsilon_p(T_b)
+       =\chi_p((-1)^{r/2}\Delta_U)^\nu .
+\]
+The same formula with \(\Delta_V\) gives the other sign.
+Indeed the unscaled form has Hasse \(+1\); the rank-even
+scalar correction for \(p^{-\nu}\) is
+\((p,p)_p^{\nu^2\binom r2}(p,\Delta_U)_p^{\nu(r-1)}\).
+Odd-prime unit scalars do not change this formula. Thus
+at all such primes the small-prime product is a residue
+calculation with no lifts. Only ramified primes and actual
+contacts need a separate calculation.
+
+For the primitive packet at \(3249=57^2\), the exact
+unramified through-degree screen gives \((+,+)\) for
+the two normalized products and leaves only the ramified
+primes 3 and 19. At \(6561\) it gives \((-,-)\) and leaves
+only 3. Neither calculation supplies the missing ramified
+signs; in particular these are partial through-degree
+products, not a new isolated witness proof.
+
 ## Replay
 
 Run python3 Yamamura/Research/check_conductorwise_hasse_table.py

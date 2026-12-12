@@ -38,14 +38,27 @@ theorem another_negative_place {ι : Type*} [DecidableEq ι] (s : Finset ι)
   exact (by decide : (-1 : ℤ) ≠ 1) hm
 
 /-- Characters on the four packets, using their recorded order 9,27,63,189. -/
-def rowSign (mask row : Nat) : Bool :=
-  (List.range 4).foldl
+def rowSign (width mask row : Nat) : Bool :=
+  (List.range width).foldl
     (fun b i => xor b (mask.testBit i && row.testBit i)) false
 
 /-- Each nonempty packet selection is detected by at least one marker.
 The arithmetic resultant replay ties these four masks to the local units. -/
 theorem four_marker_rows_separate :
     ∀ k : Fin 16, k.val ≠ 0 →
-      [4, 14, 13, 6].any (rowSign k.val) = true := by decide
+      [4, 14, 13, 6].any (rowSign 4 k.val) = true := by decide
+
+def withTotalSign (word row index : Nat) : Nat :=
+  row + if word.testBit index then 16 else 0
+
+/-- The marker at 79 adds the complete norm as a fifth independent column
+when the complete sign at 79 opposes the product of signs at 13,37,71. -/
+theorem five_marker_rows_separate :
+    ∀ (w : Fin 16) (t : Bool),
+      xor (xor (w.val.testBit 0) (w.val.testBit 2)) (w.val.testBit 3) ≠ t →
+    ∀ k : Fin 32, k.val ≠ 0 →
+      [withTotalSign w.val 4 0, withTotalSign w.val 14 1,
+        withTotalSign w.val 13 2, withTotalSign w.val 6 3, if t then 31 else 15].any
+          (rowSign 5 k.val) = true := by decide
 
 end Yamamura.Research.RealUnitContactParity

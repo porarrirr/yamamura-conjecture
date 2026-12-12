@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "above-degree-signed-pair-input": {
+      "title": "above degree signed pair input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.AboveDegreeSignedPair",
+      "declaration": "Yamamura.Research.AboveDegreeSignedPair.stationary_eval",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

@@ -265,3 +265,55 @@ class. Screening that specific gcd, or giving a direct
 harmonic exclusion for its marked primes, is a sufficient
 next target; the present proof does not assume the gcd is
 one or expand the high-degree relative norm.
+
+## Remove the class-group hypothesis at every sufficiently large degree
+
+The fixed dyadic S-unit is convenient but is not essential in the
+large-degree theorem. For every **fixed** admissible radical \(d\)
+and cubic character as in the statement, the same odd-branch and
+two-branch square-case conclusions hold for **all sufficiently
+large Q3 odd squares of radical \(d\)**, without any restriction
+on the cubic class group.
+
+Fix a place \(\mathfrak l_0\) over 2. Apply the
+[Chebotarev prime number theorem](https://aareyanmanzoor.github.io/assets/articles/lagarias-odlyzko.pdf)
+to the Hilbert class field of \(E\) over \(E\).
+The primes of \(E\) in the ideal class
+\([\mathfrak l_0]^{-1}\) have positive prime-ideal density with
+the prime number theorem asymptotic, by the Artin ideal-class
+isomorphism. In \((n/2,n]\) in norm, those of residue degree
+greater than one contribute only \(O(\sqrt n)\) (the field
+degree is 3). Thus for all sufficiently large \(n\) there is
+a degree-one \(\mathfrak r\) in that inverse class, above a
+rational prime \(p_0\in(n/2,n]\). As \(E/\mathbb Q\) is
+Galois, \(p_0\) splits in \(E\). The integral ideal
+\(\mathfrak l_0\mathfrak r\) is principal; choose a generator
+\(\beta_n\). Its three dyadic valuations are \(1,0,0\) in
+some order, just as required. A ratio of conjugates now
+has an additional possible support prime \(p_0\).
+
+**That extra support contributes nothing.** At \(p_0\) the
+polynomial \(p_0 F_n\) is \(X^{p_0}\) modulo \(p_0\):
+there is a single positive multiple of \(p_0\) in the
+degree range, and \(p_0^2>n\). The ratio \(L/p_0\) is
+a unit. Every relative orbit of roots in a conductor
+containing \(d\) contains inverse pairs, so the norm of
+that monomial is 1 and the norm of the clearing unit is
+an even power locally at each of the three branches.
+For the other conductors the same holds for their full
+rational norms. Consequently \(D_E\) is a unit with
+nonzero square residue at **each** place above \(p_0\),
+not just after taking its rational norm. It is locally
+square there by Hensel, so every Hilbert symbol against the
+ratio of conjugates of \(\beta_n\) is positive even if the
+ratio has nonzero valuation. The dyadic source and every
+other step of the argument are unchanged.
+
+This quantitative scope is per fixed \(E\): no bound uniform
+in the radical \(d\) is established. The three displayed
+fixed probes still apply without a size cutoff, and it is
+those fixed probes that give the three fixed quartics
+above. The class-field argument requires neither constructing
+the auxiliary prime nor testing primes for the discriminant
+witness; it moves arbitrary ideal-class support to a place
+where the harmonic polynomial is forced to give no response.

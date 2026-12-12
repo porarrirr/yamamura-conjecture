@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "labeled-derivative-faces-input": {
+      "title": "labeled derivative faces input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.LabeledDerivativeFaces",
+      "declaration": "Yamamura.Research.LabeledDerivativeFaces.recover_label",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

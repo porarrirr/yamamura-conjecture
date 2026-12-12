@@ -53,6 +53,18 @@ theorem tame_quadratic {R : Type*} [CommRing R] (u v w : R)
     _ = u^2-u*v+v^2 - v^2*(w^2+w+1) := by ring
     _ = _ := by rw [hw, mul_zero, sub_zero]
 
+/-- Two-product squaring in the tame quadratic ring. -/
+theorem tame_square_two {R : Type*} [CommRing R] (a b w : R)
+    (hw : w^2+w+1=0) :
+    (a+b*w)^2=(a-b)*(a+b)+b*(2*a-b)*w := by
+  have hw2 : w^2 = -1-w := by
+    calc
+      _ = (w^2+w+1)-1-w := by ring
+      _ = _ := by rw [hw]; ring
+  calc
+    _ = a^2+2*a*b*w+b^2*w^2 := by ring
+    _ = _ := by rw [hw2]; ring
+
 /-- Product across the three cube-root rotations, where the entries
 a, b and c may already include the relative monomials. -/
 theorem tame_cubic_core {R : Type*} [CommRing R] (a b c w : R)

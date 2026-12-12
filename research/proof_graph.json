@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "labeled-primitive-tensors-input": {
+      "title": "labeled primitive tensors input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.LabeledPrimitiveTensors",
+      "declaration": "Yamamura.LabeledPrimitiveTensors.annihilator_cap_le_tensor",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

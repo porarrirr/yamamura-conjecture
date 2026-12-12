@@ -141,3 +141,51 @@ shift. Lean checks algebraic Artin–Schreier and primitive
 cancellation kernels; the number-field proof is above.
 Remaining: exclude matching of primitive rows among the
 unknown split collision primes, or isolate one forced contributor.
+
+## Absolute packet values, not just ratios
+
+Replacing \(U_a\) by \(V_a(z)=1-z^a\) yields a prescribed
+**absolute** word in each packet. Although \(V_a\) has a
+ramified divisor, both exceptional contributions are explicit.
+Put \(m=(q-1)/2\), \(\lambda_2=L_n/M\), and
+\(\lambda_q=L_n/q^2\). If \(W\) is a square, then, for every
+\((a,q)=1\), the collision products made with \(V_a\) are
+\[
+ \begin{array}{rl}
+ d=q: &-\;(-1)^{m(\lambda_2-1)/2}
+                    \left(\dfrac{\lambda_q}{q}\right),\\
+ d=q^2: &\phantom{-}(-1)^{m(\lambda_2-1)/2}
+                    \left(\dfrac{\lambda_q}{q}\right).
+ \end{array}
+\]
+The signs are opposite even though the twist ratio word is
+trivial in each packet.
+
+Indeed \(V_a\) has valuation one at the unique prime above \(q\)
+(\(a\) prime to \(q\)) and is a unit at every other finite place.
+The residue of \(A\) at that ramified prime is \(\lambda_q\),
+so the ramified Hilbert symbol is the Legendre symbol
+\((\lambda_q/q)\), in both packets.
+At 2 the normalized second digit of \(V_a\) changes by \(1\)
+under inversion, because \(V_a(z^{-1})=-z^{-a}V_a(z)\).
+Thus the exponent summed over a reciprocal pair is just the
+normalized second digit of \(A\). Summing these digits over
+pairs gives \( (\varphi(d)/2)(\lambda_2-1)/2+
+\sum_{z\text{ primitive of order }d}z^{M/2}\) in characteristic 2.
+The power permutes the primitive roots and their sum is \(1\) for
+\(d=q\) and \(0\) for \(d=q^2\), immediately from the coefficient
+of degree \(\varphi(d)-1\) in the two cyclotomic polynomials.
+Finally \(\varphi(d)/2\) has parity \(m\) in both cases, and
+Hilbert reciprocity gives the claimed absolute words, with
+noncollision symbols discarded as before. No new assumptions
+on the angular units at the collision primes are needed.
+
+Consequently, if at every collision prime one of these two
+packets has even depths everywhere, then that packet is forced
+to be the one with prescribed \(+\) sign, and the other must
+supply a nonzero cyclotomic character. If both packets have
+only even depths at all collision sites, an independent odd
+rational valuation is forced. This is a constraint on where
+the two-packet odd depth can occur, not a proof that such
+depths cannot match. The absolute formulas above are written
+number-field arguments, not additional Lean declarations.

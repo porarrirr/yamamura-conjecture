@@ -76,21 +76,35 @@ def anchor19():
     print("5^142, p=19: actual local square and Hasse pair (-,-), angular norm 8")
 
 
-def norm_probe():
-    t,p=4602,222979
+def norm_probe(t,p,e,b,angle_value,rational_unit,other_value,odd_packets):
     assert prime(p) and p%5==4 and t%19==4 and (t-2)%20==0
     assert t*t+t-1==5*19*p
-    e,b,_=leading(N,p)
-    assert (e,b)==(18,966)
+    assert leading(N,p)[:2]==(e,b)
     X=nmod_poly([0,1],p)
     h=X*X-t*X+1
+    h2=X*X+(t+1)*X+1
     assert h.factor()[1]==[(h,1)] and X.pow_mod(5,h)==1
     Hb=H(p,b)
     v=int(h.resultant(Hb%h))
-    assert v==35074 and char(v,p)==-1
+    assert v==angle_value and char(v,p)==-1
+    assert int(h2.resultant(Hb%h2))==other_value
     unit=regular(p,Hb,nmod_poly([1],p))
-    assert unit==198830 and char(unit,p)==-1
-    print("real probe at t=4602: inverse dual prime 222979, no contacts, full unit 198830 nonsquare")
+    assert unit==rational_unit
+    c=int(Hb.leading_coefficient())
+    B=Hb*pow(c,-1,p)
+    w=X
+    prev=int(B.resultant(w-1))
+    total=1
+    count=0
+    for j in range(1,143):
+        w=w.pow_mod(5,B)
+        res=int(B.resultant(w-1))
+        U=res*pow(prev,-1,p)*pow(c,4*pow(5,j-1,p-1),p)%p
+        total=total*U%p
+        count+=char(U,p)==-1
+        prev=res
+    assert count==odd_packets and total==unit
+    print(f"real probe at t={t}: inverse dual prime {p}, no contacts, full unit {unit}, character {char(unit,p)}")
 
 
 def composite_unit_controls():
@@ -121,5 +135,6 @@ if __name__=="__main__":
     S0=1<<(N.bit_length()-1)
     assert 6*S0<4*N<7*S0
     anchor19()
-    norm_probe()
+    norm_probe(4602,222979,18,966,35074,198830,29877,65)
+    norm_probe(10302,1117279,16,304,851958,961755,212996,70)
     composite_unit_controls()

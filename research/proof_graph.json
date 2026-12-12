@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "syndetic-packet-rank-input": {
+      "title": "syndetic packet rank input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.SyndeticPacketRank",
+      "declaration": "Yamamura.SyndeticPacketRank.augment_rank",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

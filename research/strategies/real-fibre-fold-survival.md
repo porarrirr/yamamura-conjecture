@@ -39,4 +39,21 @@ For the second, the lower real coordinate is 18 and the upper omitted real root 
 
 Above degree, the corresponding exact open check is whether a real lower fibre can be covered by **alternating orientations**. For $a=z^s$ the union of geometric fibres is cut out by $X^{2s}-(a+a^{-1})X^s+1$. If every real lift is upper-marked, at least one of $F_n(X)$ and $F_n(X^{-1})$ vanishes on each inverse pair. Their product must vanish on that entire union. Equivalently in the quotient by $X^s-a$, the two length-$s$ remainder vectors of $F_n(X)$ and $F_n(X^{-1})$ have zero cyclic product (with the wrap weight $a$). Their entries are explicit shifted Cauchy rows. The separate no-full-fibre result of #826 does **not** exclude these two nonzero vectors being zero-divisors in a relatively split fibre. Neither this above-degree check nor rational parity of any forced companion is resolved here.
 
+### A short trace excludes some alternating covers above degree
+
+Put $\delta=p-n>0$. On the actual $n$-torsion above degree, inversion of the complete finite logarithm gives
+$$
+ F_n(X)+X^\delta F_n(X^{-1})
+  =T_\delta(X),\qquad
+ T_\delta(X)=1+X^\delta+
+       \sum_{j=1}^{\delta-1}\frac{\delta}{j(\delta-j)}X^j .
+$$
+To verify it, write $F_n=1+H_{p-1}(X)+X^p H_{\delta-1}(X^{-1})$ in the residue algebra. Use $X^p=X^\delta$ there and $H_{p-1}(X)+X^pH_{p-1}(X^{-1})=0$ by the reversal $j\mapsto p-j$. If $T_\delta$ is a unit in the fibre algebra $k[X]/(X^s-a)$, any full alternating cover makes
+$$
+ u=F_n(X)/T_\delta(X)
+$$
+an idempotent: at every geometric root it is 0 or 1. Therefore its algebra trace must be one of the integers $0,\ldots,s$ embedded in $k$. This trace is just $s$ times the constant coefficient of its degree-$<s$ remainder, because traces of $X^i$ vanish for $1\le i<s$. Solving an $s$-row linear system over the lower residue field gives a direct obstruction with no lift of any upper factor. If $T_\delta$ is not a unit, use the direct factor on which it is invertible and bound the idempotent trace by the dimension of that factor.
+
+At $n=25,p=43$ and $n=49,p=67$ the prime is relatively split on the order-$q^2$ field over order $q$; this condition is checked directly. For each lower residue factor the $s$-row system is invertible. In the standard coefficient basis of the listed lower factors, the traces for $25$ give $(23,41,2,39)$ and for $49$ give $(60,9)$ and $(55,32,58)$. They are all outside the prime subfield, excluding full alternating covers at these sites even though relative splitting permits zero-divisors. This is a check of the new criterion, not a claim that any such site has a stationary lower contact. The trace obstruction is not yet uniform in $s,p$.
+
 Replay Yamamura/Research/check_real_fibre_fold_survival.py with python-flint. The Lean kernel checks the count and lower bound and anchor arithmetic; the cyclotomic interpretation and relative norm are written mathematics.

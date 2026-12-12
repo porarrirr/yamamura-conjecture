@@ -56,4 +56,18 @@ an idempotent: at every geometric root it is 0 or 1. Therefore its algebra trace
 
 At $n=25,p=43$ and $n=49,p=67$ the prime is relatively split on the order-$q^2$ field over order $q$; this condition is checked directly. For each lower residue factor the $s$-row system is invertible. In the standard coefficient basis of the listed lower factors, the traces for $25$ give $(23,41,2,39)$ and for $49$ give $(60,9)$ and $(55,32,58)$. They are all outside the prime subfield, excluding full alternating covers at these sites even though relative splitting permits zero-divisors. This is a check of the new criterion, not a claim that any such site has a stationary lower contact. The trace obstruction is not yet uniform in $s,p$.
 
+### A fixed lower-field defect for all above-degree primes in a residue class
+
+Fix $h\bmod n$ and do the same calculation in characteristic zero for $g=F_n(X)+X^h F_n(X^{-1})$ in the fibre over $a=\zeta_d$, $d\mid s$, $d>1$. This is the correct specialization in every characteristic $p>n$ with $p\equiv h\bmod n$. If $g$ is invertible in this fibre, put
+$$
+ M_h(a)=\operatorname{Tr}_{\text{fibre}}\left((F_n/g)^2-F_n/g\right).
+$$
+At a complex lifted root $x$, writing $u=F_n/g$, one has $\overline u=1-u$, and
+$$
+ u^2-u=-|F_n(x)|^2/|g(x)|^2<0 .
+$$
+Here $F_n(x)\ne0$ on the unit circle, as proved in #826. The trace belongs to the real subfield of $\mathbb Q(a)$ and is strictly negative in every embedding. In particular its rational norm is **nonzero**, without any assumption about rational independence of trace coordinates. Clear a fixed integer denominator that also clears the coefficients of $g^{-1}$ from the fibre expression. Every alternating cover in that congruence class, at a prime not dividing that denominator, then forces a rational prime divisor of the numerator norm of this one real trace defect. This is a degree-reduced finite obstruction in the **lower field**, as opposed to testing all contacts in both original factors. If $g$ already has a complex zero fibre component, a full cover at a prime of good reduction forces $F_n$ to vanish on that component modulo that prime; its characteristic-zero norm on the component is nonzero, giving the corresponding finite obstruction instead.
+
+The exact modular controls above also check that the specialized defects are nonzero in all three relative-split residue fields. With $u=\sum_{j=0}^{s-1}u_jX^j$, the defect has the short expression $s(u_0^2-u_0+a\sum_{j=1}^{s-1}u_j u_{s-j})$. To make a pointwise result for arbitrary $q^2$, one still has to exclude the remaining common conductor-support primes from these lower trace candidates. Finiteness or nonzero characteristic-zero sign alone cannot do so.
+
 Replay Yamamura/Research/check_real_fibre_fold_survival.py with python-flint. The Lean kernel checks the count and lower bound and anchor arithmetic; the cyclotomic interpretation and relative norm are written mathematics.

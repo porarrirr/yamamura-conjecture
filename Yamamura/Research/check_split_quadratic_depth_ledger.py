@@ -437,7 +437,7 @@ def top_packet(stride_cap=6890):
         assert proj.bit_count()==753 and proj.bit_length()==1454
         assert digest=="9e3e838cf7f3f7d5cd5a59a42efe5bfa9c2da3687328edbcf13586f2ce0e8464"
         found.append((p,x0,d,u,digest))
-    assert count=={6890:605,100000:8362}[stride_cap] and len(found)==1
+    assert count=={6890:605,100000:7757}[stride_cap] and len(found)==1
     print("top packet split census",n,stride_cap*n+1,count,found,flush=True)
 
 

@@ -120,9 +120,56 @@ def literal_small_pencils():
     assert W%(31*31)==0 and chi(unit,31)==-1
     print('literal n=25 scalar corank-two jets check; p=31 square hypothesis fails')
 
+from collections import defaultdict
+def q3(n):
+ M=1<<(n.bit_length()-1)
+ return 6*M<4*n<7*M
+def words(n):
+ M=1<<(n.bit_length()-1);base=16
+ def add(*xs):
+  d=defaultdict(int)
+  for x in xs:
+   for j,v in x.items():d[j]+=v
+  return {j:v%base for j,v in d.items() if v%base}
+ def mul(x,y):
+  d=defaultdict(int)
+  for i,a in x.items():
+   for j,b in y.items():d[(i+j)%n]+=a*b
+  return {j:v%base for j,v in d.items() if v%base}
+ def scale(x,c):return {j:c*v%base for j,v in x.items() if c*v%base}
+ U={}
+ for j in range(1,n//(M//8)+1):
+  o=j;v=0
+  while o%2==0:o//=2;v+=1
+  if j==8:continue
+  p=(j*(M//8)-M)%n
+  U[p]=((8>>v)*pow(o,-1,base))%base
+ T={0:1}
+ inv=T
+ for k in range(1,4):
+  T=mul(T,U)
+  inv=add(inv,scale(T,(-1)**k))
+ inv=mul(inv,{(-M)%n:1})
+ def tr(x):return (n*x.get(0,0)-sum(x.values()))%16
+ def js(v):
+  w=mul(inv,v);u=tr(w);f=tr(mul(w,w));assert (u*u-f)%2==0
+  return u%8,((u*u-f)//2)%8
+ J,R=js({0:1});H,V=js({1:1});_,K=js({0:1,1:-1})
+ S=(R+V-K)%8
+ D=(S*S-4*R*V)%8
+ N=(R*H*H-S*H*J+V*J*J)%8
+ return (J,H,R,V,K,S,D,N)
+def check_dyadic_words():
+    roots=[s for s in range(5,79,2) if q3(s*s)]
+    assert roots==[5,7,21,29,41,57,59]
+    for s in roots:
+        assert words(s*s)==(7,3,5,1,0,6,0,0)
+    print('seven small strict-Q3 direct-word residues PASS')
+
 if __name__=='__main__':
     synthetic()
     literal_small_pencils()
+    check_dyadic_words()
     fixtures=[(2025,17,(1,-1)),(2025,19,(1,1)),(2025,151,(-1,-1)),
               (1315485**2,811,(-1,1)),(9**322,17,(1,-1))]
     for n,p,want in fixtures:

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "wild-unit-norm-input": {
+      "title": "wild cyclotomic unit norm input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.WildCyclotomicUnitNorm",
+      "declaration": "Yamamura.Research.WildCyclotomicUnitNorm.hard_residue_arithmetic",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

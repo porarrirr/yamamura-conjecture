@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Ring.Parity
+public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.Tactic.Ring
 
 /-! Algebraic sublemmas for the wild-layer norm calculation. -/
@@ -38,6 +39,34 @@ public theorem twisted_first {R : Type*} [CommRing R] [IsDomain R]
   simp only [Nat.cast_add, Nat.cast_one, Nat.cast_zero, hn, one_mul, sub_zero,
     mul_add, mul_one, sum_add_distrib, twisted_zeroth z n hn hz, add_zero] at h
   rwa [sub_mul, one_mul]
+
+/-- In the quotient where the interval length vanishes, every twisted moment vanishes.
+The unit assumption is valid in the unramified quotient for a nonidentity tame root. -/
+public theorem twisted_all_mod_length {R : Type*} [CommRing R] (z : R) (n j : ℕ)
+    (hn : z ^ n = 1) (hN : (n : R) = 0) (hz : IsUnit (z - 1)) :
+    (∑ r ∈ range n, z ^ r * (r : R) ^ j) = 0 := by
+  induction j using Nat.strong_induction_on with
+  | ind j ih =>
+    let S : ℕ → R := fun i => ∑ r ∈ range n, z ^ r * (r : R) ^ i
+    change S j = 0
+    have hstep : (∑ r ∈ range n, z ^ r * ((r : R) + 1) ^ j) = S j := by
+      simp only [add_pow, one_pow, mul_one, mul_sum]
+      rw [sum_comm, sum_range_succ]
+      simp only [Nat.choose_self, Nat.cast_one, mul_one]
+      suffices hzero :
+          (∑ i ∈ range j, ∑ r ∈ range n, z ^ r * ((r : R) ^ i * ↑(j.choose i))) = 0 by
+        rw [hzero, zero_add]
+      apply sum_eq_zero
+      intro i hi
+      simp only [← mul_assoc, ← sum_mul]
+      rw [ih i (mem_range.mp hi), zero_mul]
+    have ht := twisted_telescoping z (fun r => (r : R) ^ j) n
+    simp only [Nat.cast_add, Nat.cast_one, hn, hN, one_mul, Nat.cast_zero, sub_self] at ht
+    change z * (∑ r ∈ range n, z ^ r * ((r : R) + 1) ^ j) - S j = 0 at ht
+    rw [hstep] at ht
+    apply hz.mul_right_inj.mp
+    rw [mul_zero, sub_mul, one_mul]
+    exact ht
 
 /-- A lower denominator band costs at least two extra powers. -/
 public theorem earlier_band_cost (h s k v : ℕ)

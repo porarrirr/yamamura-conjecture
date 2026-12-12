@@ -85,6 +85,28 @@ def ledger():
     print("abstract three-site completion matches the full root residue",flush=True)
 
 
+def even_marked_screen(q, expected):
+    n=q*q
+    odd=(q-1)//((q-1)&-(q-1))
+    assert isprime(q) and isprime(odd)
+    trials=0
+    for p in primerange(3,n+1):
+        if p%8 not in (3,5) or pow(p,2*odd,q)!=1 or pow(p,odd,q)==1:
+            continue
+        f=2 if p%q==q-1 else 2*odd
+        b,H=harmonic_row(p,n)
+        if b-1<f:
+            continue
+        X=nmod_poly([0,1],p)
+        D=H.gcd(X.pow_mod(n,H)-1)
+        if D(1)==0:
+            D//=X-1
+        assert D.degree()==0
+        trials+=1
+    assert trials==expected
+    print(q,"bounded even marked sector: absent (",trials,"gcds )",flush=True)
+
+
 def square_model():
     """Regression against extending the ledger to a general nonsquare proof."""
     a,b,c,d=(2051,10),(4839,430),(8611,98),(4839,62)
@@ -124,3 +146,5 @@ if __name__=="__main__":
     union_screen()
     ledger()
     square_model()
+    even_marked_screen(113,3)
+    even_marked_screen(233,14)

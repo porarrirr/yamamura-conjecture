@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """Check rational packet rank and real-unit signs in the fixed joint windows."""
+from argparse import ArgumentParser
 from fractions import Fraction as Q
+from hashlib import sha256
+from itertools import product
+from pathlib import Path
+from runpy import run_path
+import sys
 from functools import lru_cache
 from math import gcd
 
@@ -18,6 +24,7 @@ MARKERS = (
     (29,1100499304,24,(16,17,6,6),14),
     (37,1026250612,15,(3,31,23,6),13),
     (71,869337324,21,(1,7,51,38),6),
+    (79,848094964,3,(9,67,19,50),15),
 )
 RAMIFIED = ((3,3373079619,1),(7,1904356540,6))
 
@@ -83,7 +90,16 @@ def check_rank():
         assert tuple(v) == values and mask == flags
         masks.append(flags)
         print("rational marker",p,"band",b,"units",v,"row mask",flags)
-    assert all(any((m & r).bit_count()%2 for r in masks) for m in range(1,16))
+    assert all(any((m & r).bit_count()%2 for r in masks[:4]) for m in range(1,16))
+    assert masks[0]^masks[2]^masks[3] == masks[4]
+    count = 0
+    for word in range(16):
+        negative = 1 - ((word & 0b1101).bit_count()%2)
+        rows = [r + (16 if word>>i&1 else 0) for i,r in enumerate(masks[:4])]
+        rows.append(masks[4]+16*negative)
+        assert all(any((m & r).bit_count()%2 for r in rows) for m in range(1,32))
+        count += 1
+    assert count == 16
 
 
 def check_unit_twists():
@@ -135,8 +151,63 @@ def check_dyadic_literal():
     print("literal mod-4 packet controls",count)
 
 
+def check_reordered_cube(directory):
+    """Hold the p79 phase FIRST to realize either sign at that place."""
+    paths = (("check_all_band_local_silence.py",
+              "8814922e8cb9aa60311a5bbfbb71cee8a45333caf6f5fce4aaba082ac27c5214"),
+             ("check_joint_angular_cube.py",
+              "13f2cb61fa45395011c48242a9e4b1d8e7b35adb11dbe95cd40a8f60116dd8e7"))
+    for name, digest in paths:
+        assert sha256((directory/name).read_bytes()).hexdigest() == digest
+    sys.path.insert(0,str(directory))
+    a = run_path(str(directory/paths[1][0]))
+    a["check_windows"]()
+    r,T = a["merge"](a["S109"],a["T109"],a["S379"],a["T379"])
+    states = {(): (r,T)}
+    # Unlike #860, the rational row at 79 must be chosen before intersecting
+    # the other periods. Choosing it last with those fixed prefixes can fail.
+    sites = a["SITES"][-1:]+a["SITES"][:-1]
+    for p,_,b in sites:
+        H = a["harmonic"](b,p)
+        U = a["lcm"](2,p-1,a["exponent_period"](H,p))
+        nxt = {}
+        for w,(r,T) in states.items():
+            g = gcd(T,U)
+            base = r%g
+            found = {}
+            for s in range(base,min(U,base+125*g),g):
+                if s<=1 or not s%p:
+                    continue
+                n = s*s
+                unit = a["get_unit"](n,p,H,a["geom_mod"](n,H,p))
+                sign = char(unit,p)
+                if sign and sign not in found:
+                    a["check_site"](s,p,b,H,unit)
+                    found[sign] = s
+                if len(found)==2:
+                    break
+            assert len(found)==2, (p,w)
+            for sign,s in found.items():
+                r1,T1 = a["merge"](r,T,s,U)
+                nxt[w+(sign,)] = (r1,T1)
+        states = nxt
+    assert set(states) == set(product((1,-1),repeat=9))
+    for r,T in states.values():
+        assert r%a["T109"] == a["S109"] and r%a["T379"] == a["S379"]
+        assert 8*(E//2) > (2*(B+1)*(T+2)).bit_length()
+    selected = [w for w in states if w[0] == -w[1]*w[3]*w[8]]
+    assert len(selected)==256 and len({w[1:] for w in selected})==256
+    print("reordered CRT: 512 complete sign vectors, 256 five-column choices")
+
+
+
 if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--pinned-angular",type=Path)
+    args = parser.parse_args()
     check_exact_windows()
     check_rank()
     check_unit_twists()
     check_dyadic_literal()
+    if args.pinned_angular is not None:
+        check_reordered_cube(args.pinned_angular)

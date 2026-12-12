@@ -165,3 +165,63 @@ The next obstacle is an actual global constraint on the resulting
 two Jacobi symbols or on the higher-rank remainder. Exact real Q3
 examples already realize both possible opposite local sign orders,
 so a forbidden-local-pair assertion would be false.
+
+
+## Follow-up: actual strict-Q3 dyadic direct word
+
+Write $M_2=2^{\lfloor\log_2 n\rfloor}$ and $\lambda=L_n/M_2$,
+an odd integer. For the actual cleared weights the following
+direct word is uniform modulo 8 at every odd-square strict-Q3 degree:
+$$
+ (J(1),J(X),R_2,X_2,K_2,s_2,\mathcal D,\mathcal N)
+   \equiv(7\lambda,3\lambda,5,1,0,6,0,0)\pmod8.
+$$
+Here $s_2=R_2+X_2-K_2$. In particular $v_2(J(X)-J(1))=2$.
+This is dyadic input on the new scalar word, not a sign at an
+odd collision prime.
+
+For the calculation use $Y=X^{M_2/8}$ and the normalized weight
+$B=M_2F_n$. Modulo 16 the term of index $j M_2/8$ has coefficient
+$8/j$ interpreted 2-adically, for $1\le j\le b=\lfloor8n/M_2\rfloor$,
+where $b=12$ or 13. The constant drops. In the Laurent variable
+$Y$, write $B=Y^8(1+U)$ where $U$ has even coefficients.
+Then $B^{-1}=Y^{-8}(1-U+U^2-U^3)\bmod16$.
+Direct Laurent arithmetic gives respectively for $b=12,13$:
+- constant coefficient and evaluation at 1 of $B^{-1}$:
+  $(4,5)$ and $(4,13)$;
+- constant coefficient and evaluation at 1 of $B^{-2}$:
+  $(0,9)$ and $(0,9)$.
+
+For $M_2\ge4096$ no cyclic exponent of either inverse after
+multiplication by $X$ or $X^2$ reaches zero modulo $n$.
+Indeed any such exponent has form $rM_2/8+j$ with $|r|\le58$,
+$j=0,1,2$. If this equals $kn$, then $|k|\le4$ and reduction
+modulo 8 (as $n\equiv1\bmod8$) yields $k=j$. For $j=0$
+one gets $r=0$. For $j=1,2$ this would make
+$r=8j(n-1)/M_2$ an integer at most 27. Writing $n=s^2$
+gives an odd factor of $n-1$ of size at least $(s-1)/2>27$
+from the consecutive integers $(s-1)/2,(s+1)/2$, impossible.
+
+Now $\operatorname{Tr}(P(X))=n[P]_0-P(1)$ in the cyclic
+coordinate ring. The inverse traces are $(15,11)$ or $(7,3)$
+modulo 16, while the three squared inverse traces for
+$X^j B^{-2}$, $j=0,1,2$, are all 7. The quadratic jet is
+$W((\operatorname{Tr}w)^2-\operatorname{Tr}(w^2))/2$ for
+$w=1/B,X/B,(1-X)/B$. The normalized $W\equiv1\bmod8$
+by the reciprocal-pair expansion of #790 summed over all
+nonidentity roots (the sums of the third and fourth powers
+are both $-1$). This gives the claimed $(R_2,X_2,K_2)$.
+The scaling to $A=\lambda B$ multiplies linear jets by
+$\lambda$ modulo 8 and leaves the quadratic jets unchanged,
+as their scaling exponent $n-3$ is even. The remaining
+seven small strict-Q3 roots $s=5,7,21,29,41,57,59$ are checked
+by literal cyclic polynomial calculation, so no wrapping case
+is presumed there.
+
+The integral contact relation also gives $M\mid\mathcal N+\mathcal D$
+for the tame corank-two carrier $M$ of the main theorem:
+the same omitted-pair comparison proving the residue identity
+holds modulo $p^{v_p(M)}$, because every non-pair term retains
+a contact factor of at least that depth. To go beyond this
+dyadic/odd congruence would require controlling the actual Jacobi
+reciprocity at the remaining odd factors.

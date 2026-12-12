@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "wild-depth-staircase-input": {
+      "title": "wild depth staircase input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.WildDepthStaircase",
+      "declaration": "Yamamura.Research.WildDepthStaircase.wildCoeff_one",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

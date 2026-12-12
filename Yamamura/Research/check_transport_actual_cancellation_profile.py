@@ -175,7 +175,34 @@ def trace_form_controls():
             assert pow(det,(p-1)//2,p)==1
             print("direct fresh trace Gram",n,weight,p,"rank",d,"det",det,flush=True)
 
+
+def all_weights_small_controls():
+    # Every mark here checks the actual resultant of the bounded-degree
+    # weight against the fresh conductor. Some minus packets are
+    # nonsquares separately; their even-length product must be square.
+    found=False
+    p=3
+    for q in [311,313]:
+        eps=1 if q==313 else -1
+        assert isprime(q) and q%312==eps%312
+        polys=[]
+        for d in (q-1,q*(q-1)):
+            A=nmod_poly([0]*(d+1),p)
+            stride=d//(q-1)
+            for i in range(q):A[i*stride]=1
+            polys.append(A)
+        for row in ([1,1],[1,0,1],[2,2,0,1],[0,2,2,0,1],[0,0,2]):
+            H=nmod_poly(row,p)
+            raw=[int(B.resultant(H)) for B in polys]
+            assert all(raw) and raw[0]*raw[1]%p==1
+            c=next(a for a in row if a%p)
+            assert raw==[1,1] if eps==1 else all(v==row[-1]*pow(c,-1,p)%p for v in raw)
+            if eps==-1 and raw==[2,2]:found=True
+        print("actual weighted norm products, q",q,"five bounded weights erased",flush=True)
+    assert found
+
 if __name__=="__main__":
     huge_exact_transfer()
     exact_prime_fixture()
     trace_form_controls()
+    all_weights_small_controls()

@@ -19,6 +19,9 @@ theorem evenHasseCount (r : ℕ) :
     rw [Nat.mul_mod, hp]
     simp
 
+theorem twoContactMinParity (a b : ℕ) (h : (a+b)%2=0) :
+    (min a b)%2 = a%2 ∧ (min a b)%2 = b%2 := by omega
+
 def mpow (m a k : ℕ) : ℕ :=
   ((List.range 14).foldl (fun (r,b,e) _ =>
     ((if e%2=1 then r*b else r)%m,(b*b)%m,e/2))

@@ -121,6 +121,38 @@ at every prime above 10⁹. The exact gcd with W is 1 for q=113, in
 check against its independent full integer upper resultant. The
 remaining 110 phase labels are not certified by this bundle.
 
+## Independent root certificate and memory-bounded carry
+
+The independent verifier takes W and R and recomputes only W as the
+integer lower resultant and the two congruences A(R)=Φ_q(R)=0 mod W.
+Evaluation at R defines a surjection from Z[X]/(Φ_q,A) onto Z/W because
+constants map onto the target. The source has W elements by the lower
+determinant. Thus the evaluation is an isomorphism, without using the
+adjugate search or its cyclotomic orbit helper. The actual q=113 replay
+passes, in addition to the direct q=7 control.
+
+The separated carry code computes the first h=(q−1)/2 conjugate product
+B in one process, then saves it in a compact signed-coefficient binary
+file and exits. A new process forms C₀=B·σ^h(A). For each residue j of
+the X exponent modulo q, multiply the Y-row B_j by the Y-row C₀_{−j}.
+Apply the shift Y^(1−hj) for j≠0 (zero shift for j=0), then sum cyclically.
+Indeed σ fixes Y and multiplies row i by Y^i; the additional Y is the
+ordinary carry from X^j X^(q−j). Avoiding a full-size copy of σ^h(C₀)
+reduces the memory peak. The direct q=7 upper row matches byte-for-byte
+with this separated computation, including a small native-height slab
+control. At q=113 the first half completed and was saved in 1,634,208,147
+bytes from the live exact checkpoint (338.047 s to form; peak
+7,417,564 KiB). The first two high runs exited 137 before a carry row;
+the new computation is not asserted complete merely from its half.
+
+A fresh actual carry can be independently checked across *every* phase
+modulo three unrelated split primes by using the full n-point evaluation
+of A and multiplying each wild block. The exact rational gcd is
+recovered from the product of the q−1 individual gcds, truncated at W:
+for each prime, truncating the individual exponents before adding does
+not change the sum truncated at the same cap. Thus one need not assume
+all individual gcds are 1 to interpret the final rational cross value.
+
 ## Replay
 
 Python 3.12.16, python-flint 0.9.0 and SymPy 1.14.0.
@@ -130,7 +162,11 @@ python3 Yamamura/Research/check_q113_private.py --lower-sieve 1000000000
 git fetch origin 5548c68e8543ab396a3666d4a6a2a6a2fdbace30
 git show 5548c68e8543ab396a3666d4a6a2a6a2fdbace30:Yamamura/Research/check_exact_upper_primitive.py > /tmp/q113-pr723.py
 python3 Yamamura/Research/check_q113_modular_cross.py --base /tmp/q113-pr723.py --q 7
-python3 Yamamura/Research/check_q113_lower_anchor.py --base /tmp/q113-pr723.py --phase=1 --phase=-1
+python3 Yamamura/Research/check_q113_lower_anchor.py --base /tmp/q113-pr723.py --phase=1 --phase=-1 --certificate /tmp/q113-lower-root.hex
+python3 Yamamura/Research/check_q113_lower_anchor.py --verify-certificate /tmp/q113-lower-root.hex
+python3 Yamamura/Research/check_q113_streamed_carry.py --stage half --checkpoints .lake/q113-resume --half .lake/q113-half.bin
+python3 Yamamura/Research/check_q113_streamed_carry.py --stage carry --threads 1 --block 1792 --half .lake/q113-half.bin --row .lake/q113-separated-wild.hex
+python3 Yamamura/Research/check_q113_lower_anchor.py --base /tmp/q113-pr723.py --row .lake/q113-separated-wild.hex
 python3 Yamamura/Research/check_q113_modular_cross.py --base /tmp/q113-pr723.py --row .lake/q113-wild.hex
 python3 Yamamura/Research/check_q113_lower_anchor.py --base /tmp/q113-pr723.py --row .lake/q113-wild.hex
 python3 -m unittest discover -s tests

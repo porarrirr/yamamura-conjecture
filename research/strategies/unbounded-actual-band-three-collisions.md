@@ -199,10 +199,27 @@ using the orders of the roots and of 2 at ell. In particular
 the complete single-prime data, the paired signs and the
 separate ell witness hold at infinitely many actual strict-Q3
 odd squares with the five marked primes on one and the same
-degree. The proof is constructive in terms of simultaneous
-returns; no particular huge member of this last progression
-is printed. The **complete global** collision set need not
-equal the five marked sites.
+degree. The checker also certifies a particular huge actual
+member in exact compressed form. With the CRT root class K
+modulo M in the script, put
+
+    T = 3596574045186763937892992768355339597327950890675859225,
+    X* = (2m+1) 2^(T−1),
+    s = least integer congruent to K mod M with s > sqrt(X*),
+    n = s².
+
+It never materializes the astronomically large integer.
+For each selected prime it bounds T log 2−e_p log p between
+±1/(32m) using a finite atanh logarithm series and an exact
+rational remainder bound. This proves the digit interval
+before CRT rounding. Since M<2^188 and T>1000, CRT rounding
+inflates X* by less than 1+1/(16m); all the digit intervals
+and the strict-Q3 margin are still strict. Thus the finite
+certificate specifies and proves one actual n, not just a
+reference size. Lattice reduction was used to find T; the
+checker uses only exact integer and rational arithmetic.
+The **complete global** collision set need not equal the
+five marked sites.
 
     python3 Yamamura/Research/check_unbounded_band3_collisions.py
     python3 scripts/verify.py

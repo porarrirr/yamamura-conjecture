@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exact all-prime cross-support cuts over the unfactored order-three norm."""
 from argparse import ArgumentParser
+from itertools import product
 from collections import Counter
 from math import gcd as igcd
 from platform import machine, system
@@ -91,6 +92,64 @@ class Poly:
 
 start=monotonic()
 def msg(*v):print(round(monotonic()-start,3),*v,flush=True)
+def real_trace_polynomial(f):
+ from flint import fmpz_poly as P
+ assert f==f[::-1] and len(f)%2
+ h=(len(f)-1)//2
+ T=P([0,1])
+ out=P([f[h]])
+ previous,current=P([2]),T
+ for j in range(1,h+1):
+  if f[h+j]:out+=current*f[h+j]
+  previous,current=current,T*current-previous
+ assert out.degree()==h and out[h]==1
+ return out
+
+
+class RealPairs:
+ def __init__(self,F):
+  r=F.r
+  self.R=r
+  self.Psi=r.poly(real_trace_polynomial(F.coefficients()).coeffs())
+  self.T=r.poly([0,1])
+  self.zero=r.poly()
+  self.powers=[(self.zero,r.poly([1]))]
+ def plus(self,A,B):return (A[0]+B[0],A[1]+B[1])
+ def minus(self,A,B):return (A[0]-B[0],A[1]-B[1])
+ def scale(self,A,k):return (A[0]*k,A[1]*k)
+ def raw_times(self,A,B):
+  u,v=A; a,b=B
+  x=u*a;y=v*b
+  return x-y,(u+v)*(a+b)-x-y+self.T*y
+ def times(self,A,B):
+  u,v=self.raw_times(A,B)
+  return u%self.Psi,v%self.Psi
+ def lift(self,G):
+  if len(G)==0:return self.zero,self.zero
+  a=G.coefficients()
+  def decompose(l,h):
+   if h-l==1:return self.R.poly([a[l]]),self.zero
+   k=(h-l-1).bit_length()-1
+   while len(self.powers)<=k:
+    self.powers.append(self.raw_times(self.powers[-1],self.powers[-1]))
+   m=l+(1<<k)
+   return self.plus(decompose(l,m),self.raw_times(decompose(m,h),self.powers[k]))
+  u,v=decompose(0,len(a))
+  return u%self.Psi,v%self.Psi
+ def norm(self,A):
+  u,v=A
+  return (u*u+self.T*(u*v)+v*v)%self.Psi
+ def cubic(self,U,V,W,t,w):
+  def cube(a):return self.times(self.times(a,a),a)
+  return self.minus(self.plus(cube(U),self.plus(self.scale(cube(V),t),self.scale(cube(W),w))),
+                    self.scale(self.times(U,self.times(V,W)),3*t))
+
+
+def real_fold(F,G):
+ C=RealPairs(F)
+ return C.Psi,C.norm(C.lift(G))
+
+
 def support_leaves(F,G,stats):
  r=F.r
  code,H,U,V=r.xgcd(F,G)
@@ -144,6 +203,32 @@ def sanity():
   assert bad|good==set(factorint(M))
  assert stats['split-nonunits']>0
  msg('exact integer resultant controls',len(cases),dict(stats))
+ real_count=0
+ for M,d in product((15,27,45,143,625),(5,7,9,15,25,35,49)):
+  r=Ring(M)
+  pp=cyclo_coeffs(d)
+  A=[rng.randrange(-100,101) for _ in range(len(pp)*2)]
+  f,g=r.poly(pp),r.poly(A)
+  a,b=real_fold(f,g)
+  assert len(a)*2-1==len(f)
+  def residue_support(leaves):
+   return {p for p in factorint(M) if any(m%p==0 and yes for m,yes in leaves)}
+  assert residue_support(support_leaves(a,b,stats))==residue_support(support_leaves(f,g,stats))
+  direct=int(P(pp).resultant(P(A)))
+  assert residue_support(support_leaves(a,b,stats))=={p for p in factorint(M) if direct%p==0}
+  real_count+=1
+ msg('independent degree-half resultant controls',real_count)
+ for M,d in product((45,91,143),(5,9,15,25,49)):
+  r=Ring(M)
+  f=r.poly(cyclo_coeffs(d))
+  C=RealPairs(f)
+  A=[r.poly([rng.randrange(-70,71) for i in range(len(f)+3)])%f for k in range(3)]
+  u,v,w=A;t=rng.randrange(M)
+  def cube(a):return ((a*a)%f*a)%f
+  old=(cube(u)+cube(v)*t+cube(w)*(t*t)-((u*v)%f*w)*(3*t))%f
+  new=C.cubic(C.lift(u),C.lift(v),C.lift(w),t,t*t)
+  assert C.norm(new)==C.norm(C.lift(old))
+ msg('cubic operations in the degree-half real pair algebra',15)
 
 
 n=53361
@@ -166,36 +251,44 @@ def anchor():
  msg('generic composite context ready')
 
 
-def modpoly(m):
+def cyclo_coeffs(m):
  if m==5929:
   q=list(map(int,reversed(cyclotomic_poly(77,Symbol('x'),polys=True).all_coeffs())))
   a=[0]*(77*(len(q)-1)+1)
   a[::77]=q
-  return R.poly(a)
- return R.poly(list(map(int,reversed(cyclotomic_poly(m,Symbol('x'),polys=True).all_coeffs()))))
+  return a
+ return list(map(int,reversed(cyclotomic_poly(m,Symbol('x'),polys=True).all_coeffs())))
 def extract(Q,m):
  a=[[0]*m for _ in range(Q)]
  a[0][0]=L
  for j in range(1,n+1):
   a[j%Q][j%m]+=L//j
  return [R.poly(z) for z in a]
-def products(d):
+def products(d,real_first=False):
  m=d//9 if d%9==0 else d
- f=modpoly(m)
+ f=R.poly(cyclo_coeffs(m))
  msg('polynomial',d,len(f)-1)
  if d%9:
-  return f,[extract(1,m)[0]%f]
+  g=extract(1,m)[0]%f
+  if real_first:
+   F,G=real_fold(f,g)
+   return F,[G]
+  return f,[g]
  A=[z%f for z in extract(9,m)]
  msg('folded',d)
  def times(a,b):return (a*b)%f
  def cube(a):return times(times(a,a),a)
  O=[]
+ C=RealPairs(f) if real_first else None
  for t,w in ((x,x*x%M),(x*x%M,x)):
   U,V,W=[A[i]+A[i+3]*t+A[i+6]*w for i in range(3)]
-  C=(cube(U)+cube(V)*t+cube(W)*w-times(U,times(V,W))*(3*t%M))%f
-  O.append(C)
-  msg('cubic',d,len(O))
- return f,O
+  if C is not None:
+   O.append(C.norm(C.cubic(C.lift(U),C.lift(V),C.lift(W),t,w)))
+   msg('cubic in real pairs',d,len(O))
+  else:
+   O.append((cube(U)+cube(V)*t+cube(W)*w-times(U,times(V,W))*(3*t%M))%f)
+   msg('cubic',d,len(O))
+ return (C.Psi if C is not None else f),O
 def bezout(f,g):
  msg('before bezout',len(f)-1,len(g)-1)
  stats=Counter()
@@ -207,11 +300,25 @@ def bezout(f,g):
 if __name__=="__main__":
  parser=ArgumentParser(__doc__)
  parser.add_argument('--targets',nargs='*',default=[],type=int)
+ parser.add_argument('--real',action='store_true',help='take the reciprocal real norm before solving Bezout')
+ parser.add_argument('--real-first',action='store_true',help='perform the cubic operations in real pairs')
+ parser.add_argument('--joint-orientations',action='store_true',help='verify one Bezout identity for the product of the orientation norms')
  args=parser.parse_args()
  sanity()
  if args.targets:anchor()
  for d in args.targets:
   assert d in (1089,1617,2541,4851,5929,7623,17787,53361)
-  f,gs=products(d)
+  f,gs=products(d,args.real_first)
+  if args.real and not args.real_first:
+   rs=[real_fold(f,g) for g in gs]
+   f=rs[0][0]
+   assert all(h==f for h,g in rs)
+   gs=[g for h,g in rs]
+   msg('degree-half reciprocal norm',d,len(f)-1)
+  if args.joint_orientations and len(gs)>1:
+   a=gs[0]
+   for b in gs[1:]:a=(a*b)%f
+   gs=[a]
+   msg('joint orientation unit test',d)
   for g in gs:bezout(f,g)
   msg('excluded all cross primes',3,d)

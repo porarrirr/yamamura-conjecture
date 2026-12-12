@@ -74,6 +74,52 @@ the generic ring context was created immediately after forming
 the actual modulus. This is not a speed claim for either large
 problem, since the half-GCD itself can be the bottleneck.
 
+## Optional degree-half trace stage
+
+For a reciprocal monic remaining factor \(F(Y)=Y^k\Psi(T)\),
+\(T=Y+Y^{-1}\), write the value polynomial \(G(Y)\)
+as \(U(T)+Y V(T)\) using \(Y^2=TY-1\). The exact
+quadratic norm is \(N=U^2+TUV+V^2\bmod\Psi\).
+If a primitive target root annihilates \(G\) at a prime of
+the anchor, its trace annihilates \(N\), so a unit-ideal
+certificate for \((\Psi,N)\) is sufficient. Conversely a
+zero of \(N\) in the algebraic closure is the product of
+two reciprocal values, so it also detects actual contact.
+For these odd conductors the roots cannot equal their own
+inverses; the proof does not choose a branch. All steps in
+this descent use no division by 2 or a potentially nonunit
+scalar. Obtain \(\Psi\) using the recurrence for
+\(Y^j+Y^{-j}\), and compute the two coordinates by a
+divide-and-conquer binary-power recurrence.
+
+With `--real` the certificate degree drops from 110 to 55
+in the actual branches of conductor 1089, with replay
+30.86 s total, versus 40.36 s for the direct final checker.
+The 35 additional integer-resultant controls check the degree-half
+stage on composite moduli. For the cubic branch there is
+also `--real-first`: all cubic products are taken in
+the pair algebra \(U+YV\) over \((\mathbb Z/M)[T]/\Psi\),
+then the quadratic norm concludes it. The pair multiplication
+\[
+ (u,v)(a,b)=(ua-vb,ub+va+Tvb)
+\]
+and norm identity are in Lean. Fifteen exact composite-modulus
+controls verify that taking the cubic in this pair algebra has
+the same quadratic norm as taking it before the trace cut.
+This implementation targets the measured memory issue at 53361:
+while a large degree-4620 gcd was running, the direct 53361
+test was killed (exit code 137) after folding the cubic
+input, before finishing its first branch. There is no claim
+that taking the real stage first has now completed that case.
+In the actual 1089 pilot the real-first variant required 48.55 s
+(two certificates); the joint variant took 41.59 s. This variant
+is a memory-oriented alternative, not a universal speedup.
+The `--joint-orientations` option multiplies the two branch
+norms modulo the same monic factor and checks a single
+Bézout identity. Over every residue splitting field that
+product vanishes exactly on the union of the two branch
+supports, so a verified unit certificate proves both cuts.
+
 ## Exact controls and current large cuts
 
 The checker confirms 112 exact integer resultant comparisons
@@ -89,8 +135,8 @@ runs; no result for either is assumed here.
 Replay:
 ```sh
 python3 Yamamura/Research/check_anchor_bezout_cross_cut.py --targets 1089
-python3 Yamamura/Research/check_anchor_bezout_cross_cut.py --targets 5929
-python3 Yamamura/Research/check_anchor_bezout_cross_cut.py --targets 53361
+python3 Yamamura/Research/check_anchor_bezout_cross_cut.py --real --targets 5929
+python3 Yamamura/Research/check_anchor_bezout_cross_cut.py --real-first --joint-orientations --targets 53361
 ```
 The complete unresolved question is still all odd collision support,
 including same-conductor contact pairs, and geometric and angular

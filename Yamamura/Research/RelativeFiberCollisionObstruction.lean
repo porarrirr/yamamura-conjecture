@@ -24,4 +24,13 @@ theorem opposite_signs_transfer {M : Type*} [Monoid M] (u v : M)
     u*v^(2*k+1) = u*v := by
   rw [pow_succ, pow_mul, h, one_pow, one_mul]
 
+/-- Cancellation of the linear dyadic term on a reciprocal pair. -/
+theorem dyadic_pair_product {R : Type*} [CommRing R]
+    (s t u : R) (h : (8 : R) = 0) :
+    (1+2*s+4*t)*(1-2*s+4*u) = 1+4*(t+u-s^2) := by
+  calc
+    (1+2*s+4*t)*(1-2*s+4*u) =
+        1+4*(t+u-s^2) + 8*(s*u-s*t+2*t*u) := by ring
+    _ = 1+4*(t+u-s^2) := by rw [h, zero_mul, add_zero]
+
 end Yamamura.Research.RelativeFiberCollisionObstruction

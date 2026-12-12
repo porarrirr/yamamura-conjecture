@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "opposite-inert-upper-block-input": {
+      "title": "opposite inert upper block input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.OppositeInertUpperBlock",
+      "declaration": "Yamamura.Research.OppositeInertUpperBlock.opposite_upper_survives",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

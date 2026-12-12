@@ -122,9 +122,13 @@ at this degree.
 At q=3593 (=17 mod 24) and p=7187 the two roots 4707 and 1322
 again have the same quadratic label, with digits 4877 and 5195.
 The upper layer is a unit, but here the full unit 3191 is a
-nonresidue. These two constant-one cases distinguish the depth
-pattern from the angular outcome; neither is a conjecture
-counterexample. They are not evidence that shared odd valuation
+nonresidue. In the very same q=17 mod 24 class, q=21569 at
+p=172553 instead has depth-one roots 162015 and 49084 in one
+branch, digits 25797 and 84388, no upper contact, and square full
+unit 92761. The Hasse signs are (-,-); p=13 independently detects
+the nonresidue unit 8. These actual constant-one cases distinguish
+the depth pattern from the angular outcome and do not refute the
+conjecture. They are not evidence that shared odd valuation
 and the defect are simultaneously compatible at *all* primes.
 
 ## Verification and unresolved step

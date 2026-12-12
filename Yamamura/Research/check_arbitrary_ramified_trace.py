@@ -276,3 +276,18 @@ if __name__ == "__main__":
     print("actual all tame orbits", n,p,vt,[invariants(D,p) for D in ds])
     assert vt==[1369,1371]
     assert [invariants(D,p) for D in ds]==[(1,0,1),(1,0,1)]
+
+    # Actual beyond-gap non-square-degree controls already isolated in #705.
+    for n,p,y0,expected in ((847,11,1,[(31,1),(121,1)]),
+                            (10285,11,3,[(30,4),(330,4)])):
+        y=pow(y0,p**9,p**10)
+        assert pow(y,n//p**2,p**10)==1
+        got=[]
+        for j in (1,2):
+            A=harmonic(n,p,j,y)
+            a=angular(A,p,j)
+            b=angular(A*(1-y*t),p,j)
+            assert b[0]==a[0]+int(y0==1)
+            got.append(a)
+        assert got==expected
+    print("four prior actual beyond-gap layer controls independently reproduced")

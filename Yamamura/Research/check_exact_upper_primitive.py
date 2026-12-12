@@ -1,6 +1,6 @@
 """Unreduced CM upper and lower projections, adapting #671 and #721."""
 from argparse import ArgumentParser
-from math import gcd, lcm
+from math import lcm
 from resource import getrusage, RUSAGE_SELF
 from time import monotonic
 
@@ -66,7 +66,7 @@ def xy(poly,q,g):
     return a-b,b-c
 
 
-def top(q,block,small_block,diag=False):
+def top(q,block,small_block,diag=False,save=None):
     assert isprime(q) and q>=5
     start=monotonic()
     n=q*q
@@ -109,8 +109,15 @@ def top(q,block,small_block,diag=False):
         beta=(z-a,a-b)
     else:
         beta=xy(orbit(low,h,rotation),q,generator)
-    coefficient_content=gcd(*beta)
     a,b=beta
+    print(q,"quadratic coordinates complete",a.bit_length(),b.bit_length(),
+          f"{monotonic()-start:.2f}s",flush=True)
+    if save is not None:
+        # Save in hexadecimal before the terminal tests, so a stopped
+        # run need not re-form the relative norm.
+        with open(save,"w") as out:
+            out.write(str(q)+"\n"+hex(int(a))+"\n"+hex(int(b))+"\n")
+    coefficient_content=a.gcd(b)
     D=q if q%4==1 else -q
     W=a*(a+b)-((D-1)//4)*b*b
     Phi=fmpz_poly([int(i%q==0) for i in range(n-q+1)])
@@ -173,7 +180,7 @@ def period_half_cap(q, d, g, beta):
     B=orbit([a-b for a,b in zip(vec,dual)],d//2)
     assert all(x==A[0] for x in A)
     assert all(x==(-1)**i*B[0] for i,x in enumerate(B))
-    return gcd(A[0],B[0])
+    return A[0].gcd(B[0])
 
 
 def lower_even_cap(q, block, half=False, period=False):
@@ -198,7 +205,7 @@ def lower_even_cap(q, block, half=False, period=False):
             assert T.degree()<=0 and twist(J,g)==-J
             u,v=xy(J,q,g)
             assert 2*u==-v
-            cap=gcd(T[0],v//2)
+            cap=T[0].gcd(v//2)
         for p in (2,q):
             if cap:
                 while cap%p==0:cap//=p
@@ -212,7 +219,7 @@ def lower_even_cap(q, block, half=False, period=False):
             hnorm=orbit(h,degree,g)
             assert hnorm.degree()<=0
             others.append(hnorm[0])
-        cap=gcd(N[0],*others)
+        cap=N[0].gcd(others[0]).gcd(others[1])
     print(q,"CM degree",degree,"lower inverse support cap",cap,
           f"{monotonic()-start:.2f}s",flush=True)
     return cap
@@ -238,7 +245,7 @@ def lower_odd_cap(q, block):
         N=orbit(row,degree,g)
         assert N.degree()<=0
         vals.append(N[0])
-    cap=gcd(*vals)
+    cap=vals[0].gcd(vals[1])
     print(q,"odd group order",odd,"lower moment cap",cap,flush=True)
     if q==83 and cap==3:
         # The rational norm cap can retain different primes above the same
@@ -260,7 +267,10 @@ if __name__=="__main__":
     parser.add_argument("--half",action="store_true")
     parser.add_argument("--diag",action="store_true")
     parser.add_argument("--period",action="store_true")
+    parser.add_argument("--save-coordinates")
     args=parser.parse_args()
+    if args.save_coordinates is not None:
+        assert len(args.q)==1 and not(args.lower_even or args.lower_odd)
     for q in args.q:
         if args.lower_even:
             assert lower_even_cap(q,args.block,args.half,args.period)==1
@@ -268,4 +278,4 @@ if __name__=="__main__":
             result=lower_odd_cap(q,args.block)
             assert result>0 and result&(result-1)==0
         else:
-            assert top(q,args.block,args.small_block,args.diag)==1
+            assert top(q,args.block,args.small_block,args.diag,args.save_coordinates)==1

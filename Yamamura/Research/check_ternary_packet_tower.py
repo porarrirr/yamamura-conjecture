@@ -11,21 +11,22 @@ class TowerPacket(Packet):
     def mul(self,a,b):
         if max(a.degree(),b.degree())<=2400:
             return super().mul(a,b)
-        w=700
+        w=400 if "--conserve" in argv else 700
+        if "--adaptive" in argv and "--conserve" not in argv:
+            bits=max(1,a.height_bits(),b.height_bits())
+            w=min(max(a.degree(),b.degree())+1,max(400,500_000_000//bits))
         aa,bb=a.coeffs(),b.coeffs()
-        A=[fmpz_poly(aa[j:j+w]) for j in range(0,len(aa),w)]
-        B=[fmpz_poly(bb[j:j+w]) for j in range(0,len(bb),w)]
-        del aa,bb
         v=[0]*self.d
-        for j,x in enumerate(A):
-            for k,y in enumerate(B):
-                shift=(j+k)*w
+        for j in range(0,len(aa),w):
+            x=fmpz_poly(aa[j:j+w])
+            for k in range(0,len(bb),w):
+                y=fmpz_poly(bb[k:k+w])
                 for i,u in enumerate((x*y).coeffs()):
-                    v[(shift+i)%self.d]+=u
+                    v[(j+k+i)%self.d]+=u
         return self.rem(fmpz_poly(v))
 
 
-def ternary(n,d,k,Q,t=None):
+def ternary_weight(n,d,k,Q,t=None):
     assert d%3!=0 and k in (1,2) and n%(3**k*d)==0
     R=TowerPacket(d,Q)
     m=3**k
@@ -39,7 +40,10 @@ def ternary(n,d,k,Q,t=None):
         rows.append(R.rem(fmpz_poly(c)))
     def add(x,y):return R.rem(x+y)
     def sub(x,y):return R.rem(x-y)
-    def norm2(a,b):return sub(add(R.mul(a,a),R.mul(b,b)),R.mul(a,b))
+    def norm2(a,b):
+        t=R.mul(a,a)
+        t=add(t,R.mul(b,b))
+        return sub(t,R.mul(a,b))
     if k==1:
         a,b,c=rows
         # omega^2 = -1-omega
@@ -56,12 +60,17 @@ def ternary(n,d,k,Q,t=None):
         def om(x):return -x[1],sub(x[0],x[1])
         def op(U,V):return add(U[0],V[0]),add(U[1],V[1])
         T=cube(a)
+        if t is not None:print("ternary first cube",round(monotonic()-t,2),flush=True)
         T=op(T,om(cube(b)))
         T=op(T,om(om(cube(c))))
         H=om(mul(mul(a,b),c))
         w=norm2(R.rem(T[0]-3*H[0]),R.rem(T[1]-3*H[1]))
     if t is not None:print("ternary norm completed",m*d,round(monotonic()-t,2),flush=True)
-    return streamed_norm(d,w,Q,t)
+    return w
+
+
+def ternary(n,d,k,Q,t=None):
+    return streamed_norm(d,ternary_weight(n,d,k,Q,t),Q,t)
 
 
 def controls():
@@ -78,7 +87,7 @@ def controls():
 
 if __name__=="__main__":
     controls()
-    ks=[int(s) for s in argv[1:]]
+    ks=[int(s) for s in argv[1:] if s not in ("--adaptive","--conserve")]
     if ks:
         Q=chart_modulus()
         for k in ks:

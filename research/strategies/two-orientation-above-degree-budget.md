@@ -73,6 +73,12 @@ a shared odd prime in a nontrivial mod-8 class requires at least
 does not assert such a shared prime exists, exclude shared primes
 1 mod8, or rule out a larger cancellation profile. It adds a
 joint implication to the individual #717/#722 companion tests.
+The three-site lower bound is sharp at the ledger level: after
+the actual p0, use abstract rows with residues 3,5,7 mod16 and
+lower/upper branch depths respectively (1,0;0,1), (1,0;0,3)
+and (1,0;1,0). All three are shared odd; the two scalar residues
+are 5 mod8 and the full root is 7 mod16. This is not a realization
+by harmonic coefficients.
 The finite mod-8 reasoning is uniform whenever the two residual
 scalar charges are 7 and the residual root character is negative.
 

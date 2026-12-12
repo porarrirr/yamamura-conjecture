@@ -115,5 +115,36 @@ def certificate():
     print("20 full/compressed determinants matched exactly")
 
 
+
+def single_orbit_bands():
+    expected={
+        (4,3):{5:1},
+        (5,3):{2017:1}, (5,4):{},
+        (6,3):{7:2,29:1,1627:1}, (6,4):{7:1,193:1}, (6,5):{7:1},
+        (7,3):{2939:1,19001:1,788761:1},
+        (7,4):{53:1,127:1,3779:1,39359:1},
+        (7,5):{31:1,43:1,101:1}, (7,6):{},
+    }
+    candidate=[]
+    for (b,f),fac in expected.items():
+        assert prod(p**e for p,e in fac.items())==strip(compressed(b,f),b)
+        for p in fac:
+            assert isprime(p)
+            ff=factorint(p**f-1)
+            assert prod(q**e for q,e in ff.items())==p**f-1
+            assert all(q<2**64 and isprime(q) for q in ff)
+            for q,e in ff.items():
+                if e<2 or (q-1)%f or p>=q*q or q==p:
+                    continue
+                if pow(p,f,q)!=1 or any(pow(p,d,q)==1 for d in range(1,f)):
+                    continue
+                P=p
+                while P*p<=q*q:P*=p
+                candidate.append((b,f,p,q,q*q//P))
+    assert candidate==[(6,4,7,5,3)]
+    print("Single-orbit candidates in bands 1–7: the only numerical candidate is in its actual band 3, not 6")
+
+
 if __name__=="__main__":
+    single_orbit_bands()
     certificate()

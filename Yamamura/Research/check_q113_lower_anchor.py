@@ -69,24 +69,36 @@ def anchor(q,base):
     return W,R
 
 
-def phase_gcds(D,W,R,q):
-    # Exact cyclic Bluestein transform. The output is scaled by unit
-    # r^(−k²/2) in each row, irrelevant for the gcd.
+def phase_values(D,W,R,q):
+    # Exact cyclic Bluestein transform. The output is scaled by the units
+    # r^(−k²/2). Since q is prime, r^q=1 and r−1 is a unit, the order
+    # modulo *every* prime factor of W is q.
     assert (R-1).gcd(W)==1
     powers=[fmpz(1)]
     for _ in range(q):
         powers.append(powers[-1]*R%W)
     assert powers.pop()==1
-    assert all((x-1).gcd(W)==1 for x in powers[1:])
     tri=[(i*i*((q+1)//2))%q for i in range(q)]
     P=fmpz_poly([(D[i]*powers[tri[i]])%W for i in range(q)])
     Q=fmpz_poly([powers[(-j)%q] for j in tri])
     C=P*Q
-    out=[W.gcd((C[k]+C[k+q])%W) for k in range(1,q)]
+    out=[(C[k]+C[k+q])%W for k in range(1,q)]
     for k in (1,(q-1)//2,q-1):
-        z=(C[k]+C[k+q])*powers[tri[k]]%W
-        assert z==evaluate(D,powers[k],W)
+        assert out[k-1]*powers[tri[k]]%W==evaluate(D,powers[k],W)
     return out
+
+
+def phase_gcds(D,W,R,q):
+    return [W.gcd(x) for x in phase_values(D,W,R,q)]
+
+
+def complete_phase_gcd(D,W,R,q):
+    values=phase_values(D,W,R,q)
+    G=combine_phase_gcds(values,W)
+    # If the product is a unit, every individual phase is a unit.
+    individual=[1]*(q-1) if G==1 else [W.gcd(x) for x in values]
+    assert combine_phase_gcds(individual,W)==G
+    return G,individual
 
 
 def combine_phase_gcds(gcds,W):
@@ -196,8 +208,7 @@ def main():
     if a.row:
         D=fmpz_poly([fmpz(int(s,16)) for s in a.row.read_text().splitlines()])
         independent_full_grid(a.q,D)
-        output=phase_gcds(D,W,R,a.q)
-        G=combine_phase_gcds(output,W)
+        G,output=complete_phase_gcd(D,W,R,a.q)
         if a.q<=7:
             assert G==W.gcd(fmpz_poly([1]*a.q).resultant(D))
         print("phase gcds not equal to one:",[(i,g) for i,g in enumerate(output,1) if g!=1],

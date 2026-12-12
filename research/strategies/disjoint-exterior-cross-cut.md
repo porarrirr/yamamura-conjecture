@@ -117,6 +117,42 @@ For instance $t=1$ is detected by the single short test
 $P_b((-1)^d b)\equiv0\bmod p$. It imposes
 $\log q=O(b\log b)$ in the exponent-one region.
 
+## Two uniform moving-band corollaries
+
+For arbitrary defect choose the smaller of the exterior sizes $f$
+and $d-2f$. It is at most $\lfloor d/3\rfloor$.
+Writing $\beta=3/2^{2/3}$, the binomial bound
+$\binom{d}{k}\le (3/2)^d2^k\le\beta^d$ follows by taking the
+$k$-th term in the binomial distribution with parameter $1/3$.
+Also $\log L_b\le2b\log4$: for each dyadic interval $(u,2u]$,
+its intervening prime powers contribute to the denominator-free
+binomial coefficient $\binom{2u}{u}\le4^u$, by the factorial
+valuation formula. Summing dyadically and rounding $b$ up
+gives the stated bound.
+The smaller determinant therefore has
+$\log |E|\le6b\log(2)\,\beta^{b-1}$, since the two possible
+targets have absolute value at most $b$ and every eigenproduct
+has absolute value at most $2^k$. From $q^2\mid p^f-1$, any
+cross contact requires
+$$
+ \log q< \tfrac32\log(2)\, b^2\,\beta^{b-1}.
+$$
+This is a uniform disjoint-orbit bound, without assuming fixed defect.
+
+For even $f$, every exact cross contact forces not just division
+of the reciprocal resultant but **$p^{2f}$** division: the two
+distinct inverse-stable orbits give nullity at least $2f$ of
+the integer Sylvester matrix modulo $p$, so at least $2f$
+Smith invariants are divisible by $p$. The archimedean
+Hadamard bound for the reciprocal resultant of the integer
+$L_bP_b$ is $\log|\operatorname{Res}|\le
+2(b-1)\log(\sqrt b\,L_b)=O(b^2)$. Its determinant is nonzero
+since the original roots are strictly outside the unit circle
+and their inverses strictly inside. Since $4\log q<2f\log p$,
+this even-degree sector requires $\log q=O(b^2)$ irrespective
+of the leading exponent. Neither estimate detects or excludes
+an individual angular sign when there is no cross contact.
+
 ## Exact certified ranges and status
 
 The default replay checks **all prime squares and both conductor

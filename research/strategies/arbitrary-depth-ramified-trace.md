@@ -286,3 +286,9 @@ remaining prescribed degrees.
 python3 Yamamura/Research/check_arbitrary_ramified_trace.py
 python3 scripts/verify.py
 ```
+
+As a separate beyond-gap cross-check, the actual (not odd-square)
+degrees 847 and 10285 from #705 give first-weight layer depths
+(31,121) at the identity for p=11 and (30,330) at the root
+reducing to 3 for p=11, respectively. The new checker reproduces
+both with independent Eisenstein angular evaluation.

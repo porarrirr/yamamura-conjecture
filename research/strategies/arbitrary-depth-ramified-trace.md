@@ -1,0 +1,172 @@
+# All-depth ramified trace compression at every odd degree prime
+
+Scope #1 comment 7649134034. This removes the denominator-gap
+hypothesis from the computational reduction of #700/#704 at
+degree primes. It does not remove all those primes from the
+global conditions: their shortened local forms can still have
+nontrivial Hasse signs. No fixed target, Result, graph or route
+change.
+
+Let p be odd, n=p^s m with p∤m, and K the unramified field of
+a tame stationary orbit y^m=1. Each wild conductor p^j contributes
+L_j=K(t_j), where t_j is primitive of order p^j. The j=0 component
+is already a K-line, and it is omitted exactly when y=1. The two
+trace coefficients for the j≥1 components in #693/#704 are
+A(y t_j) and (1-y t_j) A(y t_j), where A=L_n F_n. The following
+applies to any nonzero coefficient a∈L_j, at any depth.
+
+## Exact reduction to at most two K-lines per layer
+
+Write F=K(t_1), e=p−1, m_j=p^(j−1) and t_j^m_j=t_1.
+The extension L_j/F is totally ramified of odd degree m_j.
+Restriction of squareclasses is an isomorphism: the residue
+fields coincide, their units modulo squares are determined by
+residues, and normalized valuation is multiplied by the odd m_j.
+Norm is its inverse since it takes a scalar to its odd power.
+Consequently a is square-equivalent in L_j to N_(L_j/F)(a).
+
+In the F-basis 1,t_j,…,t_j^(m_j−1), the unweighted trace Gram
+has the line ⟨m_j⟩ and (m_j−1)/2 hyperbolics. Indeed the traces
+of t_j^i vanish unless m_j divides i; then the paired positive
+indices sum to m_j. Multiplying by the descended coefficient
+and transferring to K preserves hyperbolicity. This leaves
+the F/K trace with coefficient b=m_j N_(L_j/F)(a).
+
+Put pi_0=1−t_1. The identity ∏_(i=1)^(p−1)(1−t_1^i)=p
+and Wilson's theorem give pi_0^e/(−p)≡1 modulo pi_0. It has
+a unique e-th root congruent to 1, by Hensel. Dividing pi_0
+by that root gives a uniformizer pi with pi^e=−p and
+pi_0/pi≡1. The norm of lambda=1−t_j from L_j to F is pi_0,
+from the product over X^m_j−t_1.
+
+Let d=v_lambda(a), with v_lambda(lambda)=1, and
+alpha be the nonzero residue of a/lambda^d. The exponent of
+b in pi is e(j−1)+d. The angular squareclass of b in the common
+residue field is represented by (−1)^(j−1) alpha: the norm of
+the angular unit raises its residue to the odd m_j, and
+m_j/pi^(e(j−1))=(−1)^(j−1). Therefore b is square-equivalent
+in F to u pi^(d mod 2), where u is any K-unit with residue
+(−1)^(j−1) alpha (even an arbitrary lift of that squareclass
+suffices).
+
+Now compute the trace Gram in 1,pi,…,pi^(e−1). Tr(pi^k)
+vanishes for k not divisible by e, since F/K is Kummer with
+the e-th roots of unity in K.
+
+* If d is even, the lines are **⟨e u, −p e u⟩**, from the fixed
+  indices 0 and e/2. The other indices pair to hyperbolics.
+* If d is odd, indices pair by i↔e−1−i with no fixed index.
+  The whole form is hyperbolic.
+
+Including the hyperbolics from L_j/F, the exact K-isometry is
+those two lines plus (e m_j−2)/2 hyperbolics in the first case,
+and e m_j/2 hyperbolics in the second. These counts must be
+retained when computing determinant and Hasse signs; an
+arbitrary single hyperbolic is not dropped from determinant
+bookkeeping. Transfer to Q_p is now needed only on K-lines,
+and on hyperbolic planes, whose transfer is hyperbolic of
+multiplied rank. Standard odd-place Hilbert-symbol formulae
+compute the two signs from the resulting orthogonal sums.
+
+For y≠1 the second harmonic coefficient has the same depth d
+and multiplies alpha by 1−y in the residue field. For y=1 it is
+lambda times the first: this flips d mod 2 and preserves alpha.
+Thus in each identity layer exactly one of the two forms is
+hyperbolic, without any bound on v_p(A(1)). For y≠1 the
+tame-only line is evaluated directly; all layers are included.
+
+## Uniform determinant simplification at odd-square degrees
+
+Let f=[K:Q_p], E_j=(p−1)m_j and let eta_j be 1 at even depth
+and 0 at odd depth. The determinant squareclass of a whole
+ramified layer after transfer is exactly
+
+    (−1)^(f E_j/2) p^(f eta_j).
+
+For odd d the layer is hyperbolic. For even d, the unramified
+trace of the first line is a rank-f unit form Q, and the second
+is −pQ; their product determinant is (−p)^f det(Q)^2.
+Multiplying the transferred hyperbolic determinant gives the
+displayed expression. In particular **the angular residue has
+no effect on the normalized unit of any ramified layer**.
+
+For n an odd square, s=v_p(n) is even and
+Σ_(j=1)^s E_j=p^s−1 is a multiple of eight. Therefore the product
+of the ramified determinants of each tame orbit has **square
+unit part**. For the full discriminant at an odd degree prime,
+the only potentially nonsquare unit part comes from the
+unramified nonidentity j=0 terms. The known discriminant of the
+critical trace algebra is a square in this setting, so the
+conclusion applies to its weighted determinant and to the
+actual resultant squareclass. No depth bound is used.
+
+For the identity orbit K=Q_p let r be the number of even-depth
+layers for A and beta=chi_p(−1). Write
+u_j=(−1)^(j−1) alpha_j as an angular squareclass.
+The two identity Hasse signs are
+
+    beta^binom(r,2)     ∏_(d_j even) chi_p(u_j),
+    beta^binom(s−r,2)   ∏_(d_j odd)  chi_p(u_j).
+
+To see this, a single even-depth layer has sign
+beta^(E_j/2)chi_p(u_j), by its two lines and hyperbolics, and an
+odd-depth layer has sign +. In crossing two layer determinants,
+one obtains beta^(eta_i eta_j + (E_j/2) eta_i + (E_i/2) eta_j).
+All E_j/2 have the same parity; the linear cross exponents
+cancel the internal beta powers because s is even. For the
+second weight parity flips, with unchanged initial alpha.
+In particular the product of the two identity signs is
+beta^r ∏_j chi_p(alpha_j); when this identity determinant has
+even valuation the beta^r drops out. This is a formula for the
+identity orbit, not a claim that the other tame orbits have
+sign + or that the global signs are independent.
+
+## First digit, without taking a norm
+
+Write the coefficient in the integral Eisenstein basis
+a=Σ c_i lambda^i, 0≤i<e m_j, with c_i in the unramified field
+K. This basis is obtained by reducing the transformed
+polynomial modulo the monic Φ_(p^j)(1−X). The values
+e m_j v_p(c_i)+i are distinct because their residues modulo
+e m_j are the indices. If i is the unique minimizer and
+k=v_p(c_i), then d=e m_j k+i. The first digit is
+alpha=(−1)^k times the residue of c_i/p^k. Indeed
+p/lambda^(e m_j)≡−1: the Eisenstein equation is monic with
+constant p and all other nonleading coefficients in p.
+This is exact at any depth, with enough local precision
+to see the unique minimum.
+
+The full resultant valuation at p is the sum of d times the
+unramified degree of each tame orbit, plus the j=0 terms;
+the ramified field norm does not multiply d by an extra
+ramification index. Unit classes, including even-valuation
+cases, follow from the compressed trace form. The L_n scale
+must be retained if comparing the actual Hasse pair.
+
+## Checks and limits
+
+The independent checker builds the complete integer trace
+Gram using Ramanujan sums, diagonalizes it p-adically, then
+compares determinant squareclass, Hasse sign, and exact
+valuation with the compressed prediction. It includes 126
+deep synthetic weighted Gram comparisons (some depths above
+three wild basis lengths, with both parity and orientation),
+eight individual actual harmonic branches at n=25,225,441,
+and 270 identity-layer determinant and paired-Hasse controls. A separate all-orbit calculation at n=111²,p=37 gives exact norm valuations 1369 and 1371 for the two weights, normalized determinant square unit in both, and both actual odd-place Hasse signs −1.
+The synthetic coefficients are not harmonic counterexamples.
+Lean checks odd-power squareclass algebra, the pairing
+arithmetic and uniqueness of the Eisenstein index. The local
+field and trace identifications above are written mathematics.
+
+The new result makes both local signs computable by a bounded
+number of short lines per orbit even at non-shallow ramified
+contacts. It does not imply a nontrivial local class for every
+n, nor say anything about tame collisions outside degree
+primes. The next obligation is to force one of the resulting
+weighted parity or angular sums to be nontrivial in all
+remaining prescribed degrees.
+
+```sh
+python3 Yamamura/Research/check_arbitrary_ramified_trace.py
+python3 scripts/verify.py
+```

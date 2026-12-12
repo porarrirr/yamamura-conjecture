@@ -5,7 +5,7 @@ from sys import argv
 from time import monotonic
 from flint import fmpz,fmpz_poly
 from sympy import factorint, primitive_root
-from check_mixed_inert_packet_overlap import N, folded, phi, saturate
+from check_mixed_inert_packet_overlap import N, folded, phi, saturate, lcm_denominators
 from check_inert_overlap_exact import relative
 
 
@@ -38,7 +38,23 @@ class Ring:
         return fmpz_poly([z if -h<=z<=h else ((z+h)%Q)-h for z in v])
 
     def mul(self,A,B):
+        if "--lowmem" in argv and max(A.degree(),B.degree())>420:
+            return self.blocked_mul(A,B,400)
+        if "--block" in argv and max(A.degree(),B.degree())>3000:
+            return self.blocked_mul(A,B)
         return self.rem(A*B)
+
+    def blocked_mul(self,A,B,w=1200):
+        a=A.coeffs(); b=B.coeffs()
+        a=[fmpz_poly(a[j:j+w]) for j in range(0,len(a),w)]
+        b=[fmpz_poly(b[j:j+w]) for j in range(0,len(b),w)]
+        v=[0]*self.d
+        for i,u in enumerate(a):
+            for j,t in enumerate(b):
+                k0=(i+j)*w
+                for k,x in enumerate((u*t).coeffs()):
+                    v[(k0+k)%self.d]+=x
+        return self.rem(fmpz_poly(v))
 
     def auto(self,A,g):
         out=[0]*self.d
@@ -62,8 +78,10 @@ def cubic_norm(d,A,Q):
     a,b,e=(S.rem(fmpz_poly(c[i::3])) for i in range(3))
     def cube(u):
         return S.mul(S.mul(u,u),u)
-    return S.rem(cube(a)+cube(b).left_shift(1)+cube(e).left_shift(2)
-                 -3*S.mul(S.mul(a,b),e).left_shift(1))
+    out=cube(a)
+    out=S.rem(out+cube(b).left_shift(1))
+    out=S.rem(out+cube(e).left_shift(2))
+    return S.rem(out-3*S.mul(S.mul(a,b),e).left_shift(1))
 
 
 def modular_norm(d,A,Q,t=None):
@@ -90,6 +108,33 @@ def modular_norm(d,A,Q,t=None):
     return A[0]%Q
 
 
+def stream_cubic(n,Q,t=None):
+    assert n%9==0
+    R=Ring(n//3,Q)
+    if n==N:
+        L=lcm_denominators()
+    else:
+        from math import lcm
+        L=fmpz(lcm(*range(1,n+1)))
+    def slice(j):
+        c=[fmpz(0)]*(n//3)
+        if j==0:c[0]=L+L//n
+        for k in range(j if j else 3,n,3):
+            c[k//3]+=L//k
+        return R.rem(fmpz_poly(c))
+    a,b,c=(slice(j) for j in range(3))
+    if t is not None: print("streamed cubic slices",round(monotonic()-t,2),flush=True)
+    def cube(u):
+        return R.mul(R.mul(u,u),u)
+    x=cube(a)
+    if t is not None: print("first cube",round(monotonic()-t,2),flush=True)
+    x=R.rem(x+cube(b).left_shift(1))
+    x=R.rem(x+cube(c).left_shift(2))
+    x=R.rem(x-3*R.mul(R.mul(a,b),c).left_shift(1))
+    if t is not None: print("streamed cubic contraction",round(monotonic()-t,2),flush=True)
+    return modular_norm(n//3,x,Q,t)
+
+
 def controls():
     from random import Random
     rng=Random(53361);cnt=0
@@ -100,18 +145,30 @@ def controls():
                 assert modular_norm(d,A,fmpz(Q))==relative(d,A)%Q
                 cnt+=1
     print("modular stride norm controls",cnt,flush=True)
+    for d in [33,77,121,147,231,847]:
+        R=Ring(d,fmpz(1001))
+        for w in [3,7,32]:
+            a=R.rem(fmpz_poly([rng.randrange(-100,101) for _ in range(d)]))
+            b=R.rem(fmpz_poly([rng.randrange(-100,101) for _ in range(d)]))
+            assert R.blocked_mul(a,b,w)==R.rem(a*b)
+    for n in [9,45,63,99,189,225]:
+        from math import lcm
+        L=lcm(*range(1,n+1))
+        A=fmpz_poly([L]+[L//j for j in range(1,n+1)])
+        assert stream_cubic(n,fmpz(65537))==relative(n,A)%65537
+    print("blocked convolution / streamed cubic controls 18 / 6",flush=True)
 
 
 if __name__=="__main__":
     if "--controls" in argv:
         controls()
-    ds=[int(k) for k in argv[1:] if k!="--controls"]
+    ds=[int(k) for k in argv[1:] if k not in ("--controls","--block","--lowmem")]
     if ds:
         _,Q,_=[fmpz(int(s,16)) for s in Path('/tmp/yam33-chart.hex').read_text().splitlines()]
         for d in ds:
             assert d not in (1,33) and N%d==0
             t=monotonic()
-            B=modular_norm(d,fmpz_poly(folded(d)),Q,t)
+            B=stream_cubic(N,Q,t) if d==N and "--block" in argv else modular_norm(d,fmpz_poly(folded(d)),Q,t)
             H=Q.gcd(B)
             print("cross modular norm",d,"gcd bits",H.bit_length(),"seconds",round(monotonic()-t,2),flush=True)
             Q=saturate(Q,H)

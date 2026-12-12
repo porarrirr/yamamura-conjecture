@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact trace-pair projections and the split norm-pencil alignment check."""
 import argparse
-from math import gcd, isqrt
+from math import gcd, isqrt, lcm
 from time import monotonic
 from flint import fmpq as Q, fmpq_poly as QP, fmpz_poly as Z, fmpz, nmod_poly
 
@@ -166,6 +166,13 @@ def isolated_239():
   v=v*w%m
   u=(u+pow(j,-1,m)*v)%m
  assert u==317426548004449==p*12611521
+ G=(X**n-1)//(X-1)
+ regular=int((G//(X-a)).resultant(F))
+ L=lcm(*range(1,n+1))%p
+ assert regular==20416196 and L==20763637
+ assert n*regular*12611521%p==700700
+ assert pow(regular,(p-1)//2,p)==1
+ assert pow(1-a,(p-1)//2,p)==1 and pow(L,(p-1)//2,p)==p-1
  print("239^2: p=25169569 has exactly one depth-one contact; odd rational valuation",
        flush=True)
 

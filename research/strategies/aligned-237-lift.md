@@ -1,0 +1,38 @@
+# Cut high-conductor overlaps by a prescribed lower-root fibre
+
+Refs #1, #711 and #725. The actual polynomial and all conductors stay fixed. This addresses the exceptional fully lifted overlap, not the lower nonlifted sectors already removed by #711.
+
+Let \(n=237^2\), \(q=79\), \(L=\operatorname{lcm}(1,\ldots,n)\), \(A=LF_n\). With \(W_{79}=N(A(\zeta_{79}))\), remove the known anchors at \(1423\) and \(1324158817\) as in #711, and call the quotient \(S\). Every rational prime \(p\mid S\) is split at 79, and there is a unique residue \(R\) at which the conductor-79 contact occurs. Specifically the cofactor numerators \(J,J_X\) from the additive pencil give \(R=J_X/J\) in \(\mathbb Z/S\mathbb Z\), verified by the exact unit/gcd, order and evaluation checks. No factoring of \(S\) is used. This access to one root for **every** \(p\mid S\), including unknown factors, allows a different gcd from the absolute high-conductor norm.
+
+For a tame order \(t\in\{1,3,9\}\), any primitive \(q^2t\)-th root decomposes uniquely as \(x\eta\), where \(x\) has order \(q^2\) and \(\eta\) has order \(t\). Its wild projection to \(q\)-torsion is \(x^q\). For each chosen \(k\in(\mathbb Z/q)^\times\), form over \(\mathbb Z/S\)
+\[
+B_y(X)=\prod_{\eta\in\mu_t^{\mathrm{prim}}} A(X\eta)\pmod{X^q-y},\qquad
+y=R^k .
+\]
+The root criterion is the single scalar
+\[
+C_{t,k} = \prod_{j=0}^{q-1} B_y(XR^j) \pmod{X^q-y}.
+\]
+Indeed in every residue field over \(p\mid S\), \(R\) has order \(q\), and every root of \(X^q-y\) in an algebraic closure is \(x R^j\) for any chosen root \(x\). The tame product includes precisely the primitive tame coordinates. Thus \(p\mid C_{t,k}\) if and only if there is a high-conductor contact whose wild projection is \(R^k\). This equivalence also holds geometrically in nonsplit residue fields; one does not assume \(x\) lies in \(\mathbb F_p\). Since \(R^j-1\) is a unit modulo \(S\) for \(0<j<q\), the invariant norm product is a scalar modulo \(S\), not merely a scalar modulo each prime. This is how \(\gcd(S,C_{t,k})\) is certified without factoring and without constructing the large upper absolute norm.
+
+For evaluating a fibre coefficient, first group the denominators \(j\) by their residue modulo \(q\) and their tame exponent modulo \(t\). They form a short progression modulo \(qt\). Write \(\ell\) for its least common multiple; compute the powers-of-\(y\) dot product with the small weights \(\ell/j\), then multiply once by the common factor \(L/\ell\). The constant coefficient is incorporated by adding \(\ell\) before that last multiplication. This reproduces the full global-\(L\) fold but avoids one nearly full-\(L\) multiplication per denominator. The nine independent little controls compare the two formulations, and the full-size benchmark compares their elapsed evaluation times. Here \(L\) has 81,012 bits; the largest progression denominator has only 5,197, 2,306 or 892 bits in tame orders 1, 3 or 9.
+
+The modulus \(2S\) is an implementation choice: represent \(y,R\) by their odd lifts. The resulting equations reduce to the same ones modulo \(S\); the test checks that every positive-degree norm coefficient vanishes modulo \(S\). The large modular multiplication is implemented as an exact centered integer polynomial convolution followed by reduction of its low and high coefficients using \(X^q=y\). This avoids the much slower generic modular-polynomial path in the large-composite-modulus benchmark. Over this monic quotient, multiplication never divides. The tame-3 norm is the short quadratic formula \(u^2-uv+v^2\) for an element \(u+v\eta\); the tame-9 norm first uses the cubic product from adjoining a cube root to the tame-3 ring and then the same quadratic step. The powers of the wild rotation are accumulated by doubling \(P_{2j}=P_j\,\sigma^j(P_j)\) and \(P_{2j+1}=P_{2j}\,\sigma^{2j}(P_1)\), leaving only a degree-\((q-1)\) polynomial at any one step. At fixed \(k\) this is logarithmically many ring multiplications in \(q\). No inverse modulo a potentially zero-divisor-bearing integer is required in this upper norm.
+
+## Why square gcds are sufficient
+
+For each \(p\mid S\) the order-\(q\) root \(R\) and its distinct powers modulo \(p\) lift uniquely to roots in \(\mathbb Z_p\), since \(p\ne q\); the verified residue modulo \(p^{v_p(S)}\) agrees with this lift by uniqueness. The upper cyclotomic contribution decomposes locally into all wild fibres \(X^q-R^k\), \(1\le k<q\), with the primitive tame factors. If \(v_p(S)\) is odd, then to cancel at least one actual upper fibre valuation must be odd, provided the lower cross-conductor exclusions of #711 and #725 apply. For such a fibre the valuation of the computed gcd equals
+\[
+\min\{v_p(S),v_p(C_{t,k})\},
+\]
+which is odd if both arguments are odd. Therefore a *square* gcd is sufficient to forbid odd cancellation via that fibre at any prime occurring oddly in \(S\); being 1 is stronger but not necessary. In particular a certificate that all \(3(q-1)\) fibre gcds are squares would give a full odd valuation from the already verified nonsquare \(S\) without identifying a rational prime. This is a precise arithmetic endpoint, not established by a partial set of fibre checks.
+
+## Replay
+
+Use Python 3.12 and python-flint 0.9.0. The script checks the SHA-256 of the immutable lower-cofactor dependency before loading it. A fresh replay is
+```sh
+git show 7ea557ca0e4df9ea33953886ed28fd0fa9f89db6:Yamamura/Research/check_forced_companion_isolation.py >/tmp/lower237.py
+python3 Yamamura/Research/check_aligned_237_lift.py --dependency /tmp/lower237.py --rotation 1 78 --tame 1 3 9
+python3 scripts/verify.py
+```
+If the old draft head is not present in the local clone, fetch that exact commit or download its single file from its immutable GitHub URL; the hash in the script validates bytes. The default without a dependency only runs the independent small CRT controls. Passing `--cache` lets later experiments reuse the lower coordinate; omit it for an independent check.

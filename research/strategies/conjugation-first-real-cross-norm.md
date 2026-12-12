@@ -178,3 +178,12 @@ packets. Only 17787 and 53361 still need full cross cuts.
 No lifetime or parity claim is made about the unresolved
 intersection. This run needed no factorization of \(Q\) and did
 not expand the absolute integer norm \(W_{5929}\).
+
+For a long two-stage replay, **--stage-output /tmp/stage.hex**
+saves the verified first-stage polynomial locally before the
+tail. Continue that same saved computation with **--resume
+/tmp/stage.hex --stage-sha256 HASH**, using the hash printed
+by the original run. The reader checks configuration, hash,
+coefficient height, and three unused primes. This is local
+checkpoint integrity, not a substitute for a full CRT replay
+from untrusted data. No large intermediate is committed.

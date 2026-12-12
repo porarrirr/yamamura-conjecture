@@ -33,6 +33,24 @@ theorem odd_weight_of_two_nonconstant_margins (a b r s : ℤ)
         (by omega) (by omega) (by omega) (by omega)
     nlinarith
 
+private theorem weight_small_row (a b r s : ℤ)
+    (hb : 2 ≤ b) (hr : 1 ≤ r) (hs : 1 ≤ s) (hsmall : 2*r ≤ a) :
+    a+b-2 ≤ r*(b-s)+(a-r)*s := by
+  have hn := mul_nonneg (show 0 ≤ s-1 by omega) (show 0 ≤ a-2*r by omega)
+  have hm := mul_nonneg (show 0 ≤ r-1 by omega) (show 0 ≤ b-2 by omega)
+  nlinarith
+
+/-- A line-free nonzero two-axis silent array has this minimum weight,
+whether or not its parity is odd. -/
+theorem weight_of_two_nonconstant_margins (a b r s : ℤ)
+    (hb : 2 ≤ b) (hr : 1 ≤ r) (hr' : r<a) (hs : 1 ≤ s) (hs' : s<b) :
+    a+b-2 ≤ r*(b-s)+(a-r)*s := by
+  by_cases hsmall : 2*r ≤ a
+  · exact weight_small_row a b r s hb hr hs hsmall
+  · have H := weight_small_row a b (a-r) (b-s) hb
+        (by omega) (by omega) (by omega)
+    nlinarith
+
 theorem septimal_seventeen_odd_weight (r s : ℤ)
     (hr : 1 ≤ r) (hr' : r<7) (hs : 1 ≤ s) (hs' : s<17)
     (hodd : (r+s)%2=1) :

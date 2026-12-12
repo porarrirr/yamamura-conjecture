@@ -13,7 +13,7 @@ from flint import fmpz, fmpz_poly
 from sympy import Poly, cyclotomic_poly, divisors
 
 N = 231**2
-DEPENDENCY = "a56dd8411cdaba0c82a69e3318b3046452f687f100766a3a65b7b9ebf63344e8"
+DEPENDENCY = "3aeb4b281f2195439d982e22b2e7f333afeb312ea118f28ef8ff38ecaef9ed30"
 
 
 def helper(path):
@@ -168,7 +168,7 @@ def check_symbols(n, row):
     return a,b,ratio
 
 
-def checkpointed_packet(mod, n, e, L, p):
+def checkpointed_packet(mod, n, e, L, p, ascending=False):
     if p.exists():
         d, values = mod.read_record(p)
         assert d >= 1 and e % d == 0 and len(values) == 2
@@ -180,10 +180,21 @@ def checkpointed_packet(mod, n, e, L, p):
         d = e
         values = (mod.tensor(d).reduce(mod.harmonic(n, d, L)), fmpz_poly([1]))
         mod.write_record(p, d, values)
-    return mod.resume_norm(d, values, p)
+    if not ascending:
+        return mod.resume_norm(d, values, p)
+    t = monotonic()
+    while d > 1:
+        ring = mod.tensor(d)
+        q = min(ring.factors)
+        values = ring.descend(values, q)
+        d //= q
+        mod.write_record(p, d, values)
+        print("ascending relative step", q, d, round(monotonic()-t, 3), flush=True)
+    assert all(f.degree()<=0 for f in values)
+    return tuple(f[0] for f in values)
 
 
-def exact_cut(mod, store, through, replay, pairwise, seal_through, checkpoints, extension_only):
+def exact_cut(mod, store, through, replay, pairwise, seal_through, checkpoints, extension_only, ascending):
     L = lcm(*range(1, N+1))
     ds = rows(N, through)
     store.mkdir(parents=True, exist_ok=True)
@@ -194,7 +205,7 @@ def exact_cut(mod, store, through, replay, pairwise, seal_through, checkpoints, 
         if replay and not p.exists():
             if checkpoints is not None:
                 checkpoints.mkdir(parents=True, exist_ok=True)
-                val = checkpointed_packet(mod, N, e, L, checkpoints/f"relative-{N}-{e}.tensor")
+                val = checkpointed_packet(mod, N, e, L, checkpoints/f"relative-{N}-{e}.tensor", ascending)
             else:
                 val = mod.norm(e, (mod.harmonic(N, e, L), fmpz_poly([1])), trace=True)
             assert mod.modular_packet_controls(N, e, val, L) >= 2
@@ -207,7 +218,7 @@ def exact_cut(mod, store, through, replay, pairwise, seal_through, checkpoints, 
         row.append(vals)
         print(e, [(x.bit_length(), mod.digest(x)) for x in vals], round(monotonic()-t, 3), flush=True)
     if extension_only:
-        assert seal_through in (847, 1617) and through > seal_through
+        assert seal_through in (847, 1617, 2541, 4851) and through > seal_through
         assert not pairwise
         m = [w//full_part(w, 2*N) for w, _ in row]
         print("assumed exact prefix through", seal_through, flush=True)
@@ -246,6 +257,7 @@ if __name__ == "__main__":
     p.add_argument("dependency", type=Path)
     p.add_argument("--records", type=Path)
     p.add_argument("--checkpoints", type=Path, help="atomic relative checkpoints for --replay")
+    p.add_argument("--ascending", action="store_true", help="in checkpointed replay, descend the smallest prime first")
     p.add_argument("--through", type=int, default=1089)
     p.add_argument("--replay", action="store_true", help="compute missing packet records")
     p.add_argument("--pairwise", action="store_true")
@@ -256,4 +268,4 @@ if __name__ == "__main__":
     controls(mod)
     if opt.records:
         exact_cut(mod, opt.records, opt.through, opt.replay, opt.pairwise, opt.seal_through,
-                  opt.checkpoints, opt.extension_only)
+                  opt.checkpoints, opt.extension_only, opt.ascending)

@@ -118,37 +118,41 @@ global reciprocity assembly and geometric support arguments are written proofs.
 
 ## Actual unbounded-prime cut at $n=231^2$
 
-Starting with the 18 conductors through 847 from #848, the three new packets
-1089, 1617 and 2541 each have internal gcd 1 and cross gcd 1 against the full
+Starting with the 18 conductors through 847 from #848, the four new packets
+1089, 1617, 2541 and 4851 each have internal gcd 1 and cross gcd 1 against the full
 prime-to-$2n$ product of the preceding packets. This is stronger than their
 previous order-three cross checks (#849/#853). The prefix product for the
 first extension has 190,893,774 bits. Both internal and cross tests are
-ordinary exact gcds on the unfactored integers. The complete **21-packet**
+ordinary exact gcds on the unfactored integers. The complete **22-packet**
 union therefore has tame collision support exactly $\{43\}$; it is the
 old order-7/order-21 cross case. This statement has no bound on the prime.
-It is not an exclusion of the five omitted conductors
-4851, 5929, 7623, 17787, and 53361.
+It is not an exclusion of the four omitted conductors
+5929, 7623, 17787, and 53361.
 
 | New conductor | Bits of $W_i$ | Bits of $J_i$ | SHA-256 of unsigned big-endian $W_i$ |
 |---|---:|---:|---|
 | 1089 | 50,802,491 | 50,725,527 | aeb66d33e17dab2f5e13257ddda9eb96392a91e0fd1256e9de69abcb7846a67f |
 | 1617 | 64,657,715 | 64,580,751 | cad0a398f334f27f2826d9bf2fe73e704e9d0e307a7da7ae8f6138a811dde65c |
 | 2541 | 101,604,981 | 101,528,017 | a084a6d3d0edb52d16f1d4479d3f60f8645b661113392dda0ae37c6ad84afcc2 |
+| 4851 | 193,973,144 | 193,896,182 | 1db9e1ea8418ed4c3d63c3f56924df10bba20e875c3743d6313c8888fea23c3e |
 
 The SHA-256 digests for the unsigned big-endian magnitudes of the first jets are
 b07469ad54257ec366209a223e2c6341d0f17b1a23b9ee30fb4c236f3e9e1b54,
-4456658295ce3923f4c46a4f610813add062bd3c57392230588b5739f7e11d92, and
-b0717cc79c34a5290f79e3982e6d29b0574767b426a6777ecdb3cb2c298e1917.
+4456658295ce3923f4c46a4f610813add062bd3c57392230588b5739f7e11d92,
+b0717cc79c34a5290f79e3982e6d29b0574767b426a6777ecdb3cb2c298e1917, and
+b602563be5c27b353c01b67aa0ab24b548439efc17627e51d4a75a926d4466b5.
 A complete independent batch join passed through 1617 (158.943 s under
 contention); adding 2541 took 52.873 s for the internal and rolling
 cross gcds with modular controls. The 2541 relative norm itself took
-373.368 s under contention, not an isolated speed benchmark.
+373.368 s under contention, not an isolated speed benchmark. For 4851
+the exact internal gcd and the cross gcd against the entire 407,958,959-bit
+21-packet product both equal 1 (111.575 s including modular checks).
 Independent modular controls compare resultant and first jet for every
 included packet. Fresh replay (reuses exact per-packet checkpoints
 on a second run):
 
     TENSOR_BLOCK_BYTES=33554432 python3 Yamamura/Research/check_packet_collision_ledger.py \
-      /tmp/tensor.py --records /tmp/records-231 --through 2541 --replay --seal-through 847
+      /tmp/tensor.py --records /tmp/records-231 --through 4851 --replay --seal-through 847
 
 The complete unresolved claim is whether the omitted packets have any
 further collision with one another, internally, or with this certified
@@ -162,7 +166,7 @@ both signs must be tested before drawing a conclusion.
 
 
 For a known exact prefix, add `--extension-only --seal-through 1617` with
-a larger `--through`. The checker marks its reliance on that prefix and
+a larger `--through` (or use `--seal-through 2541` for the established 21 packets). The checker marks its reliance on that prefix and
 checks each new internal gcd and its cross gcd against the total prior
 product. Omit `--extension-only` for an independent batch check.
 With `--replay --checkpoints /tmp/checkpoints-231`, each completed
@@ -170,3 +174,36 @@ relative step is written atomically. A conductor divisible by 9 starts
 with the exact cubic section descent; the next run can resume a
 completed step. Replays at 9 and 25 test this checkpoint path and
 reopening the saved last step against the direct packet results.
+
+
+### Independent terminal verification for 4851
+
+The ascending descent sequence is 3,3,7,7,11; the first step is the
+wild cubic. Use `--ascending --checkpoints DIR` with `--replay` to
+request this ordering. The same checkpoints through 11 were checked
+by two separately run ascents with different block caps. The last absolute norm and jet
+were computed in two ways: the original Galois descent with a
+16 MiB block cap and one FLINT thread, and a determinant on the
+real degree-five subfield using fraction-free first-order elimination.
+Both pairs match exactly and pass the independent machine-prime
+controls. These runs took 142.476 s / 2,041,008 KiB and 137.945 s /
+1,529,164 KiB respectively under contention. A concurrent 128 MiB,
+two-thread original final step exited 137; this was a resource
+failure, not a nonzero gcd or an unverified arithmetic substitute.
+
+For the second route pair (A) with its image under (Xmapsto X^{-1}),
+and differentiate that product before taking the real norm. With
+(T=X+X^{-1}), the symmetric monomials satisfy (S_0=2,S_1=T)
+and (S_{j+1}=TS_j-S_{j-1}); the real prime conductor (q) has
+monic defining polynomial (1+sum_{j=1}^{(q-1)/2}S_j).
+Thus the terminal multiplication matrix is half size. In an exact
+Bareiss update (v=(a m-b c)/d), its first coefficient is
+((a m'+a'm-b'c-bc'-d'v)/d); both integer divisions are checked.
+Eighty small exact comparisons to the original norm/jet precede any
+large optional replay.
+
+    python3 Yamamura/Research/check_prime_terminal_norm_jet.py /tmp/tensor.py \
+      --relative /tmp/relative-4851-at-11.tensor --conductor 4851
+
+The relative input comes from the above ascending descent at conductor
+11, not the original harmonic polynomial folded straight to order 11.

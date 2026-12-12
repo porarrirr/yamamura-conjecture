@@ -63,6 +63,34 @@ contain no prime (since \(n-1>2\) is even), and above degree
 they are excluded by the cover. This argument does not
 identify all four CRT classes with the two global sign classes.
 
+## A pointwise multiquadratic form for more prime factors
+
+Let an arbitrary prescribed \(n=s^2\) have \(s\) divisible by the
+distinct primes \(q_1,\ldots,q_t\), all \(3\bmod4\), with repeated
+powers allowed. Suppose each \(q_i>K\) and \(q_i-1\) has no odd
+prime factor \(\le K\). In the same short-digit setting, or when
+the top residue degree is \(\le K\) above the degree, the same
+argument gives order dividing two modulo \(n\). There are now
+\(2^t\) independent local CRT signs. The field for this test is
+\[
+ E^\dagger=\mathbb Q(\sqrt{q_1q_2},\ldots,\sqrt{q_1q_t})
+ \subseteq\mathbb Q(\zeta_n).
+\]
+Its displayed independent quadratic characters at the prime are
+\(\epsilon_1\epsilon_2,\ldots,\epsilon_1\epsilon_t\).
+They all equal 1 exactly when all signs agree, i.e. only for
+the two global classes. Otherwise Frobenius in this
+multiquadratic field has order two, so its primes have even
+residue degree and the top rational valuation is even.
+Thus below degree, or above it with a \(\pm1\) exclusion, the
+top relative norm is a unit at every place split in this entire
+field in the tested sectors. This is a fixed-degree criterion
+whenever its hypotheses hold. In particular one cannot use just
+one quadratic field for three or more prime factors: a nontrivial
+character on the \(2^t\) sign patterns has kernel \(2^{t-1}>2\).
+We do not claim a full-rank infinite construction for every
+number of prime factors here.
+
 ## Independent actual cells and the growing progression
 
 In Band 2 at an auxiliary prime \(r\), impose
@@ -126,7 +154,7 @@ agree with independent cyclotomic polynomials; the script
 also computes a common Q3 rank-eight *reference size* and a
 2499-bit actual strict-Q3 degree with this same rank-eight matrix, a
 split gap through 10n, and both 625-bit multipliers Pocklington-certified.
-It verifies all four
+It verifies the multiquadratic sign kernel through eight axes and all four
 CRT sign and inertia cases for \(57^2\) and \(473^2\).
 For instance 7219 has order two at \(57^2\), signs
 \((+1,-1)\), and is inert in \(\mathbb Q(\sqrt{57})\).

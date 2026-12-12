@@ -192,6 +192,36 @@ unit is square. In particular \(\mu_s=-1\) already refutes
 local squareness at every collision prime, without factoring
 \(E_s\). A positive \(\mu_s\) is not a converse.
 
+### Exact two-contact aggregation at arbitrary and possibly mixed depths
+
+There is no homogeneity requirement **at all** for the
+two-contact block. First test whether \(W_{=2}\) is an integer
+square. Otherwise some two-contact collision prime has odd
+full valuation, directly refuting simultaneous local squareness.
+If it is a square, the two depths at every prime of this block
+have the same parity, even when their sizes differ. The
+factorization-free modulus \(E_2\) still records the exact
+minimum depth from the coefficient content of \(B_1\).
+Its valuation is odd precisely when **both** contact depths
+are odd; if both are even the Hasse pair is \((+1,+1)\).
+Thus the two block Jacobi formulas for \(s=2\), and their
+full-unit correction \(\mu_2\), apply verbatim in the mixed
+case. The correction needs only the even prime exponents of
+\(W_{=2}\), certified by its square test; it does not need
+\(W_{=2}=E_2^2\). In particular this computes the actual two
+aggregate Hasse signs on *all* two-contact colliders, or finds
+an odd valuation, by integer operations without factoring.
+It does not imply that either sign has a prescribed value.
+
+For any \(s\), even if the whole block fails its homogeneity
+test, the bad part may be separated without factoring:
+\(W_{=s}/E_s^s\) has as support **exactly the nonhomogeneous
+primes**. Saturate that support in \(W_{=s}\); its complement
+and the corresponding part of \(E_s\) give the certified
+homogeneous subblock. For \(s\ge3\) the nonhomogeneous
+remainder still needs the general vertex rule or another
+certificate selecting the odd labels.
+
 ## Exact controls
 
 * At the actual degree 25, the complete first-jet gcd is 31
@@ -240,7 +270,8 @@ local squareness at every collision prime, without factoring
   valuation. Synthetic homogeneous depths 2, 3 and 4 further
   verify that the gcd modulus is the full depth power, not
   its radical, and that Jacobi weighting keeps only the odd
-  common depths.
+  common depths. Mixed pairs of depths (1,3) and (2,4)
+  independently check the two-contact exception to homogeneity.
 
 Replay `python3 Yamamura/Research/check_directional_newton_hasse_jets.py`
 with Python-FLINT and `python3 scripts/verify.py`. The Lean

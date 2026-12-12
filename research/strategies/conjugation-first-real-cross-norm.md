@@ -268,3 +268,26 @@ at conductor 53361; no new parity conclusion is drawn yet.
 
 Replay using the original backend, without `YAM_SPLIT_DFT`:
 `python3 Yamamura/Research/check_wild_cross_crt_stage.py --actual --ternary 1 --workers 8`.
+
+### Fallback when a cross gcd is nonunit
+
+A unit cross gcd is a sufficient result, not a necessary one.
+Let \(R\) be the product of the competitor norms, or any
+representative of that product modulo \(Q\). Start with
+\(S=\gcd(Q,R)\) and replace \(S\) by \(\gcd(Q,S^2)\) until
+stable. The initial gcd specifies the support to be removed;
+each step doubles its prime exponents up to the exponents
+in \(Q\), so it terminates. The quotient \(C=Q/S\) is
+coprime to \(S R\): the stable gcd equation gives
+\(S\gcd(C,S)=S\), and any divisor common to \(C\) and \(R\)
+also divides the initial gcd and hence \(S\). Thus a nonsquare
+\(C\) is enough for an odd private valuation even if \(S>1\).
+The certificate uses gcds and a square test, not factoring.
+
+Lean 4.36 checks the stable certificate
+`PrivateOddNormPrime.coprime_of_support_saturation`.
+The Python control `--peel-controls` exercises six integer
+cases, including nonunit overlap with nonsquare remainder
+and total removal. The actual command prints the additional
+private-cofactor check only on nonunit return; it is relative
+to that one packet unless the rest have already been excluded.

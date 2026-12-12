@@ -95,7 +95,7 @@ does not require the singleton chart. Under test
 moduli, 96 independent exact integer norm replays agree
 with modular conductor contraction.
 
-Verified exact unit cross gcds so far: 3, 7, 9, 11, 21, 49, 63, 77, 99, 121, 147, 231, 363, 441, 539, 1089, 1617. Any conductor not explicitly covered stays
+Verified exact unit cross gcds so far: 3, 7, 9, 11, 21, 49, 63, 77, 99, 121, 147, 231, 363, 441, 539, 693, 847, 1089, 1617, 2541. Any conductor not explicitly covered stays
 open. In particular a nonsquare \(Q\) alone, even with
 all its primes split and above \(10^9\), does not certify
 a full above-degree witness without cross exclusions.
@@ -113,7 +113,7 @@ Use Python 3.12.16, python-flint 0.9.0, and SymPy 1.14.0.
   Its initial million-range prime list is independently compared to SymPy.
 - **python3 Yamamura/Research/check_inert_overlap_bins.py 3 7 9 11 21 49 77 99**
   and **python3 Yamamura/Research/check_inert_overlap_exact.py 49 77 99 121 147 231 363**.
-- **python3 Yamamura/Research/check_inert_overlap_modnorm.py --controls 1089**.
+- **python3 Yamamura/Research/check_inert_overlap_modnorm.py --controls 63 441 539 693 847 1089 1617 2541**.
 
 The current fixed-branch kernel replay checks the modular projection
 and linear/unit row conclusions, not the full arithmetic and
@@ -121,3 +121,23 @@ number-field links. First remaining goal is to finish the cross
 cuts at the largest remaining conductors, or to select an odd high
 prime that cannot meet them. No target, route, graph or verifier
 changes are part of this draft.
+
+## 4. Large-packet storage limits
+
+For the top conductor, an unblocked full-product attempt exited
+137 before the first recorded cubic contraction under concurrent
+load (no resultant was certified). The analogous unblocked
+attempt at 5929 and the unblocked 4851 tail also exited 137. This is a memory limitation,
+not evidence of overlap. Use the optional **--block** path:
+construct the three cubic slices independently from the exact
+harmonic denominators and accumulate short convolution blocks
+directly modulo the root period. It keeps at most one large
+product accumulator for each operation. There are 18 independent
+blocked-vs-dense multiplication checks and six independently
+replayed streamed-cubic contractions. A large conductor is
+counted only after its final residue gcd has returned.
+
+In particular the exact unit support gcd for conductors 33 and 847
+excludes their mutual above-degree overlap independently of any
+relative norm calculation. Overlap with additional packets is a
+separate condition.

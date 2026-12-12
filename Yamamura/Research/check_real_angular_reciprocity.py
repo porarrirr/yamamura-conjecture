@@ -332,6 +332,19 @@ def actual_angular_obstructions():
             assert leg(u,p)==1
         print("actual two primitive odd contacts",n,p,out,"full unit",u,flush=True)
 
+def actual_angular_silent_witness():
+    s,p=21883475,461
+    n=s*s
+    M=1<<(n.bit_length()-1)
+    assert 6*M<4*n<7*M and n//p**5==23
+    out,u=actual_primitive_local(n,p)
+    assert out==[(114,5,407,1)] and u==174
+    assert [(1-pow(114,a,p))%p for a in range(1,5)]==[348,374,111,94]
+    assert [x*x%p for x in (229,36,185,118)]==[348,374,111,94]
+    print("actual private odd witness silent at every angular exponent",
+          n,p,out,u,flush=True)
+
+
 def signed_residue(x,m):
     r=x%m
     assert r in (1,m-1), (r,m)
@@ -396,7 +409,7 @@ def compose(P,x,F):
     return a
 
 
-def ramified_real_data(n,d,shift=0):
+def ramified_real_data(n,d,shift=0,twist=1):
     z=list(factorint(d).items())
     assert len(z)==1
     q,k=z[0]
@@ -428,7 +441,10 @@ def ramified_real_data(n,d,shift=0):
     M=1<<(n.bit_length()-1)
     coeff=[L+shift]+[L//j for j in range(1,n+1)]
     t=fmpz_poly([0,1])
-    U,V=coordinates(fold(coeff,d),C)
+    original=fold(coeff,d)
+    inverse=pow(twist,-1,d)
+    input_row=[original[j*twist%d] for j in range(d)]
+    U,V=coordinates(input_row,C)
     S=U+V
     sd,vd=vr(to_delta(S)),vr(to_delta(V))
     m=min(sd[0],vd[0])
@@ -439,8 +455,7 @@ def ramified_real_data(n,d,shift=0):
     lam=L//M
     a,lp=val(lam,q)
     lam_pair=e*a,lp*eta**a%q
-    R=fold(coeff,d)
-    rot=[R[(i+M)%d] for i in range(d)]
+    rot=[input_row[(i+M*inverse)%d] for i in range(d)]
     Ua,Va=coordinates(rot,C)
     S0, V0 = to_delta(Ua+Va), to_delta(Va)
     D0=to_delta(Ua*Ua+t*Ua*Va+Va*Va)
@@ -459,6 +474,11 @@ def prime_power_full_controls():
         m,r,cq,s=ramified_real_data(n,d,c)
         if (n,d,c)==(25,25,62899):
             assert (m,r)==(12,1)
+        for a in (2,d-1):
+            ma,ra,qa,sa=ramified_real_data(n,d,c,twist=a)
+            q=int(next(iter(factorint(d))))
+            assert (ma,ra)==(m,r)
+            assert sa==s*leg(a,q)**r
         print("ramified real-pivot swap",n,d,c,m,r,cq,s,flush=True)
 
 def prime_power_forced_above():
@@ -525,6 +545,7 @@ if __name__=="__main__":
         raise SystemExit
     if argv[1:] == ["--angular-obstructions"]:
         actual_angular_obstructions()
+        actual_angular_silent_witness()
         raise SystemExit
     tame_controls()
     scalar_character_controls()

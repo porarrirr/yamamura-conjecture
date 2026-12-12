@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "paired-band-inverse-input": {
+      "title": "paired band inverse input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.PairedBandInverse",
+      "declaration": "Yamamura.Research.PairedBandInverse.paired_residue_product",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

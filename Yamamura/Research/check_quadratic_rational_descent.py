@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Exact witnesses and a support gate for the quadratic descent.
 
-No above-degree prime search, and no upper full relative norm is computed.
+No above-degree prime search. The optional global control computes the
+actual quadratic content at 41² without testing a local witness prime.
 """
 
 from argparse import ArgumentParser
@@ -213,9 +214,68 @@ def square_compatible_pair():
           "129 + 78 eligible below-degree gcds, no other contact at p≡3,5,7 mod 8",flush=True)
 
 
+def global_content_41():
+    q=41
+    n=q*q
+    a=folded(n,n)
+
+    def cyclo_ops(k):
+        d=q**k
+        h=d//q
+        phi=fmpz_poly([int(j%h==0) for j in range(d-h+1)])
+
+        def twist(x,u):
+            y=[fmpz(0)]*d
+            for i,c in enumerate(x): y[i*u%d]=c
+            return fmpz_poly(y)%phi
+
+        def mul(x,y):
+            z=[fmpz(0)]*d
+            for i,c in enumerate(x*y): z[i%d]+=c
+            return fmpz_poly([z[i]-z[d-h+i%h] for i in range(d-h)])
+
+        def norm_segment(x,c,u):
+            if c==1:return x
+            v=norm_segment(x,c//2,u)
+            w=mul(v,twist(v,pow(u,c//2,d)))
+            return mul(w,twist(x,pow(u,c-1,d))) if c%2 else w
+
+        return phi,mul,norm_segment
+
+    Phi2,_,top=cyclo_ops(2)
+    A=fmpz_poly(a)%Phi2
+    B=top(A,q,1+q)
+    # The kernel of restriction to K_q has order q. Its norm lies in X^q.
+    assert all(not c for i,c in enumerate(B) if i%q)
+    Phi1,mul,norm1=cyclo_ops(1)
+    U=fmpz_poly([B[j] for j in range(0,len(B),q)])%Phi1
+    L=fmpz_poly([sum(a[i] for i in range(j,n,q)) for j in range(q)])%Phi1
+    alpha=int(primitive_root(q))
+    h=(q-1)//2
+    D=mul(norm1(U,h,alpha*alpha%q),norm1(L,h,alpha*alpha%q))
+    squares={i*i%q for i in range(1,q)}
+    b,c=D[1],D[alpha]
+    assert all(D[i]==(b if i in squares else c) for i in range(1,q))
+    # Quadratic periods eta±=(-1±sqrt(q))/2.
+    t2,v2=2*D[0]-b-c,b-c
+    assert t2%2==v2%2==0
+    t,v=t2//2,v2//2
+    assert t.gcd(v)==1
+    # Independent resultant checks of normalization and conductor extraction;
+    # these are not used to test a local nonsquare.
+    for p in (101,103,107):
+        def modpoly(F):
+            return nmod_poly([int(c%p) for c in F],p)
+        W=modpoly(Phi1).resultant(modpoly(L))*modpoly(Phi2).resultant(modpoly(A))
+        assert W%p==(t*t-q*v*v)%p
+    assert (t.bit_length(),v.bit_length())==(2048003,2048001)
+    print("41²: exact full quadratic scalar content 1, not 5 mod 8",flush=True)
+
+
 if __name__=="__main__":
     parser=ArgumentParser()
     parser.add_argument("--gate",action="store_true")
+    parser.add_argument("--global-41",action="store_true")
     args=parser.parse_args()
     exact_below(41,5,83,70,2560,15)
     exact_below(113,10,227,136,24198,105)
@@ -223,3 +283,4 @@ if __name__=="__main__":
     if args.gate:
         gate()
         square_compatible_pair()
+    if args.global_41:global_content_41()

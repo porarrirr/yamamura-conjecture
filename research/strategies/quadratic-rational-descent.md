@@ -301,3 +301,28 @@ negative; the low square-local packet at 1907 cannot
 supply it. This angular requirement and the above-degree
 scalar-content companion requirement are separate:
 this proof does not assert they occur at the same prime.
+
+## End-to-end global content control at \(41^2\)
+
+The optional flag below also computes the actual \(D\) over
+the quadratic field at \(41^2\), obtaining \(g=1\).
+The two integer coefficients have 2,048,003 and 2,048,001
+bits. Thus the global content test **by itself** proves
+non-squareness at this control, without using the
+independently known local witness at 83.
+
+    python3 Yamamura/Research/check_quadratic_rational_descent.py --global-41
+
+This is a deterministic relative norm, not a search for
+primes. First take the norm on the order-41 kernel in
+\(K_{41^2}\) using cyclic block doubling, with products
+folded modulo \(X^{41^2}-1\) and reduced modulo
+\(\Phi_{41^2}\). The invariant result is in \(X^{41}\),
+so compress it to \(K_{41}\) before taking the two
+half-degree norms to \(E\). The coefficient conversion
+uses the quadratic periods \((-1\pm\sqrt{41})/2\).
+Three independent modular Sylvester resultant checks
+validate the norm of the resulting \(D\); none are used
+as witness primes. It is not claimed that the full
+content calculation scales to \(113^2\) or \(953^2\)
+with the same resources.

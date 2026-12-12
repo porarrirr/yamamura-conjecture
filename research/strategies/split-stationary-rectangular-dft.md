@@ -23,6 +23,12 @@ exact ordinary FLINT modular convolutions, then folds once at degree
 q. This costs O(q M(q)+q²) field operations with M(q) multiplication
 cost and uses q²+O(q) stored coefficients (plus the multiplication
 workspace). No floating-point roots or approximate classification.
+Rows in each pass are independent. If compiled with `-fopenmp`,
+use `OMP_NUM_THREADS=6` for thread-private polynomial scratch and
+a reduced checksum with the same arithmetic. On the q=7307
+control p=16,551,597,191 the serial and parallel root sets agree
+(empty); wall time on the test machine was about 25 s and 8 s,
+respectively.
 The sum of all outputs is independently checked against n f_0=n+1.
 
 Every nontrivial stationary point occurs in the output exactly once,
@@ -53,8 +59,34 @@ python3 scripts/verify.py
 The 64-bit pinned python-flint 0.9.0 wheel (FLINT 3.6.0) also
 works by linking the wheel's libflint directly without SYSTEM_FLINT.
 Meanings of r and p are checked by the Python replay; the small C
-program assumes primality. Lean checks the two exponent identities,
+program assumes primality. Lean checks the two exponent identities, both witness primes via trial and Lucas, and the digit bounds,
 not the C implementation or resultant/rational valuation linkage.
 The step still open is a mechanism forcing a private rational odd
 depth for every prescribed degree, rather than accelerating the
 fully split sector only.
+
+## Actual private witness at 7307²
+
+For n=53,392,249 and p=20,395,839,119=382n+1, deterministic trial
+division certifies p and q. The primitive n-th root used in the DFT
+is r=8,429,558,820. Exactly one of all n−1 nontrivial stationary
+points is singular, at r^14649235=4,951,315,952. Its order is n:
+raising to q is not 1. In particular the lower conductor is a unit.
+The two-digit lift is 195,613,468,741,047,428,870 and the normalized
+second digit of the exact stationary evaluation is 8,331,716,090.
+A separate native two-limb modular kernel computes both the direct
+power sum and Horner polynomial evaluation with the same independently
+constructed reciprocal table. Because p>n, all harmonic
+denominators, the leading coefficient, and the scaling in the
+stationary discriminant formula are p-adic units. Therefore the
+actual full discriminant has p-adic valuation precisely one. The
+previous actual square collision at p=102299 (both old Hasse signs)
+cannot cancel this distinct rational valuation. This explicitly
+locates a companion counted but not identified in the earlier
+existence results for this degree, and is not a universal solution.
+
+```sh
+cc -O3 -fopenmp -DSYSTEM_FLINT Yamamura/Research/split_stationary_dft.c -lflint -o /tmp/rectdft
+cc -O3 Yamamura/Research/check_split_stationary_depth.c -o /tmp/depth
+OMP_NUM_THREADS=6 python3 Yamamura/Research/check_q7307_private_witness.py /tmp/rectdft /tmp/depth
+```

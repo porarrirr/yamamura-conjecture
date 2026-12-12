@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Fintype.EquivFin
 
 namespace Yamamura.Research.ModularHarmonicCross
 open Polynomial
@@ -28,6 +29,24 @@ theorem resultant_unit_of_remainder (f g t r : R[X]) (hf : f.Monic)
     IsUnit (f.resultant g) := by
   exact (isUnit_resultant_iff_isCoprime hf).2
     (((coprime_remainder_step g f t r h).2 hc).symm)
+
+/-- Once evaluation surjects onto a residue ring with the determinant
+cardinality, it loses no information. This algebra is independent of
+the method used to produce the root representative. -/
+noncomputable def evaluationRingEquiv {S : Type*} [CommRing S] [Fintype R] [Fintype S]
+    (f : R →+* S) (hs : Function.Surjective f) (hc : Fintype.card R = Fintype.card S) :
+    R ≃+* S :=
+  RingEquiv.ofBijective f ((Fintype.bijective_iff_surjective_and_card f).2 ⟨hs, hc⟩)
+
+/-- Capping all phase exponents separately gives the same final cap
+on their product's valuation. -/
+theorem sum_capped_at_common_bound (l : List ℕ) (m : ℕ) :
+    min m l.sum = min m (l.map (min m)).sum := by
+  induction l with
+  | nil => simp
+  | cons a l ih =>
+    simp only [List.sum_cons, List.map_cons]
+    omega
 
 theorem prime8878411 : Nat.Prime 8878411 := by
   norm_num

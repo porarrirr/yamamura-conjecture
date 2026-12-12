@@ -202,3 +202,74 @@ is \((q/g)=(-1/q)\), with \(g\equiv1\bmod4\) separately
 necessary in the real case. The support description (3)
 still applies; here the \((q/p)=-1\) sector is precisely
 the inert sector.
+
+## Modulo 8: another necessary content bit when 2 splits
+
+The full quadratic norm has a rational residue even modulo 8.
+Writing \([P]\) for the indicator of a condition, the uniform
+word is
+\[
+ C\equiv
+ \begin{cases}
+ 1+4[(-3/q)=-1],&q\equiv1\bmod4,\\
+ -1+4[(-6/q)=-1],&q\equiv3\bmod4 .
+ \end{cases}
+ \pmod{8\mathcal O_k}. \tag{4}
+\]
+In particular when \(2\) splits (respectively \(q\equiv1,7\bmod8\))
+one can compare the rational squareclass representative **directly**
+with (4) modulo 8. Indeed a unit in either completion
+\(\mathbb Q_2\) has square \(1\bmod8\). In the real case
+\(t>0\); in the imaginary case the sign of \(t\) is
+\((g/q)\), since \((t/q)=+1\) and \((-1/q)=-1\).
+Every odd square is \(1\bmod8\), so the necessary conditions are
+\[
+ \begin{array}{ll}
+ q\equiv1\bmod8:& g\equiv 1+4[(-3/q)=-1]\pmod8,\\
+ q\equiv7\bmod8:& (g/q)\,g\equiv -1+4[(-3/q)=-1]\pmod8 .
+ \end{array}
+\]
+This strengthens the modulo-4 tests; the Jacobi restrictions
+still apply.
+
+For the calculation let \(z=\zeta_d^{M/4}\).
+Apart from the factor \(\lambda\zeta_d^M\), the actual
+normalized weight mod 8 is \(1+2s+4t_0\), with
+\(s=z^{-2}-z^2,\ t_0=z^{-3}+z^{-1}+z\). The scalar exponent
+in the total product is even, so the odd factor \(\lambda\)
+does not matter mod 8; the monomial powers cancel as above.
+Use \(H\) for the square subgroup in each conductor.
+In the upper conductor the sum of the roots in either
+quadratic half vanishes exactly, since all \(q\) lifts of
+every exponent modulo \(q\) occur.
+
+In the real case, pair \(z^a,z^{-a}\) in \(H\).
+Their normalized product is
+\(1+4(z^{-3a}+z^{3a}+z^{-4a}+z^{4a})\bmod8\).
+The correction summed over pairs is the sum of the
+periods from multipliers 3 and 4 on \(H\).
+Both vanish in the upper conductor. In the lower, if
+\((3/q)=+1\) they are the same period, and if it is \(-1\)
+they sum to \(-1\). This gives the first line.
+
+In the imaginary case let \(\eta'\) be the lower period
+formed with \(z^{2a}\) for \(a\in H\). Then the sum
+of the \(s\)'s is \(-1-2\eta'\), of square \(-q\).
+Also \(\sum s^2=-1-2(q-1)/2=-q\), so the cross sum
+\(\sum_{a<b}s_as_b\) is exactly zero. The sum of the
+\(t_0\)'s is the lower period formed with multiplier
+\(-3\) on \(z^a\), minus one. In the upper packet the
+three sums are respectively 0 for \(s\), \(-q(q-1)\)
+for \(s^2\), and 0 for \(t_0\); its normalization is
+therefore \(1+4\bmod8\).
+Combining both packets, the residue is \(-1\) plus four
+times the difference of the lower period from multiplier
+\(-3\) and \(\eta'\). They are equal or conjugate according
+to \((-3/2\,/q)=(-6/q)\). Conjugate periods differ by
+\(1\bmod2\), giving the second line.
+
+The checker recomputes (4) independently via modular
+polynomial multiplication for nine actual strict-Q3
+prime squares. The Lean addition checks reciprocal-pair
+multiplication in characteristic dividing 8. The period
+sums and the uniform word are written arguments.

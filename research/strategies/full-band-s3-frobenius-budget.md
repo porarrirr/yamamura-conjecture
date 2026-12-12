@@ -208,3 +208,49 @@ torus coordinates \(E\log_2 q\) modulo 1 and
 needs no logarithmic independence. Therefore the
 nonsquare units occur on actual infinite families;
 no pointwise statement outside them is implied.
+
+## Complete local classification of the full \(11\)-band for even cube powers
+
+For even \(E\ge 2\) with \(n=3^E\) in the full leading
+\(11\)-band, the only contact orbit is \(X^2+X+1\).
+Indeed the new budget rules out \(f\ge6\), which
+includes every higher \(3\)-power conductor at
+\(p=11\); the exact order-9 test gives the same
+support. Put \(t=\lfloor n/11^{\nu-1}\rfloor\bmod11\)
+for the second digit. The lifted quadratic's
+normalized angular norms over \(t=0,\ldots,10\) are
+\[
+                    (10,2,2,2,4,10,9,7,6,2,10).
+\]
+Every depth is exactly one. Changing the parity of
+\(\nu\) conjugates the lifted root, so leaves its
+norm unchanged. The regular harmonic norm is a
+square for every possible even \(E\): compute ten
+residues modulo 20. This finite reduction is exact
+because \(X^{660}=1\) in the required nonzero cyclic
+quotient and \(3^{20}\equiv1\bmod220\) (the \(3\)-part
+of 660 is already saturated). Thus the
+discriminant is locally square at 11 **exactly for
+\(t=4,6\)** in this band. In both those cases the
+two Hasse signs agree and are both \(+\).
+Indeed the unweighted contact trace has nonsquare
+determinant (the contact degree is two), while the
+whole unweighted trace determinant is square for
+odd square \(n\). The regular weighted determinant
+is therefore a nonsquare unit. For the depth-one
+two-dimensional odd block and square full
+determinant, its first Hasse sign is the character
+of minus this regular determinant, hence positive
+at \(p=11\equiv3\bmod4\). The twist ratio is the
+character of \(G(1)=3\), also positive.
+
+Both local square cases actually arise at strict-Q3
+degrees: \(3^{2916}\) with \(t=6\), and \(3^{4374}\)
+with \(t=4\). Independent true nonsquare witnesses
+at \(23\) (unit \(5\) in band 9) and \(7\) (unit
+\(6\) in band 2), respectively, are checked via exact
+small resultant reductions, with no contacts at
+those primes. Thus there is a uniform local exclusion
+of an unequal sign at this full-band prime, not a
+claim that the two global signs cannot come from
+other primes.

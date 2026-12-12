@@ -141,3 +141,28 @@ In particular the exact unit support gcd for conductors 33 and 847
 excludes their mutual above-degree overlap independently of any
 relative norm calculation. Overlap with additional packets is a
 separate condition.
+
+## 5. The only unfinished packets all contain 7
+
+After the 20 verified cuts, the only unexcluded conductors
+are 4851, 5929, 7623, 17787, and 53361. All are divisible by 7.
+At a prime \(\ell\mid Q\) with \((\ell/7)=-1\), the residue
+degree in every such packet is even: the order modulo 7 is
+even and divides the order modulo its conductor. Therefore none
+can cancel an odd rational norm valuation at such a prime.
+This is an all-prime statement for the negative 7-sector and
+does not depend on doing the large norm computations.
+
+Consequently, if every above-degree odd valuation in this
+conductor-33 packet were to cancel, \(Q\) would have even
+valuation at every prime inert in \(\mathbb Q(\sqrt{-7})\).
+Equivalently \(Q\) would have to be represented by
+\(x^2+xy+2y^2\), the principal form of discriminant \(-7\).
+For the equivalence, this imaginary quadratic ring has class
+number one (the quadratic Minkowski bound is
+\(2\sqrt7/\pi<2\)); split and ramified primes are principal,
+whereas an inert prime contributes its square to the norm.
+The integer \(Q\) is positive and coprime to 7. In fact
+\(Q\equiv1\bmod7\), so the simplest aggregate Legendre test
+does not decide this necessary condition. No nonrepresentation
+or negative-sector witness is claimed here.

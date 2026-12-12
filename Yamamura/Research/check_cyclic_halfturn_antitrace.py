@@ -106,7 +106,19 @@ def check_inert_case(a,expected):
     print(a,p,e,n//(P//p),c0,c1,D,Runit,char(D,p),flush=True)
 
 
+def verify_period():
+    from math import lcm
+    B=19*lcm(*(19**j-1 for j in range(1,6)))
+    J=81900
+    assert B==129773187575280 and B%25!=0
+    assert pow(5,J,B//5)==1
+    assert all(pow(5,J//r,B//5)!=1 for r in (2,3,5,7,13))
+    assert J==2**2*3**2*5**2*7*13
+    assert 360*J==29484000
+
+
 if __name__=='__main__':
+    verify_period()
     check_inert_case(142,([3,14],[7,8],[14,2],16,12,1))
     check_inert_case(164,([16,5],[14,3],[18,13],11,5,1))
     check_inert_case(378,([13,10],[0,9],[17,12],12,11,-1))

@@ -62,4 +62,9 @@ example : (3 : ZMod 19) ^ 9 = -1 := by decide
 example : (3 : ZMod 5) ^ 2 = -1 := by decide
 example : (9 : ℕ) % 2809 ≠ 0 ∧ 9 % 9 = 0 := by decide
 
+example : (53361 : ℕ) = 231^2 ∧ 2 * 20857 < 53361 ∧ 53361 < 3 * 20857 := by decide
+example : (-(2 : ZMod 20857))^33 = 1 ∧ (-(2 : ZMod 20857))^11 ≠ 1 ∧
+    (-(2 : ZMod 20857))^3 ≠ 1 := by decide
+example : (151692959 : ℕ) % 20857 = 20855 := by decide
+
 end Yamamura.Research.AngularTraceProbes

@@ -1,7 +1,8 @@
 """Exact mod-8 Gram checks for the conductor-resolved Q3 Hasse table."""
 from functools import cache
 from math import gcd
-from sympy import divisors, factorint, mobius, totient
+from sympy import cyclotomic_poly, divisors, factorint, mobius, primerange, symbols, totient
+from flint import nmod_poly
 
 @cache
 def ram(d,k):
@@ -95,4 +96,37 @@ def controls():
         assert r[2]==s[2]==sign
     print('prime-square top packet normalized total odd Hasse products both +1',flush=True)
 
-if __name__=='__main__':controls()
+
+def small_prime_screen(n,d):
+    x=symbols('x')
+    coeff=list(reversed([int(c) for c in cyclotomic_poly(d,x,polys=True).all_coeffs()]))
+    r=len(coeff)-1
+    Phi1=sum(coeff)
+    P1=P2=1
+    unknown=[]
+    for p in primerange(3,n+1):
+        if d%p==0:
+            unknown.append((p,"ramified"))
+            continue
+        C=nmod_poly(coeff,p)
+        pA,a=1,0
+        while pA*p<=n:pA*=p;a+=1
+        h=nmod_poly([0]+[pow(i,-1,p) for i in range(1,n//pA+1)],p)
+        det=int(C.resultant(h))*((-1)**(r*(r-1)//2))*int(C.resultant(C.derivative()))%p
+        if det==0:
+            unknown.append((p,"contact"))
+            continue
+        if a%2:
+            d1=(-1)**(r//2)*det%p
+            v=pow(d1,(p-1)//2,p)
+            w=pow(d1*Phi1%p,(p-1)//2,p)
+            assert v in [1,p-1] and w in [1,p-1]
+            P1*=1 if v==1 else -1
+            P2*=1 if w==1 else -1
+    return (P1,P2,unknown)
+
+if __name__=='__main__':
+    controls()
+    for n in [3249,6561]:
+        print('exact through-degree unramified no-contact screen',n,small_prime_screen(n,n),flush=True)
+

@@ -54,7 +54,7 @@ characters are −1. Cross terms with the unit remainder
 are trivial because the singular determinant has valuation
 two. This gives **(−1,+1)** for the two full local forms,
 while the actual full normalized determinant unit is 46, a
-residue, and valuation two. Common LCM normalization does
+residue, and valuation two in the cleared critical product. The unscaled rational discriminant has even valuation 2−a(n−1) at this tame prime when 59^a is the maximal 59-power at most n. Common LCM normalization does
 not change the signs: it scales the singular rank-two trace
 by a unit, and all regular forms stay unit forms.
 In contrast the first #756 degree 1305² gives (+1,−1) and

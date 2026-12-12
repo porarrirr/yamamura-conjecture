@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "teichmuller-fermat-quotient-input": {
+      "title": "Fermat quotient local addition input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FermatQuotientInput",
+      "declaration": "Yamamura.Research.FermatQuotientInput.fermat_quotient_addition",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

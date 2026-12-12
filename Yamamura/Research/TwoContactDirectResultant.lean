@@ -29,4 +29,12 @@ theorem complementary_norm_identity {R : Type*} [CommRing R]
         x*y*(r*(a+b))^2 = -(x-y)^2*r^2*a*b := by
   ring
 
+theorem complete_contact_square {R : Type*} [CommRing R]
+    (c u v H J W N : R)
+    (h : c*H^2-u*H*J+v*J^2=W*N) :
+    (2*c*H-u*J)^2-(u^2-4*c*v)*J^2=4*c*W*N := by
+  calc
+    _ = 4*c*(c*H^2-u*H*J+v*J^2) := by ring
+    _ = _ := by rw [h]; ring
+
 end Yamamura.Research.TwoContactDirectResultant

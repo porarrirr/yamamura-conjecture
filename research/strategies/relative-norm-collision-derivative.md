@@ -96,8 +96,8 @@ actual integer valuations rather than presumed split.
 
 Eight small exact multiplication-matrix characteristic
 pencils cross-check (W,J) including mixed and prime-power
-conductors. Direct Horner evaluation on wholly split finite
-fields also checks the residue pair without any conductor
+conductors. Two direct Horner evaluations on wholly split finite fields per
+large input also check the residue pair without any conductor
 drop. The independent #699 full dyadic inverse at n=1681 was
 stopped by the environment at its final high precision; no
 completed independent full-inverse replay is asserted.
@@ -105,7 +105,7 @@ The new relative solver has no such dyadic input.
 
 ```sh
 python3 Yamamura/Research/check_relative_collision_derivative.py
-python3 Yamamura/Research/check_relative_collision_derivative.py --verify-split 1681 3481
+python3 Yamamura/Research/check_relative_collision_derivative.py --verify-split 1681 3249 3481 6561
 python3 Yamamura/Research/check_relative_collision_derivative.py --packet-cut 3249 1681 3481 6561
 python3 scripts/verify.py
 ```

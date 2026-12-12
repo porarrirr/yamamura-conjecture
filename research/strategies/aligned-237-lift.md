@@ -25,11 +25,19 @@ For each \(p\mid S\) the order-\(q\) root \(R\) and its distinct powers modulo \
 \[
 \min\{v_p(S),v_p(C_{t,k})\},
 \]
-which is odd if both arguments are odd. Therefore a *square* gcd is sufficient to forbid odd cancellation via that fibre at any prime occurring oddly in \(S\); being 1 is stronger but not necessary. In particular a certificate that all \(3(q-1)\) fibre gcds are squares would give a full odd valuation from the already verified nonsquare \(S\) without identifying a rational prime. This is a precise arithmetic endpoint, not established by a partial set of fibre checks.
+which is odd if both arguments are odd. Therefore a *square* gcd is sufficient to forbid odd cancellation via that fibre at any prime occurring oddly in \(S\); being 1 is stronger but not necessary. A grouped fibre uses the product \(C_{1,k}C_{3,k}C_{9,k}\) instead. The argument applies to the *sum* of the upper depths before truncating, so its gcd being a square suffices even if some individual gcds are nonsquare. The script's combined mode (order 0) forms the norm across **all** ninth roots first (the product of the three tame norms) using their common order-9 denominator table, then runs the costly wild norm only once. Thus **78 grouped square gcds** suffice to get a full odd valuation from the already verified nonsquare \(S\) without identifying a rational prime. This is a precise arithmetic endpoint, not established by a partial set of fibre checks.
+
+## Batch many phases before the expensive wild norm
+
+A single integer gcd can in principle certify all phases. Set the base variable \(X\) by \(X^q=R\). The map from the \(k\)-th fibre \(Y^q=R^k\) to this common quotient is \(Y\mapsto X^k\): explicitly,
+\[
+Y^r\longmapsto R^{\lfloor kr/q\rfloor}X^{kr\bmod q}.
+\]
+It is well-defined modulo the full composite \(S\); since \((k,q)=1\) it bijects the geometric \(q\)-point fibres in every good reduction. Transport each tame product in this manner, multiply the selected products in the common quotient, and take the wild norm **once**. By multiplicativity the answer is exactly the product of their original scalars. If the selected phases are all \(1,\ldots,78\) and the tame order is 0, a square gcd for the bundle alone suffices. Several independent bundles may instead be certified separately. This replaces up to 234 expensive wild norm chains with one per bundle, not the cost of forming each tame product. The finite controls test independent and batched results in two CRT factors. This all-phase bundle is not yet computed at the actual degree. For a long live run, the checkpoint option stores the exact coefficients of the processed prefix with the coordinate, phase order and payload hashes; the stop-after option checkpoints a chosen number of new phases before the final norm if there are phases left. Use the same parameters to resume. Omit all caches and checkpoints for a fresh independent replay.
 
 ## Actual computed fibres
 
-The exact residual has 6,318,822 bits. At \(t=1,k=1\) the gcd is **1**: no prime of the residual conductor-79 norm can also have a conductor-6241 contact projecting back to that same lower residue root. The original lower coordinate reconstruction took 131.07 s. A complete centered-integer fibre calculation took 332.18 s on the cached residual, including 29.98 s for its denominator-factored evaluation. The observed full-\(L\) evaluation of that fibre took 128.50 s in the initial run; these timings are not controlled parallel-performance comparisons. The new result does not exclude other phases or claim a further full odd witness.
+The exact residual has 6,318,822 bits. At \(t=1,k=1\) the gcd is **1**: no prime of the residual conductor-79 norm can also have a conductor-6241 contact projecting back to that same lower residue root. The original lower coordinate reconstruction took 131.07 s. A complete centered-integer fibre calculation took 332.18 s on the cached residual, including 29.98 s for its denominator-factored evaluation. The observed full-\(L\) evaluation of that fibre took 128.50 s in the initial run; these timings are not controlled parallel-performance comparisons. At \(t=3,k=1\) the exact gcd is also **1** (413.34 s, including 59.10 s for coefficient evaluation), excluding this aligned phase at conductor 18723. The completed slices do not exclude the other phases or claim a further full odd witness.
 
 ## Replay
 
@@ -38,5 +46,7 @@ Use Python 3.12 and python-flint 0.9.0. The script checks the SHA-256 of the imm
 git show 7ea557ca0e4df9ea33953886ed28fd0fa9f89db6:Yamamura/Research/check_forced_companion_isolation.py >/tmp/lower237.py
 python3 Yamamura/Research/check_aligned_237_lift.py --dependency /tmp/lower237.py --rotation 1 78 --tame 1 3 9
 python3 scripts/verify.py
+# Optional full bundled certificate (substantial compute):
+# python3 Yamamura/Research/check_aligned_237_lift.py --dependency /tmp/lower237.py --tame 0 --bundle --rotation $(seq 1 78) --expect-square
 ```
 If the old draft head is not present in the local clone, fetch that exact commit or download its single file from its immutable GitHub URL; the hash in the script validates bytes. The default without a dependency only runs the independent small CRT controls. Passing `--cache` lets later experiments reuse the lower coordinate; omit it for an independent check.

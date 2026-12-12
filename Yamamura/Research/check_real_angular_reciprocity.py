@@ -307,7 +307,13 @@ def actual_primitive_local(n,p):
         R=xn_mod(n,H*O,p)-1
         K0,R0=divmod(R,O)
         assert R0.is_zero()
-        C=int(H.resultant(K0))*((-1)**((n-1-G.degree())*H.degree()))%p
+        deg_R=n-1-G.degree()
+        # Using a monic H in the remainder resultant keeps the exact
+        # leading-coefficient factor of the unreduced first polynomial.
+        lc=int(H.leading_coefficient())%p
+        monic=H*pow(lc,-1,p)
+        C=(int(monic.resultant(K0))*pow(lc,deg_R,p)*
+           (-1)**(deg_R*H.degree()))%p
         assert C
         E=n%p
         for _,_,u,_ in out:
@@ -320,9 +326,9 @@ def actual_angular_obstructions():
     cases=[(1315485**2,811),(138092796998468805865121295**2,131),
            (138092796998468805865121295**2,211),(327**2,213859)]
     expected={
-        811: ([(558,135,623,1),(618,405,654,-1)],558),
-        131: ([(9,65,69,1),(58,5,2,1)],4),
-        211: ([(36,105,157,1),(188,5,200,1)],121),
+        811: ([(558,135,623,1),(618,405,654,-1)],170),
+        131: ([(9,65,69,1),(58,5,2,1)],108),
+        211: ([(36,105,157,1),(188,5,200,1)],6),
         213859: ([(129298,35643,60269,1),(168354,35643,201986,1)],None),
     }
     for n,p in cases:
@@ -338,7 +344,7 @@ def actual_angular_silent_witness():
     M=1<<(n.bit_length()-1)
     assert 6*M<4*n<7*M and n//p**5==23
     out,u=actual_primitive_local(n,p)
-    assert out==[(114,5,407,1)] and u==174
+    assert out==[(114,5,407,1)] and u==345
     assert [(1-pow(114,a,p))%p for a in range(1,5)]==[348,374,111,94]
     assert [x*x%p for x in (229,36,185,118)]==[348,374,111,94]
     print("actual private odd witness silent at every angular exponent",

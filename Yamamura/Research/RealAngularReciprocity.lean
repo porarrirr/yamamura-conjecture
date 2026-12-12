@@ -75,4 +75,22 @@ theorem inverse_root_discriminant {R : Type*} [CommRing R]
     2-u^2-v^2 = -(u-v)^2 := by
   linear_combination -2*h
 
+/-- A single primitive real pivot recovers each angular exponent without
+splitting the ambient upper algebra. -/
+theorem angular_from_real_quotient {R : Type*} [CommRing R]
+    (U V z : R) (a : ℕ) (h : z*V=-U) :
+    (1-z^a)*V^a=V^a-(-U)^a := by
+  rw [sub_mul, one_mul, ← mul_pow, h]
+
+/-- The actual silent witness is in the strict Q3 band; these four square
+roots check its marker signs independently of the harmonic lift replay. -/
+example :
+    (21883475 : ℕ)^2 = 478886478075625 ∧
+    6*281474976710656 < 4*478886478075625 ∧
+    4*478886478075625 < 7*281474976710656 := by decide
+
+example :
+    (229 : ℕ)^2 % 461 = 348 ∧ (36 : ℕ)^2 % 461 = 374 ∧
+    (185 : ℕ)^2 % 461 = 111 ∧ (118 : ℕ)^2 % 461 = 94 := by decide
+
 end Yamamura.Research.RealAngularReciprocity

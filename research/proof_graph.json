@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "band2-partial-packet-erasure-input": {
+      "title": "band2 partial packet erasure input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.BandTwoPartialErasure",
+      "declaration": "Yamamura.Research.BandTwoPartialErasure.localProductCompatibility",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

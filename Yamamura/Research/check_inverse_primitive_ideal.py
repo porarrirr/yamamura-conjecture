@@ -1,7 +1,8 @@
 """Exact ideal-index check for the inverse primitive norm decomposition."""
-from math import isqrt, lcm, prod
+from math import gcd, isqrt, lcm, prod
+from random import Random
 from flint import fmpz_mat, fmpz_poly
-from sympy import Symbol, cyclotomic_poly
+from sympy import Symbol, cyclotomic_poly, primerange
 from check_parent_newton_hasse import harmonic, replay
 
 
@@ -86,8 +87,54 @@ def v(n,p):
         d+=1
     return d
 
+def peel_packet_controls():
+    rows = fixed = sparse = 0
+    rng = Random(791)
+    for d in (9,15,21,33,45,63,77,105,147):
+        U=[a for a in range(1,d) if gcd(a,d)==1]
+        H=[a for a in U if a*a%d==1]
+        for p in primerange(2,80):
+            if gcd(p,d)!=1:
+                continue
+            D={1}
+            a=p%d
+            while a!=1:
+                D.add(a)
+                a=a*p%d
+            f=len(D)
+            label={a:min(a*b%d for b in D) for a in U}
+            reps=sorted(set(label.values()))
+
+            def step(V,s):
+                nxt={a:v-min(v,V[label[a*s%d]]) for a,v in V.items()}
+                assert f*(sum(V.values())-sum(nxt.values()))%2==0
+                return nxt
+
+            for _ in range(5):
+                V={a:rng.randrange(7) for a in reps}
+                W=V.copy()
+                for s in H[1:]:
+                    W=step(W,s)
+                assert f*(sum(V.values())-sum(W.values()))%2==0
+                if f%2==0:
+                    assert not any(W.values())
+                    fixed+=1
+                else:
+                    for a in reps:
+                        O={label[a*s%d] for s in H}
+                        assert len(O)==len(H) and sum(W[b]>0 for b in O)<=1
+                    sparse+=1
+                if (d,p)==(15,11):
+                    # A single prime ideal, then inversion and the actual
+                    # Frobenius involution, respectively.
+                    I={a:int(a==reps[0]) for a in reps}
+                    assert step(I,14)==I and not any(step(I,11).values())
+                rows+=1
+    print("involution packet controls",rows,"even removed",fixed,"odd sparse",sparse,flush=True)
+
 
 if __name__=="__main__":
+    peel_packet_controls()
     for q,c,P in [(3,0,(7,17)),(5,0,(7,31,149,151)),(7,0,(97,197)),
                    (5,22656,(151,)),(5,22737,(151,)),(5,150,(151,)),
                    (5,62980,(251,)),(5,62899,(251,))]:

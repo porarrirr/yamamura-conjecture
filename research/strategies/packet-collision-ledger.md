@@ -277,3 +277,31 @@ Lean/Mathlib 4.36.0, fresh reconstructed checkout: cache, eight unit
 tests, 5910 build jobs and both module replays pass.
 The certificate values themselves are still computed by exact FLINT.
 The remaining conductor cuts are not implied by these lemmas.
+
+### Exact local checks for a newly isolated large tame prime
+
+The absolute GCD cut can return a prime above a machine word. The local
+replay uses arbitrary-size FLINT residue rings, accepts a certified odd
+prime not dividing the degree, and computes the geometric contacts as
+the gcd with the full nonidentity stationary polynomial. At precision
+`k`, for a monic lift of a degree-`f` irreducible contact factor, the
+residue class of the variable raised to `p^(f*(k-1))` is its
+Teichmüller lift. Both its Frobenius equation and its root-of-unity
+equation are checked before evaluating the actual normalized harmonic
+polynomial there. Nonzero divided digits give the exact depths and
+unit norms; they feed the residue formulas used in #846. A factor that
+still vanishes at the precision cap is explicitly unresolved, never
+treated as an even depth or a square.
+
+    python3 Yamamura/Research/check_collision_place_arbitrary_prime.py
+    python3 Yamamura/Research/check_collision_place_arbitrary_prime.py \
+      --degree 53361 --prime 43 --precision 6
+
+The controls reproduce the two actual angular/sign profiles at
+`(53361,43)` and `(56169,1423)`. An independent manufactured degree-25
+polynomial forces depths (1,3) at the 65-bit prime
+18446744073709552501 and is checked against the literal residue-field
+root product; it is not a harmonic counterexample.
+At an 89-bit prime the actual degree 53361 noncontact case is also
+checked. No new prime support at degree 53361 is inferred from these
+local replays.

@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "fixed-prime-pool-obstruction-input": {
+      "title": "fixed prime pool obstruction input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FixedPrimePoolObstruction",
+      "declaration": "Yamamura.Research.FixedPrimePoolObstruction.bandOne_resultant",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

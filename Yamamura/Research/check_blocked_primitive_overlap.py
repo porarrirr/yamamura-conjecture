@@ -60,7 +60,7 @@ def operations(q, k, modulus=None, block=2048):
         p=multiply(x,twist(x,pow(s,r//2,n)))
         return multiply(p,twist(a,pow(s,r-1,n))) if r%2 else p
 
-    return fold,segment
+    return fold,segment,multiply,twist
 
 
 def xy(poly,q,g):
@@ -87,7 +87,7 @@ def conjugate(a):
     return a+b,-b
 
 
-def exact(q,block,cut=False):
+def exact(q,block,cut=False,carry=False):
     assert q>=3 and isprime(q)
     start=monotonic()
     n=q*q
@@ -96,7 +96,7 @@ def exact(q,block,cut=False):
     m=((q if q%4==1 else -q)-1)//4
     L=fmpz(lcm(*range(1,n+1)))
     a=fmpz_poly([L+L//n]+[L//j for j in range(1,n)])
-    fold,segment=operations(q,1,block=block)
+    fold,segment,_,_=operations(q,1,block=block)
     alpha=xy(segment(fold(a),h,g*g%q),q,g)
     norm=field_norm(alpha,m)
     assert norm>1 and norm%2 and norm%q
@@ -110,12 +110,27 @@ def exact(q,block,cut=False):
         assert (int(K1.resultant(A5%K1)),int(K2.resultant(A5%K2)))==(3,2)
     print(q,"lower",norm.bit_length(),"mod5",int(norm%5),
           "content",gcd(*alpha),f"{monotonic()-start:.2f}s",flush=True)
-    fold2,segment2=operations(q,2,norm,block)
-    B=segment2(fold2(a),q,q+1)
-    assert all(not v for i,v in enumerate(B) if i%q)
+    fold2,segment2,mul2,twist2=operations(q,2,norm,block)
+    A=fold2(a)
+    if carry:
+        # Adapt the last-projection optimization of #671. In B*C only
+        # residue rows i and -i can reach the invariant coefficient row.
+        u=pow(q+1,h,n)
+        B=segment2(A,h,q+1)
+        C=twist2(mul2(B,twist2(A,u)),u)
+        Y=fmpz_poly([0,1])
+        row=fmpz_poly([])
+        for j in range(q):
+            R=fmpz_poly([B[i] for i in range(j,len(B),q)])
+            S=fmpz_poly([C[i] for i in range((-j)%q,len(C),q)])
+            row+=R*S if not j else Y*(R*S)
+    else:
+        B=segment2(A,q,q+1)
+        assert all(not v for i,v in enumerate(B) if i%q)
+        row=fmpz_poly([B[j] for j in range(0,len(B),q)])
     print(q,"upper relative product complete",f"{monotonic()-start:.2f}s",flush=True)
-    fold,segment=operations(q,1,norm,block)
-    beta=xy(segment(fold([B[j] for j in range(0,len(B),q)]),h,g*g%q),q,g)
+    fold,segment,_,_=operations(q,1,norm,block)
+    beta=xy(segment(fold(row),h,g*g%q),q,g)
     F=field_norm(beta,m)%norm
     if q<=7:
         Phi=fmpz_poly([int(i%q==0) for i in range(n-q+1)])
@@ -241,10 +256,11 @@ if __name__=="__main__":
     parser.add_argument("q",type=int,nargs="*",default=[7,29,41])
     parser.add_argument("--block",type=int,default=2048)
     parser.add_argument("--cut83",action="store_true")
+    parser.add_argument("--carry",action="store_true")
     args=parser.parse_args()
     assert args.block>0
     negative_control()
     for q in args.q:
-        info=exact(q,args.block,args.cut83)
-        if q in (5,7,29,41,59):
+        info=exact(q,args.block,args.cut83,args.carry)
+        if q in (5,7,29,41,59,83):
             assert info==(1,1,1,True)

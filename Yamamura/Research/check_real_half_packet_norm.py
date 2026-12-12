@@ -66,6 +66,31 @@ class RealRing:
         return [fmpz_poly(c[j:j+self.w])
                 for j in range(0,len(c),self.w)]
 
+    def diagonal_conv(self,a,b):
+        """Accumulate one block diagonal in FLINT before unpacking it."""
+        w=self.w
+        na=(len(a)+w-1)//w
+        nb=(len(b)+w-1)//w
+        for h in range(na+nb-1):
+            S=fmpz_poly([0])
+            for i in range(max(0,h-nb+1),min(na,h+1)):
+                j=h-i
+                U=fmpz_poly(a[i*w:(i+1)*w])
+                V=fmpz_poly(b[j*w:(j+1)*w])
+                S+=U*V
+            yield h*w,S
+
+    def grouped_mul(self,A,B):
+        a,e=A;b,f=B
+        out=[a[0]*b[0]]+[a[0]*b[i]+b[0]*a[i] for i in range(1,self.m+1)]
+        for h,P in self.diagonal_conv(a[1:],b[1:]):
+            for k,x in enumerate(P.coeffs()):out[self.index(h+k+2)]+=x
+        for h,P in self.diagonal_conv(a[1:],b[:0:-1]):
+            for k,x in enumerate(P.coeffs()):
+                j=h+k-(self.m-1)
+                out[abs(j)]+=(2*x if j==0 else x)
+        return self.normalize([self.residue(x) for x in out],e+f)
+
     def realify(self,A):
         old=self.w
         if "--adaptive" in argv:
@@ -102,6 +127,8 @@ class RealRing:
             self.w=old
 
     def mul_fixed(self,A,B):
+        if "--diag" in argv:
+            return self.grouped_mul(A,B)
         a,e=A;b,f=B
         if "--conserve" in argv:
             return self.lazy_mul(A,B)
@@ -228,7 +255,7 @@ def controls():
 if __name__=="__main__":
     if "--controls" in argv:
         controls()
-    ds=[int(x) for x in argv[1:] if x not in ("--controls","--conserve","--adaptive","--squared-tail")]
+    ds=[int(x) for x in argv[1:] if x not in ("--controls","--conserve","--adaptive","--squared-tail","--diag")]
     if ds:
         Q=chart_modulus()
         for d in ds:

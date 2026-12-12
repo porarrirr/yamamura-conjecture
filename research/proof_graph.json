@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "weighted-complementary-witness-input": {
+      "title": "weighted complementary witness input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.WeightedComplementaryWitness",
+      "declaration": "Yamamura.Research.WeightedComplementaryWitness.weighted_witness_endgame",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

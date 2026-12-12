@@ -115,8 +115,8 @@ This narrows the exact parity obstruction but is not an
 odd-support selector.
 
 The parity limitation of the residue evidence is genuine.
-The two explicit primes \(a=1001385001,\ b=1000412029\)
-are both \(1\bmod33\) and above one billion, with
+The two explicit primes \(a=10000610929,\ b=10000918621\)
+are both \(1\bmod33\) and above ten billion, with
 \(a\equiv12\bmod121\) and \(b\equiv1\bmod53361\).
 The integer \(a^2b\) is nonsquare and has the exact same
 residues as \(Q\) modulo 53361 and 8, but its nonlifted
@@ -146,3 +146,90 @@ separate. First remaining goal: an isolated **odd** depth
 (or an angular nonsquare) and genuine uniform control beyond
 this prescribed degree. No Target, graph, route, or workflow
 change.
+
+## 5. The three order-three types at conductor 7623
+
+At a still eligible prime for rational overlap, ℓ is \(1\bmod121\),
+\(1\bmod3\), and square modulo 7. For \(7623=9\cdot7\cdot121\),
+apart from full splitting, there are a pure 9-growth orbit,
+a pure tame 7 orbit, and two diagonal odd order-three orbits.
+
+- Pure 9-growth with ℓ \(1\bmod7\): the short-row test at \(q=3\),
+  \(e=2541\) is also unit (106.48 s in this exact run).
+- Pure 7 action with ℓ \(1\bmod9\): write the root \(x\beta\),
+  where \(x\) has order 1089 and \(\beta\) has order 7.
+  The two three-term Gaussian periods are
+  \((-1\pm\sqrt{-7})/2\).
+  Hence twice the orbit trace of \(F_n\) is the value of
+  \(A(X)\pm\sqrt{-7}B(X)\), with
+  \[
+       A=6+6\sum_{7\mid j}X^j/j-\sum_{7\nmid j}X^j/j,
+       \qquad B=\sum_j (j/7)X^j/j.
+  \]
+  The ranges are \(1\le j\le n\). The gcd with \(Q\) of the
+  order-1089 norm of \(A^2+7B^2\), after clearing denominators,
+  is one (36.06 s, 20 direct finite-field product controls).
+- For the two diagonal types, write the root \(u\alpha\beta\)
+  of orders \(121,9,7\), respectively, and
+  \(\kappa=\alpha^3\). Choose the generator of the order-three
+  group so \(\alpha\mapsto\alpha\kappa\) and
+  \(\beta\mapsto\beta^{2^\epsilon}\) with \(\epsilon=1,2\).
+  Put
+  \[
+     P_l(j)=\sum_{t=0}^2\kappa^{lt}\beta^{2^t j},
+     \qquad R=P_\epsilon(1),\qquad z=\alpha R .
+  \]
+  Then \(z\) is invariant, \(z^3=\kappa R^3\), and the
+  trace of the \(j\)-th power of the root is
+  \(u^j\alpha^j P_{\epsilon j\bmod3}(j)\).
+  If \(l=j\bmod3\), the ratio
+  \(P_{\epsilon l}(j)/R^l\) belongs to
+  \(ℚ(\kappa,\sqrt{-7})\) by the inverse eigencharacters.
+  This realizes the trace as \(a+bz+cz^2\) over
+  \(ℚ(\zeta_{363},\sqrt{-7})\), a degree-440 base.
+  Clear the exact coefficient denominator 14. The identity
+  for the cubic product uses \(z^3=H\):
+  \(a^3+Hb^3+H^2c^3-3Habc\).
+  Contract first this cubic, then the Gaussian quadratic,
+  rather than multiplying polynomials in degree 3960.
+  Both orientation norms have unit gcd with \(Q\)
+  (46.81 and 49.34 s, 18 direct finite-field orbit-norm checks).
+
+Thus any odd valuation overlap from conductor 7623 can occur
+**only at a fully split prime of that conductor**. This is a
+conditional splitting statement, not yet the exact full
+conductor-7623 gcd. The two algebraic product identities
+are additionally kernel-checked.
+
+Replay: add **3:7623 --tame7** to the short row checker, and
+run **python3 Yamamura/Research/check_diagonal_tame_trace.py --actual**.
+
+Finally a targeted segmented exact search rejected all
+18,373,120 eligible nonlifted primes in \((10^9,10^{10}]\).
+The isolated prime support forced in Section 2 therefore
+lies **above ten billion**. This larger bound does not address
+parity. Replay by piping the split sieve from #776
+with arguments **10000000000 1000000001** into
+**python3 Yamamura/Research/check_frobenius_nonlifted_floor.py**.
+
+## 6. Full conductor-7623 cut
+
+The later low-memory modular norm replay from #776 completed
+at conductor 7623: **gcd one**, reported in 658.0 s under
+concurrent load. Replay with **check_inert_overlap_modnorm.py
+--lowmem 7623** after reconstructing the #776 chart.
+Thus 22 of 25 other packets are now excluded outright and
+only the \(5929,17787,53361\) tower remains. Every one of
+these three conductors contains \(7^2 11^2\). Any overlap
+now requires both \(p\equiv1\bmod121\) and
+\(p^6\equiv1\bmod49\), by the full-fibre cuts. For an odd
+norm valuation this sharpens to \(p^3\equiv1\bmod49\),
+since \(p\) must be square modulo 7. Independently
+\(Q^6\equiv43\bmod49\) therefore forces some isolated prime
+from the nonlifted 7-sector. This can be the same prime as the 11-sector
+certificate; neither argument determines parity.
+
+The order-three trace cuts above remain useful as independently
+computed proper-sector certificates requiring only lower
+conductor arithmetic, even when a full unblocked norm exceeds
+memory.

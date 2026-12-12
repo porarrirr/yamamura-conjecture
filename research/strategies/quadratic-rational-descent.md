@@ -242,3 +242,59 @@ types: 129 gcds in the \(3,7\) rows and 78 in the \(5\)
 row. The only contact is 1907. Thus the required new
 collision prime, or both primes in the second alternative,
 must be **above the degree**. None was searched for above it.
+
+## The content condition and the global Hasse sign are independent tests
+
+Let \(U_p\) be the full critical trace form of #693 with
+weight \(A\), at the rational prime \(p\), and use the odd
+scalar content \(g\) above. Under the square hypothesis
+define the residual sign
+\[
+       R_p=\epsilon_p(U_p)(g,-1)_p\qquad(p\text{ odd}).
+\]
+Then \(\prod_{p\ {\rm odd}}R_p=-1\): the first product is
+\(-1\) by #693 and the second is \((-1/g)=+1\) since
+\(g\equiv5\bmod8\). In particular the Hasse information
+does not disappear when the scalar-content requirement
+is imposed.
+
+At a prime splitting in \(E\), this residual is the
+product of the Hasse signs **inside the two branches**.
+Indeed define the relative trace form
+\(\bigperp_j \operatorname{Tr}_{K_j/E}(A_j t^2)\).
+Its determinant has class \(D\) over \(E\): the untwisted
+trace determinants of all \(K_j/E\) have the same
+squareclass (their cyclic Galois groups have the same
+unique quadratic subextension over \(E\)), and there
+are an even number of layers. At a split rational
+prime the two branch determinants therefore have
+class \(g\) under the square hypothesis. Their cross
+Hilbert symbol is \((g,g)=(g,-1)\), giving the
+assertion. For two simple split contacts, one per
+branch, the residual is the quadratic character of
+the product of their divided units. At \(953^2,p=1907\)
+that residual is \(+1\): both the full Hasse sign and
+the cross term are \(-1\).
+
+For these prime-power degrees \(R_q=+1\). All the
+\(A_j\) are square-equivalent to the same scalar unit
+\(\lambda=L/q^{2a}\) locally at \(q\), by their
+residue-one ratios. Trace down to \(K_1\) on layer \(j\)
+gives a line of weight \(q^{j-1}\lambda\) and
+hyperbolic planes, using the basis powers of the
+primitive \(q^j\)th root (as in #705). After transfer,
+the planes have determinant square and Hasse sign
+one because \(-1\) is a square at \(q\). In the tame
+basis with uniformizer \(\pi^{q-1}=-q\), the two
+unpaired lines have weights \((q-1)q^{j-1}\lambda\)
+and \(-q\) times that weight. Their determinant has
+class \(q\), and their Hasse sign is \((\lambda/q)\).
+Both the repeated signs over \(2a\) layers and the
+cross terms \((q,q)_q\) are positive. Also \(q\nmid g\).
+
+Thus a rational square at \(953^2\) would require
+another actual collision with residual Hasse sign
+negative; the low square-local packet at 1907 cannot
+supply it. This angular requirement and the above-degree
+scalar-content companion requirement are separate:
+this proof does not assert they occur at the same prime.

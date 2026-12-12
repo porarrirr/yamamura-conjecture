@@ -1,8 +1,8 @@
 # A common real probe constrains one-site cancellation at 953²
 
 [Scope on #1](https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7647111699).
-Mathematical exploration on node target. Related to #689, #720, #724 and
-#725. No changes to Target, Result, status, route, verification or toolchain.
+Mathematical exploration on node target. Related to #689, #720, #724, #725 and
+[#730](https://github.com/porarrirr/yamamura-conjecture/pull/730). No changes to Target, Result, status, route, verification or toolchain.
 
 ## Statement
 
@@ -143,6 +143,41 @@ sum_(0<=j<q) y^j/(r+qj) has nonzero numerator of degree <=q−2
 for primitive y (clear denominators and evaluate numerator at 0).
 See #725. In particular any positive upper demand is in the full
 split-lift sector.
+
+
+## Independent payoff of the all-prime singleton at 113²
+
+The same proof applies for q=113, with M=56, the single odd-direction
+difference D=1+T^8, and the primitive quotient modulo Phi_7^8.
+Use the two known lower-only primes 227 and 8878411 from #730.
+Their lower filtered masks are 0xddc87b6b74d0a1 and
+0x174dfaf308712a; their upper words are zero. Crucially their
+**sum** 0xca8581987ca18b is a unit in the primitive quotient,
+although the second mask alone is not. Therefore there is an
+additional jointly visible split prime with odd lower depth. At
+113² any such new lower prime is >10^9 by the exact #730 lower
+sieve, and has a unique lower root at every prime by its
+all-prime adjugate certificate. We use those as pinned external
+claims from #730; our standalone replay rechecks the two displayed
+anchors, depth parities and sum, not the full sieve or the
+all-prime singleton calculation.
+
+If there is only one further jointly visible prime then it is
+this prime with odd *rational* lower depth. Either the full
+discriminant is odd there, or the upper norm has odd rational
+depth and its parity word has period 8. At least seven odd upper
+real branches are then required, precisely an order-seven coset
+when the count is seven. Indeed the kernel consists exactly of
+period-8 words (dimension 56-48=8). This turns the abstract
+constraint into a direct odd-valuation alternative for a
+previously unidentified lower prime. It does **not** re-prove
+the already known 113² nonsquare, and it does not rule out
+multiple jointly visible primes or the heavy upper alternative.
+
+The number-field argument for the real unit is the same with 113:
+both harmonic inputs normed by inversion have zero dyadic jet,
+the order-even places give even valuation, and any odd nonsplit
+residue order contains the subgroup of order seven.
 
 ## Exact anchor and limits
 

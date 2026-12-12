@@ -185,6 +185,44 @@ def actual_cube_eisenstein(E,p,expected):
     print(f"n=3^{E}, p={p} exact arithmetic: {actual}")
 
 
+
+def exact_cube_content():
+    q,E=3,8
+    n=q**E
+    L=lcm(*range(1,n+1))
+    coefficients=[L]+[L//i for i in range(1,n+1)]
+    def red(A,d):
+        step=d//q
+        c=[0]*d
+        for k,v in enumerate(A):
+            if v:
+                c[k%d]+=v
+        return fmpz_poly([c[i]-c[2*step+i%step] for i in range(2*step)])
+    def sub(A,u,d):
+        c=[0]*d
+        for k,v in enumerate(A):
+            if v:
+                c[k*u%d]+=v
+        return red(c,d)
+    C=fmpz_poly([1])
+    for j in range(1,E+1):
+        d=q**j
+        c=[0]*d
+        for i,x in enumerate(coefficients):
+            c[i%d]+=x
+        A=red(c,d)
+        for l in range(j,1,-1):
+            d=q**l
+            B=red(A*sub(A,1+d//q,d),d)
+            B=red(B*sub(A,1+2*d//q,d),d)
+            assert all(not v or k%q==0 for k,v in enumerate(B))
+            A=fmpz_poly([B[q*k] for k in range(d//q-d//(q*q))])
+        C=red(C*A,q)
+    assert (C[0].bit_length(), C[1].bit_length())==(31009629,31009630)
+    assert C[0].gcd(C[1])==1
+    print("n=3^8 exact quadratic content is one, giving a second nonsquare proof")
+
+
 if __name__=="__main__":
     reciprocal_bands()
     for q,e in ((3,4),(5,1),(7,1),(13,2),(29,1),(41,1)):
@@ -208,3 +246,4 @@ if __name__=="__main__":
     unit=int(B.resultant(S))*pow(c,n-1,p)%p
     assert unit==2 and char(unit,p)==-1
     print("n=3^1102: independent nonsquare at p=29, band 6 angular unit 2")
+    exact_cube_content()

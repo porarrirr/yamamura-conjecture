@@ -413,6 +413,33 @@ def dense_checks():
     print("literal wild orbit Gram pairs: actual split scalar and deep identity")
 
 
+def extra_degree_prime_certificate():
+    T=lcm(2,*(r//p for p,r in PERIODS.items()))
+    D0=gcd(T,SEED_R)
+    assert D0==3*5*7*13*29
+    D=D0*59*131*211
+    T//=D0
+    assert gcd(SEED_R//D0,T)==gcd(D//D0,T)==1
+    z=(SEED_R//D0)*pow(D//D0,-1,T)%T
+    for p in ALL:
+        u=SEED_R*pow(D//p if D%p==0 else D,-1,p)%p
+        z,T=crt(z,T,u,p)
+    ell=1049
+    assert gcd(z,T)==1 and T%ell!=0
+    assert all(ell%j for j in range(2,isqrt(ell)+1))
+    m=D*D
+    assert m==4167473277488773113225 and 2*ell**7<=m<3*ell**7
+    assert m%131==0 and pow(-2,131,ell)==1
+    P=ell*ell
+    y=pow(-2,ell,P)
+    q=m//ell**6
+    # Literal normalized original constant-zero sum at the only contact.
+    c=sum((pow(j//ell,-1,P) if j%ell==0 else ell*pow(j,-1,P))*pow(y,j,P)
+          for j in range(1,q+1))%P
+    assert c==ell*806
+    print("independent quadratic character",ell,"depth-one constant-zero contact",c//ell)
+
+
 def main():
     assert pow(9,13,131)==58 and pow(36,21,211)==pow(188,3,211)
     assert pow(3,2,5)==4
@@ -437,6 +464,7 @@ def main():
     stack_test()
     exponent_test()
     ramified_mismatch_test()
+    extra_degree_prime_certificate()
     dense_checks()
 
 

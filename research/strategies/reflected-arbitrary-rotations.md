@@ -46,3 +46,8 @@ At $n=25,p=151$, let a *candidate* reciprocal set be the eight points with expon
     python3 Yamamura/Research/check_reflected_rotations.py
 
 The next obligation is to connect such constraints to sparse **actual** split-prime collisions, or find a surviving witness without eliminating all of them. A single pair does not violate this degree bound in general.
+
+The [maximal-ratio profile obstruction](../failures/maximal-ratio-split-pair-profiles.md)
+makes the sparse exception precise: the sign-only synthetic models
+can all be chosen without reciprocal pairs, and with the maximal
+possible root ratio order.

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.Algebra.Order.Group.Multiset
+public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Tactic.FieldSimp
 
@@ -165,5 +166,41 @@ theorem reflected_slope_difference {K : Type*} [Field K]
     residue characteristic in the separated, odd-degree regime. -/
 theorem n_add_M_lt_p (n M p : ℕ) (hn : n%2=1) (hM : M%2=1) (hp : p%2=1)
     (hgap : n+M ≤ p) : n+M < p := by omega
+
+/-- A residue-step intersection of size at least three survives two
+    forbidden exact values. -/
+theorem exists_unblocked_step {α : Type*} (S : Finset α)
+    (h : 2 < S.card) (a b : α) : ∃ t ∈ S, t ≠ a ∧ t ≠ b := by
+  classical
+  by_contra hn
+  have hs : S ⊆ ({a,b} : Finset α) := by
+    intro t ht
+    by_cases ha : t = a
+    · simp [ha]
+    by_cases hb : t = b
+    · simp [hb]
+    exact (hn ⟨t,ht,ha,hb⟩).elim
+  exact (not_le_of_gt h) ((Finset.card_le_card hs).trans Finset.card_le_two)
+
+/-- Two allowed steps with quotient g generate g. This is the abstract
+    Cayley connectivity step in the maximal-ratio graph. -/
+theorem subgroup_le_generated_of_step_pairs {G : Type*} [Group G]
+    (T : Set G) (H : Subgroup G)
+    (h : ∀ g ∈ H, ∃ u ∈ T, g*u ∈ T) :
+    H ≤ Subgroup.closure T := by
+  intro g hg
+  obtain ⟨u,hu,hgu⟩ := h g hg
+  have hz := (Subgroup.closure T).mul_mem (Subgroup.subset_closure hgu)
+    ((Subgroup.closure T).inv_mem (Subgroup.subset_closure hu))
+  simpa only [mul_assoc, mul_inv_cancel, mul_one] using hz
+
+/-- Order and unit arithmetic of the synthetic constant-shift anchor. -/
+theorem maximal_ratio_shift_anchor :
+    Nat.powMod 865 49 883 = 1 ∧ Nat.powMod 865 7 883 ≠ 1 ∧
+    Nat.powMod 782 49 883 = 1 ∧ Nat.powMod 782 7 883 ≠ 1 ∧
+    (865*782)%883 ≠ 1 ∧
+    Nat.powMod ((865*Nat.powMod 782 881 883)%883) 49 883 = 1 ∧
+    Nat.powMod ((865*Nat.powMod 782 881 883)%883) 7 883 ≠ 1 ∧
+    Nat.powMod 163 441 883 = 1 := by decide +kernel
 
 end Yamamura.Research.ReflectedEulerCapacity

@@ -413,3 +413,15 @@ nonsplit \(p\equiv1\bmod3\) sectors can be removed below
 degree through a growing range of top conductors,
 leaving genuinely split primes and the lower layers.
 This still cannot guarantee an isolated odd witness.
+
+**Exact \(q=3\) content control.** At the known strict-Q3
+degree \(3^8=6561\), the checker multiplies all exact
+integer relative norms directly in the Eisenstein
+basis and obtains coefficient bit lengths 31,009,629
+and 31,009,630 with gcd 1. The normalized \(C'\) then
+violates the required \((3/g)=-1\), giving an alternate
+nonsquare proof for this actual exceptional-prime case.
+Cyclotomic reduction is explicit: fold exponents
+modulo \(3^j\), then subtract the last coefficient
+block from each of the first two. No factorization
+or finite prime cutoff is used for the content.

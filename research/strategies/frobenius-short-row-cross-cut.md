@@ -233,3 +233,49 @@ The order-three trace cuts above remain useful as independently
 computed proper-sector certificates requiring only lower
 conductor arithmetic, even when a full unblocked norm exceeds
 memory.
+
+## 7. Smaller exact interfaces for the remaining ternary tower
+
+These are checked arithmetic interfaces, not additional overlap
+certificates until a final gcd is recorded.
+
+For \(D=5929\) and roots \(y\) of order \(D\), group the actual
+cleared polynomial into three or nine residue classes of its
+exponents. Write their values as \(A_j(y)\); the coefficient
+from index \(k\) has \(y^k\) in its packet \(j=k\bmod 3^a\).
+The factors \(3\) and \(D\) are coprime, so this tensor
+presentation includes exactly the corresponding primitive
+conductor, not its lower divisors.
+
+At conductor \(3D\) and a primitive cube root \(\kappa\),
+\[
+ F_n(\kappa y)\text{ (cleared)}
+        =(A_0-A_2)+\kappa(A_1-A_2).
+\]
+Its relative quadratic norm is \(u^2-uv+v^2\).
+At conductor \(9D\), take \(\alpha^3=\kappa\); in the cubic
+basis the three coefficient pairs are
+\(A_j+\kappa A_{j+3}+\kappa^2 A_{j+6}\) for \(j=0,1,2\).
+Contract by the cubic formula with \(H=\kappa\) and then by
+the quadratic formula. The full calculation now involves
+polynomials of degree at most \(\varphi(D)=4620\) in the
+base root, rather than 9240 and 27720 for the two absolute
+norms. Thirty independent exact norm tests certify these
+identities, and the quadratic product is kernel-checked.
+
+For the 7- or 11-power step in this base conductor, the
+streamed norm routine instead keeps \(p\) coefficient slices
+over the smaller conductor \(d/p\) with \(X^p=Y\).
+The trace of \(A^k\) relative to the smaller field is
+\(p\) times its zero slice. Newton's identities recover the
+norm from these traces; the divisions by \(1,\ldots,p\)
+are exact modular unit divisions since the modulus has no
+small prime factor. Cyclic Karatsuba products work on the
+coefficient slices. Small tests: 36 independent exact
+norm comparisons to full conductor arithmetic, including
+composite moduli. No primality assumption on the modulus.
+
+Optional replays:
+**python3 Yamamura/Research/check_streamed_wild_cross.py --controls 5929**
+or **python3 Yamamura/Research/check_ternary_packet_tower.py 1** (17787)
+or **2** (53361). Run these separately to limit peak memory.

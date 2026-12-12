@@ -3,6 +3,8 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.Order.Ring.Unbundled.Basic
 
 open scoped BigOperators
 
@@ -96,5 +98,37 @@ theorem inverse_contact_iff_short {K : Type*} [Field K] (p n : Nat) (hn : n < p)
       harmonicValue (p-n-1) z + z^(p-n)*harmonicValue (p-n-1) z⁻¹ = 0 := by
   rw [← short_trace p n hn hp z hz horder, hcontact, zero_add, mul_eq_zero]
   simp [pow_ne_zero _ hz]
+
+/-- Comparison of the first and last coefficients
+in two short residue blocks. -/
+theorem matched_block_extremes {K : Type*} [Field K] (s c : K) (hs : s ≠ 0)
+    (h1 : 1+c/s=0) (h2 : 1/s+c=0) : s*s=1 := by
+  have h1' := congrArg (fun z : K => z*s) h1
+  have h2' := congrArg (fun z : K => z*s) h2
+  simp only [add_mul, one_mul, div_mul_cancel₀ _ hs, zero_mul] at h1'
+  simp only [add_mul, div_mul_cancel₀ _ hs, zero_mul] at h2'
+  calc
+    s*s = (-c)*s := congrArg (fun z : K => z*s) (eq_neg_of_add_eq_zero_left h1')
+    _ = -(c*s) := neg_mul _ _
+    _ = 1 := (eq_neg_of_add_eq_zero_left h2').symm
+
+/-- In the normalized band b=p−2 the inverse trace shortens
+to x+x^(p−1). -/
+theorem top_minus_one_trace {K : Type*} [Field K]
+    (p : Nat) (hp' : 3 ≤ p) (hp : (p : K) = 0) (z : K) :
+    reflectSum p (p-2) z = z + z^(p-1) := by
+  rw [complement_reflect_sum p (p-2) (by omega) hp z,
+    show p-(p-2)-1 = 1 by omega]
+  have hI : Finset.Ico 1 2 = {1} := by decide
+  simp [reflectSum, hI]
+
+/-- The four consecutive residue segments in the
+short complement give a square-root relative-degree budget. -/
+theorem four_segment_budget (a b c d t : Nat)
+    (h : a*(a+1)+b*(b+1)+c*(c+1)+d*(d+1) ≤ 2*t) :
+    (a+b+c+d)^2 + 4*(a+b+c+d) ≤ 8*t := by
+  nlinarith [two_mul_le_add_sq a b, two_mul_le_add_sq a c,
+    two_mul_le_add_sq a d, two_mul_le_add_sq b c,
+    two_mul_le_add_sq b d, two_mul_le_add_sq c d]
 
 end Yamamura.Research.ShortPalindromicGap

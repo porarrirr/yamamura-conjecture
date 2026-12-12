@@ -16,7 +16,11 @@
 
 ## 経路外の成果・候補
 
-記録なし。
+| 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
+| --- | --- | --- | --- |
+| 調和多項式の微分は幾何多項式 (`harmonic-antiderivative-geometric`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.derivative_harmonicPoly` | — |
+| 幾何級数の因数分解 (`geometric-series-factorization`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.geomPolyQ_mul_X_sub_one` | — |
+| shifted幾何級数のX倍分解 (`shifted-geometric-series-factorization`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.shifted_geomPolyQ_mul_X` | — |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

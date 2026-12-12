@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "collision-content-coefficient-extraction": {
+      "title": "collision-content coefficient extraction",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.CoefficientContent",
+      "declaration": "Yamamura.Research.CoefficientContent.C_dvd_iff_coeff_content",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

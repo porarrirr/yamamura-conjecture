@@ -8,6 +8,15 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "frobenius-inversion-support-input": {
+      "title": "frobenius inversion support input",
+      "issue": 1,
+      "state": "formal",
+      "module": "Yamamura.Research.FrobeniusInversionSupport",
+      "declaration": "Yamamura.Research.FrobeniusInversionSupport.cubic_translate_product",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

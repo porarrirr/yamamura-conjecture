@@ -136,7 +136,7 @@ def even_candidates(b,f):
     assert all(p<2**64 and isprime(p) for p in fac), ('unresolved reciprocal index',b,f,fac)
     return sorted(fac),m
 
-def possible_cross(b,f,p):
+def possible_cross(b,f,p,any_orbits=False):
     x=nmod_poly([0,1],p)
     P=nmod_poly([pow(j,-1,p) for j in range(1,b+1)],p)
     roots=[F for F,_ in P.factor()[1]
@@ -149,16 +149,17 @@ def possible_cross(b,f,p):
     assert all(q<2**64 and isprime(q) for q in fac), ('unresolved order',b,f,p,N,fac)
     out=[]
     for q,e in fac.items():
-        if e<2 or q<=b or q==2 or p==q or p>q*q:
+        if (e<2 and not any_orbits) or q<=b or q==2 or p==q or p>q*q:
             continue
         band=q*q
         while band>=p:
             band//=p
         if band!=b:
             continue
-        if any(x.pow_mod(q,F)==1 for F in roots) and any(
-            x.pow_mod(q*q,F)==1 and x.pow_mod(q,F)!=1 for F in roots):
-            out.append((q,p,b,f))
+        lo=sum(x.pow_mod(q,F)==1 for F in roots)
+        hi=sum(x.pow_mod(q*q,F)==1 and x.pow_mod(q,F)!=1 for F in roots)
+        if ((lo+hi>=2) if any_orbits else (lo and hi)):
+            out.append((q,p,b,f,lo,hi))
     return out
 
 def controls():
@@ -184,22 +185,25 @@ if __name__=='__main__':
     arg.add_argument('--max-band',type=int,default=16)
     arg.add_argument('--only-degree',type=int)
     arg.add_argument('--only-even',action='store_true')
+    arg.add_argument('--odd-orbit-uniqueness',action='store_true')
     o=arg.parse_args()
     controls()
     total=0; rows=0
     for b in range(o.min_band,o.max_band+1):
         for f in range(3,(b-1)//2+1):
-            if (o.only_degree and f!=o.only_degree) or (o.only_even and f%2):
+            if ((o.only_degree and f!=o.only_degree) or (o.only_even and f%2)
+                    or (o.odd_orbit_uniqueness and f%2==0)):
                 continue
             if 2*f==b-1: # Covers every root: product b is not 1 mod p.
                 continue
             t=monotonic()
             ps,g=even_candidates(b,f) if f%2==0 else candidates(b,f)
             rows+=1; total+=len(ps)
-            out=[z for p in ps for z in possible_cross(b,f,p)]
-            assert not out, ('ACTUAL CROSS OVERLAP',out)
+            out=[z for p in ps for z in possible_cross(b,f,p,o.odd_orbit_uniqueness)]
+            assert not out, ('ACTUAL TWO-ORBIT EVENT',out)
             print('band',b,'degree',f,'prime candidates',ps,'residual modulus',g,
                   'seconds',round(monotonic()-t,3),flush=True)
     label=f'degree {o.only_degree}' if o.only_degree else ('even degrees' if o.only_even else 'all admissible degrees')
-    print('complete cross-layer exclusion:',label,
+    result='odd orbit uniqueness:' if o.odd_orbit_uniqueness else 'complete cross-layer exclusion:'
+    print(result,label,
           'bands',o.min_band,'..',o.max_band,'matrix rows',rows,'short prime checks',total,flush=True)

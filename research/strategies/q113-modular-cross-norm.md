@@ -71,6 +71,40 @@ computation is still open; none of the checked certificates above uses it.
 The optional division-free orbit fallback computes the same residue when
 a composite-ring Euclidean pivot is not a unit.
 
+## The lower packet has a singleton at every prime
+
+In the lower algebra put `W=W_q` and
+`B=product_(τ≠1) τ(A)`, so `A B=W` modulo Φ_q. The actual integer
+coefficients of B have gcd 1 with W. Equivalently A⁻¹ has least common
+denominator W. In the finite ring
+`R=Z[X]/(Φ_q,A)` the additive order of 1 is precisely that least
+denominator: H·1=0 if and only if H A⁻¹ belongs to Z[X]/Φ_q.
+The determinant gives |R|=W. Thus the map Z/W→R sending 1 to 1 is
+an isomorphism, not merely a cardinality statement. Reducing modulo
+any prime divisor of W shows the lower gcd in F_p[X] has degree one.
+In particular lower-layer recurrence at two distinct primitive roots
+cannot explain any even depth here. This gives a separate exact lower
+splitting certificate, without using the projection or sieve of #723.
+The official exact orbit/anchor replay took 38.63 s. The 2,065,898-bit
+modulus and unit coefficient at index zero give a root congruent to
+8529 modulo 12791.
+
+The ring isomorphism produces one actual lower root x modulo W. The
+upper polynomial D need not vanish at this same lower place under p:
+every phase x^k, k=1,...,q−1 must be checked. All pairwise root
+differences are units modulo W, so the actual cross gcd can be
+computed without a second large resultant. A cyclic Bluestein
+convolution determines D(x^k) in every phase up to a unit:
+\[
+x^{-k^2/2} D(x^k)=\sum_j D_j x^{j^2/2} x^{-(k-j)^2/2}.
+\]
+Here 1/2 is the integer inverse of 2 modulo q, not an inverse
+of 2 in Z/W. The right side is ordinary cyclic convolution.
+Testing k and its inversion or quadratic labels separately does not
+certify all phases. The small q=7 direct norm test passes, as does a
+composite toy modulus with unequal nontrivial gcds at two phases.
+The q=113 upper row is still required for its full cross calculation.
+
 ## Replay
 
 Python 3.12.16, python-flint 0.9.0 and SymPy 1.14.0.
@@ -80,7 +114,9 @@ python3 Yamamura/Research/check_q113_private.py --lower-sieve 1000000000
 git fetch origin 5548c68e8543ab396a3666d4a6a2a6a2fdbace30
 git show 5548c68e8543ab396a3666d4a6a2a6a2fdbace30:Yamamura/Research/check_exact_upper_primitive.py > /tmp/q113-pr723.py
 python3 Yamamura/Research/check_q113_modular_cross.py --base /tmp/q113-pr723.py --q 7
+python3 Yamamura/Research/check_q113_lower_anchor.py --base /tmp/q113-pr723.py
 python3 Yamamura/Research/check_q113_modular_cross.py --base /tmp/q113-pr723.py --row .lake/q113-wild.hex
+python3 Yamamura/Research/check_q113_lower_anchor.py --base /tmp/q113-pr723.py --row .lake/q113-wild.hex
 python3 -m unittest discover -s tests
 python3 scripts/verify.py
 ```
@@ -98,7 +134,7 @@ computed claims. The exact Python main certificate (including the sieve
 to 10⁹) took 66.408 s; eight repository unit tests and the Lean 4.36
 ordinary verifier (4202 jobs, both kernel replays) passed.
 
-First unresolved point: whether the same actual harmonic exclusion
-survives for arbitrary prescribed q (rather than this finite anchor),
-including both upper/lower cancellations and two positive depths in one
-layer. This cross test only addresses the former.
+First unresolved point: finish all upper phases at 113² and determine
+what actual harmonic condition universally excludes shared odd support
+or forces a private odd valuation. The lower singleton conclusion does
+not imply singleton support in the upper packet.

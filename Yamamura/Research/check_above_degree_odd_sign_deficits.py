@@ -85,6 +85,19 @@ def primitive_deficit(q,spec):
           f"(degree {P.degree()})")
 
 
+def every_common_twist_167():
+    q=167
+    def word(p,z):
+        return [int(char(1-pow(z,pow(25,j,q),p),p)<0) for j in range(83)]
+    U=word(278891,pow(157808,q,278891))
+    L=word(4120559,1533413)
+    # Common rotation on the upper word; inversion only adds a constant.
+    gaps=[sum(U[(j+k)%83]!=L[j] for j in range(83)) for k in range(83)]
+    assert (min(gaps),max(gaps),len(set(gaps)))==(33,55,12)
+    assert all(0<d<83 for d in gaps)
+    print("q=167: all common twists leave a nonzero primitive deficit (weights 33..55)")
+
+
 if __name__=="__main__":
     low_contacts(157)
     low_contacts(167)
@@ -94,6 +107,7 @@ if __name__=="__main__":
     d=token(167,4120559,1533413,879930,333398,2206885,(-1,1))
     primitive_deficit(157,[(23066441,7057576,1),(237266251,132975696,1)])
     primitive_deficit(167,[(278891,157808,167),(4120559,1533413,1)])
+    every_common_twist_167()
     for q,A,B,expected in ((157,a,b,(3,1,-1)),(167,c,d,(5,-1,-1))):
         combined=(A[0]*B[0]%8,A[1]*B[1],A[2]*B[2])
         assert combined==expected

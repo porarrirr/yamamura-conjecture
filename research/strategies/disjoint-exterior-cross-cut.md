@@ -153,11 +153,41 @@ this even-degree sector requires $\log q=O(b^2)$ irrespective
 of the leading exponent. Neither estimate detects or excludes
 an individual angular sign when there is no cross contact.
 
+## Sign follow-up: the whole odd-degree contact is unique in these bands
+
+The disjoint subset argument does not require two different conductors.
+Each orbit of degree $f\ge3$ is itself norm one, also when both orbits
+are in the lower or both are in the upper packet. The finite order
+check can therefore accept any two distinct norm-one factors of order
+$q$ or $q^2$. For all odd $f\ge3$ this stronger check eliminates two
+orbits in bands 1–17 (including two within the same packet).
+In addition it proves the same for $f=3$ through band 20 and for
+$f=7$ in band 18. The cases $f=1$ and even $f$ are not part of
+this stronger uniqueness claim.
+
+At one of these odd-degree primes with locally square determinant,
+an orbit of positive depth, if present, has even depth: it is the
+only one, its orbit size is odd, and the norm valuation must be even.
+After square rescaling the trace blocks are therefore all unimodular.
+Multiplication by $1-X$ preserves the depths because $p\ne q$.
+Thus both local Hasse signs are **+1** there; if the unique
+depth was odd, it would instead directly witness nonsquareness.
+This does not remove the fully split $f=1$ angular sector nor the
+higher odd-degree bands or above-degree contacts.
+
+The added tests use the same exact candidate certificates; only
+the final order filter changes from one in each layer to any two.
+In band 17 the degree-5 and degree-7 certificates have no residual
+candidate, and the cubic candidates 233 and 2909 fail the stronger
+order check. Full saturation still excludes the remaining
+degree-8 endpoint; even-degree cross rows pass the reciprocal check.
+
 ## Exact certified ranges and status
 
 The default replay checks **all prime squares and both conductor
 packets for bands 1–16** (the first six are ruled out by $f\ge3$,
-and full saturation is impossible). Additionally the same
+and full saturation is impossible). The optional band-17 run extends
+the same full exclusion through 17. Additionally the same
 complete method rules out the cubic cross-overlap through band 20,
 and the independent reciprocal Smith cut rules out even-degree
 cross-overlap through band 30. These exclude overlap in the given
@@ -170,6 +200,9 @@ can be an upper orbit of the required order.
     python3 Yamamura/Research/check_disjoint_exterior_cross_cut.py
     python3 Yamamura/Research/check_disjoint_exterior_cross_cut.py --min-band 17 --max-band 20 --only-degree 3
     python3 Yamamura/Research/check_disjoint_exterior_cross_cut.py --min-band 17 --max-band 30 --only-even
+    python3 Yamamura/Research/check_disjoint_exterior_cross_cut.py --min-band 17 --max-band 17
+    python3 Yamamura/Research/check_disjoint_exterior_cross_cut.py --odd-orbit-uniqueness
+    python3 Yamamura/Research/check_disjoint_exterior_cross_cut.py --odd-orbit-uniqueness --min-band 17 --max-band 17
     python3 scripts/verify.py
 
 Lean checks the disjoint product and the division-free

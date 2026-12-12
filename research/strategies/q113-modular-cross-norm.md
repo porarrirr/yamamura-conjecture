@@ -107,7 +107,19 @@ of 2 in Z/W. The right side is ordinary cyclic convolution.
 Testing k and its inversion or quadratic labels separately does not
 certify all phases. The small q=7 direct norm test passes, as does a
 composite toy modulus with unequal nontrivial gcds at two phases.
-The q=113 upper row is still required for its full cross calculation.
+The q=113 upper row is still required for the full cross calculation.
+
+There is now an actual all-prime exclusion for the two phases
+k=1 and k=−1. In the quotient `T=(Z/W)[X]/(X^q−x)`, use
+`A(X) A(X^(-1))`. Under X↦xX the q conjugates act on T; their product
+is the scalar norm of the bundle. For every p|W, x has exact order q
+and the q roots of X^q−x in a splitting field are distinct. Taking
+X^(-1) transports them to the entire X^q−x^(-1) fibre. A unit scalar
+norm therefore excludes common support at **both** phases, including
+at every prime above 10⁹. The exact gcd with W is 1 for q=113, in
+294.749 s after assembling the verified anchor. q=7 gives the same
+check against its independent full integer upper resultant. The
+remaining 110 phase labels are not certified by this bundle.
 
 ## Replay
 
@@ -118,7 +130,7 @@ python3 Yamamura/Research/check_q113_private.py --lower-sieve 1000000000
 git fetch origin 5548c68e8543ab396a3666d4a6a2a6a2fdbace30
 git show 5548c68e8543ab396a3666d4a6a2a6a2fdbace30:Yamamura/Research/check_exact_upper_primitive.py > /tmp/q113-pr723.py
 python3 Yamamura/Research/check_q113_modular_cross.py --base /tmp/q113-pr723.py --q 7
-python3 Yamamura/Research/check_q113_lower_anchor.py --base /tmp/q113-pr723.py
+python3 Yamamura/Research/check_q113_lower_anchor.py --base /tmp/q113-pr723.py --phase=1 --phase=-1
 python3 Yamamura/Research/check_q113_modular_cross.py --base /tmp/q113-pr723.py --row .lake/q113-wild.hex
 python3 Yamamura/Research/check_q113_lower_anchor.py --base /tmp/q113-pr723.py --row .lake/q113-wild.hex
 python3 -m unittest discover -s tests

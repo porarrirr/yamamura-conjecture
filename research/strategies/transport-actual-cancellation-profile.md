@@ -153,6 +153,37 @@ sign \(+1\) for both weights. In dimension divisible by eight,
 the hyperbolic space has square determinant and Hasse \(+1\)
 also over \(\mathbb Q_2\); the local classification applies.
 
+### Uniformity for bounded-degree trace weights at odd primes
+
+The last argument is not restricted to the two particular
+weights \(1\) and \(1-X\). At a fixed odd \(p\nmid n\), take
+any fixed polynomial or Laurent rational weight whose numerator
+and denominator, after an individual rational scaling, have
+nonzero reductions of bounded degree \(D_0\). In the common
+phase-free modulus replace \(p-2\) by \(\max(p-2,D_0)\).
+For a polynomial \(g\) with leading coefficient \(u\ne0\)
+modulo \(p\), write \(\bar g=X^j g_0\) with
+\(c=g_0(0)\ne0\). At a fresh packet the character of the
+\(g\)-norm is \(+1\) in the plus case and \((u/c\,/p)\) in the
+minus case. This repeats exactly the geometric-sum evaluation
+of #763 on the nonzero roots of \(g\): in the minus case
+their product is inverted to an odd power and the two
+\((-1)\)-factors cancel. In either case the packet is a
+unit and the *combined* \(2a\) packets have square norm.
+The \(X^j\) factor has norm 1, and a uniform scalar or
+denominator can be removed and restored without changing
+hyperbolicity. Thus the fresh part of every such bounded-weight
+trace form is hyperbolic simultaneously. The same old-component
+transport applies wherever the old weights make the form
+nonsingular. At locally square marked places this adds no
+odd-place Hasse contribution for any of these tests.
+
+This is a constraint on finitely bounded local tests, not
+on weights, moduli or primes chosen adaptively without bound
+from the actual final degree. Ten direct polynomial-weight
+norm checks include a negative branch whose individual
+characters are negative and combined character positive.
+
 ## 2. Compatible rank probes using *blocks* of cubic seeds
 
 Here is why the potentially large modulus \(R\) need not

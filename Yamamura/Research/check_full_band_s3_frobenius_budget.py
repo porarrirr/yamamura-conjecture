@@ -198,6 +198,45 @@ def cube_full_classification():
     print("p=11 full-band cube classification: exactly t=4,6 locally square, both signs positive; actual independent witnesses at p=7,23")
 
 
+
+def rational_angle_controls():
+    p=59;m=p*p
+    def dil(x):
+        return sum(pow(x,j,p)*pow(j,-2,p) for j in range(1,p))%p
+    def B(x):
+        c=(1-pow(x,p,p**3)-pow(1-x,p,p**3))%(p**3)
+        assert c%(p*p)==0
+        return c//(p*p)
+    count=0
+    for x0 in (4,5):
+        a,d=B(x0),dil(x0)
+        x=x0;y=(1-x)%p
+        z=pow(x,-1,p);w=pow(y,-1,p)
+        predicted=(
+            (x, a+x*d*pow(y,-1,p)),
+            (y, a-d),
+            (z, -a*pow(x,-1,p)-d*pow(x*y,-1,p)),
+            (w, -a*pow(y,-1,p)+d*pow(y*y,-1,p)),
+        )
+        for u,v in predicted:
+            assert (B(u)-dil(1-u))%p==v%p
+        for x in sorted(images(x0,p)):
+            assert (x*dil(x)+(1-x)*dil(1-x))%p==0
+            z=pow(x,p,m)
+            for t in (0,1,33,58):
+                C=0;u=1
+                for j in range(1,(p-1)*p+t+1):
+                    u=u*z%m
+                    C+=(p*pow(j,-1,m) if j%p else pow(j//p,-1,m))*u
+                C%=m
+                assert C%p==0
+                digit=sum(pow(x,j,p)*pow(j,-1,p) for j in range(1,t+1))
+                formula=(B(x)-dil(1-x)+digit)%p
+                assert C//p==formula
+                count+=1
+    print(count,"exact angular two-scalar formula and Möbius-orbit controls")
+
+
 if __name__=="__main__":
     rational_control()
     nonrational_orbit(11,3,[1,1,1])
@@ -207,3 +246,4 @@ if __name__=="__main__":
     actual_full()
     cube_full()
     cube_full_classification()
+    rational_angle_controls()

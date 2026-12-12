@@ -182,4 +182,10 @@ theorem remove_square_norm {T C : ℕ} (hT : T ≠ 0) :
   obtain ⟨b,hb⟩ := h2
   exact ⟨b-a, by omega⟩
 
+/-- Paired minimum-removal makes either involution-related residual
+valuation zero, hence later peeling cannot recreate a common pair. -/
+theorem paired_residual_disjoint (a b : ℕ) :
+    a-min a b=0 ∨ b-min a b=0 := by
+  omega
+
 end Yamamura.Research.ParentNewtonHasse

@@ -114,3 +114,46 @@ test alone is weaker than the actual q113 exclusion above, but
 does not require the one-axis tame hypothesis. It does not assert
 that the coarse primitive component is nonzero at an arbitrary
 harmonic witness.
+
+## Extension to multi-axis tame patterns by a zero-column graph
+
+This supplies a uniform sufficient condition rather than assuming
+that a coarse *parity* word happens to be nonzero. Fix a split p
+and let S be the coarse positions in which any fine valuation
+can be positive. If the tame primitive projection is injective
+on the space of words supported in S, then equality of all q
+projected slices implies equality of the original q slices.
+If every column has at least one missing fine contact (as the
+one-orientation Cauchy test proves when the actual inverse cap
+is clean), these equal slices are all zero. Consequently a
+nonzero fine word cannot be primitive-silent even when the tame
+group has several odd prime axes.
+
+For exactly two odd tame primes a,b this injectivity has a direct
+criterion. In each tame (a	imes b) block, form the bipartite
+graph with the a row labels and b column labels as vertices.
+An edge (i!-!j) means that coarse position ((i,j)) is
+empty: its whole wild fibre has depth zero. A tame-silent
+word supported in the other positions is (u_i+v_j) with
+(u_i=v_j) on every edge. The margin labels are constant on
+each connected component, and conversely components may be
+assigned arbitrary binary bits. Quotienting by the simultaneous
+flip of all labels gives dimension (c-1) in a block with
+c components. Hence the primitive projection is injective on
+the allowed support **if and only if each empty-column graph
+is connected**.
+
+For a 7-by-17 tame block at q=953, if every row and column has
+at least one empty position and at most 21 positions have any
+positive depth, that graph is connected: every nonzero silent
+word in such support is line-free, which requires weight at
+least (7+17-2=22) by the two-margin formula. This is a
+sufficient conditional test, not a claim that the actual q953
+stationary support meets it. In particular, exact upper caps
+or an independent theorem controlling the actual empty-column
+graph remain necessary for an arbitrary degree.
+
+Lean verifies the equal-slice injectivity reduction, propagation
+of equalities on paths, and the line-free weight inequalities.
+The identification of the primitive kernel with the CRT array
+and the depth conditions on actual p are written mathematics.

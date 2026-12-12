@@ -3,7 +3,11 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Finset.Card
+public import Mathlib.Algebra.Ring.Defs
+public import Mathlib.Data.Nat.Factorization.Defs
 import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
 public section
 
@@ -125,5 +129,57 @@ theorem inverse_orientation_half_gap (D g d : ℤ) (hD : D%2=0) (hg : g%2=1) :
   rw [hh]
   have hm : (g*d)%2=d%2 := by rw [Int.mul_emod,hg,one_mul,Int.emod_emod]
   omega
+
+/-- Real pair Horner step using z²=(z+z⁻¹)z−1. -/
+theorem real_pair_horner {R : Type*} [CommRing R]
+    (z t u v a : R) (h : z^2=t*z-1) :
+    a+z*(u+z*v)=(a-v)+z*(u+t*v) := by
+  linear_combination v*h
+
+/-- The inverse pair and the real coefficient pair generate the same
+ideal wherever the inverse separation z−z' is a unit. -/
+theorem real_pair_recover {R : Type*} [CommRing R]
+    (z z' u v w : R) (hw : w*(z-z')=1) :
+    w*((u+z*v)-(u+z'*v))=v ∧
+    (u+z*v)-z*(w*((u+z*v)-(u+z'*v)))=u := by
+  have hv : w*((u+z*v)-(u+z'*v))=v := by
+    calc
+      _ = (w*(z-z'))*v := by ring
+      _ = v := by rw [hw,one_mul]
+  refine ⟨hv,?_⟩
+  rw [hv]
+  ring
+
+/-- The common inverse part removes an even norm exponent and leaves the
+weighted absolute gap, with no square assumption on the original norm. -/
+theorem inverse_peel_nat (a b g : ℕ) :
+    g*(a+b)=2*g*min a b+g*(max a b-min a b) := by
+  have h : a+b=2*min a b+(max a b-min a b) := by omega
+  rw [h, Nat.mul_add, ← Nat.mul_assoc g 2, Nat.mul_comm g 2]
+
+/-- An even real valuation competes with an odd uniformizer term at the
+unique odd ramified prime. Removing the real gcd retains at most one copy. -/
+theorem ramified_real_pair_parity (a b : ℕ) :
+    (min (2*a) (1+2*b))/2 = min a b ∧
+    ((min (2*a) (1+2*b))%2=1 ↔ b<a) := by
+  omega
+
+/-- The exact integer square factor of an inverse common ideal does not
+change the rational-prime parity test of the complementary positive norm. -/
+theorem remove_square_norm {T C : ℕ} (hT : T ≠ 0) :
+    IsSquare (T^2*C) ↔ IsSquare C := by
+  by_cases hC : C=0
+  · simp [hC]
+  have hT' : IsSquare (T^2) := ⟨T, by simp [pow_two]⟩
+  refine ⟨?_, fun h => hT'.mul h⟩
+  intro h
+  apply Nat.isSquare_iff_even_factorization.mpr
+  intro p hp
+  have h1 := Nat.isSquare_iff_even_factorization.mp hT' p hp
+  have h2 := Nat.isSquare_iff_even_factorization.mp h p hp
+  rw [Nat.factorization_mul (pow_ne_zero _ hT) hC, Finsupp.add_apply] at h2
+  obtain ⟨a,ha⟩ := h1
+  obtain ⟨b,hb⟩ := h2
+  exact ⟨b-a, by omega⟩
 
 end Yamamura.Research.ParentNewtonHasse

@@ -133,6 +133,13 @@ Direct geometric-sum resultants modulo P yield scalar-stripped
 values 168 and 11. Neither a square D nor residuality is assumed
 or asserted for the anchor.
 
+A second anchor genuinely needs the Fermat-quotient alternative.
+At $q=119,174,329$, $p=242,171$, $a=2$, the full digit and strict Q3
+hold and $(q/p)=-1$. The exact lower order is $34,216<p-2$, so the
+order cutoff alone gives no conclusion. But
+$p^{q-1}\not\equiv1\pmod{q^2}$ (remainder $3,007,213,436,788,816$),
+so the upper norm is nonsquare even here. No square overlap is asserted.
+
     python3 Yamamura/Research/check_full_digit_escape.py
     python3 Yamamura/Research/check_full_digit_escape.py --flint
 

@@ -47,6 +47,18 @@ def main():
     print('q', q, 'p', p, 'n', n, 'M', M, 'digit', n // p**4)
     if '--flint' in sys.argv:
         direct(p, q)
+    # A nonlift witness that is NOT covered by the small-degree order test.
+    q, p, a = 119174329, 242171, 2
+    n = q*q
+    M = 1 << (n.bit_length()-1)
+    assert prime(q) and prime(p)
+    assert 6*M < 4*n < 7*M and (p-1)*p**a <= n < p**(a+1)
+    assert pow(q, (p-1)//2, p) == p-1
+    f = 34216
+    assert f == 2**3*7*13*47 and pow(p, f, q) == 1
+    assert all(pow(p, f//r, q) != 1 for r in (2,7,13,47))
+    assert f < p-2 and pow(p, q-1, n) == 3007213436788816 != 1
+    print('nonlift anchor: q', q, 'p', p, 'order', f, 'Fermat residue', pow(p, q-1, n))
 
 
 if __name__ == '__main__':

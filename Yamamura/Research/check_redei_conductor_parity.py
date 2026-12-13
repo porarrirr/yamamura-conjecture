@@ -82,6 +82,7 @@ def run(e):
         pure = [sum(pure[k::3**(i-1)]) for k in range(3**(i-1))]
     # The 3^e lifts of each primitive 13^j root include ALL mixed packets.
     # The Gauss labels on that 13-part agree since (3/13)=+1.
+    original=coeff
     for _ in range(e):
         coeff = cube_norm(coeff)
     lower = qnorm(P(coeff) % P.cyclotomic(13))
@@ -99,6 +100,31 @@ def run(e):
     print("coefficient bits", [x.bit_length() for x in u], [x.bit_length() for x in v])
     print("contents", g, h, "pure packet gcd", reduce(Z.gcd, norms))
     print("removed norm parts", R//R1, S//S1, "Redei", symbols, "endpoints", endpoint)
+    if e == 2:
+        # Remove precisely conductor 9*13^2 from the L packet.
+        small=[sum(original[k::(3*169)]) for k in range(3*169)]
+        small=cube_norm(small)
+        lo=orbit(P(small)%P.cyclotomic(169),14,169,13)
+        vd=mul(lower,qnorm(lo.deflate(13)),1,3)
+        total=norm(v,1,3)
+        kept=norm(vd,1,3)
+        C, rem=divmod(total,kept)
+        assert rem==0 and C>1
+        hh=vd[0].gcd(vd[1]); a0,b0=(x//hh for x in vd)
+        SS=strip(norm((a0,b0),1,3),78)
+        cc0=C.gcd(pow(R1,C.bit_length(),C))
+        C2=C//cc0
+        cc1=C2.gcd(pow(SS,C2.bit_length(),C2))
+        J=(Z(b*(4*a-3*b)).jacobi(R1*cc0),Z(a0*b0).jacobi(SS*cc1))
+        print('complement',C.bit_length(),cc0.bit_length(),cc1.bit_length(),J)
+        assert J==(-1,1) and cc0==cc1==1
+        # Synthetic overlap control: multiplying by both primitive norms
+        # makes the full product a square. Charge the additional depths.
+        C0=R*SS
+        k=C0.bit_length()
+        cr=C0.gcd(pow(R1,k,C0)); left=C0//cr
+        cs=left.gcd(pow(SS,k,left))
+        assert Z(b*(4*a-3*b)).jacobi(R1*cr)*Z(a0*b0).jacobi(SS*cs)==1
     if e == 2:
         assert (g,h) == (81,1)
         assert symbols == (-1,1) and endpoint == (-1,1)

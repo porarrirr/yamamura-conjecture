@@ -1,0 +1,100 @@
+# Exact harmonic transport from the upper conductor
+
+Refs [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) and the fixed-upper obstruction in [#880](https://github.com/porarrirr/yamamura-conjecture/pull/880). This transport uses the true absolute offsets, not just differences within residue classes. It gives a way to test local depth and angular cancellation, not a uniform contradiction.
+
+Let $q$ be odd prime, $n=q^2$, $d=n-q$, $F=F_n$, and $Y=\mu_n\setminus\mu_q$. For any $x^q=1$ define $t=y^q$, $u=x/y$ and the kernel
+$$
+K(x,y)=(1-t)\left(\frac{d}{1-u}+\sum_{s=1}^{q-1}s u^s\right)
+       =\sum_{s=0}^{q-1}(s-(d+s)t)u^s .
+$$
+Then
+$$
+dF(x)=q+\frac1q\sum_{y\in Y}K(x,y)F(y),
+\qquad\text{equivalently}\qquad
+n(q-1)F(x)=n+\sum_{y\in Y}K(x,y)F(y).
+$$
+These are equalities over the cyclotomic field. They hold at all precisions at a split prime $p>n$; all displayed denominators are units there.
+
+## Exact coefficient input
+
+Remove the degree-$n$ term by putting $\widehat F=F-(X^n-1)/n$. Reduce modulo $\Phi_n$ by subtracting $\Phi_n\sum_{s=0}^{q-1}X^s/(d+s)$, leaving $H$ of degree $<d$. For $1\le s<q$, $H_s=1/s-1/(d+s)$, hence $1/(d+s)=sH_s/d$. Thus on the lower roots
+$$
+(q-1)F(x)=1+(q-1)H(x)+\sum_{s=1}^{q-1}sH_s x^s.
+$$
+At upper roots $H(y)=F(y)$. Lagrange interpolation at the primitive roots, using $\Phi_n'(y)=ny^{-1}/(y^q-1)$, gives $n H(x)=q\sum_{y\in Y}(1-y^q)F(y)/(1-x/y)$. Orthogonality over $\mu_n$ gives $n H_s=\sum_{y\in Y}(1-y^q)y^{-s}F(y)$ for $s<q$: the wraparound term at $s-q\bmod n$ is outside $\deg H<d$. Substituting proves the formula; $u^q=1/t$ gives the polynomial version of $K$.
+
+## Rank and inverse orientations
+
+Fix a primitive parent $t=y^q$. Over $\mathbf F_p$ at $p\equiv1\bmod n$, the map from its $q$ children to all $q$ lower roots factors through two invertible Fourier matrices and the diagonal coefficients $s-(d+s)t$. Therefore its rank is $q$, or $q-1$ if and only if $t=s/(d+s)$ for some $1\le s<q$. No two distinct $s$ give the same $t$. Both inverse parents cannot be rank-deficient, since this would force $d+s+s'=0\bmod p$ but $0<d+s+s'<p$.
+
+For an individual upper root, $K(x,y)=0$ forces
+$$
+x/y=\frac{dt-q}{(d-1)t-(q-1)}=:R(t)
+$$
+by the finite geometric derivative. The numerator and denominator cannot both be zero. So at most one lower coordinate can be insensitive to this upper digit. Moreover $K(x,y)$ and $K(x^{-1},y^{-1})$ cannot both vanish: the numerator of $R(t)R(t^{-1})-1$ is $(n-1)(2-t-t^{-1})\ne0$.
+
+More generally, let $y_1,\ldots,y_h$ be distinct marked upper roots. For a nonzero vector $v$, $L(x)=\sum_i v_i K(x,y_i)$ has at most $2h-1$ zero rows on $\mu_q$. To see this, use
+$$
+K(x,y)=(1-t)\frac{d-q/t+(1-d+(q-1)/t)u}{(1-u)^2}.
+$$
+Clearing the $h$ denominators gives degree at most $2h-1$, and evaluating its numerator at a pole $x=y_i$ with $v_i\ne0$ gives a nonzero value (the single term contributes $(1-t)(1-1/t)$ times nonzero factors). Thus any $2h$ lower coordinates, when available, determine the digits of $h$ specified missing upper values; $4h$ coordinates distinguish two distinct completions each supported on at most $h$ unspecified positions. This statement concerns the fixed linear kernel, not independence of arbitrary assignments satisfying all harmonic equations.
+
+## A one-pair parity and angular test
+
+Suppose exactly one upper root $y_0$ is singular modulo $p>n$, and put $t=y_0^q$. Its value can also be recovered from the regular children of its own parent:
+$$
+G=F(y_0)=q+\sum_{j=1}^q t^j/j-\sum_{y^q=t,\ y\ne y_0}F(y).
+$$
+Write $c_x=K(x,y_0)/(n(q-1))$ and let $E_x$ be the constant plus regular-column part of the displayed transfer, so $F(x)=E_x+c_xG$. Among $x\ne1$, precisely those with $E_x=0\bmod p$ are lower contacts. If there is exactly one at $x_0$ and all values are nonzero, put $J=c_{x_0}+E_{x_0}/G$. For the full conductor product $W$,
+$$
+v_p(W)=2v_p(G)+v_p(J).
+$$
+Its angular quadratic character is that of the angular unit of $J$ times all regular $F(y)$ and all regular $E_x$, taken modulo $p$. Indeed the two singular factors multiply to $G^2J$, and the common multiplier $L^{n-1}$ is a unit square. If $v_p(E_{x_0})>v_p(G)$ and $c_{x_0}$ is a unit, the sign of that angular unit is the sign of $c_{x_0}$. In the tied-depth case the exact quotient still applies, but supplies no automatic nonsquareness. Different valid expansions change $E_x$ and $c_x$ together; $J=F(x_0)/G$ is invariant.
+
+The replay below checks every transfer row, all parent sums, connection to inverse orientations, and the diagonal rank criterion modulo $p^2$ in four small split cases. It recovers the actual lower residue $80$ as a singularity at $(q,p)=(5,751)$. This is not a claim of a one-pair mixed singularity at these cases. No Lean verification of this theorem was run.
+
+```python
+from math import isqrt
+
+def check(q, p):
+    n=q*q
+    d=n-q
+    M=p*p
+    assert p>n and (p-1)%n==0
+    assert all(p%d0 for d0 in range(2,isqrt(p)+1))
+    z0 = next(z for z in range(2,p) if pow(z,n,p)==1 and pow(z,q,p)!=1)
+    z=pow(z0,p,M)
+    assert pow(z,n,M)==1 and pow(z,q,M)!=1
+    low=[pow(z,q*j,M) for j in range(q)]
+    upper=[pow(z,j,M) for j in range(1,n) if j%q]
+    coeff=[1]+[pow(j,-1,M) for j in range(1,n+1)]
+    def value(y):
+        acc=0
+        for a in reversed(coeff): acc=(acc*y+a)%M
+        return acc
+    vals={y:value(y) for y in upper}
+    for x in low:
+        acc=n
+        for y in upper:
+            t=pow(y,q,M)
+            u=x*pow(y,-1,M)%M
+            K=sum((s-(d+s)*t)*pow(u,s,M) for s in range(q))%M
+            direct=(1-t)*(d*pow((1-u)%M,-1,M)+sum(s*pow(u,s,M) for s in range(1,q)))%M
+            assert K==direct
+            ui=pow(u,-1,M); ti=pow(t,-1,M)
+            invK=sum((s-(d+s)*ti)*pow(ui,s,M) for s in range(q))%M
+            assert K%p or invK%p
+            acc=(acc+K*vals[y])%M
+        assert acc==n*(q-1)*value(x)%M
+    for t in low[1:]:
+        tt=pow(t,-1,M)
+        fibre=[y for y in upper if pow(y,q,M)==t]
+        H=(q+sum(pow(t,j,M)*pow(j,-1,M) for j in range(1,q+1)))%M
+        assert sum(vals[y] for y in fibre)%M==H
+        zero=lambda w:sum((s-(d+s)*w)%p==0 for s in range(q))
+        assert zero(t)<=1 and zero(t)*zero(tt)==0
+    print(q,p,len(low),len(upper),[x%p for x in low if value(x)%p==0])
+
+for q,p in ((5,151),(5,751),(7,197),(7,491)):
+    check(q,p)
+```

@@ -69,3 +69,21 @@ for m,a,c,expected in (
     assert observed==expected
     print(m,n,a,c,observed)
 ```
+
+## A uniform exclusion when the leading band is small
+
+Let $b\ge2$, $L_b=\operatorname{lcm}(1,\ldots,b)$, $h=L_b\sum_{k=1}^b X^{k-1}/k$, $d=b-1$, and $A=L_b/b$. For odd $r>1$ the integer
+$$
+T_r=\left|A^{(r-1)(d-1)}\prod_{i<j}\frac{\alpha_i^r-\alpha_j^r}{\alpha_i-\alpha_j}\right|
+$$
+is nonzero, with $\alpha_i$ the roots of $h$. The quotient in each factor is a polynomial, evaluated as such even if roots coincide. It is symmetric with degree at most $(r-1)(d-1)$ in each variable; the fundamental theorem on symmetric polynomials with that individual degree bound clears the denominators by the displayed power of $A$. With $p>b$, if two distinct roots of $h$ modulo $p$ have the same $r$-th power, reduction in a splitting field gives $p\mid T_r$. Moreover all complex $|\alpha_i|>1$ by the coefficient-ratio bound of Eneström–Kakeya, so
+$$
+T_r\le r^{d(d-1)/2} L_b^{(r-1)(d-1)}
+$$
+using $\prod|\alpha_i|=L_b/A$. In particular $p>T_r$ is sufficient to exclude the contact. The bound on the right gives a uniform logarithmic-size cutoff, not an exclusion of all split contacts.
+
+Here is the nonvanishing argument in characteristic zero. If distinct roots were related by an odd-order root of unity $\alpha'=\eta\alpha$, consider any 2-adic embedding. For $w=v_2(\alpha)\ge0$, the minimum of $(k-1)w-v_2(k)$ can occur only at powers of two (at $w=0$ the unique minimum is the largest power). At $w>0$ a root requires a tie, necessarily between exactly two consecutive powers of two, because the joining slopes are strictly increasing. Comparing the two reduced leading terms for $\alpha,\eta\alpha$ forces $\eta^{2^j}=1$ after reduction for some $j$. Odd-order roots of unity reduce injectively, contradiction. Thus **every** conjugate of $\alpha$ has negative valuation. Its primitive irreducible polynomial $g$ reduces to a constant modulo 2: divide by its constant term and view all remaining coefficients as symmetric functions of the inverse roots. With $2^e\le b<2^{e+1}$, $h$ reduces to a polynomial of degree $2^e-1$ modulo 2, and divisibility by $g$ gives $\deg g\le b-2^e$.
+
+For each prime $\ell\in(b/2,b]$ only coefficient $k=\ell$ of $h/L_b$ has negative $\ell$-adic valuation. Its Newton polygon has segments accounting for root valuations $1/(\ell-1)$ and $-1/(b-\ell)$, with the latter absent for $\ell=b$. For $b\ge11$ we have $\ell-1>b-2^e$ (the only numerical equality could have $\ell=2^e$, not prime). Hence the positive valuation is impossible for a factor of degree $\deg g$, by the local ramification denominator. If the negative slope exists, all conjugates of $\alpha$ have that valuation, so the rational norm gives $(b-\ell)\mid\deg g$. Also reduction modulo $\ell$ gives $\deg g\le b-\ell$, just as at 2, now using $\deg(h\bmod\ell)=\ell-1$. This would force $\deg g=b-\ell$ for each such prime. There are at least two distinct primes in that interval for $b\ge11$ ([Ramanujan's bound $R_2=11$, as recorded by Sondow](https://arxiv.org/abs/0907.5232)), a contradiction. For small prime $b$ the sole slope at $\ell=b$ suffices (or $b=2$ is degree one). For the remaining $b=4,6,8,9,10$, the terminal 2-adic segment is absent or is itself a two-term face with power-of-two horizontal length; the same reduction argument therefore excludes odd-order ratios on the terminal segment too.
+
+For a leading harmonic band at a tame prime, the stationary-root condition reduces to a root of $Xh(X)$ after a Frobenius power and multiplication by a unit. Thus the bound applies to any distinct stationary pair of equal odd powers in that regime. It is compatible with the actual $b=14$ cubic examples above.

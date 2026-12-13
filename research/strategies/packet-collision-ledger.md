@@ -604,3 +604,41 @@ prove those local-field sign formulas or either open absolute cut.
 The new `Anchor231LocalDigits` module has 3 direct / 2858
 transitive imports. Clean ordinary Lean/Mathlib 4.36 verification
 passed 6810 build jobs, six kernel replays and eight unit tests.
+
+### Resuming a multiplication itself
+
+For inputs too large to keep both full records and their conjugates
+in memory, `check_staged_cyclic_product.py` indexes the tensor
+record once and reads only the next coefficient blocks. The rotated
+right operand is obtained by index permutation in the cyclic ring.
+Linearity of cyclotomic reduction makes the sum of individually
+projected contiguous-block products exact. For the first jet the
+two product-rule channels are accumulated separately from the
+constant-value phase; the state stores the precise number of terms
+already included. This makes interruptions inside one large
+multiplication recoverable. It is not an asymptotic speed claim.
+
+    python3 Yamamura/Research/check_staged_cyclic_product.py /tmp/tensor.py
+    python3 Yamamura/Research/check_staged_cyclic_product.py /tmp/tensor.py \
+      --left /tmp/orbit-left.tensor --right /tmp/orbit-right.tensor \
+      --exponent 64 --width 8 --parts /tmp/product-parts \
+      --output /tmp/product.tensor
+
+A JSON output path instead of a tensor path keeps the value and jet
+components in their existing files without allocating a second
+combined copy. Subsequent calls can read that component manifest
+after checking both SHA-256 values. The manifest and components
+belong to the same workspace directory tree. The block width and
+input hashes bind each partial state; a deliberately interrupted
+run emits no purported complete output. Twelve exact block controls
+and a no-copy chained calculation passed. At the actual degree
+53361, an interrupted and restarted rotated product for order 147
+exactly agrees with the eager product; no giant-packet speed or
+memory measurement is inferred.
+
+For the unfinished order 17787, the first five raw conjugates in the
+order-121 quotient are now computed and independently checked at
+three machine primes. The final multiplication to make the left
+prefix took 598.968s (peak 4,298,880 KiB for the whole prefix).
+This is an exact saved partial orbit, not yet a relative result at
+11 or an absolute cut.

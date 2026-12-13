@@ -36,6 +36,14 @@ One can account for the complementary product instead of discarding its support.
 
 These extract the entire depth of C at the good primes already supported by R0 or S0, assigning a shared prime to the R side. Replace the two denominators by R0 C_R and S0 C_S. If exactly one primitive norm meets r, the unique available character is raised to the full parity v_r(W). If both meet, the square identity identifies the characters, so the same conclusion holds no matter which side receives C's depth. If neither meets, this test makes no claim at r. Thus the revised sign detects actual odd support **even at a site where the unassigned factors also vanish**. All GCDs and powering can be done modulo the appropriate denominator; no list of the rational primes is needed.
 
+## A limitation of the matching construction
+
+For fixed K,L, these matched masks carry at most one non-rational square-class bit, modulo multiplying both by the same rational twist. Indeed if delta eta is square in KL, its relative norm to L shows N_K(delta) is a rational number which is square in L, so its rational square class is 1 or B. The same holds for N_L(eta), with A in place of B. If N_K(delta)=z0², either delta is rational or
+
+    (delta+z0)² = (Tr_K(delta)+2z0) delta
+
+writes delta as a square times a rational number r. Then eta/r is square in KL, so its class in L is 1 or A. In the second case change the common rational twist to r A, which does not change the twist class in K. Thus the square-norm case supplies only a common rational twist. Two pairs with nonsquare norms divide to a pair with square norms, proving the claim. Conversely the nonsquare case for delta yields a conic point by writing delta=x+y sqrt(A) and N_K(delta)=B z². This explains why merely duplicating matched masks in the same two fields cannot give an arbitrarily large supply of independent conditions. It does not constrain masks in different field pairs or with conductor-dependent labels.
+
 ## Apply to harmonic coefficients
 
 For n=m² odd, let A_n=lcm(1,...,n)(1+sum_{j=1}^n X^j/j), and W=product_{d|n,d>1} N(A_n(zeta_d)). This is the full positive conductor product. Choose any disjoint collections of d divisible by |A| and |B|, respectively. For the first collection take the product of the relative norms to K, and for the second collection the relative norms to L. These are alpha and beta above. Leave every other conductor factor in C. Each relevant quadratic subfield is contained in Q(zeta_d) since its fundamental discriminant divides d. Norms of relative elements to Q are the original norms by the tower property. In particular a negative sign cannot be canceled by any of the unassigned packets. These can include conductors with any additional prime factor of m. If C=1 no unassigned conductor has to be evaluated.

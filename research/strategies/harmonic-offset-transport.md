@@ -98,3 +98,49 @@ def check(q, p):
 for q,p in ((5,151),(5,751),(7,197),(7,491)):
     check(q,p)
 ```
+
+## Sublinear exceptional parent count
+
+Let $U(T)=dT-q$ and $V(T)=(d-1)T-(q-1)$. A parent admitting any invisible child/lower-coordinate entry has
+$$
+t^q=1,\qquad t(U(t)/V(t))^q=1.
+$$
+Both linear factors are nonzero at such a parent, and have distinct nonzero roots since their determinant is $n-1\ne0$ in the residue field.
+
+Let positive $A,B,C,D$ satisfy $AB\le q$, $D<p$, $ABC>AD+D(D-1)$, and $A-1+q(B-1)<p$. Take auxiliary polynomials of separate $X,Y,Z$ degrees $<A,<B,<C$. Apply
+$$
+XUV\partial_X+qUV\,Y\partial_Y+
+[UV+qX(U'V-UV')]\,Z\partial_Z
+$$
+$j$ times, $0\le j<D$, and require vanishing identically in $X$ after setting $Y=Z=1$. At most $AD+D(D-1)$ homogeneous linear equations result, so a nonzero auxiliary exists. After substituting $Y=X^q,\ Z=X(U/V)^q$, the derivation becomes $XUV\,d/dX$. The substituted polynomial is nonzero: at the root $\alpha$ of $U$, its lowest $Z$ coefficient after substitution is a nonzero polynomial on at most $AB$ distinct exponents smaller than $p$. By the falling-factorial Vandermonde on those exponents at $\alpha\ne0$, its vanishing order is less than $AB$, whereas every higher $Z$ term gains at least $q$. After clearing denominators the degree is at most $A-1+q(B+C-2)+C-1$. At each exceptional parent the chosen derivatives vanish and $XUV\ne0$, yielding order at least $D$. The degree divided by $D$ bounds their number.
+
+With $m=\lfloor q^{1/3}\rfloor$, take $A=m^2,B=C=m,D=\lfloor m^2/2\rfloor$ for sufficiently large $q$. This gives at most $(4+o(1))q^{2/3}$ exceptional parents. The conclusion bounds the parents where one column may be invisible at one lower root; it does not determine a sign at a given actual contact.
+
+```python
+from math import isqrt
+
+def prime(p):
+    return p >= 2 and all(p % d for d in range(2,isqrt(p)+1))
+
+for q in (257,521,1031):
+    assert prime(q)
+    n = q*q
+    d = n-q
+    p = next(2*k*n+1 for k in range(1,200) if prime(2*k*n+1))
+    x = next(pow(a,(p-1)//q,p) for a in range(2,p)
+             if pow(a,(p-1)//q,p)!=1)
+    m = 1
+    while (m+1)**3 <= q:
+        m+=1
+    A,B,C,D = m*m,m,m,m*m//2
+    assert A*B<=q and D<p and A*B*C>A*D+D*(D-1)
+    cap = (A-1+q*(B+C-2)+C-1)//D
+    hits = 0
+    for j in range(1,q):
+        t=pow(x,j,p)
+        U,V=(d*t-q)%p,((d-1)*t-(q-1))%p
+        if U*V%p and t*pow(U*pow(V,-1,p)%p,q,p)%p==1:
+            hits+=1
+    assert hits<=cap<q-1
+    print(q,p,hits,cap)
+```

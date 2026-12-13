@@ -25,7 +25,7 @@
 
 | 課題と証明グラフの項目 | 次に示すこと | 手掛かり |
 | --- | --- | --- |
-| [#870 素数根](https://github.com/porarrirr/yamamura-conjecture/issues/870) `odd-prime-witness` | 導手 $q,q^2$ で一根ずつ消える場合を含め、定数項 1 の相殺を排除する | [内部対](strategies/fixed-prime-pair-removal.md)・[係数による制限](strategies/harmonic-coefficient-structure.md)・[同時消滅](strategies/simultaneous-norm-contact.md) |
+| [#870 素数根](https://github.com/porarrirr/yamamura-conjecture/issues/870) `odd-prime-witness` | 導手 $q,q^2$ で一根ずつ消える場合を含め、定数項 1 の相殺を排除する | [内部対](strategies/fixed-prime-pair-removal.md)・[係数による制限](strategies/harmonic-coefficient-structure.md)・[同時消滅](strategies/simultaneous-norm-contact.md)・[親ごとの奇付値](strategies/folded-contacts.md) |
 | [#871 合成数根](https://github.com/porarrirr/yamamura-conjecture/issues/871) `odd-composite-witness` | 素数冪も含めて全導手を掛けた後の平方類を制御する | [整数ノルム](strategies/actual-cyclotomic-resultant-integral-norm.md)・[全導手積の定理](../Yamamura/Research/TruncatedLogConductorProduct.lean) |
 | [#872 統合](https://github.com/porarrirr/yamamura-conjecture/issues/872) `explicit-estimates` ほか | 非平方次数の既存結果、偶平方、小次数を固定目標に接続する | [現行の条件付き定理](../Yamamura/Research/EffectiveGrhNonsquare.lean)・[小次数と別案](strategies/route-audit.md) |
 

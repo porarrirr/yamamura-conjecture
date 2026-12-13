@@ -419,3 +419,29 @@ The LCM parity reduction and its application are the written argument
 above. Eight unit tests and the clean ordinary
 Lean 4.36.0 verifier (5910 jobs, both replays, unchanged import counts)
 pass.
+
+### Full binary weight reduction in Lean
+
+The later module `Yamamura.Research.DyadicPacketWeight` verifies
+`leading_band_lcm_quotient` for every prime, then
+`dyadic_normalized_eval` for an arbitrary characteristic-two ring and
+`degree_53361_no_dyadic_contact` for the actual candidate. The
+expressions use `Nat.lcmUpto` and the integral coefficients of the
+cleared harmonic polynomial. This supplies the LCM parity step left
+as prose in the preceding note. It does not assert a square class
+at 2. Clean ordinary verification: eight unit tests, 6800 build
+jobs and all three kernel replays. The new module has 3 direct and
+5110 transitive imports; the packet module is unchanged at 4/4665.
+
+### Order-17787 checkpoint
+
+For actual degree 53361, the exact order-17787 value and constant
+direction jet are now lowered to conductor 847. The q=7 closing
+descent from the conductor-5929 state, reusing its first three
+translates, took 10m34.373s with one FLINT thread. The four remaining
+raw translates took 364.722s (peak 3,334,284 KiB for that stage).
+A direct product of the 14 automorphisms fixing the conductor-847
+root agrees with both relative entries independently modulo each of
+998244353, 1000000007 and 1000000009.
+This is a relative checkpoint, not an absolute norm or a GCD result;
+the exact cut still contains 24 of 26 conductors.

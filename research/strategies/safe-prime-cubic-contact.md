@@ -49,3 +49,26 @@ where $T_1,T_2$ shift the arguments forward. Indeed, $u=b^sc^t$ sends $(i,j)$ to
 * If $D_p(\alpha,1)\ne0$, then $\beta\ne1$. For $g(Y)=D_p(\alpha,Y)$, Frobenius $2^{r-1}$ fixes $\alpha$ and has order $r$ modulo $q$, since $\operatorname{ord}_q(2)\in\{r,2r\}$. Thus $g$ vanishes on $\beta^s$ for $s$ a nonzero quadratic residue modulo $q$. Since $-1$ is a nonresidue, evaluation shows that modulo $Y^q-1$, $g(Y)g(Y^{-1})=g(1)^2(1+\cdots+Y^{q-1})$. Its support lies among the differences of at most $w$ indices, so $w(w-1)+1\ge q$.
 
 In particular, if $w$ is odd with $w^h<r$ and $w(w-1)+1<q$, another split prime must contribute. If $\gcd(D_p(X,1),\Phi_r)=1$, the latter numerical bound alone suffices without the oddness hypothesis. At $q=59$ the odd weights $1,3,5,7$ are covered; the exact finite test happens to give no real seed at $p=20887$. None of these conditions guarantees the noncancellation of the *rational* norm.
+
+### A four-sign certificate for every two-point pattern
+
+If $\chi_p((1+z)(1+z^b)(1+z^c)(1+z^{bc}))=-1$ at one primitive $z$, then $(1+T_2)B_p\ne0$. Hence an occupied Fourier mode has both coordinates nontrivial. A two-term mask at two distinct positions cannot vanish in this mode: equality forces both exponent differences to vanish modulo their respective coprime orders $r,q$. This replaces the distinct-parent assumption in cases where the four-sign check passes. The following standard-library checker verifies this at $q=59$ and $1296059$ in strict Q3, and $q=11$ as an arithmetic control outside the quarter. It does not assume or establish actual contacts. In particular $1296059$ is not a residual root, as a second-band witness is available at 227.
+
+```python
+from math import isqrt
+def prime(p):
+    return p > 1 and all(p % d for d in range(2, isqrt(p) + 1))
+for q in (11, 59, 1296059):
+    r, n = (q-1)//2, q*q
+    p = 6*n+1
+    assert all(map(prime, (q, r, p)))
+    z, b, c = 64, pow(4, q, n), 1+q
+    assert pow(z, n, p) == 1 and pow(z, q, p) != 1
+    assert pow(b, r, n) == 1 and b != 1
+    assert pow(c, q, n) == 1 and c != 1
+    a = 1
+    for u in (1,b,c,b*c % n):
+        a = a*(1 + pow(z,u,p)) % p
+    assert pow(a,(p-1)//2,p) == p-1
+    print(q, b, p)
+```

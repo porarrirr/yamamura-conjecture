@@ -87,3 +87,112 @@ Here is the nonvanishing argument in characteristic zero. If distinct roots were
 For each prime $\ell\in(b/2,b]$ only coefficient $k=\ell$ of $h/L_b$ has negative $\ell$-adic valuation. Its Newton polygon has segments accounting for root valuations $1/(\ell-1)$ and $-1/(b-\ell)$, with the latter absent for $\ell=b$. For $b\ge11$ we have $\ell-1>b-2^e$ (the only numerical equality could have $\ell=2^e$, not prime). Hence the positive valuation is impossible for a factor of degree $\deg g$, by the local ramification denominator. If the negative slope exists, all conjugates of $\alpha$ have that valuation, so the rational norm gives $(b-\ell)\mid\deg g$. Also reduction modulo $\ell$ gives $\deg g\le b-\ell$, just as at 2, now using $\deg(h\bmod\ell)=\ell-1$. This would force $\deg g=b-\ell$ for each such prime. There are at least two distinct primes in that interval for $b\ge11$ ([Ramanujan's bound $R_2=11$, as recorded by Sondow](https://arxiv.org/abs/0907.5232)), a contradiction. For small prime $b$ the sole slope at $\ell=b$ suffices (or $b=2$ is degree one). For the remaining $b=4,6,8,9,10$, the terminal 2-adic segment is absent or is itself a two-term face with power-of-two horizontal length; the same reduction argument therefore excludes odd-order ratios on the terminal segment too.
 
 For a leading harmonic band at a tame prime, the stationary-root condition reduces to a root of $Xh(X)$ after a Frobenius power and multiplication by a unit. Thus the bound applies to any distinct stationary pair of equal odd powers in that regime. It is compatible with the actual $b=14$ cubic examples above.
+
+## Exact classification throughout leading digit 14
+
+The same prime gives a pointwise witness without an arithmetic-progression hypothesis. Let $p=439$, $n$ any odd square, $a=\lfloor\log_p n\rfloor$, $i=v_p(n)$, and assume $\lfloor n/p^a\rfloor=14$. Put $W=\prod_{z^n=1,z\ne1}L F_n(z)$. Then
+
+* if $73\nmid n$, $v_p(W)=0$;
+* if $73\mid n$ and $3\nmid n$, $v_p(W)=p^i$, which is odd;
+* if $219\mid n$, $v_p(W)=p^i(1+d)$, where $d\in\{1,\ldots,6\}$ is the first nonzero depth in the $35$ tree in the checker below.
+
+There is no assumption $p\nmid n$. In the last case, even $d$ also gives a witness. For example $d=2$ at 875 of the 878 children of the two exceptional second digits.
+
+**Why the tree computes the actual valuation.** Write $n=p^i h$, $t=a-i$, and write a stationary root as $[x]\eta$ with Teichmüller part of order dividing $h$ and $\eta^{p^i}=1$. The reduction of $p^a F_n$ is $x^{p^a}H(x^{p^a})$. The factorization below has three nonlinear irreducible factors of nonsquare norm to $\mathbf F_p$, so their roots cannot have odd order (odd-order elements are squares). The only possible contacts therefore have Teichmüller parts 126 and 35, of orders 73 and 219. Because they lie in $\mathbf F_p$ they are unchanged by Frobenius powers.
+
+For $k<t$ and $A_j=\lfloor n/p^{a-j}\rfloor$, the jet modulo $p^{k+1}$ at such a root is
+$$
+J_k=\sum_{j=0}^k p^j\sum_{\substack{1\le u\le A_j\\p\nmid u}}[x]^u/u.
+$$
+The indices of these strips are multiples of $p^{a-k}$, which erase $\eta$, and the normalized constant has depth $a>k$. To enumerate children of a zero prefix at level $k-1$, the $k$-th divided digit changes by $x^{pA_{k-1}+v}/v$ as the last digit increases from $v-1$ to $v$, for $1\le v<p$. The first child is calculated in full precision by grouping into blocks of $p$, using $[x]^p=[x]$, and expanding the denominator to the required precision. The weighted geometric sums in the blocks are evaluated by halving.
+
+For all active parents $A$ (including the initial 14), the interval $[pA,p(A+1))$ contains no square multiple of $73^2$, exactly checked below. If $73\mid n$, $h$ is a square multiple of $73^2$ because $i$ is even. At $k=t$, the prefix $A_t$ would equal $h$; the interval exclusion therefore ensures the first nonzero digit occurs at $k<t$, where the formula is valid. For 126 the first nonzero depth is always 1; for 35 the tree terminates by 6. Each contact ranges over exactly $p^i$ roots in the wild part, and the degree-one Teichmüller roots in question have no further conjugates. This proves the three formulas.
+
+In particular for any prescribed odd $s$, one may enlarge the square root to $s73^v439^w$ with $v,w$ arbitrarily large and obtain strict-Q3 degrees with an odd witness at 439: choose $v$ by the irrational base-439 mantissa rotation to land in an odd-witness subinterval of leading digit 14, then $w$ by an independent irrational binary rotation to place the degree in strict Q3. When $3\mid s$ one can use any interior child with $d=2$. This is not a result for the unchanged square root $s$.
+
+
+```python
+from math import isqrt
+from sympy import Poly, symbols
+p=439
+X=symbols("X")
+P=lambda f:Poly(f,X,modulus=p)
+H=P(sum(pow(j,-1,p)*X**(j-1) for j in range(1,15)))
+F=P(int(H.LC()))
+for f in (X-126, X-35, X**2-104*X+39, X**3-179*X**2+55*X-74,
+          X**6-129*X**5-38*X**4+29*X**3-162*X**2+17*X-50):
+    g=P(f)
+    assert g.is_irreducible
+    F*=g
+    if g.degree()>1:
+        norm=(-1)**g.degree()*int(g.nth(0))%p
+        assert pow(norm,(p-1)//2,p)==p-1
+assert F==H and int(H.eval(1))%p
+assert all(p%d for d in range(2,isqrt(p)+1))
+for x,order in ((35,219),(126,73)):
+    assert pow(x,order,p)==1 and all(pow(x,j,p)!=1 for j in range(1,order))
+    z=pow(x,p,p*p)
+    initial=sum(pow(z,j,p*p)*pow(j,-1,p*p) for j in range(1,15))%(p*p)
+    assert initial%p==0
+    u=initial//p
+    bad=[]
+    for c in range(1,15*p):
+        if c%p:
+            u=(u+pow(x,c,p)*pow(c,-1,p))%p
+        if c>=14*p and not u:
+            bad.append(c)
+    assert bad==([] if x==126 else [6258,6348])
+assert all((n%73**2 or isqrt(n)**2!=n) for n in range(14*p,15*p))
+print("All 439 next digits checked")
+from math import comb
+from functools import cache
+@cache
+def Z(x,k):
+    return pow(x,p**(k-1),p**k)
+@cache
+def moments(x,k,b):
+    if b==0:
+        return (0,)*k
+    if b==1:
+        return (1,)+(0,)*(k-1)
+    r=b//2
+    a=moments(x,k,r)
+    g=pow(Z(x,k),r,p**k)
+    return tuple((a[j]+g*sum(comb(j,i)*r**(j-i)*a[i] for i in range(j+1))
+                 +(g*g*(2*r)**j if b%2 else 0))%(p**k) for j in range(k))
+@cache
+def coeffs(x,k,m):
+    P=p**k
+    z=Z(x,k)
+    return tuple(sum(pow(z,j,P)*pow(j,-h-1,P) for j in range(1,m+1))%P for h in range(k))
+def strip(x,k,N):
+    B,R=divmod(N,p)
+    S=moments(x,k,B)
+    C=coeffs(x,k,p-1)
+    D=coeffs(x,k,R)
+    return sum((-p)**i*(S[i]*C[i]+pow(Z(x,k),B,p**k)*B**i*D[i])
+               for i in range(k))%p**k
+def prefix(x,c,k):
+    return sum(p**j*strip(x,k-j,c//(p**(k-1-j))) for j in range(k))%p**k
+def kids(x,A,k):
+    N=A*p
+    y=prefix(x,N,k+1)
+    assert y%p**k==0
+    u=y//p**k
+    yield N,u
+    w=pow(x,N,p)
+    for j in range(1,p):
+        w=w*x%p
+        u=(u+w*pow(j,-1,p))%p
+        yield N+j,u
+tree=[[14],[6258,6348],[2747585,2787057,2787165],
+      [1206189910,1206189974],[529517398712],
+      [232458138034659,232458138034999],[]]
+for k,nodes in enumerate(tree[:-1],1):
+    for A in nodes:
+        z=isqrt(p*A-1)//73+1
+        assert (73*z)**2>=p*(A+1)
+    assert [c for A in nodes for c,u in kids(35,A,k) if u==0]==tree[k]
+assert all(u for c,u in kids(126,14,1))
+print("All levels and terminal odd-square exclusions checked")
+```

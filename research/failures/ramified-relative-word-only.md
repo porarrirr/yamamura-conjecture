@@ -1,0 +1,5 @@
+# The ramified relative word can pass while the dyadic word detects a private prime
+
+The ramified alignment equations after exact conjugate-content removal are necessary, not sufficient. To test independence with the harmonic nonconstant coefficients held fixed, in degree 49 replace the constant 1 by 1430963003. The raw mod-8 and mod-7 inputs to the two reciprocity calculations are unchanged. The actual projected contents are (1732051147,1) and the two overlap integers are both 1. After the removals both ramified words are positive, so the ramified alignment equations pass; the lower dyadic word is negative and rejects. At p=278814803 the lower norm has valuation one, whereas the upper norm is a unit. This is not an actual Yamamura counterexample: the constant was changed, and even this deformed norm is nonsquare.
+
+Replay `python3 Yamamura/Research/check_two_probe_relative_positions.py`. The fixed constant-one control has the reverse behavior, so keeping both independent columns matters. See [the full test](../strategies/two-probe-relative-positions.md).

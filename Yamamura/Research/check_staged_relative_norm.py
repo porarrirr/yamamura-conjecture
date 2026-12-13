@@ -29,7 +29,7 @@ def load_pair(mod, f, d):
     return u
 
 
-def orbit_prefixes(mod, ring, q, A, cp):
+def orbit_prefixes(mod, ring, q, A, cp, prune=False):
     d = ring.d
     g, h = parameters(ring, q)
 
@@ -39,7 +39,7 @@ def orbit_prefixes(mod, ring, q, A, cp):
         p = cp / f"orbit-{k}.tensor"
         if p.exists():
             return load_pair(mod, p, d)
-        if k % 2:
+        if k % 2 or (cp / f"orbit-{k - 1}.tensor").exists():
             t = k - 1
             L, M = prefix(t), A
         else:
@@ -53,18 +53,28 @@ def orbit_prefixes(mod, ring, q, A, cp):
         return B
 
     k = h // 2
-    return prefix(k), ring.conjugate(prefix(h - k), pow(g, k, d))
+    L = prefix(k)
+    raw_right = L if h == 2 * k else prefix(h - k)
+    right = ring.conjugate(raw_right, pow(g, k, d))
+    if prune:
+        for t in range(2, h):
+            if t not in (k, h - k):
+                (cp / f"orbit-{t}.tensor").unlink(missing_ok=True)
+    return L, right
 
 
 def closing_sections(mod, ring, q, A, B, cp, max_terms=None):
     d = ring.d
     m = d // q
     low = mod.tensor(m)
-    A0 = [f.coeffs() for f in A]
-    B0 = [f.coeffs() for f in B]
-    aa = [[low.reduce(Z(f[i::q])) for i in range(q)] for f in A0]
-    bb = [[low.reduce(Z(f[i::q])) for i in range(q)] for f in B0]
-    del A0, B0
+    def sections(v):
+        out = []
+        for f in v:
+            a = f.coeffs()
+            out.append([low.reduce(Z(a[i::q])) for i in range(q)])
+        return out
+
+    aa, bb = sections(A), sections(B)
     channels = [(0, 0, 1)]
     if ring.factors[q] == 1:
         t = (q - 1) * pow(m, -1, q) % q
@@ -118,9 +128,9 @@ def tests(mod):
                 v = tuple(R.reduce(Z([r.randrange(-99, 100) for _ in range(d)])) for _ in range(2))
                 with TemporaryDirectory() as s:
                     cp = Path(s)
-                    L, B = orbit_prefixes(mod, R, q, v, cp)
+                    L, B = orbit_prefixes(mod, R, q, v, cp, prune=True)
                     assert closing_sections(mod, R, q, L, B, cp, 1) is None
-                    L, B = orbit_prefixes(mod, R, q, v, cp)
+                    L, B = orbit_prefixes(mod, R, q, v, cp, prune=True)
                     assert closing_sections(mod, R, q, L, B, cp) == R.descend(v, q)
                 count += 1
     print(count, "exact wild/tame controls with partial closing restarts")
@@ -135,6 +145,8 @@ if __name__ == "__main__":
     p.add_argument("--output", type=Path)
     p.add_argument("--max-terms", type=int)
     p.add_argument("--threads", type=int, default=1)
+    p.add_argument("--prune-prefixes", action="store_true",
+                   help="remove earlier orbit nodes after both retained halves are complete")
     args = p.parse_args()
     ctx.threads = args.threads
     mod = helper(args.tensor_helper)
@@ -147,7 +159,7 @@ if __name__ == "__main__":
         d, A = mod.read_record(args.input)
         R = mod.tensor(d)
         assert args.prime in R.factors and len(A) == 2
-        L, B = orbit_prefixes(mod, R, args.prime, A, args.parts)
+        L, B = orbit_prefixes(mod, R, args.prime, A, args.parts, args.prune_prefixes)
         del A
         S = closing_sections(mod, R, args.prime, L, B, args.parts, args.max_terms)
         if S is not None:

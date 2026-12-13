@@ -144,3 +144,53 @@ for q in (257,521,1031):
     assert hits<=cap<q-1
     print(q,p,hits,cap)
 ```
+
+## Entire-parent elimination
+
+A separate exact identity removes every child of any selected set of parents, rather than requiring those values individually. Let $T\subseteq\mu_q\setminus\{1\}$ have size $m$ with $2m+1<q$. Set $P(Z)=\prod_{t\in T}(1-tZ)^2$ and $R(Z)=(Z-1)P(Z)=\sum_a r_aZ^a$. Then for every $x^q=1$,
+$$
+nP(1)F(x)=n-\sum_{\substack{y\in Y\\y^q\notin T}}F(y)
+ \sum_a r_a(y^q)^{-a}\sum_{s=0}^{q-1}(s+qa)(x/y)^s.
+$$
+
+To prove this, let $C_s$ be the sum of the coefficients of $\widehat F$ in residue class $s$ modulo $q$ and define
+$$
+L_a(x)=\sum_{y\in Y}F(y)(y^q)^{-a}\sum_{s=0}^{q-1}(s+qa)(x/y)^s.
+$$
+Orthogonality gives $L_a(x)+n[a=0]=n\sum_sx^s-q\sum_s sC_sx^s-naF(x)$ for $0\le a<q$: the coefficient at every positive index $s+qa$ is exactly $1/(s+qa)$, and the zero index has zero weight. This is affine in $a$. Taking the linear combination with coefficients $r_a$ kills constants and applies slope $R'(1)=P(1)$. At an omitted parent, each omitted child contributes a sequence of the form $t^{-a}(A+aB)$, killed by the double factor of $R$; also $r_0=-1$. These facts give the identity.
+
+At a completely split prime $p>n$, $P(1)$ is a unit. Thus when at most $(q-2)/2$ parents meet the **actual** upper contacts, all lower values and angular digits can be recovered to any precision from regular upper values alone. A bound on parents with odd aggregate depth does not imply that hypothesis: even-depth upper contacts count as well. The identity does not prevent the regular upper complement from producing a lower zero. Exact modular checks of all rows modulo $p^2$ passed for the displayed prefixes of omitted parents at $(q,p)=(5,151),(7,197),(11,727)$.
+
+```python
+def check(q,p):
+    n=q*q
+    mod=p*p
+    z0=next(z for z in range(2,p) if pow(z,n,p)==1 and pow(z,q,p)!=1)
+    z=pow(z0,p,mod)
+    parents=[pow(z,j*q,mod) for j in range(1,q)]
+    upper=[pow(z,j,mod) for j in range(1,n) if j%q]
+    def F(x):
+        return (1+sum(pow(x,j,mod)*pow(j,-1,mod) for j in range(1,n+1)))%mod
+    for k in range(1,(q-2)//2+1):
+        omitted=parents[:k]
+        P=[1]
+        for t in omitted:
+            for _ in range(2):
+                b=[0]*(len(P)+1)
+                for j,v in enumerate(P):
+                    b[j]=(b[j]+v)%mod
+                    b[j+1]=(b[j+1]-t*v)%mod
+                P=b
+        r=[0]+P
+        for j,v in enumerate(P):
+            r[j]=(r[j]-v)%mod
+        c=[(y,F(y),pow(pow(y,q,mod),-1,mod)) for y in upper if pow(y,q,mod) not in omitted]
+        for x in [1]+parents:
+            S=0
+            for y,f,t_inv in c:
+                u=x*pow(y,-1,mod)%mod
+                S+=f*sum(v*pow(t_inv,a,mod)*sum((s+q*a)*pow(u,s,mod) for s in range(q)) for a,v in enumerate(r))
+            assert (n*sum(P)*F(x)-n+S)%mod==0
+for q,p in [(5,151),(7,197),(11,727)]:
+    check(q,p)
+```

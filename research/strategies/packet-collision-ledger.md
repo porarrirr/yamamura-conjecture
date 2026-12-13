@@ -445,3 +445,27 @@ root agrees with both relative entries independently modulo each of
 998244353, 1000000007 and 1000000009.
 This is a relative checkpoint, not an absolute norm or a GCD result;
 the exact cut still contains 24 of 26 conductors.
+
+### Full leading-band identity
+
+The same module now verifies the complete reduction in every
+characteristic-\(p\) field when \(p\) is prime,
+\(p^e\le n<p^{e+1}\), and \(e>0\):
+\[
+ \bigl(LF_n\bigr)(x)
+ = (L/p^e)\,
+ \left(\sum_{t=1}^{\lfloor n/p^e\rfloor} t^{-1}x^t\right)^{p^e}.
+\]
+Here \(L\) and \(L/p^e\) are formed in the naturals before casting.
+The kernel proof checks that only indices \(p^e t\) survive, that
+\(p\) does not divide the reduced indices \(t\), that the quotient
+coefficients have the stated common scale, and that Frobenius fixes
+their prime-field coefficients. The band quotient lemma also shows
+the common scale is nonzero. The \(e>0\) hypothesis is intentional:
+if \(p>n\), the actual harmonic polynomial with its constant term
+must be used, rather than this identity.
+Clean Lean/Mathlib 4.36 ordinary verification again passed 6800
+build jobs, all three kernel replays and eight tests, without
+changing import counts. This establishes the characteristic-\(p\)
+starting weight, not the ramified higher digits, Hasse signs, or an
+additional exact absolute packet cut.

@@ -134,3 +134,37 @@ assert 2*223**5 <= n < 3*223**5
 assert pow(3*(pow(2,n,223)+1),111,223) == 222
 print(m, n, p, f)
 ```
+
+## Pointwise subdegree bound for the lower conductor
+
+Let $q$ be prime and $p<q^2$, $p\ne q$. Put $b=\lfloor q^2/p^a\rfloor$ for the largest power $p^a\le q^2$, so $b<p$ and $b<q$. For $H_b(X)=\sum_{j=1}^b X^j/j$ and
+$S=\{x\in\mu_q:H_b(x)=0\}$ one has, uniformly in such $p$,
+$$|S|=O(q^{1/2}b^{7/16}+1)=O(q^{15/16}).$$
+Consequently an actual lower contact forces $\operatorname{ord}_q(p)=O(q^{15/16})$, even where the raw degree criterion allows an order comparable to $q$. This is a per-degree obstruction, not a witness selector.
+
+To see it, fix $\lambda\in\mu_q\setminus\{1\}$ and bound simultaneous zeros of $H_b(X)$ and $H_b(\lambda X)$ in the entire algebraic closure. Set $a_1=1,a_2=\lambda^{-1}$, $Q=\prod_i(X-a_i)$, $Q_i=Q/(X-a_i)$, $J_i=a_i^{-b}$, and $f_i=H_b(X/a_i)$. Their derivatives are $(J_i X^b-1)/(X-a_i)$. The existing low-jet proof applies with $b$ in place of $n$ and $E=Q\partial_X-\sum Q_i\partial_{Y_i}$ unchanged because each new term starts at $X^b$. Let $M=\binom{C+2}2$, $H=M(A-1)+\binom M2$. Assume $H+M-1<b$. Use polynomials of bidegrees $<A,<B$ in $X,Z$ and total $Y$-degree at most $C$. Substituting $Z=X^b,Y_i=f_i$ remains injective by the lowest-$Z$ argument.
+
+Use the derivation
+$$
+T=XQ\partial_X+bZQ\partial_Z+X\sum_i Q_i(J_iZ-1)\partial_{Y_i}.
+$$
+It raises bidegrees by at most $(2,1)$ and becomes $XQ\,d/dX$ after substitution. At a common zero we do not prescribe $Z$. Instead require $(T^j\Psi)(X,Z,0,0)=0$ identically in **both** variables for $j<D$. That costs at most $\sum_{j<D}(A+2j)(B+j)$ conditions. If this is less than $ABM$ and $D<p$, every common nonzero root away from $a_1,a_2$ contributes multiplicity at least $D$. Thus the common nonzero count is at most $2+\lfloor (A-1+b(B-1+C))/D\rfloor$. With $A=\lfloor\sqrt b/2\rfloor$, $B=C=\lfloor b^{1/4}\rfloor$, $D=\lfloor0.9 b^{3/8}\rfloor$, the three relevant asymptotic constants are $H/b\to3/8$, conditions$/b^{5/4}\to0.2025$, and $ABM/b^{5/4}\to1/4$. This gives an $O(b^{7/8})$ overlap. Summing over $\lambda$ counts $|S|(|S|-1)$. Any contact's whole Frobenius orbit lies in $S$.
+
+If a subdegree upper contact exists, its order modulo $q^2$ cannot be $q\,\operatorname{ord}_q p$ since $b<q$; thus the relative degree does not jump. In a mixed contact both orders therefore satisfy this lower-layer bound. An upper-only contact is not excluded by counting on $\mu_q$.
+
+Exact control: $q=58118219$, $p=110424733$, $f=(q-1)/2=29059109$, and $b=q^2//p=30588503>f$. With $A=2765,B=C=74,D=450$, $H+M-1=11940074<b$, and the conditions cost $446907975<583138500=ABM$. The common cap including poles is $9992252$, giving $(q-1)\mathrm{cap}=580731880046936<f(f-1)=844431786814772$. Thus this fixed prime is excluded from the lower layer even though its residue degree alone would allow contact. The upper layer is separately excluded by nonlifting. The numerical inequalities are independently replayed; the new bound is not Lean-formalized.
+
+~~~python
+from math import comb,isqrt
+q,p,f=58118219,110424733,29059109
+assert all(x%d for x in (q,p,f) for d in range(2,isqrt(x)+1))
+b=q*q//p
+assert f==(q-1)//2 and b==30588503 and b>f
+assert pow(p,f,q)==1 and p%q!=1 and pow(p,f,q*q)!=1
+A,B,C,D=2765,74,74,450
+M=comb(C+2,2)
+assert M*(A-1)+comb(M,2)+M-1==11940074<b
+assert sum((A+2*j)*(B+j) for j in range(D))==446907975<A*B*M
+cap=2+(A-1+b*(B-1+C))//D
+assert cap==9992252 and (q-1)*cap<f*(f-1)
+~~~

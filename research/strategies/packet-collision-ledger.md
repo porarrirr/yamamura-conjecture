@@ -305,3 +305,37 @@ root product; it is not a harmonic counterexample.
 At an 89-bit prime the actual degree 53361 noncontact case is also
 checked. No new prime support at degree 53361 is inferred from these
 local replays.
+
+### Checkpointable trace terminal for the largest packets
+
+In the real prime-conductor quotient put \(V=A(X)A(X^{-1})\);
+its jet in the prescribed direction is \(J\).  For \(k=(q-1)/2\) set
+\(S_i=\operatorname{Tr}(V^i)\) and
+\(D_i=i\operatorname{Tr}(V^{i-1}J)\), \(1\le i\le k\).
+If \(E_i\) and \(B_i\) are the elementary symmetric coefficients and
+their first jets on the \(k\) embeddings, then \(E_0=1,B_0=0\) and
+\[
+ i E_i=\sum_{j=1}^i(-1)^{j-1}E_{i-j}S_j,\qquad
+ i B_i=\sum_{j=1}^i(-1)^{j-1}(B_{i-j}S_j+E_{i-j}D_j).
+\]
+This follows from the formal logarithmic derivative of the generating
+product \(\prod (1+zV_\sigma)\), then applying the product rule. Both
+integer divisions by \(i\) are checked. The norm and jet are \(E_k,B_k\).
+For \(Y=X+X^{-1}\), the doubled real trace of \(Y^j\) is
+\(\sum_h\binom jh c_q(j-2h)\), with \(c_q=q-1\) on multiples of \(q\)
+and \(-1\) otherwise, by expanding over the primitive \(q\)th roots.
+The mixed trace is a scalar product against this precomputed matrix;
+no power of a dual-number multiplication matrix is formed.
+The two pairing coefficients at each index, current real power, and
+individual trace pairs can be saved and resumed separately. The final
+scalar recurrence and exact divisions do not need a large determinant
+matrix. This is a lower-working-storage design, not a measured memory
+or speed claim on the unfinished largest packets.
+
+    python3 Yamamura/Research/check_real_terminal_newton.py /tmp/tensor.py
+
+Forty exact controls compare with both original tensor descent and
+real Bareiss; three restart controls include zero and degenerate jets.
+The actual \(n=231^2\), order-11 harmonic value and first jet match both
+exactly and match three separate machine-prime controls. This validates
+an alternative terminal algorithm, not a completed order-53361 cut.

@@ -100,3 +100,35 @@ print(n, p, f, cap)
 ## Growing rotations for large shared kernels
 
 One can take $k=C=B$ growing with $n$. Let $k$ be maximal with $k\binom{2k}{k}\le\sqrt n/2$, and assume the common kernel has size at least $k$. Then $k=\Theta(\log n)$, and with $M=\binom{2k}{k}$ we have $kM>\sqrt n/16$ (the next $kM$ grows by a factor less than eight). Take $A=\lfloor n/(2M)\rfloor$, $D=\lfloor\sqrt n/64\rfloor$. For large $n$, $H+M-1\le n/2+kM^2/2<n$, and $ABM\ge kn/2-kM$ whereas $AD+k\binom D2\le kn/8+kn/8192$. Also $\max(C,D)<p$. The exact bound therefore gives $O(\sqrt n\log n)$ uniformly for every such large shared kernel. This does not apply to fully split contacts or bounded kernel size.
+
+## Weighted support and a control near the residual cutoff
+
+For a divisor $h$ of $n$ and a selected coset $x^h=c$ in $\mu_n$, put $m=n/h$ and use $Z=X^h$. The low-jet argument is unchanged with the requisite precision $h$ in place of $n$, since $f_i'$ differs from its logarithmic jet by a multiple of $X^n$. In the multiplicity argument replace $nZQ$ by $hZQ$, replace $Z-1$ by $Z^m-1$, and impose the conditions at $Z=c$. This bounds only the selected coset. Allow the weighted monomial support
+$$
+i<A,\quad |\beta|\le C,\quad j+m|\beta|\le T,\quad T\ge mC
+$$
+for $X^iZ^jY^\beta$. There are exactly $AM(T+1-mkC/(k+1))$ unknowns: the sum of $|\beta|$ over all $M$ monomials is $MkC/(k+1)$. The degree after substitution is at most $A-1+hT$. Thus if $H+M-1<h$, $D<p$, and this count exceeds $AD+k\binom D2$, the bound for the coset is $\lfloor(A-1+hT)/D\rfloor$.
+
+The following second exact control sets $h=n$ and has square root $1{,}284{,}929$, just above the certified prefix in the research guide. It proves that $p=15{,}890{,}263{,}363{,}067$ cannot divide the top resultant: the Frobenius orbit would have size $52{,}033{,}023$, while the weighted cap is $36{,}251{,}928$. The full kernel at level $n/(163)$ is contained in Frobenius by the order checks. This does not assert that the degree is residual or that any other prime gives an odd valuation.
+
+```python
+from math import comb, isqrt
+r, s, p = 163, 7883, 15890263363067
+for x in (r, s, p, 3, 7, 563):
+    assert x > 1 and all(x % d for d in range(2, isqrt(x)+1))
+m = r*s
+n, f = m*m, 52033023
+h = 1 << (n.bit_length()-1)
+assert m > 1284239 and 3*h < 2*n and 4*n < 7*h and p > n
+assert f == 3**4*7*163*563
+assert pow(p,f,n) == 1 and all(pow(p,f//d,n) != 1 for d in (3,7,r,563))
+assert pow(p,f//r,n//r) == 1
+assert f*(r+1) < n and f**3 < n*n
+A, C, D, T, k = 4619134, 124, 10156218, 223, 3
+M = comb(C+k,k)
+H = M*(A-1) + (k-1)*comb(M,2)
+assert H+M-1 < n and max(C,D) < p and T >= C
+assert 4*(A*D+k*comb(D,2)) < A*M*(4*(T+1)-3*C)
+assert (A-1+n*T)//D == 36251928 < f
+print(m, n, p, f)
+```

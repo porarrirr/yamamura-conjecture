@@ -43,6 +43,29 @@ theorem jet_at_zero_packet {ι R : Type*} [DecidableEq ι] [CommRing R]
     rw [Finset.prod_eq_zero hmem hz, mul_zero]
   · exact fun h => False.elim (h hi)
 
+/-- A weighted first jet detects the unique contact whenever the packet norm is zero. -/
+theorem jet_ne_zero_iff_unique_contact {ι R : Type*} [DecidableEq ι] [CommRing R]
+    [IsDomain R] (s : Finset ι) (w j : ι → R)
+    (hzero : (∏ i ∈ s, w i) = 0) (hj : ∀ i ∈ s, j i ≠ 0) :
+    (∑ k ∈ s, j k * ∏ l ∈ s.erase k, w l) ≠ 0 ↔
+      ∃ i ∈ s, w i = 0 ∧ ∀ t ∈ s, w t = 0 → t = i := by
+  obtain ⟨i, hi, hz⟩ := Finset.prod_eq_zero_iff.mp hzero
+  rw [jet_at_zero_packet s w j hi hz]
+  constructor
+  · intro hn
+    refine ⟨i, hi, hz, ?_⟩
+    intro t ht ht0
+    by_contra hti
+    exact hn (by rw [Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨hti, ht⟩) ht0, mul_zero])
+  · rintro ⟨t, ht, ht0, htunique⟩
+    have hti : i = t := htunique i hi hz
+    subst t
+    apply mul_ne_zero (hj i hi)
+    intro h
+    obtain ⟨r, hr, hr0⟩ := Finset.prod_eq_zero_iff.mp h
+    have hr' := Finset.mem_erase.mp hr
+    exact hr'.1 (htunique r hr'.2 hr0)
+
 /-- The packet-complement ratio does not require the regular multiplier again. -/
 theorem common_factor_cancel {R : Type*} [CommRing R]
     (a b c : R) (h : c * c = 1) : (a * c) * (b * c) = a * b := by

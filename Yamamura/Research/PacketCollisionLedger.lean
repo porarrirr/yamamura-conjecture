@@ -66,6 +66,26 @@ theorem jet_ne_zero_iff_unique_contact {ι R : Type*} [DecidableEq ι] [CommRing
     have hr' := Finset.mem_erase.mp hr
     exact hr'.1 (htunique r hr'.2 hr0)
 
+/-- A positive index below twice a positive band width has at most one such multiple. -/
+theorem unique_positive_band_multiple {h n i : ℕ} (hi : 0 < i) (hin : i ≤ n)
+    (hn : n < 2 * h) (hdiv : h ∣ i) : i = h := by
+  obtain ⟨k, rfl⟩ := hdiv
+  have hk2 : k < 2 := Nat.lt_of_mul_lt_mul_left
+    (lt_of_le_of_lt hin (by simpa only [Nat.mul_comm] using hn))
+  have hk0 : k ≠ 0 := by
+    intro h
+    simp [h] at hi
+  have hk : k = 1 := by omega
+  simp [hk]
+
+/-- A monomial weight has no zeros among positive-order roots of unity. -/
+theorem monomial_weight_ne_zero {R : Type*} [CommRing R] [IsDomain R]
+    {z : R} {n : ℕ} (hn : n ≠ 0) (hz : z ^ n = 1) (k : ℕ) : z ^ k ≠ 0 := by
+  apply pow_ne_zero
+  intro h
+  rw [h, zero_pow hn] at hz
+  exact zero_ne_one hz
+
 /-- The packet-complement ratio does not require the regular multiplier again. -/
 theorem common_factor_cancel {R : Type*} [CommRing R]
     (a b c : R) (h : c * c = 1) : (a * c) * (b * c) = a * b := by

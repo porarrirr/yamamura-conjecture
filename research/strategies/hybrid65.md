@@ -196,3 +196,33 @@ Omit --full for the finite 13-band and below-degree checks alone.
 The next obstruction in #871 is to exclude the actual two-label
 and external marked compensation simultaneously, or to discover
 an independent non-cancelling mark on every residual root.
+## Optional sharper replacement for saturated overlap
+
+One may keep even complementary exponents without factoring either input.
+Start with bases R and X, tagged by (1,0) and (0,1) respectively. Drop
+bases 1 and merge identical bases by adding tags. For distinct bases a,b
+with h=gcd(a,b)>1, replace them by a/h and b/h carrying their original
+tags, and h carrying the sum of the tags. Repeat. The product of the
+distinct bases decreases by a factor of at least two per step, hence
+this terminates with pairwise coprime bases and
+
+    R=∏ b_i^u_i,   X=∏ b_i^v_i.
+
+Replace the overlap in **both** Jacobi tests by
+
+    C_odd = ∏_{u_i and v_i both odd} b_i.
+
+Then C_odd divides gcd(R,X). At each p with p|b_i, both exponents are
+multiplied by v_p(b_i), so v_p(R/C_odd) is odd exactly when v_p(R) is odd
+and v_p(X) even. This remains true even though b_i need not be squarefree.
+If W is square, R/C_odd must be square, as required. If either test fails,
+the witness is an odd exponent of R, hence has the prescribed splitting
+conditions, and its exponent in W is odd even if it occurs in X.
+For example at X=R², C_odd=1 by parity while saturation removes all of R.
+These tests can be run alongside saturation; neither detects every
+nonsquare, since signs at different places can cancel.
+
+Use Python 3.12.16, standard library:
+`python3 Yamamura/Research/check_parity_intersection.py`. The arithmetic
+routine is checked independently by trial division for all 65,536
+ordered pairs 1≤R,X≤256; these are not tests of harmonic norm values.

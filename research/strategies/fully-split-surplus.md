@@ -199,3 +199,15 @@ There is a stronger two-denominator difference when an odd prime \(\ell\ge5\) di
 2B\log (E_n)_*\ge N(\log M-\log 2).
 \]
 The resulting liminf is at least \(1/4\) in this subfamily. In both cases the constants go into (4) with no change to the clipping argument. This is unconditional **exact depth**, not a lower bound on odd support; even powers and inter-place pairing above the cutoff still must be controlled. This appendix is a paper proof (not Lean-checked).
+
+
+### Above-degree mismatch for almost every fixed orientation
+
+In the lower field \(E=\mathbf Q(\zeta_q)\), put \(a_0=A(\zeta_q)\), \(b=N_{K/E}(a)\), and \(s_P(c)=v_P(c)-v_{\bar P}(c)\). For an orientation \(t\in(\mathbf Z/q)^\times\), set
+\[
+ C_t=\tfrac12\sum_{\substack{p>n\\p\equiv1\bmod q}}\sum_{P\mid p}
+      |s_P(a_0)-s_P(\sigma_t b)|\log p.
+\]
+For \(t\ne v\), form \(\beta=(\sigma_t b/\sigma_v b)^\Delta\), now taking the same filter in the lower field. Its denominator is supported at split primes \(p>n\): the filter kills nonsplit primes and \(q\) is a unit; with \(p\equiv1\bmod q\) and \(p\le n\) the only possibility is a nonsplit prime of the upper field, which cannot divide \(R_n\) by §2. Starting with the conjugation factor, the triangle inequality gives \(\log\mathcal N\operatorname{den}(\beta)\le B(C_t+C_v)\). Every conjugate of \(\beta\) has modulus 1. At a first-band prime the upper norm is \((L/p)^q\zeta_q^p\) on reduction, so \(\beta\equiv\zeta_q^{\gamma(t-v)p}\). This is nontrivial; at \(q\) the normalized inputs are units congruent to 1 modulo \(q\), so \(\beta\) is not torsion by the same argument as above.
+
+Applying the three-denominator Frobenius difference gives \(B(C_t+C_v)\ge(q-1)(\log M-\log 2)/3\). The two-denominator variant improves the divisor 3 to 2 when a prime \(\ell\ge5\) divides \(q-1\): use the same filter with \(u^2\) replacing \(u\), and use the same signed-depth triangle inequality to bound its denominator. Thus **at most one fixed orientation** can have \(C_t<(1/12-o(1))q^3/B\) (or \(<(1/8-o(1))q^3/B\) in the stated subfamily). All of this mismatch occurs strictly above the degree. This does not control varying orientations chosen separately at each prime, and it does not convert weighted signed depths into parity.

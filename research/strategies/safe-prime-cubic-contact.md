@@ -72,3 +72,13 @@ for q in (11, 59, 1296059):
     assert pow(a,(p-1)//2,p) == p-1
     print(q, b, p)
 ```
+
+### A mixed-mode bound that includes even weights
+
+At an occupied mixed mode, if the local word cancels by itself, write $g(Y)=D(\alpha,Y)=\sum_j a_jY^j$ as above. Its evaluations at $\beta^s$ are zero for square $s\ne0$. If $g\ne0$ and $g(1)\ne0$ we already have $q\le w(w-1)+1$. If instead $g(1)=0$, shift indices so $a_0\ne0$ and put $h(Y)=\sum_{j\ne0}a_{-1/j}Y^j$, with indices modulo $q$. Then $h(1)=a_0\ne0$ and its weight is at most $w-1$. Fourier inversion in characteristic two gives $a_x=\sum_{t\ \mathrm{nonsquare}}g(\beta^t)\beta^{-tx}$; thus for square $s\ne0$,
+$$
+h(\beta^s)=\sum_{t\ \mathrm{nonsquare}}g(\beta^t)\sum_{j\ne0}\beta^{t/j+sj}=0.
+$$
+For each inner sum the fixed-point-free involution $j\mapsto t/(sj)$ gives equal terms in pairs. The same difference-support argument for $h$ gives $q\le(w-1)(w-2)+1$.
+
+Consequently, when $w(w-1)+1<q$, cancellation at a mixed mode requires the entire polynomial $D(\alpha,Y)$ to vanish identically. If 2 is primitive modulo $r$ and $0<w<r$, at least one nonzero column of $D$ has support a nonempty proper subset of $\mathbf Z/r$ and therefore cannot vanish at $\alpha$ (the minimal polynomial is $\Phi_r$). With the four-sign certificate this forces a different split contributor for **every** weight $1\le w\le 8$ at $q=59$, and $1\le w\le1138$ at $q=1296059$. The exact primitivity checks use the factors $\{2,7\}$ of $r-1$ and the residues $(28,16)$ in the first case, and $\{2,162007\}$ and $(648028,16)$ in the second. There is still no assertion that an actual seed exists, or that the forced contribution is a rational odd valuation.

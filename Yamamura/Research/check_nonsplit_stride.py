@@ -1,7 +1,7 @@
 """Exact search for small K in a necessary-condition superset for #870."""
 from math import isqrt
 from itertools import chain
-import sys
+from argparse import ArgumentParser
 
 
 def sieve(limit):
@@ -13,7 +13,7 @@ def sieve(limit):
     return prime
 
 
-def check(H=10**6):
+def check(H=10**6, single_upper=False):
     # The p^2 < K case gives p <= sqrt(H); otherwise K >= (p-1)*3.
     pmax = max(isqrt(H), 1 + H//3)
     if not 3 <= pmax < 1284239**2:
@@ -24,7 +24,7 @@ def check(H=10**6):
         if not prime[p]:
             continue
         cmax = H//(p-1)
-        fmax = (p-3)//2
+        fmax = p-2 if single_upper else (p-3)//2
         if H <= p*p:
             # f prime and f<=C.
             fmax = min(fmax,cmax)
@@ -66,4 +66,8 @@ def check(H=10**6):
 
 
 if __name__=='__main__':
-    check(*map(int,sys.argv[1:]))
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("cutoff", nargs="?", type=int, default=10**6)
+    parser.add_argument("--single-upper", action="store_true")
+    args = parser.parse_args()
+    check(args.cutoff, args.single_upper)

@@ -32,4 +32,19 @@ theorem two_orientation_parity {ι : Type*} [Fintype ι]
   simp only [add_add_add_comm (lower _) (upperEven _) (lower _) (upperOdd _),
     twice, zero_add, Finset.sum_add_distrib]
 
+/-- Growth comparison used to exclude the minimal odd Frobenius order. -/
+theorem resultant_growth_bound (k : ℕ) : 7 ^ (k + 4) < 2 * 13 ^ (k + 3) := by
+  induction k with
+  | zero => decide
+  | succ k ih =>
+    have h₁ : k + 1 + 4 = (k + 4) + 1 := by omega
+    have h₂ : k + 1 + 3 = (k + 3) + 1 := by omega
+    calc
+      7 ^ (k + 1 + 4) = 7 ^ (k + 4) * 7 := by rw [h₁, pow_succ]
+      _ < (2 * 13 ^ (k + 3)) * 13 := by omega
+      _ = 2 * (13 ^ (k + 3) * 13) := Nat.mul_assoc 2 (13 ^ (k + 3)) 13
+      _ = 2 * 13 ^ (k + 1 + 3) := by
+        rw [h₂]
+        exact congrArg (fun x : ℕ => 2 * x) (pow_succ 13 (k + 3)).symm
+
 end Yamamura.Research.DyadicParityMasks

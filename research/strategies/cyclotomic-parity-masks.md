@@ -5,6 +5,9 @@ Refs [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870),
 and [#897](https://github.com/porarrirr/yamamura-conjecture/pull/897).
 The goal here is rational parity after summing all contacts and both layers,
 not a lower bound on norm size or the rank of individual ideal depths.
+The [blind-contact follow-up](short-mask-blind-contact-boundary.md) improves
+the degree upper bound asymptotically by a factor of two and records
+a direct Band-3 witness beyond the previous finite prefix.
 
 Let \(q\) be an odd prime, \(n=q^2\), \(L=\operatorname{lcm}(1,\ldots,n)\),
 \(A=L(1+\sum_{j=1}^n X^j/j)\), and

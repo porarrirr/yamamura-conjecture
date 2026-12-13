@@ -398,3 +398,24 @@ The clean reconstructed checkout with the new lemma passed
 Lean/Mathlib 4.36.0 verifier (5910 build jobs and both kernel replays).
 The exact cut remains 24 of 26 packets until the two numerical checks
 are completed.
+
+### No omitted binary contact
+
+For any odd \(n>1\), write \(2^e\le n<2^{e+1}\).
+In \(L=\operatorname{lcm}(1,\ldots,n)\), \(v_2(L)=e\).
+The only index \(i\in[1,n]\) divisible by \(2^e\) is \(i=2^e\).
+Thus \(L/i\) is odd exactly at that index, and the constant coefficient
+\(L\) is even. The reduction of \(LF_n\) modulo two is precisely
+\(X^{2^e}\). Its value is nonzero at every root of \(X^n-1\).
+Since \(n\) is odd, \(X^n-1\) is separable in characteristic two,
+so this excludes a binary geometric contact (without claiming the
+binary angular square test is determined just by contacts).
+For \(n=53361\) the sole exponent is \(32768\), checked directly
+from the integral coefficients as well.
+
+Lean checks the band uniqueness and nonvanishing monomial lemmas
+(`unique_positive_band_multiple`, `monomial_weight_ne_zero`).
+The LCM parity reduction and its application are the written argument
+above. Eight unit tests and the clean ordinary
+Lean 4.36.0 verifier (5910 jobs, both replays, unchanged import counts)
+pass.

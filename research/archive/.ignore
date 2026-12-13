@@ -1,0 +1,5 @@
+# Keep frozen catalogues out of ordinary ripgrep searches.
+# Use rg --no-ignore with an explicit archive path to search these records.
+/prs/
+*.tsv
+/failures.md

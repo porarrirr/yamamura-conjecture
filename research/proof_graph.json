@@ -10,8 +10,8 @@
       "linked": []
     },
     "degree-route-reduction": {
-      "title": "n ≥ 8 の十分条件を二つの解析的評価と奇平方次数の残余命題に整理",
-      "issue": 1,
+      "title": "別案（#223・#250）で n ≥ 8 の十分条件を二つの解析的評価と奇平方次数の残余命題に整理",
+      "issue": 872,
       "state": "candidate",
       "depends_on": [],
       "linked": [],
@@ -26,11 +26,28 @@
       "module": "Yamamura.Research.ResidualParity",
       "declaration": "Yamamura.Research.ResidualParity.residual_criterion"
     },
+    "odd-prime-witness": {
+      "title": "残余集合の素数 m で全導手積に奇付値の素数を見つける",
+      "issue": 870,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
+    "odd-composite-witness": {
+      "title": "残余集合の合成数 m で全導手積に奇付値の素数を見つける",
+      "issue": 871,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
     "odd-residual-witness": {
       "title": "残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件）",
       "issue": 1,
       "state": "open",
-      "depends_on": [],
+      "depends_on": [
+        "odd-prime-witness",
+        "odd-composite-witness"
+      ],
       "linked": []
     },
     "odd-prefix": {
@@ -78,7 +95,7 @@
     },
     "first-band-finite": {
       "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
-      "issue": 1,
+      "issue": 872,
       "state": "formal",
       "depends_on": [],
       "linked": [],
@@ -87,14 +104,14 @@
     },
     "explicit-estimates": {
       "title": "既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する",
-      "issue": 1,
+      "issue": 872,
       "state": "open",
       "depends_on": [],
       "linked": []
     },
     "first-band-conditional": {
       "title": "二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る",
-      "issue": 1,
+      "issue": 872,
       "state": "formal",
       "depends_on": [
         "explicit-estimates",

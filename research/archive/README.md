@@ -3,17 +3,27 @@
 [今の研究課題](../README.md) · [全件の分類表](inventory.tsv) · [元のブランチと SHA](branches.tsv) · [失敗・反例の索引](failures.md) · [保存タグ](https://github.com/porarrirr/yamamura-conjecture/tree/research-snapshot-20261213)
 
 #2〜#869 のうち、研究案内を作成した [#728](https://github.com/porarrirr/yamamura-conjecture/pull/728) を除く867件。
-PR の議論は番号から、当時のコードは SHA から開ける。保存時の下書きは829件、通常は38件。
+PR の議論は番号から、当時のコードは SHA から開ける。
+「Lean収録」と同一ソースの判定は [統合時点](https://github.com/porarrirr/yamamura-conjecture/tree/1b0315622a58881a7d0373157cb9fe67e457481c) に固定した。以後の共通化や改名は反映しない。保存時の下書きは829件、通常は38件。
 保存後の開閉やブランチの有無には依存しない。
+
+## 検索する
+
+通常の `rg` 検索では保存索引を除外する。過去の提案を調べるときは、リポジトリ直下で次のように対象を指定する。
+
+```sh
+rg --no-ignore -i 'collision|overlap' research/archive/prs/norms.md
+rg --no-ignore -i 'fixed.prime' research/archive/failures.md
+```
 
 ## 主題から探す
 
 | 基礎・評価 | 局所計算 | 奇平方・相殺 |
 | --- | --- | --- |
-| [ガロア群と判別式 29](../prs/foundations.md) | [局所付値・特異点 70](../prs/local.md) | [円分ノルム 150](../prs/norms.md) |
-| [非平方次数・GRH 29](../prs/analytic.md) | [個別素数 55](../prs/primes.md) | [角成分と相互法則 110](../prs/angular.md) |
-| [固定因子と無限族 79](../prs/families.md) | [帯域と素数選択 96](../prs/bands.md) | [素因数と衝突 100](../prs/support.md) |
-| [密度と短区間 57](../prs/density.md) | [有限検証 92](../prs/certificates.md) | [障害の原資料 187](failures.md) |
+| [ガロア群と判別式 29](prs/foundations.md) | [局所付値・特異点 70](prs/local.md) | [円分ノルム 150](prs/norms.md) |
+| [非平方次数・GRH 29](prs/analytic.md) | [個別素数 55](prs/primes.md) | [角成分と相互法則 110](prs/angular.md) |
+| [固定因子と無限族 79](prs/families.md) | [帯域と素数選択 96](prs/bands.md) | [素因数と衝突 100](prs/support.md) |
+| [密度と短区間 57](prs/density.md) | [有限検証 92](prs/certificates.md) | [障害の原資料 187](failures.md) |
 
 ## 分類の読み方
 

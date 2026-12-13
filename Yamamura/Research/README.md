@@ -2,7 +2,8 @@
 
 [研究課題](../../research/README.md) · [固定目標](../Target.lean) · [検証状況](../../STATUS.md)
 
-既存の import 名と証明書の相対パスを維持している。入口から必要なモジュールだけを読む。
+まず [TruncatedLogBasic](TruncatedLogBasic.lean) で、係数・次数・最高次係数・微分の共通補題を確認する。
+例えば `TruncatedLogBasic.natDegree_truncatedLog n` は $n=0$ も含む。個別モジュールの正次数版は既存の呼び出しとの互換性のために残している。
 
 | 分野 | 入口と用途 |
 | --- | --- |

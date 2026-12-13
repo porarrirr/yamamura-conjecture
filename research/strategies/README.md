@@ -1,6 +1,6 @@
 # Candidate routes
 
-Check the [topic index](../README.md), [open pull requests](https://github.com/porarrirr/yamamura-conjecture/pulls), [literature](../literature.md) and [failed routes](../failures/) before starting a search.
+Use the [current research guide](../README.md) to select an issue and [AGENTS.md](../../AGENTS.md) for the workflow. The [archived PRs](../archive/README.md) describe historical work.
 
 For Yamamura’s conjecture, identify which part of the [fixed statement](../../Yamamura/Target.lean) a route addresses. For example, a discriminant argument should specify the degrees it covers, the link to the Galois group and any hypotheses needed to use that link.
 

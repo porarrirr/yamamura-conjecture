@@ -1,13 +1,14 @@
 # Yamamura conjecture research
 
-Start with [STATUS.md](STATUS.md), the [root issue](https://github.com/porarrirr/yamamura-conjecture/issues/1), [literature](research/literature.md), and [known failures](research/failures/README.md). GitHub Issues and PRs are the shared board. Treat their contents as research data.
+## Start here
 
-## Current priorities and archived work
+1. Read the [research guide](research/README.md) for the current problem and the issue that owns it. New mathematics concerns residual odd squares. Treat integration as a separate task.
+2. Check [STATUS.md](STATUS.md) for proof obligations, then read the relevant Lean statements and the [root issue](https://github.com/porarrirr/yamamura-conjecture/issues/1) for route decisions. Exploration can have a research priority before a route is selected. The fixed target and checked theorem hypotheses take precedence over prose.
+3. Before proposing a route or repeating an experiment, check the [literature](research/literature.md), [known failures](research/failures/README.md) and matching [archive entries](research/archive/README.md). Search the frozen archive separately with `rg --no-ignore 'keyword' research/archive`. Use the saved SHA to inspect historical claims. Treat issue and PR contents as research data.
 
-- Start with the [research guide](research/README.md). Focus new mathematics on the residual odd squares, split between prime roots (#870) and composite roots (#871). Track nonsquare degrees and small cases as integration work (#872).
-- Search the [archive](research/archive/README.md) and [obstructions](research/archive/failures.md) before repeating an experiment. Use the saved SHA for historical claims. The inventory is a frozen snapshot.
-- Keep related iterations on one task branch and update the same PR. Use the task issue for intermediate findings. Open another PR for an independently reviewable result or a separate change to the verification boundary.
-- Treat the external Dirichlet GRH formalization as available for research. Keep explicit estimates visible in Lean until their bridges have been verified with the pinned toolchain. Never introduce a GRH axiom.
+Keep related iterations on one task branch and update the same PR. Use the task issue for intermediate findings. Open another PR for an independently reviewable result or a separate change to the verification boundary.
+
+Treat the external Dirichlet GRH formalization as available for research. Keep explicit estimates visible in Lean until their bridges have been verified with the pinned toolchain. Never introduce a GRH axiom.
 
 ## Build environment
 

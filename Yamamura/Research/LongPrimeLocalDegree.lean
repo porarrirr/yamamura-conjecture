@@ -1,7 +1,6 @@
 module
 
-public import Yamamura.Target
-import all Yamamura.Target
+public import Yamamura.Research.TruncatedLogBasic
 public import Mathlib.NumberTheory.Padics.Complex
 public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.Algebra.Polynomial.Reverse
@@ -112,31 +111,13 @@ private theorem small_root_norm_pow {K : Type*} [NormedField K] [IsUltrametricDi
   rw [ht0] at he
   simpa only [t, norm_mul, norm_pow] using he
 
-private theorem truncation_coeff_zero (n : ℕ) : (Yamamura.truncatedLog n).coeff 0 = 1 := by
-  simp [Yamamura.truncatedLog, coeff_X_pow]
-
 private theorem truncation_coeff_positive {n i : ℕ} (hi : 0 < i) (hin : i ≤ n) :
     (Yamamura.truncatedLog n).coeff i = (1 : ℚ) / (i : ℚ) := by
-  unfold Yamamura.truncatedLog
-  rw [coeff_add, coeff_one, ite_eq_right (Nat.ne_of_gt hi), zero_add, finsetSum_coeff,
-    Finset.sum_eq_single (i - 1)]
-  · have he : i - 1 + 1 = i := by omega
-    simp [coeff_C_mul, he]
-  · intro k _ h
-    have he : i ≠ k + 1 := by omega
-    simp [coeff_C_mul, coeff_X_pow, he]
-  · intro h
-    exact False.elim (h (mem_range.mpr (by omega)))
+  rw [TruncatedLogBasic.coeff_truncatedLog, ite_eq_right hi.ne', ite_eq_left hin]
 
-theorem truncation_natDegree {n : ℕ} (hn : 0 < n) :
-    (Yamamura.truncatedLog n).natDegree = n := by
-  refine le_antisymm ?_ (le_natDegree_of_ne_zero ?_)
-  · unfold Yamamura.truncatedLog
-    refine natDegree_add_le_of_degree_le (by simp) (natDegree_sum_le_of_forall_le _ _ ?_)
-    intro i hi
-    exact (natDegree_C_mul_le _ _).trans (by simpa using Nat.succ_le_of_lt (mem_range.mp hi))
-  · rw [truncation_coeff_positive hn le_rfl]
-    exact div_ne_zero one_ne_zero (by exact_mod_cast (Nat.ne_of_gt hn))
+theorem truncation_natDegree {n : ℕ} (_hn : 0 < n) :
+    (Yamamura.truncatedLog n).natDegree = n :=
+  TruncatedLogBasic.natDegree_truncatedLog n
 
 private theorem norm_nat_cast_ne_prime {p k : ℕ} [hp : Fact p.Prime]
     (hk : 0 < k) (hk2 : k < 2 * p) (hne : k ≠ p) : ‖(k : PadicAlgCl p)‖ = 1 := by
@@ -159,7 +140,7 @@ theorem exists_long_band_root_norm_pow (p n : ℕ) [hp : Fact p.Prime]
   have hn : 0 < n := hp.out.pos.trans hpn
   have hdeg : F.natDegree = n :=
     (natDegree_map_eq_of_injective (algebraMap ℚ (PadicAlgCl p)).injective f).trans (truncation_natDegree hn)
-  have hc0 : F.coeff 0 = 1 := by rw [coeff_map, truncation_coeff_zero, map_one]
+  have hc0 : F.coeff 0 = 1 := by rw [coeff_map, TruncatedLogBasic.coeff_truncatedLog_zero, map_one]
   have hc (i : ℕ) (hi : 0 < i) (hin : i ≤ n) : F.coeff i = (i : PadicAlgCl p)⁻¹ := by
     rw [coeff_map, truncation_coeff_positive hi hin]
     simp
@@ -253,7 +234,7 @@ theorem exists_long_band_local_degree (p n : ℕ) [hp : Fact p.Prime]
   obtain ⟨y, hy, hnorm⟩ := exists_long_band_root_norm_pow p n hpn hnp
   have hF0 : F ≠ 0 := by
     intro hz
-    have hc : F.coeff 0 = 1 := by rw [coeff_map, truncation_coeff_zero, map_one]
+    have hc : F.coeff 0 = 1 := by rw [coeff_map, TruncatedLogBasic.coeff_truncatedLog_zero, map_one]
     simp [hz] at hc
   have hyF : y ∈ F.rootSet (PadicAlgCl p) := by
     rwa [mem_rootSet_of_ne hF0, aeval_map_algebraMap]
@@ -298,7 +279,7 @@ private theorem norm_coeff_trunc_padic (p n i : ℕ) [hp : Fact p.Prime]
   rw [coeff_map]
   by_cases hi0 : i = 0
   · subst i
-    simp [truncation_coeff_zero, hp.out.ne_zero.symm]
+    simp [TruncatedLogBasic.coeff_truncatedLog_zero, hp.out.ne_zero.symm]
   rw [truncation_coeff_positive (Nat.pos_of_ne_zero hi0) hi]
   simp only [one_div, map_inv₀, map_natCast, norm_inv]
   by_cases hip : i = p
@@ -317,7 +298,7 @@ private theorem exists_long_band_large_root (p n : ℕ) [hp : Fact p.Prime]
   have hn := hp.out.pos.trans hpn
   have hdeg : F.natDegree = n :=
     (natDegree_map_eq_of_injective (algebraMap ℚ (PadicAlgCl p)).injective f).trans (truncation_natDegree hn)
-  have hc : F.coeff 0 = 1 := by rw [coeff_map, truncation_coeff_zero, map_one]
+  have hc : F.coeff 0 = 1 := by rw [coeff_map, TruncatedLogBasic.coeff_truncatedLog_zero, map_one]
   have hRdeg : R.natDegree = n := by
     apply le_antisymm (F.reverse_natDegree_le.trans_eq hdeg) (le_natDegree_of_ne_zero ?_)
     rw [coeff_reverse, hdeg, revAt_le le_rfl, Nat.sub_self, hc]

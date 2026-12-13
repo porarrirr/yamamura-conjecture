@@ -2,13 +2,11 @@ module
 
 public import Yamamura.Research.ClearedTruncatedLog
 public import Yamamura.Research.CyclotomicResultantIntegralNorm
-public import Mathlib.Algebra.Polynomial.Derivative
-public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Yamamura.Research.TruncatedLogBasic
 public import Mathlib.Data.Int.NatAbs
 public import Mathlib.Data.Nat.Factorization.Defs
 public import Mathlib.Data.Rat.Lemmas
 import Mathlib.Tactic.Ring
-import all Yamamura.Target
 
 /-! Identify the product of integer cyclotomic resultants with the actual
 rational discriminant of the fixed truncated logarithm. -/
@@ -18,42 +16,8 @@ namespace Yamamura.Research.TruncatedLogConductorProduct
 
 open Polynomial ClearedTruncatedLog
 
-theorem coeff_truncatedLog_succ (n k : ℕ) :
-    (Yamamura.truncatedLog n).coeff (k + 1) =
-      if k < n then (1 : ℚ) / ((k + 1 : ℕ) : ℚ) else 0 := by
-  rw [Yamamura.truncatedLog, coeff_add, coeff_one, finsetSum_coeff]
-  simp only [Nat.succ_ne_zero, ite_false, zero_add, coeff_C_mul_X_pow, Nat.succ.injEq,
-    Finset.sum_ite_eq, Finset.mem_range]
-
-theorem derivative_truncatedLog (n : ℕ) :
-    (Yamamura.truncatedLog n).derivative = ∑ k ∈ Finset.range n, X ^ k := by
-  ext k
-  rw [coeff_derivative, coeff_truncatedLog_succ, finsetSum_coeff]
-  simp only [coeff_X_pow, Finset.sum_ite_eq, Finset.mem_range]
-  by_cases hk : k < n
-  · have hk0 : (k : ℚ) + 1 ≠ 0 := by exact_mod_cast Nat.succ_ne_zero k
-    simp [hk, hk0]
-  · simp [hk]
-
-theorem natDegree_truncatedLog (n : ℕ) : (Yamamura.truncatedLog n).natDegree = n := by
-  cases n with
-  | zero => simp [Yamamura.truncatedLog]
-  | succ n =>
-    apply natDegree_eq_of_le_of_coeff_ne_zero
-    · apply natDegree_le_iff_coeff_eq_zero.mpr
-      intro j h
-      cases j with
-      | zero => omega
-      | succ j => rw [coeff_truncatedLog_succ, ite_eq_right (by omega)]
-    · rw [coeff_truncatedLog_succ, ite_eq_left (Nat.lt_succ_self n)]
-      exact one_div_ne_zero (by exact_mod_cast Nat.succ_ne_zero n)
-
-theorem leadingCoeff_truncatedLog (n : ℕ) (hn : 0 < n) :
-    (Yamamura.truncatedLog n).leadingCoeff = (1 : ℚ) / (n : ℚ) := by
-  rw [← coeff_natDegree, natDegree_truncatedLog]
-  cases n with
-  | zero => omega
-  | succ n => rw [coeff_truncatedLog_succ, ite_eq_left (Nat.lt_succ_self n)]
+export TruncatedLogBasic (coeff_truncatedLog_succ derivative_truncatedLog
+  natDegree_truncatedLog leadingCoeff_truncatedLog)
 
 noncomputable def conductorProduct (n : ℕ) : ℤ :=
   ∏ d ∈ n.divisors.erase 1,
@@ -142,4 +106,3 @@ theorem discr_not_isSquare_of_odd_conductorProduct {n s p : ℕ} (hns : n = s * 
   exact (Nat.not_even_iff_odd.mpr hOdd) hEven
 
 end Yamamura.Research.TruncatedLogConductorProduct
-

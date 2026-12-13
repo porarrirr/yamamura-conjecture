@@ -1,8 +1,10 @@
-# 全次数への帰着案と奇平方次数の残余条件
+# 全次数への帰着案（#223・#250）と小次数の検証
 
-[親 Issue #1](https://github.com/porarrirr/yamamura-conjecture/issues/1) の探索候補。
-2026-12-13 に各ブランチの宣言と付録を照合した。以下はそれらを組み合わせる紙上の帰着であり、
-この組み合わせの Lean ビルドは未実施。$D_n=\operatorname{disc}(F_n)$、
+[研究案内](../README.md) の #872 に関する別案。現行の [#252 の Lean 定理](../../Yamamura/Research/EffectiveGrhNonsquare.lean) は
+53,667 を境に有限部分と解析部分を分ける。ここで扱う #223・#250 の構成は 131,072 を境にし、評価の定数も異なる。
+2026-12-13 時点でこの別案と #796 の接続は紙上の候補である。
+
+$D_n=\operatorname{disc}(F_n)$、
 $G(n)$ を [固定目標](../../Yamamura/Target.lean) の次数 $n$ における群同型の存在とする。
 
 ## 結論と依存関係
@@ -12,7 +14,7 @@ $G(n)$ を [固定目標](../../Yamamura/Target.lean) の次数 $n$ における
 1. $1\le n\le7$ で $G(n)$。特に $4\le n\le7$ の有限体計算と実際のガロア作用を Lean で結ぶ。
 2. 下記の有理数体の素数冪和の評価 $A$。
 3. 下記の二次指標付き素数冪和の評価 $B$。
-4. 下記の残余条件を満たす全ての $m$ で $D_{m^2}$ が有理数の平方でないという命題 $C$。
+4. [残余集合](../README.md#残余集合の定義) の全ての $m$ で $D_{m^2}$ が有理数の平方でないという命題 $C$。
 
 **接続の証明。** [#250 の付録](https://github.com/porarrirr/yamamura-conjecture/blob/9433882561a1ce327cf8e9e9d10279b20044d177/research/strategies/odd-square-band-two-kernel-prefix.md)
 の最終定理 `yamamura_ge_eight_of_named_obligations` は $A,B$ と `HardOddSquares` から
@@ -50,23 +52,10 @@ $$
 
 ## 奇平方次数
 
-[#796 の定義](https://github.com/porarrirr/yamamura-conjecture/blob/4fafec407a57c49a87e9e27fb822d365e5db8242/Yamamura/Research/OddSquareCriterion.lean)
-と上記の `Residual` に合わせ、$M$ を $m^2$ 以下最大の2冪とする。$C$ の対象は次を全て満たす $m$。
-
-* $m\ge1\,284\,239$ は奇数で、$3M/2\le m^2<7M/4$。
-* 全ての素数 $p\ge5$ と整数 $e\ge1$ で $2p^e\le m^2<3p^e$ なら、
-  $3(2^{m^2}+1)$ は法 $p$ で平方（零を含む）。$p\mid m$ を除かず、$p$ に上限を設けない。
-
-対象集合が空であることまで示す必要はない。逆に `symmetric_iff_residual` により、
-奇数 $m\ge3$ 全体の $G(m^2)$ は $C$ を含意する。
-[#868 の二層の議論](https://github.com/porarrirr/yamamura-conjecture/blob/c051331c62315a25781ac5e6545bcb806941ac3f/research/strategies/fixed-prime-pair-removal.md) は素数 $m=q$ の場合に適用できる。
-その場合、内部の平方因子を除いた $r,s$ と $D=\gcd(r,s)$ について
-$r/D,s/D$ の少なくとも一方が平方でないことを示せばよい。
-両者は互いに素で、積と $D_{q^2}$ は同じ平方類にあるためである。
-[整数の補題](../../Yamamura/Research/ResidualParity.lean) はこの積の非平方性の判定を
-どちらかの商に奇付値を持つ素数があるかどうかに帰着する。その存在が未解決である。
-合成数 $m$ では [#795](https://github.com/porarrirr/yamamura-conjecture/pull/795) の通り
-$d\mid m^2,\ d>1$ の全導手にわたる積を扱う必要がある。素数根だけでは $C$ は閉じない。
+対象は [OddSquareReduction.lean](../../Yamamura/Research/OddSquareReduction.lean) の `Residual` で定める。
+`symmetric_iff_residual` により奇数 $m\ge3$ 全体の $G(m^2)$ からも $C$ が従う。
+[全導手積からの帰着](../../Yamamura/Research/OddSquareConductor.lean) は $C$ を得る一つの十分条件を与える。
+ここでは、$p\mid m$ を含めて [判定条件](../../Yamamura/Research/OddSquareCriterion.lean) の素数 $p$ に上限を置かない。
 
 ## 小次数と検証範囲
 
@@ -80,15 +69,18 @@ Git 2.55.0、Python 3.14.5 で次を再実行し、全24件の平方因子のな
 この検査範囲は有限体上の計算までで、Frobenius による持ち上げは別の証明義務である。
 
 ~~~sh
+git fetch origin tag research-snapshot-20261213
 git show 839a34f29dde67dbd65767d83257a40defe73a8f:Yamamura/Research/check_small_degree_frobenius.py | python3 -
 ~~~
 
-最初の統合作業は #250 の一時構成を復元し、#796 の `OddSquareReduction` を読み込んで
+この別案を採用する場合は #250 の一時構成を復元し、#796 の `OddSquareReduction` を読み込んで
 $C\Rightarrow$ `HardOddSquares` を検査すること。共通のガロア群関連4モジュールと
 `DyadicDiscriminantMod8.lean` は #250 の固定 blob と #796 で一致する。
 #250 付録の定理は同 PR の通常ビルドに含まれないため、個別 CI の成功だけでは接続を確認できない。
 
 ## 素数平方で残る問題の切り分け
+
+[二層の議論](fixed-prime-pair-removal.md) は素数根を対象とする。合成数根では全導手の積を扱う必要がある。
 
 [ResidualParity.lean](../../Yamamura/Research/ResidualParity.lean) の
 `residual_criterion` は、正整数 $a,b,r,s$ に対し $a^2r\,b^2s$ が非平方であることと、
@@ -103,7 +95,9 @@ $r/\gcd(r,s)$ または $s/\gcd(r,s)$ に奇付値が存在することの同値
 次に必要なのは、残余条件を満たす素数 $q$ ごとに、実際の定数項 1 で使える素数を一つ保証すること。
 どちらの評価もその存在を含意しない。
 
-本ブランチでは Lean / Mathlib 4.36.0 で
+## 過去の検証範囲
+
+[初版](https://github.com/porarrirr/yamamura-conjecture/tree/3b51f8961ccd9e1b3933f5d208d590b6379fa5a2)では Lean / Mathlib 4.36.0 で
 `python3 scripts/verify.py --report .lake/contact-audit.json` が成功。
 所要 253.99 秒、最大常駐 2,225,799,168 bytes、ResidualParity の直接 import は 2、推移的 import は 2703。
 監査対象はこの整数の補題と固定目標である。#250 と #796 の統合や紙上の不等式は含まない。

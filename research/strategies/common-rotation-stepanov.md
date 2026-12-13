@@ -96,3 +96,7 @@ cap = (A-1+n*(B-1+C))//D
 assert cap == 58305187301499007078014 < f
 print(n, p, f, cap)
 ```
+
+## Growing rotations for large shared kernels
+
+One can take $k=C=B$ growing with $n$. Let $k$ be maximal with $k\binom{2k}{k}\le\sqrt n/2$, and assume the common kernel has size at least $k$. Then $k=\Theta(\log n)$, and with $M=\binom{2k}{k}$ we have $kM>\sqrt n/16$ (the next $kM$ grows by a factor less than eight). Take $A=\lfloor n/(2M)\rfloor$, $D=\lfloor\sqrt n/64\rfloor$. For large $n$, $H+M-1\le n/2+kM^2/2<n$, and $ABM\ge kn/2-kM$ whereas $AD+k\binom D2\le kn/8+kn/8192$. Also $\max(C,D)<p$. The exact bound therefore gives $O(\sqrt n\log n)$ uniformly for every such large shared kernel. This does not apply to fully split contacts or bounded kernel size.

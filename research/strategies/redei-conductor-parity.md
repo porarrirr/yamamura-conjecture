@@ -28,6 +28,14 @@ Fix an odd rational prime r outside M. If r divides R, primitivity of (a,b) impl
 
 Suppose v_r(R)+v_r(S) is even. If both depths are even the local sign is +1. Otherwise they are both odd, so r splits in both K and L. The two roots selected by the primitive elements extend jointly to a homomorphism O_K[theta_B] → F_r: the two quadratic generators have independent minimal polynomials in the biquadratic compositum. At that pair of roots the identity for delta eta says their product is a nonzero square. This argument works for **either** orientation of each split root. Thus the r-part of the sign is +1 whenever that sum is even. Outside M, v_r(R)+v_r(S) and v_r(N_K(alpha) N_L(beta) C) have the same parity. A negative product therefore certifies genuine odd rational support outside all the removed primes.
 
+## Retain sites in the unassigned packets
+
+One can account for the complementary product instead of discarding its support. Now strip only the fixed bad primes (those dividing |2 A B y z|), obtaining R0 and S0. Put k=bit_length(C) and define
+
+    C_R=gcd(C,R0^k),   C_S=gcd(C/C_R,S0^k).
+
+These extract the entire depth of C at the good primes already supported by R0 or S0, assigning a shared prime to the R side. Replace the two denominators by R0 C_R and S0 C_S. If exactly one primitive norm meets r, the unique available character is raised to the full parity v_r(W). If both meet, the square identity identifies the characters, so the same conclusion holds no matter which side receives C's depth. If neither meets, this test makes no claim at r. Thus the revised sign detects actual odd support **even at a site where the unassigned factors also vanish**. All GCDs and powering can be done modulo the appropriate denominator; no list of the rational primes is needed.
+
 ## Apply to harmonic coefficients
 
 For n=m² odd, let A_n=lcm(1,...,n)(1+sum_{j=1}^n X^j/j), and W=product_{d|n,d>1} N(A_n(zeta_d)). This is the full positive conductor product. Choose any disjoint collections of d divisible by |A| and |B|, respectively. For the first collection take the product of the relative norms to K, and for the second collection the relative norms to L. These are alpha and beta above. Leave every other conductor factor in C. Each relevant quadratic subfield is contained in Q(zeta_d) since its fundamental discriminant divides d. Norms of relative elements to Q are the original norms by the tower property. In particular a negative sign cannot be canceled by any of the unassigned packets. These can include conductors with any additional prime factor of m. If C=1 no unassigned conductor has to be evaluated.

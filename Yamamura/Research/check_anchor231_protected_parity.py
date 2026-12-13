@@ -2,7 +2,7 @@
 """Small residue replay for new protected odd-valuation rows at 231^2."""
 from math import lcm
 from flint import nmod_poly as F
-from sympy import divisors, isprime
+from sympy import divisors, isprime, primerange, totient
 
 N = 231**2
 L = lcm(*range(1, N+1))
@@ -68,6 +68,30 @@ def direct_check(p, order, root, lift, divided_digit):
     assert lift%p==root and pow(lift,N,p*p)==1
     assert digit(p,lift)==p*divided_digit
 
+def scan_unlocated_through_degree():
+    # An odd rational valuation at a good prime needs odd residue degree.
+    # Check every prime in the ensuing explicit class, at any angle/depth.
+    scout = (99, 121, 1089)
+    counts = {d:0 for d in scout}
+    for p in map(int,primerange(3,N+1)):
+        if N%p==0:
+            continue
+        for d in scout:
+            q=ROWS[d][0]
+            deg=int(totient(d))
+            odd=deg//(deg&-deg)
+            if pow(p%q,(q-1)//2,q)!=q-1 or pow(p%d,odd,d)!=1:
+                continue
+            _,pe=scale(p)
+            # Frobenius and multiplication by a unit preserve the zero set.
+            c=[0]*d
+            for k in range(1,N//pe+1):
+                c[k%d]=(c[k%d]+pow(k,-1,p))%p
+            assert F(c,p).gcd(phi(d,p)).degree()==0
+            counts[d]+=1
+    assert counts=={99:678,121:1366,1089:678}
+    print("no marked contact through degree",counts,flush=True)
+
 if __name__ == "__main__":
     assert 49152 < N < 57344
     for p,val in ((3,6),(7,17),(11,22)):
@@ -96,3 +120,4 @@ if __name__ == "__main__":
     ):
         direct_check(p,d,root,lift,v)
         print("exact singleton",p,d,root,lift,v,flush=True)
+    scan_unlocated_through_degree()

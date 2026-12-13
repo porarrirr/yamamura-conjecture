@@ -532,3 +532,33 @@ progress are kept. The 40 exact controls and partial actual order-147
 replay pass with pruning; the actual final relative byte stream is
 identical with and without it. This is a storage/restart change,
 not a new absolute packet cut or a measured large-input speedup.
+
+### Resultant reduction and exact state induction in the kernel
+
+`PacketResultantReduction` proves the three previously separate
+algebraic links. Monic resultants reduce across a coefficient ring map
+even when the second polynomial loses degree. The affine-family
+resultant has first coefficient equal to the weighted omission sum
+over the roots, and taking that coefficient commutes with residue
+reduction. Finally, when the conductor is nonzero in an algebraically
+closed residue field, the reduced cyclotomic factor splits into exactly
+its distinct primitive roots; different positive conductors have
+disjoint primitive-root sets.
+
+The theorem `certified_cyclotomic_state_step` applies these facts to
+the actual integer cyclotomic resultant and constant-direction jet:
+it permits stripping a prime-to-the-place factor from the norm and
+taking the signed jet's magnitude. If the new carrier is not divisible
+by the selected prime, the theorem both preserves the old at-most-one
+contact property and maintains the residue zero-test for the
+accumulated product. In particular the induction can exclude one
+specified prime from its claim (here the known 43), rather than require
+every carrier at every earlier step to equal one. The numerical
+resultant/jet equations and GCD values remain input certificates
+from exact arithmetic, not giant computations inside Lean.
+
+The clean reconstructed checkout passed 6808 build jobs, all five
+kernel replays, and eight tests with Lean/Mathlib 4.36.0.
+The reduction module's import counts are 5 direct / 4669 transitive.
+Neither this proof nor the stage replays change the current 24-packet
+absolute cut.

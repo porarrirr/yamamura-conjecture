@@ -339,3 +339,44 @@ real Bareiss; three restart controls include zero and degenerate jets.
 The actual \(n=231^2\), order-11 harmonic value and first jet match both
 exactly and match three separate machine-prime controls. This validates
 an alternative terminal algorithm, not a completed order-53361 cut.
+
+## Exact extension to 24 of 26 packets
+
+At the actual degree \(231^2=53361\), the order-5929 packet has
+a certified union carrier equal to one. With \(P_{23}\) the previous
+906,747,043-bit prime-to-\(2n\) product, the exact output is
+\[
+ \gcd\!\left(M_{5929},
+  ((J_{5929}\bmod M_{5929})(P_{23}\bmod M_{5929}))\bmod M_{5929}\right)=1 .
+\]
+In particular both the internal and the cross gcds are one; this implication
+is the kernel-checked `union_gcd_criterion`. The expanded product has
+1,262,364,474 bits. Over the **24 included conductors** the only tame
+collision prime is still 43, with no limit on the prime.
+The only omitted packets are now 17787 and 53361; their internal and
+cross contacts are the entire remaining support obligation for this degree.
+
+| Quantity | Bits | SHA-256, unsigned big-endian magnitude |
+|---|---:|---|
+| Norm W_5929 | 355,617,431 | 8b9f6d945240afaf35d8728efdae11f2f8612f3bc033aaacc3f64f86e7c3a86a |
+| First jet J_5929 | 355,540,470 | 36a522fa7c7951cfb5b8646aa83b6e3be04aa64ae1f19568244b0917078a2191 |
+
+The isolated exact descent from the conductor-121 checkpoint to 11 took
+11m48.298s with a 128-MiB block cap and one FLINT thread; independent
+direct products of 462 translates check both relative entries in each
+of three machine-prime fields. The exact degree-five real Bareiss
+terminal took 271.011s / peak 2,394,148 KiB, and all three independent
+absolute resultant/inverse-trace controls passed. The union gcd and
+absolute controls took 128.806s after loading the sealed prefix.
+
+Replay both new packets above the old 22-packet seal, in the certified
+order (the second gcd includes 7623):
+
+    python3 Yamamura/Research/check_packet_collision_ledger.py /tmp/tensor.py \
+      --records /tmp/records-231 --through 7623 --seal-through 4851 \
+      --extension-only --extension-packets 7623 5929
+
+The large values are exact Python/FLINT; the number-field arithmetic is
+not formalized by the support lemma. Neither a proof nor a refutation of
+the simultaneous exclusion follows before the final two packets.
+[Scope](https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7662285681).

@@ -495,3 +495,11 @@ jet exactly matched the already certified packet. These controls
 test the arithmetic/restart path, not the two still-open absolute
 cuts; the resource timings for the large order-17787 checkpoint
 above used the original exact projection.
+
+The next exact relative step on order 17787 is also complete: the tame
+q=7 closing descent from 847 to 121 took 12m51.381s with one FLINT thread.
+The final relative value and first jet both match direct products of the
+84 translates fixing the embedded conductor-121 root at each of the
+three independent machine primes. The outstanding descent for this
+packet is 121→11→1, followed by the exact union GCD against the 24-packet
+seal. The order-53361 packet remains a separate unresolved cut.

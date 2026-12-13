@@ -380,3 +380,21 @@ The large values are exact Python/FLINT; the number-field arithmetic is
 not formalized by the support lemma. Neither a proof nor a refutation of
 the simultaneous exclusion follows before the final two packets.
 [Scope](https://github.com/porarrirr/yamamura-conjecture/issues/1#issuecomment-7662285681).
+
+### Kernel-checked geometric contact criterion
+
+`jet_ne_zero_iff_unique_contact` proves the exact weighted first-jet test
+over a domain. If the product of the packet values is zero, and no
+directional weight vanishes on the packet, then the jet is nonzero if
+and only if there is exactly one zero value. The zero-norm hypothesis
+is essential: trace cancellation may give zero jet without any contact.
+Applied over the algebraic closure of the residue field, the factor
+`1-X` is nonzero on every nonidentity root. The disjoint simple root
+identification, requiring primes not dividing the degree, is the written
+argument above; it is not formalized by the new lemma.
+
+The clean reconstructed checkout with the new lemma passed
+`lake exe cache get`, eight unit tests, and the ordinary
+Lean/Mathlib 4.36.0 verifier (5910 build jobs and both kernel replays).
+The exact cut remains 24 of 26 packets until the two numerical checks
+are completed.

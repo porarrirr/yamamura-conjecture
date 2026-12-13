@@ -37,8 +37,13 @@ def main():
     check(len(data) == 867 and set(records) == numbers - {728}, "research PRs")
     indexed = set()
     names = {b["branch"] for b in branches}
-    for path in (HERE.parent / "prs").glob("*.md"):
-        for line in path.read_text(encoding="utf-8").splitlines():
+    guide = (HERE / "README.md").read_text(encoding="utf-8")
+    for path in (HERE / "prs").glob("*.md"):
+        check(f"](prs/{path.name})" in guide, f"missing archive link to {path.name}")
+        page = path.read_text(encoding="utf-8")
+        check("](../../README.md)" in page and "](../README.md)" in page,
+              f"missing return links from {path.name}")
+        for line in page.splitlines():
             if not line.startswith("| [#"):
                 continue
             n = int(re.match(r"\| \[#(\d+)\]", line)[1])

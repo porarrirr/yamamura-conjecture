@@ -86,22 +86,22 @@ Lean と Mathlib は v4.36.0、Python は 3.14.5。リポジトリ直下で再�
 
 ```sh
 lake exe cache get
-python3 Yamamura/Research/generate_odd_square_windows.py
 python3 Yamamura/Research/check_odd_square_windows.py
 python3 -m unittest discover -s tests
 python3 scripts/verify.py --report .lake/odd-square-imports.json
 ```
 
-別の検査スクリプトは平方の二進表記が 110 で始まる根を直接列挙し、試し割りと Jacobi 記号で照合する。
+証明書を作り直す場合だけ `generate_odd_square_windows.py` を使う。上の検査スクリプトは平方の二進表記が 110 で始まる根を直接列挙し、試し割りと Jacobi 記号で照合する。
 使用素数は227個、最大は6869、$p\mid m$ は3,855件。範囲の差、重複、誤った判定はエラーとなる。
-依存モジュールのビルド後、4個の区間モジュールを合わせたローカルの
+
+以下の数値は #796 の記録。依存モジュールのビルド後、4個の区間モジュールを合わせたローカルの
 `/usr/bin/time -l lake build` は35.80秒、報告された最大 RSS は1,218,576,384バイト。
 各区間モジュールの明示的な import は `OddSquareCheck` であり、検証レポートの集計では直接2、推移的4,563。
 全体の再検査と公理監査は353.12秒、報告された最大 RSS は3,028,582,400バイト。
 
 ## 再利用した Lean ソース
 
-次のモジュールは各ブランチから変更せずに収録した。
+下表は #796 取り込み時の出典。現在の係数・次数・微分の証明は [TruncatedLogBasic](../../Yamamura/Research/TruncatedLogBasic.lean) に集約した。
 
 | PR | コミット | モジュール |
 | --- | --- | --- |

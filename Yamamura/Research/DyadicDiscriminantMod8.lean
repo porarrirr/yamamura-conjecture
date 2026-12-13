@@ -4,7 +4,7 @@ public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Nat.Log
 public import Mathlib.LinearAlgebra.Matrix.Block
-public import Yamamura.Target
+public import Yamamura.Research.TruncatedLogBasic
 import all Yamamura.Target
 
 /-!
@@ -1333,65 +1333,18 @@ lemma G_map_rat (n : ℕ) :
 
 lemma derivative_truncatedLog (n : ℕ) :
     (Yamamura.truncatedLog n).derivative = (Q n).map (Int.castRingHom ℚ) := by
-  simp only [Yamamura.truncatedLog, Q, derivative_add, derivative_one, zero_add, derivative_sum,
-    derivative_C_mul, derivative_X_pow, Polynomial.map_sum, Polynomial.map_pow, Polynomial.map_X]
-  apply Finset.sum_congr rfl
-  intro k _
-  have hk0 : ((k + 1 : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
-  rw [← mul_assoc, ← map_mul]
-  have h1 : (1 : ℚ) / (k + 1 : ℕ) * (k + 1 : ℕ) = 1 := by field_simp
-  rw [h1, map_one, one_mul, Nat.add_sub_cancel]
+  rw [TruncatedLogBasic.derivative_truncatedLog]
+  simp only [Q, Polynomial.map_sum, Polynomial.map_pow, Polynomial.map_X]
 
-lemma coeff_truncatedLog (n k : ℕ) :
-    (Yamamura.truncatedLog n).coeff k =
-      if k = 0 then 1 else if k ≤ n then (1 : ℚ) / (k : ℕ) else 0 := by
-  simp only [Yamamura.truncatedLog, coeff_add, coeff_one]
-  change (if k = 0 then (1 : ℚ) else 0) +
-      Polynomial.lcoeff ℚ k (∑ x ∈ Finset.range n, C ((1 : ℚ) / (x + 1 : ℕ)) * X ^ (x + 1)) = _
-  rw [map_sum]
-  simp only [Polynomial.lcoeff_apply, coeff_C_mul, coeff_X_pow]
-  by_cases hk0 : k = 0
-  · subst hk0
-    simp only [↓reduceIte]
-    have h0 : ∑ x ∈ Finset.range n, (1 : ℚ) / (x + 1 : ℕ) * (if 0 = x + 1 then 1 else 0) = 0 := by
-      apply Finset.sum_eq_zero; intro x _; simp
-    rw [h0, add_zero]
-  · simp only [hk0, ↓reduceIte, zero_add]
-    by_cases hkn : k ≤ n
-    · simp only [hkn, ↓reduceIte]
-      rw [Finset.sum_eq_single (k - 1)]
-      · have hsub : k - 1 + 1 = k := by omega
-        simp [hsub]
-      · intro x _ hx
-        have hne : k ≠ x + 1 := by omega
-        simp [hne]
-      · intro h; exact (h (Finset.mem_range.mpr (by omega))).elim
-    · simp only [hkn, ↓reduceIte]
-      apply Finset.sum_eq_zero
-      intro x hx
-      have hxn := Finset.mem_range.mp hx
-      have hne : k ≠ x + 1 := by omega
-      simp [hne]
+export TruncatedLogBasic (coeff_truncatedLog)
 
-lemma natDegree_truncatedLog {n : ℕ} (hn : 1 ≤ n) :
-    (Yamamura.truncatedLog n).natDegree = n := by
-  apply le_antisymm
-  · apply natDegree_le_iff_coeff_eq_zero.mpr
-    intro k hk
-    rw [coeff_truncatedLog]
-    have hk0 : k ≠ 0 := by omega
-    have hkn : ¬ k ≤ n := by omega
-    simp [hk0, hkn]
-  · apply le_natDegree_of_ne_zero
-    rw [coeff_truncatedLog]
-    have hn0 : n ≠ 0 := by omega
-    simp [hn0]
+lemma natDegree_truncatedLog {n : ℕ} (_hn : 1 ≤ n) :
+    (Yamamura.truncatedLog n).natDegree = n :=
+  TruncatedLogBasic.natDegree_truncatedLog n
 
 lemma leadingCoeff_truncatedLog {n : ℕ} (hn : 1 ≤ n) :
-    (Yamamura.truncatedLog n).leadingCoeff = (1 : ℚ) / (n : ℕ) := by
-  rw [Polynomial.leadingCoeff, natDegree_truncatedLog hn, coeff_truncatedLog]
-  have hn0 : n ≠ 0 := by omega
-  simp [hn0]
+    (Yamamura.truncatedLog n).leadingCoeff = (1 : ℚ) / (n : ℕ) :=
+  TruncatedLogBasic.leadingCoeff_truncatedLog n hn
 
 lemma natDegree_G {n : ℕ} (hn : 1 ≤ n) : (G n).natDegree = n := by
   have hinj : Function.Injective (Int.castRingHom ℚ) := Int.cast_injective

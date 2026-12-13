@@ -1,7 +1,11 @@
-# Effective GRH Resolution of All Nonsquare Degrees and the Odd-Square Barrier
+# Non-square degrees under explicit estimates (#252)
 
-- **Role:** Mathematical research (exploration; references #1, #16, #28, #34, #142, #151)
-- **Status:** Conditional proof candidate for all nonsquare degrees $n \ge 2$ (under GRH for real quadratic Dedekind zeta functions) + quantitative formulation of the remaining odd-square GRH barrier. No change to `Yamamura/Target.lean` or `research/proof_graph.json`.
+[Integration task #872](https://github.com/porarrirr/yamamura-conjecture/issues/872) uses
+[EffectiveGrhNonsquare.lean](../../Yamamura/Research/EffectiveGrhNonsquare.lean).
+Its conclusion is a first-band prime witness for composite nonsquares congruent to 1 modulo 4.
+The input estimates `SchoenfeldPsiBound` and `GrenieMolteniQuadBound` remain explicit.
+The full discriminant and Galois conclusions below also use the other degree cases and the Galois reduction.
+The [alternative route](route-audit.md) has separate hypotheses.
 
 ## 1. Main Conditional Result
 
@@ -43,7 +47,7 @@ PR #16 noted qualitatively that Dirichlet GRH excludes all *sufficiently large* 
    so the contradiction holds for all $n \ge 53{,}667$.
 
 4. **Exhaustive finite verification for $n < 53{,}667$.**
-   `Yamamura/Research/check_effective_grh_nonsquare.py` verifies that all $10{,}577$ composite nonsquare integers $n \equiv 1 \pmod 4$ with $n < 53{,}667$ have a prime $p \in (n/2, n)$ satisfying $\left(\frac{n}{p}\right) = -1$ (with zero exceptions; in fact $p - \lfloor n/2 \rfloor \le 141$ across the entire range).
+   The archived #178 script verifies that all $10{,}577$ composite nonsquare integers $n \equiv 1 \pmod 4$ with $n < 53{,}667$ have a prime $p \in (n/2, n)$ satisfying $\left(\frac{n}{p}\right) = -1$ (with zero exceptions; in fact $p - \lfloor n/2 \rfloor \le 141$ across the entire range).
 
 ## 3. Why Odd Squares $n = s^2$ Hit a Fundamental GRH Barrier
 
@@ -57,7 +61,7 @@ For odd squares $n = s^2$:
 
 ## 4. Verification & Reproducibility
 
-- Command: `python3 Yamamura/Research/check_effective_grh_nonsquare.py`
+- The historical Python check is [in the #178 snapshot](https://github.com/porarrirr/yamamura-conjecture/blob/8dd5380f8b4faa18c53fd83826984ce7b4570a18/Yamamura/Research/check_effective_grh_nonsquare.py). For the current Lean proof run `lake build Yamamura.Research.EffectiveGrhNonsquare`.
 - Independent exact SymPy resultant cross-check on 15 composite nonsquare degrees $n \in [21, 145]$ confirms $v_p(\operatorname{disc}(F_n)) = -(n-1)$ and unit Legendre symbol $-1$.
 - Lean 4 formalization & kernel verification (**PASS**, Lean v4.36.0):
   - `Yamamura/Research/EffectiveGrhNonsquare.lean`: full formalization of the analytic proof (`effectiveGrhBandOneWitness_of_bounds`, `E_lt_sqrt_div_two`, `antitoneOn_E_div_sqrt`, `psi_sub_theta_le_log4_bound`, `two_mul_theta_sub_le_psiQuad_sub`, and `all_composite_nonsquare_band_one_witness_of_grh_bounds`) taking only `SchoenfeldPsiBound` and `GrenieMolteniQuadBound` as explicit `Prop` hypotheses.

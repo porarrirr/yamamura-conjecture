@@ -1,6 +1,6 @@
 module
 
-public import Yamamura.Target
+public import Yamamura.Research.TruncatedLogBasic
 import all Yamamura.Target
 public import Mathlib.LinearAlgebra.Vandermonde
 public import Mathlib.FieldTheory.Galois.Basic
@@ -256,38 +256,20 @@ theorem gal_symm_of_alternating_and_nonsquare [CharZero K] {f : K[X]}
     Nonempty (f.Gal ≃* Equiv.Perm (Fin f.natDegree)) :=
   gal_symm_of_alternating_and_not_isSquare_discr (separable_of_not_isSquare_discr hn hD) hn hD hA
 
-private theorem truncation_natDegree {n : ℕ} (hn : 0 < n) :
-    (Yamamura.truncatedLog n).natDegree = n := by
-  unfold Yamamura.truncatedLog
-  refine le_antisymm (natDegree_add_le_of_degree_le (by simp) ?_) ?_
-  · apply natDegree_sum_le_of_forall_le
-    intro i hi
-    exact (natDegree_C_mul_le _ _).trans (by simpa using Nat.succ_le_of_lt (Finset.mem_range.mp hi))
-  · apply le_natDegree_of_ne_zero
-    rw [coeff_add, coeff_one, ite_eq_right (by omega), zero_add, finsetSum_coeff,
-      Finset.sum_eq_single (n - 1)]
-    · have he : n - 1 + 1 = n := by omega
-      simp [coeff_C_mul, he, Nat.ne_of_gt hn]
-    · intro i _ h
-      have he : n ≠ i + 1 := by omega
-      simp [coeff_C_mul, coeff_X_pow, he]
-    · intro h
-      exact (h (Finset.mem_range.mpr (by omega))).elim
-
 /-- Pointwise version of the published characteristic-zero reduction, stated
 against the repository's fixed polynomial and fixed Galois-group goal. -/
 theorem yamamura_of_alternating_and_nonsquare {n : ℕ} (hn : 0 < n)
     (hD : ¬ IsSquare (Yamamura.truncatedLog n).discr)
     (hA : alternatingRoots (Yamamura.truncatedLog n) ≤ (rootAction (Yamamura.truncatedLog n)).range) :
     Nonempty ((Yamamura.truncatedLog n).Gal ≃* Equiv.Perm (Fin n)) := by
-  have hd := truncation_natDegree hn
+  have hd := TruncatedLogBasic.natDegree_truncatedLog n
   obtain ⟨g⟩ := gal_symm_of_alternating_and_nonsquare (hd.symm ▸ hn) hD hA
   exact ⟨g.trans (finCongr hd).permCongrHom⟩
 
 /-- Degree one has a trivial Galois group and needs no discriminant witness. -/
 theorem yamamura_one : Nonempty ((Yamamura.truncatedLog 1).Gal ≃* Equiv.Perm (Fin 1)) := by
   let : Unique (Yamamura.truncatedLog 1).Gal := Polynomial.Gal.uniqueGalOfSplits _
-    (Splits.of_natDegree_eq_one (truncation_natDegree Nat.one_pos))
+    (Splits.of_natDegree_eq_one (TruncatedLogBasic.natDegree_truncatedLog 1))
   let f : (Yamamura.truncatedLog 1).Gal →* Equiv.Perm (Fin 1) := 1
   exact ⟨MulEquiv.ofBijective f ⟨fun _ _ _ => Subsingleton.elim _ _,
     fun x => ⟨1, Subsingleton.elim (f 1) x⟩⟩⟩

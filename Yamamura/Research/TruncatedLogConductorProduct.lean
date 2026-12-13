@@ -64,11 +64,11 @@ theorem conductorProduct_eq_actual_discriminant {n : ℕ} (hn : 0 < n) :
   rw [leadingCoeff_truncatedLog n hn, natDegree_truncatedLog] at hr
   rw [hr]
 
-/-- In the odd-square case the full prefactor is a rational square, so the
-actual discriminant's squareness would make the integer product a square. -/
-theorem conductorProduct_isSquare_of_discr_isSquare {n s : ℕ} (hns : n = s * s)
-    (hs : Odd s) (hdisc : IsSquare (Yamamura.truncatedLog n).discr) :
-    IsSquare (conductorProduct n : ℚ) := by
+/-- In the odd-square case the full prefactor is a rational square, so it
+can be removed in either direction. -/
+theorem conductorProduct_isSquare_iff {n s : ℕ} (hns : n = s * s)
+    (hs : Odd s) :
+    IsSquare (conductorProduct n : ℚ) ↔ IsSquare (Yamamura.truncatedLog n).discr := by
   obtain ⟨k, hk⟩ := hs
   have hn : 0 < n := by
     rw [hns]
@@ -90,7 +90,19 @@ theorem conductorProduct_isSquare_of_discr_isSquare {n s : ℕ} (hns : n = s * s
     refine ⟨(s : ℚ)⁻¹, ?_⟩
     rw [hns, Nat.cast_mul, one_div, mul_inv_rev]
   rw [conductorProduct_eq_actual_discriminant hn, he.neg_one_pow, one_mul]
-  exact hpow.mul (hinv.mul hdisc)
+  constructor
+  · intro h
+    have hD : (denominator n : ℚ) ≠ 0 := by exact_mod_cast denominator_ne_zero n
+    have hn' : (n : ℚ) ≠ 0 := by exact_mod_cast hn.ne'
+    have h' := h.div (hpow.mul hinv)
+    rwa [← mul_assoc, mul_div_cancel_left₀ _ (mul_ne_zero (pow_ne_zero _ hD)
+      (one_div_ne_zero hn'))] at h'
+  · exact fun hdisc => hpow.mul (hinv.mul hdisc)
+
+theorem conductorProduct_isSquare_of_discr_isSquare {n s : ℕ} (hns : n = s * s)
+    (hs : Odd s) (hdisc : IsSquare (Yamamura.truncatedLog n).discr) :
+    IsSquare (conductorProduct n : ℚ) :=
+  (conductorProduct_isSquare_iff hns hs).mpr hdisc
 
 /-- Odd valuation in the actual conductor product rules out a rational
 square discriminant at every odd-square degree. -/

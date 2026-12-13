@@ -7,7 +7,7 @@
 
 | 分野 | 入口と用途 |
 | --- | --- |
-| 奇平方の全体 | [OddSquareConductor](OddSquareConductor.lean) で未証明の仮定と結論を確認し、[OddSquareReduction](OddSquareReduction.lean) で残余条件と同値定理を読む |
+| 奇平方の全体 | [OddSquareConductor](OddSquareConductor.lean) で未解決の条件、[OddConductorEquivalence](OddConductorEquivalence.lean) でその必要十分性、[OddSquareReduction](OddSquareReduction.lean) で残余条件と同値定理を読む |
 | ガロア群 | [OddSquareGalois](OddSquareGalois.lean) が [判別式](DiscriminantGaloisBridge.lean)、[局所次数](LongPrimeLocalDegree.lean)、[Jordan の議論](JordanPrimeCycle.lean) を利用 |
 | 適用範囲 | [OddSquareCriterion](OddSquareCriterion.lean)、[2進判定](DyadicDiscriminantMod8.lean)、[第2帯域](SecondBandCoefficients.lean)、[有限証明書](OddSquareCheck.lean) |
 | 導手とノルム | [TruncatedLogConductorProduct](TruncatedLogConductorProduct.lean) が全導手積と実際の判別式を結ぶ。[円分ノルム](CyclotomicResultantIntegralNorm.lean) と [非消滅](ActualBinaryResultant.lean) も参照 |

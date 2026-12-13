@@ -47,3 +47,49 @@ For fixed \(k\), write \(u=n^{1/(2k+1)}\). Choose \(C=B=\lfloor u\rfloor,\ A=\lf
 Fix \(t\mid n\). For each \(d>1\) dividing \(n\), with \(t\mid d\), whose kernel of \((\mathbf Z/d)^\times\to(\mathbf Z/(d/t))^\times\) has size \(t\) and lies in \(\langle p\rangle\), let \(f_d=\operatorname{ord}_d(p)\) and let \(b_d\) count Frobenius orbits of primitive \(d\)-th roots in \(S\). Each orbit is stable under multiplication by \(\mu_t\): mapping an exponent \(u\) to \(u+j(d/t)\) stays in the same kernel coset, and the kernel-size hypothesis means all \(t\) such exponents are units. The union is thus in every \(a_iS\) with \(a_i\in\mu_t\). Distinct conductors have disjoint orbits. For any \(k\le t\), the same bound holds on \(\sum_d f_db_d\). In particular for a shared odd nontrivial kernel one can take \(k=3\), giving \(O(n^{4/7})\).
 
 This counts contact roots, not their depth, angular value or total rational valuation. The trivial-kernel (including fully split) sector, \(p\le n\), and a uniform all-site sign contradiction remain open. First formalization goal: the bounded-degree low-jet injectivity lemma. The Lean proof of this estimate has not been written.
+
+## An exact control beyond the old per-orbit scale
+
+For (r=39367, s=308957303593751, n=(rs)^2) in strict Q3, the checker below constructs a prime (p>n) for which (f=operatorname{ord}_n(p)=119699430241715400234375) and the full kernel of size (r) for (d=n) lies in Frobenius. The older single-set inequality (f(r+1)le n) and the scale check (f^3<n^2) do not exclude this orbit. Three chosen rotations give the exact cap (58305187301499007078014<f). Thus (p) does **not** divide the top resultant (operatorname{Res}(Phi_n,LF_n)). No claim is made about lower factors or whether (n) is in the residual set.
+
+The checker uses only integer arithmetic. For primality of (p), the displayed exponentiation implies the order of 5 modulo every prime divisor has full 2-part, at least (2^{140}); all such divisors exceed (sqrt p). The exact kernel claim follows from the degree-(r) reduction to (n/r), not from an untested splitting assumption.
+
+Run with Python 3:
+
+```python
+from math import comb, gcd
+
+def lucas(m, g, factors):
+    z = m - 1
+    for ell in factors:
+        while z % ell == 0:
+            z //= ell
+        assert gcd(pow(g, (m-1)//ell, m)-1, m) == 1
+    assert z == 1 and pow(g, m-1, m) == 1
+
+r, s = 2*3**9+1, 2*5**7*7**11+1
+lucas(r, 3, [2, 3])
+lucas(s, 7, [2, 5, 7])
+n = (r*s)**2
+h = 1 << (n.bit_length()-1)
+assert 3*h <= 2*n and 4*n < 7*h
+x = (9+r*r*((pow(7,2*s,s*s)-9)*pow(r*r,-1,s*s)%(s*s))) % n
+L = 2**140
+y = (x-1)*pow(L,-1,n) % n
+p = 1+L*(y+64*n)
+assert n < p < L**2 and pow(5,(p-1)//2,p) == p-1
+# Every prime divisor of p has an element with order divisible by L.
+f = r*3**9*5**7*7**11
+assert pow(p,f,n) == 1 and all(pow(p,f//ell,n) != 1 for ell in [r,3,5,7])
+assert pow(p,f//r,n//r) == 1
+assert pow(p,f//r,r*s) == 1 and all(pow(p,f//r//ell,r*s) != 1 for ell in [3,5,7])
+assert f*(r+1) < n and f**3 < n**2
+k, u = 3, 283704
+A, B, C, D = u**4//2, u, 2*u, u**4//3
+M = comb(C+k,k)
+H = M*(A-1)+(k-1)*comb(M,2)
+assert H+M-1 < n and max(C,D) < p and A*B*M > A*D+k*comb(D,2)
+cap = (A-1+n*(B-1+C))//D
+assert cap == 58305187301499007078014 < f
+print(n, p, f, cap)
+```

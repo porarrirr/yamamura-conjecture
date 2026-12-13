@@ -47,7 +47,7 @@ A=(2/(5ℓ)) (2/(c_a c_b)),       B=−(q/(c_a c_b)).
 This exposes which internal products could erase the added difference; it does not assume those products absent.
 
 When (A,B)≠(+,+), there is an odd-depth p in each residue group. Every such p is common to both layers. With f=ord_q(p) odd, the no-jump lemma #623 gives ord_{q²}(p)=f and p^f divides that D_i. Thus p^f=1+2kn with k≥1 and k≠1 mod3 (p=3 cannot contact these primitive roots). Odd f implies p≡p^f mod8. If there are three or more odd-depth rational primes, their product of costs exceeds every bound below. If exactly two, there is one in each position and their k-values are distinct because distinct prime powers cannot be equal. The two smallest allowed k-values in each residue class give:
- 
+
 | D₀,D₁ mod8 | least k-pair | necessary D floor |
 |---|---|---|
 | 3 | 5,9 | (10n+1)(18n+1) |
@@ -55,6 +55,8 @@ When (A,B)≠(+,+), there is an odd-depth p in each residue group. Every such p 
 | 7 | 3,11 | (6n+1)(22n+1) |
 
 The third row recovers the ramified opposite-position bound. The first row is stronger than that bound, and the middle row also applies when the two ramified signs agree. These are floors on a hypothetical square, not estimates from above of the actual D. They continue to apply with arbitrary internal split/inert depths, after their exact contents are stripped.
+
+Even when the adjusted two-layer difference (A,B) is trivial, **any one nontrivial adjusted probe sign forces D≥16n+1** under W square. Indeed at least one p has odd depth in D. Two such primes already cost at least (4n+1)². With exactly one, D≡1 mod8 gives p≡1 mod8, so k≡0 mod4; k=4 is excluded by k≠1 mod3. This extends #868's nonzero residual-word cutoff to the case where both ramified words are silent and only a dyadic word sees the residual support.
 
 ## Controls and limitation
 

@@ -109,7 +109,7 @@ i<A,\quad |\beta|\le C,\quad j+m|\beta|\le T,\quad T\ge mC
 $$
 for $X^iZ^jY^\beta$. There are exactly $AM(T+1-mkC/(k+1))$ unknowns: the sum of $|\beta|$ over all $M$ monomials is $MkC/(k+1)$. The degree after substitution is at most $A-1+hT$. Thus if $H+M-1<h$, $D<p$, and this count exceeds $AD+k\binom D2$, the bound for the coset is $\lfloor(A-1+hT)/D\rfloor$.
 
-The following second exact control sets $h=n$ and has square root $1{,}284{,}929$, just above the certified prefix in the research guide. It proves that $p=15{,}890{,}263{,}363{,}067$ cannot divide the top resultant: the Frobenius orbit would have size $52{,}033{,}023$, while the weighted cap is $36{,}251{,}928$. The full kernel at level $n/(163)$ is contained in Frobenius by the order checks. This does not assert that the degree is residual or that any other prime gives an odd valuation.
+The following second exact control sets $h=n$ and has square root $1{,}284{,}929$, just above the certified prefix in the research guide. It proves that $p=15{,}890{,}263{,}363{,}067$ cannot divide the top resultant: the Frobenius orbit would have size $52{,}033{,}023$, while the weighted cap is $36{,}251{,}928$. The full reduction kernel from level $n$ to level $n/163$ is contained in Frobenius by the order checks. The degree is not residual: $223^5$ is in band two and the band-two residue test at 223 is negative. The control excludes this top contact, not a witness-prime search.
 
 ```python
 from math import comb, isqrt
@@ -130,5 +130,7 @@ H = M*(A-1) + (k-1)*comb(M,2)
 assert H+M-1 < n and max(C,D) < p and T >= C
 assert 4*(A*D+k*comb(D,2)) < A*M*(4*(T+1)-3*C)
 assert (A-1+n*T)//D == 36251928 < f
+assert 2*223**5 <= n < 3*223**5
+assert pow(3*(pow(2,n,223)+1),111,223) == 222
 print(m, n, p, f)
 ```

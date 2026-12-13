@@ -1,5 +1,6 @@
 module
 public import Mathlib.Data.Nat.Basic
+public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Algebra.Ring.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -78,5 +79,20 @@ theorem residual_field_size {q p f K : ℕ} (hq : 1284239 ≤ q)
   exact Nat.add_lt_add_right
     (Nat.mul_lt_mul_of_pos_right h (by positivity)) 1
 
+/--If every prime factor has cleared the split floor, the entire
+cheap overlap must itself be a prime. The split-floor hypothesis comes
+from the separate number-theoretic argument and the finite sieve. -/
+theorem cheap_overlap_prime {D n : ℕ} (hn : 10000000 ≤ n)
+    (hd : 1 < D) (hcheap : D ≤ 10000000 * n + 1)
+    (hmin : ∀ p : ℕ, p.Prime → p ∣ D → n < p) : D.Prime := by
+  have hp := Nat.minFac_prime (by omega : D ≠ 1)
+  have hpD := Nat.minFac_dvd D
+  have hlarge := hmin _ hp hpD
+  by_contra hcomposite
+  have hcost := Nat.minFac_sq_le_self (by omega : 0 < D) hcomposite
+  have h1 : (n+1)^2 ≤ D := (Nat.pow_le_pow_left hlarge 2).trans hcost
+  nlinarith [Nat.mul_le_mul_right n hn]
+
 end Yamamura.Research.NonsplitStride
+
 

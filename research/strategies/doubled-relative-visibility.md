@@ -103,3 +103,14 @@ The [Lean inequality](../../Yamamura/Research/DoubledVisibility.lean)
 checks the squared contradiction for all integer parameters in the stated
 range. The character-sum and local/global arithmetic steps are paper
 proofs, not Lean theorems here.
+
+### Follow-up: direct first-band obstruction
+
+[The explicit first-band argument](cheap-overlap-explicit.md) shows that
+under the two analytic estimates already isolated in #252, **every**
+nontrivial total overlap at most $10^7n+1$ gives a nonsquare, not merely one
+with a singleton upper profile. It uses reduction of the exact harmonic
+coefficients at every prime in $(n/2,n)$ and rules out the square
+hypothesis without using the companion's sign data. The unconditional
+reciprocity statement above remains a separate constraint; neither
+argument excludes a square with trivial overlap or general large overlap.

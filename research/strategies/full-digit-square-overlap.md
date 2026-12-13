@@ -149,3 +149,12 @@ in `FullBandFiniteLog.lean`. The cyclotomic and density arguments
 are paper proofs. A separate resultant-ratio implementation also
 reproduced the two displayed residues. The unresolved global step remains forcing a selector at
 each prescribed root, or ruling out its simultaneous failure.
+
+## Limitation of this selector
+
+The [density obstruction](../failures/full-digit-selector-obstruction.md)
+shows that a positive share of the strict-Q3 prime roots have no
+full-digit probe at any odd prime. Over 7/16 of reciprocal-prime
+mass has no negative full-digit probe before any order or contact
+test. This does not preclude a result on actual residual roots,
+and the exact no-probe controls have other second-band witnesses.

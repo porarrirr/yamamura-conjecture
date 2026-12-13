@@ -196,3 +196,52 @@ for k,nodes in enumerate(tree[:-1],1):
 assert all(u for c,u in kids(126,14,1))
 print("All levels and terminal odd-square exclusions checked")
 ```
+
+## Whole dyadic quarters on another leading-band interval
+
+Let $n=m^2$ be odd, $73\mid m$, and put $a=\lfloor\log_{439}n\rfloor$, $i=v_{439}(n)$. If
+$$6\cdot439^a\le n<(3323/439)\cdot439^a,$$
+then $v_{439}(W)=439^i$ provided $37226181521\nmid m$. On the subinterval of leading digit 6 the latter restriction is not needed. Indeed the degree-five band polynomial at digit 6 has just one odd-order root (order 73), with both quadratic factors of nonsquare norm. At digit 7 it again has a linear root of order 73, while its irreducible quintic has order $73\cdot37226181521$ and is excluded by the extra restriction. The checker verifies all the divided digits: none vanishes in band 6; in band 7 the only vanishing digit is 3323, which is outside the half-open interval. Since $h=n/439^i\ge 73^2>8\cdot439$, $a-i\ge2$, so the same two strips erase the wild part for depth one.
+
+The interval contains an **entire strict third dyadic quarter** when
+$$0\le k-2-a\log_2(439)<\log_2(3323/3073),$$
+where the quarter is $[(3/2)2^k,(7/4)2^k)$. Irrational rotation gives infinitely many such quarters; their natural density among $k$ is $\log_2(3323/3073)/\log_2(439)>0$. Thus every odd square root in those quarters satisfying the two stated divisibility conditions has this single explicit witness. This is a pointwise family, not all Q3 degrees.
+
+Exact arithmetic replay (SymPy 1.14.0):
+
+```python
+from math import isqrt
+from sympy import Poly,symbols
+p=439
+X=symbols("X")
+P=lambda h:Poly(h,X,modulus=p)
+b6=-73*(X-256)*(X**2+86*X-4)*(X**2-180*X-18)
+assert P(b6)==P(sum(pow(j,-1,p)*X**(j-1) for j in range(1,7)))
+assert all(pow(u,219,p)==438 for u in (-4,-18,86**2+16,180**2+72))
+g=P(X**5+72*X**4+9*X**3-129*X**2+157*X+3)
+assert g.is_irreducible and g*P(-188*(X-144))==P(sum(pow(j,-1,p)*X**(j-1) for j in range(1,8)))
+def xp(n):
+    x,y=P(X),P(1)
+    while n:
+        if n&1:
+            y=x*y%g
+        n//=2
+        x=x*x%g
+    return y
+ell=37226181521
+assert all(ell%j for j in range(2,isqrt(ell)+1))
+assert xp(73*ell)==P(1) and xp(ell)!=P(1) and xp(73)!=P(1)
+for b,x,expected in [(6,256,[]),(7,144,[3323])]:
+    assert x!=1 and pow(x,73,p)==1
+    z=pow(x,p,p*p)
+    s=sum(pow(z,j,p*p)*pow(j,-1,p*p) for j in range(1,b+1))
+    assert s%p==0
+    L=[]
+    for c in range(1,(b+1)*p):
+        if c%p:
+            s+=p*pow(x,c,p)*pow(c,-1,p)
+        if c>=b*p and s%(p*p)==0:
+            L.append(c)
+    assert L==expected
+print("factorization, orders and every second digit pass")
+```

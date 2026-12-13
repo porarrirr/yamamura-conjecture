@@ -45,7 +45,7 @@ The image of $z$ at primes over $p$ has order $q$ since $p\ne q$. This proves $\
 
 * Each conductor has an actual completely split contribution in $E$ with nonzero signed depth; moreover no single alignment and scaling can explain **all** of the split signed depths. Arbitrary nonsplit contributions and conjugation-symmetric differences are allowed in the test.
 * The upper contribution at such a rational prime in fact splits in $K$: for $p\equiv1\bmod q$, relative degree $q$ is excluded by the [relative-order argument of #811/#866](https://github.com/porarrirr/yamamura-conjecture/pull/811). Briefly, for $p<n$ the leading reduction of $A$ is a nonzero polynomial of degree $<q$ in $X^p$. For $p>n$ with relative degree $q$, writing $x=Z^q$ in the residue field forces $\sum_{j=0}^{q-1}x^j/(qj+s)=0$ for $s=1,\ldots,q-1$ if $F_n$ vanishes. Clearing denominators gives a polynomial of degree at most $q-2$ with nonzero value at zero. In both cases this is impossible. Thus an upper prime with nonzero signed depth exists above $q^2$.
-* In particular, if all split asymmetry were confined to a single rational prime with one lower and one upper active place, then an orientation would make the two vectors proportional (even if their depths differ). The theorem rules that out. It does **not** force two distinct rational primes: multiple places at one prime may already give independent vectors. Nor does it force any odd rational valuation: an even signed discrepancy can meet the new requirement.
+* In particular, if all split asymmetry were confined to a single rational prime with one lower and one upper active place, then an orientation would make the two vectors proportional (even if their depths differ). The theorem rules that out. It does not by itself force an odd rational valuation: an even signed discrepancy can meet the new requirement. The faithful-component argument below does force two distinct rational primes in the union of the supports.
 
 This is a paper proof. The next separate obligation is to turn the signed-depth independence into a parity or angular obstruction for the true polynomial, without requiring equality of exact depths. Lean verification of the theorem has not been run.
 
@@ -114,3 +114,15 @@ for q,e in ((5,2),(7,2),(11,2),(5,3),(7,3)):
     for j in range(1,e+1):
         check(q,e,j)
 ```
+
+## Faithful rows force two distinct rational primes
+
+The preceding conclusion can be strengthened without refining either local test. Let $g$ generate $(\mathbf Z/q)^\times$, $\xi=\zeta_{q-1}$, and $F=\mathbf Q(\xi)$. At each completely split rational prime $p$ choose one prime $P$ of $E$ above it and encode its contribution from $u$ by the faithful row
+$$
+R_p(u)=\sum_{i=0}^{q-2}v_{\sigma_g^i P}(u)\xi^i.
+$$
+Changing $P$ rotates both rows by the same power of $\xi$, so dependence is unaffected. Also $R_p(\sigma_g u)=\xi R_p(u)$, and the signed row corresponds to multiplication by $1-\xi^{(q-1)/2}=2$. Thus over $F$ raw and signed faithful rows are equivalent.
+
+The two column vectors $(R_p(a))_p$, $(R_p(b))_p$ are linearly independent over $F$. Otherwise choose a dependence with coefficients $\alpha,\beta\in\mathcal O_F$, at least one a unit at $\mathfrak q=(q,\xi-g)$. To arrange this, normalize at that local valuation, then clear remaining denominators by an element of $\mathcal O_F\setminus\mathfrak q$. Lift them to $U,V$ in the integral group ring via $\sigma_g\mapsto\xi$; their reductions at $\mathfrak q$ are exactly $\lambda_1(U),\lambda_1(V)$. The operator $\Delta$ has support only at faithful characters, because every nonfaithful character kills some subgroup of prime order. Hence the valuation vector of $(a^U b^V)^\Delta$ is zero at every completely split prime by the hypothesized dependence, and is zero at every other prime by the decomposition-group argument. It follows that this element is the same kind of global unit as before. The two local tests force both reductions to vanish, contradiction.
+
+In particular the matrix of rows has rank two, so **at least two distinct completely split rational primes in $E$ have nonzero contributing rows**, unconditionally. These are primes in the union of lower and upper support; neither both being upper, both being shared, nor any odd rational valuation is asserted. The same proof works for any pair of layers at prime-power degree. Over $\mathbf Q$, the span of all conjugates of the two columns on this faithful component has dimension $2\varphi(q-1)$.

@@ -34,6 +34,9 @@ theorem class7 (a b : ℕ) (h₁ : 1≤a) (h₂ : a<b)
     (ha : a%4=3) (hb : b%4=3) (h₃ : b%3≠1) :
     3≤a ∧ 11≤b := by omega
 
+theorem class1 (k : ℕ) (hk : 1≤k) (h₄ : k%4=0) (h₃ : k%3≠1) :
+    8≤k := by omega
+
 theorem three_costs_cover_all (n : ℕ) (h : 49≤n) :
     (10*n+1)*(18*n+1) < (4*n+1)^3 ∧
     (4*n+1)*(12*n+1) < (4*n+1)^3 ∧

@@ -1,5 +1,6 @@
 import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 namespace Yamamura.Research.UpperDyadicCollisionFloor
 

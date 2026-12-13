@@ -205,9 +205,15 @@ The resulting liminf is at least \(1/4\) in this subfamily. In both cases the co
 
 In the lower field \(E=\mathbf Q(\zeta_q)\), put \(a_0=A(\zeta_q)\), \(b=N_{K/E}(a)\), and \(s_P(c)=v_P(c)-v_{\bar P}(c)\). For an orientation \(t\in(\mathbf Z/q)^\times\), set
 \[
- C_t=\tfrac12\sum_{\substack{p>n\\p\equiv1\bmod q}}\sum_{P\mid p}
+ C_t=\tfrac12\sum_{\substack{p>n\\p\equiv1\bmod n}}\sum_{P\mid p}
       |s_P(a_0)-s_P(\sigma_t b)|\log p.
 \]
-For \(t\ne v\), form \(\beta=(\sigma_t b/\sigma_v b)^\Delta\), now taking the same filter in the lower field. Its denominator is supported at split primes \(p>n\): the filter kills nonsplit primes and \(q\) is a unit; with \(p\equiv1\bmod q\) and \(p\le n\) the only possibility is a nonsplit prime of the upper field, which cannot divide \(R_n\) by §2. Starting with the conjugation factor, the triangle inequality gives \(\log\mathcal N\operatorname{den}(\beta)\le B(C_t+C_v)\). Every conjugate of \(\beta\) has modulus 1. At a first-band prime the upper norm is \((L/p)^q\zeta_q^p\) on reduction, so \(\beta\equiv\zeta_q^{\gamma(t-v)p}\). This is nontrivial; at \(q\) the normalized inputs are units congruent to 1 modulo \(q\), so \(\beta\) is not torsion by the same argument as above.
+For \(t\ne v\), form \(\beta=(\sigma_t b/\sigma_v b)^\Delta\), now taking the same filter in the lower field. Its denominator is supported at \(p\equiv1\bmod n\): the filter kills nonsplit primes of the lower field and \(q\) is a unit; a prime \(p\equiv1\bmod q\) but not \(1\bmod n\) cannot divide \(R_n\) by §2. Starting with the conjugation factor, the triangle inequality gives \(\log\mathcal N\operatorname{den}(\beta)\le B(C_t+C_v)\). Every conjugate of \(\beta\) has modulus 1. At a first-band prime the upper norm is \((L/p)^q\zeta_q^p\) on reduction, so \(\beta\equiv\zeta_q^{\gamma(t-v)p}\). This is nontrivial; at \(q\) the normalized inputs are units congruent to 1 modulo \(q\), so \(\beta\) is not torsion by the same argument as above.
 
 Applying the three-denominator Frobenius difference gives \(B(C_t+C_v)\ge(q-1)(\log M-\log 2)/3\). The two-denominator variant improves the divisor 3 to 2 when a prime \(\ell\ge5\) divides \(q-1\): use the same filter with \(u^2\) replacing \(u\), and use the same signed-depth triangle inequality to bound its denominator. Thus **at most one fixed orientation** can have \(C_t<(1/12-o(1))q^3/B\) (or \(<(1/8-o(1))q^3/B\) in the stated subfamily). All of this mismatch occurs strictly above the degree. This does not control varying orientations chosen separately at each prime, and it does not convert weighted signed depths into parity.
+
+On this same split support, the clipped sum below \(Y\) is at most
+\[
+\frac{(q-1)Y\log Y}{2n}\bigl(1+\log(Y/n)\bigr):
+\]
+there are \((q-1)/2\) inverse pairs above \(p\); count at most \(\lfloor Y/p\rfloor\) per pair and sum over all integers \(p=1+jn\). With \(Y=q^{4-\epsilon}\), this is \(o(q^3/B)\). Hence for every fixed orientation except possibly one, the lower bound on signed mismatch survives after this clipping; it must be paid by larger split primes or deeper repetitions, not by the small-shallow range. This last refinement is also exact depth only.

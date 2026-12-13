@@ -562,3 +562,45 @@ kernel replays, and eight tests with Lean/Mathlib 4.36.0.
 The reduction module's import counts are 5 direct / 4669 transitive.
 Neither this proof nor the stage replays change the current 24-packet
 absolute cut.
+
+### Independent shallow local checks at the actual degree
+
+At a degree prime \(p\in\{3,7,11\}\), let \(e=\lfloor\log_p(53361)\rfloor\), and
+let \(b,c\) be the quotients by \(p^e,p^{e-1}\), respectively.
+Modulo \(p^2\), the identity weight \(p^eF_{53361}(1)\) is the sum of
+the inverses for the \(b\) top indices plus \(p\) times the sum of
+the inverse reduced indices through \(c\) prime to \(p\). The constant
+and all lower denominator bands vanish. This gives residues 6 mod 9,
+17 mod 49, and 22 mod 121, respectively. The table and every modular
+inverse used are checked in the kernel.
+
+Here \(v_p(n)=2\) and \(e\ge3\). At a pure \(p^2\)-root of unity,
+evaluation has the same residue modulo \(p^2\) as at 1: indices
+divisible by \(p^2\) do not change, and every other normalized
+coefficient is divisible by \(p^2\). Thus the pure nonidentity
+\(p\)-power roots have identical shallow valuation and angular residue.
+There are \(p^2-1\) of them, an even number. The mixed tame fibers
+have unit weights: the new module proves the nonidentity exclusion
+at 3 and 11, and exclusion even at identity at 7.
+The regular unit products at 3 and 11 are 1: their band factors are
+\(X(1-X)\) and \(X(1-X)(1-4X)\); the tame orders 5929 and 441 reduce
+to 1 modulo 3 and 11, and \(4^{441}=4\) in characteristic 11.
+
+At 7, the remaining quadratic is \(1+4X+5X^2\).
+For a root \(t\) its relation is \(t^2=4+2t\), and Lean checks
+\(t^{1089}=4t\). The numerator and denominator norms of
+\((t^{1089}-1)/(t-1)\) are 6 and 2; multiplying their ratio by
+\(5^{1088}=5^2\) gives 5. This independently checks the regular
+nonsquare unit at the noncolliding prime 7. The local norm argument
+uses the exact stationary resultant of the monic derivative of
+\(F_n\); the rational factor \(n\) and valuation renormalizations
+have square class one at this odd square degree.
+At 43 the module checks both marked leading-band evaluations
+and the arithmetic sign inputs (including \(21\cdot36\cdot41=36\)
+in the residue field). The full local Hasse profiles and geometric
+root census still come from #846; these additional lemmas do not
+prove those local-field sign formulas or either open absolute cut.
+
+The new `Anchor231LocalDigits` module has 3 direct / 2858
+transitive imports. Clean ordinary Lean/Mathlib 4.36 verification
+passed 6810 build jobs, six kernel replays and eight unit tests.

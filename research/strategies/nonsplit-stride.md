@@ -93,5 +93,54 @@ $q\ge1\,284\,239$ なら $D_j\le361n+1$ でこの結論を得る。
 $p$ 自身の大きさではない。$D_j$ の一様上界や完全分解した素数での一根ずつの相殺排除は得ていない。
 
 [Lean](../../Yamamura/Research/NonsplitStride.lean) の `small_stride_cost`, `nonsplit_stride`, `residual_cutoff`
-が検査するのは整数不等式と $B=19$ の代入である。軌道、円分体、余因子から整数不等式の仮定を
+および `residual_field_size` が検査するのは整数不等式と $B=19$ の代入である。軌道、円分体、余因子から整数不等式の仮定を
 得る議論は紙上の証明候補。再検査は `lake env lean Yamamura/Research/NonsplitStride.lean`。
+
+## 残余範囲での有限検査による下限の強化
+
+$Q_0=1\,284\,239$、$q\ge Q_0$ とする。
+$K\le H=10^7$ の可能性を、$q$ の上限を置かずに排除できる。
+以下は前節の必要条件を用いた整数計算で、Lean の数値補題とは区別する。
+
+実際、$K>p^2$ なら $p<\sqrt H$、$K\le p^2$ なら
+$K=(p-1)C$、$C\ge f\ge3$。
+従って $p\le\max(\lfloor\sqrt H\rfloor,1+\lfloor H/3\rfloor)<Q_0^2$ で、常に $p<n$。
+上の二軌道条件から $3\le f\le(p-3)/2$ は奇数。
+$f$ の素数性にかかわらず $q\nmid p-1$ だから
+$$
+ T=\frac{p^f-1}{p-1},\qquad C=\frac{T}{q^2}=\frac K{p-1}\in\mathbb Z,\qquad
+ 1\le C\le\min\left(\left\lfloor\frac H{p-1}\right\rfloor,
+ \left\lfloor\frac T{Q_0^2}\right\rfloor\right).
+$$
+この範囲の全ての候補を次の二通りに列挙する。
+
+* $f$ が素数なら、$C=1$ は先頭桁 $b=1$ になるため不可能。
+  前節の通り $C$ の各素因子は $f$ または法 $2f$ で 1 である。
+  $f\mid T$ なら $p\equiv1\pmod f$ であり、
+  $p=1+ft$ を等比和に代入すると $T\equiv f\pmod{f^2}$ となる。
+  従って $C$ は $1+2fj$（$j\ge1$）または $f(1+2fj)$（$j\ge0$）。
+* $f$ が合成数なら $3\le d<f$ なる約数を一つ選ぶ。
+  $q\nmid p^d-1$ なので $p^d-1\mid K$、従って $p^3-1\le H$ で
+  $C$ は $(p^d-1)/(p-1)$ の倍数。
+
+$T$ を割り切る各 $C$ で $T/C$ が平方かどうかを整数平方根で検査する。
+ここでは平方根の素数性も、第3二進四分位も、調和多項式の実際の消滅も要求していない。
+従ってこの過大集合で平方が一つもなければ十分である。
+
+Python 3.12.16（標準ライブラリ）の実行結果：
+
+```text
+$ python3 Yamamura/Research/check_nonsplit_stride.py 1000000
+H, pairs, trials, divisors, squares: 1000000 131344 499630 28220 0
+$ python3 Yamamura/Research/check_nonsplit_stride.py 10000000
+H, pairs, trials, divisors, squares: 10000000 1331594 6473273 290333 0
+```
+
+出力は順に上限 $H$、粗い $C$ の範囲が空でない $(p,f)$ の数、
+合同条件適用後の $C$ の試行数、$C\mid T$ の成立数、平方の個数。
+従ってこの残余範囲では $D_j\le10^7q^2+1$ の方向はすべて完全分解である。
+
+さらに、この範囲の $D_j$ は 1、または完全分解素数一つの一乗に限られる。
+実際、可能な素因数は全て $2n+1$ 以上で、残余範囲では $(2n+1)^2>10^7n+1$。
+したがって $D_j>1$ なら対を除いた後の二層の最小の深さは 1。
+元の層での消滅点の個数や各点の深さはこの結論では決まらない。

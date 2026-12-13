@@ -1,0 +1,26 @@
+# Lean モジュール案内
+
+[研究課題](../../research/README.md) · [固定目標](../Target.lean) · [検証状況](../../STATUS.md)
+
+既存の import 名と証明書の相対パスを維持している。入口から必要なモジュールだけを読む。
+
+| 分野 | 入口と用途 |
+| --- | --- |
+| 奇平方の全体 | [OddSquareConductor](OddSquareConductor.lean) で未証明の仮定と結論を確認し、[OddSquareReduction](OddSquareReduction.lean) で残余条件と同値定理を読む |
+| ガロア群 | [OddSquareGalois](OddSquareGalois.lean) が [判別式](DiscriminantGaloisBridge.lean)、[局所次数](LongPrimeLocalDegree.lean)、[Jordan の議論](JordanPrimeCycle.lean) を利用 |
+| 適用範囲 | [OddSquareCriterion](OddSquareCriterion.lean)、[2進判定](DyadicDiscriminantMod8.lean)、[第2帯域](SecondBandCoefficients.lean)、[有限証明書](OddSquareCheck.lean) |
+| 導手とノルム | [TruncatedLogConductorProduct](TruncatedLogConductorProduct.lean) が全導手積と実際の判別式を結ぶ。[円分ノルム](CyclotomicResultantIntegralNorm.lean) と [非消滅](ActualBinaryResultant.lean) も参照 |
+| 相殺 | [PairRemoval](PairRemoval.lean) と [ResidualParity](ResidualParity.lean) は整数演算などの補題。特定の素数の存在は未証明 |
+| 非平方次数 | [EffectiveGrhNonsquare](EffectiveGrhNonsquare.lean) の末尾が明示的な二評価を消費。[有限部分](EffectiveGrhNonsquareFinite.lean) は独立 |
+
+リポジトリ直下から、統合した定理と有限計算を個別に再現できる。最後のコマンドだけ SymPy 1.14.0 を使う。
+
+```sh
+lake build Yamamura.Research.OddSquareConductor
+python3 Yamamura/Research/check_odd_square_windows.py
+python3 Yamamura/Research/check_pair_removal.py
+python3 Yamamura/Research/check_simultaneous_contact.py
+python3 Yamamura/Research/check_harmonic_structure.py
+```
+
+`generate_odd_square_windows.py` は生成用。既存証明書の検査には `check_odd_square_windows.py` を使う。

@@ -1,0 +1,868 @@
+pr	topic	category	base	draft	ci	run	lean_files	python_files	same_lean_in	title
+2	local	探索資料	main	1	success	48305453479	1	0		Find discriminant nonsquare witnesses via compressed local resultants
+3	foundations	探索資料	main	1	success	48306366545	4	0		Halve odd-degree discriminant resultants using cyclotomic traces
+4	primes	同一ソース	main	1	success	48308340660	1	1	96	Prove mod-8 discriminant formula across dyadic bands
+5	primes	同一ソース	main	1	success	48309069150	1	1	6,7,8,9,23,33	Derive dyadic square classes and obstruct fixed finite prime coverage
+6	primes	同一ソース	main	1	success	48310524137	2	1	7,8,9,23,33	Derive dyadic discriminant square classes and rule out bounded local witnesses
+7	primes	同一ソース	main	1	success	48310920312	2	1	8,9,23,33	Derive dyadic discriminant square classes and rule out fixed finite local tests
+8	primes	同一ソース	main	1	success	48311923943	3	1	9	Derive mod-8 discriminant square classes and rule out fixed prime coverage
+9	primes	障害記録あり	main	1	success	48312272759	3	1		Derive dyadic discriminant square classes and prove a fixed-prime obstruction
+10	local	同一ソース	main	1	success	48313204079	1	1	31,32,40,42,80,184	Derive a valuation lift for singular large-prime cyclotomic clusters
+11	local	同一ソース	main	1	success	48313647533	1	0	21,38,62,73,181	Recover singular discriminant valuations without lifting roots
+12	local	同一ソース	main	1	success	48314321476	1	1	45,64,91,107,131,157	Resolve singular 3-adic discriminant valuations via cyclotomic Taylor expansion
+13	primes	探索資料	main	1	success	48315210175	1	1		Derive septadic square-degree bands and density for powers of nine
+14	bands	障害記録あり	main	1	success	48315465866	1	1		Prove square-tower prime density and a prime-square local obstruction
+15	families	探索資料	main	1	success	48315952443	1	2		Compute ramified square classes and prove an infinite odd-square degree family
+16	density	同一ソース	main	1	success	48316282552	1	1	19,90,99,159	Prove density one via degree-dependent square sieve and test degrees through 10^7
+17	families	探索資料	main	1	success	48317292227	1	1		Prove an infinite square-degree family detected at 11 but not at 2,3,5,7
+18	families	探索資料	main	1	success	48317604245	1	1		Determine the exact local square class for shifted prime-power square degrees
+19	density	同一ソース	main	1	success	48317736376	1	2	90,99,159	Prove a quantitative density-one bound via degree-adaptive prime squares
+20	primes	同一ソース	main	1	success	48318308455	1	1	22	Classify all 5-adic discriminant square classes and eliminate square-degree witnesses
+21	local	同一ソース	main	1	success	48318435554	1	0	38,62,73,181	Resolve singular second-digit resultants with a Fermat-quotient certificate
+22	primes	探索資料	main	1	success	48318560512	1	1		Classify all 5-adic discriminant square classes in degrees 1 mod 4
+23	bands	同一ソース	main	1	success	48318741212	2	1	33	Quantify the local-witness obstruction via adaptive factor-degree moduli
+24	foundations	再利用候補	main	0	success	48222194295	3	0		Prove exact half-degree compression of odd discriminant resultants in Lean
+25	certificates	同一ソース	main	1	success	48318949146	1	1	27,29,41,50,100,109,112,114,120,166,195,206,256	Extend square-degree certificates to 90 billion and exhibit a prime-83 obstruction
+26	families	探索資料	main	1	success	48319189768	1	0		Classify positive-shift square degrees by cubic Frobenius and certify all-exponent families
+27	families	同一ソース	main	1	success	48319360490	1	1	29,41,50,100,109,112,114,120,166,195,206,256	Transfer shifted-square discriminant classes and certify seven independent prime characters
+28	analytic	同一ソース	main	1	success	48319603770	1	1	34	Uniform small-kernel exclusion and power saving for nonsquare exceptions
+29	families	同一ソース	main	1	success	48319729177	1	1	41,50,100,109,112,114,120,166,195,206,256	Reduce Frobenius-periodic shifted square degrees to fixed resultants
+30	primes	探索資料	main	1	success	48320255403	1	1		Reduce singular 13-adic discriminant square classes to a single cube-root evaluation
+31	primes	同一ソース	main	1	success	48320408981	1	1	32,40,42,80,184	Complete the septadic squareclass classification and resolve the ramified sixth band
+32	primes	同一ソース	main	1	success	48320520233	1	1	40,42,80,184	Complete the ramified septadic sixth-band discriminant square class
+33	primes	探索資料	main	1	success	48320691952	2	1		Certify thirteen-adic square-degree bands and an unconditional two-prime logarithmic density
+34	analytic	探索資料	main	1	success	48320834723	1	1		Uniformly exclude small nonsquare kernels and power-save nonsquare exceptions
+35	primes	探索資料	main	1	success	48321488915	1	1		Complete 7-adic discriminant square classes via the harmonic tree
+36	density	同一ソース	main	1	success	48321677902	1	1	37,43,48,55,57	Prove logarithmic density one among odd square and fixed even-power degrees
+37	density	同一ソース	main	1	success	48321828142	1	2	43,48,55,57	Bound exceptional odd square degrees by a logarithmic second moment
+38	local	同一ソース	main	1	success	48321992974	1	0	62,73,181	Extend stationary discriminant valuation tests beyond p squared
+39	primes	同一ソース	main	1	success	48322364133	1	0	154,194	Complete the missing thirteen-adic square-degree bands using CRT
+40	local	同一ソース	main	1	success	48322510097	1	1	42,80,184	Transfer ramified discriminant square classes through harmonic base resultants
+41	primes	同一ソース	main	1	success	48322694378	1	1	50,100,109,112,114,120,166,195,206,256	Classify seventeen-adic square-degree bands and logarithmic witness densities
+42	local	同一ソース	main	1	success	48322829163	1	1	80,184	Stabilize deep harmonic ramified discriminant valuation parity
+43	density	同一ソース	main	1	success	48322977562	1	1	48,55,57	Quantify uniform logarithmic-window exclusion for odd even-power degrees
+44	primes	探索資料	main	1	success	48323274846	1	1		Resolve singular 59-adic last-band square classes for eight order-29 roots
+45	local	同一ソース	main	1	success	48323552375	1	1	64,91,107,131,157	Propagate ramified discriminant square classes from a finite seed
+46	primes	探索資料	main	1	success	48324680272	1	1		Reduce last-band square classes by reciprocal traces and classify the singular 11-adic band
+47	primes	探索資料	main	1	success	48325086977	1	1		Classify third-band 11-adic square classes, including ramified roots and singular digit lifts
+48	density	同一ソース	main	1	success	48325289244	1	1	55,57	Prove logarithmic density one along arbitrary polynomial degree sequences
+49	density	同一ソース	main	1	success	48325738074	1	1	61,209	Prove unconditional density one for odd-square degrees via Band m=2 variable primes
+50	density	同一ソース	main	1	success	48325897104	1	1	100,109,112,114,120,166,195,206,256	Extend logarithmic square-degree exclusion to arbitrary polynomial and prime parameters
+51	families	探索資料	main	1	success	48326325291	1	1		Prove bounded gaps of second-band witnesses on every fixed-base power progression
+52	certificates	障害記録あり	main	1	success	48326550865	1	1		Certify five million square degrees and prove thick fixed-prime local-square blocks
+53	support	同一ソース	main	1	success	48326898122	1	1	89,136,153,155,156,167,170,177,186,188,191,204,205,207,226,231,246	Restrict primitive cyclotomic norm prime support in prime-power degrees
+54	foundations	再利用候補	main	0	success	48220944920	1	0		Formalize the truncated logarithm derivative and resultant
+55	density	同一ソース	main	1	success	48327073612	1	1	57	Prime-root even powers: uniform weighted density and finite local escape blocks
+56	local	探索資料	main	1	success	48327412645	1	0		Compress arbitrary-precision singular discriminant norms and prove a finite-prefix squareclass theorem
+57	density	探索資料	main	1	success	48327571258	1	1		Prove polynomial degree natural density and short-window multiple-witness bounds
+58	primes	再利用候補	main	0	success	48221117151	1	1		Prove 5-adic/7-adic discriminant valuations, 3/5-adic square obstruction, and formalize core lemmas in Lean 4
+59	density	探索資料	main	1	success	48327841190	1	0		Independently verify polynomial short-window witness density and weighted moment bounds
+60	density	探索資料	main	1	success	48328191997	1	1		Prove natural density one for polynomial and prime parameters with multiple local witnesses
+61	density	同一ソース	main	1	success	48328364286	1	1	209	Uniform short-window density of second-band witnesses for polynomial degrees
+62	norms	同一ソース	main	1	success	48328591226	1	1	73,181	Disprove primitive parity isolation for odd squares using stationary split-prime certificates
+63	families	同一ソース	main	1	success	48328905044	1	0	108,141,150,161,162,164	Prove arbitrarily many independent second-band shifts and density-one prime-shift families
+64	local	同一ソース	main	1	success	48329077370	1	1	91,107,131,157	Derive finite-logarithm filter for split-prime discriminant certificates
+65	density	探索資料	main	1	success	48329337300	1	1		Quantitative character sieve for rational-slope second-band square towers
+66	norms	探索資料	main	1	success	48329731685	1	0		Derive an exact real integral and signed asymptotic for the critical norm
+67	families	探索資料	main	1	success	48329993899	1	1		Third-band rational shift: rank-ten independent squareclass witnesses
+68	certificates	同一ソース	main	1	success	48330197914	1	1	176,213	Near-half prime witnesses: 4,999,998 square degrees and logarithmic offset obstruction
+69	support	同一ソース	main	1	success	48330544968	1	1	165,173,218	Restrict all primitive norm primes by rational interpolation and isolate dyadic factor classes
+70	certificates	探索資料	main	1	success	48330921500	1	0		Certify no large-prime cancellation for eight odd prime-power degrees
+71	support	探索資料	main	1	success	48331155790	1	1		Exclude reciprocal singular factors in penultimate p-adic bands
+72	families	同一ソース	main	1	success	48331387776	1	1	93	Derive independent third-band recurrence squareclasses and paired square towers
+73	norms	同一ソース	main	1	success	48331576653	1	1	181	Disprove primitive parity isolation in even prime-power degrees
+74	support	探索資料	main	1	success	48331834235	1	1		Restrict primitive prime support above the degree and test prime-power collisions
+75	support	同一ソース	main	1	success	48331995241	1	1	217	Exclude nonlinear singularities in fixed leading bands for prime-square degrees
+76	support	同一ソース	main	1	success	48332267976	1	1	84,85,169,251,253	Strengthen cyclotomic prime support via full-fiber differential multiplicity
+77	primes	探索資料	main	1	success	48332491708	1	1		Certify cubic singular bands at 13: exact odd discriminant valuation
+78	density	探索資料	main	1	success	48332790467	1	0		Quantify unconditional odd-square density via growing private primes and even moments
+79	support	探索資料	main	1	success	48332949791	1	1		Strengthen primitive cyclotomic support via Frobenius–Cauchy rank
+80	certificates	同一ソース	main	1	success	48333158343	1	0	184	Separate ramified cyclotomic squareclasses and certify the 7^6 collision tower
+81	certificates	同一ソース	main	1	success	48333401108	1	1	104	Complete cubic norm block gcds through 2187 and exact cross-level audit at 729
+82	support	同一ソース	main	1	success	48333693260	1	1	139	Bound reciprocal singularities in near-last bands by rational dynamics and integral norms
+83	support	探索資料	main	1	success	48334035219	1	1		Euler–Hermite multiplicity bounds strengthen primitive cyclotomic prime support
+84	support	同一ソース	main	1	success	48334180308	1	1	85,169,251,253	Strengthen full-fiber bounds by reciprocal Euler multiplicity
+85	support	同一ソース	main	1	success	48334468134	1	1	169,251,253	Strengthen small-prime primitive norm support by uneven fiber multiplicities
+86	primes	探索資料	main	1	success	48334717558	1	0		Resolve multiple singular 19-adic bands by odd-degree orbit parity and third-digit lifts
+87	bands	障害記録あり	main	1	success	48334901723	1	1		Superlogarithmic near-half prime gaps with simultaneous fixed local squares
+88	foundations	再利用候補	main	0	success	48223765299	3	0		Formalize core algebraic properties, separability, prime irreducibility, real roots, and n≡2,3(mod 4) Galois action
+89	families	同一ソース	main	1	success	48335170914	1	1	136,153,155,156,167,170,177,186,188,191,204,205,207,226,231,246	Prove primitive odd valuations and infinite rank for nested prime-power shifts
+90	families	同一ソース	main	1	success	48336668480	1	0	99,159	Complete the degrees n=9q left open in the published example
+91	support	要再検証	main	1	failure	48337076303	1	1	107,131,157	Prove exact reciprocal full-fiber multiplicity and complementary L=1 degree bound
+92	bands	再利用候補	main	0	success	48225372389	3	0		Formalize uniform second-band discriminant certificates for odd square degrees
+93	families	探索資料	main	1	success	48337342662	1	1		Third-band short-offset Frobenius squareclass and prime-power nonsingularity
+94	certificates	同一ソース	main	1	success	48337631074	1	1	138,158,199	Generalize cyclotomic trace norms and certify private witnesses for four square degrees
+95	families	Lean収録	main	1	success	48337874796	2	0	115,796	Complete the fixed-prime degree families n=11q, 13q and 15q
+96	norms	探索資料	main	1	success	48338048613	1	1		General composite cyclotomic mod-8 classes and necessary cancellation graph
+97	primes	探索資料	main	1	success	48338366588	1	0		Prove 23-adic odd-orbit valuation certificates in four leading bands
+98	families	探索資料	main	1	success	48338718114	1	1		Complete n=11q and n=13q via certified finite exceptions
+99	families	同一ソース	main	1	success	48338911313	1	1	159	Complete Yamamura degrees n=11q and n=15q for every prime q
+100	local	同一ソース	main	1	success	48339144063	1	0	109,112,114,120,166,195,206,256	Resolve the first fractional Taylor term at nonidentity tame critical roots
+101	primes	探索資料	main	1	success	48339375396	1	2		Classify 29-adic odd orbit valuations and resolve singular leading-digit cells
+102	support	探索資料	main	1	success	48339530927	1	1		Strengthen primitive small-prime support via a single mixed Cauchy matrix
+103	families	障害記録あり	main	1	success	48339828569	1	1		Fourth-band short-offset Frobenius criteria and all-exponent square towers
+104	bands	探索資料	main	1	success	48339977881	1	1		Bound fixed-offset singular primes in every leading band and derive fourth-band norm witnesses
+105	local	同一ソース	main	1	success	48340845491	1	1	110,122,134,149	Resolve deep ramified singular fibers by second-layer cancellation and fractional valuations
+106	foundations	再利用候補	main	0	success	48225361439	2	0		Formalize complex conjugation and prime-band reductions
+107	primes	同一ソース	main	1	success	48341036049	1	1	131,157	Certify 31-adic odd-orbit bands and resolve paired cubic unit characters
+108	density	同一ソース	main	1	success	48341294156	1	1	141,150,161,162,164	Prove common positive-density local witness primes for exponential-polynomial degrees
+109	families	同一ソース	main	1	success	48341439492	1	1	112,114,120,166,195,206,256	Reduce 17q and 19q to explicit composite cofactors; certify all q ≤ 10^8
+110	primes	同一ソース	main	1	success	48341616833	1	0	122,134,149	Certify a new deep 11-adic family with closed harmonic moments
+111	families	同一ソース	main	1	success	48341957741	1	1	123,130,197,235	Restrict singular primes to completely split primes for five fixed multipliers
+112	families	同一ソース	main	1	success	48342101519	1	1	114,120,166,195,206,256	Complete degree family n=21q via certified 79-digit prime and odd-orbit filter
+113	local	同一ソース	main	1	success	48342297213	1	1	116,118,119,121,125,126,127,128,129,133,135,140,144,145,146,152,260,264,267	Control arbitrarily deep ramified singularities by even residue-degree orbit parity
+114	families	同一ソース	main	1	success	48342428964	1	1	120,166,195,206,256	Reduce 25q and 27q to three cyclotomic cofactors and certify q ≤ 10^8
+115	bands	Lean収録	main	1	success	48342649159	2	1	796	Prove unbounded independent harmonic norm squareclasses in the hard dyadic band
+116	local	同一ソース	main	1	success	48342864201	1	1	118,119,121,125,126,127,128,129,133,135,140,144,145,146,152,260,264,267	Eliminate even-degree ramified Frobenius orbits from discriminant valuation parity
+117	foundations	Lean収録	main	0	success	48227482219	1	0	399,435,795,796	Kernel-check the nonsquare-discriminant reduction to Yamamura’s fixed target
+118	local	同一ソース	main	1	success	48343122255	1	1	119,121,125,126,127,128,129,133,135,140,144,145,146,152,260,264,267	Extend ramified discriminant parity to arbitrary even-degree singular orbits
+119	families	同一ソース	main	1	success	48343284977	1	1	121,125,126,127,128,129,133,135,140,144,145,146,152,260,264,267	Prove general ramified orbit parity and safe-prime multiplier restrictions; certify 23q and 47q through 10^8
+120	families	同一ソース	main	1	success	48343399473	1	1	166,195,206,256	Restrict safe-prime multiplier exceptions to split primes; certify 23q through 10^8 and independently audit 21q
+121	local	同一ソース	main	1	success	48343624035	1	1	125,126,127,128,129,133,135,140,144,145,146,152,260,264,267	Remove depth bounds on even Frobenius orbits in ramified discriminant parity
+122	local	同一ソース	main	1	success	48343806567	1	0	134,149	Determine every wild-layer valuation and unit above generic tame orbits
+123	families	同一ソース	main	1	success	48343979403	1	1	130,197,235	Exclude nonsplit harmonic-norm exceptions for 25 prime multipliers
+124	foundations	再利用候補	main	0	success	48228119461	2	0		Formalize discriminant positivity and nonsquare obstructions
+125	families	同一ソース	main	1	success	48344176379	1	1	126,127,128,129,133,135,140,144,145,146,152,260,264,267	Complete nine prime-cofactor families via quadratic reciprocity and harmonic trees
+126	families	同一ソース	main	1	success	48344348224	1	0	127,128,129,133,135,140,144,145,146,152,260,264,267	Extend harmonic reciprocity to nine primes and complete four semiprime families
+127	families	同一ソース	main	1	success	48344501228	1	1	128,129,133,135,140,144,145,146,152,260,264,267	Certify four additional fixed-prime semiprime families by harmonic trees
+128	families	同一ソース	main	1	success	48344714753	1	1	129,133,135,140,144,145,146,152,260,264,267	Complete four further semiprime families and extend to even-order composite cofactors
+129	families	同一ソース	main	1	success	48344872219	1	1	133,135,140,144,145,146,152,260,264,267	Extend semiprime reciprocity to odd-power cofactors and certify four new fixed primes
+130	families	同一ソース	main	1	success	48345085553	1	1	197,235	Filter composite multiplier singular orbits via prime-order subgroups; certify 121q and 143q through 10^7
+131	local	同一ソース	main	1	success	48345227705	1	1	157	Complete finite-log-zero wild staircase and prove eventual period-four local squareclasses
+132	foundations	Lean収録	main	0	success	48230202135	2	0	399,435,795,796	Kernel-check Jordan and the local-degree route to alternating containment
+133	families	同一ソース	main	1	success	48345459654	1	1	135,140,144,145,146,152,260,264,267	Complete three further fixed-prime families via harmonic trees and mixed Lucas certificates
+134	local	同一ソース	main	1	success	48345602809	1	1	149	Shallow ramified cofactor transfer: exact singular second-band squareclasses
+135	families	同一ソース	main	1	success	48345826400	1	1	140,144,145,146,152,260,264,267	Certify four further complete semiprime families using finite-difference harmonic trees
+136	support	同一ソース	main	1	success	48346057110	1	1	153,155,156,167,170,177,186,188,191,204,205,207,226,231,246	Uniform pointwise upper bounds for singular primes in fixed leading bands
+137	local	探索資料	main	1	success	48346382191	1	0		Compute ramified local squareclasses without factoring tame roots
+138	support	同一ソース	main	1	success	48346570248	1	1	158,199	Use prime-order suborbits to exclude singularities in growing leading bands
+139	families	探索資料	main	1	success	48346751147	1	1		Prove general reciprocal-tail norm nonvanishing and two-prime square families
+140	families	同一ソース	main	1	success	48346931751	1	1	144,145,146,152,260,264,267	Bound two-prime odd-power harmonic exceptions by O(X^(6/7)); certify all such degrees through 10^7
+141	bands	同一ソース	main	1	success	48347089020	1	1	150,161,162,164	Prove cyclotomic square-root gaps and near-full rank for mixed-prime square seeds
+142	bands	障害記録あり	main	1	success	48347240250	1	1		Obstruct simultaneous short prime-power windows across all fixed bands
+143	foundations	Lean収録	main	0	success	48230226046	1	0	354,372,399,435,795,796	Prove the p-adic two-factor pattern and connect alternating containment for n ≥ 12
+144	families	同一ソース	main	1	success	48347448080	1	2	145,146,152,260,264,267	Prove fourteen even-order harmonic families for primes 1 mod 4 and narrow three split residuals
+145	families	同一ソース	main	1	success	48347600296	1	1	146,152,260,264,267	Certify 316 ramified leading bands and complete harmonic trees for 24 primes
+146	families	同一ソース	main	1	success	48347754200	1	2	152,260,264,267	Complete p=83 semiprime and odd-power families via integral Newton harmonic tree
+147	foundations	探索資料	main	1	success	48347989560	1	1		Close degrees 4–11 by exact unramified Frobenius cycle certificates
+148	foundations	再利用候補	main	0	success	48230829302	4	0		Formalize separability of the truncated logarithm
+149	families	探索資料	main	1	success	48348171947	1	0		Complete all odd prime exponents in 9q^a and five exceptional square towers
+150	bands	同一ソース	main	1	success	48348323343	1	0	161,162,164	Recover private primes by pairing adjacent cyclotomic factors
+151	foundations	再利用候補	main	0	success	48231091334	1	0		Formalize discriminant nonsquareness: Prop. 1, odd prime powers, and Bands m=1,2
+152	families	同一ソース	main	1	success	48348511560	1	1	260,264,267	Extend even-order harmonic families to 45 larger primes and 156 leading bands
+153	support	同一ソース	main	1	success	48348678749	1	0	155,156,167,170,177,186,188,191,204,205,207,226,231,246	Uniform growing-band singular-prime bounds by torsion packing
+154	support	同一ソース	main	1	success	48348882487	1	1	194	Compress composite-order Frobenius subsets and bound singular norm valuations
+155	families	同一ソース	main	1	success	48349028854	1	1	156,167,170,177,186,188,191,204,205,207,226,231,246	Eliminate single-largest-prime cyclotomic exceptions through 10^9 by reciprocity
+156	bands	同一ソース	main	1	success	48349188061	1	1	167,170,177,186,188,191,204,205,207,226,231,246	Reduce private square-seed exceptions to locally filtered squarefree seeds
+157	primes	探索資料	main	1	success	48349338297	1	1		Classify the exact local squareclasses of two deep harmonic exceptions
+158	bands	同一ソース	main	1	success	48349521344	1	1	199	Obstruct fixed local witness sets on almost every fixed prime-base tower
+159	analytic	探索資料	main	1	success	48349731067	1	1		Certify all nonsquare degrees with squarefree kernel at most 100000
+160	support	探索資料	main	1	success	48349991647	1	1		Exclude maximal odd Frobenius orbits by reciprocal harmonic coefficient differences
+161	bands	同一ソース	main	1	success	48350231345	1	1	162,164	Remove all private square-seed rank exceptions via the lowest cyclotomic index
+162	bands	同一ソース	main	1	success	48350405132	1	1	164	Complete private square-seed independence using squarefree lower cyclotomic indices
+163	bands	障害記録あり	main	1	success	48350735992	1	1		Quantify escape from fixed local witness sets in every fixed two-prime square family
+164	bands	探索資料	main	1	success	48350946297	1	1		Prove full private-prime rank for every fixed power and transfer all character patterns
+165	primes	同一ソース	main	1	success	48351218926	1	1	173,218	Bound deep singular second-band branches and classify all 19-adic cells
+166	certificates	同一ソース	main	1	success	48351437364	1	2	195,206,256	Extend odd-square discriminant coverage to 9e14 via factorwise character sieve
+167	support	同一ソース	main	1	success	48351563502	1	1	170,177,186,188,191,204,205,207,226,231,246	Extend relative Cauchy support to composite orders and primes above the degree
+168	primes	再利用候補	main	0	success	48233091905	1	0		Formalize the dyadic mod-eight discriminant formula
+169	support	同一ソース	main	1	success	48351814225	1	1	251,253	Strengthen primitive small-prime support via incomplete-block Euler multiplicities
+170	bands	同一ソース	main	1	success	48351977516	1	1	177,186,188,191,204,205,207,226,231,246	Construct deterministic Fermat-factor witnesses for every dyadic square stratum
+171	support	同一ソース	main	1	success	48352193065	1	1	180	Exclude reciprocal critical-root collisions at primes above the degree
+172	families	探索資料	main	1	success	48352375583	1	1		Generalize dyadic cyclotomic norm classes and transfer arbitrary-band even-power towers
+173	density	同一ソース	main	1	success	48352534914	1	0	218	Quantify growing local witnesses in subpower polynomial windows and prime parameters
+174	families	再利用候補	main	0	success	48234036657	1	0		Kernel-check third-band Lucas norms and an infinite square-degree Yamamura family
+175	analytic	探索資料	main	1	success	48352815435	1	1		Derive nonreal-zero obstruction and polylogarithmic count of surviving nonsquare kernels
+176	density	同一ソース	main	1	success	48353011936	1	1	213	Complete three-cycle fourth-band witness densities for 501 odd shifts
+177	bands	同一ソース	main	1	success	48353145247	1	1	186,188,191,204,205,207,226,231,246	Construct primitive plus-one second-band witnesses with simultaneous square families
+178	analytic	探索資料	main	1	success	48353277846	1	1		Effective GRH resolution for all nonsquare degrees (N0=53,667) and odd-square barrier
+179	bands	探索資料	main	1	success	48353579928	1	1		Mixed signed Frobenius symmetry and independent squareclass witnesses in three bands
+180	bands	探索資料	main	1	success	48353718779	1	1		Prove uniform diagonal trace certificates for growing prime gaps
+181	norms	障害記録あり	main	1	success	48353853367	1	0		Refute nonsquare-unit rescue of split-prime odd/odd collisions, including the hard dyadic quarter
+182	analytic	同一ソース	main	1	success	48354256758	1	0	201	Account for singular primes in the square-degree GRH conductor criterion
+183	support	同一ソース	main	1	success	48354523737	1	1	257,261,271	Prove uniform dyadic-gap reciprocal exclusion and close the gap-eight case
+184	primes	探索資料	main	1	success	48354654486	1	1		Classify linear singular orbit valuations in five p=37 leading bands
+185	bands	障害記録あり	main	1	success	48354954300	1	1		Separate near-half prime existence from independent offset character signs
+186	bands	同一ソース	main	1	success	48355106567	1	1	188,191,204,205,207,226,231,246	Construct primitive minus-two and general even-shift second-band witnesses
+187	support	同一ソース	main	1	success	48355427612	1	1	244	Certify reciprocal critical-root exclusion for every even gap through 18
+188	bands	同一ソース	main	1	success	48355550291	1	1	191,204,205,207,226,231,246	Construct primitive minus-one witnesses with exact exceptional-index count
+189	bands	障害記録あり	main	1	success	48355787236	1	1		Construct shifted-divisor primitive second-band witness pools and prove their limitation
+190	bands	障害記録あり	main	1	success	48356102962	1	1		Construct primitive negative half-shift witnesses from divisors of 2n+1
+191	bands	同一ソース	main	1	success	48356286576	1	1	204,205,207,226,231,246	Construct primitive odd-shift-three witnesses and refute five-shift pointwise coverage
+192	analytic	再利用候補	main	0	success	48236281713	0	0		docs: Account for the Lean-verified GRH proof in research strategy
+193	support	探索資料	main	1	success	48356661820	1	1		Classify inversion-stable reciprocal collisions at gap 20 without factoring the large residual
+194	density	探索資料	main	1	success	48357025786	1	0		Strengthen unconditional square-degree exception bound to stretched exponential
+195	certificates	同一ソース	main	1	success	48357147490	1	2	206,256	Extend odd-square witness coverage to 34,000,001 without dyadic skip
+196	support	探索資料	main	1	success	48357441622	1	1		Restrict reciprocal collision orders and exclude all prime-power degrees in gaps 20–28
+197	support	同一ソース	main	1	success	48357609032	1	1	235	Restrict singular Frobenius orbits by small rational ratios and classify bands through 18
+198	bands	探索資料	main	1	success	48357880487	1	1		Compute exact primitive-order Jacobi signs and construct nonsquarefree second-band witnesses
+199	primes	探索資料	main	1	success	48358030397	1	1		Classify 43-adic linear singular orbit valuations through six digits
+200	bands	探索資料	main	1	success	48358223865	1	1		Construct odd-order half-shift primitive second-band witness pools
+201	bands	探索資料	main	1	success	48358405122	1	1		Construct repeated prime-power shift witnesses and divisor-weighted conductor bounds
+202	bands	同一ソース	main	0	success	48237582890	1	1	347,349,350,353,354,372,392,435,444	Kernel-check arbitrary-band discriminant compression and geometric periods
+203	bands	Lean収録	main	0	success	48237590913	1	0	796	Formalize band m = 1, 2, 3 resultant identities and n = 25 certificate
+204	bands	同一ソース	main	1	success	48358598576	1	1	205,207,226,231,246	Classify odd-order four-shift Jacobi signs and guarantee primitive candidates for odd squares
+205	support	同一ソース	main	1	success	48358751759	1	1	207,226,231,246	Exclude odd singular Frobenius orbits through band 60 by joint power-resultant rank
+206	certificates	同一ソース	main	1	success	48358863628	1	1	256	Extend odd-prime-only square-degree coverage to 38,000,001 by direct resultants
+207	bands	同一ソース	main	1	success	48358988993	1	1	226,231,246	Derive exact odd-order two-shift Jacobi signs including repeated prime powers
+208	bands	障害記録あり	main	1	success	48359245418	1	1		Classify fixed-shift Jacobi signs via finite differences and construct mixed repeated-order witnesses
+209	density	探索資料	main	1	success	48359569118	1	1		Improve unconditional square-degree sieve to exp(-c sqrt(log Y)/loglog Y) via relative Kummer conductors
+210	support	同一ソース	main	1	success	48359781846	1	2	214,216	Exclude reciprocal critical-root collisions for prime-power degrees at fixed gaps
+211	bands	同一ソース	main	1	success	48359934326	1	0	219	Construct fourteen simultaneous third-band witnesses in every dyadic stratum
+212	bands	障害記録あり	main	1	success	48360374299	1	1		Generalize primitive inversion Jacobi witnesses to arbitrary signed shifts
+213	certificates	探索資料	main	1	success	48360568280	1	1		Certify two million further square degrees via variable near-half primes
+214	bands	同一ソース	main	1	success	48360700710	1	0	216	Prove square-exponent reflection pairing and independent five-band local characters
+215	bands	探索資料	main	1	success	48360863994	1	1		Derive third-band norm-one squareclasses and primitive base-3 candidate signs
+216	bands	探索資料	main	1	success	48360981074	1	1		Derive exact signed-period reflection and balanced square witnesses in arbitrary harmonic bands
+217	local	探索資料	main	1	success	48361140328	1	1		Classify norm-one odd Frobenius orbits through band nine and extend ramified parity
+218	local	探索資料	main	1	success	48361338574	1	1		Resolve three cubic singular orbit obligations and sharpen nonlinear digit branching
+219	bands	探索資料	main	1	success	48361476293	1	1		Generalize inverse-exponent witnesses to arbitrary bands and construct nonsplit square towers
+220	certificates	同一ソース	main	1	success	48361706639	1	1	259,265	Certify a million further odd square degrees independently in bands two and three
+221	analytic	保守	main	0	success	48241778010	0	2		verifier: allow independent vendored Lean projects
+222	certificates	探索資料	main	1	success	48362027538	1	0		Certify odd square degrees through 10^16 using variable prime-square second-band witnesses
+223	analytic	再利用候補	main	0	success	48239331081	12	1		Kernel-check the effective nonsquare-degree reduction and 26,493 finite witnesses
+224	certificates	探索資料	main	1	success	48362347012	1	1		Derive near-third second-band character pools and certify 500,000 further square degrees
+225	bands	探索資料	main	1	success	48362610336	1	1		Classify signed nine-shift characters and remove nonprimitive obstructions by dual orders
+226	bands	同一ソース	main	1	success	48362730625	1	1	231,246	Prove uniform Fourier control of overlapping nested second-band offset characters
+227	primes	Lean収録	main	0	success	48239629735	1	0	796	Formalize mod-8 dyadic discriminant theorem via circulant resultants
+228	density	探索資料	main	1	success	48362948297	1	1		Power-save odd-square exceptions via square-multiplier averaging and a common-cofactor large sieve
+229	bands	探索資料	main	1	success	48363109824	1	1		Use shared-order divisibility for partial square-exponent reflection in square leading bands
+230	bands	障害記録あり	main	1	success	48363295547	1	1		Construct primitive third-band ratio-order witnesses and exclude inert singularities through offset 20000
+231	norms	同一ソース	main	1	success	48363422072	1	1	246	Project cyclotomic norm units unconditionally and restrict mixed primitive conductors
+232	foundations	同一ソース	main	1	success	48363899183	1	1	236,237,242,243	Construct odd Galois permutations directly from tame inertia and affine root clusters
+233	bands	障害記録あり	main	1	success	48364171429	1	1		Obstruct bounded-index signed cyclotomic prime pools in every leading band
+234	norms	障害記録あり	main	1	success	48364535653	1	1		Separate actual cyclotomic norm squareclasses from auxiliary private-prime rank
+235	norms	探索資料	main	1	success	48364692996	1	1		Certify actual cyclotomic private squareclasses by complementary modular GCD
+236	foundations	同一ソース	main	1	success	48364832351	1	1	237,242,243	Construct odd local permutations via tame pairs and affine root clusters
+237	foundations	同一ソース	main	1	success	48364975760	1	1	242,243	Construct odd inertia directly from wild root clusters and good-prime double roots
+238	norms	障害記録あり	main	1	success	48365401160	1	1		Bridge maximal cyclotomic seeds to actual norms without bands and refute universal private-prime transfer
+239	norms	障害記録あり	main	1	success	48365847012	1	1		Isolate actual cyclotomic norm squareclasses by modular complementary resultants
+240	bands	探索資料	main	1	success	48366114462	1	1		Reduce square-degree band characters to signed orbit boundaries and exclude oversized primitive orders
+241	bands	障害記録あり	main	1	success	48366499242	1	1		Derive square-root-offset norms and singular bounds for every even-exponent band
+242	foundations	同一ソース	main	1	success	48366652325	1	1	243	Determine affine local root actions and exact singular second-band inertia parity
+243	foundations	障害記録あり	main	1	success	48366793739	1	1		Derive direct tame-inertia permutation parity in arbitrary first-exponent bands
+244	bands	障害記録あり	main	1	success	48366978447	1	1		Construct band-free adaptive prime witnesses via harmonic-value Jacobi certificates
+245	local	障害記録あり	main	1	success	48367328047	1	2		Obstruct large shifted-order prime powers and derive exact singular resultant lifts
+246	support	障害記録あり	main	1	success	48367446607	1	1		Bound singular primes uniformly in growing prime-power bands and reject automatic harmonic witnesses
+247	norms	同一ソース	main	1	success	48367664115	1	1	249	Compute mixed-conductor relative norms at arbitrary moduli and certify actual rank eight at n=441
+248	local	障害記録あり	main	1	success	48367844218	1	1		Derive arbitrary-band singular valuation formula with universal Fermat-quotient cancellation
+249	local	障害記録あり	main	1	success	48367979853	1	1		Extend square-exponent trace boundaries to exact singular and ramified local squareclasses
+250	certificates	再利用候補	main	0	success	48241555159	8	1		Certify 2,998 square-degree witnesses and join the unconditional Galois interval
+251	support	探索資料	main	1	success	48368185354	2	1		Bound simultaneous large-prime cyclotomic collisions by exact fiber multiplicity
+252	analytic	Lean収録	main	0	success	48241866052	2	0		Formalize PR #178 analytic GRH proof and finite-range certificate in Lean 4
+253	support	探索資料	main	1	success	48368418809	2	1		Sharpen actual cyclotomic norm support by high-multiplicity coset compression
+254	norms	探索資料	main	1	success	48368737848	2	1		Descend unramified cyclotomic valuations by coefficient ideals and sharpen joint collision capacity
+255	support	探索資料	main	1	success	48369089376	2	1		Weighted incomplete-band cyclotomic collision bounds and split-prime consistency obstruction
+256	bands	障害記録あり	main	1	success	48369238564	2	1		Prove minimal band for marked cyclotomic collisions and exhibit infinite hard-quarter local squares
+257	foundations	探索資料	main	1	success	48369428219	2	1		Isolate deep critical disks and stabilize complementary Galois actions in arbitrary prime-power bands
+258	analytic	保守	devin/1796795463-verify-vendored-lean	0	none		0	0		vendor: add Lean 4.36 GRH proof
+259	bands	探索資料	main	1	success	48369660697	2	0		Certify fourth-band hard squares by nonsplit inverse Frobenius
+260	norms	探索資料	main	1	success	48369873916	2	1		Filter cyclotomic cancellation across primes by conductor characters
+261	foundations	探索資料	main	1	success	48370060441	2	1		Extend deep critical disk deformation to ramified square-degree primes
+262	norms	探索資料	main	1	success	48370430714	2	1		Derive global cross-conductor critical-value order index obstruction
+263	density	探索資料	main	1	success	48370854537	2	0		Extend the square-degree large sieve to sparse power subfamilies and simultaneous multipliers
+264	norms	探索資料	main	1	success	48371024946	2	1		Force high-band cyclotomic collisions by degree-prime reciprocity
+265	analytic	障害記録あり	main	1	success	48371173702	2	1		Obstruct pointwise GRH conductor compression uniformly across second-band prime powers
+266	support	探索資料	main	1	success	48371425332	2	0		Bound simultaneous geometric critical-root support by a sublinear Stepanov capacity
+267	norms	探索資料	main	1	success	48371573960	2	1		Derive joint edge-tensor dual for cyclotomic character cancellation
+268	norms	障害記録あり	main	1	success	48371716151	2	1		Derive exact all-depth critical-value collision content and refute scalar-twist detection
+269	density	探索資料	main	1	success	48372037298	2	0		Prove joint sign equidistribution and common-prime witnesses for power families
+270	norms	探索資料	main	1	success	48372321972	2	1		Bound global actual cyclotomic cancellation by harmonic critical-value cross-indices
+271	foundations	探索資料	main	1	success	48372459154	2	1		Split deep critical pairs equivariantly by linear square deformation at all odd primes
+272	norms	探索資料	main	1	success	48372747155	2	1		Force cross-prime mod-4 cancellation paths and resolve fifth-band 19-adic cells
+273	analytic	探索資料	main	1	success	48325874097	1	0		Remove the logarithmic conductor loss in the pointwise second-band GRH criterion
+274	analytic	探索資料	main	1	success	48373222430	2	1		Derive a pointwise GRH second-band criterion without the logarithmic conductor loss
+275	norms	探索資料	main	1	success	48373432102	2	1		Derive cubic harmonic critical-value index and subtract forced ramified collision valuations
+276	analytic	障害記録あり	main	1	success	48373580815	2	0		Remove logarithmic GRH conductor loss and obstruct generic multiband selection
+277	norms	探索資料	main	1	success	48373851488	2	1		Constrain actual split-prime cyclotomic collisions by Fermat quotient linear forms
+278	density	探索資料	main	1	success	48374041033	2	1		Prove simultaneous second-band witness concentration via a centered high-order large sieve
+279	support	探索資料	main	1	success	48374202737	2	1		Optimize Stepanov capacity and bound simultaneous critical-value collisions
+280	foundations	探索資料	main	1	success	48251242416	10	0		Formalize local-to-global odd root permutations and quadratic isolation
+281	density	障害記録あり	main	1	success	48374862107	2	0		Prove a 1/64 prime density for fourth-band half-Frobenius witnesses
+282	foundations	同一ソース	main	1	success	48249600964	5	1	286	Verify the degree-25 residue factorization and Frobenius orbits modulo 751
+283	analytic	同一ソース	main	1	success	48375342409	2	1	287	Derive smooth GRH Band-2 explicit formula, low-conductor cyclotomic non-squareness, and global collision escape
+284	norms	探索資料	main	1	success	48375537578	2	0		Prove full squareclass rank of low prime-power cyclotomic norms
+285	foundations	同一ソース	main	1	success	48251239148	3	0	286	Formalize the p-adic integral root and residue-action bridge above the degree
+286	foundations	探索資料	main	1	success	48251960232	11	1		Construct a rational Galois transposition for degree 25 without a discriminant
+287	analytic	探索資料	main	1	success	48375753132	2	1		Add smooth GRH Band-2 explicit formula and low-conductor cyclotomic collision escape
+288	foundations	障害記録あり	main	1	success	48376124546	2	1		Decouple deep/complementary Galois signs via V4 actions and derive multi-shell singular cluster parity
+289	analytic	探索資料	main	1	success	48376381486	2	1		Add power-degree large-sieve bounds and Band-2 cyclotomic collision-cut obstructions
+290	norms	探索資料	main	1	success	48376627604	2	0		Sharpen the cyclotomic square-root gap and certify mixed actual rank nine
+291	families	探索資料	main	1	success	48376954436	3	1		Frobenius inflation: persistent witnesses for infinite square-degree families
+292	families	探索資料	main	1	success	48377434471	2	1		Separate ramified cyclotomic unit signs and remove the witness-inflation depth bound
+293	local	探索資料	main	1	success	48377881423	2	1		Resolve all nonidentity ramified depths by a cubic Taylor cutoff
+294	bands	探索資料	main	1	success	48378302137	2	0		Quantify simultaneous actual local-square and bounded-band obstructions
+295	analytic	探索資料	main	1	success	48378666226	2	0		Audit nonsquare-degree analytic obligations and independently check small-degree profiles
+296	bands	障害記録あり	main	1	success	48378929492	2	1		Independent check of growing-prime and high-exponent second-band escape
+297	bands	障害記録あり	main	1	success	48379184640	2	1		Independent replay of quantitative actual local-square escape and asymptotic height bound
+298	analytic	探索資料	main	1	success	48379395778	2	1		Audit GRH integration and derive a single smoothed first-band obligation at 2^17
+299	foundations	探索資料	main	1	success	48379745818	2	1		Determine full Frobenius characters of outer Newton shells and restrict V4 prime selection
+300	families	探索資料	main	1	success	48380037714	2	0		Prove hard-quarter witness subgrids in every fixed two-prime square family
+301	norms	探索資料	main	1	success	48380322551	2	0		Bound prime-square lifted common support and derive a GRH collision-mass obstruction
+302	bands	探索資料	main	1	success	48380652280	2	0		Prove Mersenne-order actual norm character cuts and infinite hard-quarter square towers
+303	analytic	探索資料	main	1	success	48380948224	2	0		Audit GRH and derive a smoothed nonsquare-degree first-band route
+304	norms	探索資料	main	1	success	48381324802	2	1		Prove unconditional rank-two windows for moving prime-square cyclotomic norms
+305	norms	探索資料	main	1	success	48381455947	2	0		Derive prime-square Teichmüller parity obstruction from the actual lower norm
+306	norms	探索資料	main	1	success	48381687063	2	0		Derive weighted cyclic character support for actual norms and hard-quarter prime-root boxes
+307	norms	探索資料	main	1	success	48381934100	2	1		Force private repeated prime divisors in prime-square cyclotomic norms
+308	norms	探索資料	main	1	success	48382274675	2	0		Prove density-one full rank of actual prime-square cyclotomic norms and a safe-prime collision cut
+309	local	同一ソース	main	1	success	48260778482	11	0	329,343,345,372	Formalize full ramified critical-value valuations at split p-adic roots
+310	analytic	障害記録あり	main	1	success	48382634537	1	1		Prove multi-band GRH obstructions, Band-2 prime-power inflation, and six-band collision immunity
+311	norms	探索資料	main	1	success	48382999821	2	0		Derive the depth-seven Wolstenholme defect of actual prime-square norms
+312	norms	障害記録あり	main	1	success	48383281563	2	1		Add prime-square Wieferich-splitting support theorems and Band-2 spectral barrier
+313	local	探索資料	main	1	success	48383545949	2	0		Derive all-orbit harmonic limits and reverse ramified squareclass transfer
+314	analytic	探索資料	main	1	success	48383657980	1	0		Remove detailed prime-power accounting from the smoothed nonsquare-degree route
+315	norms	探索資料	main	1	success	48383953339	2	1		Research: F2 valuation-matrix cancellation, Wieferich-depth filtration, and unconditional b=6 family n=m²q^{2a}
+316	analytic	探索資料	main	1	success	48384063227	1	1		Simplify the smoothed nonsquare first-band prime-power upper bound
+317	norms	障害記録あり	main	1	success	48384348032	2	0		Aggregate actual square-exponent norm blocks and sharpen mixed cyclic character cuts
+318	norms	探索資料	main	1	success	48384590438	2	1		Constrain prime-square common kernels by fourth-digit orbit charges
+319	norms	障害記録あり	main	1	success	48384882518	2	0		Classify full-cyclic actual norm character cancellation and aggregated conductor blocks
+320	norms	障害記録あり	main	1	success	48385119035	2	0		Aggregate actual norm characters over exact prime-support blocks
+321	analytic	障害記録あり	main	1	success	48385286872	1	1		Simplify the nonsquare first-band smoothed upper bound by prime-power counting
+322	norms	探索資料	main	1	success	48385704948	2	1		Derive the q^6 relative actual cyclotomic norm congruence and pointwise height cut
+323	families	障害記録あり	main	1	success	48385989398	2	1		Derive all-band neutral mixed conductor blocks and reverse coprime-square witness transfer
+324	analytic	障害記録あり	main	1	success	48386089653	1	0		Independently formalize smooth upper-bound candidate and certify infinite ramified local-square family
+325	norms	障害記録あり	main	1	success	48386320355	2	0		Derive exact private square-root residues and a finite-local prime-square cancellation barrier
+326	norms	探索資料	main	1	success	48386585843	2	1		Bound above-degree prime-square collision scales and derive deeper lift-log constraints
+327	norms	探索資料	main	1	success	48386855856	2	1		Force signed above-degree repeated valuations and bound deep-lift prime-square collision mass
+328	norms	探索資料	main	1	success	48387254276	2	2		Bound prime-square deep common support by all-order monomial products
+329	families	探索資料	main	1	success	48265710795	21	0		Prove the whole 37-adic square tower has nonsquare discriminant in Lean
+330	families	探索資料	main	1	success	48388111327	2	1		Recover the normalized unit and certify an every-exponent 2917-adic witness
+331	bands	障害記録あり	main	1	success	48388339571	2	1		Obstruct growing local witness cutoffs at genuine prime-square degrees
+332	bands	障害記録あり	main	1	success	48388596689	2	1		Obstruct fixed-precision and growing-pool tests on individual actual prime-square norms
+333	families	探索資料	main	1	success	48388926160	2	0		Certify shallow ramified norm towers without complete tame splitting
+334	bands	障害記録あり	main	1	success	48389195278	2	1		Quantify factorwise witness escape in every large hard quarter for prime-root and fixed-pattern squares
+335	support	探索資料	main	1	success	48389419362	2	1		Derive sharp Frobenius-constrained critical-value collision envelope
+336	norms	障害記録あり	main	1	success	48389672805	2	1		Certify shifted harmonic collisions in the large shallow-lift residual region
+337	norms	障害記録あり	main	1	success	48389848037	1	1		Fix the actual upper norm in a stationary cyclotomic interpolation obstruction
+338	norms	探索資料	main	1	success	48390101579	2	1		Preserve simultaneous singular actual norm rows under coprime prime-square inflation
+339	norms	障害記録あり	main	1	success	48390416940	2	1		Research: all-depth weighted cyclotomic logarithms and fixed-target obstructions above degree
+340	norms	探索資料	main	1	success	48390785423	2	1		Extract exact odd residue-degree norm valuations by actual cyclotomic coefficient content
+341	norms	探索資料	main	1	success	48391085371	1	1		Derive independent real critical-product cubic index for actual norm cancellation
+342	bands	障害記録あり	main	1	success	48391384413	2	1		Research: simultaneous growing-precision escape for actual cyclotomic norms
+343	families	探索資料	main	1	success	48267728574	26	0		Formalize the actual split tower square class and every 2917 exponent
+344	local	探索資料	main	1	success	48392111450	2	0		Resolve depth-two ramified seeds by a corrected cubic-precision norm
+345	families	探索資料	main	1	success	48270640197	30	1		Formalize shallow ramified square-class transfer without split roots
+346	certificates	探索資料	main	1	success	48393193360	2	0		Certify an external root-scale witness for prime square 7103²
+347	certificates	探索資料	main	1	success	48275697024	18	1		Verify executable band resultants and all hard odd squares through root 10,000
+348	norms	探索資料	main	1	success	48394457357	2	0		Prove effective growing joint sign pools for actual cyclotomic norms
+349	bands	探索資料	main	1	success	48278428878	6	1		Kernel-check both third-band Frobenius branches and a 47-digit hard degree
+350	families	同一ソース	main	1	success	48279278544	5	1	353,354,372	Prove hard odd-square progressions at every large 11-adic scale
+351	density	探索資料	main	1	success	48394980194	2	0		Count actual fourth-band offset-four witnesses by Frobenius type
+352	bands	探索資料	main	1	success	48281113425	1	1		Prove local admissibility of both signed third-band quadratic candidates
+353	families	同一ソース	main	1	success	48282798350	8	1	354,372	Kernel-check a full hard quarter at every 11-adic scale
+354	primes	同一ソース	main	1	success	48288682766	21	1	372	Resolve the unramified singular fifth band at 11
+355	families	探索資料	main	1	success	48396176040	2	0		Cover two full hard dyadic quarters at every large 11-adic scale
+356	norms	探索資料	main	1	success	48396323704	1	1		Refine actual prime-square norm cancellation by aligned real/complex ideal gcds
+357	norms	探索資料	main	1	success	48396491875	1	1		Derive reciprocal-projective cubic collision index for composite square degrees
+358	norms	探索資料	main	1	success	48396687855	1	1		Synchronize actual real and complex collision indices on the same root pair
+359	norms	探索資料	main	1	success	48396854425	1	1		Combine aligned real, complex and projective collision ideals for prime squares
+360	norms	探索資料	main	1	success	48397039555	1	1		Refine aligned cyclotomic norm collision indices by a linear trace ideal
+361	norms	探索資料	main	1	success	48397203578	1	1		Couple real and complex actual critical-value collision indices pairwise
+362	norms	探索資料	main	1	success	48397382234	1	1		Extract exact common actual prime-square norm support from orbitwise real cubic pencils
+363	norms	探索資料	main	1	success	48397719546	1	1		Align complex and real collision ideals before norm projection at prime squares
+364	norms	探索資料	main	1	success	48397921979	1	1		Independently verify synchronized cyclotomic ideal indices with modular HNF
+365	norms	探索資料	main	1	success	48398131889	1	1		Synchronize real and complex collision indices on actual oriented cyclotomic root pairs
+366	norms	探索資料	main	1	success	48398296923	1	1		Extract actual prime-square common support by maximal-real relative-norm matching ideals
+367	norms	探索資料	main	1	success	48398451465	1	1		Compress actual real collision content and certify odd/odd cuts by quadratic twists
+368	primes	探索資料	main	1	success	48398675812	1	1		Certify nine single-coordinate actual cyclotomic valuation rows at 61
+369	norms	探索資料	main	1	success	48398837496	1	1		Factor actual aligned collision ideals by their exact trace excess
+370	norms	探索資料	main	1	success	48399056441	1	1		Derive exact q-adic relative-norm cross indices for actual prime-square cancellation
+371	primes	同一ソース	main	1	success	48285913879	1	1	435	Certify odd nonsplit sixth- and eighth-band valuation witnesses at 11
+372	primes	探索資料	main	1	success	48290405035	52	2		Extend the 11-adic fifth-band square-class classification to ramified degrees
+373	norms	探索資料	main	1	success	48400496923	1	1		Derive ramified Smith-layer collision indices and weighted actual norm cuts
+374	local	探索資料	main	1	success	48400645763	1	0		Reduce ramified arbitrary-band parity to shallow odd-degree tame orbits
+375	primes	探索資料	main	1	success	48400800657	1	1		Resolve actual two-root norm cancellation by third-digit parity at 71
+376	norms	探索資料	main	1	success	48400958201	1	1		Derive a joint character-labelled cancellation dual for all actual conductor blocks
+377	norms	探索資料	main	1	success	48401110077	1	1		Extract exact common odd support by Farey differences of actual relative norm contents
+378	local	探索資料	main	1	success	48401261216	1	0		Derive arbitrary-precision local resultant descent and factorization-free orbit strata
+379	primes	探索資料	main	1	success	48401428131	1	1		Certify ramification-tolerant single-coordinate actual valuation rows at 47, 67 and 73
+380	local	探索資料	main	1	success	48401583220	1	1		Extend odd-orbit valuation strata to ramified single-coordinate witnesses
+381	norms	探索資料	main	1	success	48401757182	1	0		Synchronize odd ideal collision parity under the actual prime-square relative norm
+382	norms	探索資料	main	1	success	48401894377	1	1		Polarize actual relative collision ideals into an exact squareclass depth energy
+383	norms	探索資料	main	1	success	48402036636	1	1		Extract the exact common odd-valuation kernel by real relative parity matching
+384	local	探索資料	main	1	success	48402161288	1	1		Derive depth-sensitive ramified critical-fibre valuation parity in arbitrary bands
+385	primes	探索資料	main	1	success	48402404519	1	0		Resolve the complete actual 11-adic tenth-band squareclass
+386	norms	探索資料	main	1	success	48402577275	1	1		Derive conductor-dependent wild Smith prefixes and deep synchronized collision budgets
+387	local	探索資料	main	1	success	48402735150	1	1		Compress all-depth local square classes by Teichmüller matrices and extend ramified precision boundary
+388	local	探索資料	main	1	success	48403355166	1	1		Separate wild norm unit characters at every depth and certify a hard ramified degree
+389	norms	探索資料	main	1	success	48403488598	1	1		Extract the exact common odd squarefree kernel by relative parity matching
+390	norms	探索資料	main	1	success	48403635551	1	1		Force full actual norm cancellation failure in all-active composite support boxes
+391	local	探索資料	main	1	success	48403775223	1	0		Compress arbitrary-depth local valuation and unit selection into small GCD filtrations
+392	local	同一ソース	main	1	success	48291022410	7	1	435	Keep arbitrary-band unit witnesses when the prime divides the square degree
+393	norms	探索資料	main	1	success	48404065683	1	1		Align actual relative norm cross indices by linear trace ideals with exact q-adic stripping
+394	norms	探索資料	main	1	success	48404225496	1	1		Derive all-band paired actual norm signs and negative-character collision cuts at prime squares
+395	norms	探索資料	main	1	success	48404396703	1	1		Constrain global actual norm cancellation by prime-row clique and capacity sumsets
+396	local	探索資料	main	1	success	48404549402	1	1		Resolve zero first fractional digits and all wild-fibre local square classes
+397	norms	探索資料	main	1	success	48404686203	1	0		Compress global actual norm squareclass by Smith-layer maximum cuts
+398	primes	探索資料	main	1	success	48404857961	1	0		Prove the exact prime-harmonic density of hard prime-square witnesses at 11
+399	certificates	探索資料	main	1	success	48294903556	70	2		Kernel-check 6,793 further hard odd-square degrees through root 61,304
+400	primes	探索資料	main	1	success	48406582453	1	0		Classify the full ninth 11-adic band at odd square degrees
+401	bands	障害記録あり	main	1	success	48406736569	1	1		Rule out highest-band leading-unit witnesses at all odd primes by a trace square
+402	norms	探索資料	main	1	success	48406925594	1	1		Attain actual Smith odd-layer compression by invariant-factor pairing
+403	norms	探索資料	main	1	success	48407082229	1	1		Compress actual global norm squareclasses by alternating Smith invariant factors
+404	norms	探索資料	main	1	success	48407306474	1	1		Bound escaping actual discriminant conductors via odd-layer compression and Burgess
+405	norms	探索資料	main	1	success	48407549934	1	1		Attain the sharp Smith-layer squareclass bound by alternating invariant factors
+406	norms	探索資料	main	1	success	48407689527	1	1		Constrain above-degree actual norm cancellation by rooted rainbow forests and lcm budgets
+407	bands	障害記録あり	main	1	success	48407831425	1	1		Strengthen actual all-band local escape to square-root logarithmic prime cutoffs
+408	norms	探索資料	main	1	success	48408033763	1	1		Derive exterior-power truncation bounds for actual Smith squareclasses
+409	norms	探索資料	main	1	success	48408232527	1	1		Compress the global squareclass by a simultaneous alternating Smith cut
+410	norms	探索資料	main	1	success	48408387876	1	1		Compress actual norm squareclasses into invariant-factor exponent divisors
+411	norms	探索資料	main	1	success	48408542949	1	1		Force ranked large-prime collision mass via actual Smith cuts and local signatures
+412	norms	探索資料	main	1	success	48408664417	1	1		Bound large odd-valuation witnesses by residual character rank and prime-basis collision budgets
+413	norms	探索資料	main	1	success	48408949578	1	1		Constrain composite conductor cut kernels by higher Teichmüller lifts and CRT budgets
+414	norms	探索資料	main	1	success	48409270066	1	1		Derive global q-adic lifting-depth cuts for actual high-conductor squareclasses
+415	norms	探索資料	main	1	success	48409488647	1	1		Lower-bound distinct large-prime discriminant witnesses by actual cut rank and support packing
+416	norms	探索資料	main	1	success	48409790764	1	1		Compress actual global Smith squareclasses by alternating invariant factors
+417	norms	探索資料	main	1	success	48410019837	1	1		Constrain complementary actual squarefree kernels by degree-adaptive lifting congruences
+418	norms	探索資料	main	1	success	48410214876	1	1		Compress actual Smith cut energy by alternating invariant factors and bound small-prime escape
+419	analytic	探索資料	main	1	success	48410470167	1	2		Remove auxiliary-height loss from joint Band-2 selection and prove full-seed conductor barrier
+420	norms	探索資料	main	1	success	48410598202	1	1		Determine exact cyclotomic CRT Smith defects and reduce large-prime witnesses to one harmonic cokernel
+421	norms	探索資料	main	1	success	48410768432	1	1		Force degree-adaptive witnesses by global mixed-conductor lifting-kernel cuts
+422	norms	探索資料	main	1	success	48410954931	1	1		Certify above-degree odd valuations by reciprocal Jacobi probes on actual gcd-free factors
+423	norms	探索資料	main	1	success	48411105384	1	1		Bound actual large-prime witness products by weighted complementary Smith cuts
+424	norms	探索資料	main	1	success	48411279570	1	1		Force above-degree odd discriminant mass by sparse local characters and compressed cuts
+425	norms	探索資料	main	1	success	48411476873	1	1		Bound joint invisible actual Smith squareclasses by Burgess and smooth-number density
+426	support	探索資料	main	1	success	48411634456	1	1		Exclude saturated above-degree coset capacities via the actual residual root
+427	norms	探索資料	main	1	success	48411800802	1	1		Research: quotient-signature filtering of actual norm collision mass
+428	norms	探索資料	main	1	success	48411929966	1	1		Force actual odd-prime witnesses by nonbinary edge signatures
+429	norms	探索資料	main	1	success	48412080860	1	1		Bound aggregate lifting-defect demands by mandatory actual Smith collision mass
+430	support	探索資料	main	1	success	48412938319	1	1		Strengthen actual critical-root capacity by triangular Stepanov monomial support
+431	norms	探索資料	main	1	success	48413182275	1	1		Bound actual complementary large-prime kernels by multiplicative-order packing
+432	support	探索資料	main	1	success	48413362765	1	1		Strengthen actual above-degree cancellation cuts by divisor-adaptive Stepanov capacity
+433	norms	探索資料	main	1	success	48413526479	1	1		Strip Galois involution pairs from actual norm ideals before global collision cuts
+434	support	探索資料	main	1	success	48413694797	1	1		Sharpen actual global collision capacity by triangular Stepanov support
+435	foundations	探索資料	main	1	success	48334348076	28	3		Formalize active-orbit valuations and six infinite symmetric-Galois families
+436	support	探索資料	main	1	success	48414890230	1	1		Generalize large-prime harmonic collision capacity to arbitrary rotation sets
+437	norms	探索資料	main	1	success	48415031631	1	1		Research: weighted residue-path budgets for above-degree odd-valuation witnesses
+438	norms	探索資料	main	1	success	48415221764	1	1		Strengthen actual Smith collision budgets by joint squarefree-kernel compatibility
+439	norms	探索資料	main	1	success	48415421068	1	1		Bound locally invisible norm cancellation by shortened binary code capacity
+440	primes	探索資料	main	1	success	48415568772	1	0		Deflate highest-band trace zeros and certify a hard 59-adic tower
+441	support	探索資料	main	1	success	48415727113	1	1		Constrain all actual full-fibre collision counts by global compound-product certificates
+442	support	探索資料	main	1	success	48415890475	1	1		Strengthen global actual norm cuts by weighted triangular divisor capacity
+443	support	探索資料	main	1	success	48416073232	1	1		Uniformly exclude saturated harmonic critical fibres by Cauchy interpolation
+444	bands	障害記録あり	main	1	success	48302673295	2	0		Rule out whole even higher bands for the unramified prime-square branch
+445	density	探索資料	main	1	success	48416403034	1	0		Show moving highest-band witnesses miss density-one prime-square roots
+446	primes	探索資料	main	1	success	48418394370	1	0		Classify the seventh 11-adic band via terminating weighted harmonic trees
+447	norms	探索資料	main	1	success	48417800524	1	1		Force quadratic-scale actual norm mass beyond conjugate pairing
+448	bands	探索資料	main	1	success	48417995454	1	0		Extract every nonsingular moving-prime witness in a band window without factoring
+449	norms	探索資料	main	1	success	48417752169	1	1		Force a prime-to-degree square surplus across all odd-square high conductors
+450	certificates	探索資料	main	1	success	48417852216	1	0		Certify 354,319,014 hard square degrees with two disjoint periodic prime pools
+451	norms	探索資料	main	1	success	48417607622	1	1		Force near-top norm mass into deep valuations or primes beyond a moving power cutoff
+452	density	探索資料	main	1	success	48417520108	1	0		Sieve Band-2 witnesses uniformly inside growing sparse residue progressions
+453	norms	探索資料	main	1	success	48417690671	1	1		Remove the large-lift-defect norm mass at all depths
+454	density	探索資料	main	1	success	48417882433	1	0		Keep Band-2 witnesses in dense moving congruences via private lifted digits
+455	local	探索資料	main	1	success	48418017351	1	1		Recover every tame collision depth from one derivative Newton polygon
+456	density	探索資料	main	1	success	48418196357	1	0		Obtain stretched-exponential Band-2 exception bounds from private large orders
+457	density	探索資料	main	1	success	48418365024	1	0		Power-save Band-2 exceptions in polylogarithmically short moving progressions
+458	norms	探索資料	main	1	success	48418567051	1	1		Force quadratic norm mass after deleting entire even-Frobenius sectors
+459	norms	要再検証	main	1	failure	48418687277	1	1		Complete the common CM sector reduction across odd-square degrees
+460	density	探索資料	main	1	success	48418881288	1	0		Obtain independent Band-3 power savings from the inert norm-one torus
+461	density	探索資料	main	1	success	48510903184	1	0		Extend both moving band sieves to every quadratic and cubic root polynomial
+462	local	障害記録あり	main	1	success	48419708429	1	1		Recover labeled quadratic signs from derivative Newton faces
+463	bands	障害記録あり	main	1	success	48419851033	1	1		Classify diagonal moving-prime signs and obstruct neighbor-only selection
+464	density	探索資料	main	1	success	48510825019	1	0		Classify signed quartic images and extend both sieves via tame monodromy
+465	angular	障害記録あり	main	1	success	48420605798	1	1		Force signed odd ideal support from the hidden Q3 dyadic digit
+466	angular	探索資料	main	1	success	48510732174	1	0		Derive a quintic signed reciprocity equation and force an above-degree actual column
+467	norms	障害記録あり	main	1	success	48422414258	1	1		Refute above-degree signed parity isolation in a single actual conductor
+468	angular	探索資料	main	1	success	48510642788	1	0		Extract stationary angular units without lifts at partially split primes
+469	angular	探索資料	main	1	success	48422980046	1	1		Recover actual weighted and relative angular units at above-degree primes
+470	angular	探索資料	main	1	success	48510551423	1	0		Gain second to fourth order precision at actual harmonic critical roots
+471	angular	障害記録あり	main	1	success	48423856902	1	2		Extend dyadic reciprocity to diagonal conductors and refute signed angular rescue
+472	bands	探索資料	main	1	success	48424027042	1	1		Recover dyadic contrasts by adaptive primitive-conductor cutoffs
+473	bands	障害記録あり	main	1	success	48424438813	1	0		Obstruct dyadic-only selection by one-prime square norms
+474	angular	探索資料	main	1	success	48424562342	1	1		Reduce prime-power Q3 square norms to primitive quadratic content
+475	bands	障害記録あり	main	1	success	48424673413	1	1		Obstruct finite local jets for full odd-degree cyclotomic multinorms
+476	angular	探索資料	main	1	success	48424780568	1	1		Force an imaginary quadratic content sign for Q3 prime powers
+477	angular	探索資料	main	1	success	48510471131	1	0		Sieve actual signed quadratic content using all first bands
+478	angular	探索資料	main	1	success	48425309084	1	1		Decompose actual quadratic content by normalized reciprocal trace jets
+479	angular	探索資料	main	1	success	48425430013	1	1		Factor the full primitive trace pencil and isolate pure ramification
+480	angular	探索資料	main	1	success	48510390206	1	0		Compress oriented higher-band tests on actual quadratic content
+481	families	探索資料	main	1	success	48425935974	1	1		Transfer a full shallow-tower squareclass from one cofactor resultant
+482	support	探索資料	main	1	success	48426116788	1	1		Bound actual reciprocal diagonal collisions by a half-degree discriminant
+483	local	障害記録あり	main	1	success	48426536417	1	0		Rule out ramified-only witness selection factor by factor
+484	norms	探索資料	main	1	success	48426722914	1	1		Detect exact off-diagonal signed content by a nonzero synchronized pencil
+485	norms	探索資料	main	1	success	48426851778	1	2		Bound primitive cancellation across all conductors by one discriminant
+486	norms	探索資料	main	1	success	48426974278	1	1		Identify exact primitive trace collisions by maximal-order Smith invariants
+487	primes	探索資料	main	1	success	48427170665	1	1		Prove an exact Q3 odd-square band with two competing traces at 11
+488	primes	探索資料	main	1	success	48427281266	1	1		Prove whole Q3-leading bands with odd nonsplit residue degree
+489	local	探索資料	main	1	success	48510303089	1	0		Retain unramified witness banks despite all-ramified escape
+490	angular	探索資料	main	1	success	48427891117	1	1		Force actual above-degree odd support by faithful dyadic modes
+491	certificates	探索資料	main	1	success	48428046532	1	1		Narrow the single paired-prime case in the joint conductor-127 field
+492	certificates	探索資料	main	1	success	48510192469	1	0		Cut and realize the isolated signed pairs at conductor 127
+493	angular	探索資料	main	1	success	48510094038	1	0		Compute above-degree angular squareclasses by quadratic deflation
+494	support	探索資料	main	1	success	48428795486	1	2		Give exact relative label collision caps and silent-prime certificates
+495	angular	探索資料	main	1	success	48509995815	1	0		Compute the exact squareclass distribution of harmonic constant shifts
+496	angular	障害記録あり	main	1	success	48430044143	1	2		Compute the full Q3 dyadic spectrum and recover silent diagonal support
+497	families	探索資料	main	1	success	48509911609	1	0		Transport full harmonic local squareclasses across finite digit templates
+498	angular	障害記録あり	main	1	success	48503684790	1	2		Isolate partial-inversion depth and refute uniform inert angular rescue
+499	families	探索資料	main	1	success	48509836673	1	0		Remove the p-primary constraint from exact squareclass transport
+500	analytic	探索資料	main	1	success	48504628534	1	1		Force a large actual Kummer conductor via the neutral leading band
+501	families	探索資料	main	1	success	48509212522	1	0		Count actual witness templates in every finite exponent box
+502	angular	障害記録あり	main	1	success	48505481179	1	2		Separate the remaining mixed-conductor inertia cuts and certify 3-only angular failure
+503	certificates	探索資料	main	1	success	48509197535	1	0		Certify 47 as the least local witness in a fixed 127 tower family
+504	certificates	障害記録あり	main	1	success	48505930305	1	3		Force above-degree support of the actual 189 block and certify a marked split cancellation
+505	local	探索資料	main	1	success	48509183151	1	0		Isolate the pure-wild parity jump one digit beyond tame cofactor transfer
+506	local	探索資料	main	1	success	48506346736	1	1		Formalize the finite-log zero staircase for all mixed wild residue fields
+507	angular	探索資料	main	1	success	48509142679	1	0		Recover exact above-degree depth and norm units from compressed harmonic coset jets
+508	angular	探索資料	main	1	success	48506923146	1	1		Add a unit-twisted cubic reciprocity cut and certify three above-degree witnesses
+509	certificates	探索資料	main	1	success	48509124168	1	0		Batch exact conductor-189 norms and exclude all marked primes through 100 million
+510	families	探索資料	main	1	success	48509107922	1	0		Certify 7 as the least witness on a recurring ramified square tower
+511	angular	障害記録あり	main	1	success	48507499369	1	1		Refute angular rescue even under independent cubic unit and dyadic signatures
+512	local	探索資料	main	1	success	48508894843	1	0		Determine every pure-wild norm class and exclude the square-cofactor jump at 217 primes
+513	primes	探索資料	main	1	success	48509572254	1	0		Classify conductorwise 7-adic squareclasses in all six leading bands
+514	support	障害記録あり	main	1	success	48508042055	1	1		Derive rootwise support caps and a positive-density cubic-translate obstruction
+515	primes	探索資料	main	1	success	48508869905	1	0		Repair the actual band-3 support obstruction and classify the 19-adic squareclasses
+516	families	探索資料	main	1	success	48508847367	1	0		Certify 19 as the least local witness in two fixed odd-square towers
+517	certificates	探索資料	main	1	success	48508795552	2	0		Exclude conductors 3 and 7 from the actual above-degree 189 collision cap
+518	certificates	探索資料	main	1	success	48509545407	1	0		Resolve the actual 189 cross-cancellation case with two explicit above-degree primes
+519	certificates	探索資料	main	1	success	48509110650	1	1		Cut the actual 189 cross-gcd and reduce the internal test to quadratic coefficients
+520	angular	探索資料	main	1	success	48509440213	1	0		Strip paired cubic cancellation with a single Jacobi symbol
+521	angular	探索資料	main	1	success	48509596142	1	0		Reduce external conductor cancellation to two Jacobi symbols
+522	certificates	探索資料	main	1	success	48509733362	3	2		Find witnesses at 5103² and 15309² with square-block folding and band transfer
+523	families	探索資料	main	1	success	48509856902	1	0		Certify an entire singular digit band and an infinite hard-square family
+524	families	探索資料	main	1	success	48509981902	1	0		Transfer the 71821 witness to a full singular band and a second Q3 tower
+525	certificates	探索資料	main	1	success	48510126437	1	0		Exclude 1,743,515 split primes from the larger conductor-189 norm
+526	primes	探索資料	main	1	success	48510303047	1	0		Resolve the active p=43 cubic lifts and the even-valuation band-six unit
+527	certificates	探索資料	main	1	success	48510607868	1	0		Certify 82 small-prime singular windows on 3/7 square towers
+528	certificates	探索資料	main	1	success	48510748484	1	0		Certify all 14,578 strict-Q3 cells in the 256×256 3/7 exponent box
+529	families	探索資料	main	1	success	48510877440	1	0		Prove an infinite strict-Q3 tower with least local witness 59
+530	angular	探索資料	main	1	success	48510978644	1	1		Allow square-ideal cubic dyadic probes and certify a fully split cross pair
+531	certificates	探索資料	main	1	success	48511104609	1	0		Find the above-degree witness at 15309² by odd-residue projection
+532	angular	探索資料	main	1	success	48511380991	1	0		Force inert-prime witnesses by ramified-sector signs
+533	primes	探索資料	main	1	success	48511563785	1	0		Prove a ramified 19-adic fifth-band family by its tame angular unit
+534	primes	探索資料	main	1	success	48511716168	2	1		Q3: odd residue-degree resultant projection and ramification-stable 59-adic band
+535	certificates	探索資料	main	1	success	48511895935	1	0		Force two above-degree witnesses at two hard squares by disjoint ramified signs
+536	angular	探索資料	main	1	success	48512045973	1	1		Kernel-check cyclotomic angular projection and extraction of an odd-valuation prime
+537	certificates	探索資料	main	1	success	48512212889	1	0		Force inert primes above four billion in actual conductor-9 and conductor-3 norms
+538	angular	障害記録あり	main	1	success	48512338700	1	1		Characterize finite angular cancellation and recover witnesses after collision cuts
+539	norms	Lean収録	main	0	success	48512583475	5	0		Kernel-check the integer cyclotomic norm bridge to the actual discriminant
+540	certificates	探索資料	main	1	success	48512712028	1	1		Force two additional primes above 100 million at 327² by an actual conductor cut
+541	angular	再利用候補	dot/cyclotomic-resultant-integral-norm	0	none		2	0		Kernel-check actual angular extraction and two disjoint odd-valuation primes
+542	bands	再利用候補	dot/actual-angular-discriminant-selector	0	none		5	1		Kernel-check fifteen band-two probes for actual odd-square discriminants
+543	angular	探索資料	dot/actual-angular-discriminant-selector	1	none		1	0		Kernel-check disjoint actual conductor witnesses at the same detector
+544	bands	再利用候補	dot/band-two-angular-five-lines	0	none		2	1		Remove the square-minus-one restriction and verify six primitive-order detectors
+545	bands	再利用候補	main	0	success	48513875669	1	1		Kernel-check the primitive detector supply and its filtered exceptions
+546	bands	再利用候補	dot/primitive-mersenne-availability	0	none		1	1		Verify disjoint primitive pools and their common placement obstruction
+547	bands	再利用候補	dot/even-primitive-mersenne-availability	0	none		1	1		Kernel-check unbounded Q3 obstructions to every bounded even-order quotient policy
+548	bands	要再検証	main	1	success	48514584949	1	1		[BLOCKED — review failed] Research: universal degree-dependent band reduction and least-nonresidue barrier
+549	bands	再利用候補	dot/nonnegative-odd-conductor-probes	0	none		1	0		Certify the CRT obstruction sample via unrestricted band two and its 83-adic tower
+550	certificates	探索資料	main	1	success	48515305896	1	1		Prove harmonic decimation and force an uncancelled prime above four billion at 1323²
+551	bands	障害記録あり	main	1	success	48515575631	1	1		Research: finite-prime Q3 impossibility, Band 1..6 collision cuts, and conductor-level Band-2 collapse
+552	support	再利用候補	main	0	success	48515756322	1	1		Kernel-check integral Hermite decimation and aligned valuation caps
+553	certificates	再利用候補	main	0	success	48515856910	1	0		Force any remaining R3 cancellation at 5103² into the 81-split sector
+554	support	障害記録あり	main	1	success	48515960609	1	1		Exclude nonsplit short-band collisions by geometric Cauchy consistency
+555	certificates	再利用候補	main	0	success	48516063807	1	0		Restrict R3 cancellation at 5103² to primes splitting at 243
+556	support	探索資料	main	1	success	48516584589	2	1		Research: eliminate nonsplit below-degree collisions and prove conductor-level quartile laws
+557	support	障害記録あり	main	1	success	48516683695	1	1		Certify nonsplit harmonic support by nonzero Bertrand row resultants
+558	certificates	再利用候補	main	0	success	48516777468	1	0		Formalize why scalar residues cannot choose an escaping 243-sector prime
+559	certificates	再利用候補	main	0	success	48521226874	5	1		Extend the 5103² inert-prime cutoff and bound conductor-243 replay memory
+560	support	障害記録あり	main	1	success	48517074203	1	1		Eliminate Bands 7 through 16 of below-degree split cancellation at prime squares
+561	certificates	障害記録あり	main	1	success	48683346494	1	1		Prove monotone real trace separation and certify two above-degree witnesses at 111²
+562	certificates	再利用候補	main	0	success	48678947949	1	3		Verify folded Bézout certificates for conductor 243
+563	norms	再利用候補	main	0	success	48679057742	1	1		Kernel-check full norm transfer to the real cubic trace tower
+564	support	探索資料	main	1	success	48679187970	1	2		Reconstruct coset cofactors by jets and eliminate two uniform nonsplit sectors
+565	families	探索資料	main	1	success	48679307738	1	1		Prove an infinite Q3 progression and certify exact odd discriminant witnesses
+566	families	探索資料	main	1	success	48679427560	1	0		Derive half-density Q3 prime towers from the constant-free dyadic seed norm
+567	local	障害記録あり	main	1	success	48679534124	1	1		Double mixed ramified Smith precision and compute the first omitted digit
+568	primes	探索資料	main	1	success	48679912901	1	1		Classify ramified 19-adic Band 6 and separate same-prefix Q3 families
+569	local	探索資料	main	1	success	48680035577	1	1		Compute every pure ramified valuation and rule out 3 and 5 as odd-square detectors
+570	support	障害記録あり	main	1	success	48680118182	1	2		Eliminate all Band 17 split collisions by geometric jets and trace-compound cuts
+571	certificates	探索資料	main	1	success	48680204900	1	1		Certify surviving above-degree odd primes at 5103² and 7203²
+572	primes	探索資料	main	1	success	48682141247	1	1		Classify every odd-square discriminant over Q7 and its sharp Q3 coverage
+573	bands	探索資料	main	1	success	48682065526	1	1		Show that every fixed finite prime bank misses whole Q3 dyadic blocks
+574	bands	障害記録あり	main	1	success	48683308082	1	1		Raise growing Q3 local-square and odd-valuation escape cutoffs
+575	certificates	探索資料	main	1	success	48680717775	1	1		Force a companion odd prime above one billion at 21² and certify positive-cut pairs
+576	bands	障害記録あり	main	1	success	48683299060	1	1		Prove polynomial-scale escape from odd-valuation selectors in Q3
+577	density	障害記録あり	main	1	success	48680934914	1	1		Force Q3 odd-valuation primes at the fifth-root scale
+578	primes	探索資料	main	1	success	48681856572	1	1		Classify all eleven-adic prime-root bands and force fifth-root-scale witnesses
+579	density	探索資料	main	1	success	48681123970	1	1		Prove global Q3 majority nonsquareness and large-prime witness bounds
+580	density	探索資料	main	1	success	48681796719	1	1		Construct an unconditional infinite detector bank and force large odd witnesses in every Q3 block
+581	density	探索資料	main	1	success	48681735363	1	1		Certify nonsquare odd degrees in every polylogarithmic root window
+582	density	探索資料	main	1	success	48681671514	1	1		Prove two-tower squareclass independence and certify a rank-three square-root cutoff
+583	certificates	探索資料	main	1	success	48681590277	1	1		Prove three independent above-degree prime rows at 5127² without factoring the norms
+584	density	障害記録あり	main	1	success	48681594846	1	1		Force odd discriminant primes beyond a fixed list in subpolynomial Q3 windows
+585	certificates	探索資料	main	1	success	48681706328	2	1		Certify full above-degree packet rank for every 9q² degree in the Q3 block k=24
+586	bands	障害記録あり	main	1	success	48681799437	1	1		Prove inverse-order atom parity and bypass its exact Band-2 obstruction
+587	certificates	探索資料	main	1	success	48681878492	1	1		Find explicit depth-one prime 761671 and force a companion above 131 billion at 21²
+588	bands	障害記録あり	main	1	success	48681973844	1	1		Reduce Band-3 inverse probes to a trace gcd and construct inert shifted witnesses
+589	certificates	探索資料	main	1	success	48682103719	1	2		Compress upper prime support and certify 280 sparse prime-square degrees
+590	bands	障害記録あり	main	1	success	48682203180	1	1		Cut high-period Band-3 candidates and certify actual Frobenius-edge escapes
+591	norms	探索資料	main	1	success	48682297405	1	1		Prove growing actual norm rank on a single recurrent Q3 tower
+592	bands	障害記録あり	main	1	success	48682393962	1	1		Resolve higher-band Frobenius sign ranks and find a moving-band escape
+593	norms	探索資料	main	1	success	48682490389	1	1		Prove a moving prime-support gap for upper cyclotomic packets
+594	certificates	探索資料	main	1	success	48682582894	1	1		Certify above-degree odd discriminant witnesses for the complete prime-square Q3 block
+595	norms	探索資料	main	1	success	48682696962	1	1		Force arbitrary independent odd valuation rank strictly above the degree on recurrent towers
+596	support	障害記録あり	main	1	success	48682776995	1	1		Prove a pointwise large simple core in the near-root harmonic band
+597	support	障害記録あり	main	1	success	48682856183	1	1		Exclude near-root torsion for prime squares and lift an actual odd valuation
+598	support	探索資料	main	1	success	48682938892	1	1		Prove a uniform nonsplit upper cutoff and resolve a 374-digit prime cancellation
+599	norms	障害記録あり	main	1	success	48683025482	1	1		Prove mixed square-conductor rank and isolate a marked full nonsquare
+600	bands	探索資料	main	1	success	48683201441	1	1		Project arbitrary fractional-edge lifts and uniformly bound inverse Frobenius zeros
+601	bands	障害記録あり	main	1	success	48683335054	1	1		Collapse signed Frobenius packets and certify inert odd-square witnesses
+602	density	探索資料	main	1	success	48683420519	1	1		Prove many simultaneous odd full valuations in every large strict Q3 block
+603	bands	障害記録あり	main	1	success	48683509021	1	1		Exclude fixed-band torsion pointwise and classify paired square-root edges
+604	density	探索資料	main	1	success	48683595165	1	1		Synchronize many actual nonsquare units on prime squares in every large Q3 block
+605	support	障害記録あり	main	1	success	48683673899	1	1		Exclude growing-band torsion below prime roots and certify upper-edge odd valuations
+606	density	探索資料	main	1	success	48683803165	1	1		Prove half-density in every large Q3 block and full coverage of one block
+607	density	障害記録あり	main	1	success	48683877105	1	1		Prove quantitative density one for prime squares in every large Q3 block
+608	certificates	探索資料	main	1	success	48683949632	1	1		Certify eight independent cyclotomic packets outside primes through 3617
+609	families	障害記録あり	main	1	success	48684027381	1	1		Resolve two-sided safe-edge factors and extend six ramified towers
+610	certificates	探索資料	main	1	success	48684112739	1	1		Certify every odd square in 27 strict Q3 blocks beyond primes through 499
+611	density	障害記録あり	main	1	success	48684236208	2	1		Force logarithmically growing odd-valuation support cuts in every large Q3 block
+612	bands	探索資料	main	1	success	48684312999	1	1		Construct growing all-prime local-square deserts in every large Q3 block
+613	density	障害記録あり	main	1	success	48684415090	2	1		Force logarithmic odd-valuation support on almost all short-window Q3 roots
+614	certificates	障害記録あり	main	1	success	48684502895	1	1		Certify 2.86 billion additional strict-Q3 odd squares beyond primes through 1499
+615	support	障害記録あり	main	1	success	48684594131	2	1		Exclude proper finite-log cross collisions by signed Frobenius cuts
+616	support	探索資料	main	1	success	48684682196	1	1		Prove an all-even-gap reciprocal collision bound above the degree
+617	support	障害記録あり	main	1	success	48684809906	2	1		Constrain cross-orbit cancellation by signed four-root Frobenius moments
+618	support	探索資料	main	1	success	48684904758	1	1		Sharpen reciprocal collision bounds by elementary 2-adic escape
+619	support	障害記録あり	main	1	success	48685033776	2	1		Exclude saturated clipped Cauchy bands at arbitrary relative length
+620	support	探索資料	main	1	success	48685144819	1	1		Exclude the complementary saturated short harmonic band at arbitrary length
+621	support	探索資料	main	1	success	48685232518	1	1		Exclude the first two interior harmonic quotient lanes at arbitrary odd length
+622	support	障害記録あり	main	1	success	48685333462	1	1		Exclude 96 interior harmonic bands by long–short numerator overlap
+623	support	探索資料	main	1	success	48685460467	1	1		Exclude above-degree conductor support by a joint residue-degree bound
+624	support	探索資料	main	1	success	48685550940	1	1		Exclude leading harmonic support in a moving prime window by reflection
+625	support	探索資料	main	1	success	48685646433	1	1		Compress above-degree stationary fibres into exact multiple roots
+626	support	探索資料	main	1	success	48737249644	1	1		Bound below-degree clipped harmonic fibres by two Euler jets
+627	support	探索資料	main	1	success	48737182695	1	1		Prove a torsion bonus and orbit-wise spacing for harmonic intervals
+628	angular	探索資料	main	1	success	48737107332	1	1		Extract nonsquare angular witnesses at the maximal leading digit
+629	local	探索資料	main	1	success	48737650337	1	1		Transfer nonsquare units to unbounded wild ramification heights
+630	local	探索資料	main	1	success	48738165668	1	1		Classify mixed wild norm squareclasses at every ramification height
+631	local	探索資料	main	1	success	48738307630	1	1		Compute whole ramified discriminant classes in the tame algebra
+632	local	探索資料	main	1	success	48738400341	1	1		Decide whole ramified squareclasses in leading-digit-sized quotients
+633	density	探索資料	main	1	success	48738571084	1	1		Certify a 485/648 prime-square witness density on recurring Q3 windows
+634	primes	探索資料	main	1	success	48738662310	1	1		Certify half of the 7/11 survivor classes at 13 in recurring Q3 windows
+635	families	探索資料	main	1	success	48738770854	1	1		Construct four infinite Q3 survivor families with distinct least odd witnesses
+636	bands	探索資料	main	1	success	48738904412	1	1		Exclude composite Frobenius torsion using smaller relative norm packets
+637	density	探索資料	main	1	success	48739056609	1	1		Cut the guaranteed composite-root witness gap to the square root of the detector period
+638	density	探索資料	main	1	success	48739173486	1	1		Force independent actual cyclotomic packet valuations in shorter root windows
+639	density	探索資料	main	1	success	48788762694	1	1		Force odd discriminant valuations beyond growing prime cutoffs in polylog root windows
+640	certificates	探索資料	main	1	success	48789249416	1	1		Certify odd discriminant valuations above 1699 for all 13.4 billion Q3 degrees in K=69–73
+641	bands	探索資料	main	1	success	48789415226	1	1		Retain singular Band-2 packet signs and prove the residue-only limit
+642	angular	探索資料	main	1	success	48789617143	1	1		Resolve the singular Band-2 angular squareclass and prune its digit tree
+643	angular	探索資料	main	1	success	48789790866	1	1		Resolve the singular inert Band-3 discriminant by an angular norm
+644	support	探索資料	main	1	success	48789946420	1	1		Exclude nonsplit small-band singularities at every prime-square degree
+645	angular	探索資料	main	1	success	48790060081	1	1		Resolve split Band-3 angular jets and verify eight prime-square witnesses
+646	local	探索資料	main	1	success	48790197860	1	1		Compute the pure cyclotomic tail depth and the first relative-norm correction
+647	angular	探索資料	main	1	success	48790408045	1	1		Bound simultaneous harmonic jet depth and compute opposite full angular classes
+648	angular	探索資料	main	1	success	48790540535	1	1		Derive reciprocal highest-band midpoint norms and a reflected square criterion
+649	certificates	探索資料	main	1	success	48790634771	1	1		Certify all 16.28 billion strict-Q3 odd squares in K=74–75 beyond prime 1999
+650	angular	探索資料	main	1	success	48790859005	1	1		Resolve reciprocal angular cells through precision 16 by blocked harmonic moments
+651	angular	探索資料	main	1	success	48797008715	1	1		Evaluate split harmonic jets in soft square-root prime time
+652	support	探索資料	main	1	success	48801648096	1	1		Exclude upper prime-square cancellation in effective rational boundary strips
+653	angular	障害記録あり	main	1	success	48801870945	1	1		Derive the short-gap angular trace and refute the first-six prime selector
+654	angular	障害記録あり	main	1	success	48805091579	1	1		Recover tame reciprocal depths and angular units by trace curvature
+655	norms	探索資料	main	1	success	48806294588	1	1		Prove all three actual square-degree packets have primitive coefficient content
+656	angular	障害記録あり	main	1	success	48810583247	1	1		Recover stationary binomial and reciprocal norms at arbitrary tame precision
+657	support	探索資料	main	1	success	48811979963	1	1		Exclude reciprocal cancellations using the actual trace Frobenius order
+658	bands	障害記録あり	main	1	success	48815788087	1	1		Rule out the universal safe-prime odd-order selector by a fixed Gaussian tensor
+659	angular	探索資料	main	1	success	48818684252	1	1		Force a marked imaginary-quadratic content prime at Q3 prime powers
+660	support	探索資料	main	1	success	48822355926	1	1		Bound all tame critical orbits by their effective CRT kernel
+661	angular	探索資料	main	1	success	48824284611	1	1		Force a real-quadratic content mark even in dyadically silent Q3 towers
+662	angular	探索資料	main	1	success	48827735740	1	1		Derive the half-tower inversion law for signed content characters
+663	certificates	障害記録あり	main	1	success	48830901516	1	1		Discharge the actual imaginary content obstruction at 79² and isolate upper witnesses
+664	angular	障害記録あり	main	1	success	48833886434	1	1		Refute all-mark angular rescue on infinitely many actual Q3 degrees
+665	density	探索資料	main	1	success	48835256109	1	1		Exclude low-order upper witnesses in growing ranges of every Q3 block
+666	angular	障害記録あり	main	1	success	48838443368	1	1		Prove a sharp growing dyadic orientation cutoff at mixed Q3 square degrees
+667	angular	障害記録あり	main	1	success	48840495746	1	1		Recover actual fully split angular digits by the finite-dilogarithm correction
+668	families	障害記録あり	main	1	success	48844197985	1	1		Compute norm-one chord quotients and certify five ramified Q3 families
+669	angular	障害記録あり	main	1	success	48847579653	1	1		Certify actual opposite-label order-q² pairs on both angular sides
+670	support	障害記録あり	main	1	success	48850675809	1	2		Bound primitive reciprocal orbit collisions at prime-square degrees
+671	angular	探索資料	main	1	success	48851554926	1	2		Reduce singular angular signs to deflated Frobenius parity and exclude five top pairs
+672	families	探索資料	main	1	success	48855856151	1	1		Resolve fourteen ramified square-degree towers with singular harmonic centers
+673	norms	探索資料	main	1	success	48857018510	1	1		Isolate the square critical packet in a trace transform of the Yamamura polynomial
+674	certificates	探索資料	main	1	success	48861568935	1	3		Certify two private primes beyond n² at two Q3 degrees and exclude nonsplit upper orders
+675	angular	探索資料	main	1	success	48861859998	1	1		Cut inert angular support by a constant-free index and classify trace-index thresholds
+676	primes	探索資料	main	1	success	48866759584	1	1		Classify every odd-square discriminant at 17 and 97 and certify new odd-valuation families
+677	angular	障害記録あり	main	1	success	48869175482	1	1		Resolve the norm-one half-row residue and angular norm by scalar Fermat quotients
+678	support	障害記録あり	main	1	success	48871873591	1	1		Force an extra reciprocal jet in complete stationary fibres
+679	angular	障害記録あり	main	1	success	48872975797	1	1		Give an exact reciprocal support gcd and two-digit angular transport for every prime above degree
+680	families	障害記録あり	main	1	success	48876403515	1	1		Select odd full valuations in twenty complete-log tail families
+681	angular	障害記録あり	main	1	success	48877721065	1	1		Resolve the finite-log inversion projection and tame harmonic values at arbitrary depth
+682	support	障害記録あり	main	1	success	48881480363	1	1		Rule out every offset-two reciprocal collision below degree
+683	support	障害記録あり	main	1	success	48883079629	1	1		Exclude nonsplit stationary support in growing tame bands at every prime square
+684	support	障害記録あり	main	1	success	48886730651	1	1		Rule out reflected stationary pairs at three square-root offsets
+685	support	障害記録あり	main	1	success	48888179485	1	1		Separate above-degree anharmonic stationary support by a Frobenius product gate
+686	angular	障害記録あり	main	1	success	48892149719	1	1		Force odd stationary support from hidden dyadic marks at arbitrary real 2-power layers
+687	certificates	探索資料	main	1	success	48893268109	1	2		Certify odd discriminant support beyond ten billion at 83² by a modular parity test
+688	analytic	探索資料	main	1	success	48892192930	1	0		Bound square-discriminant exceptions across all degrees by X^(1/4+o(1)) and prove short-gap rigidity
+689	angular	障害記録あり	main	1	success	48894752613	1	1		Force odd ideal depth for every strict-Q3 square and a second split prime from unit signs
+690	angular	障害記録あり	main	1	success	48897224249	1	1		Derive split Cayley half-row transport and refute the twin-prime witness selector
+691	norms	障害記録あり	main	1	success	48896588219	1	0		Show simultaneous cancellation is compatible with the uniformizer signs and high-order split contacts
+692	norms	障害記録あり	main	1	success	48897442591	1	1		Certify noncancelling rational odd valuations with screened Jacobi probes
+693	angular	探索資料	main	1	success	48898997732	1	1		Transfer harmonic trace forms and count isolated double roots by residual Frobenius sign
+694	norms	探索資料	main	1	success	48900979226	2	2		Recover complete rational parity rows without singleton assumptions using square-root-level Jacobi probes
+695	norms	障害記録あり	main	1	success	48900923204	1	1		Realize both collision signs with the exact harmonic derivative and unchanged nonconstant coefficients
+696	certificates	探索資料	main	1	success	48901329869	1	1		Certify the entire odd collision set at 21² by conductor block inverses
+697	norms	探索資料	main	1	success	48904846145	1	1		Detect tame and ramified collision primes with one scalar pencil
+698	angular	障害記録あり	main	1	success	48905560830	1	5		Prove the split-pair obstruction for all fixed dyadic Hilbert probes
+699	certificates	探索資料	main	1	success	48904484789	1	1		Certify the complete collision set at 29² by exact dyadic inverse lifting
+700	local	探索資料	main	1	success	48904907768	1	1		Remove the wild identity fibre from both collision signs through the denominator gap
+701	norms	探索資料	main	1	success	48905785868	1	1		Separate all real conjugates after removing a locally square harmonic collision
+702	density	探索資料	main	1	success	48907454903	1	1		Prove uniform density one on exponential-polynomial degree families via six exponentials
+703	support	障害記録あり	main	1	success	48909175222	1	4		Pool reciprocal harmonic contacts through reflected Euler multiplicity
+704	local	探索資料	main	1	success	48908028408	1	1		Compress shallow nonidentity degree-prime collisions to tame trace forms
+705	local	探索資料	main	1	success	48910894909	1	1		Resolve every wild depth at odd degree primes
+706	norms	探索資料	main	1	success	48911938198	1	1		Add quadratic collision constraints from Galois-translated critical values
+707	angular	障害記録あり	main	1	success	48914254666	1	1		Force completely split companion primes at composite Q3 degrees
+708	norms	探索資料	main	1	success	48915655985	1	1		Separate mixed collision words by odd relative norms and recover all lower parity coordinates
+709	families	探索資料	main	1	success	48917402382	1	1		Separate four companion sectors and certify a Q3 tower
+710	support	探索資料	main	1	success	48918625084	1	1		Exclude reciprocal collision sectors by half-degree resultants
+711	certificates	探索資料	main	1	success	48922254670	1	1		Isolate the forced conductor-79 Q3 companion at 237²
+712	norms	探索資料	main	1	success	48921846488	1	1		Screen all full-fibre cross-conductor collisions by compact constant-row norms
+713	bands	探索資料	main	1	success	48924054725	3	1		Formalize the fixed odd-prime obstruction for actual Q3 discriminants
+714	support	探索資料	main	1	success	48924929654	1	1		Bound relative-inversion collision support across all constant shifts
+715	angular	探索資料	main	1	success	48927279644	1	1		Force an odd cubic branch in the full Q3 discriminant norm
+716	angular	探索資料	main	1	success	48927834582	1	1		Force odd rational valuation at nonsplit lifts of marked cubic primes
+717	angular	探索資料	main	1	success	48930046717	1	1		Reduce Q3 prime-power squareness to primitive quadratic content
+718	angular	探索資料	main	1	success	48930041724	1	1		Force a marked prescribed conductor despite other cyclotomic packets
+719	norms	障害記録あり	main	1	success	48931846681	1	1		Couple the two quadratic valuation defects to shared odd conductor support
+720	angular	障害記録あり	main	1	success	48933538741	1	1		Exhibit a joint sign-only obstruction for the marked septic route
+721	certificates	探索資料	main	1	success	48934719821	1	1		Exclude all cross-layer cancellation at 83² by blocked relative norm
+722	angular	探索資料	main	1	success	48935948750	1	1		Force a quartic square-root support character in strict Q3
+723	certificates	探索資料	main	1	success	48938919381	2	2		Exclude lower inverse support at 113² and couple the two 953² budgets
+724	angular	探索資料	main	1	success	48938707875	1	1		Force an unconditional split companion by an octic rotation contrast
+725	certificates	探索資料	main	1	success	48940337665	1	2		Force fully split mixed companions and cut the nonlifted 237² packets
+726	certificates	探索資料	main	1	success	48942872196	1	1		Bundle the remaining 237² lift overlaps into an exact gcd
+727	certificates	探索資料	main	1	success	48943273248	1	1		Certify two private primes and all eight residual squareclasses at 237²
+729	certificates	探索資料	main	1	success	48943429554	1	1		Close the remaining order-two support at 83² by exact upper content
+730	certificates	探索資料	main	1	success	48950588030	1	5		Exclude all cross-layer overlap and certify two private large witnesses at 113²
+731	support	探索資料	main	1	success	48946529365	1	1		Force seven upper branches for solitary shared-odd compensation
+732	certificates	探索資料	main	1	success	48948405196	1	1		Force a negative-mod-four upper witness beyond ten billion at 83²
+733	certificates	障害記録あり	main	1	success	48948892952	1	1		Exclude actual primitive-silent residual cancellation at 113²
+734	certificates	探索資料	main	1	success	48949101270	1	1		Force two split harmonic companions with a noncircular S-unit at 113²
+735	certificates	探索資料	main	1	success	48949742435	1	1		Force a full odd discriminant valuation above degree at 953²
+736	support	探索資料	main	1	success	48950556164	1	1		Characterize above-degree odd valuations by rational-root probes
+737	certificates	探索資料	main	1	success	48952066908	3	2		Exclude full-conductor silent parity and all nonsplit upper support at 113²
+738	families	探索資料	main	1	success	48952479245	1	1		Force actual odd support in one-prime extensions of every odd-square core
+739	families	探索資料	main	1	success	48952859241	1	1		Force full packet squareclass rank in every even-exponent family
+740	families	探索資料	main	1	success	48953365076	1	1		Force full wild squareclass rank over every fixed odd-square core
+741	families	探索資料	main	1	success	48953702076	1	1		Separate all grouped layers of a one-prime extension of any odd-square core
+742	angular	障害記録あり	main	1	success	48953703802	1	1		Rule out quadratic projectors neutral on every fully split prime
+743	certificates	探索資料	main	1	success	48953846974	1	1		Identify the isolated discriminant witness 9082091 at 953²
+744	families	探索資料	main	1	success	48954271353	1	1		Separate mixed conductor layers on two-prime extensions of every odd-square core
+745	certificates	探索資料	main	1	success	48954654772	1	1		Force a second full odd discriminant prime at 953² after deleting the known witness
+746	certificates	探索資料	main	1	success	48954934138	1	1		Certify odd discriminant valuations on both sides of the degree at 233²
+747	density	探索資料	main	1	success	48955190952	1	1		Prove a logarithmically growing barrier to split-window witnesses
+748	local	探索資料	main	1	success	48955622800	1	1		Batch stationary norm residues using integral row caches and even valuation caps
+749	density	探索資料	main	1	success	48956041084	1	1		Exclude all small odd residue degrees near infinitely many strict-Q3 prime squares
+750	certificates	探索資料	main	1	success	48956497825	1	2		Certify the explicit private valuation-one prime 20395839119 at 7307²
+751	certificates	探索資料	main	1	success	48957157312	1	1		Force a second full odd rational witness after deleting 7307²'s located prime
+752	norms	探索資料	main	1	success	48957161614	1	1		Exclude upper difference-two branch depths near hard real-quadratic Q3 degrees
+753	norms	探索資料	main	1	success	48957637132	1	1		Exclude the mixed-sign quadratic cancellation sector on composite strict-Q3 squares
+754	support	探索資料	main	1	success	48959143444	1	1		Erase square harmonic identity fibres and reduce the full degree-prime Hasse ratio
+755	certificates	探索資料	main	1	success	48958981895	1	1		Certify four complete collision-free strict-Q3 degrees via relative norm jets
+756	norms	探索資料	main	1	success	48959314011	1	1		Find a genuine quadratic-blind difference-two defect and the minimal sign filter
+757	certificates	探索資料	main	1	success	48959958789	1	1		Certify the entire 233² lower singleton chart and stream cross-support tests
+758	angular	探索資料	main	1	success	48960124195	1	1		Realize both opposite shared-odd cancellation channels on one actual harmonic degree
+759	angular	探索資料	main	1	success	48961313266	1	1		Realize both old Hasse signs at one actual nonsplit collision on a positive-density family
+760	angular	探索資料	main	1	success	48961319940	1	1		Realize the exact paired Hasse products across three actual cancellation primes
+761	support	探索資料	main	1	success	48961827262	1	1		Prove unbounded actual collision support with exact depth-one pairs
+762	local	探索資料	main	1	success	48961770836	1	1		Contract the fixed coefficient channel in exact collision jets
+763	support	探索資料	main	1	success	48961806092	1	1		Erase fresh conductor packets locally without fixing a harmonic band
+764	support	探索資料	main	1	success	48962939002	1	1		Transport actual local cancellation profiles while forcing independent new norm classes
+765	angular	探索資料	main	1	success	48962766045	1	1		Reduce both tame Hasse signs to a leftover resultant, with a sharp fourth-band obstruction
+766	angular	探索資料	main	1	success	48963162470	1	1		Resolve the normalized Q3 Hasse products conductor by conductor
+767	angular	探索資料	main	1	success	48963192378	1	1		Exhibit an actual order-four Hasse match invisible to every quadratic depth mask
+768	certificates	探索資料	main	1	success	48963468175	1	1		Locate four explicit valuation-one primes at 57² and 81²
+769	families	探索資料	main	1	success	48964415658	1	1		Force arbitrarily many odd valuations of the full actual discriminant
+770	angular	探索資料	main	1	success	48964418489	1	1		Aggregate complete tame Hasse signs over an unfactored saturation modulus
+771	angular	探索資料	main	1	success	48965586692	1	2		Force odd relative norm valuations with proper-order angular probes
+772	local	探索資料	main	1	success	48965729691	1	1		Restrict complete collision Hasse products with coupled harmonic minors
+773	angular	探索資料	main	1	success	48966138693	1	1		Transfer both complete collision signs to a common half-order reduction
+774	local	探索資料	main	1	success	48966957077	1	1		Recover both collision Hasse signs from exact-corank weighted jets
+775	local	探索資料	main	1	success	48967442150	1	1		Constrain all four actual collision jets by the Q3 dyadic envelope
+776	certificates	障害記録あり	main	1	success	48968834999	1	7		Certify the all-prime conductor-33 chart and isolate its high support blocks
+777	certificates	探索資料	main	1	success	48976815103	4	7		Isolate a private odd discriminant valuation above a billion at 231²
+778	local	探索資料	main	1	success	48970739522	1	1		Eliminate the ninth-jet exceptional degree by integral Pell descent
+779	angular	探索資料	main	1	success	48971226907	1	1		Realize all four odd Hasse products on exactly the same collision support
+780	density	探索資料	main	1	success	48972454168	1	1		Bound actual bounded-band collision support by S-unit sparsity
+781	certificates	探索資料	main	1	success	48972888160	1	1		Certify a second full odd valuation at 79² in its lower packet
+782	angular	探索資料	main	1	success	48974223040	1	1		Evaluate the old Hasse pair from a single leftover harmonic root
+783	norms	探索資料	main	1	success	48974785890	1	1		Separate entire prime-square collision support into two parent-algebra gates
+784	angular	探索資料	main	1	success	48975273637	1	1		Cancel the Hasse sign ratio on inert sole-parent square collisions
+785	certificates	探索資料	main	1	success	48975345525	1	4		Certify that the two entire actual conductor packets at 79² are coprime
+786	angular	探索資料	main	1	success	48975657115	1	1		Compress both inert-fibre Hasse invariants to their parent trace forms
+787	certificates	探索資料	main	1	success	48976567145	1	1		Eliminate every actual collision prime at 79² by integral Gaussian period descent
+788	angular	探索資料	main	1	success	48977513201	1	1		Collapse the whole quadratic-inert Hasse ratio to content and classify all 17-adic sites at 9^e
+789	norms	探索資料	main	1	success	48978060879	1	1		Force a negative Jacobi symbol from the quadratic content of every square norm in the upper dyadic half
+790	norms	探索資料	main	1	success	48978264155	1	1		Obstruct square norms by reciprocal mod-8 content in the real quadratic Q3 sector
+791	norms	探索資料	main	1	success	48979583401	1	2		Separate inverse-common squares and reduce the prime-square Hasse ratios
+792	angular	障害記録あり	main	1	success	48979318254	1	2		Decompose split Hasse ratios and refute the content-only extension
+793	angular	探索資料	main	1	success	48979437746	1	1		Force uncancelled inert prime valuations from the q-free angular norm at composite square degrees
+794	bands	探索資料	main	1	success	48981224238	1	1		Exclude prime-square cross overlap through band 17 and force odd-orbit sign neutrality
+795	foundations	探索資料	main	1	success	48980945453	5	1		Integrate the exact odd-square Galois implication and audit its open arithmetic premise
+796	foundations	Lean収録	main	1	success	48981181394	17	2		Prove the odd-square Galois equivalence and certify all odd roots below 1,284,239 in Lean
+797	angular	障害記録あり	main	1	success	48984636176	1	2		Transfer actual Q3 angular support to real reciprocity and isolate two high odd witnesses
+798	support	探索資料	main	1	success	48982600837	1	1		Exclude complete lower Frobenius saturation above every prime-square degree
+799	certificates	探索資料	main	1	success	48983510553	1	1		Exhaust collision support at 57² and 59² and isolate an odd angular prime above one billion
+800	angular	探索資料	main	1	success	48984087452	1	1		Express both tame two-contact Hasse products as direct scalar resultant Jacobi symbols
+801	bands	障害記録あり	main	1	success	48985218577	1	3		Resolve Band-2 zero lifts and compute all below-degree local units
+802	angular	探索資料	main	1	success	48985907102	1	1		Extract the uniform dyadic envelope of the direct two-contact signs
+803	angular	探索資料	main	1	success	48986191847	1	1		A strict-Q3 infinite family with locally square three-contact pair (−,+)
+804	angular	探索資料	main	1	success	48986734234	1	1		Add packetwise cyclotomic-unit reciprocity beyond the two collision signs
+805	angular	障害記録あり	main	1	success	48986899491	1	0		Eliminate the largest Smith invariant from odd-square cyclotomic sign tests
+806	local	探索資料	main	1	success	48988291741	1	1		Compress all wild trace layers and preserve actual simultaneous ramified collisions
+807	norms	探索資料	main	1	success	48988632462	1	1		Compress collision parity into quadratic norm content
+808	norms	探索資料	main	1	success	48988808022	1	1		Probe quadratic content at rationally square tame places
+809	norms	探索資料	main	1	success	48989938842	1	1		Extend quadratic-content exclusion to all even prime powers
+810	angular	探索資料	main	1	success	48990001616	1	1		Characterize simultaneous Smith signs and exclude them on four harmonic families
+811	support	探索資料	main	1	success	48991648222	1	1		Formalize the vanishing-sum Cauchy bound and extend the relative-lift threshold
+812	support	探索資料	main	1	success	48991586411	1	1		Force additional fully split odd ideal contacts and certify pure-power collisions
+813	angular	探索資料	main	1	success	48991909722	0	1		Separate cancelling scalar characters with translated cyclotomic probes
+814	bands	探索資料	main	1	success	48991932694	1	1		Exact finite-log probes of the completely split overlap sector
+815	support	探索資料	main	1	success	48992278361	1	1		Force nested Teichmüller tests for the squarefree kernel of every prime-power cut
+816	bands	探索資料	main	1	success	48992821528	1	1		Exclude mixed contacts in fourteen full below-degree prime-power bands
+817	certificates	探索資料	main	1	success	48994071624	1	1		Eliminate all stationary collisions at 6561 and isolate eight high odd primes
+818	bands	探索資料	main	1	success	48995089216	1	1		Exclude upper even Frobenius in a growing gap above prime-square degree
+819	bands	探索資料	main	1	success	48995997209	1	1		Use full-band S3 symmetry to bound mixed Frobenius contacts
+820	angular	探索資料	main	1	success	48997072220	1	1		Separate full-band Hasse signs with two Witt angular scalars
+821	angular	探索資料	main	1	success	48997179499	1	1		Project composite angular words and isolate three high rational witnesses
+822	local	探索資料	main	1	success	48998298761	1	1		Verify a square isolated full-band site with Hasse signs (-,+)
+823	density	探索資料	main	1	success	48997750505	1	1		Force superlogarithmically many simultaneous simple odd valuations in every large Q3 block
+824	local	探索資料	main	1	success	48998371207	1	1		Force and isolate conductor-41 companions to the full-band (-,+) site
+825	angular	探索資料	main	1	success	48998856009	1	1		Transport unequal mixed Hasse signs to an upper cyclotomic-unit word
+826	angular	障害記録あり	main	1	success	48999733285	1	1		Exclude complete angular cancellation on every odd-square fibre
+827	angular	障害記録あり	main	1	success	49001493184	1	1		Classify inverse unit blindness and transport the hidden Hasse angle
+828	norms	探索資料	main	1	success	49002215262	1	1		Prove noncancellation after real conjugation folding below degree
+829	density	探索資料	main	1	success	49002775818	1	1		Bound odd-square discriminant class multiplicity in every fixed logarithmic-power window
+830	angular	障害記録あり	main	1	success	49003085617	1	1		Transport gap-two quartic words and prove the complete scalar lock
+831	norms	障害記録あり	main	1	success	49004058293	1	1		Cut alternating real covers by a positive lower-field harmonic Gram trace
+832	certificates	探索資料	main	1	success	49004903697	1	1		Recover real orbit depths by norm pencils and isolate an above-degree prime at 239²
+833	angular	障害記録あり	main	1	success	49004971186	1	1		Classify nonsplit phase precision and descend the rational square obstruction
+834	angular	障害記録あり	main	1	success	49008419653	1	1		Couple the global Hasse ratio to the absolute prime-order pushdown defect
+835	certificates	探索資料	main	1	success	49008175836	1	1		Isolate private odd valuations and force residual high witnesses at 157² and 167²
+836	local	障害記録あり	main	1	success	49008239326	1	1		Recover joint harmonic depth gaps by moment minors and exclude near covers
+837	local	探索資料	main	1	success	49010395175	1	1		Eliminate wild-field evaluations from ramified square and two-sign compatibility
+838	support	障害記録あり	main	1	success	49011358577	1	1		Force a new rational witness from an orientation difference blind to square collisions
+839	norms	探索資料	main	1	success	49013976251	1	2		Isolate rational nonsquare companions with the anti-trace and conductor swap
+840	angular	探索資料	main	1	success	49014012190	1	1		Keep even-degree nonsquare seeds with the cyclic half-turn probe
+841	families	障害記録あり	main	1	success	49014916231	1	1		Extend signed witness isolation to two-factor squares and prove higher-rank collapse
+842	norms	障害記録あり	main	1	success	49016978618	1	1		Classify same-norm twists of the diagonal anti-trace and expose lost support control
+843	certificates	探索資料	main	1	success	49017306131	1	1		Exclude the complete collision scenario at 83² and factor quadratic branch overlaps
+844	local	探索資料	main	1	success	49017709992	1	1		Recover both collision signs from labeled Newton vertices without factoring homogeneous support
+845	angular	障害記録あり	main	1	success	49019994123	1	1		Classify cross-packet Hilbert corrections and move balancing signs off odd depths
+846	local	探索資料	main	1	success	49020289403	1	1		Detect ramified collision ranks and preserve exact matching on every prime through 100,000
+847	local	探索資料	main	1	success	49020308106	1	1		Reduce the complete collision signs to two jets and isolate the angular condition
+848	support	探索資料	main	1	success	49021754044	1	1		Compute exact collision-prime support by cyclotomic tensor cuts
+849	support	障害記録あり	main	1	success	49024562750	1	1		Lift singleton anchors by weighted jets and certify six unbounded cross-packet cuts
+850	angular	探索資料	main	1	success	49024951643	1	1		Isolate the inversion-asymmetric odd-depth contribution to the Hasse signs
+851	angular	障害記録あり	main	1	success	49026705845	1	1		Realize gap-two shared odd depths at a locally square prime and recover trace orientation
+852	angular	探索資料	main	1	success	49028318875	1	1		Fold the two Hasse signs using the collision square part alone
+853	support	障害記録あり	main	1	success	49029643390	1	1		Certify unfactored anchor cross-cuts by checked Bézout identities
+854	certificates	障害記録あり	main	1	success	49029663208	1	1		Protect eight rational odd valuations at 231² by residue-degree parity
+855	angular	探索資料	main	1	success	49030859731	1	1		Separate composite CRT parity and exhibit an exact tame sign ambiguity
+856	support	障害記録あり	main	1	success	49033204034	1	1		Certify full prime-square cross support by paired binomial covers
+857	certificates	探索資料	main	1	success	49054709806	7	10		Certify the exact 25-packet collision cut at 231²
+858	angular	障害記録あり	main	1	success	49035915678	1	3		Realize two simultaneous actual gap-two cancellations with a third-place witness
+859	norms	探索資料	main	1	success	49053502120	1	3		Bundle three cyclotomic collision packets via a ninth-root norm
+860	angular	障害記録あり	main	1	success	49038082080	1	2		Separate eight angular signs from two actual gap-two cancellations
+861	families	探索資料	main	1	success	49041100451	1	1		Force new odd-valuation primes beyond two actual gap-two collisions
+862	angular	探索資料	main	1	success	49043540256	1	1		Prescribe both prime-square norm signs while preserving local data and excluding small support across powers
+863	support	障害記録あり	main	1	success	49047248310	1	2		Force a new upper-fibre parity defect from a visible prime-square contact
+864	angular	障害記録あり	main	1	success	49046851900	1	2		Force two imaginary-quadratic marks on the actual prime-power norm ratio
+865	angular	障害記録あり	main	1	success	49049111295	1	1		Saturate all dyadic and ramified quadratic probes at one actual inert place
+866	norms	探索資料	main	1	success	49051236429	1	1		Compare the two actual norms at a fixed prime square by relative shifts and a common divisor bound
+867	support	障害記録あり	main	1	success	49052016785	1	1		Constrain cheap cancellations to internal upper-layer support at prescribed prime squares
+868	norms	Lean収録	main	1	success	49052761696	1	1		Account for internal pairs and simultaneous shifts at a fixed prime square
+869	angular	障害記録あり	main	1	success	49054414964	1	1		Track a second independent probe across the two actual overlap positions

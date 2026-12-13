@@ -194,3 +194,61 @@ def check(q,p):
 for q,p in [(5,151),(7,197),(11,727)]:
     check(q,p)
 ```
+
+## Reconstruct both upper and lower erased fibres
+
+The lower parent $1$ and missing primitive parents can be included in one system. Let $T\subseteq\mu_q$ be the entire erased set, $h=|T|$, and assume $2h-1<q$. Write
+$$C_{t,s}=\sum_{y^q=t}F(y)y^{-s}\qquad (0\le s<q).$$
+Full $n$-th-root orthogonality gives, for $0\le a,s<q$,
+$$
+(s+qa)\sum_{t\in\mu_q}t^{-a} C_{t,s}=n(1-[s=a=0]).
+$$
+At the zero index both sides vanish; every other coefficient is the actual $1/(s+qa)$. For $t_0\in T$ write $P(Z)=(Z-t_0^{-1})\prod_{t\in T,\ t\ne t_0}(1-tZ)^2$ and $D(Z)=ZP'(Z)$. Multiply each equation in $a$ by the corresponding coefficient of $P$, and sum. The erased parents other than $t_0$ have zero multiplier; the multiplier at $t_0$ is $qD(t_0^{-1})$. Thus
+$$
+\frac{C_{t_0,s}}q
+=
+\frac{n(P(1)-[s=0]P(0))-\sum_{t\notin T} C_{t,s}\big(sP(t^{-1})+qD(t^{-1})\big)}
+ {nD(t_0^{-1})}.
+$$
+Restore $F(y)$ for $y^q=t_0$ by summing $(C_{t_0,s}/q)y^s$ over $s$. This also applies modulo $p^k$ for every $k$ at a completely split $p>n$, since the parent differences and $q$ are units. If $1\in T$ and $T$ contains every upper singular parent, neither lower values nor upper singular values are needed as input.
+
+The following integer replay completely erases a singular parent and the lower parent, then recovers every erased value modulo $p^2$ from regular values, including strict-Q3 cases $79^2,167^2$. These are existing nonsquare degrees, not new degree coverage. The reconstruction does not force the result to be nonsquare for other inputs.
+
+```python
+for q,p,j0,k0 in [(37,82141,849,17134),(79,137303,1380,122963),(167,278891,14030,45711)]:
+    n=q*q; M=p*p; z=pow(2,p*((p-1)//n),M)
+    assert pow(z,n,M)==1 and pow(z,q,M)!=1
+    def ev(f,x):
+        v=0
+        for b in reversed(f):
+            v=(v*x+b)%M
+        return v
+    A=[1+pow(n,-1,M)]+[pow(j,-1,M) for j in range(1,n)]
+    T={1,pow(z,j0*q,M)}
+    assert len(T)==2
+    regular={}; erased={}; hits=[]
+    for i in range(q):
+        u=pow(z,i*q,M); c=[ev(A[s::q],u) for s in range(q)]
+        ys=[pow(z,i+b*q,M) for b in range(q)]
+        vals=[ev(c,y) for y in ys]
+        hits.extend((i+b*q,v//p) for b,v in enumerate(vals) if v%p==0)
+        if u in T:
+            erased[u]=(ys,vals)
+            continue
+        row=[]; iv=[pow(y,-1,M) for y in ys]
+        for s in range(q):
+            row.append(sum(vals)%M)
+            vals=[v*w%M for v,w in zip(vals,iv)]
+        regular[u]=row
+    assert hits==[(j0,k0)]
+    for t in T:
+        v=next(iter(T-{t})); a=pow(t,-1,M)
+        P=[-a,1+2*a*v,-2*v-a*v*v,v*v]; D=[j*b for j,b in enumerate(P)]
+        c=[n*(ev(P,1)-(P[0] if s==0 else 0)) for s in range(q)]
+        for u,row in regular.items():
+            b=pow(u,-1,M); f,g=ev(P,b),ev(D,b)
+            c=[(x-row[s]*(s*f+q*g))%M for s,x in enumerate(c)]
+        c=[x*pow(n*ev(D,a),-1,M)%M for x in c]
+        ys,vals=erased[t]; assert [ev(c,y) for y in ys]==vals
+    print(q,p,j0,k0)
+```

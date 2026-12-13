@@ -3,7 +3,7 @@
 
 from math import gcd, isqrt, lcm
 from time import monotonic
-from sympy import Poly, Symbol, cyclotomic_poly
+from sympy import Poly, Symbol, cyclotomic_poly, interpolate
 
 L = lcm(*range(1, 50))
 
@@ -126,6 +126,7 @@ def exact_control(c, expected_content, expected_signs):
     assert tuple(t % 7 for t in a) == tuple(t % 7 for t in b) == (6,0)
     assert (content(a),content(b)) == expected_content
     assert checks(a,b) == (1,1,expected_signs)
+    assert gcd(R,S) == 1
     if c != 1:
         p = 278814803
         assert all(p % j for j in range(2, isqrt(p)+1))
@@ -136,10 +137,30 @@ def exact_control(c, expected_content, expected_signs):
     print(f"c={c}: content={expected_content}, overlap=(1,1), pi/tau pass={expected_signs}")
 
 
+def progression_certificate():
+    x = Symbol("C")
+    polys = []
+    for level,degree in ((1,3),(2,21)):
+        vals = [project(c, level) for c in range(degree+1)]
+        polys.extend(Poly(interpolate([(j, a[i]) for j,a in enumerate(vals)], x), x)
+                     for i in range(2))
+    a,b,c,d = polys
+    R,S = a*a-a*b+2*b*b, c*c-c*d+2*d*d
+
+    def nonzero_mod97(f, g):
+        F,G = Poly(f,x,modulus=97),Poly(g,x,modulus=97)
+        assert (F.degree(),G.degree()) == (f.degree(),g.degree())
+        return int(F.resultant(G)) % 97
+
+    assert [nonzero_mod97(*pair) for pair in ((a,b),(c,d),(R,S))] == [20,13,42]
+
+
 def main():
     start = monotonic()
     exact_control(1, (1,1), (True,False))
     exact_control(1430963003, (1732051147,1), (False,True))
+
+    progression_certificate()
 
     # An algebraic alignment control, not a harmonic projection.
     x,y = (15,4),(13,28)

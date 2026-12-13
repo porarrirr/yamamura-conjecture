@@ -9,23 +9,22 @@ isomorphic to the symmetric group on $n$ letters for every $n\ge 1$.
 The fixed statement is [`Yamamura.conjecture`](Yamamura/Target.lean).
 Follow [the root issue](https://github.com/porarrirr/yamamura-conjecture/issues/1) for route selection and [the research guide](research/README.md) for work in progress.
 
-## 研究資料を探す
+## 現在の研究
 
-[研究案内・PRのテーマ別索引](research/README.md) から、ガロア群への帰着、局所計算、奇平方次数の相殺問題、有限検証などをたどれます。
-[STATUS.md](STATUS.md) は [証明グラフ](research/proof_graph.json) に記録された進捗を示します。未統合の研究は [最新のPR一覧](https://github.com/porarrirr/yamamura-conjecture/pulls?q=is%3Apr+sort%3Acreated-desc) も確認してください。
+**最終定理は未解決です。** 奇平方次数については [残余集合への帰着](Yamamura/Research/OddSquareReduction.lean) と
+[全導手積から対称群への条件付き証明](Yamamura/Research/OddSquareConductor.lean) を収録しています。
 
 | 目的 | 参照先 |
 | --- | --- |
-| 予想の正確な主張と既知の結果を確認する | [固定した定理](Yamamura/Target.lean) · [文献](research/literature.md) |
-| 研究を始める前に重複や反例を調べる | [テーマ別索引](research/README.md) · [候補の記録方法](research/strategies/) · [失敗・反証](research/failures/) |
-| Lean の証明を追加・検証する | [研究用モジュール](Yamamura/Research/) · [作業手順](AGENTS.md) · [検証スクリプト](scripts/verify.py) |
+| 次の証明課題を選ぶ | [研究案内](research/README.md) · [素数根 #870](https://github.com/porarrirr/yamamura-conjecture/issues/870) · [合成数根 #871](https://github.com/porarrirr/yamamura-conjecture/issues/871) |
+| 何が証明済みか確認する | [STATUS](STATUS.md) · [Lean モジュール案内](Yamamura/Research/README.md) · [既存結果の接続 #872](https://github.com/porarrirr/yamamura-conjecture/issues/872) |
+| 過去の成果を再利用する | [867件の研究索引](research/archive/README.md) · [失敗・反例](research/archive/failures.md) · [文献](research/literature.md) |
 
 ## Contributing
 
-Read [AGENTS.md](AGENTS.md) for the research workflow. Draft PRs are welcome
-for prose arguments and Lean candidates, including from environments without Lean
-and when verification fails. State the verification status and how to reproduce
-the first unresolved goal or error.
+Read [AGENTS.md](AGENTS.md). Use the issue for the mathematical obligation and update
+one working branch for related iterations. Include the precise hypotheses, remaining
+claims and verification commands when submitting an independently usable result.
 
 ## Verify locally
 

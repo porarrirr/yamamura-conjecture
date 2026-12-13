@@ -8,6 +8,103 @@
       "state": "open",
       "depends_on": [],
       "linked": []
+    },
+    "degree-route-reduction": {
+      "title": "n ≥ 8 の十分条件を二つの解析的評価と奇平方次数の残余命題に整理",
+      "issue": 1,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[仮定と適用範囲](research/strategies/route-audit.md)"
+    },
+    "residual-parity": {
+      "title": "正整数 a,b,r,s で a²r b²s が非平方 ⇔ r,s を最大公約数で割った少なくとも一方に奇付値がある",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ResidualParity",
+      "declaration": "Yamamura.Research.ResidualParity.residual_criterion"
+    },
+    "odd-residual-witness": {
+      "title": "残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件）",
+      "issue": 1,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
+    "odd-prefix": {
+      "title": "奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OddSquareReduction",
+      "declaration": "Yamamura.Research.OddSquare.symmetric_prefix"
+    },
+    "odd-residual-iff": {
+      "title": "全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OddSquareReduction",
+      "declaration": "Yamamura.Research.OddSquare.symmetric_iff_residual"
+    },
+    "conductor-odd": {
+      "title": "全導手積の奇付値から奇平方次数の判別式非平方性を導く",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.TruncatedLogConductorProduct",
+      "declaration": "Yamamura.Research.TruncatedLogConductorProduct.discr_not_isSquare_of_odd_conductorProduct"
+    },
+    "odd-conductor-reduction": {
+      "title": "残余集合での全導手積の奇付値を仮定して全奇平方（m ≥ 3）を解く",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [
+        "odd-residual-witness",
+        "odd-residual-iff",
+        "conductor-odd"
+      ],
+      "linked": [
+        "odd-residual-iff",
+        "conductor-odd"
+      ],
+      "module": "Yamamura.Research.OddSquareConductor",
+      "declaration": "Yamamura.Research.OddSquare.symmetric_of_conductor_witness"
+    },
+    "first-band-finite": {
+      "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.EffectiveGrhNonsquare",
+      "declaration": "Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved"
+    },
+    "explicit-estimates": {
+      "title": "既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する",
+      "issue": 1,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
+    "first-band-conditional": {
+      "title": "二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [
+        "explicit-estimates",
+        "first-band-finite"
+      ],
+      "linked": [
+        "first-band-finite"
+      ],
+      "module": "Yamamura.Research.EffectiveGrhNonsquare",
+      "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
     }
   }
 }

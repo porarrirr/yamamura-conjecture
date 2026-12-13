@@ -6,4 +6,4 @@ For Yamamura’s conjecture, identify which part of the [fixed statement](../../
 
 In each note, record the exact claim, assumptions, prior work and first unresolved step. For a computation, give the range, command, versions and the check that could falsify the claim. Keep finite coverage and uniform statements separate.
 
-Add dependencies to the [proof graph](../proof_graph.json) only after selecting a route in the [root issue](https://github.com/porarrirr/yamamura-conjecture/issues/1) and reviewing its reduction.
+Record off-route dependencies separately in the [proof graph](../proof_graph.json). Add dependencies to `target` only after selecting a route in the [root issue](https://github.com/porarrirr/yamamura-conjecture/issues/1) and reviewing its reduction.

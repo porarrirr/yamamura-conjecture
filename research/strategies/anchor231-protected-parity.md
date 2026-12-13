@@ -88,7 +88,10 @@ Thus the table adds **at least six distinct rational odd valuations**,
 in packets disjoint from the eight witnesses in #854 and the order-21
 witness of #707. With those previous certificates the lower bound is 15.
 The three new protected witnesses of orders 99, 121 and 1089 have not
-been identified. If an omitted packet contacts one of them, it cannot
+been identified. A complete marker-class scan (678, 1366 and 678 candidate
+primes, respectively) excludes every marked contact at or below the
+degree, so all three primes are above 53361. If an omitted packet contacts
+one of them, it cannot
 cancel parity; such a site itself would fail the local-square requirement.
 Absence of such contacts is not proved. This is **not** the simultaneous
 all-collision exclusion, nor a counterexample to it, nor a new absolute

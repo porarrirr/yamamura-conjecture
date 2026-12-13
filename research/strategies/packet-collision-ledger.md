@@ -490,7 +490,7 @@ does not emit an alleged complete relative value.
 Forty deterministic exact controls use wild and tame descents and
 interrupt the closing product after one term. At the actual degree
 53361 and order 147, the program stopped after three of seven
-channels, restarted, and the subsequent absolute value and first
+channel terms, restarted, and the subsequent absolute value and first
 jet exactly matched the already certified packet. These controls
 test the arithmetic/restart path, not the two still-open absolute
 cuts; the resource timings for the large order-17787 checkpoint

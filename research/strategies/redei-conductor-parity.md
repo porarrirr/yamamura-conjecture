@@ -5,7 +5,7 @@ This note gives a pointwise, factorization-free sufficient test for an odd valua
 
 ## Statement
 
-Let A, B be distinct nontrivial, relatively prime, odd quadratic fundamental discriminants. Put K=Q(sqrt(A)), L=Q(sqrt(B)), and write their integral generators as theta_D=(1+sqrt(D))/2. Suppose nonzero integers x,y,z satisfy x²=A y²+B z². Set
+Let A, B be distinct nontrivial odd quadratic fundamental discriminants. Put K=Q(sqrt(A)), L=Q(sqrt(B)), and write their integral generators as theta_D=(1+sqrt(D))/2. Suppose nonzero integers x,y,z satisfy x²=A y²+B z². Set
 
     delta=z(x+y sqrt(A)) in O_K,
     eta=2z(x+z sqrt(B)) in O_L.
@@ -46,7 +46,7 @@ writes delta as a square times a rational number r. Then eta/r is square in KL, 
 
 ## Apply to harmonic coefficients
 
-For n=m² odd, let A_n=lcm(1,...,n)(1+sum_{j=1}^n X^j/j), and W=product_{d|n,d>1} N(A_n(zeta_d)). This is the full positive conductor product. Choose any disjoint collections of d divisible by |A| and |B|, respectively. For the first collection take the product of the relative norms to K, and for the second collection the relative norms to L. These are alpha and beta above. Leave every other conductor factor in C. Each relevant quadratic subfield is contained in Q(zeta_d) since its fundamental discriminant divides d. Norms of relative elements to Q are the original norms by the tower property. In particular a negative sign cannot be canceled by any of the unassigned packets. These can include conductors with any additional prime factor of m. If C=1 no unassigned conductor has to be evaluated.
+For n=m² odd, let A_n=lcm(1,...,n)(1+sum_{j=1}^n X^j/j), and W=product_{d|n,d>1} N(A_n(zeta_d)). This is the full positive conductor product. Choose any disjoint collections of d divisible by |A| and |B|, respectively. For the first collection take the product of the relative norms to K, and for the second collection the relative norms to L. These are alpha and beta above. Leave every other conductor factor in C. The two discriminants may share ramified primes, which are already stripped from the test. Each relevant quadratic subfield is contained in Q(zeta_d) since its fundamental discriminant divides d. Norms of relative elements to Q are the original norms by the tower property. In particular a negative sign cannot be canceled by any of the unassigned packets. These can include conductors with any additional prime factor of m. If C=1 no unassigned conductor has to be evaluated.
 
 This is different from demanding all the colliders be nonsquare or ruling out a pair of Hasse signs on the colliders. The detected contribution is a place of odd valuation in the full product. Main restrictions: existence of a suitable pair of discriminants with a conic point, the size of relative norm/content computations, and proving nontriviality on the actual coefficients uniformly. A positive sign is inconclusive. Varying assignments does not itself give a proof that one sign will be negative. No assertion either way about the strict-Q3 all-site exclusion follows.
 
@@ -55,5 +55,7 @@ This is different from demanding all the colliders be nonsquare or ruling out a 
 For (A,B)=(-3,13), choose (x,y,z)=(1,2,1), and use omega=(-1+sqrt(-3))/2 instead of theta_A. The pair can be replaced by delta=-3-4omega and eta=-theta_13: both have been sign-flipped and eta divided by the square 4, so the product remains a square and the bad-prime set is unchanged. In this basis the numerators are b(4a-3b) and cd.
 
 Run `python3 Yamamura/Research/check_redei_conductor_parity.py` with python-flint 0.9.0. For n=1521 the pure 3-packet goes to K and all packets divisible by 13 go to L, so C=1. Exact replay gives (g,h)=(81,1); the primitive norms are already prime to 78. The two Jacobi signs are (-1,+1). This excludes a square full product even though the simple pure-3 packet gcd test and the local checks at 3 and 13 do not distinguish it. The signs were obtained with two different 13-adic norm product schedules; the replay uses cubic folding and exact degree-13 deflation of the wild orbit.
+
+The replay also leaves the conductor 1521 unassigned. Its norm C has 2,047,960 bits; both support-saturated GCDs are 1 and the signs remain (-1,+1). A second overlap control multiplies the complementary input by the primitive norms so that the total becomes a square and checks that the corrected sign is +1.
 
 The benchmark n=1521 is **outside** the strict third dyadic quartile and below the formal cutoff. The optional exponent-4 calculation targets the strict-Q3 control n=13689, also below the cutoff. Neither is a residual-degree resolution. The paper calculation and software check are not Lean theorems.

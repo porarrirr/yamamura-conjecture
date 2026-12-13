@@ -32,6 +32,31 @@ theorem prime_dvd_union_gcd (m j p q : ℕ) (hq : q.Prime) :
     q ∣ m.gcd ((j % m * (p % m)) % m) ↔ q ∣ m ∧ (q ∣ j ∨ q ∣ p) := by
   rw [gcd_product_residue, Nat.dvd_gcd_iff, hq.dvd_mul]
 
+/-- The finite product first jet is the weighted omission sum, without divisions. -/
+theorem product_first_jet {ι R : Type*} [DecidableEq ι] [CommRing R]
+    (s : Finset ι) (w j : ι → R) (t : R) (ht : t * t = 0) :
+    (∏ a ∈ s, (w a + t * j a)) =
+      (∏ a ∈ s, w a) + t * (∑ a ∈ s, j a * ∏ b ∈ s.erase a, w b) := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih =>
+      rw [Finset.prod_insert ha, ih, Finset.prod_insert ha, Finset.sum_insert ha, Finset.erase_insert ha]
+      have hsum :
+          (∑ k ∈ s, j k * ∏ l ∈ (insert a s).erase k, w l) =
+            w a * (∑ k ∈ s, j k * ∏ l ∈ s.erase k, w l) := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro k hk
+        have hka : k ≠ a := fun h => ha (h ▸ hk)
+        rw [Finset.erase_insert_of_ne hka.symm, Finset.prod_insert (fun h => ha (Finset.mem_erase.mp h).2)]
+        ac_rfl
+      rw [hsum]
+      calc
+        _ = w a * (∏ k ∈ s, w k) +
+              t * (j a * (∏ k ∈ s, w k) + w a * (∑ k ∈ s, j k * ∏ l ∈ s.erase k, w l)) +
+              (t * t) * (j a * (∑ k ∈ s, j k * ∏ l ∈ s.erase k, w l)) := by ring
+        _ = _ := by rw [ht, zero_mul, add_zero]
+
 /-- On a zero-valued packet, every other first-jet summand vanishes. -/
 theorem jet_at_zero_packet {ι R : Type*} [DecidableEq ι] [CommRing R]
     (s : Finset ι) (w j : ι → R) {i : ι} (hi : i ∈ s) (hz : w i = 0) :

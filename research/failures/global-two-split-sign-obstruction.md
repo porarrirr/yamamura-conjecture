@@ -46,3 +46,14 @@ Use the Hankel forms of #693 with the same $G$, for $k=2$ ($U$) and $k=1$ ($V$).
 For clarity, only $p_1,p_2$ can contribute to those odd-prime products. At $q$, $G=(X-1)^{n-1}$ after reduction, $B$ is a unit in the quotient, and the perfect form with $k=1,B=1$ identifies the radicals with the kernels of $(1-X)^{k-1}B$. The coranks are $1,0$ for $U,V$, respectively. At odd primes away from $q$ the stationary quotient is étale; the only other positive corank is at $r$, and there it is one for each form. An integral nonsingular form at an odd prime of residual corank at most one and square determinant has only even diagonal depths, hence trivial Hasse invariant. This proves the sign assertion.
 
 This only excludes a proof using the listed summary data, even with an integral global generator and sparse collision support. It cannot exclude a proof using the exact interior harmonic coefficients or the exact derivative. The use of algebraic number theory and the sign transfer have not been formalized in Lean.
+
+## A separate variant keeping the full upper value exactly
+
+There is also a variant with $B(\zeta_{q^2})=A_2$, hence with **all** upper conjugates identical to the actual ones. Do not combine this assertion with the prescribed two-prime support above. Locally at 2 and $q$, the construction gave $R=(\tau y/y)h_0^2=y\tau(y)(h_0/y)^2$. Choose integral $y,h\in\mathcal O_E$ close to those local $y$ and $h_0/y$ at both places by CRT, and set $B_1=N A_2\cdot y\tau(y)h^2$. Then
+$$
+\operatorname{Norm}_{K/\mathbf Q}A_2\operatorname{Norm}_{E/\mathbf Q}B_1
+=\bigl(\operatorname{Norm}_{K/\mathbf Q}A_2\operatorname{Norm}_{E/\mathbf Q}y\operatorname{Norm}_{E/\mathbf Q}h\bigr)^2.
+$$
+With sufficient precision, represent $(B_1-A_1)/(qD)$ by a polynomial $C$ of degree at most $q-2$. The integral polynomial
+$$B=A+D\Phi_{q^2}\bigl(C-C(0)\Phi_q\bigr)$$
+matches $B_1,A_2$ by evaluation, both endpoints and the same local congruences. The bracket has degree at most $q-1$ and constant zero; since $\Phi_{q^2}=\sum_{j=0}^{q-1}X^{jq}$, **all coefficients at multiples of $q$ are unchanged**, and for every other residue modulo $q$, the offset is constant across that residue class. Therefore pairwise coefficient differences within each residue class are unchanged too. The square and both aggregate signs still hold, with no bound on the number of collision primes in this variant. The absolute offsets between residue classes, and the exact derivative, are not preserved.

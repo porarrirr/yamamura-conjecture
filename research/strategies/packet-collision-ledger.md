@@ -469,3 +469,29 @@ build jobs, all three kernel replays and eight tests, without
 changing import counts. This establishes the characteristic-\(p\)
 starting weight, not the ramified higher digits, Hasse signs, or an
 additional exact absolute packet cut.
+
+### Independently restartable orbit and projection cuts
+
+The public staged checker saves balanced subgroup prefix products
+separately, then the value and jet after each retained CRT channel term.
+For the closing product it uses the two orbit halves with the second
+shifted by the first half's length. In the wild case only channel zero
+survives; in the tame case one additionally subtracts the correctly
+rotated channel (q-1). Jets use the ordinary two-factor product rule.
+The program binds the checkpoint directory to the input SHA-256 and
+the descent prime. An interrupted closing step is marked partial and
+does not emit an alleged complete relative value.
+
+    python3 Yamamura/Research/check_staged_relative_norm.py /tmp/tensor.py
+    python3 Yamamura/Research/check_staged_relative_norm.py /tmp/tensor.py \
+      --input /tmp/lower-input.tensor --prime 7 --parts /tmp/staged-parts \
+      --output /tmp/lower-output.tensor
+
+Forty deterministic exact controls use wild and tame descents and
+interrupt the closing product after one term. At the actual degree
+53361 and order 147, the program stopped after three of seven
+channels, restarted, and the subsequent absolute value and first
+jet exactly matched the already certified packet. These controls
+test the arithmetic/restart path, not the two still-open absolute
+cuts; the resource timings for the large order-17787 checkpoint
+above used the original exact projection.

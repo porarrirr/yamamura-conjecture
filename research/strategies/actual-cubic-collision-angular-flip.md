@@ -245,3 +245,36 @@ for b,x,expected in [(6,256,[]),(7,144,[3323])]:
     assert L==expected
 print("factorization, orders and every second digit pass")
 ```
+
+## Two outside witnesses even in the local-square cells at 439
+
+Infinitely many strict Q3 quarters contain an entire leading-14 band at 439 and are themselves contained in a leading-3 band at 293 and a leading-2 band at 1753. In each such quarter, **every odd square $n=m^2$ with $73\mid m$** has odd full rational valuations at both 293 and 1753. In particular this includes squares from the earlier arithmetic progression where the 439 contact has local squareclass 1 and signs $(-,+)$. This is a coordinated family of blocks, not an outside-witness theorem for all occurrences of that 439 cell.
+
+For 293 the leading cubic harmonic polynomial, after removing its monomial, has roots 56 and 89; the former has order 73 and the latter is a nonsquare. For 1753 the only root is $-2$ of order 73. For both primes every next digit has a nonzero depth-one jet, as checked below. If $i=v_p(n)$, $n/p^i$ is a square multiple of $73^2>(b+1)p$, so $a-i\ge2$ in the indicated leading band. The two contributing strips erase the wild part as above, yielding exactly $v_p(W)=p^i$ at each prime, odd. At the 1753 second-band prime $2^n+1=0\bmod p$; this one valuation result does not exclude membership in the residue-only residual set.
+
+The exact seed is $(a,k,e,f)=(2132,18718,2284,1737)$, with $[14\cdot439^a,15\cdot439^a)$ strictly inside the quarter indexed by $k$, and that quarter strictly inside both other bands. To repeat it, increment $k$ by an integer $u$ such that all three coordinates $u(\log_{439}2,\log_{293}2,\log_{1753}2)$ are simultaneously close to integers. Increment the three band exponents by those integers. After dividing by $2^u$ the three scale factors approach 1, so the strict inclusions survive. Rotation on the compact closure of this cyclic torus orbit gives infinitely many such returns, with bounded gaps. No rational independence is needed. As the bands grow they contain the arithmetic-progression square roots used for both 439 cells.
+
+Independent exact arithmetic replay:
+
+```python
+from math import isqrt
+for p,b,x in [(293,3,56),(1753,2,1751)]:
+    assert all(p%j for j in range(2,isqrt(p)+1))
+    assert pow(x,73,p)==1 and x!=1 and 73**2>(b+1)*p
+    if b==3:
+        assert (56+89+3*pow(2,-1,p))%p==0 and (56*89-3)%p==0
+        assert pow(89,(p-1)//2,p)==p-1
+    z=pow(x,p,p*p)
+    s=sum(pow(z,j,p*p)*pow(j,-1,p*p) for j in range(1,b+1))
+    assert s%p==0
+    for c in range(1,(b+1)*p):
+        if c%p:
+            s+=p*pow(x,c,p)*pow(c,-1,p)
+        if c>=b*p:
+            assert s%(p*p)
+a,k,e,f=2132,18718,2284,1737
+n=2**k
+assert n*6<4*14*439**a<4*15*439**a<7*n
+assert 4*3*293**e<6*n<7*n<4*4*293**e
+assert 4*2*1753**f<6*n<7*n<4*3*1753**f
+```

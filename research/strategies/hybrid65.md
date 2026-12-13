@@ -161,8 +161,15 @@ so the difference in the two depths is even, and both depths are
 odd at each odd-exponent prime of g. Thus in every tested block either a rational
 odd valuation in R is shared with X, or a two-label collision
 with a mandatory content sign occurs, if the full product is square.
-These alternatives may overlap if “shared” only means divisibility
-rather than both exponents odd.
+This two-label obstruction is not realizable by inverse pairs alone.
+At each odd label depth at least one d in the block has a contact at
+a place over that label. In a common algebraic closure of the residue
+field, project its root to order 65 by raising to d/65. The two
+projections have the form z and z^u, with z primitive of order 65
+and χ(u)=−1, because the two restrictions to E are different. This
+still holds at p|d since p∤65. Thus the order of u mod 65 is divisible
+by 4, and z^u is not z raised to ±p^k for any k. An inverse pair or
+its Frobenius translates cannot account for both labels.
 
 ## Exact control at n=325²
 
@@ -183,16 +190,32 @@ At that root the chosen t label is 17464, with characters +1 for t
 and −1 for t+4. Indeed t=2+∑_{χ(i)=1} ζ_65^i, by the quadratic
 period relation μ(65)=1, or by the explicit polynomial check.
 The label at any p|R is t=−a/b mod p, since b is invertible there.
-The negative first sign on R therefore forces a **second prime
-larger than 105625 with odd valuation in W_65**. Whether this second
-prime survives the other packets is not established. Neither X nor
-the two common divisors was computed in this example.
+A second directly certified prime is p=1886821>n. Here
+gcd(F_n mod p, (X^n−1)/(X−1))=X+1427098, root 459723 of order 65.
+The lift 2600703958715 satisfies F_n(lift)≡1612839p mod p².
+Consequently v_p(W)=v_p(W_65)=1 and the discriminant valuation
+itself is 1. Its t label 27268 gives the **same** characters (+1,−1).
+
+To verify the remaining range, sieve the three residues 1,16,61 mod
+65 between n (exclusive) and 10^9 (inclusive). Each candidate
+progression has step 130 after discarding the even terms. Mark all
+multiples of primes up to the square root of the upper bound; the
+lower endpoint is already larger than these sieving primes. The
+3,176,820 surviving primes are multiplied in batches and intersected
+with R by exact gcd. The sole common prime in this range is 1886821.
+Since g=1, the two signs on R remain negative after the two
+identified primes' contributions have cancelled. Thus for **each**
+probe there is a prime above 10^9 of odd valuation in W_65 on which
+its character is negative. They may be the same prime. Survival of
+this extra support against the other packets is not established.
+Neither X nor the two common divisors was computed in this example.
 
 Replay with Python 3.12.16, python-flint 0.9.0:
 
     python3 Yamamura/Research/check_mixed65.py --full
 
-Omit --full for the finite 13-band and below-degree checks alone.
+Omit --full for the finite 13-band, below-degree checks and direct
+verification at 1886821 without the full norm and upper sieve.
 The next obstruction in #871 is to exclude the actual two-label
 and external marked compensation simultaneously, or to discover
 an independent non-cancelling mark on every residual root.
@@ -210,15 +233,15 @@ this terminates with pairwise coprime bases and
 
 Replace the overlap in **both** Jacobi tests by
 
-    C_odd = ∏_{u_i and v_i both odd} b_i.
+    C† = ∏_{u_i and v_i both odd} b_i.
 
-Then C_odd divides gcd(R,X). At each p with p|b_i, both exponents are
-multiplied by v_p(b_i), so v_p(R/C_odd) is odd exactly when v_p(R) is odd
+Then C† divides gcd(R,X). At each p with p|b_i, both exponents are
+multiplied by v_p(b_i), so v_p(R/C†) is odd exactly when v_p(R) is odd
 and v_p(X) even. This remains true even though b_i need not be squarefree.
-If W is square, R/C_odd must be square, as required. If either test fails,
+If W is square, R/C† must be square, as required. If either test fails,
 the witness is an odd exponent of R, hence has the prescribed splitting
 conditions, and its exponent in W is odd even if it occurs in X.
-For example at X=R², C_odd=1 by parity while saturation removes all of R.
+For example at X=R², C†=1 by parity while saturation removes all of R.
 These tests can be run alongside saturation; neither detects every
 nonsquare, since signs at different places can cancel.
 

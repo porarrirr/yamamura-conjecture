@@ -78,6 +78,7 @@ def actual_65(n):
     assert g == 1 and R.bit_length() == 7316777
     assert R % 33931 == 0 and R % (33931**2) != 0
     assert (-a * pow(int(b % 33931), -1, 33931)) % 33931 == 17464
+    upper_sieve(n, R)
     print("325²: order-65 content", g, "norm bits", R.bit_length(), "two signs -1,-1")
 
 
@@ -121,11 +122,66 @@ def contact_check(n):
     print("325²: 331 bands; only p=33931, singleton order 65, depth 1, signs +1,-1")
 
 
+
+def second_contact(n):
+    p = 1886821
+    assert fmpz(p).is_prime() and p > n
+    f = nmod_poly([1] + [pow(j, -1, p) for j in range(1, n+1)], p)
+    stationary = nmod_poly([1] * n, p)
+    assert f.gcd(stationary) == nmod_poly([1427098, 1], p)
+    z = p - 1427098
+    assert pow(z, 65, p) == 1 and pow(z, 5, p) != 1 and pow(z, 13, p) != 1
+    lift = pow(z, p, p*p)
+    assert lift == 2600703958715 and pow(lift, n, p*p) == 1
+    v = 1
+    power = 1
+    for j in range(1, n+1):
+        power = power * lift % (p*p)
+        v += power * pow(j, -1, p*p)
+    assert v % (p*p) == 1612839 * p
+    t = (2 + sum(pow(z, i, p) for i in range(65) if plus(i))) % p
+    assert t == 27268 and pow(t, (p-1)//2, p) == 1 and pow(t+4, (p-1)//2, p) == p-1
+    print("325²: p=1886821, singleton order 65, depth 1, signs +1,-1")
+
+
+def upper_sieve(n, R):
+    bound, step = 10**9, 10**8
+    assert isqrt(bound) < n
+    sieve = [p for p in primes(isqrt(bound)) if 130 % p != 0]
+    classes = [x for x in range(65) if x % 5 == 1 and x % 13 in (1, 3, 9)]
+    assert classes == [1, 16, 61]
+    count = 0
+    for start in range(0, bound, step):
+        values = []
+        for a in classes:
+            # Integers a+65j in (max(start,n), start+step], restricted to odd parity.
+            low = (max(start, n) - a) // 65 + 1
+            end = (start + step - a) // 65 + 1
+            if (a + 65*low) % 2 == 0:
+                low += 1
+            x = a + 65*low
+            size = (end-low+1)//2
+            flags = bytearray([1])*size
+            for p in sieve:
+                k = (-x*pow(130, -1, p)) % p
+                if k < size:
+                    flags[k::p] = bytes(1+(size-1-k)//p)
+            values.extend(fmpz(x+130*i) for i, keep in enumerate(flags) if keep)
+        count += len(values)
+        while len(values) > 1:
+            values = [values[i]*values[i+1] for i in range(0, len(values)-1, 2)] + (
+                [values[-1]] if len(values) % 2 else [])
+        assert values[0].gcd(R) == (1886821 if start == 0 else 1)
+    assert R % (1886821**2) != 0
+    print("Eligible primes above n through 10^9:", count, "only contact: 1886821")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--full", action="store_true", help="also compute exact order-65 norm")
+    parser.add_argument("--full", action="store_true", help="also compute exact order-65 norm and sieve to 10^9")
     args = parser.parse_args()
     check_bands()
     contact_check(325**2)
+    second_contact(325**2)
     if args.full:
         actual_65(325**2)

@@ -503,3 +503,32 @@ The final relative value and first jet both match direct products of the
 three independent machine primes. The outstanding descent for this
 packet is 121→11→1, followed by the exact union GCD against the 24-packet
 seal. The order-53361 packet remains a separate unresolved cut.
+
+### Kernel-checked incremental support certificate
+
+`PacketSupportCertificate.certified_contact` combines the prime
+divisibility of the one-GCD carrier with the exact weighted first-jet
+criterion. Over the residue field of a specified prime, if the new
+packet has any contact at all and its union carrier is one, it has
+exactly one contact and the old packet union has no contact there.
+`certified_union_step` checks that an old at-most-one-contact
+property is preserved on adding this new packet. The three
+zero-test hypotheses connect the measured integer norm, jet, and
+previous product to the corresponding residue-field expressions;
+multiplication by a unit, including a sign, is allowed. These
+hypotheses must still be justified for the resultant data; the
+kernel certificate does not evaluate the large integers.
+
+Clean Lean/Mathlib 4.36 verification: 6802 build jobs, all four
+project kernel replays, eight tests. The new certificate module
+has two direct and 4666 transitive imports, fixed Target unchanged.
+
+The staged relative checker now uses an already completed prefix
+when forming its next prefix, and processes coefficient sections
+without retaining both redundant coefficient buffers. Its optional
+`--prune-prefixes` flag prunes strictly earlier orbit checkpoints
+only after both retained halves exist; the two halves and closing
+progress are kept. The 40 exact controls and partial actual order-147
+replay pass with pruning; the actual final relative byte stream is
+identical with and without it. This is a storage/restart change,
+not a new absolute packet cut or a measured large-input speedup.

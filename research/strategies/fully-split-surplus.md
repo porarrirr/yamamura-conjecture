@@ -175,3 +175,27 @@ computes the exact denominator ideal norm by integer lattice indices
 (693 and 5996 bits), checks the finite window inequality, and checks
 every prime divisor below 100000 for splitting. These are finite
 controls, not a factorization or a proof by enumeration.
+
+
+## 5. Stronger bound from Frobenius differences
+
+Keep all notation from §2, and let \(D=\operatorname{den}(\alpha)\) be its denominator ideal. Let \(M=\prod_{n/2<p<n}p\). Both differences below are zero modulo every \(pO_{(p)}\) for \(p\mid M\). The denominator ideals are coprime to \(M\) because all first-band primes are units in all the factors.
+
+First, \(\alpha\) is not a root of unity. The unique term having the maximal \(q\)-power in its denominator occurs at \(j=n\); hence \(a/(L/n)\equiv1\bmod qO_{(q)}\), and \(\alpha\equiv1\bmod qO_{(q)}\). Of the roots of unity \(\mu_{2n}\) in this cyclotomic field only 1 has that congruence: the normalized \(q\)-adic valuation of \(1-\xi\) for a nontrivial \(q\)-power root is at most \(1/(q-1)\), and the negative of a \(q\)-power root is \(-1\) on reduction at the prime above \(q\). But \(\alpha\ne1\), since a first-band prime exists and there its reduction \(\zeta_n^{\gamma p}\) is a primitive \(n\)-th root.
+
+Put \(\delta=\alpha^2-\sigma_2\alpha\). If \(\delta=0\), iteration yields \(\alpha^{2^j-1}=1\) for \(j=\operatorname{ord}_n(2)\), a contradiction. By the first-band congruence in §3 and clearing denominators,
+\[
+(\delta)D^2\sigma_2D\subseteq MO.
+\]
+All conjugates of \(\delta\) have absolute value at most 2. Thus
+\[
+3B\log (E_n)_*\ \ge\ 3\log \mathcal ND\ \ge\ N(\log M-\log 2).
+\]
+Subtracting \(B\log E_q=o(n^2)\), as above, proves \(\liminf B\log U/n^2\ge 1/6\).
+
+There is a stronger two-denominator difference when an odd prime \(\ell\ge5\) divides \(q-1\). Write \(u=u_\ell\); let \(\Delta'\) replace \(u\) by \(u^2\) and set \(\alpha'=a^{\Delta'}=\alpha\,\sigma_u\alpha\). Because \(u^2\) still has order \(\ell\), §2 gives the same bound \(B\log (E_n)_*\) for \(\log\mathcal N D'\), with no extra factor of 2. The exponent \(1+u\) is a unit modulo \(n\), and \(\delta'=\alpha'-\sigma_{1+u}\alpha\) has the required first-band zeros. It is nonzero: otherwise the operator \(1+\sigma_u-\sigma_{1+u}\) kills \(\operatorname{div}\alpha\). On any complex character its eigenvalue is \(1+\chi(u)-\chi(1+u)\), which is nonzero: \(|1+\chi(u)|=1\) would require a primitive cube root, while the order of \(\chi(u)\) divides \(\ell\). Hence the divisor of \(\alpha\) would be zero, and the unit with all complex absolute values 1 would be a root of unity by Kronecker. Now
+\[
+(\delta')D'\sigma_{1+u}D\subseteq MO,\qquad
+2B\log (E_n)_*\ge N(\log M-\log 2).
+\]
+The resulting liminf is at least \(1/4\) in this subfamily. In both cases the constants go into (4) with no change to the clipping argument. This is unconditional **exact depth**, not a lower bound on odd support; even powers and inter-place pairing above the cutoff still must be controlled. This appendix is a paper proof (not Lean-checked).

@@ -29,15 +29,17 @@
 | [#871 合成数根](https://github.com/porarrirr/yamamura-conjecture/issues/871) `odd-composite-witness` | 素数冪も含めて全導手を掛けた後の平方類を制御する | [整数ノルム](strategies/actual-cyclotomic-resultant-integral-norm.md)・[全導手積の定理](../Yamamura/Research/TruncatedLogConductorProduct.lean) |
 | [#872 統合](https://github.com/porarrirr/yamamura-conjecture/issues/872) `explicit-estimates` ほか | 非平方次数の既存結果、偶平方、小次数を固定目標に接続する | [現行の条件付き定理](../Yamamura/Research/EffectiveGrhNonsquare.lean)・[小次数と別案](strategies/route-audit.md) |
 
-## 奇平方で共通の十分条件
+## 奇平方で共通の必要十分条件
 
-[OddSquareConductor.lean](../Yamamura/Research/OddSquareConductor.lean) は二つの研究課題に共通の**十分条件**を与える。
+[OddConductorEquivalence.lean](../Yamamura/Research/OddConductorEquivalence.lean) の
+`symmetric_iff_conductor_witness` は、全奇平方（奇数 $m\ge3$）の主張と次の条件が同値であることを示す。
 $A_n=\operatorname{lcm}(1,\dots,n)F_n$、$n=m^2$ として、各残余根で
 $$
 \prod_{d\mid n,\ d>1}\operatorname{Res}(\Phi_d,A_n)
 $$
-の絶対値に奇付値の素数が存在すればよい。`ResidualWitness` がこの未解決の仮定で、
-`symmetric_of_conductor_witness` は仮定から奇平方全体への接続を証明する。
+の絶対値に奇付値の素数が存在する。これが [`ResidualWitness`](../Yamamura/Research/OddSquareConductor.lean) であり、証人の存在は未解決。
+奇数 $d>1$ の原始根は異なる共役対に分かれ、各対の寄与は絶対値の二乗なので積は非負。
+判別式との間の非零平方因子を除けば、奇付値がない場合は判別式も平方になる。
 一因子だけの奇付値では他の因子と相殺し得る。[符号だけに頼る方法の反例](failures/fixed-prime-signs-only.md) も参照。
 
 ## 非平方次数の接続

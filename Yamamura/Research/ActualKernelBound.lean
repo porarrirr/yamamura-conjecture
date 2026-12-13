@@ -2,6 +2,7 @@ module
 
 public import Yamamura.Research.FirstBandConductorSquare
 public import Yamamura.Research.CheapKernel
+public import Yamamura.Research.ResidualParity
 
 /-! The actual cyclotomic resultant supplies every unit-square input of
 the separate first-band estimate. No assumption on the contacts at other
@@ -70,5 +71,48 @@ theorem no_cheap_prime_overlap (hS : SchoenfeldPsiBound) (hGM : GrenieMolteniQua
     have hbig : 10000001 ≤ n := by omega
     nlinarith [Nat.mul_le_mul_right n hbig]
   exact no_small_actual_kernel hS hGM hn hnp hk hD.squarefree hD.one_lt hdmod hdle hT
+
+/-- For any square-factor extraction of the two layers, a nonsquare common
+overlap of size at most n² prevents total cancellation. Neither s nor r
+is assumed squarefree. The only analytic assumptions are the existing
+bounds; the layer congruence and actual decomposition are explicit. -/
+theorem no_small_nonsquare_overlap (hS : SchoenfeldPsiBound) (hGM : GrenieMolteniQuadBound)
+    {n k a b r s : ℕ} (hn : 1284239^2 ≤ n) (hnp : ¬n.Prime) (hk : 2 < k)
+    (ha : a ≠ 0) (hb : b ≠ 0) (hr : r ≠ 0) (hs : s ≠ 0)
+    (hns : ¬ IsSquare (r.gcd s)) (hsmall : r.gcd s ≤ n^2)
+    (h4 : (cyclotomic k ℤ).resultant (integralPoly n (denominator n)) % 4 = 1)
+    (hT : (cyclotomic k ℤ).resultant (integralPoly n (denominator n)) =
+      ((a * a * r : ℕ) : ℤ)) :
+    ¬ IsSquare ((a * a * r) * (b * b * s)) := by
+  intro hw
+  have hu : IsSquare (r / r.gcd s) := by
+    rw [Nat.isSquare_iff_even_factorization]
+    intro p hp
+    by_contra he
+    exact (ResidualParity.residual_criterion ha hb hr hs).mpr
+      ⟨p, hp, Or.inl (Nat.not_even_iff_odd.mp he)⟩ hw
+  obtain ⟨u, hu⟩ := hu
+  obtain ⟨t,d,hd,hsf⟩ := exists_sq_mul_squarefree (r.gcd s)
+  have hd0 : 0 < d := Nat.pos_of_ne_zero hsf.ne_zero
+  have hdgt : 1 < d := by
+    by_contra hh
+    have h1 : d = 1 := by omega
+    exact hns ⟨t,by rw [← hd, h1, mul_one, pow_two]⟩
+  have hdle : d ≤ n^2 := by
+    have hg : 0 < r.gcd s := Nat.gcd_pos_of_pos_left s (Nat.pos_of_ne_zero hr)
+    exact (Nat.le_of_dvd hg (show d ∣ r.gcd s by rw [← hd]; exact dvd_mul_left _ _)).trans hsmall
+  have heq : (cyclotomic k ℤ).resultant (integralPoly n (denominator n)) =
+      (d : ℤ) * ((a * u * t : ℕ) : ℤ)^2 := by
+    have hdiv := Nat.div_mul_cancel (Nat.gcd_dvd_left r s)
+    rw [hu, ← hd] at hdiv
+    rw [hT, ← hdiv]
+    push_cast
+    ring
+  have hdmod : d % 4 = 1 := by
+    rw [heq, pow_two, Int.mul_emod, Int.mul_emod (↑(a*u*t : ℕ) : ℤ) _] at h4
+    have hz : ((a*u*t : ℕ) : ℤ) % 4 = 0 ∨ ((a*u*t : ℕ) : ℤ) % 4 = 1 ∨
+        ((a*u*t : ℕ) : ℤ) % 4 = 2 ∨ ((a*u*t : ℕ) : ℤ) % 4 = 3 := by omega
+    rcases hz with hz | hz | hz | hz <;> rw [hz] at h4 <;> norm_num at h4 <;> omega
+  exact no_small_actual_kernel hS hGM hn hnp hk hsf hdgt hdmod hdle heq
 
 end Yamamura.Research.CheapKernel

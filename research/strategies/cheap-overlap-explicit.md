@@ -114,3 +114,11 @@ the analytic estimates.
 g++ -O3 -std=c++17 Yamamura/Research/check_cheap_prime_kernel.cpp -o /tmp/cheap-kernel
 /tmp/cheap-kernel 1284263
 ```
+
+The checked endpoint `Yamamura.Research.CheapKernel.prime_square_discr_of_small_nonsquare_overlap`
+in `CheapPrimeSquareEndpoint.lean` uses the two actual resultants
+and the verified prime-square conductor-product bridge to conclude that
+the discriminant of `Yamamura.truncatedLog (q^2)` is not a rational
+square. It takes the two explicit analytic estimates, the exact layer
+factorisations, the nonsquare total overlap at most $n^2$, and the
+layer's mod-4 congruence as hypotheses. This is not `Yamamura.Result`.

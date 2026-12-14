@@ -1,0 +1,51 @@
+Zeta23 — a Lean 4 formalization of critical-line zero-proportion theorems
+Copyright 2026 Anthropic, PBC
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software derived from PrimeNumberTheoremAnd
+(https://github.com/AlexKontorovich/PrimeNumberTheoremAnd),
+Copyright the PrimeNumberTheoremAnd contributors, licensed under the Apache License, Version 2.0.
+The derived files are the ones under Zeta23/FromPNTPlus/; each carries its upstream notice
+(source file, upstream commit, original copyright line) and a description of the local modifications.
+Some of those files in turn derive from mathlib (https://github.com/leanprover-community/mathlib4),
+Copyright the mathlib contributors, Apache License, Version 2.0; their original headers are preserved.
+
+This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and
+mathlib4 with its standard dependency set — fetched by the build tool from their public repositories at the
+revisions pinned in lake-manifest.json: batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and
+plausible are released under the Apache License, Version 2.0; Cli (leanprover/lean4-cli) is released under the
+MIT License (Copyright (c) 2021 Marc Huisinga). None of these dependencies is included in this repository.
+
+Yamamura verification subset (2026). Modified for Lean 4.36.0; unrelated theorem sections and dependencies omitted. No endorsement by upstream authors implied.
+Changed files:
+Zeta23/Analytic/RectangleLogDeriv.lean
+Zeta23/ExplicitFormula.lean
+Zeta23/ExplicitFormula/Bridge.lean
+Zeta23/FromPNTPlus/EulerMaclaurin.lean
+Zeta23/FromPNTPlus/Rectangle.lean
+Zeta23/FromPNTPlus/ResidueCalcOnRectangles.lean
+Zeta23/FromPNTPlus/Sobolev.lean
+Zeta23/FromPNTPlus/StrongPNTPrefix.lean
+Zeta23/FromPNTPlus/ZetaBounds.lean
+Zeta23/GammaFacts/Series.lean
+Zeta23/GammaFacts/StirlingVert.lean
+Zeta23/RvM/GammaSide.lean
+Zeta23/Tail.lean
+Zeta23/ThmE/CountByIntegralChi.lean
+Zeta23/ThmE/EFLitChi.lean
+Zeta23/ThmE/FullLineChi.lean
+Zeta23/ThmE/FullLineChiFold.lean
+Zeta23/ThmE/GammaFactsChiProof.lean
+Zeta23/ThmE/GammaSideChi.lean
+Zeta23/ThmE/MainChi.lean
+Zeta23/ThmE/SeamL.lean
+Zeta23/ThmE/VerticalLineChi.lean
+Zeta23/WeilEF/FullLine.lean
+Zeta23/WeilEF/GammaRBracket.lean
+Zeta23/WeilEF/Landau.lean
+Zeta23/WeilEF/Main.lean
+Zeta23/WeilEF/VerticalLine.lean
+Zeta23/ZetaReflect.lean
+
+All 71 files listed in sources.json were modified again in 2026 for import relocation into the audited Yamamura module tree, bounded elaboration budgets, and compatibility with strict Lean/Mathlib 4.36 settings. Original theorem namespaces are retained. See sources.json for path mapping.

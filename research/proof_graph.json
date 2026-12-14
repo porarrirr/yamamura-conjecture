@@ -978,6 +978,167 @@
       ],
       "module": "Yamamura.Research.WeilSplit",
       "declaration": "Yamamura.Research.WeilSplit.symmetric_fixed"
+    },
+    "height-count": {
+      "title": "任意の原始指標の単位高度窓で重複度を加え、導手依存を 1 + log d に分離する",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.WeilHeight",
+      "declaration": "Yamamura.Research.WeilHeight.uniform_local_count"
+    },
+    "height-spline": {
+      "title": "固定三次スプラインの複素変換に対する開帯の一様四次減衰",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "cubic-transform"
+      ],
+      "linked": [
+        "cubic-transform"
+      ],
+      "module": "Yamamura.Research.WeilHeight",
+      "declaration": "Yamamura.Research.WeilHeight.spline_decay"
+    },
+    "height-moment": {
+      "title": "導手 d > 1 の全原始指標について、固定変換の絶対値の高さ二次モーメントを C(1+log d) で抑える",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "height-count",
+        "height-spline"
+      ],
+      "linked": [
+        "height-count",
+        "height-spline"
+      ],
+      "module": "Yamamura.Research.WeilHeight",
+      "declaration": "Yamamura.Research.WeilHeight.uniform_moment"
+    },
+    "height-packet": {
+      "title": "有限零点集合の正寄与が閾値を超えるなら、低高度・端近傍だけで 3√n/800 を超える",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "height-moment",
+        "fixed-envelope"
+      ],
+      "linked": [
+        "height-moment",
+        "fixed-envelope"
+      ],
+      "module": "Yamamura.Research.WeilHeight",
+      "declaration": "Yamamura.Research.WeilHeight.near_subpacket"
+    },
+    "height-edge": {
+      "title": "残余奇平方以外の十分大きい反例には (1+γ²)n^(1−β) < C(1+log d) を満たす非実零点 β+iγ（β>1/2）が必要",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "height-packet",
+        "fixed-escape"
+      ],
+      "linked": [
+        "height-packet",
+        "fixed-escape"
+      ],
+      "module": "Yamamura.Research.WeilHeight",
+      "declaration": "Yamamura.Research.WeilHeight.counterexample_edge"
+    },
+    "signed-large": {
+      "title": "十分大きい非平方次数の算術残余で ζ の超過がなければ二次指標の符号付き総和は √n/8 より大きい",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "packet-finite-bound",
+        "cubic-arch"
+      ],
+      "linked": [
+        "packet-finite-bound",
+        "cubic-arch"
+      ],
+      "module": "Yamamura.Research.WeilSigned",
+      "declaration": "Yamamura.Research.WeilSigned.residual_total"
+    },
+    "signed-window": {
+      "title": "高さモーメントの上限と総和の下限から、端近傍窓の全非実・臨界線外零点の符号付き和が √n/16 を超える",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "fixed-envelope",
+        "compact-weil"
+      ],
+      "linked": [
+        "fixed-envelope",
+        "compact-weil"
+      ],
+      "module": "Yamamura.Research.WeilSigned",
+      "declaration": "Yamamura.Research.WeilSigned.signed_window"
+    },
+    "signed-obstruction": {
+      "title": "残余奇平方以外の十分大きい反例には、導手に一様な窓で負寄与も含めた符号付き和の超過が必要",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "height-moment",
+        "signed-large",
+        "signed-window",
+        "fixed-packets",
+        "nonreal-failed-degree"
+      ],
+      "linked": [
+        "height-moment",
+        "signed-large",
+        "signed-window",
+        "fixed-packets",
+        "nonreal-failed-degree"
+      ],
+      "module": "Yamamura.Research.WeilSigned",
+      "declaration": "Yamamura.Research.WeilSigned.counterexample_signed"
+    },
+    "rank-inclusive": {
+      "title": "端からの距離が等しい零点を全て含む累積重複度に対し、順位を二乗した評価から重み付き総和の上限を得る",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.WeilRank",
+      "declaration": "Yamamura.Research.WeilRank.ranked_sum"
+    },
+    "rank-packet": {
+      "title": "導手 d > 1 の原始指標で閾値超過なら、ある 0 < u < 1/2 で両端からの距離 u 以下の窓内非実零点が重複度込みで n^(u/2)/48 を超える",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "rank-inclusive",
+        "height-packet",
+        "fixed-envelope"
+      ],
+      "linked": [
+        "rank-inclusive",
+        "height-packet",
+        "fixed-envelope"
+      ],
+      "module": "Yamamura.Research.WeilRank",
+      "declaration": "Yamamura.Research.WeilRank.packet_density"
+    },
+    "rank-counterexample": {
+      "title": "残余奇平方以外の十分大きい反例では、同じ符号付き窓で両端からの距離 u 以下の非実零点が重複度込みで n^(u/2)/12 を超える u が必要",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "rank-inclusive",
+        "signed-obstruction",
+        "fixed-envelope"
+      ],
+      "linked": [
+        "rank-inclusive",
+        "signed-obstruction",
+        "fixed-envelope"
+      ],
+      "module": "Yamamura.Research.WeilRank",
+      "declaration": "Yamamura.Research.WeilRank.counterexample_density"
     }
   }
 }

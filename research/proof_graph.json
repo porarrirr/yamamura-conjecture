@@ -356,11 +356,19 @@
     "compact-weil": {
       "title": "原始偶二次指標で偶なコンパクト台 C² 試験関数の実空間 Weil 明示公式を供給する",
       "issue": 872,
-      "state": "open",
+      "state": "formal",
       "depends_on": [
+        "zeta-identity",
+        "primitive-identity",
         "compact-weil-transfer"
       ],
-      "linked": []
+      "linked": [
+        "zeta-identity",
+        "primitive-identity",
+        "compact-weil-transfer"
+      ],
+      "module": "Yamamura.Research.WeilSourceBridge",
+      "declaration": "Yamamura.Research.WeilNormalization.compactWeil436port"
     },
     "cubic-smooth": {
       "title": "三次スプラインが実際に C² 級である",
@@ -449,16 +457,28 @@
     "zeta-identity": {
       "title": "ζ の複素 C² 明示公式 ZetaIdentity を Lean 4.36 で供給する",
       "issue": 872,
-      "state": "open",
-      "depends_on": [],
-      "linked": []
+      "state": "formal",
+      "depends_on": [
+        "weil-zeta-source"
+      ],
+      "linked": [
+        "weil-zeta-source"
+      ],
+      "module": "Yamamura.Research.WeilSourceBridge",
+      "declaration": "Yamamura.Research.WeilNormalization.zetaIdentity436port"
     },
     "primitive-identity": {
       "title": "法 d > 1 の原始指標の複素 C² 明示公式 PrimitiveIdentity を Lean 4.36 で供給する",
       "issue": 872,
-      "state": "open",
-      "depends_on": [],
-      "linked": []
+      "state": "formal",
+      "depends_on": [
+        "weil-primitive-source"
+      ],
+      "linked": [
+        "weil-primitive-source"
+      ],
+      "module": "Yamamura.Research.WeilSourceBridge",
+      "declaration": "Yamamura.Research.WeilNormalization.primitiveIdentity436port"
     },
     "gauss-quarter": {
       "title": "実部 1/4 のガンマ因子に対する Gauss の digamma 積分公式",
@@ -518,12 +538,10 @@
       "declaration": "Yamamura.Research.WeilNormalization.real_zeros"
     },
     "compact-weil-transfer": {
-      "title": "ζ と原始指標の複素明示公式を仮定し、実空間の CompactWeil を得る",
+      "title": "複素明示公式から実空間の CompactWeil への条件付き変換補題（公式は compact-weil で供給）",
       "issue": 872,
       "state": "formal",
       "depends_on": [
-        "zeta-identity",
-        "primitive-identity",
         "arch-conversion",
         "zero-normalization"
       ],
@@ -548,6 +566,109 @@
       ],
       "module": "Yamamura.Research.WeilArch",
       "declaration": "Yamamura.Research.WeilNormalization.conjecture_of_complex_and_conductor"
+    },
+    "weil-zeta-source": {
+      "title": "外部 Zeta23 の移植：実際の ζ の零点配置での複素明示公式",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.WeilSource.WeilEF.MainCore",
+      "declaration": "Zeta23.WeilEF.EF_lit_zetaZeroConfig"
+    },
+    "weil-primitive-source": {
+      "title": "外部 Zeta23 の移植：法 > 1 の原始指標での複素明示公式",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.WeilSource.ThmE.MainChiCore",
+      "declaration": "Zeta23.ThmE.EF_lit_chi_L"
+    },
+    "weil-nonsquare-reduction": {
+      "title": "零点位置を仮定し、正の非平方次数すべての対称群を得る",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "compact-weil",
+        "cubic-witness",
+        "dirichlet-zeros"
+      ],
+      "linked": [
+        "compact-weil",
+        "cubic-witness"
+      ],
+      "module": "Yamamura.Research.WeilSourceBridge",
+      "declaration": "Yamamura.Research.WeilNormalization.symmetric_nonsquare436port"
+    },
+    "weil-outside-residual": {
+      "title": "零点位置を仮定し、残余奇平方以外の全正次数を固定したガロア群の結論へ接続",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "weil-nonsquare-reduction",
+        "all-even",
+        "complete-small",
+        "odd-prefix",
+        "dirichlet-zeros"
+      ],
+      "linked": [
+        "weil-nonsquare-reduction",
+        "all-even",
+        "complete-small",
+        "odd-prefix"
+      ],
+      "module": "Yamamura.Research.WeilSourceBridge",
+      "declaration": "Yamamura.Research.WeilNormalization.symmetric_outside_residual436port"
+    },
+    "weil-except-odd-squares": {
+      "title": "零点位置を仮定し、奇数 m ≥ 3 の m² 以外の全正次数を固定目標へ接続",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "weil-outside-residual",
+        "dirichlet-zeros"
+      ],
+      "linked": [
+        "weil-outside-residual"
+      ],
+      "module": "Yamamura.Research.WeilSourceBridge",
+      "declaration": "Yamamura.Research.WeilNormalization.symmetric_except_odd_squares436port"
+    },
+    "weil-odd-equivalence": {
+      "title": "零点位置を仮定すると固定目標は残余奇平方の判別式非平方性と同値",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "compact-weil",
+        "cubic-witness",
+        "global-iff",
+        "dirichlet-zeros"
+      ],
+      "linked": [
+        "compact-weil",
+        "cubic-witness",
+        "global-iff"
+      ],
+      "module": "Yamamura.Research.WeilSourceBridge",
+      "declaration": "Yamamura.Research.WeilNormalization.conjecture_iff_odd436port"
+    },
+    "weil-conditional-endpoint": {
+      "title": "零点位置と残余奇平方における全導手積の奇付値から固定目標へ接続",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "compact-weil",
+        "cubic-endpoint",
+        "dirichlet-zeros",
+        "odd-residual-witness"
+      ],
+      "linked": [
+        "compact-weil",
+        "cubic-endpoint"
+      ],
+      "module": "Yamamura.Research.WeilSourceBridge",
+      "declaration": "Yamamura.Research.WeilNormalization.conjecture_of_zeros_and_conductor436port"
     }
   }
 }

@@ -1,0 +1,435 @@
+{
+  "repository": "https://github.com/anthropics/formal-math",
+  "pin": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+  "license": "Apache-2.0",
+  "original_toolchain": "4.33.0-rc2",
+  "port_toolchain": "4.36.0",
+  "mapping": {
+    "Zeta23.Analytic.RectangleLogDeriv": {
+      "module": "Yamamura.Research.WeilSource.Analytic.RectangleLogDerivCore",
+      "source": "zeta23/Zeta23/Analytic/RectangleLogDeriv.lean",
+      "upstream_sha256": "6606f32e30fe5f7a5c0660e2c9ecb8bb041144e52b090fe880d2c0e4734f5755",
+      "sha256": "d4f7912a10c6b814738a36df909e1f86883f6c07e6459b814df91dc4ca05f700"
+    },
+    "Zeta23.Analytic.Stirling": {
+      "module": "Yamamura.Research.WeilSource.Analytic.StirlingCore",
+      "source": "zeta23/Zeta23/Analytic/Stirling.lean",
+      "upstream_sha256": "db1638101a09faf22aac70ae379c3f37df5b7767e123bf4f6b6f2892d75d999d",
+      "sha256": "a0e5641c0d6768226e8ddbb512c954e5dd859c5a9451761265e5768dd2bcde45"
+    },
+    "Zeta23.Defs": {
+      "module": "Yamamura.Research.WeilSource.DefsCore",
+      "source": "zeta23/Zeta23/Defs.lean",
+      "upstream_sha256": "216b34de76394522aea610c57d342f3dfe8aa1c3d9d6b2ec11509de92f1c6bb0",
+      "sha256": "0a59720404353152717aeb9f600ab0ca40cd98b4c6622c8e2ecdf11986e2ad3c"
+    },
+    "Zeta23.Defs.Counting": {
+      "module": "Yamamura.Research.WeilSource.Defs.CountingCore",
+      "source": "zeta23/Zeta23/Defs/Counting.lean",
+      "upstream_sha256": "0d403d6d4d3f4cdfa370b374376dede2d56fa79e1b0146d48ce8c4321496ee0d",
+      "sha256": "d74f4cb124e6c320fe3b58db8119ea6525e4223f1cdb0fd625b9f1f72074820f"
+    },
+    "Zeta23.ExplicitFormula": {
+      "module": "Yamamura.Research.WeilSource.ExplicitFormulaCore",
+      "source": "zeta23/Zeta23/ExplicitFormula.lean",
+      "upstream_sha256": "f602f5ffe70f42eb5397b5128fc681f89cce7094a19b66e4de69ad4ed0cb8ae4",
+      "sha256": "657907fd5deb6fda037e1330de0d762e68201a40c1a6cc3caff5b46525cd6ae1"
+    },
+    "Zeta23.ExplicitFormula.Bridge": {
+      "module": "Yamamura.Research.WeilSource.ExplicitFormula.BridgeCore",
+      "source": "zeta23/Zeta23/ExplicitFormula/Bridge.lean",
+      "upstream_sha256": "0d25f1f01122a9997546afd4e4188d04631e1148e87adc79b8f9352c381b3fba",
+      "sha256": "d8fc1d7184f48dff37bce0322dd2df8fa6ab7f8fb303289e11fac4a414ed68d7"
+    },
+    "Zeta23.FromPNTPlus.Auxiliary": {
+      "module": "Yamamura.Research.WeilSource.FromPNTPlus.AuxiliaryCore",
+      "source": "zeta23/Zeta23/FromPNTPlus/Auxiliary.lean",
+      "upstream_sha256": "8852b7ebc572ae4eda1f3c3e94f4cc072b1c744c2b71ae297bec3ebb74b00069",
+      "sha256": "cd9d81070a530f90a1c8c9bc561722b754604177f1cd0e1b0ab04d73296e6e7c"
+    },
+    "Zeta23.FromPNTPlus.EulerMaclaurin": {
+      "module": "Yamamura.Research.WeilSource.FromPNTPlus.EulerMaclaurinCore",
+      "source": "zeta23/Zeta23/FromPNTPlus/EulerMaclaurin.lean",
+      "upstream_sha256": "0e2b201e2a99db8650c565f14c2d4c65ff54a59a29f81137a63a00f2d1776ab6",
+      "sha256": "70dee0a86fa9b44c3a55d8dfb7fcd33ba6bca426e6cfa27ea2d4dff54e236d5d"
+    },
+    "Zeta23.FromPNTPlus.Fourier": {
+      "module": "Yamamura.Research.WeilSource.FromPNTPlus.FourierCore",
+      "source": "zeta23/Zeta23/FromPNTPlus/Fourier.lean",
+      "upstream_sha256": "8d53e47135861fd5afaa2ff273737e09353dc9ae0ba8b6875baa16f3a167b1bc",
+      "sha256": "4cb91957ec2956f3980f4e6800c1c5f4a0bf358fbb8d7bc1cde6c6aa2465ef05"
+    },
+    "Zeta23.FromPNTPlus.Mathlib.Analysis.SpecialFunctions.Log.Basic": {
+      "module": "Yamamura.Research.WeilSource.FromPNTPlus.Mathlib.Analysis.SpecialFunctions.Log.BasicCore",
+      "source": "zeta23/Zeta23/FromPNTPlus/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean",
+      "upstream_sha256": "b345f59bff825700221040fb575823d6902383ff1ab340b2ff849d8382460954",
+      "sha256": "1cb9c1b9fb4a9643bbf8afd31071bba179caeab2c4996ffb71b1038c3342c812"
+    },
+    "Zeta23.FromPNTPlus.Rectangle": {
+      "module": "Yamamura.Research.WeilSource.FromPNTPlus.RectangleCore",
+      "source": "zeta23/Zeta23/FromPNTPlus/Rectangle.lean",
+      "upstream_sha256": "6cf1dfca9dd3bbe3db9c58acf135a5ea20669808418ad994ed27f67931ea53d9",
+      "sha256": "b1e517bf8f63ac0b8df7eaba7bc96843c6e9466315fe844dcd57f3de09efd639"
+    },
+    "Zeta23.FromPNTPlus.ResidueCalcOnRectangles": {
+      "module": "Yamamura.Research.WeilSource.FromPNTPlus.ResidueCalcOnRectanglesCore",
+      "source": "zeta23/Zeta23/FromPNTPlus/ResidueCalcOnRectangles.lean",
+      "upstream_sha256": "081d38aa0c5eec725a1582eea3bdf4e51d604f6c2ebb3c9729d91df3aa092956",
+      "sha256": "a430547a2255883b1c3e2b50fc282fe5b9aa31a69df012c09396feae348792c3"
+    },
+    "Zeta23.FromPNTPlus.Sobolev": {
+      "module": "Yamamura.Research.WeilSource.FromPNTPlus.SobolevCore",
+      "source": "zeta23/Zeta23/FromPNTPlus/Sobolev.lean",
+      "upstream_sha256": "e3f254f6e772ebf941f67b4ad978858b6355b00433a943a4e318c22425959062",
+      "sha256": "c3cfd4121e35dd2821602587470bc46e06a6a232d26bd84efa78ca0c54045237"
+    },
+    "Zeta23.FromPNTPlus.StrongPNTPrefix": {
+      "module": "Yamamura.Research.WeilSource.FromPNTPlus.StrongPNTPrefixCore",
+      "source": "zeta23/Zeta23/FromPNTPlus/StrongPNTPrefix.lean",
+      "upstream_sha256": "ce842f7e65f1764273f3ff331f4218a0ed94688f36e28c7e4b5bf1f05c5af180",
+      "sha256": "20e55fc4a80aa867509a6c800e216383e23609f0213902fdd0ba5aee40178e0c"
+    },
+    "Zeta23.FromPNTPlus.ZetaBounds": {
+      "module": "Yamamura.Research.WeilSource.FromPNTPlus.ZetaBoundsCore",
+      "source": "zeta23/Zeta23/FromPNTPlus/ZetaBounds.lean",
+      "upstream_sha256": "62ab370e278be47e7fbd03ab74b1442010da1fc17b9dec96ea952e9259bfcd06",
+      "sha256": "11c9e7c6b06950752fe866dea31630c5abbc1accf17672bd0fd537fe5a7e2c9d"
+    },
+    "Zeta23.FromPNTPlus.ZetaConj": {
+      "module": "Yamamura.Research.WeilSource.FromPNTPlus.ZetaConjCore",
+      "source": "zeta23/Zeta23/FromPNTPlus/ZetaConj.lean",
+      "upstream_sha256": "6160b5a4e5cbcc346a67f973a4ed7d68f535eb79d803c10882eef74a6c2b8fb5",
+      "sha256": "30d66fad83f60abe23be34b595d0b6c95edc0f2ed8a877f8ccab613a8990477a"
+    },
+    "Zeta23.GammaFacts": {
+      "module": "Yamamura.Research.WeilSource.GammaFactsCore",
+      "source": "zeta23/Zeta23/GammaFacts.lean",
+      "upstream_sha256": "a93c29cf24e253f6f3b7af0fadf18cbc5fe9fe1a67c6e060322f425d2d677674",
+      "sha256": "c351f11245704f9aacff54e5e595697d2cc7d45c7bb26d0511496097dfb842e5"
+    },
+    "Zeta23.GammaFacts.Mu": {
+      "module": "Yamamura.Research.WeilSource.GammaFacts.MuCore",
+      "source": "zeta23/Zeta23/GammaFacts/Mu.lean",
+      "upstream_sha256": "71e4d99a73604b9e09009d897a0bbbaf5d3a950a470758f07738ccc67a171c97",
+      "sha256": "59fd71389d9e8c9d931248cc26e3b5a2f750266ce8132c4a4fe9bd9b54c03f44"
+    },
+    "Zeta23.GammaFacts.Series": {
+      "module": "Yamamura.Research.WeilSource.GammaFacts.SeriesCore",
+      "source": "zeta23/Zeta23/GammaFacts/Series.lean",
+      "upstream_sha256": "15a7ed9d63288e9630300898f9a1ed78fee3bf32c889f81cb5081d17d76a4f59",
+      "sha256": "f7095fa4ce728470b3fe5d0490d2d75cf21055b9c8f25a523981816c05376b1b"
+    },
+    "Zeta23.GammaFacts.StirlingVert": {
+      "module": "Yamamura.Research.WeilSource.GammaFacts.StirlingVertCore",
+      "source": "zeta23/Zeta23/GammaFacts/StirlingVert.lean",
+      "upstream_sha256": "c982dc94e4193d2b3c69fd1f939b9055b6368332fd24d38bdf5bad37c487b661",
+      "sha256": "4910373cef49cee2e238d11b1602069322e64ffc40acba1b84575d3d6862e712"
+    },
+    "Zeta23.Hypotheses": {
+      "module": "Yamamura.Research.WeilSource.HypothesesCore",
+      "source": "zeta23/Zeta23/Hypotheses.lean",
+      "upstream_sha256": "b64911caaf69328e0ca4fced1fd1f80fdca02d57bce390db34843b9849ccb4e2",
+      "sha256": "72667de5f90ec66e0b5fa9719a1027581bde219d0fb6cf1a0c3cc0ce0278d688"
+    },
+    "Zeta23.Poisson.PaperFT": {
+      "module": "Yamamura.Research.WeilSource.Poisson.PaperFTCore",
+      "source": "zeta23/Zeta23/Poisson/PaperFT.lean",
+      "upstream_sha256": "a95d70cc4b994afd4d78bcbf71948a133e7212c2e0f18e775ffa1bc55dc38e93",
+      "sha256": "94b177a3a2dc86fcc0ec928a1ad1433aa9420a4f627529d122d3398809043506"
+    },
+    "Zeta23.Prelude.InstancePriorities": {
+      "module": "Yamamura.Research.WeilSource.Prelude.InstancePrioritiesCore",
+      "source": "zeta23/Zeta23/Prelude/InstancePriorities.lean",
+      "upstream_sha256": "2c9d2ee602987da89bbbe621149fad2b4a2476699f60535706a12b2fe9833f8e",
+      "sha256": "aa5de4d0933bbd64fb83d0ecda1e051334f003b85e4e623000f2234d56c01023"
+    },
+    "Zeta23.RvM.BacklundDefs": {
+      "module": "Yamamura.Research.WeilSource.RvM.BacklundDefsCore",
+      "source": "zeta23/Zeta23/RvM/BacklundDefs.lean",
+      "upstream_sha256": "83b7dcab714041eb8146a9b80f143ee7e6be7c742891074a638d7c2eaa4e1e95",
+      "sha256": "0c227bbe948579dd4a40db769f93ebccc54a35711313db779257624483fd98eb"
+    },
+    "Zeta23.RvM.CountByIntegral": {
+      "module": "Yamamura.Research.WeilSource.RvM.CountByIntegralCore",
+      "source": "zeta23/Zeta23/RvM/CountByIntegral.lean",
+      "upstream_sha256": "2a3bb9d814f6e3edc26015f6a6363439b827080c0d62aa348af7cf9bf4af665e",
+      "sha256": "459f36e2faee7a0cf0bb5f4947292b9aa7d259ec4757d400fb898619262f8ed8"
+    },
+    "Zeta23.RvM.Defs": {
+      "module": "Yamamura.Research.WeilSource.RvM.DefsCore",
+      "source": "zeta23/Zeta23/RvM/Defs.lean",
+      "upstream_sha256": "32662cdfc84f70be58210feaf6a7f8db3588565c74d52e030d1edb9ef32d8671",
+      "sha256": "ded1f7137409dcccce734d70876a6c0db0f0be0bcc6db38ec4592f17ad0f4c2e"
+    },
+    "Zeta23.RvM.Fold": {
+      "module": "Yamamura.Research.WeilSource.RvM.FoldCore",
+      "source": "zeta23/Zeta23/RvM/Fold.lean",
+      "upstream_sha256": "2f1ba3640d30c967327bb0aff86832bdb1d327fe9ee810ae40bd96c55e12131a",
+      "sha256": "e2fc7d73d71ea3fe4263af7658728bcf9a9f40ca1aa74b7bb8c4e8daf9e364d6"
+    },
+    "Zeta23.RvM.GammaSide": {
+      "module": "Yamamura.Research.WeilSource.RvM.GammaSideCore",
+      "source": "zeta23/Zeta23/RvM/GammaSide.lean",
+      "upstream_sha256": "1c1b862f6645e0f9d16872bc25c8e4e986258777ce3b3a67d4da9f2aa3149573",
+      "sha256": "201bdffe86204df41305fb9dd9645f7dc0e69b560568df71f11e39c755b7b9df"
+    },
+    "Zeta23.RvM.Halving": {
+      "module": "Yamamura.Research.WeilSource.RvM.HalvingCore",
+      "source": "zeta23/Zeta23/RvM/Halving.lean",
+      "upstream_sha256": "de1713457eee0763fdb1e02634939664d9ce000bb8e736f2c18b85425b7c5d30",
+      "sha256": "30f3277554c191814b5cb944e3d54c62b867fe03c2c3d446d821d31411b8aae7"
+    },
+    "Zeta23.RvM.LocalCount": {
+      "module": "Yamamura.Research.WeilSource.RvM.LocalCountCore",
+      "source": "zeta23/Zeta23/RvM/LocalCount.lean",
+      "upstream_sha256": "f23b7b226a62a7622e09bd867136faf00567e2c14a1fc697cf83b5aa5f065b45",
+      "sha256": "b801c50f4bca794d3499c8089979d986c7301d3df1da32712df95704bf9781ca"
+    },
+    "Zeta23.RvM.ReZeroCount": {
+      "module": "Yamamura.Research.WeilSource.RvM.ReZeroCountCore",
+      "source": "zeta23/Zeta23/RvM/ReZeroCount.lean",
+      "upstream_sha256": "7e37c415190d1dc2a30ed85d23ede62243aaaa164cb3930cb9c11632bc33bb05",
+      "sha256": "48a5d77e5833dc52844a3ef5d70c41e26a83db2070d869a241f3a77205aecc97"
+    },
+    "Zeta23.RvM.ZetaGrowth": {
+      "module": "Yamamura.Research.WeilSource.RvM.ZetaGrowthCore",
+      "source": "zeta23/Zeta23/RvM/ZetaGrowth.lean",
+      "upstream_sha256": "91a33dcf908921bfaa05ec64f4c20f40d83593228f956d945cd71c272a98ef44",
+      "sha256": "e9e43c758f84a808332042f92f1a645b6ae76e83cc0c7b5c5bdeb887e3246193"
+    },
+    "Zeta23.Statement": {
+      "module": "Yamamura.Research.WeilSource.StatementCore",
+      "source": "zeta23/Zeta23/Statement.lean",
+      "upstream_sha256": "3458af8531decf948319517543f731dcdc2c5a7de47e9339f9a443530e60d205",
+      "sha256": "5e04742fe05507ecccb8f35e91da0e8a8d2d3006f49dd8c4533ad19855b276b5"
+    },
+    "Zeta23.Statement.Seam": {
+      "module": "Yamamura.Research.WeilSource.Statement.SeamCore",
+      "source": "zeta23/Zeta23/Statement/Seam.lean",
+      "upstream_sha256": "d16cbfbbfff2cfe3d4df0425957ae20fd1828d8faf39e70f11a2acd85b45c7e3",
+      "sha256": "9c63dafcad8d1cf4af7ad3e79564f5672ab7b99754883ee6f4f16892cd42a718"
+    },
+    "Zeta23.Statement.SeamClosed": {
+      "module": "Yamamura.Research.WeilSource.Statement.SeamClosedCore",
+      "source": "zeta23/Zeta23/Statement/SeamClosed.lean",
+      "upstream_sha256": "b2b03190fb3cf4520d273f8bdb9fc7a89939381c8aaff360e5845108b4d8b88d",
+      "sha256": "f97e3d86e26711d2c0b78f894d92d586e4c3c6f73636392a71a4a9ba82bc7138"
+    },
+    "Zeta23.Tail": {
+      "module": "Yamamura.Research.WeilSource.TailCore",
+      "source": "zeta23/Zeta23/Tail.lean",
+      "upstream_sha256": "3b189de1bec9e254e13b821d1596d430d47f115e1206b23f31a58d16656f1815",
+      "sha256": "cc92e7cb8d3015073f79e2d8e0d4a4dd43e4308b4b58e0bd8183fc3b82fe9e89"
+    },
+    "Zeta23.Tail.Basic": {
+      "module": "Yamamura.Research.WeilSource.Tail.BasicCore",
+      "source": "zeta23/Zeta23/Tail/Basic.lean",
+      "upstream_sha256": "073496f8fa3fe6e7166c4dadbb65c42478bd38bf485c7106b26edc41120b7947",
+      "sha256": "d7129a0053b8d7bd22b846a3e8ea34c3a10a8908f226092a563811d49b5b562d"
+    },
+    "Zeta23.Tail.Count": {
+      "module": "Yamamura.Research.WeilSource.Tail.CountCore",
+      "source": "zeta23/Zeta23/Tail/Count.lean",
+      "upstream_sha256": "737b90b4b51a1a68c0c36d924b06672b684cc8b144bd1511a569ebc2228b163d",
+      "sha256": "56710e6dcdbec26694712f321fbbe29070c1da7b7fe87757bd891527179e560f"
+    },
+    "Zeta23.ThmE.ContourChi": {
+      "module": "Yamamura.Research.WeilSource.ThmE.ContourChiCore",
+      "source": "zeta23/Zeta23/ThmE/ContourChi.lean",
+      "upstream_sha256": "fece3bfc902080bfa5e588b3af67982e1bde6f5c0f02324279a9ab34d4beed8a",
+      "sha256": "1da26c7c917bed3019eb4dd941241dd75e770ee980aa29bfda9bbd243c957147"
+    },
+    "Zeta23.ThmE.CountByIntegralChi": {
+      "module": "Yamamura.Research.WeilSource.ThmE.CountByIntegralChiCore",
+      "source": "zeta23/Zeta23/ThmE/CountByIntegralChi.lean",
+      "upstream_sha256": "b385ea789543a5e9e88d6676a7f732ead433c08b0f70b989b041b5c3a40d2e8f",
+      "sha256": "c148fb09eb7e38cef9de5d26aeebd8a1bfc62bc30cb4f2587828eb30c602b057"
+    },
+    "Zeta23.ThmE.EFLitChi": {
+      "module": "Yamamura.Research.WeilSource.ThmE.EFLitChiCore",
+      "source": "zeta23/Zeta23/ThmE/EFLitChi.lean",
+      "upstream_sha256": "f6e928d088ccaf175a23753561a85e03612f491f094cf837c52096c1b94a7a9b",
+      "sha256": "5c079b96d8e5e83fcfad9c29eec5099e8ac896133bd9b17145e11a920298aa72"
+    },
+    "Zeta23.ThmE.FoldChi": {
+      "module": "Yamamura.Research.WeilSource.ThmE.FoldChiCore",
+      "source": "zeta23/Zeta23/ThmE/FoldChi.lean",
+      "upstream_sha256": "e507df99c23df94399c00d6ed8442552ba4ed9a8ae31cd2a3a9ed6d36482719f",
+      "sha256": "5445a76fdb0c78b1270da3b633032f3f7ecbdcf1754e2f4eedc8fa9c4993d563"
+    },
+    "Zeta23.ThmE.FullLineChi": {
+      "module": "Yamamura.Research.WeilSource.ThmE.FullLineChiCore",
+      "source": "zeta23/Zeta23/ThmE/FullLineChi.lean",
+      "upstream_sha256": "f9fe0a8dde95b39c68f5b458f559e8632a061c8f0179e4bbaaf888c491111248",
+      "sha256": "f05508409c44e14b862f3dfe4aca4d9148a3617c2ad3284e7a31769e416926f9"
+    },
+    "Zeta23.ThmE.FullLineChiAssembly": {
+      "module": "Yamamura.Research.WeilSource.ThmE.FullLineChiAssemblyCore",
+      "source": "zeta23/Zeta23/ThmE/FullLineChiAssembly.lean",
+      "upstream_sha256": "aca3905ef56e4ed777cf5d7c90a77c2c370650422192a6cc8c937f070dca47a0",
+      "sha256": "69c1b043732ab60f4dcb45b2d4c5d21a399c9e73cb3fb62dddef9a35fca49b23"
+    },
+    "Zeta23.ThmE.FullLineChiFold": {
+      "module": "Yamamura.Research.WeilSource.ThmE.FullLineChiFoldCore",
+      "source": "zeta23/Zeta23/ThmE/FullLineChiFold.lean",
+      "upstream_sha256": "5f4e3a105f07350a6bee22cbdde1bcf5cb766f50a5580f940693570b80be0fbb",
+      "sha256": "647d83b72054fe640df606c54548d00232368d1a09758d6a33bf157abe248789"
+    },
+    "Zeta23.ThmE.FullLineChiProof": {
+      "module": "Yamamura.Research.WeilSource.ThmE.FullLineChiProofCore",
+      "source": "zeta23/Zeta23/ThmE/FullLineChiProof.lean",
+      "upstream_sha256": "44555fa69befdc933a871ea6212c97aa494d4282a8584552eaa43ea1ac6bd3b5",
+      "sha256": "9ba9f44f10beac04577ec08bed957fd9616a6a3ea39e5425117a396dac4d9ec7"
+    },
+    "Zeta23.ThmE.GammaFactsChiProof": {
+      "module": "Yamamura.Research.WeilSource.ThmE.GammaFactsChiProofCore",
+      "source": "zeta23/Zeta23/ThmE/GammaFactsChiProof.lean",
+      "upstream_sha256": "4c54051657ac81fa4604b55cf333f6076df90aae4fc6258e41a9544bff81e76a",
+      "sha256": "7f13a87ec8a3fc4a5c9de43e3a6d8916bcbcfd94f1b7b60ff94952d7094fa1d9"
+    },
+    "Zeta23.ThmE.GammaSideChi": {
+      "module": "Yamamura.Research.WeilSource.ThmE.GammaSideChiCore",
+      "source": "zeta23/Zeta23/ThmE/GammaSideChi.lean",
+      "upstream_sha256": "c94f43c09f47893bf9ba6afb5e668c8482d6878c1a2189ba12582a393c5dca8e",
+      "sha256": "832061ebf6282c1a5d4745ff5d632ac6f58d8a4510938431572d1744a3dfc8bc"
+    },
+    "Zeta23.ThmE.HorizontalChi": {
+      "module": "Yamamura.Research.WeilSource.ThmE.HorizontalChiCore",
+      "source": "zeta23/Zeta23/ThmE/HorizontalChi.lean",
+      "upstream_sha256": "3408e90d124135c0dd46178cefa1aab6d69281a430f354a81812b006226b18a5",
+      "sha256": "6fe3a654fef623dccd7f61a48453525aaeb17d150a4436977e2755431ab9fd68"
+    },
+    "Zeta23.ThmE.Hypotheses": {
+      "module": "Yamamura.Research.WeilSource.ThmE.HypothesesCore",
+      "source": "zeta23/Zeta23/ThmE/Hypotheses.lean",
+      "upstream_sha256": "71e110346f37789777718d6b9e4ff68e41b4a726a3efe47a3803ecf89f2fad08",
+      "sha256": "f2ae693d9312464ed993b89b8fa679a5283c1f439dc1b89ac906faaf4d82cb43"
+    },
+    "Zeta23.ThmE.LGrowth": {
+      "module": "Yamamura.Research.WeilSource.ThmE.LGrowthCore",
+      "source": "zeta23/Zeta23/ThmE/LGrowth.lean",
+      "upstream_sha256": "9eaf95806a3d5ac076aa5c91cbd7807be7fc93de2b8fa8519d65e66befe5e57f",
+      "sha256": "2d1ceba201f717e3cb6f95cd21de75eec9d5e1c5de6f995c6fdc72167b29e2df"
+    },
+    "Zeta23.ThmE.LandauChi": {
+      "module": "Yamamura.Research.WeilSource.ThmE.LandauChiCore",
+      "source": "zeta23/Zeta23/ThmE/LandauChi.lean",
+      "upstream_sha256": "0b9437106b00587b9e4381232d3f0673be62a3b6a9900aa04b3e9d8b495d6f40",
+      "sha256": "0f19a48bfa9db42b02db9788876ad6370a435940eccdba53278d015b725bc16a"
+    },
+    "Zeta23.ThmE.LocalCountChi": {
+      "module": "Yamamura.Research.WeilSource.ThmE.LocalCountChiCore",
+      "source": "zeta23/Zeta23/ThmE/LocalCountChi.lean",
+      "upstream_sha256": "51534ee6d2d9866e34186d23d55cf97efb8c7011dbd6e4e01b2f996c62e6d2c2",
+      "sha256": "133fcea5c393b261fcf2e93a3980b05de8c26422bc94afe7199911738a79fca6"
+    },
+    "Zeta23.ThmE.MainChi": {
+      "module": "Yamamura.Research.WeilSource.ThmE.MainChiCore",
+      "source": "zeta23/Zeta23/ThmE/MainChi.lean",
+      "upstream_sha256": "5cf5e43bc377eb132f0dcc001bb94b0a4d4e398b61670c5b8cfbd6c1d59629d9",
+      "sha256": "4f0834ca4ee6444b979a2b5bcc8b489df4d45a2f5c7e85c726ab7948434eaaee"
+    },
+    "Zeta23.ThmE.SeamL": {
+      "module": "Yamamura.Research.WeilSource.ThmE.SeamLCore",
+      "source": "zeta23/Zeta23/ThmE/SeamL.lean",
+      "upstream_sha256": "7ae031e5189cf51808c82913a3fb866e95458ee1be204131336665d3aee2df9b",
+      "sha256": "59c93d291fdf3cd9aabc64d29d7548b628bd98a3af7d95429d9536ef65879ccd"
+    },
+    "Zeta23.ThmE.Statement": {
+      "module": "Yamamura.Research.WeilSource.ThmE.StatementCore",
+      "source": "zeta23/Zeta23/ThmE/Statement.lean",
+      "upstream_sha256": "2501cf165507ebf8c4a3b06e7e7ca274050fe05dcd3ec068ebf5999bbe2c5368",
+      "sha256": "06dbe9a1176287124bf6b1f33683da090194489fccf24af07e77771e8ab098c0"
+    },
+    "Zeta23.ThmE.VerticalLineChi": {
+      "module": "Yamamura.Research.WeilSource.ThmE.VerticalLineChiCore",
+      "source": "zeta23/Zeta23/ThmE/VerticalLineChi.lean",
+      "upstream_sha256": "82b00f242d980dc5510a285888b901c0e36af1eb02f19ef5d71d00900bcdf4e7",
+      "sha256": "2f072efc7f3d72e0fb87a503b1f4a7baeb276d547c1e5b8bfc2869ea7871be99"
+    },
+    "Zeta23.WeilEF.Contour": {
+      "module": "Yamamura.Research.WeilSource.WeilEF.ContourCore",
+      "source": "zeta23/Zeta23/WeilEF/Contour.lean",
+      "upstream_sha256": "a3940e639287e7ce10ca73853000c2c61edf8a2ed4748974e331d6df0ac68a5d",
+      "sha256": "eeb65cce86e3de3fcaa078e21dd9cbb33d6867485741748f361c9f73449952c9"
+    },
+    "Zeta23.WeilEF.FullLine": {
+      "module": "Yamamura.Research.WeilSource.WeilEF.FullLineCore",
+      "source": "zeta23/Zeta23/WeilEF/FullLine.lean",
+      "upstream_sha256": "ae4bdd8b6fb5ad3f0b4bf0b951cd7d19802240f255b4d963d0ce96c8ed37e1a0",
+      "sha256": "bdbd4de9930f780a9459de9046c01cb5a794e3d2f6578a183163853bef838240"
+    },
+    "Zeta23.WeilEF.FullLineAssembly": {
+      "module": "Yamamura.Research.WeilSource.WeilEF.FullLineAssemblyCore",
+      "source": "zeta23/Zeta23/WeilEF/FullLineAssembly.lean",
+      "upstream_sha256": "eaeb9735aa17afa42b3dd6c2e2e25fb5c725f7959c30e4cb46a3e7a9228ce81f",
+      "sha256": "b215f1b50d5abaf1bf9af64aa7fefda46b1cbfd834a1dd00302084ca67e1d15a"
+    },
+    "Zeta23.WeilEF.GammaRBracket": {
+      "module": "Yamamura.Research.WeilSource.WeilEF.GammaRBracketCore",
+      "source": "zeta23/Zeta23/WeilEF/GammaRBracket.lean",
+      "upstream_sha256": "3b9d237b07e090f4f25cd11a2b54a74ae0fd561779511b55dd2763691d427c24",
+      "sha256": "08d9c9d64a0b68421a1656ea0a90c07e833577a47a4a2c85e3431e007bf55370"
+    },
+    "Zeta23.WeilEF.GoodHeights": {
+      "module": "Yamamura.Research.WeilSource.WeilEF.GoodHeightsCore",
+      "source": "zeta23/Zeta23/WeilEF/GoodHeights.lean",
+      "upstream_sha256": "24a22156d99341d701adb4a220bccd1682f8477fed95c27cc6e859f52eca9c3d",
+      "sha256": "6fcb89add10dda4d069dd46bee53794b71473a1b746ce606753842e2f6e78e0c"
+    },
+    "Zeta23.WeilEF.Horizontal": {
+      "module": "Yamamura.Research.WeilSource.WeilEF.HorizontalCore",
+      "source": "zeta23/Zeta23/WeilEF/Horizontal.lean",
+      "upstream_sha256": "60fa56485acfedf5d0ec0e9bf7f6cf6b42ca453432bcc3271ed25668ad606667",
+      "sha256": "cbbdf67e67d8b08f85a7377db5cff2d6312536e6d5fad52be4aa88341969e6c0"
+    },
+    "Zeta23.WeilEF.Landau": {
+      "module": "Yamamura.Research.WeilSource.WeilEF.LandauCore",
+      "source": "zeta23/Zeta23/WeilEF/Landau.lean",
+      "upstream_sha256": "f1f4ac5dffd80092c8e27481e3cd177b2c83937125130c16b1ee56d31c4d89fb",
+      "sha256": "e861485c61bb55e01d95586dbbccb9abb69cc46d28468abc3438812f275ebf8a"
+    },
+    "Zeta23.WeilEF.Main": {
+      "module": "Yamamura.Research.WeilSource.WeilEF.MainCore",
+      "source": "zeta23/Zeta23/WeilEF/Main.lean",
+      "upstream_sha256": "c4899fd268f4219903430537dbd74fb0dd8750cb411fc90d69c3a01a5648dbb0",
+      "sha256": "5661aac86c452e4524ed06ad286db672f1bf528ea5ce7de44db64da7d4aa2759"
+    },
+    "Zeta23.WeilEF.VerticalLine": {
+      "module": "Yamamura.Research.WeilSource.WeilEF.VerticalLineCore",
+      "source": "zeta23/Zeta23/WeilEF/VerticalLine.lean",
+      "upstream_sha256": "2df131b682e2a2bcee51de18059c4e336a94fa5900f9e47399031a195bdcbfcf",
+      "sha256": "34214e0635ce5b03e3f0c7c1b50f77bf1afb1f092535bdb1ced458440afba8c8"
+    },
+    "Zeta23.WeilEF.XiLogDeriv": {
+      "module": "Yamamura.Research.WeilSource.WeilEF.XiLogDerivCore",
+      "source": "zeta23/Zeta23/WeilEF/XiLogDeriv.lean",
+      "upstream_sha256": "ff98bfa205ba351b510a68fdae02a695a4671091b5e3c33509e37412a4b1bd9f",
+      "sha256": "ff3a0db9ef002d4b95439dcdfbd12f12bf5fd3a61f6a23b8d1a9ed394363fc61"
+    },
+    "Zeta23.WeilEF.ZeroSumLimit": {
+      "module": "Yamamura.Research.WeilSource.WeilEF.ZeroSumLimitCore",
+      "source": "zeta23/Zeta23/WeilEF/ZeroSumLimit.lean",
+      "upstream_sha256": "c7b260f4df56cb6e24cb606d80a62e86202ed95d92bfe4c732b3d913a1b859e5",
+      "sha256": "f64df0cdce46b342250b91e240c7b6329cd7f1432649ec46ccd9fc4ed2b0a574"
+    },
+    "Zeta23.WeilEF.ZeroSummability": {
+      "module": "Yamamura.Research.WeilSource.WeilEF.ZeroSummabilityCore",
+      "source": "zeta23/Zeta23/WeilEF/ZeroSummability.lean",
+      "upstream_sha256": "1379d830367ec69855fc21d18c9fc5f69393d032e5ff878e779177cf14b8caf8",
+      "sha256": "5687bb8fd4c51619967d3fed305bae3f425253c7f78c18506a69c5137c19b714"
+    },
+    "Zeta23.WeilEF.ZeroSummabilityGen": {
+      "module": "Yamamura.Research.WeilSource.WeilEF.ZeroSummabilityGenCore",
+      "source": "zeta23/Zeta23/WeilEF/ZeroSummabilityGen.lean",
+      "upstream_sha256": "8df4240223c409e9c762c2c8d01aab1fc40e784a4028a4818a62daf6f7b9ced4",
+      "sha256": "80b815dee85216919be08267326d105c6bcfb708adf7f04eb88ea11493c8a375"
+    },
+    "Zeta23.ZetaReflect": {
+      "module": "Yamamura.Research.WeilSource.ZetaReflectCore",
+      "source": "zeta23/Zeta23/ZetaReflect.lean",
+      "upstream_sha256": "ffd9ae4718636d898462b0d31625122f0064256b5910250a3e45f7298d75db63",
+      "sha256": "e9c751080cf77a98dc73112c3172f7a2b87d4fe9fa04f931fcd718bb51ebcbc8"
+    }
+  }
+}

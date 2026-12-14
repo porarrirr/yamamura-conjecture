@@ -669,6 +669,122 @@
       ],
       "module": "Yamamura.Research.WeilSourceBridge",
       "declaration": "Yamamura.Research.WeilNormalization.conjecture_of_zeros_and_conductor436port"
+    },
+    "nonreal-zeta-strip": {
+      "title": "ζ は開区間 (0,1) 内の実数では消えない",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.WeilNonreal",
+      "declaration": "Yamamura.Research.WeilNonreal.zeta_real_strip"
+    },
+    "nonreal-shift-sign": {
+      "title": "実零点の重複度を含む中央・移動後のスプラインの両寄与は非負",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.WeilNonreal",
+      "declaration": "Yamamura.Research.WeilNonreal.real_terms_favourable"
+    },
+    "nonreal-obstruction": {
+      "title": "非平方次数の算術残余から ζ またはその平方自由部分の二次指標の非実右側零点を得る",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "nonreal-zeta-strip",
+        "nonreal-shift-sign",
+        "compact-weil",
+        "cubic-arch",
+        "cubic-transform",
+        "triangle-count"
+      ],
+      "linked": [
+        "nonreal-zeta-strip",
+        "nonreal-shift-sign",
+        "compact-weil",
+        "cubic-arch",
+        "cubic-transform",
+        "triangle-count"
+      ],
+      "module": "Yamamura.Research.WeilNonreal",
+      "declaration": "Yamamura.Research.WeilNonreal.residual_obstruction"
+    },
+    "nonreal-failed-degree": {
+      "title": "残余奇平方以外での固定目標の反例は 1/2 < Re z < 1 の非実零点を必要とする",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "nonreal-obstruction",
+        "degree-iff",
+        "complete-small",
+        "all-even",
+        "odd-prefix"
+      ],
+      "linked": [
+        "nonreal-obstruction",
+        "degree-iff",
+        "complete-small",
+        "all-even",
+        "odd-prefix"
+      ],
+      "module": "Yamamura.Research.WeilNonreal",
+      "declaration": "Yamamura.Research.WeilNonreal.counterexample_forces_nonreal"
+    },
+    "nonreal-zero-free": {
+      "title": "ζ と正の奇基本判別式のヤコビ指標で 1/2 < Re z < 1 の非実零点を排除する（実零点の制約なし）",
+      "issue": 872,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
+    "nonreal-outside-residual": {
+      "title": "上記の非実零点を排除すれば、残余奇平方を除く全正次数で対称群を得る",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "nonreal-failed-degree",
+        "nonreal-zero-free"
+      ],
+      "linked": [
+        "nonreal-failed-degree"
+      ],
+      "module": "Yamamura.Research.WeilNonreal",
+      "declaration": "Yamamura.Research.WeilNonreal.outside_residual"
+    },
+    "nonreal-equivalence": {
+      "title": "上記の非実零点を排除すれば、固定目標は残余奇平方の判別式非平方性と同値",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "nonreal-obstruction",
+        "global-iff",
+        "nonreal-zero-free"
+      ],
+      "linked": [
+        "nonreal-obstruction",
+        "global-iff"
+      ],
+      "module": "Yamamura.Research.WeilNonreal",
+      "declaration": "Yamamura.Research.WeilNonreal.residual_equivalence"
+    },
+    "nonreal-endpoint": {
+      "title": "限定した非実零点条件と残余の全導手積の奇付値から固定目標を得る",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "nonreal-equivalence",
+        "odd-conductor-reduction",
+        "nonreal-zero-free",
+        "odd-residual-witness"
+      ],
+      "linked": [
+        "nonreal-equivalence",
+        "odd-conductor-reduction"
+      ],
+      "module": "Yamamura.Research.WeilNonreal",
+      "declaration": "Yamamura.Research.WeilNonreal.conditional_target"
     }
   }
 }

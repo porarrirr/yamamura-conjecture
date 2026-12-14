@@ -4,6 +4,7 @@
 Exploration, graph node `odd-composite-witness`. A paper argument for [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871).
 Compare [#712](https://github.com/porarrirr/yamamura-conjecture/pull/712)
 and [#811](https://github.com/porarrirr/yamamura-conjecture/pull/811).
+See also the [uniform lower-packet parity cut](periodic-cauchy-parity-cut.md).
 The three algebraic steps in [PeriodicCauchy.lean](../../Yamamura/Research/PeriodicCauchy.lean) are indicated explicitly below.
 
 Write $F_n(X)=1+\sum_{i=1}^n X^i/i$. Let $n=tu$, with $t,u$ odd,

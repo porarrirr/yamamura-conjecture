@@ -4,7 +4,8 @@ Run with Python 3.12 and python-flint 0.9.0. No sampled primes are used.
 See research/strategies/periodic-cauchy-fibres.md for the proof.
 """
 
-from math import isqrt, prod
+from functools import lru_cache
+from math import gcd, isqrt, prod
 
 from flint import fmpq, fmpq_mat, fmpz, nmod_poly
 
@@ -104,7 +105,122 @@ def check_ramified(n, t):
         assert h.gcd(target) == 1
 
 
+def is_prime(n):
+    return n >= 2 and all(n % d for d in range(2, isqrt(n) + 1))
+
+
+@lru_cache(maxsize=None)
+def factors(n):
+    out = []
+    d = 2
+    while d * d <= n:
+        a = 0
+        while n % d == 0:
+            n //= d
+            a += 1
+        if a:
+            out.append((d, a))
+        d += 1
+    if n > 1:
+        out.append((n, 1))
+    return tuple(out)
+
+
+def valuation(n, q):
+    a = 0
+    while n % q == 0:
+        n //= q
+        a += 1
+    return a
+
+
+@lru_cache(maxsize=None)
+def order(p, n):
+    """Use Euler phi and modular powering, not an assumed lifting formula."""
+    h = prod((q - 1) * q**(a - 1) for q, a in factors(n))
+    assert pow(p, h, n) == 1
+    for r, _ in factors(h):
+        while h % r == 0 and pow(p, h // r, n) == 1:
+            h //= r
+    return h
+
+
+def check_order_cut():
+    """Independent finite checks of the order ratio, not a proof by enumeration."""
+    primes = [p for p in range(2, 128) if is_prime(p)]
+    total = ramified = above = cross = 0
+    for m in range(3, 602, 2):
+        n = m * m
+        fac = factors(m)
+        choices = []
+        large = []
+        candidate = n + 1
+        while len(large) < 2:
+            if is_prime(candidate):
+                large.append(candidate)
+            candidate += 1
+        for q, a in fac:
+            z = max((valuation(r - 1, q) for r, _ in fac if r != q), default=0)
+            if a <= z:
+                continue
+            t, R = q**a, q**(a - z)
+            b = m // t
+            choices.append(R)
+            divisors = [1]
+            for r, e in factors(b):
+                divisors = [v * r**j for v in divisors for j in range(2 * e + 1)]
+            for p in sorted(set(primes + large)):
+                if p == q or pow(p, q - 1, q * R) == 1:
+                    continue
+                if p <= n:
+                    if 2 * b <= t + 1:
+                        assert 2 * leading_band(n, p) < (t + 1)**2
+                    else:
+                        assert b * b >= t and n <= b**4 * t
+                for e in divisors:
+                    ep = e // p**valuation(e, p)
+                    assert order(p, t * t * ep) == t * order(p, t * ep)
+                    total += 1
+                    ramified += int(e != ep)
+                    above += int(p > n)
+                    cross += int(z > 0)
+        best = max(choices)
+        assert best >= max(q for q, _ in fac)
+        assert all(q**a <= best**2 for q, a in fac)
+    counts = total, ramified, above, cross
+    print(f"order checks (total, p | e, p > n, z > 0): {counts}", flush=True)
+    assert counts == (45484, 1200, 2967, 1227)
+
+
+def check_lower_witness(q, p, x, digit):
+    """Check the lower packet only, using a singleton and the first divided digit."""
+    n, u = 9 * q**2, 9 * q
+    assert is_prime(p) and n % p != 0 and pow(p, q - 1, q*q) != 1
+    assert 1 < x < p and pow(x, u, p) == 1
+    scale = 1
+    while scale <= n // p:
+        scale *= p
+    modulus = p * p
+    coeff = [0] * u
+    coeff[0] = scale % p
+    value = scale % modulus
+    power = 1
+    for j in range(1, n + 1):
+        common = gcd(scale, j)
+        term = (scale // common) * pow(j // common, -1, modulus)
+        coeff[j % u] = (coeff[j % u] + term) % p
+        power = power * x % modulus
+        value = (value + term * power) % modulus
+    assert nmod_poly(coeff, p).gcd(nmod_poly([1] * u, p)) == nmod_poly([-x, 1], p)
+    assert value == digit * p and 0 < digit < p
+    print(f"lower packet: n={n} p={p} x={x} digit={digit}", flush=True)
+
+
 def main():
+    check_order_cut()
+    check_lower_witness(19, 229, 53, 220)
+    check_lower_witness(79, 1324158817, 216181932, 408145211)  # #711
+    check_lower_witness(109, 9811, 761, 3444)
     check_seven_bands()
     # At small sizes compare every eliminated tail entry and both full
     # determinant identities, including the sign from exchanging blocks.

@@ -86,6 +86,13 @@
 | 全ての対象次数で ζ と二次指標の各々の正寄与の有限和を 3√n/400 以下に抑える (`packet-small`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 限定した非実零点の排除から有限和条件が従う（逆は主張しない） (`packet-small-from-zeros`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.WeilPacket.smallPackets_of_restricted` | `nonreal-zero-free` (予定) |
 | 有限和条件だけを仮定すれば、固定目標は残余奇平方の判別式非平方性と同値 (`packet-equivalence`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.WeilPacket.packet_equivalence` | `packet-obstruction` (参照確認済み), `global-iff` (参照確認済み), `packet-small` (予定) |
+| 固定平滑関数の複素零点和は各原始指標について絶対収束する (`fixed-amplitude`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.WeilSplit.amplitude_summable` | `weil-zeta-source` (参照確認済み), `weil-primitive-source` (参照確認済み), `cubic-smooth` (参照確認済み) |
+| 複素変換から有限和の各寄与を 4√n 倍の減衰包絡で抑える (`fixed-envelope`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.WeilSplit.defect_le` | — |
+| 各原始指標を固定すると包絡の和は任意の有限零点集合について一様に 0 に収束する (`fixed-vanishing`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.WeilSplit.uniform_small` | `fixed-amplitude` (参照確認済み) |
+| 原始指標を固定すれば十分大きい次数で正寄与が閾値 3√n/400 を超えることはない (`fixed-packets`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.WeilSplit.eventually_no_packet` | `fixed-envelope` (参照確認済み), `fixed-vanishing` (参照確認済み) |
+| 任意の上限 B に対し、十分大きい次数の残余奇平方以外の反例は、導手 B 超の二次指標に閾値を超える正寄与を必要とする (`fixed-escape`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.WeilSplit.counterexample_escape` | `fixed-packets` (参照確認済み), `packet-obstruction` (参照確認済み), `nonreal-failed-degree` (参照確認済み) |
+| 平方自由核が 1 より大きく一定の上限以下なら、十分大きい全次数でガロア群は対称群に同型（閾値非明示） (`fixed-bounded`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.WeilSplit.symmetric_bounded` | `fixed-escape` (参照確認済み) |
+| 平方自由な各 d > 1 に対し、十分大きい全ての t で次数 d·t² のガロア群は対称群に同型 (`fixed-kernel`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.WeilSplit.symmetric_fixed` | `fixed-bounded` (参照確認済み) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

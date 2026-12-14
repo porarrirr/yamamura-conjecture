@@ -63,11 +63,18 @@ def replay_modules(modules, env):
         run("lake", "env", "leanchecker", "--verbose", module, env=env)
 
 
+def vendored_lean_roots():
+    return (ROOT / "vendor" / "grh",)
+
+
 def project_modules(*, check_sources=True):
     modules = []
     if (ROOT / "Yamamura").is_symlink():
         raise SystemExit("Yamamura/ must be a real directory.")
     for directory, subdirectories, files in os.walk(ROOT):
+        if any(Path(directory).is_relative_to(vendored) for vendored in vendored_lean_roots()):
+            subdirectories[:] = []
+            continue
         subdirectories[:] = sorted(set(subdirectories) - {".git", ".lake", "__pycache__"})
         if Path(directory).is_relative_to(ROOT / "Yamamura"):
             for name in subdirectories:

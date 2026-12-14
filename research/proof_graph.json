@@ -17,6 +17,33 @@
       "linked": [],
       "evidence": "[仮定と適用範囲](research/strategies/route-audit.md)"
     },
+    "first-band-finite-131072": {
+      "title": "非平方合成数 n ≡ 1 mod 4 で第1帯域の証人を得る（n < 131,072、#223）",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.AlternateCutoff",
+      "declaration": "Yamamura.Research.QuadWindow.finite_band_131071"
+    },
+    "first-band-beta-estimate": {
+      "title": "二次重みつき差に対する BetaEstimate を固定環境で無条件に供給する",
+      "issue": 872,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
+    "first-band-beta-all": {
+      "title": "BetaEstimate を仮定し全ての非平方 n ≡ 1 mod 4 で第1帯域の証人を得る",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "first-band-beta-estimate"
+      ],
+      "linked": [],
+      "module": "Yamamura.Research.QuadWindow",
+      "declaration": "Yamamura.Research.QuadWindow.all_firstBand_of_beta"
+    },
     "residual-parity": {
       "title": "正整数 a,b,r,s で a²r b²s が非平方 ⇔ r,s を最大公約数で割った少なくとも一方に奇付値がある",
       "issue": 1,

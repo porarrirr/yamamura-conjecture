@@ -126,7 +126,7 @@ def contact_rows(n, p, k, b, prefix2, rows):
         lower = sum(pow(z, i, p) * pow(i, -1, p)
                     for i in range(1, prefix2 + 1) if i % p)
         assert top % p == 0 and (top // p + lower) % p == u and u != 0
-    assert g == wanted and g.degree() == 2
+    assert g == wanted and g.degree() == len(rows)
     return {d for d, _, _ in rows}
 
 
@@ -164,6 +164,58 @@ def two_tree_control():
     assert 3 * (pow(2, n, p) + 1) % p == 2
     assert bit(2, p) == bit(projected(n, p, K)[1], p) == 1
     print("Independent full witness at 53: raw 2, so NOT residual")
+    defect_control(n, K, Q, S, support)
+
+
+def defect_control(n, K, Q, S, support):
+    """A singular six-by-six matrix, with capacity exactly 3 over ALL labels."""
+    more = (11, 27, 135)
+    T = (67, 163, 271)
+    rows = [
+        (57, 31, 2128, [(11, 40, 38)]),
+        (47, 41, 6722, [(27, 65, 62)]),
+        (43, 9, 2532, [(135, 103, 49)]),
+    ]
+    for p, args, d in zip(T, rows, more, strict=True):
+        assert contact_rows(n, p, *args) == {d}
+    U = K + more
+    # Keep the Q signs; the last three probes are pairs of valuation parities.
+    paired = ((67, 271), (163, 271), (67, 163))
+    low = dict(zip(S, support, strict=True))
+    low.update({p: {d} for p, d in zip(T, more, strict=True)})
+
+    def x(p):
+        return sum((d in low[p]) << i for i, d in enumerate(U))
+
+    def y(p):
+        return [bit(p, q) for q in Q] + [int(p in pair) for pair in paired]
+
+    raw = [projected(n, q, U) for q in Q]
+    assert all(bit(w, q) == 0 for (_, w), q in zip(raw, Q, strict=True))
+    M = [bits(v, q) for (v, _), q in zip(raw, Q, strict=True)]
+    M += [x(p) ^ x(q) for p, q in paired]
+    assert M == [61, 38, 2, 40, 48, 24] and rank(M) == 5
+    # Each paired bit also vanishes on the full product: both depths are 1.
+    assert all(len(low[p]) == 1 for p in T)
+    # Genuine edges cannot use T: each is a singleton on all conductors.
+    # Every other label is zero in the last three coordinates. Hence k <= 3.
+    # The three genuine S edges still form a low-to-root star. Hence k >= 3.
+    assert [x(p) for p in S] == [1, 2, 4]
+    assert all(len(low[p].difference(U)) == 1 for p in S)
+    assert rank([sum(v << i for i, v in enumerate(y(p))) for p in S]) == 3
+    expected = [
+        [61, 38, 2, 40, 48, 24],
+        [53, 38, 10, 32, 48, 16],
+        [53, 38, 10, 32, 32, 0],
+        [53, 6, 42, 0, 0, 0],
+    ]
+    ranks = [rank(M)]
+    for p, target in zip(T, expected[1:], strict=True):
+        M = [v ^ (x(p) if z else 0) for v, z in zip(M, y(p), strict=True)]
+        assert M == target
+        ranks.append(rank(M))
+    assert ranks == [5, 5, 4, 3]
+    print("Nested deletions: ranks", ranks, "k = 3; defects", [r - 3 for r in ranks])
 
 
 if __name__ == "__main__":

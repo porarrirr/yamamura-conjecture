@@ -1,13 +1,13 @@
 # Distinct labelled collisions forced by an actual conductor minor
 
-Refs #871, #260, #255, #272, #908, #917. This is a conditional
-pointwise obstruction, not a proof that a minor exists or that a
+Refs #871, #260, #255, #272, #376, #395, #406, #908, #917. This is a conditional
+pointwise obstruction, not a proof that a useful minor exists or a
 collision tree is impossible at every residual degree. It changes
 neither the fixed target nor the graph. Base f03c66209b2ae7667d3f4849f5307fc3eaca7c2f.
 
 Let n=m^2 for odd m>=3. Put R_d=abs Res(Phi_d,L_n F_n), d>1
-dividing n, W=product R_d. The nonzero hypothesis on W in the
-Lean interface is explicit. Choose ANY set K of t packet indices,
+dividing n, W=product R_d. The initial Lean statements take nonvanishing explicitly;
+the quantitative extension below discharges it. Choose ANY set K of t packet indices,
 including nonsquarefree indices if desired. Label each integer
 u>0 by t signs c_j(u) in F_2, additive under multiplication.
 For example one may use valuation parity or the quadratic sign of
@@ -235,3 +235,164 @@ an actual nonzero minor after any deletions used in the argument,
 and an arithmetic obstruction to a linked tree on that same
 remaining support. Neither #917's varying-family independence
 nor #908's scalar-free controls supply these facts.
+
+## Follow-up: an unconditional rank-minus-capacity bound
+
+Base for this follow-up: #919 at
+d3d88bb265691b70a94e87d6bb8cdaadf23d177c.
+The paper argument in [#406](https://github.com/porarrirr/yamamura-conjecture/blob/d6368608833b391693122828d32cef9c96545193/research/strategies/residual-smith-rainbow-forest.md)
+already proves the rooted rainbow forest under the square
+hypothesis and includes lcm budgets. The initial part of this
+module formalizes the previously unformalized simultaneous-minor,
+multilinearity and rooted-cut steps for one contracted root, with
+the actual conductor endpoint. It does not formalize all of #406's
+other claims. Compare [#376](https://github.com/porarrirr/yamamura-conjecture/blob/b7bb127879e3af550dbe858a4af83cd03b226d19/research/strategies/joint-character-labelled-cancellation-dual.md)
+for the joint edge span and #395 for prime-wise clique constraints.
+
+The extension below assumes neither that W is a square nor that
+the observed matrix is nonsingular. Its conclusion counts distinct
+odd valuations of the FULL product, even when other labels really
+do cancel. It is independent of GRH. It need not give a positive
+count at every root.
+
+### Exact statement
+
+Keep the same notation, including the root for all packets outside
+K. Let D be any finite deletion set and s=Omega \ D. Define
+
+    M_D = M - sum_{p in D intersect Omega} x_p y_p^T
+        = sum_{p in s} x_p y_p^T,                 r = rank(M_D).
+
+The sign family is indexed by K, as in the Lean type. It is
+permissible to pad it with zero signs or linear combinations.
+M_D and its rank depend on the chosen rows K, probes and deletions,
+not on a free choice of signs for omitted packets. Changing K
+changes the contraction and generally the support as well.
+
+For a prime p in s, call (a,b) a genuine pair when a and b are
+different buckets, both of odd p-valuation. A root occurrence
+requires **odd total omitted depth**, not mere omitted support.
+Let k be the maximum j in {0,...,|s|} with this property:
+
+* There are j distinct prime labels from s, each with a genuine pair.
+* For these same labels each of three families of columns is
+  independent over the two-element field: the low depths x_p,
+  the prime signs y_p, and the root-deleted edge columns e_b-e_a
+  (where e_root=0).
+
+This is ForestSize and capacity. It is the maximum over **all**
+such choices, not just one list encountered by a search. The
+definition neither requires even full valuations nor requires that
+the family extend to a basis or a tree. Thus even an edge on a
+three-way odd support is counted if eligible. The empty family
+works, so the maximum is defined even at zero rank.
+
+For every n, K contained in the nontrivial divisors of n,
+additive sign family and finite D, one has
+
+    #{p in s : v_p(W) is odd} >= max(0, r-k).
+
+Moreover one can select at least this many surviving primes with
+independent x_p and y_p and assign them distinct K-vertices of odd
+depth. These are actual_defect_bound and actual_defect_witnesses.
+The nonzero condition is discharged by all_packets_nonzero, using
+the existing binary monomial proof. For n an odd square, r>k
+gives the rational endpoint discr_not_isSquare_of_rank_excess.
+
+### Why singular matrices work
+
+Compress to the observed rank by matrices A and B such that
+A M_D B^T=I_r, using rank normal form. The simultaneous-minor
+lemma chooses r distinct prime labels giving nonsingular
+compressed matrices of A x_p and B y_p. Linear independence
+pulls back to the original vectors. For each label complete its
+low depth column to sum zero by appending minus the sum of the
+low coordinates. For an even full depth this is the true root
+coordinate. Use a marked low centre in this case. For an odd
+full depth it need not be the true coordinate. Use the root as
+centre in this case, even if its corrected mark vanishes.
+
+Expand the star sums **after applying A**. Multilinearity gives
+one edge per label whose images under A are independent, hence
+the original edge columns are independent. The even-depth labels
+give genuine edges. The others give auxiliary edges from the
+root to genuine marked low vertices, distinct since repeated
+edge columns violate independence. In particular the auxiliary
+edges never assert odd omitted depth. At most k selected labels
+have even full depth, proving the lower bound. At r<|K| the
+selected edges are a forest and need not form a spanning tree.
+
+The lemma capacity_le_of_cover allows an upper bound without
+finding an optimal forest. Take subspaces X,Y,E of the low,
+sign and edge spaces. Suppose every genuine pair at any label
+in s satisfies at least one of
+
+    x_p in X,    y_p in Y,    e_b-e_a in E.
+
+Then k <= dim X + dim Y + dim E by independence on each
+subfamily. One may cover a proven superset of candidates. For
+example, if a partition into c blocks of the |K|+1 vertices
+has every crossing label in a sign space of dimension h, take
+E to be the span of internal edges, of dimension |K|+1-c.
+This gives k <= |K|+1-c+h. The subspace bound is formal; the
+partition interpretation is a paper specialization.
+
+### What is bounded for the actual controls
+
+At 441 the 28 gcds make k=0 and rank 7 gives at least seven
+distinct odd full valuations. On the large example above with
+three probes and no deletions, the certified star gives k>=3
+and ambient dimension gives k<=3. Thus the deficit is zero,
+not a proof of squareness. Deleting S leaves rank 3 but the
+exact remaining capacity is **not** computed.
+
+To test a singular matrix with k>0 and r>k at the same large
+root, use the following extra singleton contacts. The same
+gcd and two-digit checks as above prove there are no other
+contacts, even over extensions, at each listed prime.
+
+    p      k    b      B     (order,z,u)
+    67    57   31   2128     (11,40,38)
+    163   47   41   6722     (27,65,62)
+    271   43    9   2532     (135,103,49)
+
+Enlarge K in order to (9,21,25,11,27,135). After the first
+three Q probes append v_67+v_271, v_163+v_271 and v_67+v_163
+modulo two. Each of these vanishes on W, as do the original
+three probes. These are additive signs in the stated sense.
+No genuine pair can use the three singleton labels, and all
+other labels have their last three sign coordinates zero.
+Thus k<=3 by the sign-space bound, over **all** primes, not
+only those checked in a finite range. The original three
+star labels attain 3, even after deleting any of the singleton
+labels. With the printed column convention the results are:
+
+    D                columns of M_D          r   k   r-k
+    empty            61 38  2 40 48 24       5   3    2
+    67               53 38 10 32 48 16       5   3    2
+    67,163           53 38 10 32 32  0       4   3    1
+    67,163,271       53  6 42  0  0  0       3   3    0
+
+The three extra probes were designed using known singletons;
+this is a control of the quantitative mechanism, not a new
+method for finding those primes. The examples make no assertion
+that this capacity is typical. The original nonsquare witness
+at 53 still excludes this root from the residual set.
+
+### Evidence boundary
+
+The pinned Lean 4.36.0 direct build, warnings as errors, took
+5.495 s, max RSS 2,132,312 KiB. Single-module kernel replay took
+2.651 s (child high-water mark 3,454,848 KiB). The axioms for
+completed_selection, capacity_le_of_cover, actual_defect_witnesses,
+actual_defect_bound and discr_not_isSquare_of_rank_excess are
+only propext, Classical.choice and Quot.sound. The checker tests
+the exact arithmetic inputs to these controls separately; the
+integer calculations are not Lean certificates. Use the same
+replay commands as above. No proof-graph, target or verification
+changes. Full repository verification is still unrun here.
+
+The outstanding pointwise task is to force r>k, or another
+witness, for every prescribed residual composite root. A theorem
+with an unconditionally valid but possibly zero lower bound does
+not resolve this task.

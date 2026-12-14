@@ -122,6 +122,24 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "contact-translation": {
+      "title": "三添字の接触テンソルの制限に単調な量は二層の独立な定数移動で不変",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ContactShear",
+      "declaration": "Yamamura.Research.ContactShear.invariant"
+    },
+    "prime-marked-units": {
+      "title": "奇素数 q で導手 q, q² の各終結式から積が平方の因子を除き、残る積が法 m で非平方なら対称群",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.MarkedContact",
+      "declaration": "Yamamura.Research.MarkedContact.prime_symmetric_of_marks"
     }
   }
 }

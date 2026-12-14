@@ -122,6 +122,137 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "simple-roots-swap": {
+      "title": "整係数モニック模型の単純根が法 p で次数より2個少ないとき、実際の分解体のガロア群に互換がある",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.SwapReduction",
+      "declaration": "Yamamura.Research.SwapReduction.exists_swap_of_simple_roots"
+    },
+    "long-prime-swap": {
+      "title": "長い素数巡回による原始性と互換から、次数 n ≥ 4 の対称群を得る",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.DegreeGalois",
+      "declaration": "Yamamura.Research.DegreeGalois.symmetric_of_swap"
+    },
+    "complete-small": {
+      "title": "全小次数 1 ≤ n ≤ 7 のガロア群を無条件で確定",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "simple-roots-swap",
+        "long-prime-swap"
+      ],
+      "linked": [
+        "simple-roots-swap",
+        "long-prime-swap"
+      ],
+      "module": "Yamamura.Research.SmallGalois",
+      "declaration": "Yamamura.Research.SmallGalois.symmetric"
+    },
+    "degree-iff": {
+      "title": "全次数 n ≥ 2 で対称群と判別式非平方性が同値",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "complete-small"
+      ],
+      "linked": [
+        "complete-small"
+      ],
+      "module": "Yamamura.Research.GlobalReduction",
+      "declaration": "Yamamura.Research.GlobalReduction.symmetric_iff"
+    },
+    "all-even": {
+      "title": "全ての正の偶数次数（偶平方を含む）で対称群を確認",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "degree-iff"
+      ],
+      "linked": [
+        "degree-iff"
+      ],
+      "module": "Yamamura.Research.GlobalReduction",
+      "declaration": "Yamamura.Research.GlobalReduction.symmetric_even"
+    },
+    "all-prefix": {
+      "title": "1 ≤ n < 53,667 の全次数で対称群を確認",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "all-even",
+        "complete-small",
+        "first-band-finite",
+        "odd-prefix"
+      ],
+      "linked": [
+        "all-even",
+        "complete-small",
+        "first-band-finite",
+        "odd-prefix"
+      ],
+      "module": "Yamamura.Research.GlobalReduction",
+      "declaration": "Yamamura.Research.GlobalReduction.symmetric_below"
+    },
+    "global-iff": {
+      "title": "固定目標と、非平方・奇平方の二つの算術残余集合における判別式非平方性が同値",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "all-even",
+        "complete-small",
+        "first-band-finite",
+        "odd-residual-iff"
+      ],
+      "linked": [
+        "all-even",
+        "complete-small",
+        "first-band-finite",
+        "odd-residual-iff"
+      ],
+      "module": "Yamamura.Research.GlobalReduction",
+      "declaration": "Yamamura.Research.GlobalReduction.conjecture_iff_residuals"
+    },
+    "outside-odd-conditional": {
+      "title": "二評価を仮定して奇平方 m²（m ≥ 3）以外の全正次数で対称群を得る",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "first-band-conditional",
+        "all-even",
+        "complete-small"
+      ],
+      "linked": [
+        "first-band-conditional",
+        "all-even",
+        "complete-small"
+      ],
+      "module": "Yamamura.Research.GlobalReduction",
+      "declaration": "Yamamura.Research.GlobalReduction.symmetric_except_odd_squares_of_estimates"
+    },
+    "conditional-conductor-endpoint": {
+      "title": "二評価と全導手積の奇付値を仮定した固定目標への接続",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "global-iff",
+        "first-band-conditional",
+        "odd-conductor-reduction"
+      ],
+      "linked": [
+        "global-iff",
+        "first-band-conditional",
+        "odd-conductor-reduction"
+      ],
+      "module": "Yamamura.Research.GlobalReduction",
+      "declaration": "Yamamura.Research.GlobalReduction.conjecture_of_estimates_and_conductor"
     }
   }
 }

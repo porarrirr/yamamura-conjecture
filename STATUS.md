@@ -30,6 +30,15 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 整係数モニック模型の単純根が法 p で次数より2個少ないとき、実際の分解体のガロア群に互換がある (`simple-roots-swap`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.SwapReduction.exists_swap_of_simple_roots` | — |
+| 長い素数巡回による原始性と互換から、次数 n ≥ 4 の対称群を得る (`long-prime-swap`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.DegreeGalois.symmetric_of_swap` | — |
+| 全小次数 1 ≤ n ≤ 7 のガロア群を無条件で確定 (`complete-small`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.SmallGalois.symmetric` | `simple-roots-swap` (参照確認済み), `long-prime-swap` (参照確認済み) |
+| 全次数 n ≥ 2 で対称群と判別式非平方性が同値 (`degree-iff`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.GlobalReduction.symmetric_iff` | `complete-small` (参照確認済み) |
+| 全ての正の偶数次数（偶平方を含む）で対称群を確認 (`all-even`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.GlobalReduction.symmetric_even` | `degree-iff` (参照確認済み) |
+| 1 ≤ n < 53,667 の全次数で対称群を確認 (`all-prefix`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.GlobalReduction.symmetric_below` | `all-even` (参照確認済み), `complete-small` (参照確認済み), `first-band-finite` (参照確認済み), `odd-prefix` (参照確認済み) |
+| 固定目標と、非平方・奇平方の二つの算術残余集合における判別式非平方性が同値 (`global-iff`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.GlobalReduction.conjecture_iff_residuals` | `all-even` (参照確認済み), `complete-small` (参照確認済み), `first-band-finite` (参照確認済み), `odd-residual-iff` (参照確認済み) |
+| 二評価を仮定して奇平方 m²（m ≥ 3）以外の全正次数で対称群を得る (`outside-odd-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.GlobalReduction.symmetric_except_odd_squares_of_estimates` | `first-band-conditional` (参照確認済み), `all-even` (参照確認済み), `complete-small` (参照確認済み) |
+| 二評価と全導手積の奇付値を仮定した固定目標への接続 (`conditional-conductor-endpoint`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.GlobalReduction.conjecture_of_estimates_and_conductor` | `global-iff` (参照確認済み), `first-band-conditional` (参照確認済み), `odd-conductor-reduction` (参照確認済み) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

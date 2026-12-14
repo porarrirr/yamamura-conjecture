@@ -176,3 +176,28 @@ with $u\ne v$, $h\ne0$ in these degrees, and 19,600 derivative
 evaluations with $c=1$, one for each $(s,w)$ of nonidentity roots
 over the smallest prime $p\equiv1\bmod n$. These computations are
 controls, not the universal proof.
+
+## 6. Lean boundary
+
+Theorem `Yamamura.Research.HarmonicSidon.harmonic_sidon` in
+[HarmonicSidonBridge.lean](../../Yamamura/Research/HarmonicSidonBridge.lean)
+states the equivalence of §1, over $\mathbf C$ with the actual
+`Yamamura.truncatedLog`, for all odd $n\ge3$. Its
+`minor_ne_zero` proves (4) for $F$ (without the harmless factor $L^2$).
+The same file proves exponent-sum equality by Bertrand and specialization
+of a cleared polynomial to an algebraic closure in positive characteristic,
+and Galois propagation by the cyclotomic minimal polynomial.
+
+[HarmonicRadial.lean](../../Yamamura/Research/HarmonicRadial.lean) proves
+the integral identity, positivity and strict ordering of the squared
+absolute values. [HarmonicSidon.lean](../../Yamamura/Research/HarmonicSidon.lean)
+proves binary separation and the folded-distance comparison on the cycle.
+The numerical constants in (1)–(3), the count of successful automorphisms
+and the perturbation argument in §4 are on paper only. No statement here
+asserts that the complex minor is a unit at every prime.
+
+```sh
+lake build Yamamura.Research.HarmonicSidonBridge
+python3 -m unittest discover -s tests
+python3 scripts/verify.py --report .lake/sidon-report.json
+```

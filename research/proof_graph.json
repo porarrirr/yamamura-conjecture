@@ -785,6 +785,102 @@
       ],
       "module": "Yamamura.Research.WeilNonreal",
       "declaration": "Yamamura.Research.WeilNonreal.conditional_target"
+    },
+    "packet-margin": {
+      "title": "53667 以上で中央項と素数項の上界を引いても 3√n/200 を超える",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.WeilPacket",
+      "declaration": "Yamamura.Research.WeilPacket.margin"
+    },
+    "packet-finite-bound": {
+      "title": "正寄与が非実・臨界線外に限られるとき、有限和の上界を明示公式の総和へ移す",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "compact-weil"
+      ],
+      "linked": [
+        "compact-weil"
+      ],
+      "module": "Yamamura.Research.WeilPacket",
+      "declaration": "Yamamura.Research.WeilPacket.signed_bound"
+    },
+    "packet-obstruction": {
+      "title": "非平方次数の算術残余では ζ か二次指標の一方だけで、非実・臨界線外の零点の正寄与が有限和で 3√n/400 を超える",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "packet-margin",
+        "packet-finite-bound",
+        "nonreal-zeta-strip",
+        "nonreal-shift-sign",
+        "cubic-arch",
+        "cubic-transform",
+        "triangle-count"
+      ],
+      "linked": [
+        "packet-margin",
+        "packet-finite-bound",
+        "nonreal-zeta-strip",
+        "nonreal-shift-sign",
+        "cubic-arch",
+        "cubic-transform",
+        "triangle-count"
+      ],
+      "module": "Yamamura.Research.WeilPacket",
+      "declaration": "Yamamura.Research.WeilPacket.residual_packet"
+    },
+    "packet-failed-degree": {
+      "title": "残余奇平方以外での固定目標の反例は、この閾値を超える有限零点集合を必要とする",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "packet-obstruction",
+        "nonreal-failed-degree"
+      ],
+      "linked": [
+        "packet-obstruction",
+        "nonreal-failed-degree"
+      ],
+      "module": "Yamamura.Research.WeilPacket",
+      "declaration": "Yamamura.Research.WeilPacket.counterexample_packet"
+    },
+    "packet-small": {
+      "title": "全ての対象次数で ζ と二次指標の各々の正寄与の有限和を 3√n/400 以下に抑える",
+      "issue": 872,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
+    "packet-small-from-zeros": {
+      "title": "限定した非実零点の排除から有限和条件が従う（逆は主張しない）",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "nonreal-zero-free"
+      ],
+      "linked": [],
+      "module": "Yamamura.Research.WeilPacket",
+      "declaration": "Yamamura.Research.WeilPacket.smallPackets_of_restricted"
+    },
+    "packet-equivalence": {
+      "title": "有限和条件だけを仮定すれば、固定目標は残余奇平方の判別式非平方性と同値",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "packet-obstruction",
+        "global-iff",
+        "packet-small"
+      ],
+      "linked": [
+        "packet-obstruction",
+        "global-iff"
+      ],
+      "module": "Yamamura.Research.WeilPacket",
+      "declaration": "Yamamura.Research.WeilPacket.packet_equivalence"
     }
   }
 }

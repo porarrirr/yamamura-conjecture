@@ -79,6 +79,13 @@
 | 上記の非実零点を排除すれば、残余奇平方を除く全正次数で対称群を得る (`nonreal-outside-residual`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.WeilNonreal.outside_residual` | `nonreal-failed-degree` (参照確認済み), `nonreal-zero-free` (予定) |
 | 上記の非実零点を排除すれば、固定目標は残余奇平方の判別式非平方性と同値 (`nonreal-equivalence`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.WeilNonreal.residual_equivalence` | `nonreal-obstruction` (参照確認済み), `global-iff` (参照確認済み), `nonreal-zero-free` (予定) |
 | 限定した非実零点条件と残余の全導手積の奇付値から固定目標を得る (`nonreal-endpoint`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.WeilNonreal.conditional_target` | `nonreal-equivalence` (参照確認済み), `odd-conductor-reduction` (参照確認済み), `nonreal-zero-free` (予定), `odd-residual-witness` (予定) |
+| 53667 以上で中央項と素数項の上界を引いても 3√n/200 を超える (`packet-margin`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.WeilPacket.margin` | — |
+| 正寄与が非実・臨界線外に限られるとき、有限和の上界を明示公式の総和へ移す (`packet-finite-bound`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.WeilPacket.signed_bound` | `compact-weil` (参照確認済み) |
+| 非平方次数の算術残余では ζ か二次指標の一方だけで、非実・臨界線外の零点の正寄与が有限和で 3√n/400 を超える (`packet-obstruction`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.WeilPacket.residual_packet` | `packet-margin` (参照確認済み), `packet-finite-bound` (参照確認済み), `nonreal-zeta-strip` (参照確認済み), `nonreal-shift-sign` (参照確認済み), `cubic-arch` (参照確認済み), `cubic-transform` (参照確認済み), `triangle-count` (参照確認済み) |
+| 残余奇平方以外での固定目標の反例は、この閾値を超える有限零点集合を必要とする (`packet-failed-degree`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.WeilPacket.counterexample_packet` | `packet-obstruction` (参照確認済み), `nonreal-failed-degree` (参照確認済み) |
+| 全ての対象次数で ζ と二次指標の各々の正寄与の有限和を 3√n/400 以下に抑える (`packet-small`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
+| 限定した非実零点の排除から有限和条件が従う（逆は主張しない） (`packet-small-from-zeros`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.WeilPacket.smallPackets_of_restricted` | `nonreal-zero-free` (予定) |
+| 有限和条件だけを仮定すれば、固定目標は残余奇平方の判別式非平方性と同値 (`packet-equivalence`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.WeilPacket.packet_equivalence` | `packet-obstruction` (参照確認済み), `global-iff` (参照確認済み), `packet-small` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

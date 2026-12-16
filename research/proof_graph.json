@@ -59,6 +59,25 @@
       "module": "Yamamura.Research.OddSquareReduction",
       "declaration": "Yamamura.Research.OddSquare.symmetric_prefix"
     },
+    "inverse-frobenius-resultant": {
+      "title": "逆フロベニウスが根を置換するとき、素数冪の円分多項式との終結式が非零平方になる",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.RamifiedSemiprime",
+      "declaration": "Yamamura.Research.RamifiedSemiprime.resultant_square"
+    },
+    "ramified-semiprime-obstruction": {
+      "title": "両方の分岐素数で全導手が局所平方になる一方で全8導手が大域的に独立な半素数根の族",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "inverse-frobenius-resultant"
+      ],
+      "linked": [],
+      "evidence": "[両分岐素数での判定の限界](research/strategies/ramified-semiprime-obstruction.md)"
+    },
     "odd-residual-iff": {
       "title": "全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値",
       "issue": 1,

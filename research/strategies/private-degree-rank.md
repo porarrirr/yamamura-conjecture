@@ -263,7 +263,25 @@ $H=T^{1/2+\epsilon}/2$. This satisfies both length conditions.
 These are finite-precision data. A zero modulo $r^J$ need not determine
 the valuation. The large test primes giving (1) are outside both banks.
 
-## 6. Exact checks and scope
+## 6. Verification boundary and exact checks
+
+[PrivateDegreeRank.lean](../../Yamamura/Research/PrivateDegreeRank.lean)
+verifies the passage from (1) to squareclass independence for the
+actual discriminants. Its theorem `independent` takes integer primes
+with diagonal divisibility, no squared diagonal divisibility and
+off-diagonal nondivisibility of the full integer conductor products.
+The identity in
+[TruncatedLogConductorProduct.lean](../../Yamamura/Research/TruncatedLogConductorProduct.lean)
+identifies these products with $R_n$ after casting to the rationals.
+More generally, `nonsquare_twist` needs only one private prime for
+a chosen subfamily and allows an arbitrary integer multiplier coprime
+to that prime. In particular one can discard indices whose primes
+divide any specified nonzero twist and test all remaining nonempty
+subproducts against that twist.
+
+The construction of the matrix, the estimates and the direct product
+argument are paper mathematics. No assertion about the existence of
+a private prime for each prescribed root enters the Lean declarations.
 
 Run `python3 Yamamura/Research/check_private_degree_rank.py` with
 Python 3.12.16, standard library only. The script compares $C_j$

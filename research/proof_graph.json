@@ -77,6 +77,25 @@
       "module": "Yamamura.Research.TruncatedLogConductorProduct",
       "declaration": "Yamamura.Research.TruncatedLogConductorProduct.discr_not_isSquare_of_odd_conductorProduct"
     },
+    "private-degree-matrix": {
+      "title": "導手積の対角成分だけが素数でちょうど1回割れるとき、異なる奇平方次数の判別式の任意の非空部分積は非平方",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.PrivateDegreeRank",
+      "declaration": "Yamamura.Research.PrivateDegreeRank.independent"
+    },
+    "private-degree-rank": {
+      "title": "短区間の奇合成数根から判別式が独立な族を取り、分解体の合成のガロア群を対称群の直積とする",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "private-degree-matrix"
+      ],
+      "linked": [],
+      "evidence": "[次数をまたぐ対角付値行列](research/strategies/private-degree-rank.md)"
+    },
     "odd-conductor-reduction": {
       "title": "残余集合での全導手積の奇付値を仮定して全奇平方（m ≥ 3）を解く",
       "issue": 1,

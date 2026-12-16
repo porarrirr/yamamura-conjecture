@@ -277,3 +277,130 @@ uniform cutoff and each of the first 25 roots already has a local detector.
 The open step for #871 is to force nontriviality of the class at a
 specified surviving root, including one omitted by every independent
 subfamily. The rank estimate alone cannot do so.
+
+## 6. A test at a prescribed root
+
+The weighted prime selection in Section 2 also has a pointwise
+consequence. It allows prime roots, either choice of square root
+independently at each auxiliary prime, and missing prime factors.
+In contrast, [#823](https://github.com/porarrirr/yamamura-conjecture/blob/1444e8f7a1f334f9621c7492cf23af0e4f2b997e/research/strategies/smooth-odd-witness-every-scale.md)
+imposed divisibility of the root by an entire odd lcm to obtain
+many actual odd valuations. The present conclusion uses unit signs.
+
+Take $P=(\log X)^{1/3}$ and $L=\log P$. There are constants
+$0<\theta<1/10$ and $\kappa>0$ such that for any fixed $A>0$,
+all sufficiently large $X$ and **each** odd $m\in[X,1.01X]$, put
+$$
+ E_t(m)=\sum_{\substack{P^\theta<q\le P^{1-\theta}\\
+                 q\ {\rm prime},\ q\nmid m^2-t}}\frac1q .
+$$
+If for even one integer $4\le t\le A\log L$ we have
+$E_t(m)<\kappa$, then $\gg P/L^3$ primes $p\in(P,2P]$ detect
+**that same root**. In particular the Galois group is symmetric.
+This allows $t=a^2$ for any fixed $a\ge2$, without fixing a common
+sign of $m$ modulo the primes dividing $m^2-a^2$. A residual root
+must obey $E_t(m)\ge\kappa$ for every indicated $t$.
+
+### Proof
+
+Use (2) and (3) of Section 2. For this $P$ the Fourier parameter
+starts at $K/L^2\asymp P^3/L^2$, within the proved range
+(equivalently take $\epsilon=8/15,\lambda=5/8$ up to rounding).
+We will also use (2) up to modulus $P^{1-\theta/2}$ with a
+possibly smaller saving $\nu_\theta>0$. This follows from exactly
+the same substitution since $P/t_{\rm mod}\ge P^{\theta/2}$:
+take the derivative order large enough in terms of $\theta$.
+This extension is only used for upper bounds **after** fixing $\theta$.
+
+Write $D$ for the positive squarefree part of $3(1+2^t)$.
+Then $D\equiv3\bmod8$ and $D\le 6L^{A\log 2}$. We have $D\ne3$
+since $(y-1)(y+1)=2^t$ in positive integers would require the
+two even powers of two to be 2 and 4. Thus $D$ has a prime
+factor $\ell\ge5$. Require
+$$
+ p\equiv7\bmod8,\quad p\not\equiv 0,1\bmod q\ (q\mid D,\ q\ {\rm prime}),
+ \qquad (D/p)=-1.
+$$
+At least one third of the classes satisfying the first two
+requirements satisfy the third: by quadratic reciprocity, after the
+other residues are fixed either sign at $\ell$ has at least
+$(\ell-3)/2$ choices among $\ell-2$.
+
+As in Section 2 sieve $(p-1)/2$ free of all prime factors up to
+$z=P^\theta$. The first two restrictions modulo $D$ already
+incorporate the sieve at its prime factors. The proportion of
+reduced classes retained there before the sign restriction is
+$\prod_{q\mid D}(1-1/(q-1))$, with $q$ prime. This restores
+exactly the omitted local factors in the remaining sieve.
+Use (3) at moduli $8Dv$, $v\le z^{C_0}$ coprime to $2D$.
+The number of residue classes to sum is at most $D$, a fixed
+power of $L$ absorbed by (3). With $\theta$ sufficiently small,
+the total $W$ weight is at least $c_0\beta P/(\theta L^2)$,
+$c_0>0$ absolute. Discard nonsquarefree $(p-1)/2$ as before.
+
+If $(p-1)/2$ has a prime factor $>P^{1-\theta}$ then
+$(p-1)/2$ is itself prime by roughness and $(p-1)/2<P$.
+These $p=2v+1$ with $v$ prime cost $O(\beta P/L^2)$ by the
+two-class upper sieve on $v(2v+1)$ with weight $W(2v+1)$.
+Here use (2) at moduli twice the sieve moduli and a sufficiently
+small **fixed** power of $P$ as sieve cutoff, independent of
+$\theta$. Choose $\theta$ small enough that at least half the
+lower bound remains.
+
+For each missing $q$ in $E_t(m)$ count the remaining primes
+with $q\mid(p-1)/2$. Write $p=2qv+1$ and sieve $v(2qv+1)$ up to
+$P^\xi$ at odd primes with
+$0<\xi<\theta/(4C_0)$. The two forbidden classes are distinct
+because $q>P^\theta$. With sieve modulus $w\le P^{C_0\xi}$,
+(2) applies to classes modulo $2qw\le P^{1-\theta/2}$.
+Its error is
+$O_\theta(2^{\omega(w)}P^{1-\nu_\theta}/(qw))$.
+Summing with the sieve coefficients gives
+$\ll_\theta\beta P/(qL^2)$ including the main term. The total lost
+weight is thus $\ll_\theta E_t(m)\beta P/L^2$. Choose $\kappa$
+sufficiently small and fixed. Since $W\le1$, at least
+$\gg P/L^3$ primes remain. For each, $(p-1)/2$ is squarefree and
+divides $m^2-t$. As 2 is a square modulo $p$,
+$$
+ \left(\frac{3(1+2^{m^2})}{p}\right)
+ =\left(\frac{3(1+2^t)}p\right)=-1 .
+$$
+This gives the assertion directly. The excluded seed $t=1$ would
+give the constant square 9 and cannot give this proof.
+
+### Prime roots and a mixed-sign check
+
+The condition is nonvacuous even for prime roots in every large
+interval as above. For example take $t=4$ and let $M$ be the product
+of the primes in the sum, *before* testing divisibility. Then
+$\log M=O(P)=o(\sqrt{\log X})$. Omit, if necessary, a single
+prime from $M$ so that the exceptional primitive conductor in
+[Landau–Page, as used by Maynard, p. 11](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/B49458BB98CB2D9C93ACF3BB09B4B08D/S0010437X16007296a.pdf)
+does not divide the remaining modulus. This costs at most
+$P^{-\theta}$ in $E_4$. Prescribe either $2$ or $-2$ separately
+at every remaining prime. The prime number theorem in progressions
+gives $X^{1-o(1)}$ prime roots for **each** prescription. Indeed
+use a fixed nonnegative smooth weight supported in $(1,1.01)$
+and the [smoothed progression formula (11.7)](https://www.homepages.ucl.ac.uk/~ucahpet/IANTnotes2018.pdf).
+After the omission any exceptional terms have zeros at most
+$1-c/\sqrt{\log X}$, so even multiplying their individual
+contributions by $M$ gives a negligible relative error. The absolute
+error $O(X\exp(-c'\sqrt{\log X}))$ and prime powers are negligible
+as well. Odd multiples of 3 satisfying the prescription also exist
+by CRT. Taking $X=\sqrt{(8/5)2^j}$ places the entire interval in
+the strict third quarter.
+
+For a finite check run `python3 Yamamura/Research/check_period_rank.py`.
+Take the least $m\ge319\cdot2^{100000}$ congruent to 3 modulo 6 and
+alternating $-2,2$ over the 50 primes from 11 through 251. Among
+$p\equiv7\bmod8$ below 45,000 satisfying the second band, requiring
+$(51/p)=-1$ and $(p-1)/2$ squarefree supported on these 50 primes
+leaves exactly $1559,7487,11447$. For $1559$ the factors of 779
+are 19 and 41, and $m$ has residues $2,-2$ respectively. The script
+checks the actual negative signs and strict dyadic condition. It
+does not use an asymptotic cutoff.
+
+The general pointwise problem remains for roots whose differences
+$m^2-t$ miss too many of the indicated primes for every usable $t$.
+No passage from the window rank to detection of such a root has
+been established.

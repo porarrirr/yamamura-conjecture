@@ -61,7 +61,41 @@ def rectangle(signs):
     return None
 
 
+def check_mixed_signs():
+    primes = [q for q in range(11, 252) if next(factors(q)) == q]
+    assert len(primes) == 50
+    product = prod(primes)
+    modulus = 6*product
+    target = 3*product
+    for i, q in enumerate(primes):
+        u = modulus // q
+        target += (2 if i % 2 else -2) * u * pow(u, -1, q)
+    start = 319*2**100000
+    m = start + (target-start) % modulus
+    assert m % 6 == 3
+    assert all(m % q == (2 if i % 2 else q-2) for i, q in enumerate(primes))
+    n = m*m
+    top = 1 << (n.bit_length()-1)
+    assert 6*top < 4*n < 7*top
+    detected = []
+    for p in range(7, 45000, 8):
+        if next(factors(p)) != p:
+            continue
+        d = (p-1)//2
+        if prod(set(factors(d))) != d or not set(factors(d)) <= set(primes):
+            continue
+        if pow(51, d, p) != p-1 or not in_band(p, n, n):
+            continue
+        assert (n-4) % d == 0 and pow(2, n, p) == 16
+        assert pow(3*(1 + pow(2, n, p)), d, p) == p-1
+        detected.append(p)
+    assert detected == [1559, 7487, 11447]
+    assert m % 19 == 2 and m % 41 == 39
+    print("mixed-sign detectors", detected)
+
+
 def main():
+    check_mixed_signs()
     m = 319*2**100000+1
     H = 69320
     n0, n1 = m*m, (m+2*(H-1))**2

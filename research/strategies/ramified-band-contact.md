@@ -47,6 +47,30 @@ Replacing $w^r$ by $1$ in the first polynomial preserves its
 resultant modulo $p^{J+1}$. Finally
 $\operatorname{Res}(X^n-1,A_n)=A_n(1)W_n$, with $A_n(1)$ a unit.
 
+## The individual conductors
+
+The integer argument also gives a layer-by-layer paper consequence. For
+each $M\mid n$, keep the **same** second polynomial $A_n$ and set
+$S_M=\operatorname{Res}(X^M-1,A_n)$. Put $d_0=\operatorname{ord}_p(-2)$
+and write $M=p^b h$ with $p\nmid h$. If $d_0\nmid M$, the reductions of
+the two polynomials are coprime. If $d_0\mid M$, use $s'=p^b$, $J'=t s'$,
+$u'=(-2)^{p^{J'}}$ in the binomial argument. The bound $b+t\le e$ holds
+because $b\le a$. The cofactor at the singular point now has value
+$h (u'^{s'})^{h-1}$ modulo $p$, which is nonzero. It follows that
+
+$$
+ v_p(S_M)=
+ \begin{cases}t p^b & d_0\mid M,\\ 0 & d_0\nmid M.\end{cases}
+$$
+
+Write $R_D=\operatorname{Res}(\Phi_D,A_n)$. Since
+$S_M=\prod_{D\mid M}R_D$, these divisor sums uniquely determine the
+valuations of all $R_D$ by induction on $M$. Setting $v_p(R_{d_0 p^j})
+=t\varphi(p^j)$, including $j=0$, and setting the other valuations to
+zero gives the prescribed sums since $\sum_{j=0}^b\varphi(p^j)=p^b$
+and $p\nmid d_0$. This proves the conductor-wise formula on paper.
+**depth_and_unit** formally checks the aggregate product at $M=n$.
+
 ## The residue after removing the exact power
 
 Put $c=L_n/(2p^e)\bmod p$, $B=A_n(-2)/p^t\bmod p$ and $J=t p^a$.

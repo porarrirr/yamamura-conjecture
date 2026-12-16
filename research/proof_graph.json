@@ -93,6 +93,62 @@
       "module": "Yamamura.Research.OddSquareConductor",
       "declaration": "Yamamura.Research.OddSquare.symmetric_of_conductor_witness"
     },
+    "adjacent-harmonic-contact": {
+      "title": "法 p で −2 の位数が d なら隣接する二つの補助多項式の一方で導手 d だけに付値 1 を得る（p ≥ 5、p と互いに素な導手）",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.AdjacentHarmonic",
+      "declaration": "Yamamura.Research.AdjacentHarmonic.cyclotomic_separation"
+    },
+    "conductor-band-transfer": {
+      "title": "任意の帯域の判定を選んだ導手の積へ移す（各導手は 3 以上）",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ConductorBandSeparation",
+      "declaration": "Yamamura.Research.ConductorBandSeparation.nonsquare_product"
+    },
+    "conductor-band-triangle": {
+      "title": "三角形の符号条件の下で全ての非空部分積の平方性を排除する",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "conductor-band-transfer"
+      ],
+      "linked": [
+        "conductor-band-transfer"
+      ],
+      "module": "Yamamura.Research.ConductorBandSeparation",
+      "declaration": "Yamamura.Research.ConductorBandSeparation.triangular_separation"
+    },
+    "auxiliary-conductor-transfer": {
+      "title": "補助終結式積の非平方剰余を同じ帯域の実際の導手積へ移す",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "conductor-band-transfer"
+      ],
+      "linked": [
+        "conductor-band-transfer"
+      ],
+      "module": "Yamamura.Research.ConductorAdjacentTransfer",
+      "declaration": "Yamamura.Research.ConductorAdjacentTransfer.nonsquare_of_auxiliary"
+    },
+    "small-conductor-separation": {
+      "title": "十分大きい次数で小さい奇数導手の平方類を一様に分離する",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "adjacent-harmonic-contact",
+        "conductor-band-triangle",
+        "auxiliary-conductor-transfer"
+      ],
+      "linked": [],
+      "evidence": "[隣接する二つの帯域による分離](research/strategies/small-conductor-separation.md)"
+    },
     "first-band-finite": {
       "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
       "issue": 872,

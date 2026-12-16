@@ -1,272 +1,272 @@
 # The full dyadic squareclass rank of the critical values
 
-Fix an odd square \(n=m^2\), \(m\ge3\). Put \(k=\lfloor\log_2 n\rfloor\),
-\(M=2^k\) and suppose \(3M/2\le n<7M/4\). Take a primitive root
-\(\zeta=\zeta_n\), \(K=\mathbb Q(\zeta)\), \(K^+=\mathbb Q(\zeta+\zeta^{-1})\),
-and \(F=1+\sum_{j=1}^n X^j/j\). The branch labels are the \(n-1\) nonzero
-indices modulo \(n\). Their values \(F_i=F(\zeta^i)\) are all nonzero by
-their dyadic leading term. All ranks below are over \(\mathbb F_2\).
+Fix an odd square $n=m^2$, $m\ge3$. Put $k=\lfloor\log_2 n\rfloor$,
+$M=2^k$ and suppose $3M/2\le n<7M/4$. Take a primitive root
+$\zeta=\zeta_n$, $K=\mathbb Q(\zeta)$, $K^+=\mathbb Q(\zeta+\zeta^{-1})$,
+and $F=1+\sum_{j=1}^n X^j/j$. The branch labels are the $n-1$ nonzero
+indices modulo $n$. Their values $F_i=F(\zeta^i)$ are all nonzero by
+their dyadic leading term. All ranks below are over $\mathbb F_2$.
 The paper results concern the prescribed degree, including when its root
 is prime. [Issue #870](https://github.com/porarrirr/yamamura-conjecture/issues/870) · [Issue #871](https://github.com/porarrirr/yamamura-conjecture/issues/871)
 
-Let \(G=(\mathbb Z/n)^\times\), \(C=\langle2\rangle\), \(f=|C|\),
-\(g=|G/C|\), \(H=G/\langle2,-1\rangle\), and \(h=|H|\).
-For \(3\nmid n\) put \(t=\operatorname{ord}_H(3)\).
-For \(3\mid n\) put \(g'=\varphi(n/3)/\operatorname{ord}_{n/3}(2)\).
-Write \([P]\) for the indicator of a condition.
+Let $G=(\mathbb Z/n)^\times$, $C=\langle2\rangle$, $f=|C|$,
+$g=|G/C|$, $H=G/\langle2,-1\rangle$, and $h=|H|$.
+For $3\nmid n$ put $t=\operatorname{ord}_H(3)$.
+For $3\mid n$ put $g'=\varphi(n/3)/\operatorname{ord}_{n/3}(2)$.
+Write $[P]$ for the indicator of a condition.
 
-* In the product of the squareclass groups of \(K_v\) for \(v\mid2\), the
-  rank of the classes \(MF_i\) is \(\varphi(n)/2+u\), and that of \(F_i\)
-  is \(\varphi(n)/2+a\). The table gives both increments and the dimension
-  \(b\) detected on the inverse-pair products alone.
-* In the dyadic completions of \(K^+\), the pair products \(F_iF_{-i}\)
-  have rank \(r\). When \(-1\in C\), the rank of the **global** classes of
-  \(F_i\) in \(K^\times/K^{\times2}\) is at least \(\varphi(n)/2+a+r\).
-  The extra \(r\) classes become local squares everywhere over 2 in \(K\).
-* At odd prime ideals of \(K^+\) the valuation-parity vectors of the
-  actual pair products have rank at least \(r-\dim_{\mathbb F_2}\mathrm{Cl}(K^+)[2]\).
-  Ideals inert in \(K/K^+\) contribute zero.
+* In the product of the squareclass groups of $K_v$ for $v\mid2$, the
+  rank of the classes $MF_i$ is $\varphi(n)/2+u$, and that of $F_i$
+  is $\varphi(n)/2+a$. The table gives both increments and the dimension
+  $b$ detected on the inverse-pair products alone.
+* In the dyadic completions of $K^+$, the pair products $F_iF_{-i}$
+  have rank $r$. When $-1\in C$, the rank of the **global** classes of
+  $F_i$ in $K^\times/K^{\times2}$ is at least $\varphi(n)/2+a+r$.
+  The extra $r$ classes become local squares everywhere over 2 in $K$.
+* At odd prime ideals of $K^+$ the valuation-parity vectors of the
+  actual pair products have rank at least $r-\dim_{\mathbb F_2}\mathrm{Cl}(K^+)[2]$.
+  Ideals inert in $K/K^+$ contribute zero.
 
-| Condition | \(b\) in \(K\) | \(u\) for \(MF_i\) | \(a\) for \(F_i\) | \(r\) in \(K^+\) |
+| Condition | $b$ in $K$ | $u$ for $MF_i$ | $a$ for $F_i$ | $r$ in $K^+$ |
 | --- | ---: | ---: | ---: | ---: |
-| \(3\nmid n\) | \([-1\notin C](h-h/t)\) | \(b+[f,t\text{ odd}]\) | \(b+[k\text{ odd or }(f,t\text{ odd})]\) | \(h-h/t\) |
-| \(3\mid n,\ -1\in C\) | \(0\) | \(g'\) | \(g'+[k\text{ odd}]\) | \(h\) |
-| \(3\mid n,\ -1\notin C\) | \(g/2\) | \((g+g')/2\) | \((g+g')/2+[k\text{ odd}]\) | \(h\) |
+| $3\nmid n$ | $[-1\notin C](h-h/t)$ | $b+[f,t\text{ odd}]$ | $b+[k\text{ odd or }(f,t\text{ odd})]$ | $h-h/t$ |
+| $3\mid n,\ -1\in C$ | $0$ | $g'$ | $g'+[k\text{ odd}]$ | $h$ |
+| $3\mid n,\ -1\notin C$ | $g/2$ | $(g+g')/2$ | $(g+g')/2+[k\text{ odd}]$ | $h$ |
 
-For example, at \(n=41^2\) the local rank of the \(F_i\) in \(K\) is
-820, and the global rank is at least 821. At \(57^2\) these bounds are
-1029 and 1035. At \(21^2\) the local rank is exactly 130, with three
+For example, at $n=41^2$ the local rank of the $F_i$ in $K$ is
+820, and the global rank is at least 821. At $57^2$ these bounds are
+1029 and 1035. At $21^2$ the local rank is exactly 130, with three
 independent binary contrasts between inverse labels. The earlier
-\(\varphi(n)/2\) lower bound comes from the first digit. The archived
+$\varphi(n)/2$ lower bound comes from the first digit. The archived
 Fourier projections study norms in selected subfields. Here the computation
 gives the entire local image on the individual values. [First-digit analysis, §6](https://github.com/porarrirr/yamamura-conjecture/blob/33ae4267bd9ec258d05cecabcd46e58cc23d79b8/research/strategies/critical-jacobian-character.md) · [Archived #465](https://github.com/porarrirr/yamamura-conjecture/pull/465) · [Archived #686](https://github.com/porarrirr/yamamura-conjecture/pull/686)
 
 ## The two digits
 
-Since \(n\) is odd, 2 is unramified in \(K\). The algebra
-\(B=\mathcal O_K/2=\mathbb F_2[X]/\Phi_n(X)\) is a product of \(g\)
-fields of order \(2^f\). Use \(x=\zeta^{M/4}\), and also write \(x\)
-for its reduction. Put \(V_i=MF_i/x^{4i}\). The removed odd-order root
-of unity is itself a square. For \(z=x^i\) the actual dyadic expansion is
-\[
+Since $n$ is odd, 2 is unramified in $K$. The algebra
+$B=\mathcal O_K/2=\mathbb F_2[X]/\Phi_n(X)$ is a product of $g$
+fields of order $2^f$. Use $x=\zeta^{M/4}$, and also write $x$
+for its reduction. Put $V_i=MF_i/x^{4i}$. The removed odd-order root
+of unity is itself a square. For $z=x^i$ the actual dyadic expansion is
+$$
  V_i=1+2A(z)+4B_1(z)\pmod8,\qquad
  A(z)=z^{-2}+z^2/3,\qquad B_1(z)=z^{-3}+z^{-1}/3+z/5 .
-\]
-Only \(j=M/4,M/2,3M/4,M,5M/4,3M/2\) survive in \(M F\). The constant
+$$
+Only $j=M/4,M/2,3M/4,M,5M/4,3M/2$ survive in $M F$. The constant
 term vanishes modulo 8. The three corresponding coefficient identities for
 the cleared polynomial, an inverse pair and a cubic fibre are checked in
 [CriticalDyadicClasses.lean](../../Yamamura/Research/CriticalDyadicClasses.lean).
 
-An element \(1+2a\) of a dyadic unit group first maps to \(\bar a\)
-additively. On the kernel, \(1+4b\) is a square precisely when the
-absolute trace of \(\bar b\) in its residue field is zero. Indeed a
-square root must reduce to 1, and \((1+2y)^2=1+4(y+y^2)\). A solution
-modulo 2 lifts since the derivative of \(y+y^2-b\) is a unit. Thus
+An element $1+2a$ of a dyadic unit group first maps to $\bar a$
+additively. On the kernel, $1+4b$ is a square precisely when the
+absolute trace of $\bar b$ in its residue field is zero. Indeed a
+square root must reduce to 1, and $(1+2y)^2=1+4(y+y^2)$. A solution
+modulo 2 lifts since the derivative of $y+y^2-b$ is a unit. Thus
 all digits needed for the unit squareclass are accounted for by the
 first map and the componentwise trace on its kernel. For raw values
-one also records the common valuation parity \(k\bmod2\).
+one also records the common valuation parity $k\bmod2$.
 
 ## Relations on the labels
 
-Model the formal sums of labels by \(\mathbb F_2[\mathbb Z/n]\), sending
-the label \(i\) to \(x^i\) in \(B\). The kernel of this surjection is
+Model the formal sums of labels by $\mathbb F_2[\mathbb Z/n]$, sending
+the label $i$ to $x^i$ in $B$. The kernel of this surjection is
 generated by the sums on the prime fibres
-\[
+$$
        \{i+j n/p:0\le j<p\},\qquad p\mid n .
-\]
+$$
 Over an algebraic closure, the group algebra is a product indexed by
-all \(n\)-th roots. The fibre through zero has value 1 at roots
-satisfying \(y^{n/p}=1\) and 0 at all others. Its translates span the
-ideal on those components. Taking all \(p\) exhausts the nonprimitive
+all $n$-th roots. The fibre through zero has value 1 at roots
+satisfying $y^{n/p}=1$ and 0 at all others. Its translates span the
+ideal on those components. Taking all $p$ exhausts the nonprimitive
 roots. Equality descends by dimension.
 
-The first digit of \(V_i\) is \(x^{2i}+x^{-2i}\). On primitive roots
-the inversion map \(c\) permutes coordinates in distinct pairs, so
-\(1+c\) has rank \(\varphi(n)/2\) and its kernel is its image.
+The first digit of $V_i$ is $x^{2i}+x^{-2i}$. On primitive roots
+the inversion map $c$ permutes coordinates in distinct pairs, so
+$1+c$ has rank $\varphi(n)/2$ and its kernel is its image.
 Multiplication of indices by 2 permutes both the fibres and the pairs.
 Consequently the first-digit relations are generated by inverse pairs
 and prime fibres. After deleting the label zero one keeps the fibres
 disjoint from zero. Each removed zero fibre consists of zero and a union
 of inverse pairs, and an even number of such fibres must occur in a
 relation avoiding zero. This accounts for all relations without using
-\(F(1)\) as an extra critical value.
+$F(1)$ as an extra critical value.
 
-Write \(T=\sum_{j=0}^{f-1}\sigma_2^j:B\to B^{\sigma_2}\) for the
+Write $T=\sum_{j=0}^{f-1}\sigma_2^j:B\to B^{\sigma_2}$ for the
 absolute trace in each factor. It is onto. For an inverse pair one can
 take a quotient in the squareclass group. The normalized ratio is
-\[
+$$
  V_i/V_{-i}=1+4(z^2+z^{-2}+z^3+z^{-3})\pmod8 .
-\]
-For a prime fibre put \(z_j=z\eta^j\), where \(\eta\) is primitive of
-order \(p\). The linear sum of the \(A(z_j)\) vanishes. Since
-\(\sum_j A(z_j)^2=2p/3\), the pair sum is \(-p/3\). These identities
-hold in characteristic zero before reduction. The sum of the \(B_1(z_j)\)
-vanishes for \(p>3\), and for \(p=3\) equals \(3z^{-3}\). Multiplying
+$$
+For a prime fibre put $z_j=z\eta^j$, where $\eta$ is primitive of
+order $p$. The linear sum of the $A(z_j)$ vanishes. Since
+$\sum_j A(z_j)^2=2p/3$, the pair sum is $-p/3$. These identities
+hold in characteristic zero before reduction. The sum of the $B_1(z_j)$
+vanishes for $p>3$, and for $p=3$ equals $3z^{-3}$. Multiplying
 the units gives
-\[
+$$
  \prod_j V_{i+j n/p} =
  \begin{cases}
  5 & p>3,\\
  1+4(1+z^{-3}) & p=3
  \end{cases}\pmod8 .
-\]
-A fibre has odd size, hence contributes the extra parity \(k\bmod2\)
-when using \(F_i\). An inverse pair contributes zero valuation parity.
+$$
+A fibre has odd size, hence contributes the extra parity $k\bmod2$
+when using $F_i$. An inverse pair contributes zero valuation parity.
 
 ## Rank computation in the cyclotomic field
 
-The algebra \(E=B^{\sigma_2}\) is the binary permutation module on
-\(G/C\). For \(3\nmid n\) the pair traces span
-\((1+c)(1+\sigma_3)E\), since \(T(x^{2i})=T(x^i)\).
-The omission of \(i=0\) does not affect this image. If \(c\in C\)
-it vanishes. Otherwise \(1+c\) is onto the functions on \(H\) repeated
-on the paired cosets. The image of \(1+\sigma_3\) on this space has
-even sum on each cycle of length \(t\), with one relation per cycle.
-It has dimension \(h-h/t\) and contains the constant one vector just
-when \(t\) is even. The nonzero \(p\)-fibres contribute the single
-vector \(T(1)=(f\bmod2)\mathbf1\). Such a fibre exists because
-\(n=m^2\) and \(n>p\). For raw values the fibre also has the independent
-valuation coordinate when \(k\) is odd. This gives the first row.
+The algebra $E=B^{\sigma_2}$ is the binary permutation module on
+$G/C$. For $3\nmid n$ the pair traces span
+$(1+c)(1+\sigma_3)E$, since $T(x^{2i})=T(x^i)$.
+The omission of $i=0$ does not affect this image. If $c\in C$
+it vanishes. Otherwise $1+c$ is onto the functions on $H$ repeated
+on the paired cosets. The image of $1+\sigma_3$ on this space has
+even sum on each cycle of length $t$, with one relation per cycle.
+It has dimension $h-h/t$ and contains the constant one vector just
+when $t$ is even. The nonzero $p$-fibres contribute the single
+vector $T(1)=(f\bmod2)\mathbf1$. Such a fibre exists because
+$n=m^2$ and $n>p$. For raw values the fibre also has the independent
+valuation coordinate when $k$ is odd. This gives the first row.
 
-If \(3\mid n\), then \(9\mid n\) and \(f\) is even. Put \(B'=\mathbb F_2[x^3]\)
-and embed \(E'=(B')^{\sigma_2}\) in \(E\). On \(B'\) the trace \(T\)
-is the intrinsic trace repeated \(f/\operatorname{ord}_{n/3}(2)\) times.
+If $3\mid n$, then $9\mid n$ and $f$ is even. Put $B'=\mathbb F_2[x^3]$
+and embed $E'=(B')^{\sigma_2}$ in $E$. On $B'$ the trace $T$
+is the intrinsic trace repeated $f/\operatorname{ord}_{n/3}(2)$ times.
 This ratio is 1 or 3 because the reduction kernel of the unit group
-has order 3. The trace is therefore onto \(E'\). The 3-fibres give all
-of \(E'\) as \(T(1)=0\), and the nonidentity powers of \(x^3\) span \(B'\).
-For the raw case requiring odd \(k\), a valuation bit with zero trace is
+has order 3. The trace is therefore onto $E'$. The 3-fibres give all
+of $E'$ as $T(1)=0$, and the nonidentity powers of $x^3$ span $B'$.
+For the raw case requiring odd $k$, a valuation bit with zero trace is
 obtained by summing the 3-fibres above an entire nonzero prime fibre
-modulo \(n/3\). Its length is odd and the powers of \(x^3\) sum to zero.
-Such a fibre exists since \(n/3\) is composite in the stated range
-(the smaller square \(9\) is outside the third quarter).
+modulo $n/3$. Its length is odd and the powers of $x^3$ sum to zero.
+Such a fibre exists since $n/3$ is composite in the stated range
+(the smaller square $9$ is outside the third quarter).
 
-The inverse-pair traces alone span \((1+c)E\). To see the reverse
-inclusion, sum the pair traces over a 3-fibre of labels. The \(z^{\pm2}\)
-terms vanish, and the \(z^{\pm3}\) terms repeat three times. This
-recovers \(T((1+c)x^{3i})\), then \(T((1+c)x^{2i})\) from the original
+The inverse-pair traces alone span $(1+c)E$. To see the reverse
+inclusion, sum the pair traces over a 3-fibre of labels. The $z^{\pm2}$
+terms vanish, and the $z^{\pm3}$ terms repeat three times. This
+recovers $T((1+c)x^{3i})$, then $T((1+c)x^{2i})$ from the original
 pair. At label zero the pair summand is zero. Thus the full secondary
-image is \(E'+(1+c)E\).
-Inversion lies in \(C\) precisely when its reduction belongs to
-\(\langle2\bmod n/3\rangle\), as the reduction kernel has odd order 3.
-If it acts trivially the dimension is \(g'\). Otherwise it acts freely
-on the cosets at both levels. Then \((1+c)E=E^c\), of dimension \(g/2\),
-with intersection \((E')^c\) of dimension \(g'/2\). This proves the
+image is $E'+(1+c)E$.
+Inversion lies in $C$ precisely when its reduction belongs to
+$\langle2\bmod n/3\rangle$, as the reduction kernel has odd order 3.
+If it acts trivially the dimension is $g'$. Otherwise it acts freely
+on the cosets at both levels. Then $(1+c)E=E^c$, of dimension $g/2$,
+with intersection $(E')^c$ of dimension $g'/2$. This proves the
 remaining two rows.
 
 ## Total positivity and odd-prime support
 
-Over \(K^+\), use the product \(N_i=V_iV_{-i}=M^2F_iF_{-i}\). The
+Over $K^+$, use the product $N_i=V_iV_{-i}=M^2F_iF_{-i}$. The
 square multiplier is positive at every real embedding. The second digit is
-\[
+$$
                N_i=1+4(s_{4i}+s_{3i})\pmod8,\qquad s_j=x^j+x^{-j}.
-\]
-Indeed the linear terms have sum \(8s_{2i}/3\), and the second-order
-cross term modulo 2 is \(s_{2i}^2=s_{4i}\). The \(s_i\) span the
-residue algebra of \(K^+\). This is the subspace of inversion invariants
-in \(B\), since primitive roots occur in free inversion pairs and the
-real cyclotomic algebra has half the dimension. Write \(T^+\) for
+$$
+Indeed the linear terms have sum $8s_{2i}/3$, and the second-order
+cross term modulo 2 is $s_{2i}^2=s_{4i}$. The $s_i$ span the
+residue algebra of $K^+$. This is the subspace of inversion invariants
+in $B$, since primitive roots occur in free inversion pairs and the
+real cyclotomic algebra has half the dimension. Write $T^+$ for
 componentwise absolute trace in this real algebra. Its image has
-coordinates \(H\); \(T^+(s_{4i})=T^+(s_i)\). For \(3\nmid n\), the
-pair image is \((1+\sigma_3)\mathbb F_2^H\), giving \(h-h/t\). For
-\(3\mid n\), summing over a 3-fibre recovers \(T^+(s_{3i})\), then
-\(T^+(s_i)\). This gives all \(h\) coordinates.
+coordinates $H$; $T^+(s_{4i})=T^+(s_i)$. For $3\nmid n$, the
+pair image is $(1+\sigma_3)\mathbb F_2^H$, giving $h-h/t$. For
+$3\mid n$, summing over a 3-fibre recovers $T^+(s_{3i})$, then
+$T^+(s_i)$. This gives all $h$ coordinates.
 
-Every global \(N_i\) is totally positive because its conjugates are
-absolute squares. A totally positive element of \(K^+\) that becomes
-square in \(K\) is already square in \(K^+\). Otherwise its square
-root would generate \(K\) over \(K^+\), but that generator is real.
-Therefore at least \(r\) dimensions in the global group in \(K\) are
-certified by the real dyadic calculation. When \(c\in C\), they land
-in the kernel of the local map in \(K\) and add to its image rank.
+Every global $N_i$ is totally positive because its conjugates are
+absolute squares. A totally positive element of $K^+$ that becomes
+square in $K$ is already square in $K^+$. Otherwise its square
+root would generate $K$ over $K^+$, but that generator is real.
+Therefore at least $r$ dimensions in the global group in $K$ are
+certified by the real dyadic calculation. When $c\in C$, they land
+in the kernel of the local map in $K$ and add to its image rank.
 
 For the parity bound, consider the subgroup of the global classes of
-the \(N_i\) having even valuation at every odd prime ideal of \(K^+\).
+the $N_i$ having even valuation at every odd prime ideal of $K^+$.
 At an odd prime each associated quadratic extension is unramified or
-split. At 2 the class is represented by \(1+4b\), and adjoining a root
-of \(y^2+y-b\) is unramified or split. At the real places positivity
+split. At 2 the class is represented by $1+4b$, and adjoining a root
+of $y^2+y-b$ is unramified or split. At the real places positivity
 gives splitting. The compositum is contained in the ordinary Hilbert
 class field, whose elementary 2-quotient has rank
-\(\dim_{\mathbb F_2}\mathrm{Cl}(K^+)[2]\). This bounds the kernel
+$\dim_{\mathbb F_2}\mathrm{Cl}(K^+)[2]$. This bounds the kernel
 of the odd-valuation map. At an inert ideal the valuation of a local
-norm from \(K\) is divisible by the residue degree 2.
+norm from $K$ is divisible by the residue degree 2.
 [Hilbert class field and the ordinary class group](https://www.math.columbia.edu/~chaoli/docs/ClassFieldTheory.html)
 
 A binary character on the real pair image extends to the subgroup of
-\(K^\times/K^{\times2}\) generated by all \(F_i\), by positivity and
+$K^\times/K^{\times2}$ generated by all $F_i$, by positivity and
 linear extension. Adjoining square roots of the values gives a finite
-Galois extension over \(\mathbb Q\). Each character so obtained is
+Galois extension over $\mathbb Q$. Each character so obtained is
 realized on the labels by a positive-density set of rational primes
-split in \(K\), after choosing a place and omitting the finitely many bad
-primes. The product of all the \(F_i\) has trivial squareclass over
-\(\mathbb Q_2\) in the third quarter by the checked mod-8 determinant
+split in $K$, after choosing a place and omitting the finitely many bad
+primes. The product of all the $F_i$ has trivial squareclass over
+$\mathbb Q_2$ in the third quarter by the checked mod-8 determinant
 formula. It is a product of the inverse pairs, so every character
 constructed from the real dyadic pair image gives it positive sign.
-The \(r\) independent pair contrasts and the odd-ideal parity bound
+The $r$ independent pair contrasts and the odd-ideal parity bound
 still allow cancellation in the rational conductor product.
 [Chebotarev, Theorem 8.31](https://www.jmilne.org/math/CourseNotes/ANT210.pdf#page=129) · [Dyadic determinant](../../Yamamura/Research/DyadicDiscriminantMod8.lean)
 
 ## Odd valuations for every prescribed root with a specified prime factor
 
 The preceding real-pair calculation also gives a bound with no class-number
-hypothesis at arbitrary mixed roots. Let \(q\ge5\) be any prime dividing
-\(m\). Inside \(\mathbb Q(\zeta_q)^+\) take the largest subfield \(E\) of
-2-power degree split at 2, with \(d=[E:\mathbb Q]\) and \(u\) the order
-of the Frobenius of 3 in \(\operatorname{Gal}(E/\mathbb Q)\). For the primitive
-order-\(q\) labels let
-\[
+hypothesis at arbitrary mixed roots. Let $q\ge5$ be any prime dividing
+$m$. Inside $\mathbb Q(\zeta_q)^+$ take the largest subfield $E$ of
+2-power degree split at 2, with $d=[E:\mathbb Q]$ and $u$ the order
+of the Frobenius of 3 in $\operatorname{Gal}(E/\mathbb Q)$. For the primitive
+order-$q$ labels let
+$$
  T_i=N_{\mathbb Q(\zeta_q)^+/E}
        \bigl(M^2F(\zeta_q^i)F(\zeta_q^{-i})\bigr).
-\]
-At prime ideals of \(E\) over odd rational primes \(p\ne q\) with
-\(\operatorname{ord}_q(p)\) odd, the vectors \(v_{\mathfrak p}(T_i)\bmod2\)
+$$
+At prime ideals of $E$ over odd rational primes $p\ne q$ with
+$\operatorname{ord}_q(p)$ odd, the vectors $v_{\mathfrak p}(T_i)\bmod2$
 have rank at least
-\[
+$$
                      \max(0,d-d/u-1).
-\]
-When the ideal at \(q\) has even valuation on the \(T_i\), the bound is
-\(d-d/u\). Scaling \(F\) to the integral polynomial \(A_n\) multiplies
+$$
+When the ideal at $q$ has even valuation on the $T_i$, the bound is
+$d-d/u$. Scaling $F$ to the integral polynomial $A_n$ multiplies
 the underlying real pairs by a square, and preserves every parity here.
 
-Indeed the \(s_i\) at order \(q\) span the real residue algebra. Summing
-them over \(\operatorname{Gal}(\mathbb Q(\zeta_q)^+/E)\) maps this algebra
-onto the residue algebra of \(E\). After scalar extension to
-\(\overline{\mathbb F}_2\) this is the sum on each fibre of the primitive
+Indeed the $s_i$ at order $q$ span the real residue algebra. Summing
+them over $\operatorname{Gal}(\mathbb Q(\zeta_q)^+/E)$ maps this algebra
+onto the residue algebra of $E$. After scalar extension to
+$\overline{\mathbb F}_2$ this is the sum on each fibre of the primitive
 inverse pairs, which is surjective even for even fibre size. On the
-normalized squareclasses this sum is the trace in the norm of \(1+4b\).
-Over \(E\), 2 is split, its Frobenius acts trivially, and the first
-term \(s_{4i}\) therefore gives the same traced digit as \(s_i\).
-The dyadic image has rank \(d-d/u\), by the cycle computation.
+normalized squareclasses this sum is the trace in the norm of $1+4b$.
+Over $E$, 2 is split, its Frobenius acts trivially, and the first
+term $s_{4i}$ therefore gives the same traced digit as $s_i$.
+The dyadic image has rank $d-d/u$, by the cycle computation.
 
-The ordinary class number of \(E\) is odd. If its elementary 2-class
-field were nontrivial, that class field would be Galois over \(\mathbb Q\)
-with 2-group as Galois group. The only finite ramified prime is \(q\).
+The ordinary class number of $E$ is odd. If its elementary 2-class
+field were nontrivial, that class field would be Galois over $\mathbb Q$
+with 2-group as Galois group. The only finite ramified prime is $q$.
 Its inertia subgroup maps isomorphically to the cyclic group
-\(\operatorname{Gal}(E/\mathbb Q)\), since \(E\) is totally ramified
-there and the class field is unramified over \(E\). The normal closure
+$\operatorname{Gal}(E/\mathbb Q)$, since $E$ is totally ramified
+there and the class field is unramified over $E$. The normal closure
 of inertia is the whole group; a nontrivial 2-group quotient would
 have a quadratic quotient unramified at every finite rational prime.
 An element normally generating a finite 2-group generates it as a
 group, since each maximal subgroup is normal. Hence inertia would be
 the whole Galois group, contradicting the nontrivial class field.
 The preceding parity bound now has no class correction. Only one
-prime ideal is lost when deleting the place over \(q\). At each
-\(p\ne q\) of even order modulo \(q\), the decomposition group in
+prime ideal is lost when deleting the place over $q$. At each
+$p\ne q$ of even order modulo $q$, the decomposition group in
 the cyclic full cyclotomic field contains its unique involution.
 Thus the CM step over the real subfield is inert and its pair norm
-has even valuation at all such places, also after taking the norm to \(E\).
+has even valuation at all such places, also after taking the norm to $E$.
 
-For \(q=113\), the order of 2 modulo 113 is 28 and contains inversion.
-Here \(d=4\), and \(3\) has order 4 in the quotient (neither 3 nor 9
-is in \(\langle2\rangle\), but 81 is). Consequently at least two
+For $q=113$, the order of 2 modulo 113 is 28 and contains inversion.
+Here $d=4$, and $3$ has order 4 in the quotient (neither 3 nor 9
+is in $\langle2\rangle$, but 81 is). Consequently at least two
 independent ideal-parity vectors survive away from 113 at **every**
 prescribed third-quarter odd square whose root is divisible by 113.
 This quantifier includes mixed roots, with no restrictions on their
-other factors. For example, \(m=1\,284\,245\) meets the size and
-quarter conditions but has a separate second-band sign at \(223\).
-For a pure power (n=q^{2a}) in this quarter, (q^{2a}F(zeta_q^i))
-is a unit at the prime over (q): the only surviving coefficient is
-that of (X^{q^{2a}}). Thus the omitted (q)-row is even and the
-corresponding bound at (113^2) is three.
+other factors. For example, $m=1\,284\,245$ meets the size and
+quarter conditions but has a separate second-band sign at $223$.
+For a pure power $n=q^{2a}$ in this quarter, $q^{2a}F(\zeta_q^i)$
+is a unit at the prime over $q$, since only the coefficient of
+$X^{q^{2a}}$ survives. Thus the omitted $q$-row is even and the
+corresponding bound at $113^2$ is three.
 The two dimensions at a mixed root can occur above a single rational prime.
 Their existence alone does not imply an odd rational valuation.
 For the earlier analysis at prime-square degrees using the relative
@@ -274,11 +274,11 @@ upper-versus-lower product, see [#889](https://github.com/porarrirr/yamamura-con
 
 ## Checks and outstanding obligation
 
-The Python control uses the rational coefficients of \(F\) and generic
-multiplication of normalized units in \((\mathbb Z/8)[X]/\Phi_n\) to
-check the full local ranks for \(n=25,49,441,841,1681,3249\). Independently,
+The Python control uses the rational coefficients of $F$ and generic
+multiplication of normalized units in $(\mathbb Z/8)[X]/\Phi_n$ to
+check the full local ranks for $n=25,49,441,841,1681,3249$. Independently,
 it constructs the two trace matrices on monomials for eleven squares,
-through \(233^2\). At the good split prime 3529 for \(n=441\), direct
+through $233^2$. At the good split prime 3529 for $n=441$, direct
 evaluation gives 114 inverse pairs with opposite quadratic signs.
 The eight conductor products all have positive sign there. This sample
 checks an actual cancellation and does not require the prime's sign row

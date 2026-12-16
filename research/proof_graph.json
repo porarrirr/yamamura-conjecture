@@ -68,6 +68,35 @@
       "module": "Yamamura.Research.OddSquareReduction",
       "declaration": "Yamamura.Research.OddSquare.symmetric_iff_residual"
     },
+    "critical-dyadic-kernel": {
+      "title": "調和臨界値の法 4 の等式から二捩れ部分集合の指示関数が定数と示す",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.CriticalDyadicKernel",
+      "declaration": "Yamamura.Research.CriticalDyadicKernel.indicator"
+    },
+    "critical-descent": {
+      "title": "二捩れ上で単射な準同型による二つの点の独立性（捩れを法として）",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.CriticalDescent",
+      "declaration": "Yamamura.Research.CriticalDescent.torsion_combination"
+    },
+    "critical-jacobian-rank": {
+      "title": "第3四分位で判別式が平方なら臨界値曲線のヤコビ多様体の有理階数が 2 以上",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "critical-dyadic-kernel",
+        "critical-descent"
+      ],
+      "linked": [],
+      "evidence": "[臨界値曲線と二降下](research/strategies/critical-jacobian-rank.md)"
+    },
     "conductor-odd": {
       "title": "全導手積の奇付値から奇平方次数の判別式非平方性を導く",
       "issue": 1,

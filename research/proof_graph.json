@@ -50,6 +50,64 @@
       ],
       "linked": []
     },
+    "kummer-lifting-bound": {
+      "title": "Kummer 体の完全分解素数の一様上界 (K) を外部の零点評価から導く",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[入力 (K) と外部の定理](research/strategies/adaptive-two-factor-band2.md#1-analytic-input)"
+    },
+    "adaptive-row-bound": {
+      "title": "行間の相関上界から部分集合上の和が大きい行の個数を抑える",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.AdaptiveRowBound",
+      "declaration": "Yamamura.Research.AdaptiveRowBound.row_bound"
+    },
+    "adaptive-larger-sieve": {
+      "title": "各整数が半分以上の素数で剰余制約を満たすときの有限篩",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.AdaptiveLargerSieve",
+      "declaration": "Yamamura.Research.AdaptiveLargerSieve.larger_sieve_half"
+    },
+    "band-two-squareclass": {
+      "title": "指定平方類の判別式から第2帯域の剰余条件を導く（零を含む）",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.BandTwoSquareclass",
+      "declaration": "Yamamura.Research.BandTwoSquareclass.residue"
+    },
+    "adaptive-band2-sieve": {
+      "title": "(K) を使い第2帯域の検出を免れる根を exp(O((log log X)⁴)) 個以下に抑える",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "kummer-lifting-bound",
+        "adaptive-row-bound",
+        "adaptive-larger-sieve"
+      ],
+      "linked": [],
+      "evidence": "[二つの素因数を使った篩](research/strategies/adaptive-two-factor-band2.md)"
+    },
+    "dense-band2-squareclasses": {
+      "title": "(K) の下で残余根の個数と各平方類の出現数を exp(O((log log X)²)) 以下に抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "adaptive-band2-sieve",
+        "band-two-squareclass"
+      ],
+      "linked": [],
+      "evidence": "[帯域の重なりと平方類](research/strategies/dense-two-factor-band2.md)"
+    },
     "odd-prefix": {
       "title": "奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認",
       "issue": 1,

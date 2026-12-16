@@ -1,8 +1,8 @@
 # A power lower bound for discriminant rank in short root progressions
 
 Paper proof candidate for [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871)
-and #1, node `short-window-binary-rank`. The period argument is
-checked in Lean. The analytic prime selection, rectangular sign
+and #1, node `short-window-binary-rank`. The period argument and a weighted finite test at a prescribed root
+are checked in Lean. The analytic prime selection, rectangular sign
 argument and rank consequence are on paper.
 
 ## 1. Statement
@@ -368,6 +368,27 @@ $$
 This gives the assertion directly. The excluded seed $t=1$ would
 give the constant square 9 and cannot give this proof.
 
+### Finite sufficient condition
+
+[PeriodRank.prescribed](../../Yamamura/Research/PrescribedPeriod.lean)
+proves the following statement in Lean (graph node
+`prescribed-period`). Assume $m$ odd, $t\le m^2$. Take any finite
+set of second-band primes $p\ge5$ for $m^2$ with negative seed
+symbol at $t$. For each take a squarefree period $d_p$ with
+$2^{d_p}=1\bmod p$, supported on a finite set $Q$ of primes.
+Give the tests arbitrary nonnegative weights $w_p$ and take costs
+$b_q\ge\sum_{p:q\mid d_p}w_p$. If
+$$
+ \sum_{q\in Q,\ q\nmid m^2-t}b_q<\sum_p w_p,
+$$
+some $p$ detects $m$. The theorem gives nonsquareness and the
+symmetric Galois group for every degree $(mp^j)^2$, $j\ge0$, at
+that selected $p$. In the paper argument take $d_p=(p-1)/2$,
+$w_p=W(p)$ and $b_q=C_\theta\beta P/(qL^2)$ with a sufficiently
+large constant. The asymptotic construction of these data is
+`prescribed-period-sieve` and remains a paper argument.
+Run `lake build Yamamura.Research.PrescribedPeriod`.
+
 ### Prime roots and a mixed-sign check
 
 The condition is nonvacuous even for prime roots in every large
@@ -399,6 +420,14 @@ leaves exactly $1559,7487,11447$. For $1559$ the factors of 779
 are 19 and 41, and $m$ has residues $2,-2$ respectively. The script
 checks the actual negative signs and strict dyadic condition. It
 does not use an asymptotic cutoff.
+
+Now change just the residue modulo 197 to zero and take the least
+root above the same lower endpoint. All three primes are still in
+the common band. With unit weights the costs $b_q=197/q$ dominate
+the incidences at every one of the 50 primes, and the single missing
+factor 197 costs 1 out of 3. The actual signs are $-1,+1,-1$ in
+the displayed order. The script checks this loss with rational
+arithmetic.
 
 The general pointwise problem remains for roots whose differences
 $m^2-t$ miss too many of the indicated primes for every usable $t$.

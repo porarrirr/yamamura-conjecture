@@ -125,6 +125,25 @@
       "linked": [],
       "evidence": "[周期と直積上の差分](research/strategies/short-window-binary-rank.md)"
     },
+    "prescribed-period": {
+      "title": "平方自由な周期の素因数ごとの重みから指定した奇数根と全ての素数冪倍での対称群を導く（選ばれた素数について）",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.PrescribedPeriod",
+      "declaration": "Yamamura.Research.PeriodRank.prescribed"
+    },
+    "prescribed-period-sieve": {
+      "title": "指定した m で m²−t を割らない区間内素数の逆数和が小さければ第2帯域で検出",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "prescribed-period"
+      ],
+      "linked": [],
+      "evidence": "[同じ根への適用と素数の供給](research/strategies/short-window-binary-rank.md#6-a-test-at-a-prescribed-root)"
+    },
     "first-band-finite": {
       "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
       "issue": 872,

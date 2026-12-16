@@ -1,5 +1,6 @@
 """Exact binary-rank controls for short-window-binary-rank.md. Python 3.12."""
 
+from fractions import Fraction
 from math import gcd, isqrt, lcm, log, prod
 
 
@@ -92,6 +93,27 @@ def check_mixed_signs():
     assert detected == [1559, 7487, 11447]
     assert m % 19 == 2 and m % 41 == 39
     print("mixed-sign detectors", detected)
+
+    # A genuine loss. Force a single missing factor, still in the same bands.
+    target -= (target % 197) * (modulus//197) * pow(modulus//197, -1, 197)
+    other = start + (target-start) % modulus
+    assert other % 6 == 3 and other % 197 == 0
+    u = other*other
+    assert 6*top < 4*u < 7*top
+    missing = [q for q in primes if (u-4) % q]
+    assert missing == [197]
+    load = {q: sum((p-1) % (2*q) == 0 for p in detected) for q in primes}
+    assert max(q*c for q, c in load.items()) == 197
+    loss = sum(Fraction(197, q) for q in missing)
+    assert loss == 1 < len(detected)
+    signs = []
+    for p in detected:
+        assert in_band(p, u, u)
+        chi = pow(3*(1 + pow(2, u, p)), (p-1)//2, p)
+        assert chi in (1, p-1)
+        signs.append(1 if chi == 1 else -1)
+    assert signs == [-1, 1, -1] and signs.count(-1) >= len(detected)-loss
+    print("missing", missing, "cost", loss, "signs", signs)
 
 
 def main():

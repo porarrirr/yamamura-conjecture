@@ -5,9 +5,9 @@ multiply units in (Z/8)[X]/Phi_n. The larger controls compute the secondary
 trace matrices on monomials, without constructing the primary rank matrix.
 """
 from functools import cache
-from math import gcd
+from math import gcd, prod
 
-from sympy import Poly, Symbol, cyclotomic_poly, divisors, n_order, totient
+from sympy import Poly, Symbol, cyclotomic_poly, divisors, n_order, primitive_root, totient
 
 
 def reduce_binary(value, modulus):
@@ -182,20 +182,89 @@ def secondary_ranks(n):
     print(n, "inverse pairs at 2 in K/K+", len(pair), len(real))
 
 
+def primitive_power_trace(order, exponent):
+    """Sum powers of all primitive roots in F2[X]/Phi_order."""
+    bits = 0
+    for index in range(order):
+        if gcd(index, order) == 1:
+            bits ^= 1 << (exponent * index % order)
+    result = reduce_binary(bits, binary_cyclotomic(order))
+    assert result in (0, 1)
+    return result
+
+
+def conductor_orientations(q, complement_root, expected):
+    n = (q * complement_root)**2
+    M = 1 << (n.bit_length()-1)
+    assert 6*M <= 4*n < 7*M and gcd(q, complement_root) == 1
+    g = int(primitive_root(q))
+    h = len({sign*pow(2, i, q) % q for sign in (1, -1)
+             for i in range(int(n_order(2, q)))})
+    index = (q-1)//h
+    degree = index & -index
+    kernel = {pow(g, degree*i, q) for i in range((q-1)//degree)}
+    periods = {a: sum(1 << (a*k % q) for k in kernel) for a in range(1, q)}
+    for exponent in (3, 4):
+        fibre = sum(1 << (exponent*k % q) for k in range(q))
+        assert reduce_binary(fibre, binary_cyclotomic(q)) == 0
+
+    choices = {0}
+    selected = 0
+    for t0 in divisors(complement_root**2):
+        t = int(t0)
+        a4, a3 = (primitive_power_trace(t, k) for k in (4, 3))
+        translated = []
+        for j in range(degree):
+            a = pow(g, j, q)
+            translated.append(a4*periods[a] ^ a3*periods[3*a % q])
+        choices = {word ^ addition for word in choices for addition in translated}
+        twist = complement_root > 1 and t == (3 if complement_root % 3 == 0 else 1)
+        selected ^= translated[int(twist) % degree]
+
+    def orbit_rank(word):
+        basis = {}
+        for _ in range(degree):
+            append_basis(basis, word)
+            word = sum(1 << (i*g % q) for i in range(1, q) if word & (1 << i))
+        return len(basis)
+
+    assert orbit_rank(selected) == max(map(orbit_rank, choices)) == expected
+    print(n, "maximum rank after grouping all conductors divisible by", q, expected)
+
+
 def split_prime_control():
     n, p, z = 441, 3529, 256
     assert all(p % d for d in range(2, 60)) and int(n_order(z, p)) == n
     negative = set()
+    values = {}
     for i in range(1, n):
         y = pow(z, i, p)
         value = (1 + sum(pow(y, j, p) * pow(j, -1, p) for j in range(1, n+1))) % p
         assert value
+        values[i] = value
         if pow(value, (p-1)//2, p) == p-1:
             negative.add(i)
     counts = {d: sum(n//gcd(i, n) == d for i in negative) for d in divisors(n) if d > 1}
     contrast = sum((i in negative) != (n-i in negative) for i in range(1, (n+1)//2))
     assert contrast == 114 and list(counts.values()) == [2, 4, 4, 8, 24, 16, 42, 136]
     print(n, "split prime", p, "contrasting pairs", contrast, "negative counts", counts)
+    expected = prod(value for i, value in values.items() if (n//gcd(i, n)) % 7 == 0) % p
+    for rotated_order in (0, 7, 21):
+        packets = [1, 1, 1]
+        for i, value in values.items():
+            order = n//gcd(i, n)
+            if order % 7:
+                continue
+            a = (i * pow(9, -1, 49)) % 49
+            if a % 7 == 0:
+                a //= 7
+            if order == rotated_order:
+                a *= 3
+            a %= 7
+            pair = min(a, 7-a) - 1
+            packets[pair] = packets[pair] * value % p
+        assert prod(packets) % p == expected
+    print(n, "7-bearing conductor product at", p, expected)
 
 
 if __name__ == "__main__":
@@ -215,4 +284,6 @@ if __name__ == "__main__":
     assert m % q == 0 and 3 * (1 << (n.bit_length()-1)) <= 2*n
     assert 4*n < 7 * (1 << (n.bit_length()-1)) and 2*power <= n < 3*power
     assert pow(3*(pow(2, n, p)+1), (p-1)//2, p) == p-1
+    for complement, expected in [(1, 3), (23, 2), (33, 3)]:
+        conductor_orientations(q, complement, expected)
     split_prime_control()

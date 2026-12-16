@@ -133,7 +133,7 @@
       "declaration": "Yamamura.Research.CriticalDyadicClasses.actual_digit"
     },
     "q3-critical-local-rank": {
-      "title": "第3四分位の指定根で全臨界値の2進平方類階数と実部分体での追加階数を求める",
+      "title": "第3四分位の臨界値と指定素数を含む全導手の積について2進平方類の階数を求める",
       "issue": 871,
       "state": "candidate",
       "depends_on": [],

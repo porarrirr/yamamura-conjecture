@@ -223,8 +223,8 @@ have rank at least
 $$
                      \max(0,d-d/u-1).
 $$
-When the ideal at $q$ has even valuation on the $T_i$, the bound is
-$d-d/u$. Scaling $F$ to the integral polynomial $A_n$ multiplies
+The bound improves to $d-d/u$ whenever $d-d/u\ge2$ or the ideal
+at $q$ has even valuation on the $T_i$. Scaling $F$ to the integral polynomial $A_n$ multiplies
 the underlying real pairs by a square, and preserves every parity here.
 
 Indeed the $s_i$ at order $q$ span the real residue algebra. Summing
@@ -255,9 +255,19 @@ the cyclic full cyclotomic field contains its unique involution.
 Thus the CM step over the real subfield is inert and its pair norm
 has even valuation at all such places, also after taking the norm to $E$.
 
+For the sharpening, let $\Delta=\operatorname{Gal}(E/\mathbb Q)$ and
+$R=\mathbb F_2[\Delta]$. The $T_i$ are conjugates of one element.
+The map from $R$ to the parity vectors away from $q$ is $R$-linear.
+If its image is zero, the full odd-prime valuation matrix has rank at
+most one. Otherwise its kernel is a proper ideal of the local ring $R$.
+Every relation then has even augmentation. The $q$-row is constant across
+conjugates and therefore vanishes on this kernel. Deleting that row preserves
+the rank. The same proof works for every conjugate family of totally
+positive elements represented by $1+4b$ at the dyadic places.
+
 For $q=113$, the order of 2 modulo 113 is 28 and contains inversion.
 Here $d=4$, and $3$ has order 4 in the quotient (neither 3 nor 9
-is in $\langle2\rangle$, but 81 is). Consequently at least two
+is in $\langle2\rangle$, but 81 is). Consequently at least three
 independent ideal-parity vectors survive away from 113 at **every**
 prescribed third-quarter odd square whose root is divisible by 113.
 This quantifier includes mixed roots, with no restrictions on their
@@ -267,10 +277,76 @@ For a pure power $n=q^{2a}$ in this quarter, $q^{2a}F(\zeta_q^i)$
 is a unit at the prime over $q$, since only the coefficient of
 $X^{q^{2a}}$ survives. Thus the omitted $q$-row is even and the
 corresponding bound at $113^2$ is three.
-The two dimensions at a mixed root can occur above a single rational prime.
+The three dimensions at a mixed root can occur above a single rational prime.
 Their existence alone does not imply an odd rational valuation.
 For the earlier analysis at prime-square degrees using the relative
 upper-versus-lower product, see [#889](https://github.com/porarrirr/yamamura-conjecture/pull/889).
+
+## Multiplying every conductor divisible by a prescribed prime
+
+Write $n=q^s v$, with $q\ge5$, $q\nmid v$ and $n$ an odd square in
+the third quarter. Choose compatible primitive roots $\xi_j$ of order
+$q^j$ and a primitive $\eta_t$ of order $t$ for $t\mid v$. For each
+$D=q^jt\mid n$ with $j\ge1$, put
+$$
+ B_{j,t}=N_{\mathbb Q(\zeta_D)/E} A_n(\xi_j\eta_t),\qquad
+ B=\prod_{j,t}\sigma_{j,t} B_{j,t},\qquad \sigma_{j,t}\in\Delta .
+$$
+Each factor is totally positive. For every choice of conjugations,
+$N_{E/\mathbb Q}B$ equals the product of the integer resultants at
+**all** conductors divisible by $q$. For pure powers this is the entire
+conductor product. The table gives the largest dyadic squareclass rank
+of the conjugates of $B$ as the conjugations vary.
+
+| Root factorization | Maximum dyadic rank |
+| --- | ---: |
+| $v=1$ | $d-d/u$ |
+| $v>1$, $3\nmid v$ | $\max(0,d-d/u-1)$ |
+| $3\mid v$ | $d-1$ |
+
+The pure-power transfer and its upper-level cancellation at 2 appear
+in [#686](https://github.com/porarrirr/yamamura-conjecture/pull/686).
+In mixed degree the independent conjugations preserve the rational norm
+of the combined factors.
+
+Let $P$ be the residue trace of $\zeta_q+\zeta_q^{-1}$ from the real
+cyclotomic subfield to $E$ at 2. Its conjugates form a basis. Viewed in
+$\mathbb F_2[X]/\Phi_q$, they are sums of $X^a$ on distinct cosets of
+the subgroup fixing $E$. The supports partition the nonzero residues
+and $\Phi_q=1+X+\cdots+X^{q-1}$ has a constant term. Replace the
+primitive roots by their $M/4$ powers, which preserves their orders.
+At $j\ge2$ summing the real-pair digit $s_{4i}+s_{3i}$ over the last
+$q$-fibre gives zero. At $j=1$ the digit for $t$ is
+$$
+ c_t(4)P+c_t(3)\sigma_3 P \quad\text{in } RP .
+$$
+Here $c_t(k)$ is the sum of the $k$th powers of the primitive $t$th
+roots, reduced modulo 2, and $\sigma_3$ is Frobenius at 3. Frobenius
+at 2 fixes $E$, giving the first term. Replacing $MF$ by $A_n$ scales
+each real pair by a square.
+
+For $v>1$ the untwisted sum is zero. The primitive root sets for
+$t\mid v$ partition $\mu_v$, and the odd square $v>1$ divides neither
+3 nor 4. If $3\nmid v$, then $c_t(4)=c_t(3)=\mu(t)$, and the
+$2^{\omega(v)}$ squarefree divisors give an even number of translates
+of $(1+\sigma_3)P$. For a generator $g$ of $\Delta$, the sum lies in
+$(1+g)(1+\sigma_3)RP$. Conjugating just $B_{1,1}$ by $g$ realizes
+this generator. In $R=\mathbb F_2[g]/((g+1)^d)$, $1+\sigma_3$ generates
+the ideal $(g+1)^{d/u}$, including the zero ideal when $u=1$.
+This gives the second row. With $t=1$ alone it gives the first.
+When $3\mid v$, $c_3(4)=-1$ and $c_3(3)=2$. Conjugating just the
+conductor-$3q$ factor $B_{1,3}$ by $g$ gives $(1+g)P$. Every choice has
+even augmentation because conjugation preserves it. This proves the
+maximum in the third row.
+
+All $B_{j,t}$ are norms through $\mathbb Q(\zeta_q)$, so the inert
+CM places have even valuation, including places above divisors of $v$.
+The odd class number of $E$ and the $q$-row argument give the same
+lower bound on ideal-parity rank away from $q$ at odd-order rational
+primes whenever the maximizing rank is at least two. Pure powers also
+have even $q$-row. At $q=113$ the resulting lower bounds are three,
+two, and three respectively. In mixed degree one still has to take the
+rational norm and include the conductors dividing $v$.
 
 ## Checks and outstanding obligation
 

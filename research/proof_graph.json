@@ -33,6 +33,42 @@
       "depends_on": [],
       "linked": []
     },
+    "tame-band-square-unit": {
+      "title": "奇平方次数の判別式が平方なら、第2帯域の非分岐零点で付値は偶数、正規化した先頭単元も平方",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.TameBandSquareclass",
+      "declaration": "Yamamura.Research.OddSquare.TameBandSquareclass.square_requires_even_and_square_unit"
+    },
+    "prime-tame-band-all-depths": {
+      "title": "素数根の第2帯域の零点で奇付値または非平方単元を検出すれば、固定ガロア群は対称群",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": ["tame-band-square-unit"],
+      "linked": ["tame-band-square-unit"],
+      "module": "Yamamura.Research.TameBandSquareclass",
+      "declaration": "Yamamura.Research.OddSquare.TameBandSquareclass.prime_square_symmetric"
+    },
+    "tame-band-short-digit": {
+      "title": "第2帯域の非分岐零点で深度 k ≤ e の分割桁と単元符号を次数 3p^k 未満の調和多項式で検査",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": ["tame-band-square-unit"],
+      "linked": ["tame-band-square-unit"],
+      "module": "Yamamura.Research.TameBandCompression",
+      "declaration": "Yamamura.Research.OddSquare.TameBandCompression.short_square_obstruction"
+    },
+    "tame-band-even-unit-675": {
+      "title": "675² の第2帯域で 11 の付値 2 と非平方単元から対称群を証明",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": ["tame-band-short-digit"],
+      "linked": ["tame-band-short-digit"],
+      "module": "Yamamura.Research.TameBandCompression",
+      "declaration": "Yamamura.Research.OddSquare.TameBandCompression.symmetric_675_at_eleven"
+    },
     "odd-composite-witness": {
       "title": "残余集合の合成数 m で全導手積に奇付値の素数を見つける",
       "issue": 871,

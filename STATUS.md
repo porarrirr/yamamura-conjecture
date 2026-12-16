@@ -21,6 +21,10 @@
 | 別案（#223・#250）で n ≥ 8 の十分条件を二つの解析的評価と奇平方次数の残余命題に整理 (`degree-route-reduction`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 数学的証明候補 | [仮定と適用範囲](research/strategies/route-audit.md) | — |
 | 正整数 a,b,r,s で a²r b²s が非平方 ⇔ r,s を最大公約数で割った少なくとも一方に奇付値がある (`residual-parity`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ResidualParity.residual_criterion` | — |
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |
+| 奇平方次数の判別式が平方なら、第2帯域の非分岐零点で付値は偶数、正規化した先頭単元も平方 (`tame-band-square-unit`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.OddSquare.TameBandSquareclass.square_requires_even_and_square_unit` | — |
+| 素数根の第2帯域の零点で奇付値または非平方単元を検出すれば、固定ガロア群は対称群 (`prime-tame-band-all-depths`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.OddSquare.TameBandSquareclass.prime_square_symmetric` | `tame-band-square-unit` (参照確認済み) |
+| 第2帯域の非分岐零点で深度 k ≤ e の分割桁と単元符号を次数 3p^k 未満の調和多項式で検査 (`tame-band-short-digit`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddSquare.TameBandCompression.short_square_obstruction` | `tame-band-square-unit` (参照確認済み) |
+| 675² の第2帯域で 11 の付値 2 と非平方単元から対称群を証明 (`tame-band-even-unit-675`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddSquare.TameBandCompression.symmetric_675_at_eleven` | `tame-band-short-digit` (参照確認済み) |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |

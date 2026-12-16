@@ -122,6 +122,28 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "ramified-band-depth": {
+      "title": "第2帯域の零点で全導手積の付値 t·pᵃ と、その冪で割った値の法 p での剰余を決定（a+t≤e）",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.RamifiedBandContact",
+      "declaration": "Yamamura.Research.RamifiedBandContact.depth_and_unit"
+    },
+    "ramified-even-tower-205": {
+      "title": "全 k≥0 で次数 (205·11ᵏ)² の導手積の11進付値は 2·11^(2k)、単元の非平方性からガロア群は対称群",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "ramified-band-depth"
+      ],
+      "linked": [
+        "ramified-band-depth"
+      ],
+      "module": "Yamamura.Research.RamifiedBandContact",
+      "declaration": "Yamamura.Research.RamifiedBandContact.even_depth_205_tower"
     }
   }
 }

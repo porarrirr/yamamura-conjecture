@@ -33,6 +33,18 @@ def check(n):
     for p, _ in factors:
         step = n // p
         assert all(sum(f[i::step]) % 2 == 0 for i in range(step))
+    # Conjugate functionals on the power basis of the full dyadic algebra.
+    phi = prod(t - t // p for p, t in factors)
+    basis = {}
+    for a in range(1, n):
+        if gcd(a, n) != 1:
+            continue
+        row = sum(f[(a*i) % n] << i for i in range(phi))
+        while row and row.bit_length() in basis:
+            row ^= basis[row.bit_length()]
+        assert row
+        basis[row.bit_length()] = row
+    assert len(basis) == phi
     counts = {}
     for i in range(1, n):
         d = n // gcd(i, n)
@@ -41,7 +53,6 @@ def check(n):
                for d, c in counts.items())
     # Rank of the map sending a linear functional on the dyadic algebra
     # to all signs. Construct its transpose using a polynomial basis.
-    phi = prod(t - t // p for p, t in factors)
     cycl = 3  # X+1
     for p, t in factors:
         cycl = extend_cyclotomic(cycl, p, t)
@@ -61,7 +72,7 @@ def check(n):
         else:
             assert b == 0
     assert len(rows) == phi//2
-    print(n, "rank", len(rows), "counts", sorted(counts.items()), flush=True)
+    print(n, "dual", len(basis), "rank", len(rows), "counts", sorted(counts.items()), flush=True)
     if n != 25:
         return
     p = 236265751

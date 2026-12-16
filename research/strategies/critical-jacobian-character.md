@@ -150,3 +150,34 @@ Every fibre modulo $p^{a-1}$ meets this support in zero or two elements, proving
 These are the minimum *nonzero* counts separately at each order within the row space (6). For $k(d)>0$ start at any nonzero entry of order $d$ and vary the $k(d)$ top digits corresponding to $p^2\mid d$. All entries in the resulting box still have order $d$. The lines in each direction have even weight by (5), so the box has weight at least $2^{k(d)}$ by induction, using two nonempty parallel slices at each step. The negative box is disjoint because the residue of any such coordinate modulo $p^{a-1}$ is nonzero, and has the same weight. For $k(d)=0$ simply use the distinct inverse pair. This minimum does not apply to arbitrary rows outside the dyadic space.
 
 Run `python3 Yamamura/Research/check_critical_simultaneous.py` with Python 3.12.16 and the standard library. It checks (5), (6), exact binary ranks $10,21,126,1026$ and the counts at $n=25,49,441,3249$. At $n=25$ the script also verifies primality of $236265751$, the exact order of $82083340$ and the evaluations at all its nontrivial powers. The negative exponents are $1,5,6,19,20,24$.
+
+## 7. One good prime recovers the full dyadic test on the rational group
+
+The sparse functional in §6 has an additional property. One can choose a **single** prime and a labelling as in that section so that the binary signs of all the $U_i(V)$ there determine the entire dyadic logarithm vector of $V$, modulo constants, **simultaneously for every** $V\in J(\mathbb Q)$. This gives a version of §3 with a single good place and more than one bit of output. The existence proof needs no generators of the rational group.
+
+### A dual basis
+
+Let $G=(\mathbb Z/n)^\times$ and $\sigma_a(x)=x^a$. For the particular Cartesian support functional $\lambda$ in §6, the map
+$$
+             B_2\longrightarrow\mathbb F_2^G,\qquad
+ z\longmapsto (\lambda(\sigma_a z))_{a\in G}                         \tag{7}
+$$
+is an isomorphism. It sends $1$ to the all-ones vector.
+
+First take $n=p^e$. For $e=1$ the powers $x^i$ for $1\le i<p$ are a basis and the functionals permute the coordinate indicator at $1$. For $e\ge2$ decompose the power span into the span $L$ of $x^{pi}$ and the span $H$ of $x^i$ for $p\nmid i$. These are complementary. Indeed the only relations on the $p^e$ powers are the disjoint fibre sums of length $p$ from (5), by dimension. None mixes the two parts. The subgroup of order $p$ given by $a\equiv1\bmod p^{e-1}$ acts trivially on $L$. Its sum acts as identity there and as zero on $H$ by the same fibre relations. Thus the span of the translates of $\lambda$ also contains their projections onto both dual summands.
+
+On $L$ the support rule for $f(pi)$ is exactly the rule for $p^{e-1}$, giving the whole dual by induction. On $H$ the support is just $1,1+p^{e-1}$. Its translates are adjacent pairs in the cyclic orders on the fibres of units modulo $p^{e-1}$, using multiplication by $1+p^{e-1}$. Adjacent pairs span all even vectors on each fibre, exactly the dual of $H$. This proves (7) at prime powers. For general $n$ the tensor product over $\mathbb F_2$ of the prime-power algebras identifies with $B_2$ by CRT, with the respective generators going to $x$ raised to the CRT idempotents. These powers generate and the dimensions agree. Both the functional and its translates are tensor products by construction. This proves (7).
+
+### A finite field extension independent of the rank
+
+Take a finite rational prime set $S$ containing 2, all primes through $n$, and all primes dividing the numerator of $\operatorname{disc}B$ or $R$ in §4. In $K^\times/K^{\times2}$ let $A_S$ consist of classes with even valuation away from $S$. This is a finite $G$-stable space. Indeed recording valuation parities over $S$ has finite image. In its kernel divide the principal ideal exponents by two and take the ideal class. This maps into the two-torsion of the class group, with kernel represented by units modulo squares. Use finiteness of the class group and finite generation of units ([Milne ANT, §§4–5](https://www.jmilne.org/math/CourseNotes/ANT210.pdf#page=70)).
+
+Every rational class $V$ has an evaluation vector in $K^\times$ whose entries, after multiplication by **one rational scalar**, lie in $A_S$. Indeed §3 shows that above each prime outside $S$ all valuations have the same parity, since the local scalar there is rational over $\mathbb Q_p$ and the extension is unramified. Multiply by the product of the finitely many rational primes where this parity is odd. The vector remains equivariant. The individual $F_n(\zeta_n^i)$ for $i\ne0$ already belong to $A_S$ by the choice of $R$.
+
+Repeat §6 adjoining square roots for a basis of $A_S$ and imposing the functional $\lambda\circ\ell$ on that space. The field is Galois over $\mathbb Q$ by stability. For a resulting split prime $l$ outside $S$ with the specified Frobenius at a place above $l$, let $b_i$ be 0 for a square angular component and 1 for a nonsquare angular component of the normalized $U_i(V)$ at that place. Equivalently, take the quadratic character after removing an even power of $l$ from this entry. Then
+$$
+              b_{ai}=\lambda(\sigma_a\ell(U_i(V)))\qquad(a\in G).
+$$
+This uses equivariance of a rational divisor and the local Frobenius formula for square roots of units. For each $i$ the observed signs therefore give all coordinates of (7), even when some indices repeat. Invert (7) to recover $\ell(U_i(V))$ and project to the chosen dyadic place. A change in the common rational scalar shifts the observed vector by a constant, which maps back to a constant by (7). Passing to the quotient gives exactly the test of §2 of the rank note. In particular $\psi$ is a fixed binary linear combination of the signs at this prime.
+
+This identification **does not constrain the free part of the rational image**. In fact the signs attached to a hypothetical point at $X=-M$ are already realized by the explicit evaluation vector, up to the common scalar, whether or not the point exists. The single prime obtained here need not be as small as the example of §6. The same Python script verifies the ranks of (7) on the power basis as $20,42,252,2052$ in the four examples. The numerical prime at $n=25$ is only checked on the individual values of §6, not on $A_S$.

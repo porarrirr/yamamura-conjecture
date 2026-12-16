@@ -122,6 +122,24 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "first-band-root-intervals": {
+      "title": "第一帯域の奇素数の底が全て分解する条件を、有限個の根区間での二つの ψ 関数の差分と同値にする",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.FirstBandRootIntervals",
+      "declaration": "Yamamura.Research.FirstBandRootIntervals.split_iff_psi"
+    },
+    "first-band-multiple-tower": {
+      "title": "p ≡ 3 mod 8 が素数、a ≥ 1 のとき、次数 (p+2)p^(2a) のガロア群が対称群となる",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.FirstBandCharacter",
+      "declaration": "Yamamura.Research.FirstBandCharacter.symmetric_three_mod_eight_tower"
     }
   }
 }

@@ -30,6 +30,11 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 符号付きの B 乗根と合同 Bm² ≡ A から、指定した奇数根を検出する第2帯域素数の個数を下から評価 (`rational-period-count`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.RationalSquarePeriod.detection_bound` | — |
+| 第2帯域の一つの証明書から根 (cp^(2k+1)+x)/b とその p 冪倍の対称群をすべて証明 (`rational-period-progression`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RationalSquarePeriod.progression` | — |
+| 根 (5·83^(2k+1)+2)/3 の 83 冪倍の判別式非平方性と対称群 (`rational-period-thirds`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RationalSquarePeriod.thirds` | `rational-period-progression` (参照確認済み) |
+| 根 (13·47^(2k+1)+5)/8 の 47 冪倍の判別式非平方性と対称群 (`rational-period-eighths`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RationalSquarePeriod.eighths` | `rational-period-progression` (参照確認済み) |
+| 固定した 1 以外の有理平方に近い合同条件から、指定した奇数根に第2帯域の証人を供給 (`rational-period-primes`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [有理指数の符号と素数の選択](research/strategies/rational-square-periods.md) | `rational-period-count` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

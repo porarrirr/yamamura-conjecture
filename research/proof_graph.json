@@ -122,6 +122,23 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "q3-critical-evaluation": {
+      "title": "第3四分位で分母を払った臨界値の法8の式を各可逆元で得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.CriticalDyadicClasses",
+      "declaration": "Yamamura.Research.CriticalDyadicClasses.actual_digit"
+    },
+    "q3-critical-local-rank": {
+      "title": "第3四分位の臨界値と指定素数を含む全導手の積について2進平方類の階数を求める",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[局所階数と実部分体](research/strategies/full-dyadic-critical-classes.md)"
     }
   }
 }

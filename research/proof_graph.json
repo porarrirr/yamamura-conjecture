@@ -40,6 +40,51 @@
       "depends_on": [],
       "linked": []
     },
+    "one-residue-iff": {
+      "title": "第2帯域で余因子 d が m²−1 を割り、非零行が全て負なら、検出と b ∤ m²−1 は同値",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OneResidue",
+      "declaration": "Yamamura.Research.OneResidue.detects_iff"
+    },
+    "one-residue-nine": {
+      "title": "素数 1,322,173 の全第2帯域で 146908 ∣ m²−1 のとき法 9 の例外を判定",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "one-residue-iff"
+      ],
+      "linked": [
+        "one-residue-iff"
+      ],
+      "module": "Yamamura.Research.OneResidue",
+      "declaration": "Yamamura.Research.OneResidue.nine"
+    },
+    "one-residue-many": {
+      "title": "指定した根で欠ける因子から検出素数の個数を下から評価し、各塔で対称群を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "one-residue-iff"
+      ],
+      "linked": [
+        "one-residue-iff"
+      ],
+      "module": "Yamamura.Research.OneResidue",
+      "declaration": "Yamamura.Research.OneResidue.many"
+    },
+    "one-residue-kummer": {
+      "title": "固定素数冪の全剰余で符号を同時に指定し、m²−1 の素因数に条件を課した根の判別式を分離",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "one-residue-many"
+      ],
+      "linked": [],
+      "evidence": "[同時符号と帯域内の素数分布](research/strategies/one-residue-kummer.md)"
+    },
     "odd-residual-witness": {
       "title": "残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件）",
       "issue": 1,

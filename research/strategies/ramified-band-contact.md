@@ -1,0 +1,100 @@
+# Exact shallow contact in the full conductor product
+
+For [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871), put
+$A_n=L_nF_n$, $L_n=\operatorname{lcm}(1,\ldots,n)$, and let $W_n$ be
+the integer product of the nontrivial cyclotomic resultants in
+**TruncatedLogConductorProduct.conductorProduct**.
+Take a prime $p\ge5$ and $2p^e\le n<3p^e$, with
+$(-2)^n=1\pmod p$. Write $n=p^a r$ with $p\nmid r$.
+If $t=v_p(A_n(-2))>0$ and $a+t\le e$, then
+
+$$
+                         v_p(W_n)=t p^a .
+$$
+
+**RamifiedBandContact.exact_depth** proves this equation for the full
+integer product in Lean. For an odd square degree and odd $t$ it gives
+the symmetric Galois group. At depth one, $a+1\le e$ is automatic, even
+if $p$ divides the square root. Indeed $p^e\mid n$ in this band would
+force $n=2p^e$, which is even. The existence of such a witness
+at each prescribed residual root remains open.
+
+## Integer proof
+
+Set $s=p^a$, $J=ts$ and $z=-2$. Put $u=z^{p^J}$, $w=u^s$.
+Congruent integers $x,y\pmod p$ satisfy
+$x^{p^b}\equiv y^{p^b}\pmod{p^{b+1}}$. Applying this at
+$b=v_p(k)$ to $x^{k/p^b}$ and $y^{k/p^b}$ shows
+
+$$
+ (L_n/k)(x^k-y^k)\equiv0\pmod{p^{e+1}}
+ \qquad(1\le k\le n).
+$$
+
+Thus $A_n(u)\equiv A_n(z)\pmod{p^{e+1}}$, and
+$w^r\equiv1\pmod{p^{J+1}}$. In the binomial quotient by
+$T=X^s-w$, the remainder of $A_n$ is constant $A_n(u)$ modulo
+$p^{t+1}$. For $s\mid k$ this follows from $X^s=w=u^s$.
+Otherwise $v_p(k)<a$ and the coefficient $L_n/k$ vanishes at this
+precision. Divide the remainder by $p^t$. Its reduction is a nonzero
+constant. Homogeneity of the resultant on the right gives valuation
+$t\deg T=ts$.
+
+Factor $X^n-w^r=TQ$. In the residue field, $Q(0)\ne0$ and
+$Q(z)=r w^{r-1}\ne0$. The second-band form of $A_n$ has no roots
+away from $0,z$, so $\operatorname{Res}(Q,A_n)$ is a unit.
+Replacing $w^r$ by $1$ in the first polynomial preserves its
+resultant modulo $p^{J+1}$. Finally
+$\operatorname{Res}(X^n-1,A_n)=A_n(1)W_n$, with $A_n(1)$ a unit.
+
+## A single seed for every positive height
+
+Take $2p^E\le r<3p^E$, $p\nmid r$, $(-2)^r=1\pmod p$, and
+$a\ge1$. The quotient $U=L_{p^ar}/(p^a L_r)$ is an integer prime to
+$p$. All denominators not divisible by $p^a$ disappear modulo
+$p^{E+1}$, as does the constant term of $A_{p^ar}$. Summing the
+remaining terms and applying the evaluation congruence yields
+
+$$
+        A_{p^ar}(-2)\equiv U\big(A_r(-2)-L_r\big)\pmod{p^{E+1}} .
+$$
+
+Hence if $t=v_p(A_r(-2)-L_r)\le E$ with $t>0$, every positive
+height has $v_p(W_{p^ar})=t p^a$. This is the checked theorem
+**tower_depth**. For $p=11,r=25$ the constant-free seed is
+$-23630974597488192\equiv11\pmod{121}$, giving
+$v_{11}(W_{25\cdot11^a})=11^a$ for every $a\ge1$
+(**eleven_tower**, including its seed calculation).
+
+For a depth-three control take $r=1975^2$, $p=11$, $E=6$.
+The first nonzero digit of $11^E(F_r(-2)-1)$ is 7 at depth 3.
+The factor $L_r/11^E$ is a unit, so the finite computation and the
+tower theorem imply $v_{11}(W_{11^ar})=3\cdot11^a$ for $a\ge1$.
+At $a=6$ the square root $2\,628\,725$ lies in the third dyadic quarter
+and also has an ordinary second-band witness at 313. A depth-two
+control at $r=205^2$ gives $v_{11}(W_{11^ar})=2\cdot11^a$.
+These two finite seed checks use Python integer arithmetic outside Lean.
+
+The checker compares the original $r$-term modular sum with the
+shorter sum supported on multiples of $p^{E-t}$, and checks the first
+nonzero digit at heights 1, 2 and 6.
+
+~~~sh
+python3 Yamamura/Research/check_ramified_band_contact.py
+lake build Yamamura.Research.RamifiedBandContact
+python3 scripts/verify.py
+~~~
+
+[Archived #134](https://github.com/porarrirr/yamamura-conjecture/pull/134)
+and [#293](https://github.com/porarrirr/yamamura-conjecture/pull/293)
+give earlier ramified transfer and tower arguments on paper.
+[#801](https://github.com/porarrirr/yamamura-conjecture/pull/801) also
+treats deeper strata and unit characters on paper.
+[#309](https://github.com/porarrirr/yamamura-conjecture/pull/309)
+formalized differences between individual split critical values.
+[#921](https://github.com/porarrirr/yamamura-conjecture/pull/921) checked
+the depth-one full product when $p\nmid n$ and classified the supporting
+conductors. The result here directly connects arbitrary shallow depths
+and ramification heights to the named integer product on the current main.
+Depths greater than $e-a$ and pointwise prime selection still require
+further arguments.

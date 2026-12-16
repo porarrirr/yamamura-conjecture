@@ -119,13 +119,26 @@ The first nonzero digit of $11^E(F_r(-2)-1)$ is 7 at depth 3.
 The factor $L_r/11^E$ is a unit, so the finite computation and the
 tower theorem imply $v_{11}(W_{11^ar})=3\cdot11^a$ for $a\ge1$.
 At $a=6$ the square root $2\,628\,725$ lies in the third dyadic quarter
-and also has an ordinary second-band witness at 313. A depth-two
-control at $r=205^2$ gives $v_{11}(W_{11^ar})=2\cdot11^a$.
-In this second family the normalized divided digit is 3; its unit test
-is $6\cdot3\equiv7\bmod 11$, a nonresidue. At even heights $a=2k>0$
-these are square degrees, and the local class is nonsquare for every
-$k$. These two finite seed checks use Python integer arithmetic outside
-Lean.
+and also has an ordinary second-band witness at 313. The depth-three
+seed check uses Python integer arithmetic outside Lean.
+
+For the even-depth family, **even_depth_205_tower** proves in Lean that
+$\operatorname{Gal}(F_{(205\cdot11^k)^2}/\mathbb Q)\cong S_{(205\cdot11^k)^2}$
+for every $k\ge0$. For $n=(205\cdot11^k)^2$ the same denominator
+filter applies with $J=11^{2k+2}$ and $\lfloor n/J\rfloor=347$.
+The kept denominators are precisely $J,2J,\ldots,347J$ and the
+constant term vanishes modulo $11^3$. The kernel checks just the
+347-row seed and its LCM. Writing $S=L_{347}$, it gives
+$A_{347}(-2)-S\equiv968=11^2\cdot8\bmod 11^3$ and
+$S/(2\cdot11^2)\equiv5\bmod 11$. The unknown multiplier
+$L_n/(J S)$ is a unit and occurs twice in the square-class test.
+The short seed therefore gives the nonresidue $3\cdot5\cdot8\equiv10$
+at every height. In the $11^e F_n$ normalization the divided digit
+is 3, giving $6\cdot3\equiv7$. These represent the same square class
+because $10\equiv5^2\cdot7\bmod11$. The full product valuation is
+$2\cdot11^{2k}$; nonsquareness comes from its divided unit.
+Compare the normalizations and 342-row tame certificate in
+[#938](https://github.com/porarrirr/yamamura-conjecture/pull/938).
 
 At degree $55^2=3025$ the checker also constructs the complete
 multiplication matrix of $11^3 F_{3025}$ in each singular cyclotomic

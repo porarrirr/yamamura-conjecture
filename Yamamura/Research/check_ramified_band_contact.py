@@ -145,7 +145,13 @@ def run():
             top = floor_log(inflated, p)
             value = (p**top + constant_free_sum(inflated, p, depth, compressed=True))
             assert value % (p ** (depth + 1)) == direct
-    assert pow(6 * 3, (p - 1) // 2, p) == p - 1
+    seed_denom = lcm(*range(1, 348))
+    seed_value = sum((seed_denom // k) * (-2)**k for k in range(1, 348))
+    assert seed_value % p**3 == 8*p**2 and (seed_denom // (2*p**2)) % p == 5
+    normalized_unit = 6*3 % p
+    cleared_unit = 3*5*8 % p
+    assert cleared_unit == 5**2 * normalized_unit % p == 10
+    assert pow(normalized_unit, (p - 1)//2, p) == p - 1
     m = 1975 * 11**3
     n = m*m
     leading_power = 1 << (n.bit_length() - 1)

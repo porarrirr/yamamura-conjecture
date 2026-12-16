@@ -131,6 +131,19 @@
       "linked": [],
       "module": "Yamamura.Research.RamifiedBandContact",
       "declaration": "Yamamura.Research.RamifiedBandContact.depth_and_unit"
+    },
+    "ramified-even-tower-205": {
+      "title": "全 k≥0 で次数 (205·11ᵏ)² の導手積の11進付値は 2·11^(2k)、単元の非平方性からガロア群は対称群",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "ramified-band-depth"
+      ],
+      "linked": [
+        "ramified-band-depth"
+      ],
+      "module": "Yamamura.Research.RamifiedBandContact",
+      "declaration": "Yamamura.Research.RamifiedBandContact.even_depth_205_tower"
     }
   }
 }

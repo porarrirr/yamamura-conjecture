@@ -585,9 +585,9 @@ theorem symmetric_of_first_digit {m p e : ℕ} [Fact p.Prime] (hp5 : 5 ≤ p)
   rw [← eval_map_apply, hform]
   simp [f, hp.ne_zero]
 
-private theorem sum_multiples {R : Type*} [AddCommMonoid R] {s r : ℕ} (hs : 0 < s)
-    (f : ℕ → R) :
-    ∑ i ∈ (Finset.range (s*r)).filter (fun i => s ∣ i+1), f (i+1) =
+private theorem sum_multiples {R : Type*} [AddCommMonoid R] {s r n : ℕ} (hs : 0 < s)
+    (hlo : s*r ≤ n) (hhi : n < s*(r+1)) (f : ℕ → R) :
+    ∑ i ∈ (Finset.range n).filter (fun i => s ∣ i+1), f (i+1) =
       ∑ j ∈ Finset.range r, f (s*(j+1)) := by
   symm
   apply Finset.sum_bij (fun j _ => s*(j+1)-1)
@@ -605,7 +605,9 @@ private theorem sum_multiples {R : Type*} [AddCommMonoid R] {s r : ℕ} (hs : 0 
   · intro i hi
     obtain ⟨hbound,⟨b,hb⟩⟩ := Finset.mem_filter.mp hi
     have hpos : 0 < b := by by_contra! h; rw [show b = 0 by omega, mul_zero] at hb; omega
-    have hle : b ≤ r := Nat.le_of_mul_le_mul_left (hb ▸ (Finset.mem_range.mp hbound)) hs
+    have hik : i+1 ≤ n := Finset.mem_range.mp hbound
+    rw [hb] at hik
+    have hle : b ≤ r := Nat.le_of_lt_succ (Nat.lt_of_mul_lt_mul_left (hik.trans_lt hhi))
     refine ⟨b-1, Finset.mem_range.mpr (by omega), ?_⟩
     rw [Nat.sub_add_cancel (by omega : 1 ≤ b), ← hb]; omega
   · intro j _
@@ -613,23 +615,23 @@ private theorem sum_multiples {R : Type*} [AddCommMonoid R] {s r : ℕ} (hs : 0 
     change f (s*(j+1)) = f (s*(j+1)-1+1)
     rw [Nat.sub_add_cancel hpos]
 
-private theorem inflated_denominator {p a e r : ℕ} (hp : p.Prime) (hp5 : 5 ≤ p)
-    (hl : 2*p^e ≤ r) (hu : r < 3*p^e) :
-    ∃ U : ℕ, ¬ p ∣ U ∧ bandLCM (p^a*r) = p^a*bandLCM r*U := by
+private theorem compressed_denominator {p a e r n : ℕ} (hp : p.Prime) (hp5 : 5 ≤ p)
+    (hl : 2*p^e ≤ r) (hu : r < 3*p^e) (hlo : p^a*r ≤ n) (hhi : n < p^a*(r+1)) :
+    ∃ U : ℕ, ¬ p ∣ U ∧ bandLCM n = p^a*bandLCM r*U := by
   let s := p^a
-  let n := s*r
   have hs : 0 < s := Nat.pow_pos hp.pos
   have hr := Nat.pow_pos hp.pos (n := e)
   have hsn : s ≤ n := by
     calc s = s*1 := (mul_one s).symm
-         _ ≤ n := Nat.mul_le_mul_left _ (by omega)
+         _ ≤ s*r := Nat.mul_le_mul_left _ (by omega)
+         _ ≤ n := hlo
   have hSL : s ∣ bandLCM n := dvd_bandLCM n _ hs hsn
   have hD : bandLCM r ∣ bandLCM n/s := by
     apply Finset.lcm_dvd
     intro i hi
     rw [Nat.dvd_div_iff_mul_dvd hSL]
     exact dvd_bandLCM n _ (Nat.mul_pos hs (Nat.succ_pos i))
-      (Nat.mul_le_mul_left s (Finset.mem_range.mp hi))
+      ((Nat.mul_le_mul_left s (Finset.mem_range.mp hi)).trans hlo)
   obtain ⟨U,hU⟩ := (Nat.dvd_div_iff_mul_dvd hSL).mp hD
   refine ⟨U, ?_, hU⟩
   rintro ⟨v,hv⟩
@@ -637,21 +639,21 @@ private theorem inflated_denominator {p a e r : ℕ} (hp : p.Prime) (hp5 : 5 ≤
     apply prime_pow_not_dvd_bandLCM hp (by omega)
     have hrr : r < p^e*p := hu.trans_le (by rw [mul_comm 3]; exact Nat.mul_le_mul_left _ (by omega))
     rw [pow_succ, pow_add, mul_assoc]
-    exact Nat.mul_lt_mul_of_pos_left hrr hs
+    exact hhi.trans_le (Nat.mul_le_mul_left s hrr)
   obtain ⟨b,hb⟩ := dvd_bandLCM r (p^e) hr (by omega)
   apply hmax
   refine ⟨b*v, ?_⟩
   rw [hU, hb, hv, pow_succ, pow_add]
   dsimp only [s]; ring
 
-private theorem inflated_value {p a e r U : ℕ} [Fact p.Prime]
-    (ha : 0 < a) (hl : 2*p^e ≤ r)
-    (hL : bandLCM (p^a*r) = p^a*bandLCM r*U) (z : ℤ) :
-    (p : ℤ)^(e+1) ∣ (bandIntegral (p^a*r) (bandLCM (p^a*r))).eval z -
+private theorem compressed_value {p a e r n U : ℕ} [Fact p.Prime]
+    (ha : 0 < a) (hl : 2*p^e ≤ r) (hlo : p^a*r ≤ n) (hhi : n < p^a*(r+1))
+    (hL : bandLCM n = p^a*bandLCM r*U) (z : ℤ) :
+    (p : ℤ)^(e+1) ∣ (bandIntegral n (bandLCM n)).eval z -
       (U : ℤ)*((bandIntegral r (bandLCM r)).eval z - bandLCM r) := by
   let s := p^a
   let S := bandLCM r
-  let L := bandLCM (s*r)
+  let L := bandLCM n
   let f := Int.castRingHom (ZMod (p^(e+1)))
   have hp : p.Prime := Fact.out
   have hs : 0 < s := pow_pos hp.pos _
@@ -660,7 +662,7 @@ private theorem inflated_value {p a e r U : ℕ} [Fact p.Prime]
   have heL : p^(a+e) ∣ L := by
     obtain ⟨b,hb⟩ := heS
     refine ⟨b*U, ?_⟩
-    change bandLCM (p^a*r) = _
+    change bandLCM n = _
     rw [hL, pow_add]
     change p^a*S*U = _; rw [hb]; ring
   have hzero : f (L : ℤ) = 0 := by
@@ -672,13 +674,13 @@ private theorem inflated_value {p a e r U : ℕ} [Fact p.Prime]
       rw [← ZMod.intCast_zmod_eq_zero_iff_dvd, Int.cast_sub, Int.cast_pow]
       exact sub_eq_zero.mpr (ZMod.pow_card_pow _))
   have hsel :
-      ∑ i ∈ Finset.range (s*r), coeff (i+1) = ∑ k ∈ Finset.range r, coeff (s*(k+1)) := by
-    rw [← sum_multiples hs coeff]
+      ∑ i ∈ Finset.range n, coeff (i+1) = ∑ k ∈ Finset.range r, coeff (s*(k+1)) := by
+    rw [← sum_multiples hs hlo hhi coeff]
     symm
     apply Finset.sum_subset (Finset.filter_subset _ _)
     intro i hi hoff
     have hsnot : ¬ s ∣ i+1 := fun h => hoff (Finset.mem_filter.mpr ⟨hi,h⟩)
-    have hq : i+1 ∣ L := dvd_bandLCM (s*r) _ (by omega) (Finset.mem_range.mp hi)
+    have hq : i+1 ∣ L := dvd_bandLCM n _ (by omega) (Finset.mem_range.mp hi)
     have hL0 : L ≠ 0 := ClearedTruncatedLog.denominator_ne_zero _
     have hc := coeff_factors (p := p) hL0 hq
     have hbound := (hp.pow_dvd_iff_le_factorization hL0).mp heL
@@ -693,23 +695,23 @@ private theorem inflated_value {p a e r U : ℕ} [Fact p.Prime]
       L/(s*k) = U*(S/k) := by
     have h := Nat.mul_div_cancel' (dvd_bandLCM r k hk hkr)
     have hprod : L = (s*k)*(U*(S/k)) := by
-      change bandLCM (p^a*r) = _
+      change bandLCM n = _
       rw [hL]; change s*S*U = _
       calc s*S*U = s*(k*(S/k))*U := by rw [h]
            _ = _ := by ring
     rw [hprod, Nat.mul_div_cancel_left _ (Nat.mul_pos hs hk)]
-  have heq : f ((bandIntegral (s*r) L).eval z) =
+  have heq : f ((bandIntegral n L).eval z) =
       f ((U : ℤ)*((bandIntegral r S).eval (z^s)-S)) := by
     simp only [bandIntegral, eval_add, eval_C, eval_finsetSum, eval_mul, eval_pow, eval_X,
       add_sub_cancel_left, map_add, map_mul, map_sum, map_pow, hzero, zero_add, Finset.mul_sum]
-    change (∑ i ∈ Finset.range (s*r), coeff (i+1)) = _
+    change (∑ i ∈ Finset.range n, coeff (i+1)) = _
     rw [hsel]
     apply Finset.sum_congr rfl
     intro i hi
     simp only [coeff, hcoef (i+1) (Nat.succ_pos _) (Finset.mem_range.mp hi), Nat.cast_mul,
       map_mul, pow_mul, mul_assoc]
   rw [← Nat.cast_pow, ← ZMod.intCast_zmod_eq_zero_iff_dvd]
-  change f ((bandIntegral (s*r) L).eval z - (U : ℤ)*((bandIntegral r S).eval z-S)) = 0
+  change f ((bandIntegral n L).eval z - (U : ℤ)*((bandIntegral r S).eval z-S)) = 0
   rw [map_sub, heq, sub_eq_zero, map_mul, map_mul, map_sub, map_sub]
   have h := (ZMod.intCast_zmod_eq_zero_iff_dvd _ (p^(e+1))).mpr (by simpa using hstable)
   have hv : f ((bandIntegral r S).eval (z^s)) = f ((bandIntegral r S).eval z) := by
@@ -726,8 +728,9 @@ theorem tower_depth {p a e t r : ℕ} [Fact p.Prime] (hp5 : 5 ≤ p)
     (hnv : ¬ (p : ℤ)^(t+1) ∣ (bandIntegral r (bandLCM r)).eval (-2)-bandLCM r) :
     (conductorProduct (p^a*r)).natAbs.factorization p = t*p^a := by
   have hp : p.Prime := Fact.out
-  obtain ⟨U,hU,hL⟩ := inflated_denominator (a := a) hp hp5 hl hu
-  have hcon := inflated_value ha hl hL (-2)
+  have hhi := Nat.mul_lt_mul_of_pos_left (Nat.lt_succ_self r) (pow_pos hp.pos a)
+  obtain ⟨U,hU,hL⟩ := compressed_denominator hp hp5 hl hu le_rfl hhi
+  have hcon := compressed_value ha hl le_rfl hhi hL (-2)
   have hcon' := (pow_dvd_pow (p : ℤ) (show t+1 ≤ e+1 by omega)).trans hcon
   obtain ⟨v,hv⟩ := hv
   have hu0 : ¬ (p : ℤ) ∣ (U : ℤ) := by exact_mod_cast hU
@@ -758,5 +761,98 @@ theorem eleven_tower (a : ℕ) (ha : 0 < a) :
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (by decide) (by rw [hval]; decide) (by rw [hval]; decide)
   simpa using h
+
+
+set_option exponentiation.threshold 350 in
+set_option maxRecDepth 4000 in
+set_option maxHeartbeats 2500000 in
+private theorem seed347 :
+    (11 : ℤ)^3 ∣ (bandIntegral 347 (bandLCM 347)).eval (-2)-bandLCM 347-968 ∧
+    ((bandLCM 347/242 : ℕ) : ZMod 11) = 5 := by
+  have den : bandLCM 347 = 23138748372545482813536578993443914214023636877166408997792646539624286015774398647209065721088788464810963410709518800955585938404465262503865824000 := by decide
+  rw [den]
+  simp only [bandIntegral, eval_add, eval_C, eval_finsetSum, eval_mul, eval_pow, eval_X,
+    add_sub_cancel_left]
+  decide
+
+/-- A 347-row certificate at 11 proves symmetry for every (205·11^k)^2.
+The full conductor valuation is even throughout this tower. -/
+theorem even_depth_205_tower (k : ℕ) :
+    (conductorProduct ((205*11^k)^2)).natAbs.factorization 11 = 2*11^(2*k) ∧
+    Nonempty ((truncatedLog ((205*11^k)^2)).Gal ≃* Equiv.Perm (Fin ((205*11^k)^2))) := by
+  let : Fact (Nat.Prime 11) := ⟨by decide⟩
+  let n := (205*11^k)^2
+  let S := bandLCM 347
+  let L := bandLCM n
+  let A := bandIntegral n L
+  have hq : 0 < 11^(2*k) := pow_pos (by decide) _
+  have hn : n = 11^(2*k)*42025 := by
+    dsimp only [n]
+    rw [mul_pow, mul_comm 2 k, pow_mul]
+    ring
+  have hlow : 11^(2*k+2)*347 ≤ n := by
+    rw [hn, pow_add, mul_assoc]
+    exact Nat.mul_le_mul_left _ (by decide)
+  have hhigh : n < 11^(2*k+2)*(347+1) := by
+    rw [hn, pow_add, mul_assoc]
+    exact Nat.mul_lt_mul_of_pos_left (by decide) hq
+  obtain ⟨U,hU,hL⟩ := compressed_denominator (e := 2) (by decide : Nat.Prime 11)
+    (by decide) (by decide) (by decide) hlow hhigh
+  have hcon := compressed_value (a := 2*k+2) (e := 2) (by omega) (by decide) hlow hhigh hL (-2)
+  have hseed : (11 : ℤ)^3 ∣ A.eval (-2) - (U : ℤ)*968 := by
+    have hs := dvd_add hcon (dvd_mul_of_dvd_right seed347.1 (U : ℤ))
+    convert hs using 1
+    dsimp only [A,L]
+    ring
+  obtain ⟨w,hw⟩ := hseed
+  let v : ℤ := (U : ℤ)*8+11*w
+  have hv : A.eval (-2) = (11 : ℤ)^2*v := by dsimp only [v]; linear_combination hw
+  have hred : (v : ZMod 11) = (U : ZMod 11)*8 := by
+    simp [v, show (11 : ZMod 11) = 0 by decide]
+  have hu : (U : ZMod 11) ≠ 0 := mt (ZMod.natCast_eq_zero_iff _ _).mp hU
+  have hvu : ¬ (11 : ℤ) ∣ v := by
+    change ¬ ((11 : ℕ) : ℤ) ∣ v
+    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd v 11, hred]
+    exact mul_ne_zero hu (by decide)
+  have hdiv := power_exact (j := 2) hvu (by decide : 11 ≠ 0)
+  change 11^2 ∣ (11^2*v : ℤ) ∧ ¬ 11^(2+1) ∣ (11^2*v : ℤ) at hdiv
+  rw [← hv] at hdiv
+  have hC : L/(2*11^(2*k+4)) = U*(S/242) := by
+    have hd : 242 ∣ S := dvd_bandLCM 347 242 (by decide) (by decide)
+    have hscale : 2*11^(2*k+4) = 11^(2*k+2)*242 := by rw [pow_add, pow_add]; ring
+    have hnum : L = (11^(2*k+2)*242)*(U*(S/242)) := by
+      change bandLCM n = _; rw [hL]
+      calc 11^(2*k+2)*S*U = 11^(2*k+2)*(242*(S/242))*U := by rw [Nat.mul_div_cancel' hd]
+           _ = _ := by ring
+    rw [hscale, hnum, Nat.mul_div_cancel_left _ (Nat.mul_pos (pow_pos (by decide) _) (by decide))]
+  have hlo : 2*11^(2*k+4) ≤ n := by
+    rw [hn, pow_add, mul_left_comm]
+    exact Nat.mul_le_mul_left _ (by decide)
+  have hhi : n < 3*11^(2*k+4) := by
+    rw [hn, pow_add, mul_left_comm]
+    exact Nat.mul_lt_mul_of_pos_left (by decide) hq
+  have hfac : n.factorization 11 = 2*k := by
+    rw [hn, Nat.factorization_mul hq.ne' (by decide), Finsupp.add_apply,
+      Nat.factorization_pow_self (by decide : Nat.Prime 11),
+      (Nat.factorization_eq_zero_iff _ _).mpr (Or.inr (Or.inl (by decide : ¬ 11 ∣ 42025))),
+      add_zero]
+  have hz : (-2 : ZMod 11)^n = 1 := by
+    rw [hn, pow_mul, ZMod.pow_card_pow, show 42025 = 5*8405 by decide, pow_mul,
+      show (-2 : ZMod 11)^5 = 1 by decide, one_pow]
+  refine ⟨exact_depth (p := 11) (a := 2*k) (e := 2*k+4) (t := 2) (by decide) hlo hhi hn
+    (by decide) (by decide) (by omega) hz hdiv.1 hdiv.2, ?_⟩
+  refine symmetric_of_nonsquare_unit (p := 11) (e := 2*k+4) (t := 2) (by decide)
+    (le_trans (by decide : 3 ≤ 205) (Nat.le_mul_of_pos_right _ (pow_pos (by decide) _)))
+    ((show Odd 205 by decide).mul (show Odd 11 by decide).pow) hlo hhi (by decide)
+    (show n.factorization 11+2 ≤ 2*k+4 by omega) hz hdiv.1 hdiv.2 ?_
+  change ¬ IsSquare (3*((L/(2*11^(2*k+4)) : ℕ) : ZMod 11)*((A.eval (-2)/11^2 : ℤ) : ZMod 11))
+  rw [hC,Nat.cast_mul,show ((S/242 : ℕ) : ZMod 11) = 5 from seed347.2,hv,
+    Int.mul_ediv_cancel_left _ (by decide),hred]
+  rintro ⟨x,hx⟩
+  apply (show ¬ ∃ y : ZMod 11, 10=y*y by decide)
+  refine ⟨x/U, ?_⟩
+  rw [div_mul_div_comm,eq_div_iff (mul_ne_zero hu hu), ← hx,
+    ← (show (3 : ZMod 11)*5*8=10 by decide)]
+  ring
 
 end Yamamura.Research.RamifiedBandContact

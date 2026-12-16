@@ -23,6 +23,39 @@ $S_n$ と同型である（`Witness.symmetric`）。判別式に戻すときに
 $m$ が素数なら第2帯域の範囲だけで $p\nmid n$ が従う。
 この場合の平方性の必要条件が `prime_root_obstruction` である。
 
+## 導手ごとの割り切れ方
+
+$R_D=\operatorname{Res}(\Phi_D,A)$ と書く。$p\ge5$、$e\ge1$、
+$2p^e\le n<3p^e$ とする。ここでは $p\mid n$ でもよい。
+`conductor_dvd_iff` は $k\ge0$、$p\nmid d$ に対して
+
+$$
+         p\mid R_{p^k d}\quad\Longleftrightarrow\quad
+         \operatorname{ord}_p(-2)=d
+$$
+
+を証明する。法 $p$ で $A$ の根は $0$ と $-2$ に限られ、
+$\Phi_{p^k d}$ の根は原始 $d$ 乗根に限られるからである。
+終結式を法 $p$ に移すと $A$ の次数が下がり得るが、円分多項式はモニックなので
+余分な先頭係数は 1 となる。
+
+従って $p\nmid n$ なら $n$ の約数のうち $p$ が現れる導手は高々一つである。
+とくに $n>p-1$ なので最上層は常に単元である（`top_unit`）。
+$n=q^r$ が素数冪なら第2帯域に $p=q$ は入れず、この単元性は無条件に従う
+（`prime_power_top_unit`）。奇素数 $q$、$n=q^2$ では `prime_layers` が
+
+$$
+     p\nmid R_{q^2},\qquad p\mid R_q\quad\Longleftrightarrow\quad
+     2^{q^2}+1\equiv0\pmod p
+$$
+
+を与える。零点が深くてもこの帯域での二層間の相殺は起こらない。
+この判定だけでは $R_q$ の付値の奇偶は分からない。
+
+紙上の帰結として、後者の零点では $q\mid p-1$ より $p>q$、従って $e=1$ が必要になる。
+候補は $q^2/3<p\le q^2/2$、$p\equiv1\pmod{2q}$ を満たす $2^q+1$ の素因数に限られる。
+逆にそのような素因数は $q$ が奇数なので $2^{q^2}+1$ を割る。
+
 ## 仕組み
 
 法 $p$ で $A$ は $X(X+2)$ の $p^e$ 乗の非零定数倍になる。

@@ -2,7 +2,9 @@ module
 
 public import Yamamura.Research.OddSquareReduction
 import all Yamamura.Research.OddSquareReduction
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Tactic.Ring
 
 /-! # A simple zero in the second band
@@ -152,6 +154,143 @@ private theorem geometric_simple {K : Type*} [Field K] {j : ℕ} {x : K}
     mul_one, eval_C, eval_pow, eval_X] at hd
   exact (mul_ne_zero hn (pow_ne_zero _ hx)) hd.symm
 
+private theorem band_shape {p e n : ℕ} [Fact p.Prime] (hp : 5 ≤ p)
+    (he : 0 < e) (hlo : 2*p^e ≤ n) (hhi : n < 3*p^e) :
+    ∃ c : ZMod p, c ≠ 0 ∧
+      (bandIntegral n (bandLCM n)).map (Int.castRingHom (ZMod p)) =
+        (C c * (X * (X - C (-2))))^(p^e) := by
+  let c := ((bandLCM n / (2*p^e) : ℕ) : ZMod p)
+  have hprime : p.Prime := Fact.out
+  have hpos := Nat.pow_pos hprime.pos (n := e)
+  have hmax : ¬ p^(e+1) ∣ bandLCM n := by
+    apply prime_pow_not_dvd_bandLCM hprime (by omega)
+    rw [pow_succ]
+    exact hhi.trans_le (by
+      rw [mul_comm 3]
+      exact Nat.mul_le_mul_left _ (by omega))
+  refine ⟨c, ?_, secondBandIntegral_map he hlo hhi (dvd_bandLCM _) hmax⟩
+  intro h
+  have hdiv := (ZMod.natCast_eq_zero_iff _ _).mp h
+  exact (prime_dvd_quotient_iff_not_pow_dvd hprime
+    (dvd_bandLCM n _ hpos (by omega)) hmax
+    (dvd_bandLCM n _ (by omega) hlo)).mp hdiv ⟨2, mul_comm _ _⟩
+
+/-- For every conductor, including those divisible by p, divisibility of the
+actual integral resultant depends only on the prime-to-p part of the index. -/
+theorem conductor_dvd_iff {p e n d : ℕ} [Fact p.Prime] (hp : 5 ≤ p)
+    (he : 0 < e) (hlo : 2*p^e ≤ n) (hhi : n < 3*p^e) (hd : ¬ p ∣ d) (k : ℕ) :
+    (p : ℤ) ∣ (cyclotomic (p^k*d) ℤ).resultant (bandIntegral n (bandLCM n)) ↔
+      IsPrimitiveRoot (-2 : ZMod p) d := by
+  let f := Int.castRingHom (ZMod p)
+  let A := bandIntegral n (bandLCM n)
+  let Q := cyclotomic (p^k*d) ℤ
+  have hQ : Q.Monic := cyclotomic.monic _ _
+  let : NeZero (d : ZMod p) := ⟨mt (ZMod.natCast_eq_zero_iff _ _).mp hd⟩
+  have hdeg : (A.map f).natDegree ≤ A.natDegree := natDegree_map_le
+  have hr := resultant_add_right_deg (Q.map f) (A.map f) Q.natDegree
+    (A.map f).natDegree (A.natDegree - (A.map f).natDegree) le_rfl
+  have ht : (Q.map f).coeff Q.natDegree = 1 := by
+    rw [← hQ.natDegree_map f, (hQ.map f).coeff_natDegree]
+  rw [Nat.add_sub_of_le hdeg, ht, one_pow, one_mul] at hr
+  obtain ⟨c,hc,ha⟩ := band_shape hp he hlo hhi
+  have heval (x : ZMod p) : (Q.map f).eval x = 0 ↔ IsPrimitiveRoot x d := by
+    unfold Q
+    rw [map_cyclotomic, ← IsRoot.def, isRoot_cyclotomic_prime_pow_mul_iff_of_charP]
+  rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+  change f (Q.resultant A) = 0 ↔ _
+  rw [← resultant_map_map, hr, ← hQ.natDegree_map f, resultant_eq_zero_iff, ← heval]
+  change A.map f = _ at ha
+  rw [ha]
+  constructor
+  · rintro ⟨_, h⟩
+    by_contra h₂
+    have h₀ : (Q.map f).eval 0 ≠ 0 := by
+      intro hz
+      exact ((heval _).mp hz).ne_zero (by rintro rfl; exact hd (dvd_zero _)) rfl
+    apply h
+    apply IsCoprime.pow_right
+    apply IsCoprime.mul_right
+    · exact ⟨0, C c⁻¹, by rw [zero_mul, zero_add, ← C_mul, inv_mul_cancel₀ hc, C_1]⟩
+    exact IsCoprime.mul_right (by simpa using coprime_linear h₀) (coprime_linear h₂)
+  · intro hz
+    refine ⟨Or.inl (hQ.map f).ne_zero, ?_⟩
+    rintro ⟨a,b,h⟩
+    have h' := congrArg (eval (-2 : ZMod p)) h
+    have hprime : p.Prime := Fact.out
+    simp [hz, hprime.ne_zero] at h'
+
+/-- Thus the top layer of any tame degree in the second band is a unit.
+For a prime square this excludes cancellation with the upper layer. -/
+theorem top_unit {p e n : ℕ} [Fact p.Prime] (hp : 5 ≤ p)
+    (he : 0 < e) (hlo : 2*p^e ≤ n) (hhi : n < 3*p^e) (hn : ¬ p ∣ n) :
+    ¬ (p : ℤ) ∣ (cyclotomic n ℤ).resultant (bandIntegral n (bandLCM n)) := by
+  have h := conductor_dvd_iff hp he hlo hhi hn 0
+  rw [pow_zero, one_mul] at h
+  intro hdiv
+  have prim := h.mp hdiv
+  have hle : p ≤ p^e := Nat.le_pow he
+  have hn0 : n ≠ 0 := by omega
+  have hd := prim.dvd_of_pow_eq_one (p-1) (ZMod.pow_card_sub_one_eq_one (prim.ne_zero hn0))
+  have := Nat.le_of_dvd (by omega) hd
+  omega
+
+private theorem prime_power_tame {p e q r : ℕ} [Fact p.Prime] (hp : 5 ≤ p)
+    (hq : q.Prime) (hl : 2*p^e ≤ q^r) (hu : q^r < 3*p^e) : ¬ p ∣ q^r := by
+  intro hd
+  have hprime : p.Prime := Fact.out
+  have heq := (Nat.prime_dvd_prime_iff_eq hprime hq).mp (hprime.dvd_of_dvd_pow hd)
+  subst q
+  have hpos := Nat.pow_pos hprime.pos (n := e)
+  by_cases h : r ≤ e
+  · have := Nat.pow_le_pow_right hprime.pos h
+    omega
+  have hle := Nat.pow_le_pow_right hprime.pos (show e+1 ≤ r by omega)
+  rw [pow_succ] at hle
+  have := Nat.mul_le_mul_left (p^e) (show 3 ≤ p by omega)
+  omega
+
+/-- No second-band prime divides the top conductor at a prime-power degree. -/
+theorem prime_power_top_unit {p e q r : ℕ} [Fact p.Prime] (hp : 5 ≤ p)
+    (hq : q.Prime) (he : 0 < e) (hl : 2*p^e ≤ q^r) (hu : q^r < 3*p^e) :
+    ¬ (p : ℤ) ∣ (cyclotomic (q^r) ℤ).resultant (bandIntegral (q^r) (bandLCM (q^r))) :=
+  top_unit hp he hl hu (prime_power_tame hp hq hl hu)
+
+/-- Complete second-band support at q². Even a deep zero can occur only
+in the q conductor, and is detected by the vanishing of the usual residue. -/
+theorem prime_layers {p e q : ℕ} [Fact p.Prime] (hp : 5 ≤ p)
+    (hq : q.Prime) (ho : q % 2 = 1) (he : 0 < e) (hl : 2*p^e ≤ q^2) (hu : q^2 < 3*p^e) :
+    let A := bandIntegral (q^2) (bandLCM (q^2))
+    (¬ (p : ℤ) ∣ (cyclotomic (q^2) ℤ).resultant A) ∧
+      ((p : ℤ) ∣ (cyclotomic q ℤ).resultant A ↔ (2 : ZMod p)^(q^2) + 1 = 0) := by
+  have ht := prime_power_tame hp hq hl hu
+  have htop := prime_power_top_unit hp hq he hl hu
+  refine ⟨htop, ?_⟩
+  have hd : ¬ p ∣ q := fun h => ht (dvd_pow h (by decide))
+  have h := conductor_dvd_iff hp he hl hu hd 0
+  rw [pow_zero, one_mul] at h
+  rw [h, ← neg_eq_iff_add_eq_zero, ← ((Nat.odd_iff.mpr ho).pow (n := 2)).neg_pow]
+  constructor
+  · intro hroot
+    rw [pow_two q, pow_mul, hroot.pow_eq_one, one_pow]
+  intro hroot
+  obtain ⟨k,hk,hord⟩ := (Nat.dvd_prime_pow hq).mp (orderOf_dvd_of_pow_eq_one hroot)
+  have hprim := IsPrimitiveRoot.orderOf (-2 : ZMod p)
+  rw [hord] at hprim
+  rcases (show k = 0 ∨ k = 1 ∨ k = 2 by omega) with rfl | rfl | rfl
+  · have hthree : (3 : ZMod p) ≠ 0 := by
+      change ((3 : ℕ) : ZMod p) ≠ 0
+      rw [Ne, ZMod.natCast_eq_zero_iff]
+      exact Nat.not_dvd_of_pos_of_lt (by decide) (by omega)
+    have hbad := hprim.pow_eq_one
+    rw [pow_zero, pow_one] at hbad
+    exfalso
+    apply hthree
+    linear_combination -hbad
+  · rwa [pow_one] at hprim
+  · have h' := conductor_dvd_iff hp he hl hu ht 0
+    rw [pow_zero, one_mul] at h'
+    exact (htop (h'.mpr hprim)).elim
+
 /-- The test reuses the original integer evaluation at −2, even when
 −2 itself need not be a root of the geometric polynomial modulo p². -/
 theorem exact_one {p e j : ℕ} [Fact p.Prime] (hp : 5 ≤ p) (he : 0 < e)
@@ -166,24 +305,10 @@ theorem exact_one {p e j : ℕ} [Fact p.Prime] (hp : 5 ≤ p) (he : 0 < e)
   let n := 2*j+1
   let G := bandGeom ℤ j
   let A := bandIntegral n (bandLCM n)
-  let c := ((bandLCM n / (2*p^e) : ℕ) : ZMod p)
   have hprime : p.Prime := Fact.out
-  have hpos := Nat.pow_pos hprime.pos (n := e)
-  have hmax : ¬ p^(e+1) ∣ bandLCM n := by
-    apply prime_pow_not_dvd_bandLCM hprime (by omega)
-    rw [pow_succ]
-    exact hhi.trans_le (by
-      rw [mul_comm 3]
-      exact Nat.mul_le_mul_left _ (by omega))
-  have hc : c ≠ 0 := by
-    intro h
-    have hdiv := (ZMod.natCast_eq_zero_iff _ _).mp h
-    exact (prime_dvd_quotient_iff_not_pow_dvd hprime
-      (dvd_bandLCM n _ hpos (by omega)) hmax
-      (dvd_bandLCM n _ (by omega) hlo)).mp hdiv ⟨2, mul_comm _ _⟩
+  obtain ⟨c,hc,ha⟩ := band_shape hp he hlo hhi
+  change A.map f = _ at ha
   have hm : G.map f = bandGeom K j := by simp [G, bandGeom, Polynomial.map_sum]
-  have ha : A.map f = (C c * (X * (X - C (-2))))^(p^e) :=
-    secondBandIntegral_map he hlo hhi (dvd_bandLCM _) hmax
   have ht : (2 : K) ≠ 0 := by
     change ((2 : ℕ) : ZMod p) ≠ 0
     rw [Ne, ZMod.natCast_eq_zero_iff]
@@ -298,17 +423,8 @@ theorem prime_root_obstruction {q p e : ℕ} (hq : q.Prime) (ho : q % 2 = 1)
     (hl : 2*p^e ≤ q^2) (hu : q^2 < 3*p^e)
     (hz : (2 : ZMod p)^(q^2) + 1 = 0) (hs : IsSquare (truncatedLog (q^2)).discr) :
     (p : ℤ)^2 ∣ (bandIntegral (q^2) (bandLCM (q^2))).eval (-2) := by
-  have ht : ¬ p ∣ q^2 := by
-    intro hd
-    have heq := (Nat.prime_dvd_prime_iff_eq hp hq).mp (hp.dvd_of_dvd_pow hd)
-    subst q
-    by_cases h : e = 1
-    · rw [h, pow_one] at hu
-      have := Nat.mul_le_mul_right p hp5
-      rw [pow_two] at hu
-      omega
-    have := Nat.pow_le_pow_right hp.pos (show 2 ≤ e by omega)
-    omega
+  let : Fact p.Prime := ⟨hp⟩
+  have ht := prime_power_tame hp5 hq hl hu
   by_contra hd
   exact Witness.nonsquare ⟨hp, hp5, ht, ⟨e, he, hl, hu⟩, hz, hd⟩ ho hs
 

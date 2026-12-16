@@ -146,6 +146,28 @@
       ],
       "module": "Yamamura.Research.OddSquareTameZero",
       "declaration": "Yamamura.Research.OddSquare.TameZero.symmetric_iff_remaining"
+    },
+    "second-band-conductor": {
+      "title": "第2帯域の素数 p が導手 pᵏd の整数終結式を割ることと、−2 の法 p での位数が d であることの同値（p∤d）",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OddSquareTameZero",
+      "declaration": "Yamamura.Research.OddSquare.TameZero.conductor_dvd_iff"
+    },
+    "second-band-prime-layers": {
+      "title": "奇素数 q の次数 q² で第2帯域の素数は上層を割らず、下層を割る条件は 2^(q²)+1 の消滅",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "second-band-conductor"
+      ],
+      "linked": [
+        "second-band-conductor"
+      ],
+      "module": "Yamamura.Research.OddSquareTameZero",
+      "declaration": "Yamamura.Research.OddSquare.TameZero.prime_layers"
     }
   }
 }

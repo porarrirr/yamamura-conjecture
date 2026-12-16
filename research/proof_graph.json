@@ -122,6 +122,35 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "packet-first-band-character": {
+      "title": "第1帯域の素数冪で任意の導手積から平方因子を除いた整数のルジャンドル記号は 1",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.FirstBandPackets",
+      "declaration": "Yamamura.Research.FirstBandPackets.character"
+    },
+    "first-band-semiprime-energy": {
+      "title": "二つの指標の平方和に素数と半素数の寄与を同時に残す有限不等式",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.FirstBandEnergy",
+      "declaration": "Yamamura.Research.FirstBandEnergy.two_character"
+    },
+    "first-band-rigidity": {
+      "title": "共通の第1帯域を持つ導手積の小さな非自明平方類は高々一つ（十分大きい次数）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "packet-first-band-character",
+        "first-band-semiprime-energy"
+      ],
+      "linked": [],
+      "evidence": "[二種類の篩重みと半素数](research/strategies/first-band-rigidity.md)"
     }
   }
 }

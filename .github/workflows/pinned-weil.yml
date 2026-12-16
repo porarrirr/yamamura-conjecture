@@ -1,0 +1,66 @@
+name: Pinned Weil integration
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/pinned-weil.yml'
+      - 'scripts/ExternalWeilAudit.lean.in'
+      - 'scripts/audit_pinned_weil.sh'
+  workflow_dispatch:
+    inputs:
+      replay_proof:
+        description: Replay the exported transitive proof in an empty kernel environment
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pinned-weil-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integration:
+    name: Build both pinned sources and check their composition
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c3d8050a4eaf9311f9384fcbfa3c4fe5cc290571
+          path: inputs/provider
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 03db9fd6a93450640ab2a3584b22cd731574bec1
+          path: inputs/consumer
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Share the pinned Mathlib packages
+        run: |
+          test "$(git -C inputs/provider rev-parse HEAD)" = c3d8050a4eaf9311f9384fcbfa3c4fe5cc290571
+          test "$(git -C inputs/consumer rev-parse HEAD)" = 03db9fd6a93450640ab2a3584b22cd731574bec1
+          for project in inputs/provider/vendor/grh inputs/consumer; do
+            mkdir -p "$project/.lake"
+            ln -s "$GITHUB_WORKSPACE/.lake/packages" "$project/.lake/packages"
+          done
+      - name: Compile the zero-location theorem from source
+        run: lake --dir inputs/provider/vendor/grh build +Main:olean
+      - name: Compile the explicit formula and Galois reduction from source
+        run: lake --dir inputs/consumer build +Yamamura.Research.WeilSourceBridge:olean
+      - name: Check the two unconditional Yamamura theorems
+        env:
+          REPLAY_PROOF: ${{ inputs.replay_proof }}
+        run: |
+          options=()
+          if [[ "$REPLAY_PROOF" == true ]]; then options+=(--replay-proof); fi
+          bash scripts/audit_pinned_weil.sh inputs/provider/vendor/grh inputs/consumer "${options[@]}"

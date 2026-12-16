@@ -1,0 +1,45 @@
+import Main
+import Yamamura.Research.WeilSourceBridge
+import Lean.Util.CollectAxioms
+
+/-! The Dirichlet zero-location theorem and the explicit formula use the
+same Lean and Mathlib versions. Apply both to the fixed rational polynomial. -/
+
+namespace Yamamura.Research.PinnedWeil
+
+theorem symmetric_outside_residual {n : ℕ} (hn : 0 < n)
+    (hex : ∀ m : ℕ, OddSquare.Residual m → n ≠ m ^ 2) :
+    Nonempty ((truncatedLog n).Gal ≃* Equiv.Perm (Fin n)) :=
+  WeilNormalization.symmetric_outside_residual436port _root_.LFunction_eq_zero_re hn hex
+
+theorem conjecture_iff_residual :
+    Yamamura.conjecture ↔
+      ∀ m : ℕ, OddSquare.Residual m → ¬ IsSquare (truncatedLog (m ^ 2)).discr :=
+  WeilNormalization.conjecture_iff_odd436port _root_.LFunction_eq_zero_re
+
+end Yamamura.Research.PinnedWeil
+
+open Lean Elab Command
+
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let allowed := [``propext, ``Classical.choice, ``Quot.sound]
+  let imported := [(``LFunction_eq_zero_re, `Main),
+    (``Yamamura.Research.WeilNormalization.symmetric_outside_residual436port,
+      `Yamamura.Research.WeilSourceBridge),
+    (``Yamamura.Research.WeilNormalization.conjecture_iff_odd436port,
+      `Yamamura.Research.WeilSourceBridge)]
+  for (name, expectedModule) in imported do
+    let some (.thmInfo _) := env.find? name | throwError "Expected a theorem: {name}"
+    let some index := env.getModuleIdxFor? name | throwError "Missing origin: {name}"
+    unless env.header.moduleNames[index]! == expectedModule do
+      throwError "Unexpected source module for {name}"
+  for name in [``Yamamura.Research.PinnedWeil.symmetric_outside_residual,
+      ``Yamamura.Research.PinnedWeil.conjecture_iff_residual] do
+    for axiomName in ← collectAxioms name do
+      unless allowed.contains axiomName do
+        throwError "{name} depends on {axiomName}"
+
+#print axioms Yamamura.Research.PinnedWeil.symmetric_outside_residual
+#print axioms Yamamura.Research.PinnedWeil.conjecture_iff_residual

@@ -30,6 +30,8 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 全導手素因数が各根を固定し、根 1 でスカラー条件も満たすと、個別の終結式が非零平方になる (`fixed-conductor-roots`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.ActiveBandPeriod.resultant_square` | — |
+| 各奇平方区間で小素数の全導手を局所平方に保ち、大きい素数で任意の判別式符号列を実現 (`active-period-squareclasses`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [共通周期の評価と構成](research/strategies/active-band-period.md) | `fixed-conductor-roots` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

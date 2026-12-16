@@ -122,6 +122,25 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "fixed-conductor-roots": {
+      "title": "全導手素因数が各根を固定し、根 1 でスカラー条件も満たすと、個別の終結式が非零平方になる",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ActiveBandPeriod",
+      "declaration": "Yamamura.Research.ActiveBandPeriod.resultant_square"
+    },
+    "active-period-squareclasses": {
+      "title": "各奇平方区間で小素数の全導手を局所平方に保ち、大きい素数で任意の判別式符号列を実現",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "fixed-conductor-roots"
+      ],
+      "linked": [],
+      "evidence": "[共通周期の評価と構成](research/strategies/active-band-period.md)"
     }
   }
 }

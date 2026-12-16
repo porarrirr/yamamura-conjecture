@@ -122,6 +122,38 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "seed-pell-fundamental": {
+      "title": "全正奇数 n で 2ⁿ+1=3dy² (y>0) から根号 6d の基本ペル解を確定",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.SeedPellUnit",
+      "declaration": "Yamamura.Research.SeedPellUnit.seed_fundamental"
+    },
+    "seed-pell-injectivity": {
+      "title": "全正奇数 n で (2ⁿ+1)/3 の平方類が互いに異なる",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "seed-pell-fundamental"
+      ],
+      "linked": [
+        "seed-pell-fundamental"
+      ],
+      "module": "Yamamura.Research.SeedPellUnit",
+      "declaration": "Yamamura.Research.SeedPellUnit.seed_index_injective"
+    },
+    "seed-kernel-regulator-bound": {
+      "title": "奇平方 n=m²≥9 の補助整数 (2ⁿ+1)/3 の平方自由核 d に対する点ごとの下界 d ≫ n²/(log n)²",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "seed-pell-fundamental"
+      ],
+      "linked": [],
+      "evidence": "[基本単数・判別式・明示下界](research/strategies/seed-fundamental-unit.md)"
     }
   }
 }

@@ -122,6 +122,30 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "odd-tame-zero": {
+      "title": "第2帯域で p∤m、符号の種が零、整数評価 A(−2) が p² で非零なら判別式は非平方",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OddSquareTameZero",
+      "declaration": "Yamamura.Research.OddSquare.TameZero.Witness.nonsquare"
+    },
+    "odd-tame-remaining": {
+      "title": "奇平方全体の対称群と、第2帯域の単純零点の判定も通過した残余根での判別式非平方性の同値",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "odd-residual-iff",
+        "odd-tame-zero"
+      ],
+      "linked": [
+        "odd-residual-iff",
+        "odd-tame-zero"
+      ],
+      "module": "Yamamura.Research.OddSquareTameZero",
+      "declaration": "Yamamura.Research.OddSquare.TameZero.symmetric_iff_remaining"
     }
   }
 }

@@ -26,6 +26,8 @@
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |
 | 全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値 (`odd-residual-iff`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_iff_residual` | — |
 | 全導手積の奇付値から奇平方次数の判別式非平方性を導く (`conductor-odd`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.TruncatedLogConductorProduct.discr_not_isSquare_of_odd_conductorProduct` | — |
+| 導手積の対角成分だけが素数でちょうど1回割れるとき、異なる奇平方次数の判別式の任意の非空部分積は非平方 (`private-degree-matrix`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.PrivateDegreeRank.independent` | — |
+| 短区間の奇合成数根から判別式が独立な族を取り、分解体の合成のガロア群を対称群の直積とする (`private-degree-rank`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [次数をまたぐ対角付値行列](research/strategies/private-degree-rank.md) | `private-degree-matrix` (予定) |
 | 残余集合での全導手積の奇付値を仮定して全奇平方（m ≥ 3）を解く (`odd-conductor-reduction`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み・依存未解消 | `Yamamura.Research.OddSquare.symmetric_of_conductor_witness` | `odd-residual-witness` (予定), `odd-residual-iff` (参照確認済み), `conductor-odd` (参照確認済み) |
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |

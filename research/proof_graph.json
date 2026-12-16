@@ -68,6 +68,66 @@
       "module": "Yamamura.Research.OddSquareReduction",
       "declaration": "Yamamura.Research.OddSquare.symmetric_iff_residual"
     },
+    "neutral-third-value": {
+      "title": "第2帯域の式が 9 となる半周期シフトで、第3帯域の式を 121 と 55 に分離",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.NeutralThirdBand",
+      "declaration": "Yamamura.Research.OddSquare.NeutralThirdBand.value"
+    },
+    "neutral-third-witness": {
+      "title": "第3帯域で奇数回の半周期シフトと三符号から全積の非平方性を検出",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "neutral-third-value"
+      ],
+      "linked": [
+        "neutral-third-value"
+      ],
+      "module": "Yamamura.Research.NeutralThirdBand",
+      "declaration": "Yamamura.Research.OddSquare.NeutralThirdBand.detects"
+    },
+    "neutral-third-tower": {
+      "title": "同じ素数で全ての (mpᵃ)² の判別式非平方性と対称群を証明",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "neutral-third-witness"
+      ],
+      "linked": [
+        "neutral-third-witness"
+      ],
+      "module": "Yamamura.Research.NeutralThirdBand",
+      "declaration": "Yamamura.Research.OddSquare.NeutralThirdBand.tower"
+    },
+    "neutral-third-iff": {
+      "title": "全奇平方の対称群と半周期シフトも除いた残余命題との同値",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [
+        "odd-residual-iff",
+        "neutral-third-witness"
+      ],
+      "linked": [
+        "odd-residual-iff",
+        "neutral-third-witness"
+      ],
+      "module": "Yamamura.Research.NeutralThirdBand",
+      "declaration": "Yamamura.Research.OddSquare.NeutralThirdBand.symmetric_iff_remaining"
+    },
+    "neutral-third-sieve": {
+      "title": "m²−1 の中間素因数と 2 進付値から指定した根の第3帯域の証人を確保",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "neutral-third-tower"
+      ],
+      "linked": [],
+      "evidence": "[二つの隣接整数の篩](research/strategies/neutral-third-band.md)"
+    },
     "conductor-odd": {
       "title": "全導手積の奇付値から奇平方次数の判別式非平方性を導く",
       "issue": 1,

@@ -22,6 +22,7 @@
 | 正整数 a,b,r,s で a²r b²s が非平方 ⇔ r,s を最大公約数で割った少なくとも一方に奇付値がある (`residual-parity`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ResidualParity.residual_criterion` | — |
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
+| 根とその逆元での値の差・最大素数冪導手以外の値・局所で平方となる素数での有限精度から全ノルムの非平方性を導く (`inverse-differences-force-nonsquare`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 障害あり | [平方ノルムの構成と導関数による一意性](research/failures/exact-inverse-differences-square-norm.md) | — |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |
 | 全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値 (`odd-residual-iff`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_iff_residual` | — |

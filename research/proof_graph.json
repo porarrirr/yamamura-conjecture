@@ -40,6 +40,14 @@
       "depends_on": [],
       "linked": []
     },
+    "inverse-differences-force-nonsquare": {
+      "title": "根とその逆元での値の差・最大素数冪導手以外の値・局所で平方となる素数での有限精度から全ノルムの非平方性を導く",
+      "issue": 871,
+      "state": "obstructed",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[平方ノルムの構成と導関数による一意性](research/failures/exact-inverse-differences-square-norm.md)"
+    },
     "odd-residual-witness": {
       "title": "残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件）",
       "issue": 1,

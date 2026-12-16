@@ -47,6 +47,30 @@ Replacing $w^r$ by $1$ in the first polynomial preserves its
 resultant modulo $p^{J+1}$. Finally
 $\operatorname{Res}(X^n-1,A_n)=A_n(1)W_n$, with $A_n(1)$ a unit.
 
+## The residue after removing the exact power
+
+Put $c=L_n/(2p^e)\bmod p$, $B=A_n(-2)/p^t\bmod p$ and $J=t p^a$.
+The same integer factorization retains the residue of the quotient:
+
+$$
+      3c\,\frac{W_n}{p^J}
+        = B c^{n-s}r(-2)^{2(r-1)} \pmod p .
+$$
+
+After division by $p^t$ the binomial remainder above reduces to $B$, so
+its norm has residue $B^s=B$. The cofactor norm has residue
+$c^{n-s}Q(0)Q(-2)$ by the two linear factors of the reduced harmonic
+polynomial. Their two resultant signs cancel. Here
+$Q(0)=(-2)^{r-1}$, $Q(-2)=r(-2)^{r-1}$ and $A_n(1)=3c\bmod p$.
+
+For an odd square $n$, both $s$ and $r$ are squares, and $n-s$ is even.
+Thus $W_n/p^J$ has the same square class in $\mathbb F_p^\times$ as
+$3cB$. The formal theorem **symmetric_of_nonsquare_unit** gives
+$\operatorname{Gal}(F_n/\mathbb Q)\cong S_n$ when this unit is a
+nonresidue, including when $t$ is even. Equivalently, if $b$ is the
+leading unit of $p^eF_n(-2)$, then $B=2cb$, so the test reads
+$\left(\frac{6b}{p}\right)=-1$.
+
 ## A single seed for every positive height
 
 Take $2p^E\le r<3p^E$, $p\nmid r$, $(-2)^r=1\pmod p$, and
@@ -73,11 +97,24 @@ tower theorem imply $v_{11}(W_{11^ar})=3\cdot11^a$ for $a\ge1$.
 At $a=6$ the square root $2\,628\,725$ lies in the third dyadic quarter
 and also has an ordinary second-band witness at 313. A depth-two
 control at $r=205^2$ gives $v_{11}(W_{11^ar})=2\cdot11^a$.
-These two finite seed checks use Python integer arithmetic outside Lean.
+In this second family the normalized divided digit is 3; its unit test
+is $6\cdot3\equiv7\bmod 11$, a nonresidue. At even heights $a=2k>0$
+these are square degrees, and the local class is nonsquare for every
+$k$. These two finite seed checks use Python integer arithmetic outside
+Lean.
+
+At degree $55^2=3025$ the checker also constructs the complete
+multiplication matrix of $11^3 F_{3025}$ in each singular cyclotomic
+quotient. The valuations at conductors 5, 55 and 605 are 1, 10 and
+110, respectively. The five complementary resultants modulo 11 are
+1, 5, 1, 1 and 1 in increasing conductor order. The divided unit of the
+whole normalized product is 7, agreeing with the formula above. Multiplication by $L_{3025}/11^3$
+does not affect these valuations. The three integer valuations add to
+121 as in **eleven_tower**.
 
 The checker compares the original $r$-term modular sum with the
 shorter sum supported on multiples of $p^{E-t}$, and checks the first
-nonzero digit at heights 1, 2 and 6.
+nonzero digit at heights 1, 2 and 6. The degree-3025 matrix comparison uses SymPy.
 
 ~~~sh
 python3 Yamamura/Research/check_ramified_band_contact.py

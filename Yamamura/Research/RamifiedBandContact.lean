@@ -69,7 +69,8 @@ theorem eval_stable {p e n L : ℕ} (hp : p.Prime) (hL : L ≠ 0)
 
 private theorem band_shape {p e n : ℕ} [Fact p.Prime] (hp5 : 5 ≤ p)
     (he : 0 < e) (hl : 2*p^e ≤ n) (hu : n < 3*p^e) :
-    ∃ c : ZMod p, c ≠ 0 ∧
+    let c : ZMod p := ((bandLCM n/(2*p^e) : ℕ) : ZMod p)
+    c ≠ 0 ∧
       (bandIntegral n (bandLCM n)).map (Int.castRingHom (ZMod p)) =
         (C c * (X * (X - C (-2))))^(p^e) := by
   have hp : p.Prime := Fact.out
@@ -78,7 +79,7 @@ private theorem band_shape {p e n : ℕ} [Fact p.Prime] (hp5 : 5 ≤ p)
     apply prime_pow_not_dvd_bandLCM hp (by omega)
     rw [pow_succ]
     exact hu.trans_le (by rw [mul_comm 3]; exact Nat.mul_le_mul_left _ (by omega))
-  refine ⟨_, ?_, secondBandIntegral_map he hl hu (dvd_bandLCM _) hmax⟩
+  refine ⟨?_, secondBandIntegral_map he hl hu (dvd_bandLCM _) hmax⟩
   intro h
   have hdiv := (ZMod.natCast_eq_zero_iff _ _).mp h
   exact (prime_dvd_quotient_iff_not_pow_dvd hp
@@ -147,7 +148,8 @@ private theorem binomial_norm {p t n : ℕ} [Fact p.Prime]
     {v : ℤ} (hv : (p : ℤ)^t ∣ v) (hv' : ¬ (p : ℤ)^(t+1) ∣ v)
     (hrem : (A %ₘ T).map (Int.castRingHom (ZMod (p^(t+1)))) =
       C (v : ZMod (p^(t+1)))) :
-    ∃ b : ℤ, ¬ (p : ℤ) ∣ b ∧ T.resultant A T.natDegree n = (p : ℤ)^(t*T.natDegree)*b := by
+    ∃ b : ℤ, ¬ (p : ℤ) ∣ b ∧ T.resultant A T.natDegree n = (p : ℤ)^(t*T.natDegree)*b ∧
+      (b : ZMod p) = ((v / (p : ℤ)^t : ℤ) : ZMod p)^T.natDegree := by
   let R := A %ₘ T
   let f := Int.castRingHom (ZMod p)
   let g := Int.castRingHom (ZMod (p^(t+1)))
@@ -179,39 +181,53 @@ private theorem binomial_norm {p t n : ℕ} [Fact p.Prime]
         congrArg (fun B : ℤ[X] => T.resultant B T.natDegree n) (A.modByMonic_add_div T).symm
       _ = _ := resultant_add_mul_right _ _ _ _ _
         (by rw [natDegree_divByMonic A hm]; omega) le_rfl
-  refine ⟨T.resultant U T.natDegree n, ?_, ?_⟩
-  · rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
-    change f _ ≠ 0
+  have hred : f (T.resultant U T.natDegree n) = f c ^ T.natDegree := by
     rw [← resultant_map_map, hu, resultant_C_right, ← hm.natDegree_map f,
       (hm.map f).coeff_natDegree, one_pow, one_mul]
-    exact pow_ne_zero _ (mt (ZMod.intCast_zmod_eq_zero_iff_dvd c p).mp hcu)
+  refine ⟨T.resultant U T.natDegree n, ?_, ?_, ?_⟩
+  · rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+    change f _ ≠ 0
+    rw [hred]; exact pow_ne_zero _ (mt (ZMod.intCast_zmod_eq_zero_iff_dvd c p).mp hcu)
   · rw [hr, heq, resultant_C_mul_right, pow_mul]
+  · rw [hc, Int.mul_ediv_cancel_left _ (pow_ne_zero _ (Int.natCast_ne_zero.mpr
+      (show p.Prime from Fact.out).ne_zero))]
+    exact hred
 
-private theorem coprime_linear {K : Type*} [Field K] {Q : K[X]} {x : K}
-    (h : Q.eval x ≠ 0) : IsCoprime Q (X-C x) := by
-  obtain ⟨D,hD⟩ := dvd_iff_isRoot.mpr
-    (show IsRoot (Q-C (Q.eval x)) x by simp [IsRoot])
-  refine ⟨C (Q.eval x)⁻¹, -C (Q.eval x)⁻¹*D, ?_⟩
-  calc
-    _ = C (Q.eval x)⁻¹ * (Q-(X-C x)*D) := by ring
-    _ = 1 := by rw [← hD, sub_sub_cancel, ← C_mul, inv_mul_cancel₀ h, C_1]
+private theorem second_band_unit {p e n : ℕ} [Fact p.Prime] {Q : (ZMod p)[X]}
+    (hm : Q.Monic) {c : ZMod p} (hc : c ≠ 0) (hl : 2*p^e ≤ n) :
+    Q.resultant ((C c * (X * (X-C (-2))))^(p^e)) Q.natDegree n =
+      c^Q.natDegree * Q.eval 0 * Q.eval (-2) := by
+  let Z : (ZMod p)[X] := X-C (-2)
+  let B : (ZMod p)[X] := C c * (X * Z)
+  have hZ : Z.natDegree = 1 := natDegree_X_sub_C _
+  have hd : B.natDegree = 2 := by
+    rw [show B = C c * (X*Z) from rfl, natDegree_C_mul hc,
+      natDegree_mul X_ne_zero (X_sub_C_ne_zero _), natDegree_X, hZ]
+  have hb : B.leadingCoeff = c := by
+    simp [B,Z,leadingCoeff_mul]
+  have hd' : (B^(p^e)).natDegree = 2*p^e := by rw [natDegree_pow, hd, mul_comm]
+  have hh := resultant_add_right_deg Q (B^(p^e)) Q.natDegree (2*p^e) (n-2*p^e) hd'.le
+  rw [Nat.add_sub_of_le hl, hm.coeff_natDegree, one_pow, one_mul] at hh
+  change Q.resultant (B^(p^e)) Q.natDegree n = _
+  have hop := resultant_pow_right (f := Q) (g := B) (m := Q.natDegree) (n := p^e) le_rfl
+    (by rw [hb]; exact pow_ne_zero _ hc)
+  rw [hh, ← hd', hop, ZMod.pow_card_pow, hd]
+  rw [show B = C c * (X*Z) from rfl, resultant_C_mul_right]
+  have hm' := resultant_mul_right Q (X : (ZMod p)[X]) Z Q.natDegree le_rfl
+  rw [natDegree_X, hZ] at hm'
+  rw [hm', show Z = X-C (-2) from rfl, resultant_X_sub_C_right _ _ _ le_rfl]
+  have hx := resultant_X_pow_right Q Q.natDegree 1 le_rfl
+  rw [pow_one, pow_one, mul_one, coeff_zero_eq_eval_zero] at hx
+  rw [hx]
+  have hsign : (-1 : ZMod p)^Q.natDegree * (-1)^Q.natDegree = 1 := by
+    rw [← mul_pow]; simp
+  linear_combination (c^Q.natDegree * Q.eval 0 * Q.eval (-2)) * hsign
 
-private theorem norm_unit {p n : ℕ} [Fact p.Prime] {Q A : ℤ[X]}
-    (hQ : Q.Monic) (hA : A.natDegree ≤ n)
-    (hc : IsCoprime (Q.map (Int.castRingHom (ZMod p))) (A.map (Int.castRingHom (ZMod p)))) :
-    ¬ (p : ℤ) ∣ Q.resultant A Q.natDegree n := by
-  let f := Int.castRingHom (ZMod p)
-  have ha : (A.map f).natDegree ≤ n := natDegree_map_le.trans hA
-  have h := resultant_add_right_deg (Q.map f) (A.map f) Q.natDegree
-    (A.map f).natDegree (n-(A.map f).natDegree) le_rfl
-  have ht : (Q.map f).coeff Q.natDegree = 1 := by
-    rw [← hQ.natDegree_map f, (hQ.map f).coeff_natDegree]
-  rw [Nat.add_sub_of_le ha, ht, one_pow, one_mul] at h
-  rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
-  change f _ ≠ 0
-  rw [← resultant_map_map, h, ← hQ.natDegree_map f]
-  exact resultant_ne_zero _ _ hc
-
+private theorem divided_congr {p j : ℕ} (hp : p ≠ 0) {x y : ℤ}
+    (h : (p : ℤ)^(j+1) ∣ (p : ℤ)^j*x - (p : ℤ)^j*y) :
+    (x : ZMod p) = (y : ZMod p) := by
+  rw [pow_succ, ← mul_sub, mul_dvd_mul_iff_left (pow_ne_zero _ (Int.natCast_ne_zero.mpr hp))] at h
+  exact ((ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mpr h).symm
 
 private theorem power_exact {p j : ℕ} {z : ℤ} (hz : ¬ (p : ℤ) ∣ z) (hp : p ≠ 0) :
     (p : ℤ)^j ∣ (p : ℤ)^j*z ∧ ¬ (p : ℤ)^(j+1) ∣ (p : ℤ)^j*z := by
@@ -269,12 +285,17 @@ private theorem full_norm {n : ℕ} (hn : 0 < n) (A : ℤ[X]) (hA : A.natDegree 
 /-- Let s be the exact p-power dividing n. At the unique second-band zero,
 a depth t ≤ e − vₚ(n) of the *integer value at −2* gives depth s*t
 in the complete conductor product. This includes ramified degrees. -/
-theorem exact_depth {p a e t r n : ℕ} [Fact p.Prime] (hp5 : 5 ≤ p)
+theorem depth_and_unit {p a e t r n : ℕ} [Fact p.Prime] (hp5 : 5 ≤ p)
     (hl : 2*p^e ≤ n) (hu : n < 3*p^e) (hn : n = p^a*r) (hrp : ¬ p ∣ r)
     (ht : 0 < t) (hsh : a+t ≤ e) (hz : (-2 : ZMod p)^n = 1)
     (hv : (p : ℤ)^t ∣ (bandIntegral n (bandLCM n)).eval (-2))
     (hnv : ¬ (p : ℤ)^(t+1) ∣ (bandIntegral n (bandLCM n)).eval (-2)) :
-    (conductorProduct n).natAbs.factorization p = t*p^a := by
+    let c : ZMod p := ((bandLCM n/(2*p^e) : ℕ) : ZMod p)
+    let A := bandIntegral n (bandLCM n)
+    let J := t*p^a
+    (conductorProduct n).natAbs.factorization p = J ∧
+      3*c*((conductorProduct n/(p : ℤ)^J : ℤ) : ZMod p) =
+        ((A.eval (-2)/(p : ℤ)^t : ℤ) : ZMod p)*c^(n-p^a)*(r : ZMod p)*(-2)^(2*(r-1)) := by
   let s := p^a
   let j := t*s
   let z : ℤ := -2
@@ -320,42 +341,47 @@ theorem exact_depth {p a e t r n : ℕ} [Fact p.Prime] (hp5 : 5 ≤ p)
     intro i hi
     exact (natDegree_C_mul_le _ _).trans (by rw [natDegree_X_pow]; exact Finset.mem_range.mp hi)
   have hpn : p^(a+t) ∣ L := (pow_dvd_pow p hsh).trans hpe
-  obtain ⟨b,hbu,hb⟩ := binomial_norm hT (by omega : T.natDegree ≤ n) hAn hdepth.1 hdepth.2
+  obtain ⟨b,hbu,hb,hbres⟩ := binomial_norm hT (by omega : T.natDegree ≤ n) hAn hdepth.1 hdepth.2
     (binomial_remainder hp hL hpn (dvd_bandLCM n) u)
-  rw [hTs] at hb
+  rw [hTs] at hb hbres
   have hz0 : (f z) ≠ 0 := by
     have h2 : (2 : ZMod p) ≠ 0 := by
       change ((2 : ℕ) : ZMod p) ≠ 0
       exact mt (ZMod.natCast_eq_zero_iff _ _).mp (Nat.not_dvd_of_pos_of_lt (by decide) (by omega))
     simpa [f,z] using h2
-  have hQ0 : (Q.map f).eval 0 ≠ 0 := by
-    intro h0
-    have h := congrArg (fun P : ℤ[X] => (P.map f).eval 0) hprod
-    simp only [Polynomial.map_mul, eval_mul, h0, mul_zero, G, Polynomial.map_sub,
-      Polynomial.map_pow, Polynomial.map_X, Polynomial.map_C, eval_sub, eval_pow, eval_X,
-      eval_C, zero_pow hn0.ne', zero_sub, map_pow] at h
-    have hw0 : f w ≠ 0 := by simpa only [hfw, f, z, Int.coe_castRingHom, Int.cast_neg, Int.cast_ofNat] using hz0
-    exact (neg_ne_zero.mpr (pow_ne_zero r hw0)) h.symm
-  have hQz : (Q.map f).eval (f z) ≠ 0 := by
-    have hsval : (f z)^s = f w := by
-      simp [s, ZMod.pow_card_pow, hfw, f, z]
+  have hw0 : f w ≠ 0 := by simpa [w,map_pow,hres] using (pow_ne_zero s hz0 : (f z)^s ≠ 0)
+  have hQ0 : (Q.map f).eval 0 = (f w)^(r-1) := by
+    simp only [Q, Polynomial.map_sum, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_X,
+      Polynomial.map_C, eval_finsetSum, eval_mul, eval_pow, eval_X, eval_C, zero_pow hsn.ne']
+    rw [Finset.sum_eq_single 0]
+    · simp
+    · intro i _ hi; rw [zero_pow hi, zero_mul]
+    · intro h; exact (h (Finset.mem_range.mpr hr0)).elim
+  have hQz : (Q.map f).eval (f z) = (r : ZMod p) * (f w)^(r-1) := by
+    have hsval : (f z)^s = f w := by simp [s, ZMod.pow_card_pow, hfw, f, z]
     simp only [Q, Polynomial.map_sum, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_X,
       Polynomial.map_C, eval_finsetSum, eval_mul, eval_pow, eval_X, eval_C, hsval, geom_sum₂_self]
-    exact mul_ne_zero (mt (ZMod.natCast_eq_zero_iff r p).mp hrp)
-      (pow_ne_zero _ (by simpa [w, map_pow, hres] using (pow_ne_zero s hz0 : (f z)^s ≠ 0)))
-  obtain ⟨c,hc,hform⟩ := band_shape hp5 (by omega) hl hu
-  have htail : ¬ (p : ℤ) ∣ Q.resultant A Q.natDegree n := by
-    apply norm_unit hQ hAn
-    rw [show A.map f = _ from hform]
-    apply IsCoprime.pow_right
-    apply IsCoprime.mul_right
-    · exact ⟨0,C c⁻¹, by rw [zero_mul, zero_add, ← C_mul, inv_mul_cancel₀ hc, C_1]⟩
-    apply IsCoprime.mul_right (by simpa using coprime_linear hQ0)
-    exact coprime_linear (by simpa [z,f] using hQz)
-  have hgexact : (p : ℤ)^j ∣ G.resultant A n n ∧ ¬ (p : ℤ)^(j+1) ∣ G.resultant A n n := by
+  let c : ZMod p := ((L/(2*p^e) : ℕ) : ZMod p)
+  obtain ⟨hc,hform⟩ := band_shape hp5 (by omega) hl hu
+  change c ≠ 0 at hc
+  change A.map f = (C c * (X*(X-C (-2))))^(p^e) at hform
+  let qnorm := Q.resultant A Q.natDegree n
+  have htailval : f qnorm = c^Q.natDegree * (r : ZMod p) * (f w)^(2*(r-1)) := by
+    dsimp only [qnorm]
+    rw [← resultant_map_map, hform, ← hQ.natDegree_map f, second_band_unit (hQ.map f) hc hl,
+      hQ0, show (-2 : ZMod p) = f z by simp [f,z], hQz, hQ.natDegree_map f, two_mul, pow_add]
+    ring
+  have htail : ¬ (p : ℤ) ∣ qnorm := by
+    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+    change f qnorm ≠ 0
+    rw [htailval]
+    exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ hc) (mt (ZMod.natCast_eq_zero_iff r p).mp hrp))
+      (pow_ne_zero _ hw0)
+  have hgvalue : G.resultant A n n = (p : ℤ)^j*(b*qnorm) := by
     have h := resultant_mul_left T Q A n hAn
-    rw [hprod, hgdeg, hTs, hb, mul_assoc] at h
-    rw [h]
+    rwa [hprod, hgdeg, hTs, hb, mul_assoc] at h
+  have hgexact : (p : ℤ)^j ∣ G.resultant A n n ∧ ¬ (p : ℤ)^(j+1) ∣ G.resultant A n n := by
+    rw [hgvalue]
     exact power_exact (fun hd =>
       ((Nat.prime_iff_prime_int.mp hp).dvd_mul.mp hd).elim hbu htail) hp.ne_zero
   have hwr : (p : ℤ)^(j+1) ∣ w^r-1 := by
@@ -380,13 +406,14 @@ theorem exact_depth {p a e t r n : ℕ} [Fact p.Prime] (hp5 : 5 ≤ p)
   have hthree : (3 : ZMod p) ≠ 0 := by
     change ((3 : ℕ) : ZMod p) ≠ 0
     exact mt (ZMod.natCast_eq_zero_iff _ _).mp (Nat.not_dvd_of_pos_of_lt (by decide) (by omega))
-  have h1 : ¬ (p : ℤ) ∣ A.eval 1 := by
-    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
-    change f (A.eval 1) ≠ 0
+  have hval1 : f (A.eval 1) = 3*c := by
     rw [← eval_map_apply, show A.map f = _ from hform]
     simp only [map_one, eval_pow, eval_mul, eval_sub, eval_X, eval_C, one_mul,
       show (1 : ZMod p)-(-2) = 3 by ring]
-    exact pow_ne_zero _ (mul_ne_zero hc hthree)
+    rw [ZMod.pow_card_pow, mul_comm]
+  have h1 : ¬ (p : ℤ) ∣ A.eval 1 := by
+    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]; change f (A.eval 1) ≠ 0
+    rw [hval1]; exact mul_ne_zero hthree hc
   have hR := transfer_exact hcong hgexact
   rw [hfull] at hFx hR
   have hne : A.eval 1 * conductorProduct n ≠ 0 := fun h => hR.2 (h ▸ dvd_zero _)
@@ -396,8 +423,37 @@ theorem exact_depth {p a e t r n : ℕ} [Fact p.Prime] (hp5 : 5 ≤ p)
     (Int.natAbs_ne_zero.mpr (left_ne_zero_of_mul hne))
     (Int.natAbs_ne_zero.mpr (right_ne_zero_of_mul hne)), Finsupp.add_apply,
     (Nat.factorization_eq_zero_iff _ _).mpr (Or.inr (Or.inl hu₁)), zero_add] at hFx
-  exact hFx
+  refine ⟨hFx, ?_⟩
+  obtain ⟨D,hD⟩ := (Nat.prime_iff_prime_int.mp hp).pow_dvd_of_dvd_mul_left j h1 hR.1
+  rw [hfull, hD, hgvalue, mul_left_comm (A.eval 1)] at hcong
+  have hunit := divided_congr hp.ne_zero hcong
+  change f (A.eval 1*D) = f (b*qnorm) at hunit
+  rw [map_mul, map_mul, hval1, htailval, hfw] at hunit
+  have hDv : conductorProduct n/(p : ℤ)^j = D := by
+    rw [hD, Int.mul_ediv_cancel_left _ (pow_ne_zero _ (Int.natCast_ne_zero.mpr hp.ne_zero))]
+  obtain ⟨b₁,hb₁⟩ := hv
+  obtain ⟨b₂,hb₂⟩ := hdepth.1
+  change A.eval z = (p : ℤ)^t*b₁ at hb₁
+  rw [hb₁,hb₂] at heval
+  have hdigit := divided_congr hp.ne_zero heval
+  have hpow0 : (p : ℤ)^t ≠ 0 := pow_ne_zero _ (Int.natCast_ne_zero.mpr hp.ne_zero)
+  rw [hb₂, Int.mul_ediv_cancel_left _ hpow0, show s = p^a from rfl,
+    ZMod.pow_card_pow, hdigit] at hbres
+  change f b = f b₁ at hbres
+  rw [hbres] at hunit
+  change 3*c*f (conductorProduct n/(p : ℤ)^j) =
+    f (A.eval z/(p : ℤ)^t)*c^(n-s)*(r : ZMod p)*(-2)^(2*(r-1))
+  rw [hDv, hb₁, Int.mul_ediv_cancel_left _ hpow0, show n-s=Q.natDegree by omega, hunit]
+  ring
 
+/-- The depth of the full product for a prescribed shallow contact. -/
+theorem exact_depth {p a e t r n : ℕ} [Fact p.Prime] (hp5 : 5 ≤ p)
+    (hl : 2*p^e ≤ n) (hu : n < 3*p^e) (hn : n = p^a*r) (hrp : ¬ p ∣ r)
+    (ht : 0 < t) (hsh : a+t ≤ e) (hz : (-2 : ZMod p)^n = 1)
+    (hv : (p : ℤ)^t ∣ (bandIntegral n (bandLCM n)).eval (-2))
+    (hnv : ¬ (p : ℤ)^(t+1) ∣ (bandIntegral n (bandLCM n)).eval (-2)) :
+    (conductorProduct n).natAbs.factorization p = t*p^a :=
+  (depth_and_unit hp5 hl hu hn hrp ht hsh hz hv hnv).1
 
 /-- In odd-square degrees the power of p multiplying the contact depth
 is odd, so every covered odd depth forces the symmetric Galois group. -/
@@ -417,6 +473,92 @@ theorem symmetric_of_odd_depth {m p e t : ℕ} [Fact p.Prime] (hp5 : 5 ≤ p)
   rw [h]
   exact ht.mul (hp.odd_of_ne_two (by omega)).pow
 
+private theorem divided_square {p j : ℕ} (hp : p.Prime) {W : ℤ}
+    (hj : W.natAbs.factorization p = j) (hs : IsSquare W) :
+    IsSquare (W/(p : ℤ)^j) := by
+  obtain ⟨x,hx⟩ := hs
+  by_cases hx0 : x = 0
+  · rw [hx, hx0, zero_mul, Int.zero_ediv]; exact ⟨0, by simp⟩
+  have hdiv : (p : ℤ)^(x.natAbs.factorization p) ∣ x := by
+    rw [← Int.dvd_natAbs, ← Nat.cast_pow, Int.natCast_dvd_natCast,
+      hp.pow_dvd_iff_le_factorization (Int.natAbs_ne_zero.mpr hx0)]
+  let b := x.natAbs.factorization p
+  have hje : j = b+b := by
+    rw [hx, Int.natAbs_mul, Nat.factorization_mul (Int.natAbs_ne_zero.mpr hx0)
+      (Int.natAbs_ne_zero.mpr hx0), Finsupp.add_apply] at hj
+    exact hj.symm
+  obtain ⟨v,hv⟩ := hdiv
+  refine ⟨v, ?_⟩
+  rw [hx, hje, hv, pow_add]
+  change ((p : ℤ)^b*v*((p : ℤ)^b*v))/((p : ℤ)^b*(p : ℤ)^b) = v*v
+  rw [show (p : ℤ)^b*v*((p : ℤ)^b*v) = ((p : ℤ)^b*(p : ℤ)^b)*(v*v) by ring,
+    Int.mul_ediv_cancel_left _ (mul_ne_zero (pow_ne_zero _ (Int.natCast_ne_zero.mpr hp.ne_zero))
+      (pow_ne_zero _ (Int.natCast_ne_zero.mpr hp.ne_zero)))]
+
+/-- The first nonzero unit can force nonsquareness even when its depth is even.
+This criterion is expressed using the original cleared polynomial at −2. -/
+theorem symmetric_of_nonsquare_unit {m p e t : ℕ} [Fact p.Prime] (hp5 : 5 ≤ p)
+    (hm : 3 ≤ m) (ho : Odd m) (hl : 2*p^e ≤ m^2) (hu : m^2 < 3*p^e)
+    (ht : 0 < t) (hsh : (m^2).factorization p+t ≤ e) (hz : (-2 : ZMod p)^(m^2) = 1)
+    (hv : (p : ℤ)^t ∣ (bandIntegral (m^2) (bandLCM (m^2))).eval (-2))
+    (hnv : ¬ (p : ℤ)^(t+1) ∣ (bandIntegral (m^2) (bandLCM (m^2))).eval (-2))
+    (hunit : ¬ IsSquare (3*((bandLCM (m^2)/(2*p^e) : ℕ) : ZMod p) *
+      (((bandIntegral (m^2) (bandLCM (m^2))).eval (-2)/(p : ℤ)^t : ℤ) : ZMod p))) :
+    Nonempty ((truncatedLog (m^2)).Gal ≃* Equiv.Perm (Fin (m^2))) := by
+  apply (OddSquare.galois_iff hm).mpr
+  intro hs
+  have hp : p.Prime := Fact.out
+  let h := m.factorization p
+  let k := m/(p^h)
+  let n := m^2
+  let s := p^(2*h)
+  let c : ZMod p := ((bandLCM n/(2*p^e) : ℕ) : ZMod p)
+  let B : ZMod p := (((bandIntegral n (bandLCM n)).eval (-2)/(p : ℤ)^t : ℤ) : ZMod p)
+  let J := t*s
+  have hsh' : 2*h+t ≤ e := by
+    rw [Nat.factorization_pow, Finsupp.smul_apply, two_nsmul, ← two_mul] at hsh
+    exact hsh
+  have hn : m^2 = p^(2*h)*k^2 := by
+    calc m^2 = (p^h*k)^2 := congrArg (fun d : ℕ => d^2) (Nat.ordProj_mul_ordCompl_eq_self m p).symm
+         _ = _ := by rw [mul_pow, ← pow_mul, mul_comm h]
+  have hk : ¬ p ∣ k := Nat.not_dvd_ordCompl hp (by omega)
+  have hku : (k : ZMod p) ≠ 0 := mt (ZMod.natCast_eq_zero_iff _ _).mp hk
+  obtain ⟨hj,hres⟩ := depth_and_unit hp5 hl hu hn (fun h' => hk (hp.dvd_of_dvd_pow h'))
+    ht hsh' hz hv hnv
+  have hw := Rat.isSquare_intCast_iff.mp (conductorProduct_isSquare_of_discr_isSquare (pow_two m) ho hs)
+  obtain ⟨w,hw⟩ := divided_square hp hj hw
+  let y : ZMod p := w
+  change 3*c*((conductorProduct n/(p : ℤ)^J : ℤ) : ZMod p) =
+    B*c^(n-s)*((k^2 : ℕ) : ZMod p)*(-2)^(2*(k^2-1)) at hres
+  rw [hw, Int.cast_mul, Nat.cast_pow] at hres
+  have hsodd : Odd s := (hp.odd_of_ne_two (by omega)).pow
+  have hsle : s ≤ n := by
+    have hkn : k ≠ 0 := fun h => hk (h ▸ dvd_zero p)
+    change p^(2*h) ≤ m^2
+    rw [hn]; exact Nat.le_mul_of_pos_right _ (pow_pos (Nat.pos_of_ne_zero hkn) _)
+  have heD : Even (n-s) := by
+    obtain ⟨i,hi⟩ := ho.pow (n := 2)
+    obtain ⟨j,hj'⟩ := hsodd
+    refine ⟨(n-s)/2, ?_⟩
+    change n=2*i+1 at hi; omega
+  obtain ⟨d,hd⟩ := heD
+  let Z : ZMod p := c^d * (k : ZMod p) * (-2)^(k^2-1)
+  have hc : c ≠ 0 := (band_shape hp5 (by omega) hl hu).1
+  have h2 : (2 : ZMod p) ≠ 0 := by
+    change ((2 : ℕ) : ZMod p) ≠ 0
+    exact mt (ZMod.natCast_eq_zero_iff _ _).mp (Nat.not_dvd_of_pos_of_lt (by decide) (by omega))
+  have hZ : Z ≠ 0 := mul_ne_zero (mul_ne_zero (pow_ne_zero _ hc) hku)
+    (pow_ne_zero _ (neg_ne_zero.mpr h2))
+  have hz' : 3*c*(y*y) = B*(Z*Z) := by
+    rw [hd, pow_add, two_mul (k^2-1), pow_add] at hres
+    dsimp only [Z,y]
+    linear_combination hres
+  apply hunit
+  refine ⟨(3*c*y)/Z, ?_⟩
+  change 3*c*B = (3*c*y)/Z*((3*c*y)/Z)
+  rw [div_mul_div_comm, eq_div_iff (mul_ne_zero hZ hZ)]
+  linear_combination -(3*c)*hz'
+
 /-- The first nonzero divided digit suffices even at a prime dividing
 the prescribed square root. The band and oddness force enough room for it. -/
 theorem symmetric_of_first_digit {m p e : ℕ} [Fact p.Prime] (hp5 : 5 ≤ p)
@@ -435,7 +577,7 @@ theorem symmetric_of_first_digit {m p e : ℕ} [Fact p.Prime] (hp5 : 5 ≤ p)
     have hb3 := Nat.lt_of_mul_lt_mul_left hu
     rw [show b = 2 by omega, mul_comm] at hb
     exact (ho.pow (n := 2)).not_two_dvd_nat ⟨_, hb⟩
-  obtain ⟨c,_,hform⟩ := band_shape hp5 (by omega) hl hu
+  obtain ⟨_,hform⟩ := band_shape hp5 (by omega) hl hu
   apply symmetric_of_odd_depth (t := 1) hp5 hm ho hl hu odd_one (by omega) hz _ hd
   rw [pow_one, ← ZMod.intCast_zmod_eq_zero_iff_dvd]
   let f := Int.castRingHom (ZMod p)

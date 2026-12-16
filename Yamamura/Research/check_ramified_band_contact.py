@@ -2,6 +2,8 @@
 
 from math import lcm
 
+from sympy import Poly, Symbol, cyclotomic_poly
+
 
 def floor_log(n, p):
     e, pe = 0, 1
@@ -36,6 +38,95 @@ def constant_free_sum(n, p, depth, *, compressed):
     return total
 
 
+def reduced_polynomial(conductor, precision, degree=3025, p=11):
+    """Return 11^3 F_3025 in the monic cyclotomic quotient over Z/11^precision."""
+    x = Symbol("x")
+    factor = [int(c) for c in reversed(Poly(cyclotomic_poly(conductor, x), x).all_coeffs())]
+    size = len(factor) - 1
+    modulus = p**precision
+    coefficients = [0] * conductor
+    normalizer = p**floor_log(degree, p)
+    coefficients[0] = normalizer % modulus
+    for k in range(1, degree + 1):
+        unit, numerator = k, normalizer
+        while unit % p == 0:
+            unit //= p
+            numerator //= p
+        index = k % conductor
+        coefficients[index] = (coefficients[index] + numerator * pow(unit, -1, modulus)) % modulus
+    for i in range(conductor - 1, size - 1, -1):
+        leading = coefficients[i]
+        if leading:
+            for j, value in enumerate(factor[:-1]):
+                if value:
+                    coefficients[i - size + j] = (coefficients[i - size + j] - leading * value) % modulus
+    return factor, coefficients[:size]
+
+
+def multiplication_norm(factor, column, p, precision):
+    """Compute the determinant over Z/p^precision by pivoting on lowest valuation."""
+    size = len(column)
+    modulus = p**precision
+    columns = []
+    for _ in range(size):
+        columns.append(column)
+        high = column[-1]
+        column = [((column[i-1] if i else 0) - high*factor[i]) % modulus for i in range(size)]
+    matrix = [list(row) for row in zip(*columns)]
+
+    def valuation(value):
+        if not value:
+            return precision
+        v = 0
+        while not value % p:
+            value //= p
+            v += 1
+        return v
+
+    det = 1
+    for i in range(size):
+        j = min(range(i, size), key=lambda index: valuation(matrix[index][i]))
+        if i != j:
+            matrix[i], matrix[j] = matrix[j], matrix[i]
+            det = -det
+        pivot = matrix[i][i]
+        v = valuation(pivot)
+        if v == precision:
+            return 0
+        pv = p**v
+        divisor = modulus // pv
+        inverse = pow(pivot // pv, -1, divisor)
+        det = det * pivot % modulus
+        for row in matrix[i+1:]:
+            multiple = row[i] // pv * inverse % divisor
+            if multiple:
+                row[i:] = [(v - multiple*w) % modulus for v, w in zip(row[i:], matrix[i][i:])]
+    return det
+
+
+def degree_3025_conductors():
+    x = Symbol("x")
+    p = 11
+    product_unit = 1
+    for conductor in [5, 11, 25, 55, 121, 275, 605, 3025]:
+        depth, digit = {5: (1, 8), 55: (10, 1), 605: (110, 1)}.get(conductor, (0, 0))
+        factor, col = reduced_polynomial(conductor, depth + 1)
+        if depth:
+            assert multiplication_norm(factor, col, p, depth + 1) == digit * p**depth
+            product_unit = product_unit * digit % p
+        else:
+            f = Poly.from_list(factor[::-1], x, modulus=p)
+            b = Poly.from_list(col[::-1], x, modulus=p)
+            residue = int(f.resultant(b)) % p
+            assert residue != 0
+            product_unit = product_unit * residue % p
+    # Using 11^3 F gives c=1/2 mod 11 and the divided digit of the seed is 4.
+    c = pow(2, -1, p)
+    expected = 4 * pow(c, 3025 - 121, p) * 25 * pow(-2, 48, p) * pow(3*c, -1, p) % p
+    assert product_unit == expected == 7
+    print("degree 3025: depths 1, 10, 110 at conductors 5, 55, 605; total 121 and unit 7")
+
+
 def run():
     p = 11
     assert (lcm(*range(1, 26)) // p) % p != 0
@@ -54,6 +145,7 @@ def run():
             top = floor_log(inflated, p)
             value = (p**top + constant_free_sum(inflated, p, depth, compressed=True))
             assert value % (p ** (depth + 1)) == direct
+    assert pow(6 * 3, (p - 1) // 2, p) == p - 1
     m = 1975 * 11**3
     n = m*m
     leading_power = 1 << (n.bit_length() - 1)
@@ -67,3 +159,4 @@ def run():
 
 if __name__ == "__main__":
     run()
+    degree_3025_conductors()

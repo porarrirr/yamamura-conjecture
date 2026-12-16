@@ -124,13 +124,13 @@
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
     },
     "ramified-band-depth": {
-      "title": "第2帯域の零点で整数調和値の付値 t と分岐指数から全導手積の付値 t·pᵃ を決定（a+t≤e）",
+      "title": "第2帯域の零点で全導手積の付値 t·pᵃ と、その冪で割った値の法 p での剰余を決定（a+t≤e）",
       "issue": 871,
       "state": "formal",
       "depends_on": [],
       "linked": [],
       "module": "Yamamura.Research.RamifiedBandContact",
-      "declaration": "Yamamura.Research.RamifiedBandContact.exact_depth"
+      "declaration": "Yamamura.Research.RamifiedBandContact.depth_and_unit"
     }
   }
 }

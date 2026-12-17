@@ -102,6 +102,48 @@
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved"
     },
+    "shift-primitive": {
+      "title": "t = 2ᵃ·3ʲ（a ≥ 1）で 2ᵗ+1 に奇付値を持つ素数 r ≥ 5、ordᵣ(2) = 2t を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.IntegerShiftSigns",
+      "declaration": "Yamamura.Research.IntegerShiftSigns.primitive"
+    },
+    "shift-product": {
+      "title": "異なる正の指数の最大値が 2ᵃ·3ʲ（a ≥ 1）なら ∏(2ᵗ+1) は 5 以上の素数に奇付値を持つ",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "shift-primitive"
+      ],
+      "linked": [
+        "shift-primitive"
+      ],
+      "module": "Yamamura.Research.IntegerShiftSigns",
+      "declaration": "Yamamura.Research.IntegerShiftSigns.product"
+    },
+    "large-shift-sieve": {
+      "title": "Dirichlet GRH の下で対数導手が P の小さい冪以下の二次指標を指定して第2帯域の素数を供給",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[指標和と二つの篩](research/strategies/large-integer-shifts.md)"
+    },
+    "large-shift-rank": {
+      "title": "Dirichlet GRH と指定合同条件の下で同一次数の全導手の奇付値行列に c√X 以下の素数を除いても最大階数を与える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "large-shift-sieve",
+        "shift-product",
+        "conductor-odd"
+      ],
+      "linked": [],
+      "evidence": "[二群の因数と導手積](research/strategies/large-integer-shifts.md)"
+    },
     "explicit-estimates": {
       "title": "既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する",
       "issue": 872,

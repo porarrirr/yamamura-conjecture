@@ -30,6 +30,13 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 有限群の乗数の相関から全剰余類の平均の二乗和を抑える (`geo-coset-energy`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.GeometricCosetMoments.block_energy` | — |
+| 有限群の一つの剰余類の和を同じ相関から抑える (`geo-coset-point`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.GeometricCosetMoments.block_point` | `geo-coset-energy` (参照確認済み) |
+| 等比数列の第2帯域の符号を周期の約数ごとに射影し、小分母を一様に抑える (`geo-coset-projection`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [有限群への帰着と指標和](research/strategies/geometric-coset-moments.md) | `geo-coset-energy` (予定), `geo-period-inputs` (予定) |
+| p−1 の最大素因数の分布と固定した b² の位数の下界を仮定（Kummer 体を含む GRH を使用） (`geo-period-inputs`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 仮説 | [外部入力 1、2](research/strategies/geometric-coset-moments.md) | — |
+| 素数供給と位数の評価を仮定し、固定正奇数 b > 1, c ≥ 1 の根 cbᵗ で長さ H の例外を O(H^(3/4+ε)) に制限 (`geo-coset-exceptions`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [適用範囲と全導手積への接続](research/strategies/geometric-coset-moments.md) | `geo-coset-projection` (予定) |
+| RH・二次 Dirichlet GRH による第1帯域の平滑化した明示公式を仮定 (`geo-first-band-input`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 仮説 | [第7節の仮定](research/strategies/geometric-coset-moments.md) | — |
+| 固定奇素数 q と u ≥ H + 2 log_q H で、新たな導手の積の奇付値を次数超に残す（例外 O(H^(3/4+ε))） (`geo-odd-segment`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [導手の範囲と位数の下界](research/strategies/geometric-coset-moments.md) | `geo-coset-exceptions` (予定), `geo-first-band-input` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

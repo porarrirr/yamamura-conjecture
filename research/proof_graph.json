@@ -122,6 +122,76 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "geo-coset-energy": {
+      "title": "有限群の乗数の相関から全剰余類の平均の二乗和を抑える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.GeometricCosetMoments",
+      "declaration": "Yamamura.Research.GeometricCosetMoments.block_energy"
+    },
+    "geo-coset-point": {
+      "title": "有限群の一つの剰余類の和を同じ相関から抑える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "geo-coset-energy"
+      ],
+      "linked": [
+        "geo-coset-energy"
+      ],
+      "module": "Yamamura.Research.GeometricCosetMoments",
+      "declaration": "Yamamura.Research.GeometricCosetMoments.block_point"
+    },
+    "geo-coset-projection": {
+      "title": "等比数列の第2帯域の符号を周期の約数ごとに射影し、小分母を一様に抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "geo-coset-energy",
+        "geo-period-inputs"
+      ],
+      "linked": [],
+      "evidence": "[有限群への帰着と指標和](research/strategies/geometric-coset-moments.md)"
+    },
+    "geo-period-inputs": {
+      "title": "p−1 の最大素因数の分布と固定した b² の位数の下界を仮定（Kummer 体を含む GRH を使用）",
+      "issue": 871,
+      "state": "hypothesis",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[外部入力 1、2](research/strategies/geometric-coset-moments.md)"
+    },
+    "geo-coset-exceptions": {
+      "title": "素数供給と位数の評価を仮定し、固定正奇数 b > 1, c ≥ 1 の根 cbᵗ で長さ H の例外を O(H^(3/4+ε)) に制限",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "geo-coset-projection"
+      ],
+      "linked": [],
+      "evidence": "[適用範囲と全導手積への接続](research/strategies/geometric-coset-moments.md)"
+    },
+    "geo-first-band-input": {
+      "title": "RH・二次 Dirichlet GRH による第1帯域の平滑化した明示公式を仮定",
+      "issue": 871,
+      "state": "hypothesis",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[第7節の仮定](research/strategies/geometric-coset-moments.md)"
+    },
+    "geo-odd-segment": {
+      "title": "固定奇素数 q と u ≥ H + 2 log_q H で、新たな導手の積の奇付値を次数超に残す（例外 O(H^(3/4+ε))）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "geo-coset-exceptions",
+        "geo-first-band-input"
+      ],
+      "linked": [],
+      "evidence": "[導手の範囲と位数の下界](research/strategies/geometric-coset-moments.md)"
     }
   }
 }

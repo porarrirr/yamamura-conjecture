@@ -13,12 +13,10 @@ paper bound on the **union**:
 $$
  \sum_{\substack{p\le n\text{ prime}\\
    \exists d\mid n,\ d\ge n/B,\ v_p(R_d)\text{ odd}}}\log p
- \ll \frac{m B}{L}
- \sum_{\substack{u\mid m,\ (u,m/u)=1\\u\le\sqrt B}}\frac1u
- \ll \frac{m B\log(2B)}{L}.                                           \tag{1}
+ \ll \frac{m B}{L}.                                                    \tag{1}
 $$
-This gives $o(m)$ for $B=o(L/\log L)$ uniformly, or $B=o(L)$
-when the displayed divisor sum stays bounded. There is no bound on
+This gives $o(m)$ throughout $B=o(L)$.
+There is no bound on
 $\omega(m)$. At $B=1$ the estimate is $O(m/\log m)$.
 
 Compare [#982 §§1–4](https://github.com/porarrirr/yamamura-conjecture/blob/1b4ea3251e5e0e25044f9a55ff6aa57c7a1a4d66/research/strategies/top-odd-order.md)
@@ -27,7 +25,12 @@ the mixed-modulus sieve of
 [#998 §2a](https://github.com/porarrirr/yamamura-conjecture/blob/6cd241a80c37e0ab42f026aa48ebc5eeff568b1b/research/strategies/lifted-order-sieve.md).
 The new steps are to change modulus before sieving, bound successive
 prime factors of a random gcd by scanning the intervening primes, and
-average the Cauchy restriction over a uniform divisor.
+average the Cauchy restriction over a uniform divisor. Keeping a factor
+$\varphi(M)/M$ in this last average pays for **all** the omitted parts.
+An independent argument in
+[#1001](https://github.com/porarrirr/yamamura-conjecture/blob/066066343dc120c3be7303088f26d5f67a011891/research/strategies/tame-lcm.md)
+uses the lcm of the surviving orders and gives a bound with a
+$(\log L)^{10}$ loss.
 
 ## 1. One order for each omitted part
 
@@ -171,6 +174,46 @@ Division by $2^{i+1}$ and summation uses
 $\sum_{i\ge0}(i+1)^2/2^{i+1}<\infty$. The same estimate at the last
 trial bounds $\log r_*$. Since $\gamma\le J^2P_s$, this proves (4).
 
+### Recovering the density of units
+
+We strengthen (4) to
+$$
+ \frac{R}{\varphi(R)}\log(2\gamma r_*) \ll 2^s V^2,\qquad
+ V=1+e+\log J+\log t+X .                                               \tag{4a}
+$$
+In fact every prime scanned at stage $i$ satisfies
+$h_r/\gcd(h_r,T_i)\le A_i$ with $x=X+1$. Specifying this quotient,
+the gcd and $v_2(r-1)$ determines $r$. Thus the number of primes scanned
+at that stage is at most
+$$
+ (e+1) A_i\tau(T_i)\le \exp(C_1(i+1)^2 V).
+$$
+Take $C_1\ge1$ and let $b$ be the last index $0\le i\le s$ with
+$\log P_i\le 2C_1(i+1)^4 V$. Index zero qualifies. At any later stage,
+every scanned prime exceeds $P_i^{1/i}$ by the increasing order of
+the scan. Its logarithm is at least $2C_1(i+1)^3 V$. Thus the sum
+of the reciprocals of all primes scanned after stage $b$ is bounded by
+an absolute constant, and so is their Euler product.
+
+Through stage $b$ there are at most $H=\lceil(b+1)\exp(C_1(b+1)^2 V)\rceil$
+primes. Their product of $r/(r-1)$ is $O(\log(2H))=O((b+1)^2 V)$:
+the primes above $H$ contribute a bounded factor and the rest satisfy
+the elementary Mertens upper bound. For instance,
+$\sum_{r\le H}\log(r)/r\ll\log(2H)$ follows by counting prime factors
+of $H!$, using $\lfloor H/r\rfloor\ge H/(2r)$. Consequently replacing
+$r^{-1}$ in the Euler factors by $r^{-1-1/\log(2H)}$ changes the
+product by a bounded factor, and the new product is at most
+$\zeta(1+1/\log(2H))\le1+\log(2H)$.
+
+Restart the doubling recurrence at $b$. Then
+$\log P_s\ll 2^{s-b}(b+1)^4 V$, using
+$\sum_{i\ge b}2^{b-i}(i+1)^2\ll (b+1)^2$.
+Also $\log r_*\le\log P_s+C(s+1)^2 V$, since the final trial has
+$P_i\le P_s$. This gives the same bound for $\log(2\gamma r_*)$.
+Multiplying by the Euler product proves (4a) since
+$(b+1)^6/2^b$ is bounded. The exponential tail above gives
+$\mathbb E X^2\ll1$.
+
 ## 4. Using the second cutoff
 
 Write $D=W/\gamma$ and $l=\log M$. Given $y$, let $j$ now be a
@@ -208,14 +251,21 @@ and $2a-1$ otherwise. For $r\ge5$ these are at most
 $3^{a-1}\le r^{3(a-1)/4}$. For $r=3$ the ratio
 $(2a-1)/3^{3(a-1)/4}$ is bounded absolutely, and occurs only once.
 Consequently $2^s\tau(D)/2^{\omega(R)}\ll J^{3/4}$. Combining
-(4) and (5) gives a bound
+(4a) and (5) gives a bound
 $$
- \ll \frac{1}{l}\mathbb E_y
- \frac{1+e+\log J+\log t+X}{J^{1/4}2^e t}\ll \frac1l .
+ \ll \frac{\varphi(R)}{Rl}\mathbb E_y
+ \frac{V^2}{J^{1/4}2^e t}\ll \frac{\varphi(M)}{Ml}.
 $$
-No independence of $X,s,t$ was used. This proves a weight bound
-$O(BM/\log M)$ for (2). Sum over $u$ in §1 and use $\log M\asymp L$
-to obtain (1).
+Here $R/\varphi(R)\ll (b+1)^2 V\ll 2^s V$ by the product estimate in §3, to handle the
+$\log J+\log t$ term in (5). No independence of $X,s,t$ was used.
+The error $M^{1-\delta}$ in (3) is absorbed since $M/\varphi(M)\ll\log M$.
+Thus (2) costs $O(B\varphi(M)/\log M)$. Finally
+$$
+ \sum_{u\mid m,\ (u,m/u)=1}\varphi(m/u)
+ =\prod_{r^a\parallel m}(1+\varphi(r^a))\le m.
+$$
+The inequality also follows from the sum over all divisors.
+For the actual $u\le\sqrt B$ we have $\log M\asymp L$. This proves (1).
 
 ## 5. What this leaves for a square full product
 
@@ -230,9 +280,11 @@ A fixed smooth nonzero nonnegative weight supported inside it gives
 $n\ll m\log(4b(V))+m\log^2 n$ by the smoothed explicit formula,
 including the prime powers.
 
-Whenever the first bound of (1) is $o(m)$, deleting all coordinates
-$p\le n$ therefore preserves every squareclass relation among these
-upper conductors. One may also delete $p>n$ with
+Write $c_0m$ for this lower bound and $C m B/L$ for the upper bound
+in (1). Take $0<\kappa\le\min(1,c_0/(2C))$. For **every**
+$B\le\kappa\log m$, deleting all coordinates $p\le n$ leaves weight
+at least $c_0m/2$ for every such nonsquare product. Hence deletion
+preserves every squareclass relation among these upper conductors. One may also delete $p>n$ with
 $p\operatorname{ord}_n(p)\le n\exp(c\sqrt L)$, $0<c<\sqrt{\log2}$,
 by #998 §1. Every nonsquare subproduct still has weight $\gg m$
 outside the deletion. If the full product is square, its complement

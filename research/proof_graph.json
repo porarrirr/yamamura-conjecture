@@ -142,7 +142,7 @@
       "declaration": "Yamamura.Research.OddOrderSupport.rare_prefix"
     },
     "odd-order-support": {
-      "title": "任意の奇数 m で余因子 B ≤ log m の上位導手の次数以下の奇付値の対数和を O(m B log(2B)/log m) に抑える",
+      "title": "任意の奇数 m で余因子 B ≤ log m の上位導手の次数以下の奇付値の対数和を O(m B/log m) に抑える",
       "issue": 871,
       "state": "candidate",
       "depends_on": [

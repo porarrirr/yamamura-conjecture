@@ -14,7 +14,9 @@ The constant term of $F_n$ is 1 throughout.
   A sufficiently large order modulo $d$ forces a short relation between
   $j$ and $d$. If $n=sd$, the same relation puts a small multiple of
   $p^a$ close to a multiple of $s$. The finite statements include the
-  construction of the nonzero auxiliary polynomial.
+  construction of the nonzero auxiliary polynomial. For prime squares
+  $n=q^2$, common divisibility in both layers forces the two orders
+  to coincide at $f$ with $2<f$ and $2f<j$ for $p\ne q$.
 * **Paper (§§3–4).** For an odd prime $q$ and fixed odd $b\ge1$ put
   $n=b^2q^2$. The primes $p\le n$ dividing some $R_{qe}(n)$, $e\mid b^2$,
   with $\operatorname{ord}_q(p)\ge q^{2/3+\epsilon}$ have total logarithmic
@@ -122,6 +124,32 @@ $$
 Multiply (3) by $p^a$ and use $0\le n-jp^a<p^a$. The estimate (4) is
 valid with an arbitrary lower bound $F$ on the actual order. This
 matters when the order modulo a smaller divisor is known.
+
+### Two layers at a prime square
+
+For $n=q^2$ with $q$ prime, suppose $p\ne q$ divides both $R_q(q^2)$
+and $R_{q^2}(q^2)$, with $p^a\le q^2<p^{a+1}$ and $a\ge1$.
+The Lean declaration **common_orders** proves, for either parity of
+the two valuations,
+$$
+ f=\operatorname{ord}_q(p)=\operatorname{ord}_{q^2}(p),\qquad
+ f\mid q-1,\qquad 2<f,\qquad 2f<j .
+$$
+Indeed $j<q$ by considering $p\le q$ and $p>q$ separately. Let
+$t=\operatorname{ord}_{q^2}(p)$. We have $f\mid t$ and $t<j<q$.
+The geometric sum of $t$ powers of $p^f$ is $t\bmod q$, hence a
+unit modulo $q^2$. Multiplying the sum by $p^f-1$ gives zero modulo
+$q^2$, proving $t\mid f$. The two irreducible factors given by
+**actual_factor** are coprime since their product divides the
+separable $X^{q^2}-1$. Both divide $H_j/X$, giving $2f<j$.
+Thus $j\ge3$ and $p+1<q^2$. Order 1 is impossible. At order 2,
+$p-1$ would be a unit modulo $q^2$ and $q^2$ would divide $p+1$.
+
+For instance, if $q-1=2r$ with $r$ prime, a common prime through
+the degree would give $f\ge r$ and $q-1\le2f<j<q$, impossible.
+Here $p=q$ is excluded by monomial reduction. The argument for
+a general $q-1$ does not require odd valuations or a choice of
+a squarefree part.
 
 ## 3. The large orders through the degree
 
@@ -328,36 +356,34 @@ Their span $W$ is stable under $\nabla$ by the product rule. The
 first dependence would make the preceding span stable as well, so it
 suffices to prove $\dim W=T$.
 
-Number entries in each block by depth $\ell$ from the top, so depth
-$\ell$ denotes the coefficient of $Y^{c_s-\ell}$ when $c_s\ge\ell$.
-The projection to depth 0 is onto. Indeed the top entries of row $r$
-are $\Theta^r(X^sP_{s c_s})$. Their initial orders $m_s$ at $r=0$
-belong to disjoint intervals $[s,s+A-1]$ below $p$. Divide each such
-column by $X^{m_s}$ and evaluate at 0. The first as many rows as
-blocks give the Vandermonde matrix $(m_s^r)_{r,s}$ times invertible
-column scalars.
-
-Let $W_\ell$ consist of vectors in $W$ vanishing at all depths $<\ell$.
-It is stable under $\nabla$. Assume its projection to depth $\ell$ is
-onto. The projection of $W_{\ell+1}$ to depth $\ell+1$ is stable under
-ordinary differentiation, since there $\nabla$ acts by $\Theta$ and
-$X(1-X)$ is invertible in $k_0$. If this projection were proper, its
-annihilator would contain a nonzero vector $z$ with $z'=0$. In fact
-the annihilator is stable under differentiation by the product rule.
-In a reduced row echelon basis the derivative of each basis vector
-has every pivot entry zero, so must vanish. This uses no assertion
-that the constants in $k_0$ are just $\mathbb F_p$.
-
-Choose an index $i$ with $z_i\ne0$. Lift the unit vector at $i$ at
-depth $\ell$ to $W_\ell$ and denote its next entries by $b_s$.
-Applying $\nabla$ gives a vector in $W_{\ell+1}$ with next entries
-$\Theta b_s+X(c_i-\ell)\delta_{is}$. Pair with $z$ and divide to get
+There is a short way to separate the two variables in positive
+characteristic. The space $W$ is stable under
 $$
-       \left(\sum_s b_s z_s/z_i\right)'=-\frac{c_i-\ell}{1-X}.
+             T_* = X^{-1}\nabla=(1-X)\partial_X+\partial_Y .
 $$
-This is impossible. A derivative of a rational function has zero
-residue at 1 by Laurent expansion, whereas $1\le c_i-\ell<L<p$.
-This proves surjectivity at every depth and hence full rank.
+On **polynomial tuples**, $T_*^p=(1-X)\partial_X$. Indeed the two
+summands commute, the $p$-th power of $\partial_Y$ vanishes, and
+$(1-X)\partial_X$ acts on $(1-X)^mY^k$ with eigenvalue $-m$ in
+$\mathbb F_p$. Consequently, whenever a polynomial tuple belongs
+to $W$, so do its images by
+$$
+    \partial_Y = T_*-T_*^p,\qquad
+    X\partial_X = \frac{X}{1-X} T_*^p .
+$$
+These images are again polynomial tuples, so we may iterate. Only
+the span is taken over $k_0$. We do not treat the differential
+operators as $k_0$-linear.
+
+In the initial tuple the $X$-exponents in block $s$ lie in
+$[s,s+A-1]$. These intervals are disjoint and below $p$. For each
+block select an exponent $m$ with nonzero coefficient in
+$X^sP_{s c_s}$. Apply $1-(X\partial_X-m)^{p-1}$ to the initial tuple.
+This kills all exponents except $m$, since $X\partial_X$ has
+eigenvalue $i$ on $X^i$. Dividing by $X^m$ gives a vector supported
+only in that block, of $Y$-degree $c_s$. Its first $c_s+1$
+successive derivatives in $Y$, starting at order zero, have distinct
+degrees $c_s,c_s-1,\ldots,0$ since $c_s<p$. They span the block.
+This proves full rank.
 
 The determinant of the first $T$ **unscaled** rows is therefore nonzero.
 Its degree is at most $T(A-1)+T(T-1)/2<K$. Multiplying the congruences
@@ -463,9 +489,8 @@ is its determinant, nonzero by
 [binary reduction](../../Yamamura/Research/ActualBinaryResultant.lean).
 Each successive quotient is a module over a product of fields of
 degree $f$ by the factorization of $\Phi_q\bmod p$. Thus odd valuation
-requires $f=1$. Divisibility at the upper layer would imply
-$\operatorname{ord}_{q^2}(p)<j<q$. It must be 1 by the order-$q$
-kernel of reduction modulo $q$, impossible for $2\le p\le q^2$.
+requires $f=1$, contrary to **common_orders** in §2 if the upper
+layer is divisible as well.
 
 If also $q\equiv2\bmod3$ and $2\cdot3^c\le q^2<3^{c+1}$, $c\ge1$,
 then each resultant is positive by conjugate pairing and is $2\bmod3$.

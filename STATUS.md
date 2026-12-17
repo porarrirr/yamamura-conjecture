@@ -35,7 +35,8 @@
 | n = sd、pᵉ ≤ n < pᵉ⁺¹ で大きな位数から小さい u,v による upᵉ と vs の距離の上限を得る (`orbit-short-residue`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.HarmonicOrbitJets.actual_residue` | `orbit-separated` (参照確認済み) |
 | m = bq、d = qe で位数が大きい次数以下の素因数の個数を抑える (`orbit-lower-count`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [位数と合同式の評価](research/strategies/harmonic-orbit-jets.md) | `orbit-short-residue` (予定) |
 | 固定した奇数 b ≥ 3、m = bq で次数以下の共通素因数のうち対数和 o(q) を除き位数を q の 1/2 乗から 2/3 乗付近に制限 (`orbit-common-window`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [位数と合同式の評価](research/strategies/harmonic-orbit-jets.md) | `orbit-lower-count` (予定) |
-| 調和多項式の d 乗根上の零点数 g に g⁴ < 2¹⁶ d²j を示し、素数根 q の下層の位数を 16 q^(3/4) 未満に制限 (`orbit-pointwise`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [近接した指数の選別と微分行列](research/strategies/harmonic-orbit-jets.md) | `orbit-local-factor` (予定) |
+| 素数平方 q² 以下で両層を割る p ≠ q では法 q と q² の位数 f が一致し、2 < f かつ 2f < j (`orbit-common-orders`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.HarmonicOrbitJets.common_orders` | `orbit-local-factor` (参照確認済み) |
+| 調和多項式の d 乗根上の零点数 g に g⁴ < 2¹⁶ d²j を示し、素数根 q の下層の位数を 16 q^(3/4) 未満に制限 (`orbit-pointwise`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [近接した指数の選別と微分行列](research/strategies/harmonic-orbit-jets.md) | `orbit-local-factor` (予定), `orbit-common-orders` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

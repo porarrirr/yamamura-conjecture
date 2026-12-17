@@ -178,12 +178,26 @@
       "linked": [],
       "evidence": "[位数と合同式の評価](research/strategies/harmonic-orbit-jets.md)"
     },
+    "orbit-common-orders": {
+      "title": "素数平方 q² 以下で両層を割る p ≠ q では法 q と q² の位数 f が一致し、2 < f かつ 2f < j",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "orbit-local-factor"
+      ],
+      "linked": [
+        "orbit-local-factor"
+      ],
+      "module": "Yamamura.Research.HarmonicOrbitJets",
+      "declaration": "Yamamura.Research.HarmonicOrbitJets.common_orders"
+    },
     "orbit-pointwise": {
       "title": "調和多項式の d 乗根上の零点数 g に g⁴ < 2¹⁶ d²j を示し、素数根 q の下層の位数を 16 q^(3/4) 未満に制限",
       "issue": 870,
       "state": "candidate",
       "depends_on": [
-        "orbit-local-factor"
+        "orbit-local-factor",
+        "orbit-common-orders"
       ],
       "linked": [],
       "evidence": "[近接した指数の選別と微分行列](research/strategies/harmonic-orbit-jets.md)"

@@ -741,4 +741,123 @@ theorem actual_residue {M U F s : ℕ}
   exact Nat.add_lt_add (Nat.mul_lt_mul_of_pos_right hgap ht')
     ((Nat.mul_le_mul_left v hdist.le).trans_lt (Nat.mul_lt_mul_of_pos_right hv ht'))
 
+variable {q : ℕ}
+
+omit [Fact p.Prime] in
+private theorem lift_order_eq (hq : q.Prime) (hpq : p.Coprime q)
+    (hsmall : orderOf (ZMod.unitOfCoprime p (hpq.pow_right 2)) < q) :
+    orderOf (ZMod.unitOfCoprime p (hpq.pow_right 2)) =
+      orderOf (ZMod.unitOfCoprime p hpq) := by
+  have : NeZero q := ⟨hq.ne_zero⟩
+  let f := orderOf (ZMod.unitOfCoprime p hpq)
+  let t := orderOf (ZMod.unitOfCoprime p (hpq.pow_right 2))
+  have ht : (p : ZMod (q^2)) ^ t = 1 := by
+    simpa only [Units.val_pow_eq_pow_val, ZMod.coe_unitOfCoprime, Units.val_one] using
+      Units.val_inj.mpr (pow_orderOf_eq_one (ZMod.unitOfCoprime p (hpq.pow_right 2)))
+  have hf : (p : ZMod q) ^ f = 1 := by
+    simpa only [Units.val_pow_eq_pow_val, ZMod.coe_unitOfCoprime, Units.val_one] using
+      Units.val_inj.mpr (pow_orderOf_eq_one (ZMod.unitOfCoprime p hpq))
+  change t = f
+  apply Nat.dvd_antisymm
+  · let S := ∑ i ∈ Finset.range t, (p^f)^i
+    have hcop : ¬ q ∣ S := by
+      rw [← ZMod.natCast_eq_zero_iff]
+      have he : (S : ZMod q) = t := by simp [S, Nat.cast_sum, hf]
+      rw [he, ZMod.natCast_eq_zero_iff]
+      exact fun h => hsmall.not_ge (Nat.le_of_dvd (orderOf_pos _) h)
+    have he : (S : ZMod (q^2)) * ((p : ZMod (q^2)) ^ f - 1) = 0 := by
+      simp only [S, Nat.cast_sum, Nat.cast_pow, geom_sum_mul]
+      rw [← pow_mul, mul_comm f t,
+        pow_mul, ht, one_pow, sub_self]
+    have hunit := (ZMod.isUnit_iff_coprime S (q^2)).mpr (hq.coprime_pow_of_not_dvd hcop)
+    refine orderOf_dvd_iff_pow_eq_one.mpr (Units.ext ?_)
+    rw [Units.val_pow_eq_pow_val, ZMod.coe_unitOfCoprime, Units.val_one]
+    exact sub_eq_zero.mp (hunit.mul_right_inj.mp (he.trans (mul_zero _).symm))
+  · refine orderOf_dvd_iff_pow_eq_one.mpr (Units.ext ?_)
+    rw [Units.val_pow_eq_pow_val, ZMod.coe_unitOfCoprime, Units.val_one, ← Nat.cast_pow,
+      ← Nat.cast_one, ZMod.natCast_eq_natCast_iff]
+    rw [← Nat.cast_pow, ← Nat.cast_one, ZMod.natCast_eq_natCast_iff] at ht
+    exact ht.of_dvd (dvd_pow_self q (by decide : 2 ≠ 0))
+
+/-- A prime through a prime-square degree that divides both actual layers
+needs two distinct factors of the same degree in the short polynomial. -/
+theorem common_orders (hq : q.Prime) (hpq : p.Coprime q)
+    (he : 0 < e) (hl : p ^ e ≤ q^2) (hu : q^2 < p ^ (e + 1))
+    (hr : (p : ℤ) ∣ (cyclotomic q ℤ).resultant (integralPoly (q^2) (denominator (q^2))))
+    (hs : (p : ℤ) ∣ (cyclotomic (q^2) ℤ).resultant (integralPoly (q^2) (denominator (q^2)))) :
+    let f := orderOf (ZMod.unitOfCoprime p hpq)
+    orderOf (ZMod.unitOfCoprime p (hpq.pow_right 2)) = f ∧
+    f ∣ q-1 ∧ 2 < f ∧ 2 * f < q^2 / p^e := by
+  have : Fact q.Prime := ⟨hq⟩
+  have hq1 := hq.one_lt
+  have hq2 : q < q^2 := by nlinarith
+  have hp := (Fact.out : p.Prime)
+  have ht : 0 < p^e := Nat.pow_pos hp.pos
+  have hpe : p ≤ p^e := Nat.le_self_pow he.ne' _
+  have hjp : q^2 / p^e < p := by
+    rw [Nat.div_lt_iff_lt_mul ht, mul_comm]
+    rwa [pow_succ] at hu
+  have hjq : q^2 / p^e < q := by
+    rcases le_or_gt p q with h | h
+    · exact hjp.trans_le h
+    rw [Nat.div_lt_iff_lt_mul ht, sq]
+    exact Nat.mul_lt_mul_of_pos_left (h.trans_le hpe) hq.pos
+  obtain ⟨R, hR, hRq, hRc, hdeg⟩ := actual_factor hq1 hpq he hl hu rfl hr
+  obtain ⟨S, hS, hSq, hSc, hdeg'⟩ :=
+    actual_factor (hq1.trans hq2) (hpq.pow_right 2) he hl hu rfl hs
+  have hc := core_degree (p := p) (Nat.div_pos hl ht)
+  have heq := lift_order_eq hq hpq (hdeg' ▸ ((natDegree_le_of_dvd hSc hc.1).trans_lt
+    (hc.2.trans hjq)))
+  have hcop : IsCoprime R S := by
+    apply hR.coprime_iff_not_dvd.mpr
+    intro h
+    have hn : ((q^2 : ℕ) : ZMod p) ≠ 0 :=
+      fun hz => hp.coprime_iff_not_dvd.mp (hpq.pow_right 2) ((ZMod.natCast_eq_zero_iff _ _).mp hz)
+    have hsf : Squarefree ((X : (ZMod p)[X])^(q^2) - 1) := by
+      simpa only [C_1] using (separable_X_pow_sub_C 1 hn one_ne_zero).squarefree
+    apply hR.not_isUnit
+    exact hsf R ((mul_dvd_mul (hRq.trans (cyclotomic.dvd_X_pow_sub_one q _))
+      (h.trans hSq)).trans (X_pow_sub_one_mul_cyclotomic_dvd_X_pow_sub_one_of_dvd _
+        (Nat.mem_properDivisors.mpr ⟨dvd_pow_self q (by decide : 2 ≠ 0), hq2⟩)))
+  have hsum := (natDegree_le_of_dvd (hcop.mul_dvd hRc hSc) hc.1).trans_lt hc.2
+  rw [natDegree_mul hR.ne_zero hS.ne_zero, hdeg, hdeg', heq, ← two_mul] at hsum
+  refine ⟨heq, ZMod.orderOf_units_dvd_card_sub_one _, ?_, hsum⟩
+  let f := orderOf (ZMod.unitOfCoprime p hpq)
+  have hf : 0 < f := orderOf_pos _
+  have hsmall : p + 1 < q^2 := by
+    have hy : 3 ≤ q^2 / p^e := by change 2 * f < _ at hsum; omega
+    have hz := (Nat.le_div_iff_mul_le ht).mp hy
+    omega
+  have hpow : (p : ZMod (q^2)) ^ f = 1 := by
+    have h := Units.val_inj.mpr (pow_orderOf_eq_one (ZMod.unitOfCoprime p (hpq.pow_right 2)))
+    rw [Units.val_pow_eq_pow_val, ZMod.coe_unitOfCoprime, Units.val_one, heq] at h
+    exact h
+  have hn : (p : ZMod q) ≠ 1 := by
+    intro h
+    have hf1 : f = 1 := orderOf_eq_one_iff.mpr (Units.ext (by
+      rw [ZMod.coe_unitOfCoprime, Units.val_one, h]))
+    rw [hf1, pow_one, ← Nat.cast_one, ZMod.natCast_eq_natCast_iff, Nat.ModEq,
+      Nat.mod_eq_of_lt (show p < q^2 by omega), Nat.mod_eq_of_lt (show 1 < q^2 by omega)] at hpow
+    exact hp.ne_one hpow
+  change 2 < f
+  by_contra! hh
+  have hf2 : f = 2 := by
+    have h1 : f ≠ 1 := fun h => hn (by
+      simpa only [ZMod.coe_unitOfCoprime, Units.val_one] using Units.val_inj.mpr
+        (orderOf_eq_one_iff.mp (show orderOf (ZMod.unitOfCoprime p hpq) = 1 from h)))
+    omega
+  have hunit : IsUnit ((p : ZMod (q^2)) - 1) := by
+    have hpos := hp.pos
+    have hn' : ¬ q ∣ p-1 := by
+      rw [← ZMod.natCast_eq_zero_iff, Nat.cast_sub (by omega : 1 ≤ p), Nat.cast_one, sub_eq_zero]
+      exact hn
+    have h := (ZMod.isUnit_iff_coprime (p-1) (q^2)).mpr (hq.coprime_pow_of_not_dvd hn')
+    rwa [Nat.cast_sub (by omega : 1 ≤ p), Nat.cast_one] at h
+  have he : (p : ZMod (q^2)) + 1 = 0 := by
+    apply hunit.mul_right_inj.mp
+    rw [hf2] at hpow
+    rw [mul_zero, mul_comm, ← sq_sub_sq, one_pow, hpow, sub_self]
+  rw [← Nat.cast_one, ← Nat.cast_add, ZMod.natCast_eq_zero_iff] at he
+  exact hsmall.not_ge (Nat.le_of_dvd (by omega) he)
+
 end Yamamura.Research.HarmonicOrbitJets

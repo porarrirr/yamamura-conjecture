@@ -1,0 +1,505 @@
+# Binary valuation rows at split primes and a fixed tower of powers of three
+
+Paper proofs for [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871)
+under [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1).
+The Lean scope is specified in §8. Both main results below are unconditional.
+
+Write $A_n=L_n(1+\sum_{i=1}^n X^i/i)$, $L_n=\operatorname{lcm}(1,\ldots,n)$,
+$R_d=\operatorname{Res}(\Phi_d,A_n)$ for $1<d\mid n$, and
+$W=\prod_{1<d\mid n}R_d$. All norms at the same degree use this same
+polynomial. At $z^n=1$,
+$$
+ A_n(z)/L_n=1+\int_0^1(1-x^n)\frac{z}{1-xz}\,dx
+$$
+has real part at least $1-\log 2$ by taking the minimum of the real part
+of the fraction at $z=-1$. Hence for odd $n$ each $R_d$ is positive.
+At an odd square $n=m^2$, the
+[conductor identity](../../Yamamura/Research/TruncatedLogConductorProduct.lean)
+gives $\operatorname{disc}(F_n)=m^2 W/L_n^{n-1}$.
+
+## 1. Two conclusions
+
+**At a prescribed odd square.** Let $Q\mid n$ be an odd prime power,
+$E=\mathbb Q(\zeta_Q)$, $h=\varphi(Q)$ and $\mathcal D$ a nonempty set
+of divisors $D>3$ of $n$ divisible by $Q$. Put
+$b_D=N_{\mathbb Q(\zeta_D)/E} A_n(\zeta_D)$. At each prime $p\equiv1\bmod Q$
+form the binary vector of its $h$ prime-ideal valuations of $b_D$.
+Let $S$ be any finite set of rational primes. For an absolute $c>0$ and all
+sufficiently large $n$, suppose
+$$
+ h\left(\log(2Q)+\sum_{D\in\mathcal D}\varphi(D)+\sum_{p\in S}\log p\right)
+       \le c\log n.                                                \tag{1}
+$$
+Then on split primes outside $S$ the conjugate columns have binary
+rank at least $\varphi(h)|\mathcal D|$. One can assign distinct such
+primes to the $D$ so the corresponding vector has trivial translation
+stabilizer. Each assigned prime has at least one odd place. Under
+squareness of $W$ it needs another odd label there, possibly a different
+place of the same conductor. This refines the split part of
+[#922](https://github.com/porarrirr/yamamura-conjecture/blob/e932865e74e85bdf2a23f41ea9ac687bbac67e21/research/strategies/pointwise-conductor-rank.md)
+to binary rows in a smaller range. The argument combines the first band of
+[#500](https://github.com/porarrirr/yamamura-conjecture/blob/e0e9007051faa8b4ee0badcb8e24a8eade23da68/research/strategies/neutral-band-kummer-conductor.md)
+with a second band applied to conjugates separately.
+
+**Above the degree on a single tower.** Fix integers $t,r\ge1$,
+$Q=3^t$, $F=\mathbb Q(\zeta_Q)^+$ and $h_+=3^{t-1}$. There is an
+integer $a\ge0$ and a set of even $K$ of bounded gaps such that, with
+$n=3^K$, the following assertions hold together.
+
+* The degree is strictly in the third dyadic quarter and $2\cdot7^e<n<3\cdot7^e$
+  for some $e\ge1$. The discriminant is nonsquare and the group is $S_n$.
+* For the $r$ consecutive indices $K-a-r+1\le j\le K-a$ put
+  $B_j=N_{\mathbb Q(\zeta_{3^j})/F}A_n(\zeta_{3^j})$. The $rh_+$
+  columns of **all conjugates** of these $B_j$ are independent over
+  $\mathbb F_2$ on prime ideals of $F$ above rational primes $p>n$
+  split completely in $\mathbb Q(\zeta_Q)$.
+* The $r$ rational columns $R_{3^j}$ are independent on the same rational
+  primes. Consequently there are $r$ distinct rational primes $p>n$
+  with an invertible parity minor. Even after adjoining $W$ the $rh_++1$
+  classes in $F^\times/F^{\times2}$ are independent, and the $r+1$
+  rational classes in $\mathbb Q^\times/\mathbb Q^{\times2}$ are independent.
+  The statements with $W$ use all places.
+
+In [#595 §2](https://github.com/porarrirr/yamamura-conjecture/blob/aaae89053e0a5b24e3020d15de461ef53d7d5120/research/strategies/tower-rank-strictly-above.md)
+the multiplier of $3^K$ may depend on the desired rank. Here the
+multiplier is always one. The offset $a$ can grow with $r,t$. The
+construction uses two returns to prime bands. This permits the initial
+conductor indices to be small relative to the degree exponent even
+though the compositeness argument requires a later exponent larger than
+twice every offset. Section 7 also gives $a=0$, $r=299$, $t=2$ by
+finite computation and a recurrence.
+
+These two results address different quantifiers. The first applies
+even to a residual input satisfying (1). Every degree in the second
+result is detected at seven, hence lies outside the residual set.
+
+## 2. Prime ideals in fixed relative intervals
+
+We give details of the sole analytic input needed for the unconditional
+claims. In a Galois extension $L/E$ of degree at most six, let
+$d_L=[L:\mathbb Q]$, $D_L=|\operatorname{disc} L|$ and
+$M_L=D_L d_L^{d_L}$. For the applications the base is cyclotomic or
+a maximal real cyclotomic subfield. For fixed $0<b_1<b_2<1$,
+given any conjugacy class, there are $\gg n^{3/4}$ unramified
+prime ideals of $E$ of residue degree one with this class and norm in
+$(b_1n,b_2n)$ if
+$$
+                   \log M_L\le c_1\log n                        \tag{2}
+$$
+for a sufficiently small constant $c_1>0$ and $n$ large. Constants
+can depend on the endpoints. We may shrink the interval slightly.
+
+Apply [Thorner–Zaman, Theorem 1.1 and (1.7)](https://arxiv.org/pdf/1803.02823#page=2)
+at the two endpoints. With $c_1$ small both relative errors can be
+made smaller than any fixed positive tolerance, since $d_L=O(c_1\log n)$
+for $d_L\ge2$. For clarity, the possible exceptional term must be
+retained **before** subtracting. Put
+$J(x)=\operatorname{Li}(x)-\theta\operatorname{Li}(x^\beta)$ with
+$\theta=0,1,-1$ as in that theorem. Uniformly $J(b_2n)-J(b_1n)\gg J(b_2n)$.
+For $\theta=1$ integrate $(1-u^{\beta-1})/\log u$ on the interval.
+There $1-u^{\beta-1}\asymp1-(b_2n)^{\beta-1}$ by concavity of
+$1-e^{-v}$. Also $J(x)=\int_{x^\beta}^x du/\log u\ll
+x(1-x^{\beta-1})/\log x$ as $\beta\ge1/2$. The other signs follow
+directly from the ordinary logarithmic integral. Now (1.7) gives
+$J(b_2n)\gg n^{1-2c_1}/\log n$ for $n$ large, also sufficient
+when there is no exceptional zero. Excluding prime ideals of residue
+degree at least two costs $O(d_L\sqrt n)$ by counting underlying
+primes. This proves the stated supply.
+
+In a quadratic extension $L=E(\sqrt z)$ one may use
+$$
+ \log D_L\le 2\log D_E+3[E:\mathbb Q]\log2+
+               \sum_{\mathfrak p\nmid2,\ v_{\mathfrak p}(z)\ {\rm odd}}
+                    \log N\mathfrak p.                             \tag{3}
+$$
+Locally remove an even power of a uniformizer and use the discriminant
+of $X^2-z$ for the adjusted element. Away from two a unit gives no
+ramification and at two the exponent is at most $2v_{\mathfrak p}(2)+1$.
+This uses no principal generator of a global ideal.
+
+## 3. Detecting products with prescribed coefficients
+
+Keep the notation in (1), put $G=\operatorname{Gal}(E/\mathbb Q)$ and
+$\beta_D=N_{\mathbb Q(\zeta_D)/E}(2+\zeta_D)$. For a binary array
+$x=(x_{D,g})$ with each row of even weight, take
+$$
+ A(x)=\prod_{D,g}g(b_D)^{x_{D,g}},\qquad
+ C(x)=\prod_{D,g}g(\beta_D)^{x_{D,g}},
+$$
+using exponents zero or one. We prove that for $x\ne0$ there is an
+odd prime-ideal valuation of $A(x)$ outside $S$.
+
+First, $C(x)$ is nonsquare. Choose the largest active $D$.
+[Granville, Theorem 1](https://arxiv.org/pdf/1212.6306#page=2)
+at index $2D$ supplies an odd prime $\ell$ of order $2D$ for 2 and
+odd valuation in $2^{2D}-1$. See also
+[#994](https://github.com/porarrirr/yamamura-conjecture/tree/77dd713056f32c97174e101da8684b023f7ccc42).
+Then $-2$ has order $D$ modulo $\ell$. The value $\Phi_D(-2)$ has
+odd valuation there and no smaller odd index contributes. At a
+place over $\ell$ where the chosen conjugate of $\zeta_D$ reduces to
+$-2$, precisely one primitive root has this reduction. Its factor
+accounts for the whole odd valuation, since $\ell$ splits completely
+and the product over the primitive roots is $\Phi_D(-2)$. The relative
+norm partitions these roots into the $h$ conjugate products, so one can
+isolate any chosen active $g$. Also
+$\log|N_{E/\mathbb Q} C(x)|\le h\log(3)\sum_D\varphi(D)$.
+
+For a prime $p$ in either band $(3n/5,4n/5)$ or $(3n/8,4n/9)$
+we have $p^2>n$ and $p\nmid n$ for large odd squares. The surviving
+terms of $A_n$ modulo $p$ are respectively
+$$
+ (L_n/p)X^p,\qquad (L_n/(2p))X^p(2+X^p).
+$$
+At a degree-one prime of $E$ over $p$, the $p$th power operation is
+trivial in the residue field. In taking a relative norm the factors
+coming from the monomial have odd order, so are squares there. The
+scalars cancel in square class by even weight. Thus in the first band
+$A(x)$ is a nonzero square locally, and in the second its symbol is
+the symbol of $C(x)$ wherever this is nonzero.
+
+If all odd valuations of $A(x)$ lay over $S$, (3) and (1) would give
+(2) for $E(\sqrt{A(x)})$, using $D_E\le Q^h$. In case of a nontrivial
+extension, an inert first-band prime from §2 contradicts its square
+reduction. So $A(x)$ is square in $E$. But (3) and the bound on the
+norm of $C(x)$ also give (2) for $E(\sqrt{C(x)})$. Take an inert prime
+in the second band, avoiding the $O(\log n)$ prime divisors of $C(x)$.
+This contradicts the second reduction, proving the claim.
+
+## 4. Keeping the split primes
+
+A mask is a binary function on $G$ orthogonal to every function having
+a nontrivial translation stabilizer. It has even weight by testing the
+constant one. Since $G$ is cyclic, for each prime $\ell\mid h$ there is
+a unique subgroup $H_\ell$ of order $\ell$. The conditions are exactly
+zero sums on each coset of each $H_\ell$, by testing the indicator
+functions. On a coset of $\prod H_\ell$ we have a rectangular array
+whose line sums are zero in every direction. Deleting one coordinate
+value in each direction leaves freely assignable entries. The deleted
+values are recovered by summation, independently of the order of the
+directions because finite sums commute. The dimension of the mask
+space $U$ is therefore
+$$
+ (h/\operatorname{rad}(h))\prod_{\ell\mid h}(\ell-1)=\varphi(h).
+$$
+In particular it is nonzero, also when $h$ is a power of two.
+
+At any nonsplit or ramified prime the valuation vector is periodic,
+since the decomposition group is nontrivial. For $x\in U^{\mathcal D}$
+all these valuations of $A(x)$ vanish modulo two. At a split prime,
+indexing the places by $G$ starting at an arbitrary one, the output is
+$$
+            \sum_D\sum_g x_{D,g} v_{tg^{-1}P}(b_D)\pmod2
+             \qquad(t\in G).
+$$
+This is again in $U$, being a sum of translates of masks. Section 3
+now gives an injection on $U^{\mathcal D}$ into the copies of $U$ for
+the split primes outside $S$. It suffices to use the finitely many
+primes dividing some selected norm. For a subset of conductors restrict
+the inputs to that subset. Only primes with an aperiodic vector in
+some selected column can contribute. Counting the two sides gives
+Hall's inequalities, hence the claimed matching.
+
+For the square obstruction, label the split places for the selected
+conductors individually and each remaining conductor by its rational
+valuation. The sum of the bits at $p$ equals $v_p(W)\bmod2$ by norm
+transitivity and splitting. A nonzero bit in a matched row requires
+another bit if the discriminant is square. An odd place alone need
+not give an odd rational valuation.
+
+For example, fix an odd prime $q$, let $n=q^K$ with $K$ even, and
+write $u=\log_q\log n$. Take $Q=q^{\lfloor\theta u\rfloor}$ with fixed
+$0<\theta<1/2$. We can take all multiples of $Q$ among $q^j$ up to
+$j=\lfloor(1-\theta)u\rfloor-C_q$ for a sufficiently large fixed
+$C_q$. Their totients sum to at most $q^{(1-\theta)u-C_q}$.
+Thus at least $(1-2\theta)u-O_q(1)$ distinct rational primes
+$p\equiv1\bmod Q$ have such odd-place labels, for every sufficiently
+large even $K$, irrespective of any second-band witness for $W$.
+
+## 5. Moving a block up the pure tower
+
+Now use $F$ and $h_+$ from the second assertion of §1. We use
+compatible roots and write $z=\zeta_Q$. For $j\ge t$ the relative
+norm of $2+\zeta_{3^j}$ down to $F$ is
+$$
+ C_j=(2^{3^{j-t}}+z)(2^{3^{j-t}}+z^{-1}).                           \tag{4}
+$$
+Indeed the roots over $z$ solve $X^{3^{j-t}}=z$, of odd degree,
+and passage to the real subfield pairs them with inverses. At any
+second-band prime power $2p^e<n<3p^e$ with $p\equiv1\bmod Q$,
+the same two-term reduction as in §3 holds with $p$ in the monomial
+and in the denominator replaced by $p^e$. Terms divisible by $p^e$
+are exactly the survivors. The relative norm of the monomial is 1,
+the scalar has even exponent and Frobenius fixes $z$.
+Consequently the local symbols of the conjugates of $B_j$ are those
+of the corresponding conjugates of (4), whenever nonzero. At a
+first-band prime power $p^e<n<2p^e$ the relative norm is always a
+square unit modulo each place over $p$ for $p\ne3$, by the same
+argument with just the monomial.
+
+### Choosing the initial degree and tests
+
+Take $j=2t,\ldots,2t+r-1$ initially, and choose a sufficiently large
+even $K_0>2t+r$ with $n_0=3^{K_0}$ strictly in the third dyadic
+quarter and strictly in the second band at seven. Such $K_0$ have
+bounded gaps. At $K_0=8$ we have $6\cdot2^{10}<3^8<7\cdot2^{10}$
+and $2\cdot7^4<3^8<3\cdot7^4$. Return close to zero in the two
+coordinates $\Delta\log_p3\bmod1$ for $p=2,7$, with $\Delta$ even.
+For any rotation on a finite torus, returns to a neighborhood of
+zero have bounded gaps. In the closure of its integer orbit, translates
+of that neighborhood along the orbit form an open cover, so a finite
+subcover suffices. This argument also works for any fixed positive
+integer step, with no assumption of rational independence. We can
+stay a fixed positive distance from the endpoints in both coordinates.
+
+The $rh_+$ conjugates of the $C_j$ are independent modulo squares
+even over $E=\mathbb Q(\zeta_Q)$. The primitive-prime argument in §3
+applies to the disjoint inverse pairs in (4), with $3^j>3$.
+For each nonempty product $C$ of them, apply §2 to
+$$
+                 E(\sqrt C,\zeta_{3Q})/E .
+$$
+The two extensions have degrees two and three and are linearly
+disjoint. Require the nontrivial automorphism on the first and a
+nonidentity automorphism on the second. Degree-one primes away from
+three have $p\equiv1\bmod Q$ and $p\not\equiv1\bmod3Q$. At a prime
+where all factors are units the corresponding product has negative
+symbol. Choose these tests in $(3n_0/8,4n_0/9)$.
+
+For fixed $t$ this works whenever $K_0\ge C_t 3^r$ with $C_t$
+sufficiently large. Indeed $\log|N_{E/\mathbb Q} C|\ll_t 3^r$
+by (4), and (3) over the fixed field $\mathbb Q(\zeta_{3Q})$
+gives $\log M_L\ll_t 3^r$. The same norm bound for the product of
+all factors excludes only $O_t(3^r)$ primes. Thus we may take
+$K_0\asymp_t 3^r$. We only need $rh_+$ rows from the resulting
+full-rank binary matrix.
+
+To pass from square classes to ideal valuations also choose first-band
+tests at $n_0$. The subgroup of $F^\times/F^{\times2}$ consisting
+of classes with all finite valuations even is finite. Sending a
+class to the ideal class of a square root of its principal ideal gives
+an image in the two-torsion of the class group with kernel the units
+modulo squares. Both are finite by class group finiteness and
+Dirichlet's unit theorem. For each nontrivial class choose a fixed
+representative and an inert degree-one prime in its quadratic
+extension of $F$, avoiding the representative's prime divisors.
+Here we mean a degree-one prime of $F$ inert in the extension.
+Apply §2 in $(3n_0/5,4n_0/5)$ to these finitely many fixed extensions.
+No real signature or class number assumption is required.
+
+### First return
+
+Increase $K_0$ to $K=K_0+\Delta$. Take $\Delta$ even. At each
+chosen second-band prime write $p-1=3^t w$, $3\nmid w$, and require
+$w\mid 3^\Delta-1$. These finitely many conditions hold on a
+progression of multiples of the least common multiple of the orders
+of 3 modulo $w$ (ignore $w=1$). Since $j-t\ge t$,
+$$
+                 2^{3^{j+\Delta-t}}\equiv2^{3^{j-t}}\pmod p.
+$$
+This is the use of `TernaryShift.move`. Keep all the band inequalities
+by simultaneous small returns of $\Delta\log_p3\bmod1$ at two,
+seven and the chosen tests. The depth of a test prime may change.
+Its residue field, and the chosen place within that field, do not.
+
+The indices now have the form $K-J$ with the fixed offsets
+$J=K_0-j$. All the $rh_+$ conjugates at these indices have independent
+ideal valuation columns over $\mathbb F_2$ in $F$. Otherwise a
+nonempty product would have even valuations everywhere. It would
+be trivial modulo squares by the first-band tests, since its local
+values there are square units. This contradicts a negative second-band
+test. In this argument representatives of the same square class that
+are both local units have the same quadratic symbol.
+
+For any even $K$ in this construction $2^{3^K}=1\bmod7$ and the
+second-band symbol of the full product is that of $3(1+1)=6$,
+a nonsquare. For every $l\ge2$ the symbol of $R_{3^l}$ at seven
+is positive, since
+$\Phi_{3^l}(-2)=x^2-x+1\equiv1\bmod7$ with $x=2^{3^{l-1}}$.
+This norm reduction uses permutation of primitive roots by $7^e$,
+without requiring splitting. As $[F:\mathbb Q]$ is odd, taking the
+rational norm rules out any square relation involving $W$ once and
+any subset of the conjugates. The Galois assertion also follows
+directly from `TernaryShift.seven`.
+
+## 6. Removing all primes through the degree
+
+We detail the change from rational to relative norms in the finite
+candidate argument of
+[#988 §1](https://github.com/porarrirr/yamamura-conjecture/blob/198bc37da42d237b3a547489c6c96d834df3cf32/research/strategies/ternary-conductor-rank.md).
+Let $d=3^{K-J}$ be one of the shifted conductors. Two and three are
+unit primes, since reduction gives a monomial. At any other rational
+prime $p$ an odd valuation of $B_{K-J}$ requires $p\equiv1\bmod3$.
+Indeed for $p\equiv2\bmod3$ the residue degree upstairs is even,
+that in $F$ is odd, and the relative residue degree divides the
+norm valuation. This argument also applies to conjugates.
+
+Write $b=v_3(p-1)\ge1$ and $w=\operatorname{ord}_d(p)=3^{\max(0,K-J-b)}$
+by lifting at three. At a place where $A_n$ vanishes on a primitive
+root $\alpha$, its $w$ Frobenius conjugates are all the roots of
+$X^w-\alpha^w$, since $\alpha^w\in\mathbb F_p$.
+If $p\le n$, take the largest $p^e\le n$ and $k=\lfloor n/p^e\rfloor$.
+Then $k<p$ and $H_k=\sum_{i=1}^k X^i/i$ vanishes at all these roots by
+the leading-term reduction $A_n\equiv(L_n/p^e)H_k^{p^e}$.
+
+For completeness, write $k=cw+s$, $0\le s<w$. In the basis
+$X,\ldots,X^w$ modulo $X^w-\alpha^w$, the coefficients are the row
+sums $\sum_{l=0}^{u-1}(\alpha^w)^l/(i+lw)$ for $1\le i\le w$,
+with $u=c+1$ for $i\le s$ and $u=c$ otherwise. Since $H_k/X$
+has $w$ roots, $k>w$. For each nonempty group of equal lengths
+the numerator after clearing denominators in the variable $i$ is
+a polynomial of degree at most $u-1$, nonzero at $i=0$ because
+$(u-1)w<p$. Hence $s\le c$, $w-s\le c-1$ and $w^2+w\le2k$.
+
+Consequently, with $p=1+A3^b$, $A$ positive and even, and $l=K-b$,
+$$
+              0<l\le 2J,\qquad 1\le A<3^l .                        \tag{5}
+$$
+Indeed $kA<3^l$, $3^l\le3^J w$ and $w^2<3^l$, so $w<3^J$.
+For $p>n$ the same argument uses the $w-1$ rows $1\le i<w$
+of length $n/w$ in the full polynomial, avoiding the constant term.
+It yields $w-1\le n/w-1$ if $w>1$, and $w^2\le n$ in all cases.
+Thus $b\ge K/2-J$. For large $K$ every such prime splits completely
+in $E$ and even satisfies $p\equiv1\bmod 3^{K/2-\max J}$.
+
+### Second return
+
+Take a first return $K_1>2K_0$ with room to spare in all the open
+intervals. For every integer pair $1\le l\le2K_0$, $1\le A<3^l$
+put $d_{l,A}=1+A3^{K_1-l}$. These integers are all prime to three
+and exceed one. Add every $\operatorname{ord}_{d_{l,A}}(3)$ to
+the progression modulus. For any further positive return step $s$
+divisible by that modulus,
+$$
+          1+A3^{K_1+s-l}\equiv0\pmod {d_{l,A}}.
+$$
+The integer on the left is strictly larger than its divisor, so no
+prime in (5) occurs at $K=K_1+s$. The extra return is essential
+because $K_0$ itself need not exceed the offsets in (5).
+
+Small simultaneous returns of the new progression still have bounded
+gaps. All the odd ideal valuations used for independence now occur
+over the specified split primes $p>n$. Restrict the input coefficients
+to be constant on each orbit. At a split place the sum over a full
+orbit gives the valuation of the rational norm, exactly the calculation
+in `BinarySplitRows.norm_detection`. This proves §1.
+
+### A quantitative subsequence
+
+For fixed $t$ we can take $K_1\le\exp(O_t(rK_0))$. The initial
+progression step is at most twice the product of $O_t(r)$ test primes
+bounded by $3^{K_0}$. Multiply it by $2K_0+1$ and use the pigeonhole
+principle on the first $1+(C K_0)^{O_t(r)}$ multiples for a return
+within $1/(C K_0)$ in every coordinate. This tolerance is sufficient
+with a large fixed $C$, since the tests are in fixed interior
+subintervals and $\log p\le K_0\log3$. Use half the available margin
+at this first return. There are $\exp(O(K_0))$ new moduli, each with
+logarithm $O(K_1)$, so the final progression step $M$ satisfies
+$\log M\le\exp(O_t(rK_0))$.
+
+For every sufficiently large $H$ choose
+$r=\lfloor\log_3\log\log H-2\log_3\log\log\log H\rfloor$.
+Then $r3^r=o(\log\log H)$ and $M=H^{o(1)}$.
+Put the first $\lfloor H/(2M)\rfloor$ multiples of $M$ into
+$(C'K_0)^{O_t(r)}=H^{o(1)}$ phase boxes. Differences from the smallest
+index in the fullest box give $H^{1-o(1)}$ distinct positive returns
+with $K\le H$, using the other half of the margin. Removing
+$K\le 4K_0+2t$ has negligible cost. Thus this many exponents have
+rational rank at least $(1-o(1))\log_3\log\log H$ **above the degree**
+on the single tower, together with the stated conjugate rank.
+This lower count does not assert positive density for ranks tending
+to infinity.
+
+## 7. Finite tests for consecutive top conductors
+
+The following are exact finite calculations at $t=2$.
+[The script](../../Yamamura/Research/check_binary_split_rows.py)
+uses the Python standard library and integer arithmetic throughout.
+
+| $K_0$ | prime limit | usable primes | rank for $4\le j\le K_0$ and $W$ | rational rank on this set | rank including low orientations instead of $W$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 174 | 800000 | 262 | 514 | 172 | 520 |
+| 302 | 1000000 | 346 | 898 | 300 | 904 |
+
+We use all primes through the limit with $v_3(p-1)=2$ and
+$2p^e<3^{K_0}<3p^e$ for some $e\ge1$. None vanishes on the full
+product. At a primitive ninth root $z$ modulo $p$ we take all three
+places in $F$, by rotating the exponents $1,2,4$ modulo sign. The
+bits for $j\ge2$ are the negative Legendre symbols (encoded by 1)
+of the three conjugates in (4). For $W$ the bit comes from
+$3(2^n+1)$ by multiplying the two-term reductions for all the
+nontrivial roots, whose product of $2+z$ factors is $(2^n+1)/3$.
+The scalar and monomial contribute squares. In the last column of the
+table we use $R_3$ (symbol of 3) and the three conjugates for
+every $2\le j\le K_0$. Thus even the full list of $K_0$ rational
+columns is independent at each of the two initial degrees. The
+last column is not used in the shift.
+
+The script checks the product of each triple against
+$\Phi_{3^j}(-2)$, the cumulative product against the full symbol,
+and rank for the shifting set by both row and column elimination.
+For a separate check at $(n,p)=(81,37),(243,109),(729,19),(729,271),
+(729,307)$, it reduces the actual cleared coefficients in
+$\mathbb F_p[X]/(X^{3^{j-2}}-z)$ and computes the determinant of
+multiplication there. The product with the inverse-root determinant
+agrees with (4) including the scalar at all 66 tested pairs of
+conductor and place. The case $p=19$ uses $p^2$.
+
+For this field the first-band tests in §5 are unnecessary. In the real
+cubic $F$ the trace $z+z^{-1}$ has polynomial $X^3-3X+1$ of
+discriminant 81. The Minkowski bound is at most
+$6\sqrt{81}/27=2$, and two is inert since the polynomial is
+irreducible modulo two with odd discriminant. Thus the class number
+is one. The three conjugate units given by the trace each have
+one negative embedding in different positions, as seen from the
+three roots. They span the signatures. The unit group modulo squares
+has dimension three by Dirichlet's theorem, so every totally positive
+unit is square. A totally positive element with even ideal valuations
+is consequently square. Our elements are totally positive by pairing
+complex conjugates.
+
+At $K_0=302$ we have $2\cdot7^{170}<3^{302}<3\cdot7^{170}$,
+and both initial degrees are strictly in the third quarter.
+Apply the two returns of §§5–6 directly to these finite data,
+keeping the dyadic coordinate and, for 302, also seven. The tests of
+the shifting set are preserved at $j+\Delta$ for every $j\ge4$.
+The full bit is preserved by the same exponent identity.
+For $K_0=302$ this gives a bounded-gap set of even $K$ with the
+**highest 299** rational columns independent on split primes $p>3^K$,
+and all 897 real conjugate columns independent there. At $K_0=174$
+the corresponding numbers are 171 and 513. The first return only
+sets the new origin for the divisibility tests. The claim above
+the degree concerns the final returns, not the original finite matrices.
+
+## 8. Verification boundary and remaining goal
+
+* [BinarySplitRows.lean](../../Yamamura/Research/BinarySplitRows.lean)
+  proves annihilation of periodic rows, closure of the output, the
+  matching by counting functions and the implication from all
+  conjugates to rational norms. `companions` uses the fixed conductor
+  product and assumes the displayed parity decomposition and injectivity
+  on masks. An odd label need not be an odd rational valuation.
+* [TernaryShift.lean](../../Yamamura/Research/TernaryShift.lean)
+  checks the exponent transfer and gives nonsquareness and the symmetric
+  group for every odd multiple of three whose square is in the second
+  band at seven.
+* The number-field identifications, analytic supply, dimension
+  calculation, return argument, asymptotic bounds and application to
+  the matrices are paper proofs. The finite matrices are Python checks.
+  No extra analytic axiom or verification change is used.
+
+Reproduce with Lean and Mathlib 4.36.0 and CPython 3.12.16.
+
+```sh
+lake exe cache get
+python3 -m unittest discover -s tests
+python3 Yamamura/Research/check_binary_split_rows.py
+lake build Yamamura.Research.BinarySplitRows Yamamura.Research.TernaryShift
+python3 scripts/verify.py --report .lake/split.json
+```
+
+The unresolved step is to force an odd **rational** valuation of $W$
+at each prescribed residual root. On a pure tower even a high rank
+in a block permits its entire sum to be canceled by the complementary
+block. The separate full-product test at seven does not apply to
+a residual root. For a general root the matched labels in §4 could
+also be paired within the same conductor.

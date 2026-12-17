@@ -40,6 +40,117 @@
       "depends_on": [],
       "linked": []
     },
+    "split-periodic": {
+      "title": "非自明な周期をもつ付値行と直交する係数でその行を消去",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.BinarySplitRows",
+      "declaration": "Yamamura.Research.BinarySplitRows.kill_periodic"
+    },
+    "split-fibre": {
+      "title": "付値の畳み込みが周期関数の直交補空間に残る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.BinarySplitRows",
+      "declaration": "Yamamura.Research.BinarySplitRows.fibre_mask"
+    },
+    "split-rows": {
+      "title": "複数の導手を合わせても各素数の出力が同じ空間に残る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "split-fibre"
+      ],
+      "linked": [
+        "split-fibre"
+      ],
+      "module": "Yamamura.Research.BinarySplitRows",
+      "declaration": "Yamamura.Research.BinarySplitRows.rows_mask"
+    },
+    "split-matching": {
+      "title": "許容係数上で核が零なら各導手に非周期的な行をもつ相異なる素数を割り当てる",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "split-periodic",
+        "split-rows"
+      ],
+      "linked": [
+        "split-periodic",
+        "split-rows"
+      ],
+      "module": "Yamamura.Research.BinarySplitRows",
+      "declaration": "Yamamura.Research.BinarySplitRows.split_matching"
+    },
+    "split-companions": {
+      "title": "付値の分解と核の条件の下で判別式が平方なら各割当素数に別の奇付値が必要",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "split-matching",
+        "conductor-odd"
+      ],
+      "linked": [
+        "split-matching",
+        "conductor-odd"
+      ],
+      "module": "Yamamura.Research.BinarySplitRows",
+      "declaration": "Yamamura.Research.BinarySplitRows.companions"
+    },
+    "split-norm": {
+      "title": "全共役の付値の独立性から有理ノルムの任意の非空部分積を検出",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.BinarySplitRows",
+      "declaration": "Yamamura.Research.BinarySplitRows.norm_detection"
+    },
+    "ternary-move": {
+      "title": "法 p−1 の 3 冪部分を指数側で吸収して 3 の冪だけ指数を移す",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.TernaryShift",
+      "declaration": "Yamamura.Research.TernaryShift.move"
+    },
+    "ternary-seven": {
+      "title": "3 の倍数の奇数根で 7 が第2帯域に入れば非平方性と対称群を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.TernaryShift",
+      "declaration": "Yamamura.Research.TernaryShift.seven"
+    },
+    "binary-split-pointwise": {
+      "title": "指定次数の小さい導手で完全分解素数上の奇付値を分離する無条件の評価",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "split-matching",
+        "split-companions"
+      ],
+      "linked": [],
+      "evidence": "[証明案と検算](research/strategies/binary-split-rows.md)"
+    },
+    "ternary-oriented-rank": {
+      "title": "次数 3ᴷ だけで実円分体の共役および有理ノルムの次数超の階数を任意に大きくする",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "split-norm",
+        "ternary-move",
+        "ternary-seven"
+      ],
+      "linked": [],
+      "evidence": "[証明案と検算](research/strategies/binary-split-rows.md)"
+    },
     "odd-residual-witness": {
       "title": "残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件）",
       "issue": 1,

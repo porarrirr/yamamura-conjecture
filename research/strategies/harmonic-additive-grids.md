@@ -55,7 +55,7 @@ $$
 $$
 Then
 $$
- (\mathcal NI)^t M^N
+ (\mathcal N I)^t M^N
  \le |N_{\mathbb Q(z)/\mathbb Q}(D)|
  \le (t! C^t)^N,\qquad
  D=\det(a_{u_i+v_b})_{i,b=1}^t.                                   \tag{2}
@@ -135,7 +135,17 @@ distinct prime factors.
 For each prime ideal $P$ above a prime in (1), the Frobenius
 $z\mapsto z^p$ fixes $P$, so $v_P(a_h)=v_P(a_1)$ for all $h\in S$.
 Taking minima and then ideal norms gives
-$v_p(\mathcal NI)=v_p(R_d)$ there. Applying (3) proves (1).
+$v_p(\mathcal N I)=v_p(R_d)$ there. Applying (3) proves (1).
+
+The same proof allows a possibly larger $K$ if
+$$
+             K\gcd(N,\operatorname{lcm}(1,\ldots,K))=d^{o(1)}.
+$$
+Indeed every index divides $N$, so replace $l$ by $\gcd(N,l)$ throughout.
+For cyclic $G$ one needs only $\gcd(N,l)=d^{o(1)}$ because the image of
+the full group has size $N/\gcd(N,l)$. The subgroup argument also
+works if one prescribes any set of indices with small least common
+multiple instead of the entire interval.
 
 ## Integer controls and unresolved step
 
@@ -144,7 +154,7 @@ standard library). The two controls use $n=q^2$, $d=q$, and the nonzero
 squares for $S$. For $q=23$ the rows $(0,1,4)$ and columns $(2,8,12)$
 give $t=3$ and $p_0=173$. The checker computes the determinant in the
 cyclic polynomial ring, the norms by integral multiplication matrices,
-and checks (2). Here $\mathcal NI=1$ because $1,2\in S$ and the norms
+and checks (2). Here $\mathcal N I=1$ because $1,2\in S$ and the norms
 of $a_1$ and $a_1+a_2$ are coprime. The bit lengths of $R_d$, the absolute
 determinant norm, $M$ and $t! C^t$ are respectively 16834, 50489, 864 and
 2308. For $q=719$ the checker verifies only the ten-by-ten grid and
@@ -158,7 +168,7 @@ one odd valuation survives all layers remains open.
 ## Consequence for the split part of the lower layer
 
 Suppose $n=q^2$ with $q$ an odd prime and $q-1=2^a l$ with $l$ an
-odd prime and $2^a=o(\log q)$. The following estimates apply along
+odd prime and $a=o(\log q)$. The following estimates apply along
 any such sequence and make no assertion of infinitude. Write
 $N=q-1$, $A_0=A(\zeta_q)$ and
 $$
@@ -171,7 +181,7 @@ $$
 $$
 With the pair estimate of [#925 §3](https://github.com/porarrirr/yamamura-conjecture/blob/6459dc3bf962c5d6269a9a1c1fbf554ac56fbdcd/research/strategies/multilinear-harmonic-bands.md)
 the constant becomes $1/2$. The following proof of (5) uses
-the elementary two-term Frobenius comparison of
+the elementary Frobenius comparison from
 [#897](https://github.com/porarrirr/yamamura-conjecture/pull/897)
 and the prime number theorem.
 
@@ -179,7 +189,7 @@ First $q$ is a unit place for $A_0$, by the unique denominator $q^2$
 of maximal $q$-order. If $p$ has even order modulo $q$, its
 decomposition group contains conjugation. The exponent of $E$ at
 $p$ is then zero. Every remaining nonsplit prime has order $l$ and
-index $2^a$, and is covered by (1). More explicitly one may take
+index $2^a$. Even when this exceeds the range of (1), take
 $S$ to be the subgroup of order $l$ itself in (4), with grid side
 $\asymp\log q/(1+a)$. By (3) and the ideal argument above,
 $$
@@ -188,7 +198,7 @@ $$
 $$
 
 Put $b=A_0/\overline{A_0}$ and let $D$ be its denominator ideal.
-Then $\mathcal ND=E$ by conjugation. Write $\sigma_2$ for the
+Then $\mathcal N D=E$ by conjugation. Write $\sigma_2$ for the
 automorphism raising $\zeta_q$ to its square. The difference
 $b^2-\sigma_2 b$ is nonzero. Otherwise iterating gives a root of
 unity of odd order. In the $q$-th cyclotomic field it would be a

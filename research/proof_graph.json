@@ -93,6 +93,77 @@
       "module": "Yamamura.Research.OddSquareConductor",
       "declaration": "Yamamura.Research.OddSquare.symmetric_of_conductor_witness"
     },
+    "packing-balls": {
+      "title": "有限次元ノルム空間で距離が2以上離れた点の個数を評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.SplitPrimePacking",
+      "declaration": "Yamamura.Research.SplitPrimePacking.unit_balls"
+    },
+    "packing-box": {
+      "title": "導手ごとに係数範囲が異なる箱を詰め、指標体の次数を消去",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "packing-balls"
+      ],
+      "linked": [
+        "packing-balls"
+      ],
+      "module": "Yamamura.Research.SplitPrimePacking",
+      "declaration": "Yamamura.Research.SplitPrimePacking.box_bound"
+    },
+    "packing-separation": {
+      "title": "第2帯域と原始素因数で相対ノルムの短い積を分離し、第1帯域で付値差を評価",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[証明案と検算](research/strategies/split-prime-packing.md)"
+    },
+    "packing-rank": {
+      "title": "奇平方の約数の個数に比例する数の導手を異なる分解素数に対応させる",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "packing-separation",
+        "packing-box"
+      ],
+      "linked": [],
+      "evidence": "[証明案と検算](research/strategies/split-prime-packing.md)"
+    },
+    "packing-rational": {
+      "title": "全導手の有理付値行列の標数零の階数を約数個数の半分まで漸近的に評価",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "packing-box"
+      ],
+      "linked": [],
+      "evidence": "[証明案 §8](research/strategies/split-prime-packing.md)"
+    },
+    "packing-orientation": {
+      "title": "素数根で下層と上層の相対ノルムの付値差を法 q の分解素数上で全方向に評価",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "packing-separation"
+      ],
+      "linked": [],
+      "evidence": "[証明案と検算](research/strategies/split-prime-packing.md)"
+    },
+    "packing-mixed": {
+      "title": "増大する余因子で上位相対ノルムの完全分解部分から下層との重複を除く",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "packing-separation"
+      ],
+      "linked": [],
+      "evidence": "[証明案と検算](research/strategies/split-prime-packing.md)"
+    },
     "first-band-finite": {
       "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
       "issue": 872,

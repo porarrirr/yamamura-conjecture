@@ -68,7 +68,7 @@ theorem arc_count {ι : Type*} {S E : Finset ι} {x : ι → ℝ} {N : ℕ} {W :
         _ = ∑ _a ∈ range N, ((#S : ℝ) + N * W) := by
           apply sum_congr rfl
           intro a ha
-          rw [sum_add_distrib, sum_ite_eq, if_pos ha, sum_const, card_range, nsmul_eq_mul]
+          rw [sum_add_distrib, sum_ite_eq, ite_eq_left ha, sum_const, card_range, nsmul_eq_mul]
         _ = _ := by rw [sum_const, card_range, nsmul_eq_mul]
 
 end Yamamura.Research.FullPeriod

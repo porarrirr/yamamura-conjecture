@@ -140,7 +140,71 @@ def packets(ell, primes):
     print("ell, root digits, columns, rank:", ell, len(str(m)), ell-1, rank(rows))
 
 
+# One prime per word of packet signs, ordered by that binary word.
+WORDS = {
+    5: [
+        213349, 1683949, 323699, 971699, 73699, 1094299, 9278699, 543299,
+        1454699, 7148299, 7148149, 771349, 471299, 1285549, 664099, 1649299,
+    ],
+    7: [
+        5973883, 3718021, 351427, 35770979, 9639083, 438941, 14725283, 2379341,
+        19594021, 104865781, 42526021, 76845229, 12637589, 3992029, 2487827, 17457131,
+        1482739, 5084141, 8785013, 25173259, 5612557, 8670157, 2515757, 64937837,
+        9768443, 35767843, 9385949, 24802819, 6049931, 19882141, 38074469, 22683667,
+        70613507, 3121691, 4340909, 40558181, 49128869, 23366923, 763027, 25557419,
+        4340419, 4136971, 15146683, 3157853, 118686427, 8556869, 114537107, 20772373,
+        8119789, 31121957, 12466579, 970493, 116593637, 863771, 177379, 41854819,
+        28832971, 75557, 28401379, 57830387, 223243, 3631781, 5753677, 1081723,
+    ],
+}
+
+def all_words(ell, exponent, k, index, base):
+    ps = WORDS[ell]
+    x = 5 << exponent
+    f = (ell-1)//2
+    step = lcm(2**k, *((p*p-1)//(ell*ell) for p in ps))
+    assert step % 24 == 0 and step % ell != 0
+    modulus = step * ell**2
+    residue = 1 + step*(ell * pow(step, -1, ell**2) % ell**2)
+    t = ceil_root(x, f)
+    q = t + (residue-t) % modulus + index*modulus
+    # Every prime divisor of q is 1 mod 2^k by the order of base.
+    # Its square exceeds q, so q is prime. No probable-prime input.
+    assert 1 < q < 2**(2*k) and q % 2**k == 1
+    assert pow(base, (q-1)//2, q) == q-1
+    assert q % ell**2 == ell+1 and q % step == 1
+    m = q**f
+    n = m*m
+    assert x <= m and 1000*m < 1005*x and n >> (n.bit_length()-3) == 6
+    conductors = set()
+    for target, p in enumerate(ps):
+        assert prime(p) and (p+1) % ell**2 == 0 and (p+1) % ell**3
+        assert p % 8 in (3,5) and symbol(-39, p) == -1
+        power = p
+        while power*p <= n:
+            power *= p
+        assert 3*power <= x*x and (1005*x)**2 < 4*power*1000**2
+        prev, word, layers = 1, 0, 0
+        for j in range(1, ell):
+            d = q**j
+            assert (d-1) % ((p*p-1)//ell) == 0
+            assert pow(2, d, p) == 2 and pow(6, d, p) == 6
+            # No use of the short exponent, of the search, or of the sign label.
+            s = symbol(11*(8-by_quotient(d, p)), p)
+            assert s
+            word |= (s == -1) << (j-1)
+            layers |= (s*prev == -1) << (j-1)
+            prev = s
+        assert target == word
+        conductors.add(layers)
+    assert conductors == set(range(2**(ell-1)))
+    print("ell, prime digits, root digits, all layer words:", ell, len(str(q)),
+          len(str(m)), len(conductors))
+
+
 if __name__ == "__main__":
     cubic()
     for ell, primes in ROWS.items():
         packets(ell, primes)
+    all_words(5, 7000, 2000, 68, 47)
+    all_words(7, 14000, 2390, 154, 137)

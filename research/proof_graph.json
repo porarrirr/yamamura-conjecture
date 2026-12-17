@@ -122,6 +122,91 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "signed-plus-exit": {
+      "title": "2ᵈ+1 を分母とするヤコビ記号を短いベズー係数で判定",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.SignedEuclid",
+      "declaration": "Yamamura.Research.SignedEuclid.plusExit"
+    },
+    "signed-minus-exit": {
+      "title": "奇数 d の 2ᵈ−1 を分母とするヤコビ記号を短いベズー係数で判定",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.SignedEuclid",
+      "declaration": "Yamamura.Research.SignedEuclid.minusExit"
+    },
+    "signed-inverse-interval": {
+      "title": "r が c を割るとき、指数 1+2ci の両符号を区間で決定",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "signed-plus-exit",
+        "signed-minus-exit"
+      ],
+      "linked": [
+        "signed-plus-exit",
+        "signed-minus-exit"
+      ],
+      "module": "Yamamura.Research.JacobiInterval",
+      "declaration": "Yamamura.Research.SignedEuclid.interval"
+    },
+    "signed-period-separation": {
+      "title": "奇数の指数を持つ真の部分群に対応する短周期列の和からヤコビ記号を分離",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "signed-inverse-interval"
+      ],
+      "linked": [
+        "signed-inverse-interval"
+      ],
+      "module": "Yamamura.Research.JacobiSeparation",
+      "declaration": "Yamamura.Research.JacobiSeparation.separation"
+    },
+    "signed-full-order": {
+      "title": "符号列の周期から 2 の位数が最大の奇付値素数を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "signed-period-separation"
+      ],
+      "linked": [
+        "signed-period-separation"
+      ],
+      "module": "Yamamura.Research.CharacteristicRepunit",
+      "declaration": "Yamamura.Research.CharacteristicRepunit.full_order"
+    },
+    "binary-characteristic": {
+      "title": "全ての k > 1、k ≠ 6 で 2ᵏ−1 の奇付値の原始素因数を証明",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "signed-full-order"
+      ],
+      "linked": [
+        "signed-full-order"
+      ],
+      "module": "Yamamura.Research.CharacteristicRepunit",
+      "declaration": "Yamamura.Research.CharacteristicRepunit.characteristic"
+    },
+    "binary-seed-private": {
+      "title": "全ての d > 3 で 3(2ᵈ+1) に小さい正の添字と共有しない奇付値素数がある",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "binary-characteristic"
+      ],
+      "linked": [
+        "binary-characteristic"
+      ],
+      "module": "Yamamura.Research.CharacteristicRepunit",
+      "declaration": "Yamamura.Research.CharacteristicRepunit.seed_private"
     }
   }
 }

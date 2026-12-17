@@ -26,6 +26,62 @@
       "module": "Yamamura.Research.ResidualParity",
       "declaration": "Yamamura.Research.ResidualParity.residual_criterion"
     },
+    "isolated-skip": {
+      "title": "Frobenius 多項式の gcd をより小さい指数で確認し、既約因子の次数を除外",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.IsolatedFourth",
+      "declaration": "Yamamura.Research.IsolatedFourth.no_factor"
+    },
+    "isolated-period": {
+      "title": "除外しなかった次数の周期条件だけで全ての零点 x に xˢ = x を得る",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "isolated-skip"
+      ],
+      "linked": [
+        "isolated-skip"
+      ],
+      "module": "Yamamura.Research.IsolatedFourth",
+      "declaration": "Yamamura.Research.IsolatedFourth.fixed_root"
+    },
+    "isolated-resultant": {
+      "title": "不要な次数を除いた周期条件と根1の条件で幾何和との終結式が1",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "isolated-period"
+      ],
+      "linked": [
+        "isolated-period"
+      ],
+      "module": "Yamamura.Research.IsolatedFourth",
+      "declaration": "Yamamura.Research.IsolatedFourth.resultant_one"
+    },
+    "isolated-checks": {
+      "title": "法 3¹⁶ と 922,180,993 の例外を7個の多項式と指定2素数に絞り、12通りの符号を検算",
+      "issue": 870,
+      "state": "experiment",
+      "depends_on": [
+        "isolated-skip"
+      ],
+      "linked": [],
+      "evidence": "[証明案と有限検査](research/strategies/isolated-fourth-character.md)"
+    },
+    "isolated-fourth": {
+      "title": "任意の有限素数上限で先頭桁 430,467,213 以下の全検査を制御し 86,093,443 の一導手だけを負にする",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "isolated-resultant",
+        "isolated-checks"
+      ],
+      "linked": [],
+      "evidence": "[証明案と有限検査](research/strategies/isolated-fourth-character.md)"
+    },
     "odd-prime-witness": {
       "title": "残余集合の素数 m で全導手積に奇付値の素数を見つける",
       "issue": 870,

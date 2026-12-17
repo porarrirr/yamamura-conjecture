@@ -59,7 +59,8 @@ $\operatorname{disc}(F_n)=nW/L^{n-1}$ と
 §8 の (7) は $q\ge29$ で両層の奇付値を合わせた量 $Z$ に対し、内部の対を含め、
 $q\bmod 8$ と $q^2\bmod5$ に応じて必要な下限を強める。
 並行した [#1032](https://github.com/porarrirr/yamamura-conjecture/pull/1032) と
-全ての $r$ の下限および二層の基本評価が重なる。§6–8 に個別の混合導手、
+全ての $r$ の下限および二層の基本評価が重なる。さらに (9) は法 3 の指標を使い、(10) は個々の根で $q^5$ の次数の下限を検査する。
+§6–8 に個別の混合導手、
 上層だけの評価、二つの合同条件を使う改良をまとめた。
 
 [従来の負符号 #689](https://github.com/porarrirr/yamamura-conjecture/blob/9d9db3af3603a3fa27f7a629ce87507d82922b43/research/strategies/cyclotomic-uniformizer-reciprocity.md)
@@ -414,6 +415,81 @@ $\mathcal P=\{p\}$ より二場所とも上層にある。
 従って $Q_l$ の係数 $b$ は一行目で 3 以上、二行目で 5 以上、三行目で 2 以上。
 それぞれの $Q_p Q_l$ の下限から (7) が従う。
 
+### 法 3 の情報を残す改良
+
+(7) は [#1032 の初期版](https://github.com/porarrirr/yamamura-conjecture/blob/ed4b1175bcf94f46a4baf1f84d6b73f405712bff/research/strategies/radical-collision.md)
+との比較である。[その後の §6.5](https://github.com/porarrirr/yamamura-conjecture/blob/bae6e1b12c36ec32b48cdb7bf72f8aebb84fd310/research/strategies/radical-collision.md)
+は第3四分位の素数冪根で一律に $(6n+1)(16n+1)$ を与えた。
+ここで $q\ge31$、$S\equiv1\bmod3$ の素数根では次も得られる。
+$$
+ Z\ge
+ \begin{cases}
+ (6n+1)(30n+1)&n\equiv1\bmod5,\\
+ (10n+1)(24n+1)&n\equiv4\bmod5,\quad q\not\equiv1\bmod8 .
+ \end{cases}                                                        \tag{9}
+$$
+$S\bmod3$ は $n$ の 3 進先頭桁が 1 なら 1、2 なら $q\bmod3$。
+上で二組以外に場所がある場合と、上層の奇数次数が一場所の場合の評価は
+$q\ge31$ ではどちらも $(10n+1)(24n+1)$ を上回る。
+残る場合、$\prod_{p\in\mathcal P}Q_p\equiv S\bmod3$ を使う。
+
+* $\mathcal P$ が二元なら二つの $b$ は法 3 でも等しいので、法 12 で等しい。
+  一行目では最小でも $3,15$。二行目では $b=2,3$ を除けるので $5,17$ 以上。
+* 一元なら共有する $b$ は 12 の倍数。一行目では 12 自体が法 5 で消えるので
+  $24$ 以上、別の組の係数は 3 以上。二行目ではそれぞれ 12 以上と 5 以上。
+
+以上は上層で二つの場所を対にした場合も含む。
+
+### 上層の小素数での指標から、個々の根でさらに大きい下限を得る
+
+ここでは $q\ge7$ とし、まず **$W$ の平方性も $S$ の非平方性も仮定しない**。
+$T=(2q-1)(2n-1)^2$、$U_0=\lfloor(T-1)/(4n+1)\rfloor$ とする。
+$S$ を割らない奇素数の任意の有限集合 $\Lambda$ に対し、$z$ の法 $\ell\in\Lambda$
+の指標を、正を 0、負を 1 として並べたベクトルを $v(z)$ とする。
+いずれかの $\ell$ で零ならベクトルを定義しない。候補の集合を
+$$
+ \mathcal C=\{z=1+2bn: b\ge2,\ z\le U_0,\ v(z)\text{ が定義される}\}
+$$
+とする。次の有限検査を考える。
+
+1. $v(S)\ne0$ で、どの $z\in\mathcal C$ も $v(z)\ne v(S)$。
+2. 異なる $z,z'\in\mathcal C$ で $zz'<T$ なら $v(z)+v(z')\ne v(S)$（法 2）。
+
+**結論。** 検査成功なら $S$ は非平方である。さらに $\mathcal P$ が一元なら
+その $Q_p>U_0$、二元以上なら $\prod_{p\in\mathcal P}Q_p\ge T$。
+いずれも $W$ の仮定は不要である。加えて
+$$
+                       W\text{ が平方なら } Z\ge T .                    \tag{10}
+$$
+
+実際、$p\in\mathcal P$ では $f_p\mid v_p(S)$ かつ $f_p$ は奇数だから、
+$S/\prod_{p\in\mathcal P}Q_p$ は整数平方。従って一元の場合と二元の場合は検査 1,2 で従う。
+二元で積が $T$ 未満なら両者とも $U_0$ 以下であり、異なる標数の素数冪は異なる。
+三元以上なら $(4n+1)^3>T$。これで最初の結論を得る。
+$W$ が平方なら $Z$ はこの積を含む。一元の場合、上層に他の奇数次数の場所があれば
+さらに $4n+1$ 以上を掛けられる。なければ (7) の証明で既に $Z\ge T$ を得ている。
+これで (10) が従う。
+
+**検査の実装。** $\ell\ne q$ で §6 の $H_b$（ここでの $b$ は $\ell$ 進先頭桁）を使う。
+$A$ の単元定数倍は $\varphi(n)$ が偶数なので指標に影響せず、$\ell$ 冪乗は
+原始 $n$ 乗根を置換する。$\Phi_n=(X^n-1)/(X^q-1)$ なので
+$$
+ (S/\ell)=\left(\frac{\operatorname{Res}(X^n-1,H_b)
+                             \operatorname{Res}(X^q-1,H_b)}{\ell}\right)
+$$
+を右辺非零の場合のみ使う。終結式は $H_b$ による剰余から、最高次係数の冪を戻して計算する。
+$z$ を昇順に見て、$z^2<T$ のときのみ各ベクトルに対する最小の $z$ を記録する。
+現在の $z'$ に対して $v(S)+v(z')$ の記録だけを確認すれば十分。
+$|\Lambda|$ を固定したとき候補数は $O(q)$、記録数は $O(\sqrt q)$ で済む。
+
+[再現コード](../../Yamamura/Research/check_upper_characters.py) では $q=1284263$ で
+使える小さい方から 34 素数（最大 151）を使い、$v(S)$ のビット列を下位から詰めた整数は
+1478592802。$2\le b\le1284262$ で候補 290058 個、記録 364 個、両検査に成功した。
+従って上層だけで $\prod_{p\in\mathcal P}Q_p>4236349070747695068$、
+全積が平方なら $Z\ge27948575075953991137465684915725$。
+この例は第3四分位かつ既存の有限検証境界以上という条件で選んだ。
+全ての第2帯域の検査を通るとの主張はない。下層の指標を使わず、上層の奇付値の大きさを制限した。
+
 ## 9　検算と検証の境界
 
 Python 3.12.16、python-flint 0.9.0 で次を確認した。
@@ -452,13 +528,14 @@ $n$ を超える奇付値素数がある。両者は異なる。他の導手で�
 [Lean](../../Yamamura/Research/RadicalSubgroup.lean) は有限体の相関式、(3)、
 全差が負の場合の下限、(2) と $V=BC^2$ を入力とした整除と部分積の判定、
 およびその条件から固定多項式の対称群への接続を扱う。
-数体での入力の構成と (4)、各 $I$ での $D^2\le B$、(5)–(8) は紙上である。
+数体での入力の構成と (4)、各 $I$ での $D^2\le B$、(5)–(10) は紙上である。
 [再現コード](../../Yamamura/Research/check_radical_subgroup.py) は小さい実例の計算用。
 
 ~~~sh
 lake exe cache get
 lake build Yamamura.Research.RadicalSubgroup
 python3 Yamamura/Research/check_radical_subgroup.py
+python3 Yamamura/Research/check_upper_characters.py
 python3 -m unittest discover -s tests
 python3 scripts/verify.py --report .lake/subgroup.json
 ~~~

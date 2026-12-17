@@ -242,3 +242,57 @@ prime-column and 7 square-containing column contacts, counted by
 $(r,s,x,d)$, with no crossing. It checks the actual integer
 divisibility in (5) for every prime-column contact. This finite check
 neither implies disjointness in general nor tests the two-band input.
+
+## 7. Larger range of prime factors
+
+The gain persists for polynomially unbalanced pairs. This section uses
+the uniform paper bound (4) in its original form $u^4\ll e^2J$.
+
+First, for **any odd** $m$ and a prime $e\mid m$ with
+$e=m^a$, $a\ge 4/9+\epsilon$, suppose $e\nmid l-1$ for every other
+prime $l\mid m$. Then, retaining the same union over all $e^2\mid d\mid n$,
+$$
+ |C(e,e)|\le m^{o(1)}(m^{(14-9a)/10}+m^{3/4}).                \tag{9}
+$$
+In particular the condition on the other primes is automatic for
+$e>\sqrt m$. To see the lift assertion when $e^2\mid m$, write
+$d=e^k d'$ with $k\ge2$ and $e\nmid d'$. Failure of (2) gives order
+$u e^{k-1}$ at $e^k$ by the binomial theorem at odd primes,
+whereas the order on $d'$ is prime to $e$. Thus the ratio of
+orders on $d$ and $d/e$ is still $e$ and §2 applies verbatim.
+It gives $g\le2m/e^2$, $x\le2m^2/e^2$, $u\mid g$.
+There are $m^{o(1)}$ choices of $u\mid e-1$. Counting the $u$
+residues modulo $e$ now costs
+$\ll m^{o(1)}(m/e^2)(1+m^2/e^3)$, bounded by the right side of
+(9) for $a\ge4/9$. The discarded primes dividing $m$ are also harmless.
+
+In (2), for $x\le m$, fix $u$ and count $O(u(1+m/e^2))$.
+For $a\le1/2$ use $u<e$ to get $O(m^{1-a})$, otherwise (4)
+with $j<m$ gives $u\ll m^{3/4}$. For $x>m$ we now have
+$Z\ll u(1+m^2/(Je^2))$. If the first term dominates apply
+$u\ll m^{3/4}$ again. Otherwise take the seventh power of the
+second term and multiply by the third power of
+$Z\le m^{o(1)}eJ^2/u$ from §3. Using $u^4\ll e^2 J$ gives
+$Z^{10}\le m^{o(1)} m^{14}/e^9$.
+
+Next take $m=rs$ with $m^{4/9+\epsilon}\le r<s$, $r\nmid s-1$,
+without the upper bound $s<2r$. For $e\ne t$, $e=m^a$,
+$t=m^{1-a}$, we have
+$$
+ |C(e,t)|\le m^{\max(7a+1,5-a)/5+o(1)}.                       \tag{10}
+$$
+The discarded lifts cost at most $m^{7/9+o(1)}$ by the argument
+just given at $t$. The primes in (2) through $m$ cost
+$O(t+m/t)$. Above $m$, the first term $v$ of the projection is
+also harmless, leaving $Z\ll e^2v/J$. The full CRT count is
+$Z\ll uv(1+e/J)\ll u(t+e)$ by $v<2J$. Thus
+$$
+                  Z^5\ll e^4 t(t+e)^4,
+$$
+which gives (10). Both exponents in (10) are strictly below one
+for $4/9\le a\le5/9$. The strict margin at $4/9$ in (9) comes
+from $\epsilon$. Consequently the $o(m)$ deletion and §5 apply
+throughout this larger range, with the error $m^{19/20+o(1)}$ in
+(8) replaced by $m^{1-\delta+o(1)}$ for
+$\delta=\min(9\epsilon/10,1/45)$. Indeed the smaller prime still
+grows as a power of $m$, so $\log(((2^r+1)/3)((2^s+1)/3))=o(m)$.

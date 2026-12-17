@@ -122,6 +122,95 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "weighted-rectangle": {
+      "title": "打切り対数の反復微分で Z と対数変数の重みの和を抑え、必要な係数の範囲を限定",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.WeightedHarmonicOrbits",
+      "declaration": "Yamamura.Research.WeightedHarmonicOrbits.jet_rectangle"
+    },
+    "weighted-kernel": {
+      "title": "重み付きの係数条件から非自明な同時解を構成",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "weighted-rectangle"
+      ],
+      "linked": [
+        "weighted-rectangle"
+      ],
+      "module": "Yamamura.Research.WeightedHarmonicOrbits",
+      "declaration": "Yamamura.Research.WeightedHarmonicOrbits.jet_kernel"
+    },
+    "weighted-harmonic": {
+      "title": "代入後の単項式族の独立性の下で、複数の冪における打切り対数の共通零点数を評価",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "weighted-kernel"
+      ],
+      "linked": [
+        "weighted-kernel"
+      ],
+      "module": "Yamamura.Research.WeightedHarmonicOrbits",
+      "declaration": "Yamamura.Research.WeightedHarmonicOrbits.harmonic_zeros"
+    },
+    "weighted-lift": {
+      "title": "Xʲ 未満の係数列の独立性から全ての Z 冪を含む族の独立性を導く",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.WeightedHarmonicOrbits",
+      "declaration": "Yamamura.Research.WeightedHarmonicOrbits.lift_independence"
+    },
+    "weighted-orbit": {
+      "title": "短い係数列の独立性と指数の条件の下で、一つの零点から共役数 f の五乗を評価",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "weighted-harmonic",
+        "weighted-lift"
+      ],
+      "linked": [
+        "weighted-harmonic",
+        "weighted-lift"
+      ],
+      "module": "Yamamura.Research.WeightedHarmonicOrbits",
+      "declaration": "Yamamura.Research.WeightedHarmonicOrbits.orbit_bound"
+    },
+    "weighted-rank": {
+      "title": "異なる正整数冪の打切り対数の積に対する短い係数列の独立性",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[係数行列の小行列式](research/strategies/weighted-harmonic-orbits.md)"
+    },
+    "weighted-lower": {
+      "title": "素数根 q の下層を割る p ≤ q² の位数は O(q^(4/5) (log q)^(6/5))",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "weighted-orbit",
+        "weighted-rank"
+      ],
+      "linked": [],
+      "evidence": "[下層への適用](research/strategies/weighted-harmonic-orbits.md)"
+    },
+    "weighted-mixed": {
+      "title": "固定 b と素数 q の根 bq で次数以下の共通素数の寄与を中間の位数へ制限",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "weighted-orbit",
+        "weighted-rank"
+      ],
+      "linked": [],
+      "evidence": "[共通素数の重み](research/strategies/weighted-harmonic-orbits.md)"
     }
   }
 }

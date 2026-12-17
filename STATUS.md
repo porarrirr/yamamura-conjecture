@@ -24,6 +24,18 @@
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |
+| 二次指標の平行移動の内積を有限体上で決定 (`rc-correlation`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RadicalCollision.correlation` | — |
+| 互いに交わらない集合とその負集合で一定になる指標和の二乗上界 (`rc-energy`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RadicalCollision.doubled_bound` | `rc-correlation` (参照確認済み) |
+| 全ての異なる二元の比とその二乗で一定符号を仮定し剰余体の大きさを制限 (`rc-ratios`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RadicalCollision.singleton_bound` | `rc-energy` (参照確認済み) |
+| 位数 r と体の大きさの合同条件と一定符号から 4r(r−2)+1 を下界に取る (`rc-field`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RadicalCollision.single_place` | `rc-ratios` (参照確認済み) |
+| 異なる二組に一か所ずつ残るときの二つの重みの積を評価 (`rc-pair`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RadicalCollision.distinct_pair` | — |
+| 剰余次数 2 以上の一か所から余次元を一つ引いた重みの評価 (`rc-higher`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RadicalCollision.higher_place` | — |
+| 一か所と複数箇所の組が共有する一次の素点を評価 (`rc-mixed`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RadicalCollision.mixed_pair` | — |
+| 各素数で次数と重みの条件から一つ少ない次元で全ての重みを吸収 (`rc-local`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RadicalCollision.local_cost` | — |
+| 同じ素数の全寄与をまとめて余次元による積の上界を証明 (`rc-total`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RadicalCollision.global_cost` | `rc-local` (参照確認済み) |
+| 3M/2 < m² < 2M で全平方自由部分と負符号の素数冪の同時相殺に必要な小行列式の下限 (`rc-radicals`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [全素因数集合の相殺条件](research/strategies/radical-collision.md) | `rc-field` (予定), `rc-pair` (予定), `rc-higher` (予定), `rc-mixed` (予定), `rc-total` (予定) |
+| 素数 q≥7、3M/2 < q² < 2M で上層が非平方かつ全積が平方なら奇付値の対の積が (4q²+1)(16q²+1) 以上 (`rc-prime`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [全素因数集合の相殺条件](research/strategies/radical-collision.md) | `rc-ratios` (予定) |
+| 第3四分位の奇素数冪根 m≥7 で最上層が非平方かつ全積が平方なら対の積が (6m²+1)(16m²+1) 以上 (`rc-tower`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [全素因数集合の相殺条件](research/strategies/radical-collision.md) | `rc-ratios` (予定) |
 | 全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値 (`odd-residual-iff`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_iff_residual` | — |
 | 全導手積の奇付値から奇平方次数の判別式非平方性を導く (`conductor-odd`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.TruncatedLogConductorProduct.discr_not_isSquare_of_odd_conductorProduct` | — |
 | 残余集合での全導手積の奇付値を仮定して全奇平方（m ≥ 3）を解く (`odd-conductor-reduction`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み・依存未解消 | `Yamamura.Research.OddSquare.symmetric_of_conductor_witness` | `odd-residual-witness` (予定), `odd-residual-iff` (参照確認済み), `conductor-odd` (参照確認済み) |

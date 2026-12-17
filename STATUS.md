@@ -30,6 +30,19 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| U∣m²−1 と全ての可能な非零の桁の検出から、検出失敗時の Ur∣m²−1 を導く (`forced-digit`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.ForcedBandInterval.Covers.extend` | — |
+| 奇平方の 8 から始めて、各段の不検出時に強制される整除を順に伝える (`forced-chain`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.ForcedBandInterval.Forced.dvd` | `forced-digit` (参照確認済み) |
+| 強制する整数が上端以上なら区間内の全ての奇数根で検出素数を得る (`forced-detect`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.ForcedBandInterval.Forced.detect` | `forced-chain` (参照確認済み) |
+| 区間内の各根から検出素数の全塔で非平方性と対称群を得る (`forced-tower`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.ForcedBandInterval.Forced.tower` | `forced-detect` (参照確認済み) |
+| 第3四分区間で強制する整数が上端以上なら二進区間全体で対称群を得る (`forced-dyadic`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.ForcedBandInterval.Forced.dyadic` | `forced-detect` (参照確認済み) |
+| 2^6525 の第3四分区間で 257、7、109 により初期値 8 から 144 まで強制する (`forced-seed`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.ForcedBandInterval.seed` | — |
+| 625 段の有限証明書で係数 144 以降も検査し、上端の 2,867 倍以上の整数を強制する (`forced-certificate`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 実験済み | [根拠と適用範囲](research/strategies/forced-band-interval.md) | `forced-seed` (予定) |
+| 2^6525 ≤ m² < 2^6526 の全奇数根について合同条件を加えず判別式の非平方性と対称群を得る有限証明案 (`forced-window`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [根拠と適用範囲](research/strategies/forced-band-interval.md) | `forced-certificate` (予定), `forced-dyadic` (予定) |
+| k = 402, 863, 2196, 2449 の各二進区間でも全段を整数演算で再検査する (`forced-other-tables`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 実験済み | [根拠と適用範囲](research/strategies/forced-band-interval.md) | — |
+| 4つの追加二進区間の全奇数根で判別式の非平方性と対称群を得る有限証明案 (`forced-other-windows`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [根拠と適用範囲](research/strategies/forced-band-interval.md) | `forced-other-tables` (予定), `forced-dyadic` (予定) |
+| 第3四分区間で全51段の検出表から334ビットの整数の整除を強制する (`forced-328-chain`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.ForcedBandInterval.Window328.chain` | — |
+| 2^328 ≤ m² < 2^329 の全ての奇数根で判別式の非平方性と対称群を得る (`forced-328`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.ForcedBandInterval.Window328.result` | `forced-328-chain` (参照確認済み), `forced-dyadic` (参照確認済み) |
+| 全ての十分大きい二進区間で 8 から有界な倍率で整除を強制できるという主張 (`forced-bounded-start`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 反証済み | [根拠と適用範囲](research/failures/bounded-first-multiplier.md) | — |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

@@ -122,6 +122,148 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "forced-digit": {
+      "title": "U∣m²−1 と全ての可能な非零の桁の検出から、検出失敗時の Ur∣m²−1 を導く",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ForcedBandInterval",
+      "declaration": "Yamamura.Research.ForcedBandInterval.Covers.extend"
+    },
+    "forced-chain": {
+      "title": "奇平方の 8 から始めて、各段の不検出時に強制される整除を順に伝える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "forced-digit"
+      ],
+      "linked": [
+        "forced-digit"
+      ],
+      "module": "Yamamura.Research.ForcedBandInterval",
+      "declaration": "Yamamura.Research.ForcedBandInterval.Forced.dvd"
+    },
+    "forced-detect": {
+      "title": "強制する整数が上端以上なら区間内の全ての奇数根で検出素数を得る",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "forced-chain"
+      ],
+      "linked": [
+        "forced-chain"
+      ],
+      "module": "Yamamura.Research.ForcedBandInterval",
+      "declaration": "Yamamura.Research.ForcedBandInterval.Forced.detect"
+    },
+    "forced-tower": {
+      "title": "区間内の各根から検出素数の全塔で非平方性と対称群を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "forced-detect"
+      ],
+      "linked": [
+        "forced-detect"
+      ],
+      "module": "Yamamura.Research.ForcedBandInterval",
+      "declaration": "Yamamura.Research.ForcedBandInterval.Forced.tower"
+    },
+    "forced-dyadic": {
+      "title": "第3四分区間で強制する整数が上端以上なら二進区間全体で対称群を得る",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "forced-detect"
+      ],
+      "linked": [
+        "forced-detect"
+      ],
+      "module": "Yamamura.Research.ForcedBandInterval",
+      "declaration": "Yamamura.Research.ForcedBandInterval.Forced.dyadic"
+    },
+    "forced-seed": {
+      "title": "2^6525 の第3四分区間で 257、7、109 により初期値 8 から 144 まで強制する",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ForcedBandInterval",
+      "declaration": "Yamamura.Research.ForcedBandInterval.seed"
+    },
+    "forced-certificate": {
+      "title": "625 段の有限証明書で係数 144 以降も検査し、上端の 2,867 倍以上の整数を強制する",
+      "issue": 871,
+      "state": "experiment",
+      "depends_on": [
+        "forced-seed"
+      ],
+      "linked": [],
+      "evidence": "[根拠と適用範囲](research/strategies/forced-band-interval.md)"
+    },
+    "forced-window": {
+      "title": "2^6525 ≤ m² < 2^6526 の全奇数根について合同条件を加えず判別式の非平方性と対称群を得る有限証明案",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "forced-certificate",
+        "forced-dyadic"
+      ],
+      "linked": [],
+      "evidence": "[根拠と適用範囲](research/strategies/forced-band-interval.md)"
+    },
+    "forced-other-tables": {
+      "title": "k = 402, 863, 2196, 2449 の各二進区間でも全段を整数演算で再検査する",
+      "issue": 871,
+      "state": "experiment",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[根拠と適用範囲](research/strategies/forced-band-interval.md)"
+    },
+    "forced-other-windows": {
+      "title": "4つの追加二進区間の全奇数根で判別式の非平方性と対称群を得る有限証明案",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "forced-other-tables",
+        "forced-dyadic"
+      ],
+      "linked": [],
+      "evidence": "[根拠と適用範囲](research/strategies/forced-band-interval.md)"
+    },
+    "forced-328-chain": {
+      "title": "第3四分区間で全51段の検出表から334ビットの整数の整除を強制する",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ForcedWindow328",
+      "declaration": "Yamamura.Research.ForcedBandInterval.Window328.chain"
+    },
+    "forced-328": {
+      "title": "2^328 ≤ m² < 2^329 の全ての奇数根で判別式の非平方性と対称群を得る",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "forced-328-chain",
+        "forced-dyadic"
+      ],
+      "linked": [
+        "forced-328-chain",
+        "forced-dyadic"
+      ],
+      "module": "Yamamura.Research.ForcedWindow328",
+      "declaration": "Yamamura.Research.ForcedBandInterval.Window328.result"
+    },
+    "forced-bounded-start": {
+      "title": "全ての十分大きい二進区間で 8 から有界な倍率で整除を強制できるという主張",
+      "issue": 871,
+      "state": "refuted",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[根拠と適用範囲](research/failures/bounded-first-multiplier.md)"
     }
   }
 }

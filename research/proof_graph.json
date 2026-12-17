@@ -72,6 +72,16 @@
       "linked": [],
       "evidence": "[対数冪の短区間と符号の集中](research/strategies/local-signed-concentration.md)"
     },
+    "local-conductor-blocks": {
+      "title": "短い列で各奇平方次数の導手を小約数により分類し、大きい素数での奇付値ベクトルの独立性を例外数つきで示す",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "local-signed-concentration"
+      ],
+      "linked": [],
+      "evidence": "[第1帯域での隔たりと同じ次数内の独立性、§§8–10](research/strategies/local-signed-concentration.md)"
+    },
     "odd-residual-witness": {
       "title": "残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件）",
       "issue": 1,

@@ -219,7 +219,8 @@ $K(q-w)-A-2wq$ are respectively 229, 101038, 1648819142270 and
 995567. They stay positive as $q$ increases or $r$ decreases.
 See `threshold_parameters`.
 
-Return to the actual $F_{q^2}$ with constant term 1. Put
+Return to the actual $F_{q^2}$ with constant term 1. Take $k\ge2$
+with $19456k^3\le q$ and put
 $D=9k^2-16k+2$, and
 $R_d=\operatorname{Res}(\Phi_d,L_{q^2} F_{q^2})$ as on main.
 For $q\ge1\,284\,239$ we may replace $D$ by $\max(D,101)$.
@@ -251,14 +252,140 @@ cancellation at the given constant remains open, including the case
 of even valuations in both layers. No existence of a residual root
 is assumed.
 
-## 6. Verification boundary and reproduction
+## 6. A block with a left inverse at every parent
+
+The same argument gives a statement for the actual matrices used in the
+[binomial contact test of #856](https://github.com/porarrirr/yamamura-conjecture/blob/e37240d8df54ca8a9b582664a55839c417defc57/research/strategies/binomial-contact-cover.md).
+This also applies if only one child is a contact. It permits removing a
+block of unit pivots from each test, but does not show that the remaining
+determinant is a unit.
+
+Use either substitution from §5, with a nonnegative $s$ no larger than
+the corresponding excluded endpoint ($9k^2-16k+2$ or 101). Now $s$
+denotes the length parameter of a potential relation. Write
+$$
+ b_j(Y)=\sum_{v=0}^{q-1}\frac{Y^v}{j+qv},\qquad
+ \mathcal H(Y)=(b_{a+i}(Y))_{1\le a\le q-1-s,\ 0\le i\le s}.
+$$
+**The matrix $\mathcal H$ has a left inverse over
+$\mathbb Z[1/L_{q^2}][Y]$.** In particular, this assertion is simultaneous
+in the parent, with no restriction to reduced coefficient rings.
+
+First specialize to $y\ne0$ over $\overline{\mathbb F}_p$, $p>q^2$.
+If the columns are dependent, let $C(Z)=\sum_{i=0}^s c_i Z^i\ne0$
+give a relation. In the larger window with $w$ columns, take the map
+$$
+ (v_i)_{0\le i<w}\longmapsto
+ \left(\sum_{i=0}^{w-1} v_i b_{a+i}(y)\right)_{1\le a\le q-w}.
+$$
+Its kernel contains every coefficient vector of $C(Z)D(Z)$ with
+$\deg D<w-s$. Indeed a shift by $j\le w-s-1$ needs the original
+relation only up to $a+j\le q-1-s$. Multiplication by $C$ is injective.
+Thus the rank is at most $s$, regardless of which end coefficients
+vanish. The pole inequality in (2) with $r=s$ gives $w>s$.
+The map therefore imposes at most $s$ independent linear equations;
+apply the same dense subspace construction as in §2. The resulting
+rows $G$ vanish for all $1\le a\le q-w$ by construction. This was the
+only use of the nonzero value count in §§2–4. The same contradiction
+proves full column rank. The finite linear implication is formalized
+in `shifted_rank` and `shifted_dense`.
+
+At $y=0$ take the first $s+1$ rows, available since $2s+2\le q$
+by the substitutions. A dependence would make
+$\sum_{i=0}^s c_i/(X+i)$ vanish at $1,\ldots,s+1$. Clearing poles
+leaves degree at most $s$, so the numerator is zero and each residue
+is zero. This also gives full rank.
+
+Every maximal ideal of the indicated coefficient ring gives a field
+of characteristic $p>q^2$. Indeed a field of characteristic zero
+generated as an algebra over $\mathbb Z[1/L_{q^2}]$ by one element
+cannot occur. A transcendental generator leaves a polynomial ring.
+An algebraic generator is integral after inverting a further integer,
+so every element would be integral over that enlarged localization,
+which is false for the reciprocal of a prime not inverted (clear the
+monic equation and reduce modulo that prime). In positive
+characteristic the generator must be algebraic for the same polynomial
+ring reason. Thus no maximal ideal contains all maximal minors.
+A linear combination of those minors is 1. Combining the corresponding
+adjugates times the row selection matrices gives the asserted left inverse.
+
+### Consequences for contacts
+
+Consider multiplication by $f$ in the basis $1,T,\ldots,T^{q-1}$
+modulo $T^q-y$. The columns for $T^{s-i}$ and the rows for $T^{s+a}$
+give exactly $\mathcal H(y)$. Their index differences are $a+i$
+between 1 and $q-1$. No constant or wrapped term contributes to this
+block after the initial folding.
+
+1. Let $U,V$ be polynomials of degrees at most $d\le s$, $U\ne0$.
+   Among the roots of $T^q=y\ne0$ the identity $U(x) f(x)=V(x)$
+   fails at **at least $s+1-d$** points. Otherwise multiply both sides
+   by the monic product of the linear factors of all exceptions. The
+   two new coefficients have degree at most $s$, the first remains
+   nonzero, and the identity holds in the quotient by separability.
+   The high rows of the product then contradict the left inverse.
+   No division by $U(x)$ is needed, even at its zeros.
+2. Let $B$ be any finite commutative ring in which $L_{q^2}$ is a unit.
+   For each $y\in B$ the multiplication matrix has $s+1$ unit pivots
+   in that block, after invertible row operations on the high rows.
+   Indeed decompose $B$ into its finite local factors. On each, some
+   maximal minor is a unit by reduction to the residue field. Row
+   permutation, multiplication by its inverse matrix, and elimination
+   give the desired operations, which combine componentwise. After
+   also clearing the other entries in the pivot rows and columns,
+   the determinant test reduces, up to a unit, to size $q-s-1$.
+   This applies over prime powers and over the finite lower contact
+   algebras of #856. It preserves the cokernel and the ideal of the
+   determinant. No common choice of the same minor at all primes is
+   asserted. At $s=101$ this removes **102** rows and columns in
+   each upper test, even when a lower contact has already been fixed.
+   Here the size claim concerns the remaining matrix; it is not a
+   running time claim for finding the pivots.
+
+### Two actual resultants with one contact allowed on each side
+
+Let $q$ now be an odd prime as in §5. Here is a way to use both
+blocks without introducing the extraneous value at 1. Work over
+$B=\mathbb Z/M\mathbb Z$ for any $M>1$ coprime to $L_{q^2}$.
+Assume $s\ge1$. The lower algebra has modulus $\Phi_q(T)$, with
+basis indices $0,\ldots,q-2$. The first $s$ columns of multiplication
+by $F_{q^2}$, restricted to rows $s,\ldots,q-2$, have full column
+rank at every residue field. Otherwise some $U\ne0$ and $V$ of
+degrees $<s$ satisfy $UF_{q^2}=V$ modulo $\Phi_q$. Multiplication
+by $T-1$ gives the forbidden relation in the full fibre over 1
+with both degrees at most $s$. This proves that $s$ unit pivots
+can be removed from the lower matrix. The argument covers primes
+at which $F_{q^2}(1)=0$ in the residue field.
+
+For the upper algebra take $B'=B[Y]/(\Phi_q(Y))$ and $T^q=Y$.
+The identity $\Phi_{q^2}(T)=\Phi_q(T^q)$ identifies this with the
+actual upper algebra. Remove $s+1$ unit pivots over $B'$ as above.
+Upon writing each entry as its multiplication matrix on the free
+$B$-module $B'$, all invertible operations over $B'$ remain invertible
+over $B$. Multiplication by $L_{q^2}$ is a unit throughout. The two
+remaining sizes over $B$ are consequently
+$$
+       q-1-s,\qquad (q-1)(q-s-1).
+$$
+The original total size $q^2-1$ drops by $q(s+1)-1$. In particular
+at $s=101$ this removes $102q-1$ coordinates. All unit factors must
+be retained if one needs angular components. Taking $M=p^e$ preserves
+each valuation truncated at $e$, since the determinant of multiplication
+in a monic polynomial quotient is its resultant with that polynomial
+first. Hence an odd **sum** of the two known valuations (both strictly
+below $e$) is still a witness of the kind used by
+[the full-product theorem](../../Yamamura/Research/TruncatedLogConductorProduct.lean).
+A pair of odd valuations has even sum and is not such a witness.
+
+## 7. Verification boundary and reproduction
 
 The Lean module treats the dense subspace for arbitrary linear
 constraints, mixed divisibility even at overlapping poles, the
 simultaneous auxiliary system with an arbitrary linear test, polynomial
-elimination and the two numerical budgets. The Fourier identity,
+elimination, the two numerical budgets and the passage from a family
+of polynomial multiples in a kernel to dense rows. The Fourier identity,
 the construction of the specific polynomial-part tests, the translation
-and pole argument and the application to the resultants are paper steps.
+and pole argument and the applications to the resultants and the high rows in §6 are paper steps.
 In particular the lower bound (1) is a proof candidate.
 
 Run with Lean 4.36.0, the repository Mathlib pin and Python 3.12.16:
@@ -284,6 +411,39 @@ the $t$-th roots of unity:
 | $(5,751)$ | 4 | 5 each |
 | $(7,197)$ | 7 | 7 each |
 | $(9,163)$ | 9 | one 8, seven 9 |
+
+For the same three split examples the checker lifts all 21 parents
+to the corresponding roots modulo $p^2$. It constructs each full
+multiplication matrix directly from $1+H_{q^2}$, checks the high
+block formula, and compares a direct determinant expansion with
+unit elimination and the smaller determinant. It uses $s=(q-3)/2$
+as an independent small test, outside the stated asymptotic range.
+All 21 identities hold, including two matrices singular modulo $p$.
+Two pivots require a row interchange.
+
+A further test works directly with both conductors for odd primes
+$q$. It forms the lower matrix by reducing the columns modulo
+$\Phi_q$, removes $s$ unit pivots, and takes the product of the
+compressed upper tests over the nontrivial parents. Here $s=(q-3)/2$
+again, so for $q=3$ the lower matrix is unchanged. It checks each
+result separately against the product over the corresponding lifted
+roots, **including** the LCM scaling. The entries are residues modulo
+$p^2$ for constant $1+\delta$.
+
+| $q$ | $p$ | $\delta$ | lower | upper | valuations |
+| ---: | ---: | ---: | ---: | ---: | :---: |
+| 3 | 1,531 | 0 | 793350 | 1531000 | (0,1) |
+| 3 | 9,649 | 0 | 3137311 | 90858406 | (0,0) |
+| 5 | 751 | 0 | 94626 | 295279 | (1,0) |
+| 7 | 197 | 0 | 29047 | 7269 | (0,0) |
+| 5 | 151 | −88 | 19479 | 4530 | (1,1) |
+
+At $p=9649$ the value at 1 vanishes modulo $p$ but neither resultant
+does. The last row reuses the [shifted collision](simultaneous-norm-contact.md):
+both valuations are 1 and $129\cdot30$ is a square modulo 151. The
+compression keeps the two odd valuations visible even though their
+sum is even. The changed constant makes this a test of the reduction
+only.
 
 The checks of (2) use $q=19456 k^3$ at the excluded endpoint
 $r=9k^2-16k+2$ for $2\le k\le4096$ and the separate threshold

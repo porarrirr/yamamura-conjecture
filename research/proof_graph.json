@@ -74,24 +74,46 @@
     "shared-eliminate": {
       "title": "多項式係数で主列を消去し、残りの列の次数を制限",
       "issue": 870,
-      "state": "candidate",
+      "state": "formal",
       "depends_on": [],
       "linked": [],
-      "evidence": "[平行移動と極の計数](research/strategies/overlapping-cauchy-rows.md)"
+      "module": "Yamamura.Research.OverlappingCauchyRows",
+      "declaration": "Yamamura.Research.OverlappingCauchyRows.eliminate"
     },
     "shared-power-budget": {
       "title": "平方長で非零点数の下限に使うパラメータの一様検証",
       "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OverlappingCauchyRows",
+      "declaration": "Yamamura.Research.OverlappingCauchyRows.square_parameters"
+    },
+    "shared-threshold": {
+      "title": "残余下限から各組に102点を残すための数値条件",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OverlappingCauchyRows",
+      "declaration": "Yamamura.Research.OverlappingCauchyRows.threshold_parameters"
+    },
+    "shared-shift-rank": {
+      "title": "一つの関係の多項式倍が全て消えるときの像の次元を制限",
+      "issue": 870,
       "state": "candidate",
       "depends_on": [],
       "linked": [],
       "evidence": "[平行移動と極の計数](research/strategies/overlapping-cauchy-rows.md)"
     },
-    "shared-threshold": {
-      "title": "残余下限から各組に102点を残すための数値条件",
+    "shared-shift-dense": {
+      "title": "多項式倍の消滅から非零成分の多い行を同時に選択",
       "issue": 870,
       "state": "candidate",
-      "depends_on": [],
+      "depends_on": [
+        "shared-shift-rank",
+        "shared-dense"
+      ],
       "linked": [],
       "evidence": "[平行移動と極の計数](research/strategies/overlapping-cauchy-rows.md)"
     },
@@ -108,6 +130,17 @@
       ],
       "linked": [],
       "evidence": "[平行移動と極の計数](research/strategies/overlapping-cauchy-rows.md)"
+    },
+    "shared-parent-inverse": {
+      "title": "全ての親で共通に使える調和係数行列の左逆と二導手の行列の縮小",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "shared-fibre-support",
+        "shared-shift-dense"
+      ],
+      "linked": [],
+      "evidence": "[高次の係数と左逆](research/strategies/overlapping-cauchy-rows.md)"
     },
     "odd-residual-witness": {
       "title": "残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件）",

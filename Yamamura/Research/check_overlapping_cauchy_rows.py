@@ -50,7 +50,7 @@ def check_rows():
 
 
 def check_square_contacts():
-    """The full t^2-th roots for actual constant 1 in two split examples."""
+    """The full t^2-th roots for actual constant 1 in three split examples."""
     for t, p in [(5, 751), (7, 197), (9, 163)]:
         assert p in primes(p) and (p - 1) % (t * t) == 0
         nonzero = defaultdict(int)
@@ -60,6 +60,116 @@ def check_square_contacts():
         assert len(nonzero) == t
         print("t, p, nonzero at parent 1, other counts", t, p, nonzero.pop(1),
               sorted(nonzero.values()))
+
+
+def determinant(matrix, mod):
+    """Direct determinant by expansion over column subsets, valid over rings."""
+    table = {0: 1}
+    for row_ in matrix:
+        out = defaultdict(int)
+        for mask, partial in table.items():
+            for j, entry in enumerate(row_):
+                bit = 1 << j
+                if not mask & bit:
+                    sign = (-1) ** ((mask >> j).bit_count())
+                    out[mask | bit] += sign * entry * partial
+        table = {key: z % mod for key, z in out.items()}
+    return table[(1 << len(matrix)) - 1]
+
+
+def unit_block(matrix, width, p):
+    """Remove unit pivots from the high rows and compare determinants modulo p^2."""
+    n, mod = len(matrix), p**2
+    want = determinant(matrix, mod)
+    block = matrix[width:] + matrix[:width]
+    swaps = 0
+    factor = (-1) ** (width * (n-width))
+    for j in range(width):
+        pivot = next(i for i in range(j, n-width) if block[i][j] % p)
+        if pivot != j:
+            block[j], block[pivot] = block[pivot], block[j]
+            factor *= -1
+            swaps += 1
+        z = block[j][j]
+        factor = factor * z % mod
+        inv = pow(z, -1, mod)
+        for i in range(j+1, n):
+            ratio = block[i][j] * inv % mod
+            block[i] = [(a-ratio*b) % mod for a, b in zip(block[i], block[j])]
+    rest = [r[width:] for r in block[width:]]
+    recovered = factor * determinant(rest, mod) % mod
+    assert factor % p and recovered == want
+    return recovered, swaps
+
+
+def multiplication(q, y, mod, c=1):
+    matrix = [[c * int(i == j) for j in range(q)] for i in range(q)]
+    for col in range(q):
+        for d in range(1, q*q + 1):
+            k, i = divmod(d + col, q)
+            matrix[i][col] += pow(y, k, mod) * pow(d, -1, mod)
+            matrix[i][col] %= mod
+    return matrix
+
+
+def check_blocks():
+    """Check the high submatrix and take unit pivots modulo p^2."""
+    trials = singular = swaps = 0
+    for q, p in [(5, 751), (7, 197), (9, 163)]:
+        s = (q - 3) // 2
+        mod = p**2
+        for root in range(1, p):
+            if pow(root, q, p) != 1:
+                continue
+            y = pow(root, p, mod)
+            assert pow(y, q, mod) == 1
+            matrix = multiplication(q, y, mod)
+            for a in range(1, q - s):
+                for i in range(s + 1):
+                    assert matrix[a+s][s-i] == row(a+i, q, q, y, mod)
+            det, count = unit_block(matrix, s+1, p)
+            trials += 1
+            singular += int(det % p == 0)
+            swaps += count
+    print("binomial tests, singular mod p, pivot swaps", trials, singular, swaps)
+
+
+def check_pair():
+    """Compare the two compressed determinants with actual products over roots."""
+    from math import lcm
+
+    # Final example is a change of constant, from simultaneous-norm-contact.md.
+    for q, p, shift in [(3, 1531, 0), (3, 9649, 0), (5, 751, 0),
+                        (7, 197, 0), (5, 151, -88)]:
+        assert q in primes(q) and p in primes(p) and (p-1) % (q*q) == 0
+        s, mod = (q-3)//2, p**2
+        scale = lcm(*range(1, q*q+1)) % mod
+        roots = [pow(t, p, mod) for t in range(1, p) if pow(t, q*q, p) == 1]
+        assert len(roots) == q*q and all(pow(t, q*q, mod) == 1 for t in roots)
+        parents = {pow(t, q, mod) for t in roots}
+        assert len(parents) == q
+        # Quotient by Phi_q: T^(q-1) is minus the sum of the earlier basis terms.
+        full = multiplication(q, 1, mod, 1+shift)
+        lower = [[(a-b) % mod for a, b in zip(r[:-1], full[-1][:-1])] for r in full[:-1]]
+        lo = unit_block(lower, s, p)[0] * pow(scale, q-1, mod) % mod
+        hi = pow(scale, q*(q-1), mod)
+        for y in parents - {1}:
+            mat = multiplication(q, y, mod, 1+shift)
+            hi = hi * unit_block(mat, s+1, p)[0] % mod
+        direct = [1, 1]
+        for t in roots:
+            if t == 1:
+                continue
+            i = int(t not in parents)
+            direct[i] = direct[i] * scale * (value(q*q, mod, t) + shift) % mod
+        assert [lo, hi] == direct
+        assert lo and hi  # Both valuations are strictly below 2.
+        if p == 9649:
+            assert determinant(full, mod) % p == 0 and lo % p != 0
+        if shift:
+            assert lo % p == hi % p == 0
+            assert pow((lo//p)*(hi//p), (p-1)//2, p) == 1
+        print("q, p, shift, scaled resultants mod p^2", q, p, shift, lo, hi)
 
 
 def budget(q, r, h, w, k, a):
@@ -81,4 +191,6 @@ def check_budgets():
 if __name__ == "__main__":
     check_rows()
     check_square_contacts()
+    check_blocks()
+    check_pair()
     check_budgets()

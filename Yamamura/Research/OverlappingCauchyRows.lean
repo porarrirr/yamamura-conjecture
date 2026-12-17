@@ -259,4 +259,69 @@ theorem threshold_parameters {q r : ℕ} (hq : 1284239 ≤ q) (hr : r ≤ 101) :
   · nlinarith only [hq, Nat.mul_le_mul_right q hq]
   · omega
 
+/-- If one polynomial relation of degree at most r and all its shifts
+through a are killed by L, then the image of L has dimension at most r.
+No end coefficient of the relation is prescribed. -/
+theorem shifted_rank {r a b : ℕ} (L : (Fin (r+a+1) → F) →ₗ[F] (Fin b → F))
+    (C : F[X]) (hc : C ≠ 0) (hd : C.natDegree ≤ r)
+    (h : ∀ D : F[X], D.natDegree ≤ a → ∀ hD : C*D ∈ degreeLT F (r+a+1),
+      L (degreeLTEquiv F (r+a+1) ⟨C*D, hD⟩) = 0) :
+    finrank F L.range ≤ r := by
+  let U := degreeLT F (a+1)
+  let V := degreeLT F (r+a+1)
+  have hC : C ∈ degreeLT F (r+1) := by
+    rw [degreeLT_succ_eq_degreeLE, mem_degreeLE, ← natDegree_le_iff_degree_le]
+    exact hd
+  let T : U →ₗ[F] V := {
+    toFun := fun f => ⟨C * f.val, small_prod hC f.property⟩
+    map_add' := by
+      intro f g
+      apply Subtype.ext
+      simp [mul_add]
+    map_smul' := by
+      intro t f
+      apply Subtype.ext
+      exact mul_smul_comm t C f.val }
+  let G := (degreeLTEquiv F (r+a+1)).toLinearMap ∘ₗ T
+  have hg (f : U) : G f ∈ L.ker := by
+    have hD : f.val.natDegree ≤ a := by
+      have hp := f.property
+      unfold U at hp
+      rwa [degreeLT_succ_eq_degreeLE, mem_degreeLE, ← natDegree_le_iff_degree_le] at hp
+    exact h f.val hD (small_prod hC f.property)
+  let I := G.codRestrict L.ker hg
+  have hinj : Function.Injective I := by
+    intro f g heq
+    have he : T f = T g :=
+      (degreeLTEquiv F (r+a+1)).injective (congrArg Subtype.val heq)
+    apply Subtype.ext
+    exact mul_left_cancel₀ hc (show C * f.val = C * g.val from congrArg Subtype.val he)
+  have hle := LinearMap.finrank_le_finrank_of_injective hinj
+  have he := L.finrank_range_add_finrank_ker
+  unfold U at hle
+  rw [(degreeLTEquiv F (a+1)).finrank_eq, finrank_pi, Fintype.card_fin] at hle
+  rw [finrank_pi, Fintype.card_fin] at he
+  omega
+
+/-- Turn such a relation into the dense rows used in the translated
+auxiliary system. In the application L reads a rectangle of a Hankel matrix. -/
+theorem shifted_dense [DecidableEq F] {r a b l : ℕ}
+    (L : (Fin (r+a+1) → F) →ₗ[F] (Fin b → F))
+    (x : Fin (r+a+1) → F) (hx : Function.Injective x)
+    (C : F[X]) (hc : C ≠ 0) (hd : C.natDegree ≤ r)
+    (h : ∀ D : F[X], D.natDegree ≤ a → ∀ hD : C*D ∈ degreeLT F (r+a+1),
+      L (degreeLTEquiv F (r+a+1) ⟨C*D, hD⟩) = 0) :
+    ∃ B : (Fin l → F) →ₗ[F] (Fin (r+a+1) → F),
+      (∀ c, L (B c) = 0) ∧
+      ∀ c, c ≠ 0 → r+a+1 < (Finset.univ.filter fun i => B c i ≠ 0).card + (r+l) := by
+  have hr : finrank F L.range ≤ finrank F (Fin r → F) := by
+    rw [finrank_pi, Fintype.card_fin]
+    exact shifted_rank L C hc hd h
+  obtain ⟨J,hJ⟩ := finrank_le_iff_exists_linearMap.mp hr
+  obtain ⟨B,hB,hwt⟩ := dense_kernel (l := l) x hx (J ∘ₗ L.rangeRestrict)
+  refine ⟨B, ?_, hwt⟩
+  intro c
+  have hz : L.rangeRestrict (B c) = 0 := hJ ((hB c).trans (map_zero J).symm)
+  exact congrArg Subtype.val hz
+
 end Yamamura.Research.OverlappingCauchyRows

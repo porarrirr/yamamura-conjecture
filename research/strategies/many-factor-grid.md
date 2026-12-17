@@ -782,6 +782,9 @@ of exceptional $n$ without a bound on the multiplicity of the parameter.
 For a specified prime root $q$ with $n=q^2$, the automatic cofactor
 family above contains only $W_n$ for large $q$. In particular it does
 not decide whether the two conductors of a surviving $q$ can cancel.
+The [mixed grid argument](mixed-grid-layers.md) treats the two
+layers simultaneously for all but $Q^{1/2+o(1)}$ roots in a block at
+scale $Q$. It still allows every residual root among those exceptions.
 
 ### Finite mixed-index controls
 

@@ -165,6 +165,16 @@
       "linked": [],
       "evidence": "[素数供給と例外の復元](research/strategies/many-factor-grid.md)"
     },
+    "grid-mixed-layers": {
+      "title": "m=cq（q は素数、c² ≤ H）の二層の導手を小導手で割っても分離（Q ≤ m ≤ 1.04Q の例外は Q^(1/2+o(1)) 個以下）",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "grid-exceptions"
+      ],
+      "linked": [],
+      "evidence": "[一次・二次の指数の同時評価](research/strategies/mixed-grid-layers.md)"
+    },
     "first-band-conditional": {
       "title": "二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る",
       "issue": 872,

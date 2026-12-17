@@ -17,6 +17,10 @@ $$
        \exists d\in\mathcal D:\ v_p(R_d)\ {\rm odd}}}\log p
                 \ \le\ m B L^{-1+o(1)}.                                  \tag{1}
 $$
+**Update.** [§7](#7-removing-the-final-logarithmic-loss-by-counting-small-prime-factors)
+gives a second proof with the stronger bound $O(mB/L)$ for $B\le m^{2/5-\eta}$ with fixed $0<\eta<2/5$
+and a tail estimate by the largest missing prime. It uses #1002.
+
 The number of prime factors of $m$ is unrestricted. The previous estimate
 in #982 was $O(m B^{3/2}\log(2B)\ell^8/L)$. Here a saving arises when
 $B$ grows like a positive power of $L$. In particular (1) is $o(m)$
@@ -331,6 +335,199 @@ the complement at each residual root, including roots where every upper
 factor is square. Neither the existence of a nonsquare upper product nor
 independence from the lower factors follows here. The same limitation
 applies to prime roots.
+
+## 7. Removing the final logarithmic loss by counting small prime factors
+
+This is a separate paper argument added after the first version. Concurrent
+[#1001](https://github.com/porarrirr/yamamura-conjecture/pull/1001) and
+[#1003](https://github.com/porarrirr/yamamura-conjecture/pull/1003) have
+related reductions. The stronger starting point here is
+[#1002 §§1–4, revision 4332ec56](https://github.com/porarrirr/yamamura-conjecture/blob/4332ec56119615e98c2979934a36903ec50722be/research/strategies/odd-order-support.md).
+We use its estimates below and restart its growth recursion after the
+small primes. The Lean results of §1 apply to the first argument only.
+The subsequent [revision 08b6a290 of #1002](https://github.com/porarrirr/yamamura-conjecture/blob/08b6a290fc92154af096780b0176c62fccab644c/research/strategies/odd-order-support.md)
+also removes the logarithmic factor for $B\le L$, by obtaining a totient
+weight. The small-prime count here gives decay in the largest omitted
+prime and allows a larger cutoff.
+
+**Claim.** Fix $0<\eta<2/5$. For all sufficiently large odd $m$ and $1\le B\le m^{2/5-\eta}$
+the left side of (1) is
+$$
+                             O(m B/\log m).                                \tag{10}
+$$
+In the same range, if only witnesses $d$ missing some prime of $m$
+larger than $Z\ge1$ are counted, the bound improves to
+$O((mB/L)Z^{-1/256})$. In particular the first assertion of §6 now
+holds for $B=o(L)$, with no conditions on the factorization of $m$.
+Constants in §7 may depend on $\eta$. The simultaneous cutoff in §6 still uses $B\le L$.
+
+### 7.1. The estimate at one modulus
+
+**Reset notation for §7.** Let $u$ contain the *whole prime powers*
+of $m$ at primes absent from $d$, and $M=m/u$. Write
+$N=M^2$, $l=\log M\asymp L$, $R=\operatorname{rad}(M)$,
+$J=M/R$, $W=N/R$. We have $u\le\sqrt B$ and $(u,M)=1$.
+For a prime coprime to $m$ under consideration put
+$F=\operatorname{ord}_N(p)$, $g=\operatorname{ord}_R(p)$,
+$j=F/g$. As in #1002 §1,
+$$
+                 F\text{ odd},\quad pF<BN,\quad pj^2<2B^2N .
+$$
+Indeed $N/d\le B/u^2$, and $F/f\mid N/d$ since the prime supports
+of $N,d$ agree. Apply §2 with $g'=g$ and $n=u^2N$.
+
+Choose $y$ uniformly in the odd order subgroup modulo $R$, independently
+in the local groups of sizes $h_r=(r-1)/2^{v_2(r-1)}$.
+Write $g$ for its order, $\gamma=(g,W)$, $t=g/\gamma$,
+$s=\omega(\gamma)$, $D=W/\gamma$, $r_*=\max_{r\mid R}r$ and
+$e=\sum_{r\mid R}(v_2(r-1)-1)$. The prime log weight for fixed $u$
+is bounded, for an absolute $\delta>0$, by
+$$
+ \ll BM\,\mathbb E_y\left[
+   \frac{\tau(D)}{J2^{\omega(R)+e}t}
+   \mathbb E_{j\mid D}\min(1,2Bg/j)\right]+M^{1-\delta},                    \tag{11}
+$$
+where the inner expectation uses the uniform divisor distribution.
+This is the mixed-modulus sieve of #1002 §§2,4. Specifically in the cyclic
+component of order $W$, $j$ has multiplicity $\gamma\varphi(j)$,
+which divided by $F$ is at most $1/t$. The sieve applied to each
+local-order class has interval endpoint $BN\min(1,2Bg/j)/F$.
+The discrepancy estimate there uses [Bourgain, remark (2) after
+Corollary 3](https://www.numdam.org/item/10.1016/j.crma.2007.01.019.pdf#page=3)
+at primitive frequencies. It is uniform in the interval length by
+subtracting complete periods. Thus (11) holds also for the enlarged
+range of $B$, since $\log(BN)=O(l)$ and the number of local classes
+and sieve errors are unchanged.
+
+We recall two more bounds from #1002 §4, checking the dependence on $B$:
+$$
+ \frac{2^s\tau(D)}{2^{\omega(R)}}\ll J^{3/4},\qquad
+ \mathbb E_{j\mid D}\min(1,2Bg/j)
+       \ll \frac{\log(2\gamma r_*)+\log J+\log t}{l}.                      \tag{12}
+$$
+For $r^a\parallel M$ the local contribution on the left of the first
+bound is at most $2a-1\le r^{3(a-1)/4}$ for $r\ge5$, and at most
+a constant times $3^{3(a-1)/4}$ at the single prime 3. For the second,
+put $a=\eta/4$. Since $l\ge(4/5+\eta/2)L$, we have
+$\log B\le(1/2-4a)l$. If $\log g\ge a l$ use the trivial bound.
+Otherwise $\log D\ge(1-a)l$.
+For a uniform divisor $j$ the mean of $\log j$ is $(\log D)/2$
+and its variance is at most $(\log r_*+2\log J)\log D$ by independent
+exponents. Use Chebyshev below $(1/2-2a)l$, at least $3al/2$ below
+the mean, with $\log D\le 2l$. Above that point the integrand
+is at most $2\exp(-al)\ll_\eta 1/l$.
+
+### 7.2. Extra decay from a dense set of small primes
+
+Fix any $Y\ge2$, and let $k$ count primes of $M$ up to $Y$.
+We prove that (11) is at most
+$$
+ \ll \frac{BM}{l}\min\left(1,\frac{1+\log Y}{(1+k)^{1/64}}\right)
+                      +M^{1-\delta}.                                      \tag{13}
+$$
+The minimum is useful even when $Y$ grows with $m$.
+
+List the primes of $\gamma$ increasingly as marks. Let $P_i$ be the
+product of the first $i$ marks. From the trial estimate in
+[#1002 §3](https://github.com/porarrirr/yamamura-conjecture/blob/4332ec56119615e98c2979934a36903ec50722be/research/strategies/odd-order-support.md)
+there is a nonnegative $X_0$ with $\Pr(X_0>x)\ll e^{-x}$ such that at
+each prime $r\mid R$ with $i$ marks strictly before it,
+$$
+       \log r\le\log P_i+C(i+1)^2 A,\qquad
+       A=1+e+\log J+\log t+X_0.                                           \tag{14}
+$$
+For precision, for trial $t$ the local fraction passing at this stage
+is $a_r=\gcd(h_r,tJ^2P_i)/h_r$. This is necessary even at the next mark
+since the order modulo $r$ has prime factors strictly below $r$.
+Among possible next endpoints at most $(e+1)tJ^2 2^i$ have $a_r=1$.
+At other endpoints the sum of probabilities of passing through the
+endpoint is at most one by telescoping the successive products.
+For $a_r\le1/T$ it is at most $1/(T-1)$ for $T>1$. The sum of passing
+probabilities of all possible prefixes of length $i$ is thus at most
+$H_i=\prod_{j<i}(1+(e+1)tJ^2 2^j)$. The union bound with
+$T=1+\exp(x)(1+t)^2(i+1)^2 H_i$ over all $i,t$ costs $O(e^{-x})$,
+also allowing any trial in the tail as the endpoint.
+Use the resulting threshold for the actual path and
+$r\le1+2^{1+e}tJ^2P_i T$ to obtain (14).
+
+Let $b$ be the number of marks up to $Y$. At a mark, (14) gives
+$\log P_{i+1}\le2\log P_i+C(i+1)^2 A$.
+Start this recurrence at $i=b$, using the deterministic bound
+$\log P_b\le b\log Y$. Since $\gamma\mid J^2P_s$ and (14) applies
+also to $r_*$, this gives
+$$
+  \frac{\log(2\gamma r_*)+\log J+\log t}{2^s}
+       \ll \frac{b\log Y+(b+1)^2 A}{2^b}.                                 \tag{15}
+$$
+Here $\sum_{i\ge b}(i+1)^2/2^i\ll(b+1)^2/2^b$.
+Starting instead at zero always gives the bound $O(A)$ on the left.
+By (11)–(12) the quantity to average, apart from $BM/l$, is bounded
+by the left side of (15) divided by $J^{1/4}2^e t$.
+
+Suppose $k$ is large. If any of $J,2^e,t$ exceeds $k^{1/8}$, the
+bound starting at zero gives $O(k^{-1/64}(1+X_0))$, absorbing each
+logarithm in half the corresponding denominator power. If
+$2^b\ge k^{1/4}$, (15) gives $O(k^{-1/8}(1+\log Y)(1+X_0))$.
+
+On the remaining event, fix trial values of $t$ and the set of $b$
+small marks. Every one of the $k$ local orders must divide the *same*
+$T=tJ^2P_b$, since marks above $Y$ cannot divide any of these orders.
+At most
+$$
+                 (e+1)\tau(T)\le(e+1)tJ^2 2^b
+                          \le (1+\log_2 k) k^{5/8}< k/2
+$$
+of their group sizes $h_r$ can divide $T$ for large $k$. At all
+other primes the chance of passing is at most $1/2$, independently
+for this fixed trial. There are at most
+$k^{1/8}\sum_{i\le(\log_2 k)/4}\binom{k}{i}=\exp(O(\log^2 k))$
+trials, giving probability $\ll\exp(-c k)$ for the remaining event.
+Cauchy–Schwarz and $\mathbb E(1+X_0)^2\ll1$ handle its contribution
+using the bound starting at zero. This proves (13), with small $k$
+covered by increasing the constant. No independence between $b,t,X_0$
+is assumed.
+
+### 7.3. Summing by the largest missing prime
+
+The term $u=1$ costs $O(Bm/L)$ by (13). For $u>1$ group by
+$Y/2<P^+(u)\le Y$ with $Y$ dyadic, and let $K$ count primes of
+**the original root** $m$ up to $Y$. The contribution in units
+$Bm/L$ is bounded using the weights $1/u$ from $M=m/u$.
+Each eligible $u$ is a product of entire prime powers of $m$ supported
+up to $Y$. Their unrestricted reciprocal sum is at most
+$\prod_{r\le Y}(1+1/r)\ll\log(2Y)$ over primes by Mertens' bound.
+
+* If $K<\sqrt Y$, select the largest missing prime first.
+  The reciprocal sum in this group is at most
+  $(2K/Y)\prod_{r\le Y}(1+1/r)\ll Y^{-1/2}\log(2Y)$.
+* For $K\ge\sqrt Y$, omissions with $\omega(u)>K/2$ cost at most
+  $2^{-K/2}\prod_{r\le Y}(1+2/r)\ll 2^{-K/2}\log^2(2Y)$.
+  Otherwise $k=K-\omega(u)\ge K/2$, so (13) bounds the group by
+  $O(Y^{-1/128}\log^2(2Y))$.
+
+Thus each group costs $O(Y^{-1/256})$ in these units.
+The sum is bounded, and its tail for $Y>Z$ is $O(Z^{-1/256})$.
+The errors $M^{1-\delta}$ sum to $O(\sqrt B\,m^{1-\delta})$
+after shrinking $\delta$ below one. This is negligible even for the tail
+since $Z^{1/256}\le B^{1/512}$ when $Z\le\sqrt B$.
+Restore primes of $m$ at cost $L$ under the same bounds. For
+$Z>\sqrt B$ the tail is empty. This proves (10) and the tail claim.
+
+### 7.4. A family beyond the logarithmic cutoff
+
+For any fixed $0<\sigma<1/512$ take $B=L^{1+\sigma}$ and
+$Z=\sqrt L$. Restrict $\mathcal D$ to conductors missing a prime
+$r>Z$ of $m$. The estimate is now $O(m L^{\sigma-1/512})=o(m)$.
+Under the same RH and quadratic GRH hypotheses the first-band argument
+in §6 preserves every squareclass relation on this family above $n$.
+In particular when $\sqrt L<r\le L^{(1+\sigma)/2}$ and $r\parallel m$
+the conductor $n/r^2$ is included, even though $r^2>L$. The assertion
+does not extend this cutoff to conductors retaining all primes.
+No estimate on the order above $n$ is needed for this conclusion.
+
+The gain over the cited revision of #1002 concerns a union of odd
+supports. A single nonzero coordinate surviving the complementary
+product is still required for the conjecture.
 
 ## Reproduction
 

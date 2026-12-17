@@ -192,6 +192,24 @@
       ],
       "linked": [],
       "evidence": "[平方類の関係 §6](research/strategies/omitted-orders.md)"
+    },
+    "omitted-uniform": {
+      "title": "任意の十分大きな奇数根 m で余因子 B ≤ m^(2/5−η)（固定 0 < η < 2/5） の上層の次数以下の奇付値素数の対数和を O(mB/log m) に抑え、欠落最大素因数の裾を評価する",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[#1002 の走査と篩を使用する別証明 §7](research/strategies/omitted-orders.md)"
+    },
+    "omitted-uniform-rank": {
+      "title": "RH と二次 Dirichlet GRH の下で B = o(log m) の上層、および √log m より大きい素数が欠ける §7.4 の族で非平方部分積に次数超の奇付値を対数和 ≫ m だけ残す",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "omitted-uniform"
+      ],
+      "linked": [],
+      "evidence": "[第1帯域の下限と一様評価 §§6–7](research/strategies/omitted-orders.md)"
     }
   }
 }

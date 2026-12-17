@@ -59,6 +59,46 @@
       "module": "Yamamura.Research.OddSquareReduction",
       "declaration": "Yamamura.Research.OddSquare.symmetric_prefix"
     },
+    "one-shift-tests": {
+      "title": "この判定を使う残余候補ごとに r, j, k と必要個数 R を選び、範囲内の全非零桁で Supply の個数条件を満たす検査を構成する",
+      "issue": 870,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
+    "one-shift-many": {
+      "title": "m²−1 の最初の非零桁に合う余因子から R 個以上の異なる第2帯域の証人を得る",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "one-shift-tests"
+      ],
+      "linked": [],
+      "module": "Yamamura.Research.OneShiftRigidity",
+      "declaration": "Yamamura.Research.OddSquare.OneShift.rigidity"
+    },
+    "one-shift-residual": {
+      "title": "残余根で有限個の検査が各桁の個数条件を満たせば r^(j+k) が m²−1 を割る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "one-shift-many",
+        "one-shift-tests"
+      ],
+      "linked": [
+        "one-shift-many"
+      ],
+      "module": "Yamamura.Research.OneShiftRigidity",
+      "declaration": "Yamamura.Research.OddSquare.OneShift.residual_dvd"
+    },
+    "one-shift-supply": {
+      "title": "m²−1 が指定範囲の素数を逆数和でほぼ含む場合に、固定素数 r の増大する冪まで各桁の検査を供給する",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[数体上の指標と第2帯域の篩](research/strategies/one-shift-rigidity.md)"
+    },
     "odd-residual-iff": {
       "title": "全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値",
       "issue": 1,

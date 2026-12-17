@@ -21,6 +21,12 @@
 | 別案（#223・#250）で n ≥ 8 の十分条件を二つの解析的評価と奇平方次数の残余命題に整理 (`degree-route-reduction`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 数学的証明候補 | [仮定と適用範囲](research/strategies/route-audit.md) | — |
 | 正整数 a,b,r,s で a²r b²s が非平方 ⇔ r,s を最大公約数で割った少なくとも一方に奇付値がある (`residual-parity`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ResidualParity.residual_criterion` | — |
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |
+| 素数と周波数の積による不変重みの総和の上界 (`upper-frequency-sum`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.UpperFrequency.frequency_sum` | — |
+| 法を超えない素数と周波数の積の個数上界 (`upper-frequency-count`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.UpperFrequency.frequency_bound` | `upper-frequency-sum` (参照確認済み) |
+| 二つの個数評価を仮定して M¹¹ ≤ 8¹¹ C⁷ q⁷ を導く (`upper-frequency-exponent`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.UpperFrequency.exponent_bound` | — |
+| 素数根 q の上層を割る q² 以下の素数は高々 q^(7/11+o(1)) 個 (`upper-frequency-support`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [証明案と仮定](research/strategies/upper-frequency.md) | `upper-frequency-sum` (予定), `upper-frequency-count` (予定), `upper-frequency-exponent` (予定) |
+| 三次モーメントからの選言と二つの個数評価を仮定して M⁷ ≤ 32⁷ C⁴ q⁴ を導く (`upper-cubic-exponent`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.UpperFrequency.fourth_sevenths_bound` | — |
+| 素数根 q の上層を割る q² 以下の素数は高々 q^(4/7+o(1)) 個 (`upper-cubic-support`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [三次モーメントと格子点の評価](research/strategies/upper-frequency.md) | `upper-cubic-exponent` (予定), `upper-frequency-count` (予定) |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |

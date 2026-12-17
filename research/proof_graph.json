@@ -33,6 +33,69 @@
       "depends_on": [],
       "linked": []
     },
+    "upper-frequency-sum": {
+      "title": "素数と周波数の積による不変重みの総和の上界",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.UpperFrequency",
+      "declaration": "Yamamura.Research.UpperFrequency.frequency_sum"
+    },
+    "upper-frequency-count": {
+      "title": "法を超えない素数と周波数の積の個数上界",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "upper-frequency-sum"
+      ],
+      "linked": [
+        "upper-frequency-sum"
+      ],
+      "module": "Yamamura.Research.UpperFrequency",
+      "declaration": "Yamamura.Research.UpperFrequency.frequency_bound"
+    },
+    "upper-frequency-exponent": {
+      "title": "二つの個数評価を仮定して M¹¹ ≤ 8¹¹ C⁷ q⁷ を導く",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.UpperFrequency",
+      "declaration": "Yamamura.Research.UpperFrequency.exponent_bound"
+    },
+    "upper-frequency-support": {
+      "title": "素数根 q の上層を割る q² 以下の素数は高々 q^(7/11+o(1)) 個",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "upper-frequency-sum",
+        "upper-frequency-count",
+        "upper-frequency-exponent"
+      ],
+      "linked": [],
+      "evidence": "[証明案と仮定](research/strategies/upper-frequency.md)"
+    },
+    "upper-cubic-exponent": {
+      "title": "三次モーメントからの選言と二つの個数評価を仮定して M⁷ ≤ 32⁷ C⁴ q⁴ を導く",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.UpperFrequency",
+      "declaration": "Yamamura.Research.UpperFrequency.fourth_sevenths_bound"
+    },
+    "upper-cubic-support": {
+      "title": "素数根 q の上層を割る q² 以下の素数は高々 q^(4/7+o(1)) 個",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "upper-cubic-exponent",
+        "upper-frequency-count"
+      ],
+      "linked": [],
+      "evidence": "[三次モーメントと格子点の評価](research/strategies/upper-frequency.md)"
+    },
     "odd-composite-witness": {
       "title": "残余集合の合成数 m で全導手積に奇付値の素数を見つける",
       "issue": 871,

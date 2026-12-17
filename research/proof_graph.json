@@ -59,6 +59,87 @@
       "module": "Yamamura.Research.OddSquareReduction",
       "declaration": "Yamamura.Research.OddSquare.symmetric_prefix"
     },
+    "radical-trace": {
+      "title": "負の二次体の原始座標で、法4・8と分岐素数での条件からトレースのヤコビ記号を決める",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.RadicalMajority",
+      "declaration": "Yamamura.Research.RadicalMajority.trace_sign"
+    },
+    "radical-majority": {
+      "title": "残りの積との共通付値で符号を補正し、全付値の過半を占める奇付値を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "radical-trace"
+      ],
+      "linked": [
+        "radical-trace"
+      ],
+      "module": "Yamamura.Research.RadicalMajority",
+      "declaration": "Yamamura.Research.RadicalMajority.majority"
+    },
+    "radical-count": {
+      "title": "各組が全積の奇付値の過半を占める素数を持つとき、その組数を奇付値素数の個数で抑える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.RadicalMajority",
+      "declaration": "Yamamura.Research.RadicalMajority.count"
+    },
+    "radical-imaginary": {
+      "title": "素因数の集合が同じ導手をまとめ、3 mod 4 の各素因数で相殺に必要な符号を求める",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "radical-majority"
+      ],
+      "linked": [],
+      "evidence": "[証明案・検算・依存する評価](research/strategies/radical-majority.md)"
+    },
+    "radical-real": {
+      "title": "17 mod 24 の素因数または二次非剰余の道を含む組で実二次体の平方性を制限する",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[証明案・検算・依存する評価](research/strategies/radical-majority.md)"
+    },
+    "radical-derivative": {
+      "title": "全積の奇付値素数の個数と一次係数との最大公約数から、符号条件のある導手の組数を抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "radical-imaginary",
+        "radical-real",
+        "radical-count"
+      ],
+      "linked": [],
+      "evidence": "[証明案・検算・依存する評価](research/strategies/radical-majority.md)"
+    },
+    "radical-weight": {
+      "title": "各素数の寄与の総和と一組あたりの重みの仮定から、導手の根基の積に関する下界を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.RadicalMajority",
+      "declaration": "Yamamura.Research.RadicalMajority.weighted"
+    },
+    "radical-size": {
+      "title": "分岐を含むフロベニウス軌道の重みから、一次係数との最大公約数に必要な大きさを求める",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "radical-derivative",
+        "radical-weight"
+      ],
+      "linked": [],
+      "evidence": "[証明案・検算・依存する評価](research/strategies/radical-majority.md)"
+    },
     "odd-residual-iff": {
       "title": "全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値",
       "issue": 1,

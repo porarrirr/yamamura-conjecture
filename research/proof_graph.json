@@ -68,6 +68,132 @@
       "module": "Yamamura.Research.OddSquareReduction",
       "declaration": "Yamamura.Research.OddSquare.symmetric_iff_residual"
     },
+    "band-all-resultant": {
+      "title": "基数 p の先頭桁が任意の b のとき、モニック多項式と分母を払った対数の終結式を長さ b の調和多項式へ移す",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.AllBandConductor",
+      "declaration": "Yamamura.Research.AllBandConductor.Band.resultant"
+    },
+    "band-all-subproduct": {
+      "title": "2 より大きい任意の導手を選び、その積の法 p での平方性を判定（分岐と零を含む）",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "band-all-resultant"
+      ],
+      "linked": [
+        "band-all-resultant"
+      ],
+      "module": "Yamamura.Research.AllBandConductor",
+      "declaration": "Yamamura.Research.AllBandConductor.Band.subproduct"
+    },
+    "band-all-packet": {
+      "title": "奇数 d の非自明な約数にわたる積の平方判定を、幾何多項式と調和多項式の終結式に帰着",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "band-all-resultant"
+      ],
+      "linked": [
+        "band-all-resultant"
+      ],
+      "module": "Yamamura.Research.AllBandConductor",
+      "declaration": "Yamamura.Research.AllBandConductor.Band.packet"
+    },
+    "band-all-discr": {
+      "title": "任意の先頭桁で全積の有限体判定から奇平方次数の判別式非平方性を導く",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "band-all-packet"
+      ],
+      "linked": [
+        "band-all-packet"
+      ],
+      "module": "Yamamura.Research.AllBandConductor",
+      "declaration": "Yamamura.Research.AllBandConductor.Band.nonsquare"
+    },
+    "band-all-iff": {
+      "title": "奇平方全体の対称群と、全ての先頭桁判定を通過する残余根での非平方性の同値",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "odd-residual-iff",
+        "band-all-discr"
+      ],
+      "linked": [
+        "odd-residual-iff",
+        "band-all-discr"
+      ],
+      "module": "Yamamura.Research.AllBandConductor",
+      "declaration": "Yamamura.Research.AllBandConductor.symmetric_iff_survives"
+    },
+    "band-all-tower": {
+      "title": "調和多項式が 1 で消えないとき、判定を全ての p 冪倍に移し対称群を証明",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "band-all-discr"
+      ],
+      "linked": [
+        "band-all-discr"
+      ],
+      "module": "Yamamura.Research.AllBandConductor",
+      "declaration": "Yamamura.Research.AllBandConductor.Band.tower"
+    },
+    "band-all-compressed": {
+      "title": "モニックな同伴多項式を法とする任意の剰余で奇数長の判定が可能",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.AllBandConductor",
+      "declaration": "Yamamura.Research.AllBandConductor.compressed"
+    },
+    "band-all-remainder": {
+      "title": "調和多項式の分解なしに、多項式除算の余りだけで平方判定",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "band-all-compressed"
+      ],
+      "linked": [
+        "band-all-compressed"
+      ],
+      "module": "Yamamura.Research.AllBandConductor",
+      "declaration": "Yamamura.Research.AllBandConductor.remainder_test"
+    },
+    "band-four-47-iff": {
+      "title": "47 の第4帯域判定を全奇平方で分類し、平方になる根を法 23 の 7 剰余に限定",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "band-all-compressed"
+      ],
+      "linked": [
+        "band-all-compressed"
+      ],
+      "module": "Yamamura.Research.FourthBand47",
+      "declaration": "Yamamura.Research.FourthBand47.classify"
+    },
+    "band-four-47-tower": {
+      "title": "47 の第4帯域で残る 16 剰余の根と全ての 47 冪倍の対称群を証明",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "band-four-47-iff",
+        "band-all-tower"
+      ],
+      "linked": [
+        "band-four-47-iff",
+        "band-all-tower"
+      ],
+      "module": "Yamamura.Research.FourthBand47",
+      "declaration": "Yamamura.Research.FourthBand47.symmetric"
+    },
     "conductor-odd": {
       "title": "全導手積の奇付値から奇平方次数の判別式非平方性を導く",
       "issue": 1,

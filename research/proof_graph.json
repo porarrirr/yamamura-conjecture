@@ -193,6 +193,55 @@
       "linked": [],
       "evidence": "[証明案と適用範囲](research/strategies/triangular-harmonic-shifts.md)"
     },
+    "orbit-depth-total": {
+      "title": "部分群の全平行移動で付値の和を数えると各項は部分群の位数と同じ回数だけ現れる",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.TriangularHarmonicShifts",
+      "declaration": "Yamamura.Research.TriangularHarmonicShifts.orbit_total"
+    },
+    "orbit-depth-support": {
+      "title": "全ての平行移動で部分群上の和が正なら正の項は少なくとも指数個",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "orbit-depth-total"
+      ],
+      "linked": [
+        "orbit-depth-total"
+      ],
+      "module": "Yamamura.Research.TriangularHarmonicShifts",
+      "declaration": "Yamamura.Research.TriangularHarmonicShifts.orbit_support"
+    },
+    "orbit-depth-exact": {
+      "title": "付値を保つ平行移動と部分群で全体を覆えば、任意の一つの部分群和の指数倍が全付値",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "orbit-depth-total"
+      ],
+      "linked": [
+        "orbit-depth-total"
+      ],
+      "module": "Yamamura.Research.TriangularHarmonicShifts",
+      "declaration": "Yamamura.Research.TriangularHarmonicShifts.orbit_exact"
+    },
+    "triangular-pair-content": {
+      "title": "q−1 = 2ᵃr の対象範囲で下層の部分群積の係数の最大公約数は次数以下の素因数を持たず、位数が r の倍数なら両層の付値を厳密に復元",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "orbit-depth-support",
+        "orbit-depth-exact",
+        "triangular-harmonic-roots",
+        "triangular-index-eight",
+        "triangular-index-four"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/triangular-harmonic-shifts.md)"
+    },
     "first-band-finite": {
       "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
       "issue": 872,

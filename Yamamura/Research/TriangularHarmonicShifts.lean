@@ -11,7 +11,8 @@ import Mathlib.Tactic.Ring
 The exponent sets are unions, so repetitions from collisions between
 the shifts have already been removed. Their increments decrease, giving
 a lower bound on all the triangular layers at once and an upper bound on
-the residues used at each derivative order.
+the residues used at each derivative order. The final section counts
+conjugates and depths in products over a subgroup.
 -/
 
 @[expose] public section
@@ -213,5 +214,61 @@ theorem prime_index {q g j : ℕ} (hq : 1284239 ≤ q)
     norm_num [min_def]; omega
   refine ⟨1250, 90, 27, 921, ?_⟩
   norm_num [min_def]; omega
+
+section Orbits
+
+variable {G U : Type*} [CommGroup G] [Fintype G] [Group U] [Fintype U]
+  (ι : U →* G) {r : ℕ} (w : G → ℕ)
+
+/-- In the application, w is the depth at one conjugate. The sum on
+each translate is the depth of the product over the subgroup. -/
+theorem orbit_total :
+    ∑ x : G, ∑ u : U, w (x * ι u) = Fintype.card U * ∑ x : G, w x := by
+  rw [sum_comm]
+  simp_rw [show ∀ u : U, (∑ x : G, w (x * ι u)) = ∑ x : G, w x from
+    fun u ↦ Equiv.sum_comp (Equiv.mulRight (ι u)) w]
+  rw [sum_const, card_univ, smul_eq_mul]
+
+/-- Any common lower bound on the depths of all these products costs
+at least r times that much in the full resultant. -/
+theorem orbit_bound (hr : Fintype.card G = r * Fintype.card U)
+    {c : ℕ} (hc : ∀ x : G, c ≤ ∑ u : U, w (x * ι u)) :
+    r * c ≤ ∑ x : G, w x := by
+  have hs := sum_le_sum (s := univ) fun x _ ↦ hc x
+  rw [sum_const, card_univ, smul_eq_mul, orbit_total, hr, mul_comm r, mul_assoc] at hs
+  exact Nat.le_of_mul_le_mul_left hs Fintype.card_pos
+
+/-- When every translate hits the support, there are at least r
+distinct positive-depth entries, regardless of their multiplicities. -/
+theorem orbit_support (hr : Fintype.card G = r * Fintype.card U)
+    (hc : ∀ x : G, 0 < ∑ u : U, w (x * ι u)) :
+    r ≤ #{x : G | 0 < w x} := by
+  rw [card_filter]
+  refine le_trans (Nat.mul_one r).symm.le (orbit_bound ι
+    (fun x ↦ if 0 < w x then 1 else 0) hr ?_)
+  intro x
+  have hex : ∃ u : U, 0 < w (x * ι u) := by
+    by_contra! hn
+    have hz := sum_eq_zero (s := univ) fun u _ ↦ Nat.eq_zero_of_le_zero (hn u)
+    exact (hc x).ne' hz
+  obtain ⟨u, hu⟩ := hex
+  exact sum_pos' (fun i _ ↦ Nat.zero_le _) ⟨u, mem_univ _, by simp [hu]⟩
+
+/-- If translations preserving the weights together with the subgroup
+cover G, every product has the same depth and the bound is exact. -/
+theorem orbit_exact (hr : Fintype.card G = r * Fintype.card U)
+    (ht : ∀ x : G, ∃ v : U, ∀ z : G, w (x * z) = w (ι v * z)) (a : G) :
+    r * (∑ u : U, w (a * ι u)) = ∑ x : G, w x := by
+  have h (x : G) : (∑ u : U, w (x * ι u)) = ∑ u : U, w (ι u) := by
+    obtain ⟨v, hv⟩ := ht x
+    simp_rw [hv, ← map_mul]
+    exact Equiv.sum_comp (Equiv.mulLeft v) (fun u ↦ w (ι u))
+  have hs := orbit_total ι w
+  simp_rw [h] at hs
+  rw [sum_const, card_univ, smul_eq_mul, hr, mul_comm r, mul_assoc] at hs
+  rw [h]
+  exact Nat.eq_of_mul_eq_mul_left Fintype.card_pos hs
+
+end Orbits
 
 end Yamamura.Research.TriangularHarmonicShifts

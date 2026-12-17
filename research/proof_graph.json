@@ -93,36 +93,6 @@
       "module": "Yamamura.Research.OddSquareConductor",
       "declaration": "Yamamura.Research.OddSquare.symmetric_of_conductor_witness"
     },
-    "first-band-finite": {
-      "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
-      "issue": 872,
-      "state": "formal",
-      "depends_on": [],
-      "linked": [],
-      "module": "Yamamura.Research.EffectiveGrhNonsquare",
-      "declaration": "Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved"
-    },
-    "explicit-estimates": {
-      "title": "既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する",
-      "issue": 872,
-      "state": "open",
-      "depends_on": [],
-      "linked": []
-    },
-    "first-band-conditional": {
-      "title": "二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る",
-      "issue": 872,
-      "state": "formal",
-      "depends_on": [
-        "explicit-estimates",
-        "first-band-finite"
-      ],
-      "linked": [
-        "first-band-finite"
-      ],
-      "module": "Yamamura.Research.EffectiveGrhNonsquare",
-      "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
-    },
     "triple-value": {
       "title": "各導手の局所付値表を仮定し、二つの位数とその最小公倍数の指示関数の和に偶数を加えて全積の付値を表す",
       "issue": 871,
@@ -186,6 +156,36 @@
       ],
       "linked": [],
       "evidence": "[三つの位数と全導手積の奇付値](research/strategies/odd-triple-digits.md)"
+    },
+    "first-band-finite": {
+      "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.EffectiveGrhNonsquare",
+      "declaration": "Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved"
+    },
+    "explicit-estimates": {
+      "title": "既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する",
+      "issue": 872,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
+    "first-band-conditional": {
+      "title": "二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "explicit-estimates",
+        "first-band-finite"
+      ],
+      "linked": [
+        "first-band-finite"
+      ],
+      "module": "Yamamura.Research.EffectiveGrhNonsquare",
+      "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
     }
   }
 }

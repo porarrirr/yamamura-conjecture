@@ -274,3 +274,26 @@ box argument are still outside Lean. The first remaining arithmetic
 problem is to find a surviving odd valuation when neither row group
 applies. The finite-prime avoidance statement alone does not imply
 anything about that complement.
+
+### Direct controls without the second coefficient formula
+
+Run `python3 Yamamura/Research/check_odd_triple_resultants.py`
+with Python 3.12.16 and SymPy 1.14.0. At $(p,m)=(331,21945),(439,110595)$
+and $(13,93)$ the script evaluates the individual resultants with second
+argument $p^e F_n$ modulo $p^2$, reducing exponents modulo each conductor.
+Its unit scaling from $A_n$ preserves valuations. The residues in increasing
+order of conductor are respectively $(93011,85398,58918)$ for $15,55,165$,
+$(17121,25462,104482)$ for $3,73,219$, and $156$ for $3$.
+Each is divisible by $p$ exactly once. In each case the gcd of
+$H_j/X$ and $X^n-1$ has degree equal to the number of these nonunit
+conductors, and $p\nmid n$. Thus there are no further nonunit conductors.
+
+For $m=55$, the script forms **every** coefficient of $A_{3025}$ and
+checks $A_{3025}(X)\equiv P(X^{121})\pmod{121}$. It verifies
+$P(1)\equiv3\bmod11$ and
+$\operatorname{Res}(1+X+\cdots+X^{24},P)\equiv22\bmod121$.
+The sum of the nonnegative valuations at the nonidentity 25th roots
+is one. Each value therefore has valuation at most one, preserved
+under the congruence modulo $11^2$ at all 121 preimages. The preimages
+of 1 contribute only units. This independently gives $v_{11}(W)=121$.
+These four checks do not assert residual membership.

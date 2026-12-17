@@ -293,6 +293,16 @@
       ],
       "linked": [],
       "evidence": "[紙上の証明と有限検算](research/strategies/actual-relative-degree.md)"
+    },
+    "signed-power-escape": {
+      "title": "m = 3^(15+5t) 5^(5t−9) で全導手積の 11 進付値 1 と第3四分区間を保ち、増大する範囲の第2帯域判定を避ける指数を下から数える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "signed-power-digits"
+      ],
+      "linked": [],
+      "evidence": "[第5節の個数評価と端点検算](research/strategies/actual-relative-degree.md)"
     }
   }
 }

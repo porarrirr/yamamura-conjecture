@@ -44,6 +44,7 @@
 | 奇数 m ≥ 3 で同符号条件と上限内の積の奇付値から次数 m² の対称群を得る (`signed-power-galois`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.SmallPrimeConductor.symmetric_of_low` | `signed-power-low` (参照確認済み), `conductor-odd` (参照確認済み) |
 | n = 3ᵃ で 1 < d ∣ n、p ≤ n、p ∣ R_d(n) なら 3d < n、さらに p² ≤ n なら 2d² < n (`ternary-upper-cut`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.SmallPrimeConductor.ternary_cut` | `signed-power-cut` (参照確認済み) |
 | m = 3ᵃ5ᶜ（a,c ≥ 1）で全導手積の 11 進付値が 1 となる先頭 2 桁を分類し、第3四分区間内の指数の相対密度を計算 (`signed-power-digits`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [紙上の証明と有限検算](research/strategies/actual-relative-degree.md) | `signed-power-low` (予定) |
+| m = 3^(15+5t) 5^(5t−9) で全導手積の 11 進付値 1 と第3四分区間を保ち、増大する範囲の第2帯域判定を避ける指数を下から数える (`signed-power-escape`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [第5節の個数評価と端点検算](research/strategies/actual-relative-degree.md) | `signed-power-digits` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

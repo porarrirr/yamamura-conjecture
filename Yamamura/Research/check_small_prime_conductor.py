@@ -6,7 +6,8 @@ local norms up to multiplication by an 11-adic unit.
 """
 
 from functools import cache
-from math import log, prod
+from fractions import Fraction
+from math import isqrt, log, prod
 
 P = 11
 Q = P**2
@@ -104,6 +105,46 @@ def norm5(n):
                 for r in range(1, 5)) % Q
 
 
+def check_ray(one):
+    # Constant in n = C * 15^(10t). All end point tests are rational.
+    c = Fraction(3**30, 5**18)
+    assert 53**1024 * 23 < c**1024 and c**1024 * 23 < 55**1024
+    assert 2 * 29 > c > 3
+    for r in (7, 13, 17):
+        u = r
+        while u*r <= 53:
+            u *= r
+        assert 55 < 2*u or (3*u < 53 and 55 < 2*r*u)
+    for r, period, residue, value in ((5, 4, 1, 4), (19, 18, 9, 0), (23, 11, 3, 4)):
+        assert 3**50 * 5**2 % period == residue  # t = 2
+        assert (residue * 15**10) % period == residue
+        assert pow(2, period, r) == 1
+        assert 3 * (pow(2, residue, r) + 1) % r == value
+    rho = c**2 / 6
+    alpha = log(c/3) / log(rho)
+    print("limit box width", alpha, "reciprocal", 1/alpha,
+          "range coefficient", 1/log(1/alpha))
+
+    n = 3**300 * 5**252  # t = 27
+    assert 6 * 2**1058 < n < 7 * 2**1058
+    t, b = leading(n)
+    assert t == P**306 and b == 4 and n // (t // P) == 44 and 44 in one
+    assert norm5(n) and norm5(n) % P == 0
+    for r in range(5, 1088, 2):
+        if any(r % j == 0 for j in range(2, isqrt(r) + 1)):
+            continue
+        e, u = 1, r
+        while u*r <= n:
+            e, u = e + 1, u*r
+        if n // u == 2:
+            z = 3 * (pow(2, n, r) + 1) % r
+            if pow(z, (r - 1) // 2, r) == r - 1:
+                assert (r, e, z) == (1087, 105, 776)
+                print("t = 27 first Detects", r, e, z, "normalized R5 mod 121", norm5(n))
+                return
+    raise AssertionError("No witness found for t = 27")
+
+
 def main():
     assert P % 3 != P % 5 and Q % 15 == 1
     table = {}
@@ -122,6 +163,7 @@ def main():
     print("valuation one:", one)
     density = sum(log((u + 1) / u, P) for u in one)
     print("relative density in Q3:", density, "joint density:", density * log(7/6, 2))
+    check_ray(one)
     total = outside = contacts = 0
     for a in range(1, 11):
         for c in range(1, 11):

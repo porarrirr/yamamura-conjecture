@@ -102,7 +102,7 @@ def check(m):
     print("exact",m,W.bit_length(),W.gcd(J),result)
 
 
-def dyadic_real(m,q):
+def dyadic_real(m,q,switch=None):
     # Check the paired real norm directly in each cyclotomic quotient.
     n = m*m
     M = 1 << (n.bit_length()-1)
@@ -112,23 +112,35 @@ def dyadic_real(m,q):
     for r,ds in groups(m).items():
         if r%q:
             continue
-        total = 1
+        total, period = 1, 0
         for d in ds:
             h = Poly.cyclotomic(d)
             phi = nmod_poly([int(a)%8 for a in h],8)
+            generator = sum(d//(p**e) for p,e in factors(d).items()) % d
+            assert gcd(generator,d) == 1
             w = [0]*d
             w[0] = 1
             for a in range(1,d):
-                if gcd(a,d) == 1 and Z(a).jacobi(q) == 1:
+                if gcd(a,d) == 1 and Z(a).jacobi(q) == (-1 if d == switch else 1):
                     for k in (3,4):
-                        j = (M//4 * a*k) % d
+                        j = (M//4 * a*k*generator) % d
                         w[j] ^= 4
             rem = nmod_poly(w,8) % phi
-            assert rem.degree() == 0
+            # A single conductor can carry a nonrational Gaussian period.
+            # Express it in the common basis 1, eta at the standard q-th root.
+            if rem.degree() > 0:
+                eta4 = [0]*d
+                for j in range(1,q):
+                    if Z(j).jacobi(q) == 1:
+                        eta4[(d//q)*j] = 4
+                rem = (rem - nmod_poly(eta4,8)) % phi
+                period ^= 1
+            assert rem.degree() == 0 and int(rem[0]) in (1,5)
             total = total*int(rem[0]) % 8
-        assert total == 5
+        assert period == 0
+        assert total == (1 if switch == 51 and r == 51 else 5)
         count += 1
-    print("real mod 8",m,q,count)
+    print("real mod 8",m,q,count,switch)
 
 
 def ramified():
@@ -191,4 +203,6 @@ if __name__ == "__main__":
                     dyadic_real(m,q)
     path_case(325,[5,13])
     dyadic_real(325,65)
+    dyadic_real(459,17)
+    dyadic_real(459,17,switch=51)
     path_case(58865,[5,193,61])

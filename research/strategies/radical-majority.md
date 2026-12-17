@@ -167,12 +167,16 @@ The resulting sum is $\pm\mu(D)$, odd. In particular
 $$
                     C\equiv5\bmod8\mathcal O_K. \tag{4}
 $$
-The choice of primitive roots for this computation can be made compatible
-by decomposing each root into prime-power factors. Changing a projection
-to the conjugate leaves (4) unchanged for the whole product when all
-choices use the same subfield embedding. Equivalently one may take
-$\zeta_d$ to be the product of the chosen primitive prime-power roots
-from the outset, as we do here.
+For clarity on orientations, fix one primitive root for every prime
+power, taking $\zeta_d$ to be the product of these roots for the exact
+prime powers in $d$. Use this choice in $C(Z)$ throughout §4. In this
+convention the half condition on the $D$-part is independent of the
+outside prime powers. Simultaneously conjugating the entire product is
+also valid. An independent switch at a single $d$ need not preserve (4)
+when $3\mid r$. For instance switching just $d=51$ when $r=51,D=17$
+changes the sum modulo 2 by $c_{51}(3)+c_{51}(4)=-1$, where $c_d$
+is the Ramanujan sum. The needed orientation is a free choice because
+$R_r(Z)$ is unchanged by it.
 
 We claim $R_r$ cannot be a square if $C$ has content one.
 Suppose $R_r=s^2$ with $s>0$. The two real values of $C$ are positive
@@ -297,7 +301,8 @@ quotient at $m=7,21$. The respective full products have 3425 and
 pass. The two choices at $r=21$ count only once, giving lower bounds
 1 and 3 on distinct odd valuations. The same script checks (4) by
 the paired residue sum for every applicable single prime at odd
-$m\le200$ in the quarter ($41,113,119$), and for $D=65$ at $m=325$.
+$m\le200$ in the quarter ($41,113,119$), and for $D=65$ at $m=325$. At $m=459$ it checks both the compatible product
+for $D=17,r=51$ and the effect of switching only $d=51$.
 It exhausts the multiplier cuts for the paths $5,13$ at $325$ and
 $5,193,61$ at $58865$. It does not compute the derivative gcds of
 these larger inputs. For a ramified check at $m=117$, the $r=3$

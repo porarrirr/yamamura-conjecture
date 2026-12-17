@@ -30,6 +30,14 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 有限可換群上で行を固定する平行移動を一つでも差分に含めれば行は消える (`split-stabilizer`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.SplitOrderFilter.vanish` | — |
+| 有限可換群上で k 回の差分による絶対値和の増加を 2ᵏ 倍以下に抑える (`split-variation`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.SplitOrderFilter.mass_le` | — |
+| 非分解行の被覆と行ごとの上界から、差分の絶対値和を分解行と平行移動の共通部分で評価 (`split-truncation`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.SplitOrderFilter.truncate` | `split-stabilizer` (参照確認済み), `split-variation` (参照確認済み) |
+| 有限可換群上で v(tx)=v(x)+v(ux) なら v(u³x)=v(x) (`split-period`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.SplitOrderFilter.period_three` | — |
+| u の位数が 3 と互いに素なら、平行移動による 1+u−t の核は零 (`split-injective`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.SplitOrderFilter.trivial_kernel` | `split-period` (参照確認済み) |
+| n=q^(2ν) の最大導手で ℓ∣ord_q(p) の全付値の対数和を O(n²/min(ℓ,⌊(log q)^(1/8)⌋)) に抑える（ℓ は q−1 の奇素因数） (`split-order-intersection`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [補間と共通イデアル §§1–4](research/strategies/split-order-intersections.md) | — |
+| 素数冪の根で完全分解部分から共役・下層の重複を引いた U の下界を全指数で同時に得る (`split-tower-bound`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [有限差分と分母の比較 §5](research/strategies/split-order-intersections.md) | `split-truncation` (予定), `split-injective` (予定), `split-order-intersection` (予定) |
+| X<q≤2X の素数平均で sup_{ν≥1} q^(4ν)/log U の任意の固定正次数モーメントを一様に抑える (`split-tower-moments`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [素数平均 §6](research/strategies/split-order-intersections.md) | `split-tower-bound` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

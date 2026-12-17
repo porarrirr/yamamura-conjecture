@@ -122,6 +122,121 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "clipped-concavity": {
+      "title": "単射な線形写像によるシフトで、生成空間の次元の増分は非増加",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ClippedRowRank",
+      "declaration": "Yamamura.Research.ClippedRowRank.shift_concavity"
+    },
+    "clipped-deficit": {
+      "title": "次元の増分が非増加で後に全次元に達する列は、欠損数以下のステップで全次元に達する",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ClippedRowRank",
+      "declaration": "Yamamura.Research.ClippedRowRank.fill"
+    },
+    "clipped-shift-rank": {
+      "title": "初期の次元下界から 3k+1 回のシフトで全次元を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "clipped-concavity",
+        "clipped-deficit"
+      ],
+      "linked": [
+        "clipped-concavity",
+        "clipped-deficit"
+      ],
+      "module": "Yamamura.Research.ClippedRowRank",
+      "declaration": "Yamamura.Research.ClippedRowRank.clipped_rank"
+    },
+    "clipped-bezout": {
+      "title": "互いに素な二行の通常シフトは十分先で指定次数未満の多項式空間を含む",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ClippedRowRank",
+      "declaration": "Yamamura.Research.ClippedRowRank.eventual"
+    },
+    "clipped-polynomial-fill": {
+      "title": "長さの異なる多項式行から、互いに素な二行と中央の階数下界により全列階数を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "clipped-shift-rank",
+        "clipped-bezout"
+      ],
+      "linked": [
+        "clipped-shift-rank",
+        "clipped-bezout"
+      ],
+      "module": "Yamamura.Research.ClippedRowRank",
+      "declaration": "Yamamura.Research.ClippedRowRank.polynomial_fill"
+    },
+    "clipped-compression": {
+      "title": "先頭桁 b の t 行の共通因子の次数を全標数 p>b で重み付き合算し O((b²/t³) log(2t)) に抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "clipped-polynomial-fill"
+      ],
+      "linked": [],
+      "evidence": "[調和和の通常シフトと上位導手](research/strategies/clipped-row-compression.md)"
+    },
+    "clipped-split": {
+      "title": "3 冪次数の上位導手で余因子が小さいとき、次数以下の全素因数が完全分解する",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "clipped-compression"
+      ],
+      "linked": [],
+      "evidence": "[調和和の通常シフトと上位導手](research/strategies/clipped-row-compression.md)"
+    },
+    "clipped-five": {
+      "title": "K ≥ 17、n = 3^K の上位5導手で次数以下の素因数を 1 + ad（a は偶数、a ≤ n/(2d)）に絞る",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[調和和の通常シフトと上位導手](research/strategies/clipped-row-compression.md)"
+    },
+    "clipped-signs": {
+      "title": "任意の偶数指数の等差数列で上位・下位各 H 導手と全積の全符号を実現し、上位の素因数を次数超に限定",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "clipped-split"
+      ],
+      "linked": [],
+      "evidence": "[調和和の通常シフトと上位導手](research/strategies/clipped-row-compression.md)"
+    },
+    "clipped-four-sieve": {
+      "title": "K が法12で 2,4,6,8 のとき、4候補の平方自由部分を法8と法13の条件から除く",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.TernaryFour",
+      "declaration": "Yamamura.Research.TernaryFour.square_of_top_four"
+    },
+    "clipped-four-transfer": {
+      "title": "K ≥ 17 が法12で 2,4,6,8 のとき、上位4導手の任意の部分積の平方判定を次数超の素数に限定",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "clipped-five",
+        "clipped-four-sieve"
+      ],
+      "linked": [],
+      "evidence": "[調和和の通常シフトと上位導手](research/strategies/clipped-row-compression.md)"
     }
   }
 }

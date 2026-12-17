@@ -30,6 +30,17 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 単射な線形写像によるシフトで、生成空間の次元の増分は非増加 (`clipped-concavity`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.ClippedRowRank.shift_concavity` | — |
+| 次元の増分が非増加で後に全次元に達する列は、欠損数以下のステップで全次元に達する (`clipped-deficit`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.ClippedRowRank.fill` | — |
+| 初期の次元下界から 3k+1 回のシフトで全次元を得る (`clipped-shift-rank`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.ClippedRowRank.clipped_rank` | `clipped-concavity` (参照確認済み), `clipped-deficit` (参照確認済み) |
+| 互いに素な二行の通常シフトは十分先で指定次数未満の多項式空間を含む (`clipped-bezout`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.ClippedRowRank.eventual` | — |
+| 長さの異なる多項式行から、互いに素な二行と中央の階数下界により全列階数を得る (`clipped-polynomial-fill`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.ClippedRowRank.polynomial_fill` | `clipped-shift-rank` (参照確認済み), `clipped-bezout` (参照確認済み) |
+| 先頭桁 b の t 行の共通因子の次数を全標数 p>b で重み付き合算し O((b²/t³) log(2t)) に抑える (`clipped-compression`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [調和和の通常シフトと上位導手](research/strategies/clipped-row-compression.md) | `clipped-polynomial-fill` (予定) |
+| 3 冪次数の上位導手で余因子が小さいとき、次数以下の全素因数が完全分解する (`clipped-split`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [調和和の通常シフトと上位導手](research/strategies/clipped-row-compression.md) | `clipped-compression` (予定) |
+| K ≥ 17、n = 3^K の上位5導手で次数以下の素因数を 1 + ad（a は偶数、a ≤ n/(2d)）に絞る (`clipped-five`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [調和和の通常シフトと上位導手](research/strategies/clipped-row-compression.md) | — |
+| 任意の偶数指数の等差数列で上位・下位各 H 導手と全積の全符号を実現し、上位の素因数を次数超に限定 (`clipped-signs`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [調和和の通常シフトと上位導手](research/strategies/clipped-row-compression.md) | `clipped-split` (予定) |
+| K が法12で 2,4,6,8 のとき、4候補の平方自由部分を法8と法13の条件から除く (`clipped-four-sieve`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TernaryFour.square_of_top_four` | — |
+| K ≥ 17 が法12で 2,4,6,8 のとき、上位4導手の任意の部分積の平方判定を次数超の素数に限定 (`clipped-four-transfer`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [調和和の通常シフトと上位導手](research/strategies/clipped-row-compression.md) | `clipped-five` (予定), `clipped-four-sieve` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

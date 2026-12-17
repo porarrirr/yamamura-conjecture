@@ -22,6 +22,16 @@
 | 正整数 a,b,r,s で a²r b²s が非平方 ⇔ r,s を最大公約数で割った少なくとも一方に奇付値がある (`residual-parity`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ResidualParity.residual_criterion` | — |
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
+| 冪零な元が生成する核を通して、剰余体上の全射を持ち上げる (`odd-contact-rows`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddContactForests.solve_rows` | — |
+| 選んだ全ての行を同時に零にし、各導手の係数の偶奇を保つ (`odd-contact-lift`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddContactForests.lift_kernel` | `odd-contact-rows` (参照確認済み) |
+| 隣り合う共役の積を 2 冪回反復した結果を平方因子まで決定する (`odd-contact-pair`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddContactForests.iterate_pair` | — |
+| ノルム −1 のない巡回 2 冪拡大で最後の非平方から有理平方類を得る (`odd-contact-descent`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddContactForests.rational_companion` | `odd-contact-pair` (参照確認済み) |
+| 局所の付値列と非平方条件を仮定し、指定行の消去を保って有理平方類に降下する (`odd-contact-erase`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddContactForests.erase_and_descend` | `odd-contact-lift` (参照確認済み), `odd-contact-descent` (参照確認済み) |
+| 対の重みが小さい有限表で和が奇数の列を得る (`odd-contact-column`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddContactBudget.odd_column` | — |
+| 全積と同じ列の偶奇と各組の下界、対の重みの上界から判別式の非平方性と対称群を得る (`odd-contact-symmetric`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddContactBudget.symmetric_of_budget` | `odd-contact-column` (参照確認済み), `conductor-odd` (参照確認済み) |
+| 第3四分位の合成数根で、RH と Dirichlet GRH の下で全積が平方なら独立な偶数行を消した後も対の対数和が max(1,2^ω(m)−2)√m/16 以上 (`odd-contact-cost`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [同時消去と必要な奇付値](research/strategies/odd-contact-forests.md) | `odd-contact-erase` (予定), `odd-contact-column` (予定) |
+| 素数根で共通の商を持つ全ての奇付値対を消した後の対の重みの下界（RH・Dirichlet GRH、2 部分に依存） (`odd-contact-two`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [同時消去と必要な奇付値](research/strategies/odd-contact-forests.md) | `odd-contact-erase` (予定) |
+| 3 冪根の同じ三導手で、同時に消せる三組と必ず一組残る三組を 13 での全積の奇付値とともに実現 (`odd-contact-triangles`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [同時消去と必要な奇付値](research/strategies/odd-contact-forests.md) | — |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |
 | 全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値 (`odd-residual-iff`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_iff_residual` | — |

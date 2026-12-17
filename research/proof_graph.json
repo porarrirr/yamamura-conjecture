@@ -134,6 +134,16 @@
       "linked": [],
       "evidence": "[証明案と検算](research/strategies/split-prime-packing.md)"
     },
+    "packing-rational": {
+      "title": "全導手の有理付値行列の標数零の階数を約数個数の半分まで漸近的に評価",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "packing-box"
+      ],
+      "linked": [],
+      "evidence": "[証明案 §8](research/strategies/split-prime-packing.md)"
+    },
     "packing-orientation": {
       "title": "素数根で下層と上層の相対ノルムの付値差を法 q の分解素数上で全方向に評価",
       "issue": 870,

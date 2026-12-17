@@ -31,6 +31,7 @@
 | 導手ごとに係数範囲が異なる箱を詰め、指標体の次数を消去 (`packing-box`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.SplitPrimePacking.box_bound` | `packing-balls` (参照確認済み) |
 | 第2帯域と原始素因数で相対ノルムの短い積を分離し、第1帯域で付値差を評価 (`packing-separation`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と検算](research/strategies/split-prime-packing.md) | — |
 | 奇平方の約数の個数に比例する数の導手を異なる分解素数に対応させる (`packing-rank`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と検算](research/strategies/split-prime-packing.md) | `packing-separation` (予定), `packing-box` (予定) |
+| 全導手の有理付値行列の標数零の階数を約数個数の半分まで漸近的に評価 (`packing-rational`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案 §8](research/strategies/split-prime-packing.md) | `packing-box` (予定) |
 | 素数根で下層と上層の相対ノルムの付値差を法 q の分解素数上で全方向に評価 (`packing-orientation`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [証明案と検算](research/strategies/split-prime-packing.md) | `packing-separation` (予定) |
 | 増大する余因子で上位相対ノルムの完全分解部分から下層との重複を除く (`packing-mixed`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と検算](research/strategies/split-prime-packing.md) | `packing-separation` (予定) |
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |

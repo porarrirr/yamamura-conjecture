@@ -411,3 +411,105 @@ python3 Yamamura/Research/check_split_prime_packing.py
 lake build Yamamura.Research.SplitPrimePacking
 python3 scripts/verify.py --report .lake/packing.json
 ~~~
+
+## 8. Doubling the leading coefficient for ordinary rational valuations
+
+For comparison, [#922, §§1–3](https://github.com/porarrirr/yamamura-conjecture/blob/e932865e74e85bdf2a23f41ea9ac687bbac67e21/research/strategies/pointwise-conductor-rank.md)
+counts possible values on independent rows. Packing using (8) replaces
+a radius of order $n^2$ in this count by one of order $n$. For
+$D>3$ in §1, taking every multiple gives
+$$
+ h\ge \frac{\tau(n/D)}2\left(1-\frac{\log D}{\log n}\right)
+                    -o(\tau(n/D)).
+$$
+For $D=3$ the same statement has an additional loss of at most 1
+for the omitted conductor. In particular for any $n=q^K$ with
+$K\to\infty$ and any fixed $0<\delta<1$ we can take
+$D=q^{\lceil(1-\delta)K\rceil}$, obtaining at least
+$(\delta^2/2-o(1))K$ different primes $p>n^{1-\delta}$ matched to
+different conductors. The corresponding coefficient in #922 is
+$\delta^2/4$.
+
+There is also a version with no choice of subfield. For any nonempty
+set $\mathcal T$ of $s$ divisors $d>1$ of the same odd $n\ge10^{12}$,
+put
+$$
+ V=(v_p(R_d))_{p,\ d\in\mathcal T},\qquad
+ r=\operatorname{rank}_{\mathbb Q} V,\qquad
+ J_d=\left\lfloor\frac n{64s\varphi(d)\log n}\right\rfloor.
+$$
+Here all primes and the ordinary **rational** valuations are used.
+Then
+$$
+        (1+n)^r\ \ge\ \prod_{d\in\mathcal T}(1+J_d).                \tag{12}
+$$
+Thus on taking all nontrivial divisors, including 3 whenever present,
+$$
+ r\ \ge\ \frac{\tau(n)}2-1-
+            O\left(\frac{\tau(n)\log(2\tau(n)\log n)}{\log n}\right).
+                                                                    \tag{13}
+$$
+As $\tau(n)\to\infty$ through odd squares, the lower bound is still
+$(1/2-o(1))\tau(n)$ after removing all $p\mid n$. Indeed those rows
+cost at most $\omega(n)=o(\tau(n))$ since $\tau(n)\ge3^{\omega(n)}$.
+In particular a matching at this scale exists with no splitting
+condition. These claims apply to the fixed polynomial of the repository.
+
+For the proof take integers $0\le c_d\le J_d$ and the points
+$$
+ x(c)=\frac{8}{n}\left(\sum_d c_d v_p(R_d)\log p\right)_p
+$$
+in the sum norm. They have norm at most $n$, using (4). For two
+different choices let $u_d=c_d-c'_d$, $B=\prod R_d^{u_d}$ and
+$w=\sum_d\varphi(d)u_d$. We have
+$\sum_d\varphi(d)|u_d|\le n/(64\log n)$. We prove
+$$
+                     \sum_p |v_p(B)|\log p\ \ge n/4.              \tag{14}
+$$
+
+If $w\ne0$, the integrand in
+$$
+ A(z)/L=1+\int_0^1 (1-x^n)\frac{z}{1-xz}\,dx,\qquad z^n=1,\ z\ne1
+$$
+has real part at least $-1/(1+x)$. Thus
+$1-\log2\le |A(z)/L|\le 2+\log n$.
+It follows that $|\log B-w\log L|\le n/64$.
+Use $\log L\ge\log P_1\ge n/3$ and the triangle inequality to get (14).
+
+Suppose $w=0$. We first show $B\ne1$. An equality would give, by
+clearing the relation and reducing at each $p\mid P_2$ as in §2,
+$$
+ \prod_d\Phi_d(-2)^{u_d^+}\equiv
+ \prod_d\Phi_d(-2)^{u_d^-}\pmod {P_2}.
+$$
+The scalar cancels because $w=0$, and the product of the primitive
+$d$th roots is 1. Each side is positive and at most
+$3^{n/(64\log n)}<P_2$ by (4), hence equality would hold in the
+integers. For the largest active $d>3$ use the primitive prime in
+§2 to contradict this. If the only active index is 3, already $w\ne0$.
+This is the short-relation argument of #922.
+
+Now every prime in $P_1$ is coprime to all $R_d$, and reduction
+there gives $R_d\equiv(L/p)^{\varphi(d)}\pmod p$. In lowest terms
+$B=b_1/b_2$ with $b_i>0$, so $P_1\mid b_1-b_2\ne0$. Therefore
+$\log b_1+\log b_2\ge\log P_1\ge n/3$, proving (14) also in this case.
+The new point is that the separation survives cancellation of arbitrary
+common divisors between numerator and denominator.
+
+The points are consequently separated by at least two. Their real
+span has dimension at most $r$ by diagonal scaling, so §4 with $f=1$
+gives (12). Use $\varphi(d)\le d$ and
+$\prod_{d\mid n}d=n^{\tau(n)/2}$ to get (13).
+
+### Why doubling the rank does not settle the parity question
+
+An abstract matrix with *all* its columns independent and a zero
+total modulo 2 is possible even with only entries 0 and 1. For any
+odd number $k\ge3$ of columns take the identity plus the permutation
+matrix of a single $k$-cycle. Its determinant has absolute value two,
+each column contains a pair of ones, and every row sum is two.
+In characteristic two its kernel is precisely the span of the all-ones
+vector. A matching and even independence of every proper subset modulo
+two are therefore consistent with the sole obstruction that matters
+here. This is a linear algebra example only. No arithmetic realization
+at a residual degree is asserted.

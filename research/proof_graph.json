@@ -122,6 +122,167 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "growing-normalize": {
+      "title": "補因子と法が互いに素なら冪根の位相を正規化できる",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.GrowingResidues",
+      "declaration": "Yamamura.Research.GrowingResidues.normalize"
+    },
+    "growing-residue-value": {
+      "title": "共通の倍数条件と一つの剰余から法 p の 2ⁿ を計算する",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.GrowingResidues",
+      "declaration": "Yamamura.Research.GrowingResidues.Row.value"
+    },
+    "growing-blind": {
+      "title": "法が n−1 を割ると対象の符号は必ず平方になる",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "growing-residue-value"
+      ],
+      "linked": [
+        "growing-residue-value"
+      ],
+      "module": "Yamamura.Research.GrowingResidues",
+      "declaration": "Yamamura.Research.GrowingResidues.Row.blind"
+    },
+    "growing-residue-table": {
+      "title": "各桁に第2帯域の検出素数があれば n−1 の最初の欠落素数冪を検出できる",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "growing-residue-value"
+      ],
+      "linked": [
+        "growing-residue-value"
+      ],
+      "module": "Yamamura.Research.GrowingResidues",
+      "declaration": "Yamamura.Research.GrowingResidues.Supply.detect"
+    },
+    "growing-residue-rigid": {
+      "title": "桁の供給と共通の倍数条件から、残余根で lcm(1,…,Y) が m²−1 を割る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "growing-residue-table"
+      ],
+      "linked": [
+        "growing-residue-table"
+      ],
+      "module": "Yamamura.Research.GrowingResidues",
+      "declaration": "Yamamura.Research.GrowingResidues.Supply.rigidity"
+    },
+    "growing-residue-tower": {
+      "title": "桁の供給と欠落素数冪から、全塔での非平方性と対称群へ接続する",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "growing-residue-table"
+      ],
+      "linked": [
+        "growing-residue-table"
+      ],
+      "module": "Yamamura.Research.GrowingResidues",
+      "declaration": "Yamamura.Research.GrowingResidues.Supply.tower"
+    },
+    "growing-nine": {
+      "title": "3·2²⁵⁴ からの区間で 6 素数により Y = 9 の全桁を供給する",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.GrowingResidues",
+      "declaration": "Yamamura.Research.GrowingResidues.supply_nine"
+    },
+    "growing-nine-tower": {
+      "title": "上記区間で 1417694555596 ∣ m²−1 かつ 2520 ∤ m²−1 の奇数根を全塔で解く",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "growing-nine",
+        "growing-residue-tower"
+      ],
+      "linked": [
+        "growing-nine",
+        "growing-residue-tower"
+      ],
+      "module": "Yamamura.Research.GrowingResidues",
+      "declaration": "Yamamura.Research.GrowingResidues.nine_tower"
+    },
+    "growing-dedekind": {
+      "title": "一つの根号と符号積の平方根を加えた体までの Dedekind ゼータの GRH",
+      "issue": 870,
+      "state": "hypothesis",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[根拠と適用範囲](research/strategies/growing-one-residue.md)"
+    },
+    "growing-residue-sieve": {
+      "title": "Dedekind GRH の下、例外素数の逆数和が小さければ対数の固定正冪まで各桁の検出素数を供給する",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "growing-dedekind"
+      ],
+      "linked": [],
+      "evidence": "[根拠と適用範囲](research/strategies/growing-one-residue.md)"
+    },
+    "growing-residue-rank": {
+      "title": "同じ仮定で増大する奇数法（φ(B) ≥ B/2）と 2 冪法（B ≥ 16）の非零列を同時に分離する",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "growing-dedekind"
+      ],
+      "linked": [],
+      "evidence": "[根拠と適用範囲](research/strategies/growing-one-residue.md)"
+    },
+    "growing-residue-obstruction": {
+      "title": "任意に大きな第3四分区間で全ての構成行が 9 を返す奇平方を構成できる",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "growing-blind"
+      ],
+      "linked": [],
+      "evidence": "[根拠と適用範囲](research/strategies/growing-one-residue.md)"
+    },
+    "growing-conductor-rank": {
+      "title": "同一次数で素因数に合同条件を課し、対数の正冪個の全導手因子を独立にする（Dedekind GRH 下）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "growing-residue-rank"
+      ],
+      "linked": [],
+      "evidence": "[根拠と適用範囲](research/strategies/growing-one-residue.md)"
+    },
+    "growing-mixed-order": {
+      "title": "任意の法で最大位数の射影と原始奇付値を得る（#1037 §2、#994）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[根拠と適用範囲](research/strategies/growing-one-residue.md)"
+    },
+    "growing-mixed-rank": {
+      "title": "増大する偶奇混合法でも、φ(B) ≥ B/3 の下で (l−1)/2 の非零列の独立性を得る",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "growing-dedekind",
+        "growing-mixed-order"
+      ],
+      "linked": [],
+      "evidence": "[根拠と適用範囲](research/strategies/growing-one-residue.md)"
     }
   }
 }

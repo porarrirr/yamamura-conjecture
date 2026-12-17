@@ -375,7 +375,100 @@ valuation by a different argument. Neither (2) nor (5) excludes
 paired contacts. In particular (2) does not quotient out arbitrary
 mixed conductors divisible by the chosen $d$.
 
-## 5. Rank 74 with three even rational columns
+## 5. Mixed conductors and simultaneous removals
+
+The same bound (6) applies to more conductors than the prime powers
+needed for (7). It also permits certain contacts to be discarded
+before charging a pair. No rank assertion for arbitrary mixed
+conductors is needed here.
+
+Choose disjoint families $\mathcal C$ of conductors $e>1$ dividing
+$n$. For each family choose $3\le d\le\sqrt m$ dividing all its
+members. Exactly one member must have the form $e=dt$ with
+$(t,d)=1$ and $t$ squarefree, possibly $t=1$. Set
+$$
+ U=\prod_{e\in\mathcal C}
+    \sigma_e N_{K_e/K_d}(z_e),\qquad
+ h_{\mathcal C}=\sum_{e\in\mathcal C}\varphi(e)/\varphi(d).
+$$
+Each $\sigma_e$ is any single automorphism of $K_d$, fixed for all
+primes. Set $b_{\mathcal C}=1$ if $h_{\mathcal C}$ is even and
+$b_{\mathcal C}=2$ otherwise. In the latter case require $d>3$.
+
+Delete the entire family at any $p\nmid 2m$ for which all valuations
+of $U$ above $p$ are even. Let $k'_p$ count all remaining odd-depth
+geometric roots, retaining also the conductors outside the families.
+For a square $W$ one has
+$$
+ \log H_*\ \ge\ \sum_{p\nmid2m}\lfloor k'_p/2\rfloor\log p
+ \ \ge\ \frac12\sum_{\mathcal C} B_d/b_{\mathcal C}.                 \tag{8}
+$$
+For example, in a family consisting of $d$ and one higher power of
+the same prime, a pair of split contacts can be discarded at all
+primes where the two chosen projections agree.
+
+**Proof.** The nonconstant digit of a norm to $K_d$ is obtained by
+trace. If $e/d$ has a factor in common with $d$, the trace of the
+primitive root is zero by a complete fibre of prime-power lifts.
+If $(e/d,d)=1$ it is $\mu(e/d)$ times a primitive $d$-th root,
+by the Chinese remainder theorem and the sum of the primitive roots.
+The inverse gives its inverse with the same coefficient. Thus the
+one distinguished member contributes $x+x^{-1}$ for a primitive
+$d$-th root $x$ modulo 2, up to the common scalar digit of $U$.
+When $h_{\mathcal C}$ is even this scalar digit vanishes and $U$
+is locally square in the neutral band. Take $B=U$. Its digit
+is nonzero, including at $d=3$.
+
+For odd $h_{\mathcal C}$ take $B=U/\sigma_g U$, with $g$ a unit
+modulo $d$ outside $\{\pm1\}$. The band scalar cancels. The digit is
+nonzero because $x+x^{-1}=y+y^{-1}$ implies $y=x$ or $x^{-1}$
+in a residue field, and the reduction of $x$ has order $d$. Here
+$d$ can have several prime factors. The analytic proof required only
+a totally imaginary cyclotomic base, $|\Delta_{K_d}|\le d^{\varphi(d)}$,
+and a dyadic unit giving a nontrivial quadratic extension with the
+band splitting. It gives (6) in both cases.
+
+For the norm map the valuation at a downstairs place is the sum
+of upstairs valuations weighted by relative residue degrees. Its
+odd support weighted by absolute residue degrees is bounded above
+by the original odd support with those weights. This remains an
+upper bound after adding the counts for all members of a family.
+Taking a quotient by a conjugate can at most double that weight.
+A deleted family contributes zero to the support of $B$ and has
+even total rational valuation since $N_{K_d/\mathbb Q}U$ is the
+product of its $R_e(0)$. Thus deletion preserves $k'_p\bmod2$.
+Disjointness and the derivative argument of §4 give (8).
+
+**A closed count without choosing rotations.** Let $s_0=\omega(m)$,
+$u=[3\mid m]+\#\{q\mid m:q\ {\rm prime},\,q>\sqrt m\}$, and let
+$J$ count the prime powers $q^j\mid n$ with $j\ge2$ and $q^j\le\sqrt m$.
+For a composite root put
+$$
+ \Lambda=2^{s_0}-1-u+2^{s_0-1}J,\qquad R=s_0-u+J .
+$$
+Use singleton families. Take each squarefree divisor of $m$ above
+one except 3 and primes above $\sqrt m$. For a composite squarefree
+divisor choose its least prime as $d$, so $t>1$ and $h_{\mathcal C}$
+is even. Also take every power counted by $J$ multiplied by every
+squarefree divisor of $m$ coprime to its base, including 1. For
+these choose that prime power as $d$. Their one repeated prime
+prevents duplicates. There are $\Lambda$ families, with $R$ cases
+$t=1$ and $\Lambda-R$ cases $t>1$. Therefore
+$$
+  W\ {\rm square}\quad\Longrightarrow\quad
+  \log H_*\ \ge\ \sum_{p\nmid2m}\lfloor k_p/2\rfloor\log p
+               \ \ge\ m(2\Lambda-R)/32.                             \tag{9}
+$$
+Here $R$ is precisely the number used in the last step of (7).
+For a check of the counting only, $m=3^6\cdot5\cdot7\cdot11\cdot13
+=3648645$ gives $J=9$, $\Lambda=174$, $R=13$ and $2\Lambda-R=335$.
+This example has a separate detector at 7, so it does not test the
+square hypothesis. The checker enumerates every divisor for this
+count and every odd composite root from 9 through 10,001. For
+roots below the analytic cutoff this tests the counting identity
+only, with no analytic or Galois conclusion.
+
+## 6. Rank 74 with three even rational columns
 
 Take $a=159354000$, $n=9^a$. Use this fixed control to test whether
 high ideal rank already forces an odd rational valuation on the

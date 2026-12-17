@@ -183,6 +183,55 @@ def check_cancellation():
     print("joint rank on the even columns:", total, "v_19(W) = 1")
 
 
+def check_family_count(m, ps):
+    # Enumerate all divisors of m^2 and all possible prime-power bases.
+    n = m * m
+    divisors = [1]
+    possible = []
+    for p in ps:
+        powers = [1]
+        while n % (p * powers[-1]) == 0:
+            powers.append(powers[-1] * p)
+        divisors = [d * u for d in divisors for u in powers]
+        possible += [u for u in powers[1:] if u * u <= m]
+    selected = {}
+    for e in divisors:
+        for d in possible:
+            if e % d:
+                continue
+            t = e // d
+            if gcd(t, d) > 1 or any(t % (p * p) == 0 for p in ps):
+                continue
+            if t > 1 or d > 3:
+                selected[e] = 2 if t > 1 else 1
+    s = len(ps)
+    u = int(3 in ps) + sum(p * p > m for p in ps)
+    j = sum(x not in ps for x in possible)
+    count = 2**s - 1 - u + 2**(s - 1) * j
+    bare = s - u + j
+    assert len(selected) == count and sum(selected.values()) == 2 * count - bare
+    return j, count, bare, 2 * count - bare
+
+
+def check_counts():
+    count = 0
+    for m in range(9, 10002, 2):
+        ps = list(factors(m))
+        if ps != [m]:
+            check_family_count(m, ps)
+            count += 1
+    m = 3**6 * 5 * 7 * 11 * 13
+    assert m == 3648645
+    n = m * m
+    assert (n >> (n.bit_length() - 3)) == 6
+    assert 2 * 7**15 <= n < 3 * 7**15
+    assert pow(3 * (pow(2, n, 7) + 1), 3, 7) == 6
+    data = check_family_count(m, list(factors(m)))
+    assert data == (9, 174, 13, 335)
+    print("small odd composites, large example counts:", count, data)
+
+
 if __name__ == "__main__":
     check_operators()
     check_cancellation()
+    check_counts()

@@ -22,6 +22,10 @@
 | 正整数 a,b,r,s で a²r b²s が非平方 ⇔ r,s を最大公約数で割った少なくとも一方に奇付値がある (`residual-parity`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ResidualParity.residual_criterion` | — |
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
+| 符号の偏りから質量を保ちつつ条件付きエントロピーを下げる行ラベルを選ぶ (`local-band-select`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.LocalBandEntropy.select` | — |
+| 全ての大きな部分集合で衝突と符号の分離を仮定し、例外数を有限回の条件付けで制限 (`local-band-exceptions`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.LocalBandEntropy.exception_bound` | `local-band-select` (参照確認済み) |
+| 対数冪長 H の短い多項式列で残余根と各判別式平方類の重複度を H の任意の正冪以下に抑える (`local-signed-concentration`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [対数冪の短区間と符号の集中](research/strategies/local-signed-concentration.md) | `local-band-exceptions` (予定) |
+| 短い列で各奇平方次数の導手を小約数により分類し、大きい素数での奇付値ベクトルの独立性を例外数つきで示す (`local-conductor-blocks`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [第1帯域での隔たりと同じ次数内の独立性、§§8–10](research/strategies/local-signed-concentration.md) | `local-signed-concentration` (予定) |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |
 | 全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値 (`odd-residual-iff`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_iff_residual` | — |

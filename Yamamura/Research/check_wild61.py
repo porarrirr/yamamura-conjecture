@@ -1,5 +1,5 @@
 """61-adic conductor valuations and square class. Python 3.12, python-flint 0.9."""
-from math import comb, isqrt, prod
+from math import comb, isqrt, lcm, prod
 import sys
 from flint import fmpz, fmpz_poly, nmod_poly
 
@@ -262,6 +262,104 @@ def quarter(n):
     return 6*M <= 4*n < 7*M
 
 
+def digits_len(n):
+    k = 0
+    while n:
+        n //= p
+        k += 1
+    return k
+
+
+def spectrum(tables):
+    # Construct the asserted pairs in the strict dyadic quarter for a = 0 and 2.
+    H = 6440046795
+    cases = {0: 1, 2: 31, 4: 1861, 6: 31*1861, 14: H, 18: H*1861}
+    rows = tables[60][1]
+    assert sorted((d, g.degree()) for d, g, _ in rows) == [
+        (1, 1), (31, 2), (1861, 4), (H, 6), (H, 6)]
+    for b in (10, 50):
+        assert [d for d, g, data in tables[b][1]] == [1]
+    assert [d for d, g, data in tables[24][1]] == [5]
+    assert [(d, g.degree()) for d, g, data in tables[59][1]] == [(D59, 13)]
+    neg_counts = {1: [0, 29, 30, 25, 25, 25], 2: [0, 2, 3, 3, 1, 2], 3: [0, 0, 2, 2, 0, 2]}
+    second = {1: set(range(p))-{0, 10, 50, 60}, 2: {0, 10, 50, 60}, 3: {0, 60}}
+
+    def period(b):
+        # A multiple of the period for t, including non-squarefree factors.
+        return p*lcm(*(p**g.degree()-1 for g, e in tables[b][0].factor()[1]))
+
+    def realize(prefix, residue, modulus, a, val):
+        assert residue % 2 and residue % p and modulus % (2*p) == 0
+        scale = p**(a//2)
+        for j in range(digits_len(prefix)+2*digits_len(modulus)+4,
+                       digits_len(prefix)+2*digits_len(modulus)+204):
+            lo = prefix*p**j
+            m = isqrt(lo)+1
+            m += (residue-m) % modulus
+            if m*m >= lo+p**j or not quarter((m*scale)**2):
+                continue
+            v, sign, _ = evaluate(m*scale, tables)
+            assert v == val
+            return v, sign
+        raise AssertionError("no example in search interval")
+
+    sums = [0]
+    for j in range(1, p):
+        sums.append((sums[-1]+pow(9, j, p)*pow(j, -1, p)) % p)
+    assert len(set(sums)) == 42
+    five = tables[24][1][0][2]
+    for a in (0, 2):
+        pairs = set()
+        P = p**a
+        for r in (1, 7):
+            pairs.add(realize(3, r, 60*p, a, 0))
+        for k in range(1, 88):
+            n = min(n for n in five if digits_len(n) == k)
+            for sign in (-1, 1):
+                j = next(j for j, w in enumerate(five[n]) if fmpz(w).jacobi(p) == sign)
+                pairs.add(realize(p*n+j, 5, period(24), a, k*P))
+        assert len(pairs) == 176
+        if a:
+            one = next(data for d, g, data in rows if d == 1)
+            for col, (h, r) in enumerate(cases.items()):
+                active = [(g, data) for d, g, data in rows if d > 1 and r*r % d == 0]
+                assert sum(g.degree() for g, data in active) == h
+                for k in (1, 2, 3):
+                    outcomes, possible, negative = {}, set(), set()
+                    for n, row in one.items():
+                        if digits_len(n) != k:
+                            continue
+                        for j, w in enumerate(row):
+                            if not w:
+                                continue
+                            digit = (p*n+j)//p**(k-1) % p
+                            sign = prod(-int(fmpz(data[digit]).jacobi(p))
+                                        for g, data in active)
+                            outcomes[sign] = p*n+j
+                            possible.add(digit)
+                            if sign == -1:
+                                negative.add(digit)
+                    assert possible == second[k] and len(negative) == neg_counts[k][col]
+                    expected = {1} if h == 0 else {-1, 1}
+                    if k == 3:
+                        expected = {1 if h in (0, 2, 14) else -1}
+                    assert set(outcomes) == expected
+                    for sign, prefix in outcomes.items():
+                        pair = realize(prefix, r, 2*p*H*1861, a, P*h+(P-1)*k)
+                        assert pair[1] == sign
+                        pairs.add(pair)
+            for k in (1, 2):
+                n, row = next((n, row) for n, row in tables[10][1][0][2].items()
+                              if digits_len(n) == k)
+                j = next(j for j, w in enumerate(row) if w)
+                for u in (1, 3):
+                    pair = realize(p*n+j, u, period(10), a, (P-1)*k)
+                    assert pair[1] == (1 if u == 1 else -1)
+                    pairs.add(pair)
+            assert len(pairs) == 206
+        print("attained pairs, a =", a, "count", len(pairs))
+
+
 def checks(tables):
     print("linear trees", len(COUNTS), "live prefixes", sum(c for _, c in COUNTS.values()))
     print("nonlinear orbits", sum(g.degree() > 1 for h, rows in tables.values()
@@ -296,6 +394,7 @@ def checks(tables):
     assert lo < m*m < lo+p**100 and quarter(m*m)
     assert evaluate(m, tables) == (87, 1, {5: 87})
     print("sharp example", m, evaluate(m, tables))
+    spectrum(tables)
 
 
 if __name__ == "__main__":

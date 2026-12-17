@@ -30,6 +30,17 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 奇素数冪での位数を法 q の位数とその持ち上げの深さから計算 (`sieve-order-power`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.LiftedOrderSieve.order_at_power` | — |
+| p と位数の積の上限を位数が一定な最終段の上限に変換 (`sieve-reduce-cut`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.LiftedOrderSieve.reduce_cut` | `sieve-order-power` (参照確認済み) |
+| いずれかの段での正規化した上限を最上位に移す (`sieve-cut-top`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.LiftedOrderSieve.cut_at_top` | `sieve-reduce-cut` (参照確認済み) |
+| 最小公倍数での倍数個数の誤差から有限集合中の素数を上から評価 (`sieve-prime-bound`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.LiftedOrderSieve.prime_bound` | — |
+| 等差数列の誤差と重み条件から位数を指定した素数を上から評価 (`sieve-layer-bound`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.LiftedOrderSieve.layer_bound` | `sieve-prime-bound` (参照確認済み) |
+| 各段の整数列の誤差と重み条件から p ord ≤ K qᵇ の素数個数を一括評価 (`sieve-lifted-bound`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.LiftedOrderSieve.lifted_prime_bound` | `sieve-reduce-cut` (参照確認済み), `sieve-layer-bound` (参照確認済み) |
+| 一般の奇平方で次数を超え p ord ≤ n exp(c√log m) を満たす上層奇付値の対数和を評価 (`sieve-all-roots`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [評価と検証範囲](research/strategies/lifted-order-sieve.md) | — |
+| 奇素数冪で全ての段・奇位数を合わせて対数和を O(a Aₕ Y) と冪節約誤差で評価 (`sieve-power-estimate`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [評価と検証範囲](research/strategies/lifted-order-sieve.md) | `sieve-lifted-bound` (予定), `sieve-cut-top` (予定) |
+| RH・二次 Dirichlet GRH 下の第1帯域評価と既存研究の上層の次数以下の評価 (`sieve-character-input`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 仮説 | [評価と検証範囲](research/strategies/lifted-order-sieve.md) | — |
+| 上記仮定の下で奇素数冪の全導手と一般の奇平方の上層で平方類の関係を保存 (`sieve-delete`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [評価と検証範囲](research/strategies/lifted-order-sieve.md) | `sieve-all-roots` (予定), `sieve-power-estimate` (予定), `sieve-character-input` (予定) |
+| q=7·2⁹²+1、m=q と q⁶ で小さい p ord を除外後の全導手の独立性を整数計算で検査 (`sieve-example`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 実験済み | [評価と検証範囲](research/strategies/lifted-order-sieve.md) | — |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

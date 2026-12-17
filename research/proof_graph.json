@@ -122,6 +122,57 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "granville-input": {
+      "title": "2ʰ−1 の奇付値を持つ原始素因数（h > 1, h ≠ 6、Granville 定理1の外部入力）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/granville-conductors.md)"
+    },
+    "granville-private": {
+      "title": "外部入力から奇数 d > 3 の Φ_d(−2) に小さい奇数添字に現れない奇付値を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "granville-input"
+      ],
+      "linked": [],
+      "module": "Yamamura.Research.GranvilleConductors",
+      "declaration": "Yamamura.Research.GranvilleConductors.private_prime"
+    },
+    "granville-independent": {
+      "title": "同じ入力から奇数 d > 1 の Φ_d(−2) の全ての空でない有限部分積の非平方性を導く",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "granville-private"
+      ],
+      "linked": [
+        "granville-private"
+      ],
+      "module": "Yamamura.Research.GranvilleConductors",
+      "declaration": "Yamamura.Research.GranvilleConductors.independent"
+    },
+    "granville-smoothed": {
+      "title": "有理数体と実二次体の一様な積分型素イデアル評価（外部入力）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/granville-conductors.md)"
+    },
+    "granville-rank": {
+      "title": "指定奇平方 n の実際の導手の階数を評価し、δ = 1/2 では τ(n)^(1−o(1)) 本を分離",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "granville-independent",
+        "granville-smoothed"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/granville-conductors.md)"
     }
   }
 }

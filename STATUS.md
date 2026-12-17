@@ -30,6 +30,11 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 2ʰ−1 の奇付値を持つ原始素因数（h > 1, h ≠ 6、Granville 定理1の外部入力） (`granville-input`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/granville-conductors.md) | — |
+| 外部入力から奇数 d > 3 の Φ_d(−2) に小さい奇数添字に現れない奇付値を得る (`granville-private`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み・依存未解消 | `Yamamura.Research.GranvilleConductors.private_prime` | `granville-input` (予定) |
+| 同じ入力から奇数 d > 1 の Φ_d(−2) の全ての空でない有限部分積の非平方性を導く (`granville-independent`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み・依存未解消 | `Yamamura.Research.GranvilleConductors.independent` | `granville-private` (参照確認済み) |
+| 有理数体と実二次体の一様な積分型素イデアル評価（外部入力） (`granville-smoothed`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/granville-conductors.md) | — |
+| 指定奇平方 n の実際の導手の階数を評価し、δ = 1/2 では τ(n)^(1−o(1)) 本を分離 (`granville-rank`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/granville-conductors.md) | `granville-independent` (予定), `granville-smoothed` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

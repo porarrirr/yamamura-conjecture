@@ -122,6 +122,92 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "line-dot": {
+      "title": "各直線の和が零の表と各直線上定数の表の内積は零",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.LineSumHeights",
+      "declaration": "Yamamura.Research.LineSumHeights.dot_eq_zero"
+    },
+    "line-vanish": {
+      "title": "各直線上で不変な付値差に対する全指数表の寄与を消去",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "line-dot"
+      ],
+      "linked": [
+        "line-dot"
+      ],
+      "module": "Yamamura.Research.LineSumHeights",
+      "declaration": "Yamamura.Research.LineSumHeights.gain_eq_zero"
+    },
+    "line-bound": {
+      "title": "有限集合の全ての指数表による減少量を平行移動の個数で評価",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.LineSumHeights",
+      "declaration": "Yamamura.Research.LineSumHeights.gain_le"
+    },
+    "line-variation": {
+      "title": "共役の共通部分を引いた量と付値差の絶対値和の関係",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.LineSumHeights",
+      "declaration": "Yamamura.Research.LineSumHeights.conjugate_variation"
+    },
+    "line-total": {
+      "title": "素数ごとに異なる方向での消去と残る共役差の総和の上界",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "line-vanish",
+        "line-bound",
+        "line-variation"
+      ],
+      "linked": [
+        "line-vanish",
+        "line-bound",
+        "line-variation"
+      ],
+      "module": "Yamamura.Research.LineSumHeights",
+      "declaration": "Yamamura.Research.LineSumHeights.total_le"
+    },
+    "line-interpolation": {
+      "title": "指数表の格子の次元による調和値の多重補間とノルムの下界",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[証明案と検算](research/strategies/line-sum-heights.md)"
+    },
+    "line-split": {
+      "title": "素数冪導手で完全分解する素数の全付値を素因数の種類数の固定上限で下から評価",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "line-interpolation",
+        "line-total"
+      ],
+      "linked": [],
+      "evidence": "[証明案と検算](research/strategies/line-sum-heights.md)"
+    },
+    "line-tower": {
+      "title": "素数冪次数で下層との相殺を除いた完全分解部分の一様下界",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "line-split"
+      ],
+      "linked": [],
+      "evidence": "[証明案と検算](research/strategies/line-sum-heights.md)"
     }
   }
 }

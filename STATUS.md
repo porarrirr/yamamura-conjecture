@@ -30,6 +30,15 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 各直線の和が零の表と各直線上定数の表の内積は零 (`line-dot`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.LineSumHeights.dot_eq_zero` | — |
+| 各直線上で不変な付値差に対する全指数表の寄与を消去 (`line-vanish`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.LineSumHeights.gain_eq_zero` | `line-dot` (参照確認済み) |
+| 有限集合の全ての指数表による減少量を平行移動の個数で評価 (`line-bound`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.LineSumHeights.gain_le` | — |
+| 共役の共通部分を引いた量と付値差の絶対値和の関係 (`line-variation`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.LineSumHeights.conjugate_variation` | — |
+| 素数ごとに異なる方向での消去と残る共役差の総和の上界 (`line-total`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.LineSumHeights.total_le` | `line-vanish` (参照確認済み), `line-bound` (参照確認済み), `line-variation` (参照確認済み) |
+| 指数表の格子の次元による調和値の多重補間とノルムの下界 (`line-interpolation`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [証明案と検算](research/strategies/line-sum-heights.md) | — |
+| 素数冪導手で完全分解する素数の全付値を素因数の種類数の固定上限で下から評価 (`line-split`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [証明案と検算](research/strategies/line-sum-heights.md) | `line-interpolation` (予定), `line-total` (予定) |
+| 素数冪次数で下層との相殺を除いた完全分解部分の一様下界 (`line-tower`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と検算](research/strategies/line-sum-heights.md) | `line-split` (予定) |
+| 余因子を固定し、上位各導手の相対ノルムを独立に回転した全ての積で下層との重複を除く (`line-mixed`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と検算](research/strategies/line-sum-heights.md) | `line-interpolation` (予定), `line-total` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

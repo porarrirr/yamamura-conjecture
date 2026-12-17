@@ -35,14 +35,13 @@ in §§1–2a and the integer arguments in §4 are independent of these hypothes
   needs $p>n$ with $p F_n(p)>\kappa m^3/(a A_h)$, with the stated weight.
   The exponent $a$ may grow. The proof also gives a version measuring
   lifts beyond $n$.
-
 * For bounded $k=\omega(m)$ one can use **all** conductors and retain
   just $p\nmid n$ with $p F_n(p)>n m^{1/(2^k-1)-\epsilon}$ for fixed
   small $\epsilon>0$. If $m$ is composite, the factor at its least
   prime divisor is nonsquare for large $m$. Thus a square full product
   forces shared odd support of weight $\gg m$ even after this deletion.
 
-Equivalently, retaining just the indicated coordinates preserves all
+In particular, retaining just the indicated coordinates preserves all
 squareclass relations for the stated families. If the entire product is
 square, the complement of any nonsquare subproduct must match these odd
 valuations. For prime roots, these bounds still need a nonsquare subproduct as input.

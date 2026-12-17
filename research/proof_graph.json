@@ -167,12 +167,30 @@
       "module": "Yamamura.Research.LiftedOrderSieve",
       "declaration": "Yamamura.Research.LiftedOrderSieve.prime_bound"
     },
+    "sieve-weights": {
+      "title": "平方自由な添字の篩の重みを構成し、二次形式の値と絶対値和を評価",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[§§2–2a](research/strategies/lifted-order-sieve.md)"
+    },
+    "sieve-discrepancy": {
+      "title": "Bourgain の定理を使い、位数を指定した整数の等差数列での誤差を一様に評価",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[§§2–2a](research/strategies/lifted-order-sieve.md)"
+    },
     "sieve-layer-bound": {
       "title": "等差数列の誤差と重み条件から位数を指定した素数を上から評価",
       "issue": 871,
       "state": "formal",
       "depends_on": [
-        "sieve-prime-bound"
+        "sieve-prime-bound",
+        "sieve-weights",
+        "sieve-discrepancy"
       ],
       "linked": [
         "sieve-prime-bound"
@@ -181,7 +199,7 @@
       "declaration": "Yamamura.Research.LiftedOrderSieve.layer_bound"
     },
     "sieve-lifted-bound": {
-      "title": "各段の整数列の誤差と重み条件から p ord ≤ K qᵇ の素数個数を一括評価",
+      "title": "奇素数 q で各段の整数列の誤差・重み条件・法 q の位数集合を仮定し p ord ≤ K qᵇ の素数個数を一括評価",
       "issue": 871,
       "state": "formal",
       "depends_on": [
@@ -215,7 +233,7 @@
       "evidence": "[評価と検証範囲](research/strategies/lifted-order-sieve.md)"
     },
     "sieve-character-input": {
-      "title": "RH・二次 Dirichlet GRH 下の第1帯域評価と既存研究の上層の次数以下の評価",
+      "title": "RH・二次 Dirichlet GRH 下の第1・第2帯域評価と既存研究の上層の次数以下の評価",
       "issue": 871,
       "state": "hypothesis",
       "depends_on": [],
@@ -223,7 +241,7 @@
       "evidence": "[評価と検証範囲](research/strategies/lifted-order-sieve.md)"
     },
     "sieve-delete": {
-      "title": "上記仮定の下で奇素数冪の全導手と一般の奇平方の上層で平方類の関係を保存",
+      "title": "RH・二次 Dirichlet GRH 下で一般の奇平方の上層、素因数の種類が有界なら全導手の平方類の関係を保存",
       "issue": 871,
       "state": "candidate",
       "depends_on": [
@@ -258,13 +276,15 @@
       "state": "candidate",
       "depends_on": [
         "sieve-mixed-order",
-        "sieve-prime-bound"
+        "sieve-prime-bound",
+        "sieve-weights",
+        "sieve-discrepancy"
       ],
       "linked": [],
       "evidence": "[評価と検証範囲](research/strategies/lifted-order-sieve.md)"
     },
     "sieve-composite-crossing": {
-      "title": "RH・二次 Dirichlet GRH 下で大きい奇合成数根の最小素因数の導手は非平方、完全相殺なら大きい共通奇付値が必要",
+      "title": "RH・二次 Dirichlet GRH 下で十分大きい奇合成数根の最小素因数の導手は非平方、完全相殺なら共通奇付値の対数和は ≫ m",
       "issue": 871,
       "state": "candidate",
       "depends_on": [

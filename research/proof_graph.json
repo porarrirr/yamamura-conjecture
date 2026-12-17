@@ -268,24 +268,32 @@
     "shared-digit-height": {
       "title": "桁 j と導手 t の整数終結式の絶対値の対数を (log 4 + 5) j φ(t) で抑える",
       "issue": 871,
-      "state": "candidate",
+      "state": "formal",
       "depends_on": [
         "shared-digit-nonzero"
       ],
-      "linked": [],
-      "evidence": "[異なる次数での共通素因数の計数](research/strategies/shared-harmonic-digits.md)"
+      "linked": [
+        "shared-digit-nonzero"
+      ],
+      "module": "Yamamura.Research.SharedHarmonicWeight",
+      "declaration": "Yamamura.Research.SharedHarmonicDigits.short_log"
     },
     "shared-digit-weight": {
       "title": "同じ素数の次数間の重複を含む対数和を (A−1)(log 4 + 5) と桁和と φ の和の積で抑える",
       "issue": 871,
-      "state": "candidate",
+      "state": "formal",
       "depends_on": [
         "shared-digit-height",
         "shared-digit-nonzero",
         "shared-digit-product"
       ],
-      "linked": [],
-      "evidence": "[異なる次数での共通素因数の計数](research/strategies/shared-harmonic-digits.md)"
+      "linked": [
+        "shared-digit-height",
+        "shared-digit-nonzero",
+        "shared-digit-product"
+      ],
+      "module": "Yamamura.Research.SharedHarmonicWeight",
+      "declaration": "Yamamura.Research.SharedHarmonicDigits.log_weight"
     },
     "shared-digit-cut": {
       "title": "固定した奇数 b ≥ 3、X ≤ q < 2X の素数で b² 側と補集合の次数以下の共通素因数の対数和が X/log X 以上となる例外を X^(1/3+o(1)) 個に制限",

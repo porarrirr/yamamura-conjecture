@@ -22,6 +22,11 @@
 | 正整数 a,b,r,s で a²r b²s が非平方 ⇔ r,s を最大公約数で割った少なくとも一方に奇付値がある (`residual-parity`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ResidualParity.residual_criterion` | — |
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
+| 法169の一根の評価と補積が単元であることから全積の13進付値を1に固定 (`ternary47-contact`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.Ternary47.single_contact` | — |
+| 3 の冪に対する周期合同から完全分解候補の真の約数を得る (`ternary47-composite`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.Ternary47.composite` | — |
+| 3 \| n、13 ∤ n、先頭二桁が 3,0（13 進、最高冪の指数は2以上）なら全導手積の13進付値は1 (`ternary47-digit`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [47 倍の 3 冪での全積と上位導手](research/strategies/ternary-47-band.md) | `ternary47-contact` (予定) |
+| m = 47·3^a の指数合同から、47 の因子を含む上位導手でも次数以下の全素因数を除く (`ternary47-upper`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [47 倍の 3 冪での全積と上位導手](research/strategies/ternary-47-band.md) | `ternary47-composite` (予定) |
+| 47 倍の 3 冪で第3四分区間、増大する第2帯域検査の回避、全積の奇付値、上位導手の制限を同時に得る (`ternary47-family`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [47 倍の 3 冪での全積と上位導手](research/strategies/ternary-47-band.md) | `ternary47-digit` (予定), `ternary47-upper` (予定) |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |
 | 全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値 (`odd-residual-iff`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_iff_residual` | — |

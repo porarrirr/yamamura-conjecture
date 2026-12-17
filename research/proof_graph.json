@@ -40,6 +40,55 @@
       "depends_on": [],
       "linked": []
     },
+    "ternary47-contact": {
+      "title": "法169の一根の評価と補積が単元であることから全積の13進付値を1に固定",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.Ternary47",
+      "declaration": "Yamamura.Research.Ternary47.single_contact"
+    },
+    "ternary47-composite": {
+      "title": "3 の冪に対する周期合同から完全分解候補の真の約数を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.Ternary47",
+      "declaration": "Yamamura.Research.Ternary47.composite"
+    },
+    "ternary47-digit": {
+      "title": "3 | n、13 ∤ n、先頭二桁が 3,0（13 進、最高冪の指数は2以上）なら全導手積の13進付値は1",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "ternary47-contact"
+      ],
+      "linked": [],
+      "evidence": "[47 倍の 3 冪での全積と上位導手](research/strategies/ternary-47-band.md)"
+    },
+    "ternary47-upper": {
+      "title": "m = 47·3^a の指数合同から、47 の因子を含む上位導手でも次数以下の全素因数を除く",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "ternary47-composite"
+      ],
+      "linked": [],
+      "evidence": "[47 倍の 3 冪での全積と上位導手](research/strategies/ternary-47-band.md)"
+    },
+    "ternary47-family": {
+      "title": "47 倍の 3 冪で第3四分区間、増大する第2帯域検査の回避、全積の奇付値、上位導手の制限を同時に得る",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "ternary47-digit",
+        "ternary47-upper"
+      ],
+      "linked": [],
+      "evidence": "[47 倍の 3 冪での全積と上位導手](research/strategies/ternary-47-band.md)"
+    },
     "odd-residual-witness": {
       "title": "残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件）",
       "issue": 1,

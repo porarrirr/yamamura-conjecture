@@ -1,6 +1,6 @@
 """Exact period and second-band controls. No approximation of logarithms."""
 from collections import Counter
-from math import gcd
+from math import gcd, prod
 from sympy import divisors, factorint, n_order, primerange, totient
 
 
@@ -74,8 +74,53 @@ def control(P, H, b, c):
     print(P, H, b, c, len(rows), sum(periods), mult, mass, active, negative, misses, minimum)
 
 
+def ranks(P, t, c, J):
+    """At a third-quarter degree use every nontrivial conductor, in increasing order."""
+    m = c * 3**t
+    n = m*m
+    assert m >= 1284239 and n >> (n.bit_length()-3) == 6
+    ds = divisors(n)[1:]
+    subs = {d: [a for a in ds if a < d and d % a == 0] for d in ds}
+    rows = list(tests(P, 3, c))
+    hist, pivots, negative = Counter(), {}, []
+    for p, r, *_ in rows:
+        y = p
+        while 2*p*y <= n:
+            y *= p
+        if not 2*y <= n < 3*y:
+            continue
+        assert n % r
+        # Recover the sign of R_d from V_d. Independently check the
+        # cyclotomic evaluation by dividing X^d - 1 at X = -2 modulo p.
+        column, phi, vector = {}, {1: (-3) % p}, 0
+        for d in ds:
+            column[d] = sign(p, d) * prod(column[a] for a in subs[d])
+            denom = phi[1] * prod(phi[a] for a in subs[d])
+            phi[d] = (pow(-2, d, p) - 1) * pow(denom, -1, p) % p
+            assert pow(phi[d], (p-1)//2, p) == column[d] % p
+            vector = 2*vector + (column[d] < 0)
+        while vector:
+            j = vector.bit_length()
+            if j not in pivots:
+                pivots[j] = vector
+                break
+            vector ^= pivots[j]
+        full = prod(column.values())
+        assert full == sign(p, n)
+        hist[(full,) + tuple(column[n // 3**a] for a in range(J))] += 1
+        if full < 0:
+            negative.append(p)
+    assert len(pivots) == len(ds) and len(hist) == 2**(J+1)
+    print(m, P, J, len(rows), sum(hist.values()), len(negative), min(negative),
+          len(ds), len(pivots), len(hist), min(hist.values()), max(hist.values()))
+
+
 if __name__ == "__main__":
     print("P H b c primes period_sum max_fibre collisions active negative missed min_negative")
     for scale, length in [(128, 430), (512, 2436), (1024, 5792)]:
         for base, multiplier in [(3, 1), (5, 21), (7, 11)]:
             control(scale, length, base, multiplier)
+    print("m P J primes active negative first_negative columns rank patterns min max")
+    ranks(65536, 16, 1, 5)
+    ranks(131072, 14, 35, 6)
+    ranks(65536, 30, 7, 5)

@@ -106,28 +106,33 @@
     "fp-arc": {
       "title": "余弦和の非対角上界から短い弧に入る位相の個数を抑える",
       "issue": 871,
-      "state": "candidate",
+      "state": "formal",
       "depends_on": [],
       "linked": [],
-      "evidence": "[§5](research/strategies/geometric-full-period.md)"
+      "module": "Yamamura.Research.FullPeriodWindow",
+      "declaration": "Yamamura.Research.FullPeriod.arc_count"
     },
     "fp-gap": {
       "title": "第2帯域の符号と重みの差から全塔を証明する素数の個数を評価",
       "issue": 871,
-      "state": "candidate",
+      "state": "formal",
       "depends_on": [],
       "linked": [],
-      "evidence": "[§6](research/strategies/geometric-full-period.md)"
+      "module": "Yamamura.Research.FullPeriodWitness",
+      "declaration": "Yamamura.Research.FullPeriod.weight_gap"
     },
     "fp-few": {
       "title": "二つの二次モーメントを仮定し、全塔の証人が少ない添字の個数を抑える",
       "issue": 871,
-      "state": "candidate",
+      "state": "formal",
       "depends_on": [
         "fp-gap"
       ],
-      "linked": [],
-      "evidence": "[§6](research/strategies/geometric-full-period.md)"
+      "linked": [
+        "fp-gap"
+      ],
+      "module": "Yamamura.Research.FullPeriodWitness",
+      "declaration": "Yamamura.Research.FullPeriod.few_witnesses"
     },
     "fp-supply": {
       "title": "p−1 の最大素因数分布と Kummer 体の GRH 下の位数評価から周期を選択",
@@ -153,7 +158,7 @@
       "evidence": "[§5](research/strategies/geometric-full-period.md)"
     },
     "fp-geometric": {
-      "title": "奇数根 cbᵗ の連続 H 指数で未検出数と指定判別式平方類の個数を H^(4/5+ε) のオーダーに抑える（§1 の条件下）",
+      "title": "α=4/5 のとき奇数根 cbᵗ の連続 H 指数で未検出数と指定判別式平方類の個数を H^(4/5+ε) のオーダーに抑える（§1 の条件下）",
       "issue": 871,
       "state": "candidate",
       "depends_on": [
@@ -172,6 +177,16 @@
       ],
       "linked": [],
       "evidence": "[§7](research/strategies/geometric-full-period.md)"
+    },
+    "fp-blocks": {
+      "title": "区間開始時の導手から選ぶ積との相殺を制限し、新たな導手だけの積に O(H^(4/5+ε)) の例外界を与える（§7.1 の条件下）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "fp-spectrum"
+      ],
+      "linked": [],
+      "evidence": "[§7.1](research/strategies/geometric-full-period.md)"
     },
     "odd-composite-witness": {
       "title": "残余集合の合成数 m で全導手積に奇付値の素数を見つける",

@@ -43,7 +43,8 @@ period products well above $H$, where direct completion over the joint
 period loses a power.
 
 There is a further simultaneous result in §7 for $J$ upper conductors and
-the full product. None of these bounds resolves all the individual exceptions,
+the full product. Section 7.1 treats cancellation against prescribed blocks
+of earlier conductors. None of these bounds resolves all the individual exceptions,
 even at $b=3,c=1$.
 
 ## 2. External inputs and choice of primes
@@ -178,8 +179,8 @@ Its row sums are $O(B\log(2H))$ by unit bins in the scaled distance.
 Use $2|z_i z_j|\le |z_i|^2+|z_j|^2$.
 
 Consider $\sum_p z_p F_p(t)$ with any $|z_p|\le1$. Collect equal
-frequencies $a/T_p$ and group them by reduced denominator $d$, assigning
-0 denominator 1. Let $N_d=\#\{p\in\mathcal P:d\mid T_p\}$,
+frequencies $a/T_p$ and group them by reduced denominator $d$, using
+$d=1$ at zero frequency. Let $N_d=\#\{p\in\mathcal P:d\mid T_p\}$,
 $M$ the maximum period multiplicity and $X=\lfloor2P\rfloor$.
 The finite results **multiples**, **gcd_sum**, **rational_collisions**
 and **large_denominator** give
@@ -381,6 +382,64 @@ the support of the valuation rows above $n_t$. For an exceptional
 index the first remaining question is whether the odd valuations of the
 omitted factors cancel those of the displayed upper factors.
 
+### 7.1. Separation from blocks of earlier conductors
+
+There is a further conclusion about cancellation. Write $n_u=c^2b^{2u}$.
+Choose in advance any $L$ subsets $B_i$ of the nontrivial divisors of
+$n_u$, and put
+$$
+ Q_i(t)=\prod_{d\in B_i} R_d(n_t),
+$$
+where the argument emphasizes that the resultants use the **current**
+polynomial $L_{n_t}F_{n_t}$. There is no restriction on the number or
+size of divisors in a block. Blocks may overlap. They must stay fixed as
+$t$ runs across the interval.
+
+* In §1 with $\alpha=4/5$ take $L\le (\log_2 H)/10$. Outside
+  $O(H^{9/10+\epsilon})$ indices the class of $V_{n_t}$ lies outside
+  the span of the $Q_i(t)$ in $\mathbb Q^\times/\mathbb Q^{\times 2}$,
+  uniformly in the choice of the blocks. With just one block the bound
+  is $O(H^{4/5+\epsilon})$. For instance take all nontrivial divisors of
+  $n_u$ in that block. Then **the product of just the new conductors**
+  $d\mid n_t$, $d\nmid n_u$, is nonsquare outside this latter set.
+* Under the fixed $b,c$ assumptions of §7, take $L\le(\log_3 H)/20$.
+  Outside $O_{b,c}(H^{89/100})$ indices the $J+1$ displayed classes
+  are independent **modulo** the span of the $Q_i(t)$.
+  The same exceptional bound allows the simultaneous pattern conclusion
+  of §7 as well.
+
+To see this, on every active prime the second-band reduction gives
+$$
+ \chi_p(R_d(n_t))=\chi_p(\Phi_d(-2))\quad (1<d\mid n_t).
+$$
+Indeed $\varphi(d)$ is even, $\Phi_d(0)=1$, and $p^e$ is odd.
+Moreover $p$ cannot divide $\Phi_d(-2)$ since $r\mid\operatorname{ord}_p(2)$
+and $r\nmid n_t$, whereas vanishing would imply $2^{2d}=1\bmod p$.
+Thus for any product of the $Q_i(t)$ its sign at active primes is a
+**fixed** twist $\sigma_p$ in (7), even if $u$ or $c$ is large.
+For the first assertion apply §6 to $V_{n_t}$ with each of the at most
+$2^L$ twists. A negative twisted sign rules out the corresponding equality
+of squareclasses. For the second assertion use (7) for each nonempty
+selection from the $J+1$ moving classes, with each twist. The number
+of exceptional indices is
+$$
+ \ll 2^{J+1+L} H^{33/40+4\eta+o(1)}
+ \ll H^{33/40+(\log 2)/(10\log 3)+4\eta+o(1)} .
+$$
+This again suffices for $\eta$ sufficiently small. We pay for individual
+relations here, whereas all patterns in §7 used the squared number of
+patterns. There is no assertion that the earlier blocks themselves are
+independent. In particular, blocks chosen after seeing each individual
+$t$ are outside these quantifiers. The bounds also do not preclude
+cancellation by the remaining moving conductors at an exceptional $t$.
+
+This argument can be combined with the
+[low prime-power rank argument of #284](https://github.com/porarrirr/yamamura-conjecture/pull/284)
+when the earlier blocks are already known to be independent. It does not
+use that argument as an input. Compare [#739](https://github.com/porarrirr/yamamura-conjecture/pull/739)
+and [#740](https://github.com/porarrirr/yamamura-conjecture/pull/740), where
+the base prime varies and the exponent is fixed.
+
 ## 8. Finite checks and limits
 
 Run with Lean and Mathlib 4.36.0, CPython 3.12.16 and SymPy 1.14.0.
@@ -421,3 +480,30 @@ The rows overlap in their index ranges. No miss is classified as residual.
 The calculations do not establish the external estimates, the limiting
 exponents or the pattern theorem. No effective starting threshold or
 finite reduction of the full problem is asserted.
+
+### Third-quarter degrees with all columns tested
+
+As a separate finite check take $b=q=3$ and the same relaxed prime filter
+as above. Here $J$ is specified by hand. Each root is above the finite
+prefix in [OddSquareReduction](../../Yamamura/Research/OddSquareReduction.lean),
+and $6\cdot 2^k\le n<7\cdot 2^k$ with $k=\lfloor\log_2 n\rfloor-2$.
+The table uses all primes in the filter satisfying the band inequality.
+A column corresponds to each $d>1$ dividing $n$, a row to each active
+prime and a bit to a negative symbol. The patterns count distinct rows
+restricted to the full product and the top $J$ factors in §7.
+
+| $m$ | $P$ | $J$ | active | negative for $V_n$ | first negative prime | rank / columns | patterns | multiplicity range |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| $3^{16}$ | 65536 | 5 | 502 | 248 | 85199 | 32 / 32 | 64 | 2–14 |
+| $35\cdot 3^{14}$ | 131072 | 6 | 1174 | 590 | 210643 | 260 / 260 | 128 | 1–16 |
+| $7\cdot 3^{30}$ | 65536 | 5 | 247 | 132 | 94109 | 182 / 182 | 64 | 1–10 |
+
+The script recovers the individual columns by successively removing proper
+divisors from the sign of $V_d$, checks each against the direct recursion
+for $\Phi_d(-2)$ in $\mathbb F_p$, and performs binary elimination.
+All columns are independent over $\mathbb F_2$. Hence for each of these
+three degrees **every nonempty subset** of the actual conductors has
+nonsquare product over $\mathbb Q$, by the second-band identity in §7.1.
+The primes are tests of quadratic characters. Their number and the rank
+do not count prime divisors of the discriminant. Each example has a
+detector, so none is residual.

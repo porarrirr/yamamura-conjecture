@@ -21,6 +21,13 @@
 | 別案（#223・#250）で n ≥ 8 の十分条件を二つの解析的評価と奇平方次数の残余命題に整理 (`degree-route-reduction`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 数学的証明候補 | [仮定と適用範囲](research/strategies/route-audit.md) | — |
 | 正整数 a,b,r,s で a²r b²s が非平方 ⇔ r,s を最大公約数で割った少なくとも一方に奇付値がある (`residual-parity`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ResidualParity.residual_criterion` | — |
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |
+| 異なる二点に極を持つ対数の打切りについて、低次数多項式の代入の単射性を示す (`dilate-jet`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [証明案と検査](research/strategies/dilated-harmonic-roots.md) | — |
+| 二つの打切り対数を用いる補助多項式の次数と方程式数の不等式 (`dilate-parameters`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.DilatedHarmonicRoots.parameters` | — |
+| 次数評価 hL ≤ 3h+3j と h の選択から L⁸ ≤ 5⁸j⁷ を導く (`dilate-exponent`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.DilatedHarmonicRoots.intersection_exponent` | — |
+| j < p で Hⱼ(X) と Hⱼ(αX) の共通非零根を α ≠ 0,1 で一様に 5j^(7/8) 個以下に抑える (`dilate-intersection`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [証明案と検査](research/strategies/dilated-harmonic-roots.md) | `dilate-jet` (予定), `dilate-parameters` (予定), `dilate-exponent` (予定) |
+| d 乗根の相異なる順序対を比ごとに数え、各交差数の上限 L から s(s−1) ≤ L(d−1) を導く (`dilate-ratio`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.DilatedHarmonicRoots.ratio_bound` | — |
+| 交差数の一様上界を仮定して d 乗根の集合の個数 s が s¹⁶ ≤ 6⁸d⁸j⁷ を満たすことを示す (`dilate-orbit`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み・依存未解消 | `Yamamura.Research.DilatedHarmonicRoots.orbit_bound` | `dilate-ratio` (参照確認済み), `dilate-intersection` (予定) |
+| 素数根 q の下層終結式を割る p ≤ q² で法 q の位数を抑え、合成数根の共通奇付値の候補も制限する (`dilate-orders`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [証明案と検査](research/strategies/dilated-harmonic-roots.md) | `dilate-orbit` (予定) |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |

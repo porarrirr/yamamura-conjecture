@@ -254,5 +254,66 @@ theorem lifted_prime_bound (hq : q.Prime) (ho : Odd q) {b : ℕ} (hb : 0 < b)
   exact layer_bound (q^j) f (K*q^j/f) D w h1 hw hz hmain hl1 hE
     (herr j hj f hf) (fun d hd => (hcop d hd).pow_right _)
 
+/-- A finite product bound for mixed conductors. Here M i is the i-th
+prime power in m, F i the order modulo that prime, and B i the extra
+prime power in the order at the squared modulus. Later B's are coprime
+to F i. The integer t is the part left in the global order after
+dividing by the product of all the B's. -/
+theorem mixed_order_bound {k t : ℕ} (M F B : ℕ → ℕ)
+    (ht : 0 < t) (hpos : ∀ i < k, 0 < B i)
+    (hf : ∀ i < k, F i ≤ M i) (hsize : ∀ i < k, F i * B i ≤ M i ^ 2)
+    (hc : ∀ i < k, ∀ u < k, i ≤ u → (F i).Coprime (B u))
+    (hd : ∀ i < k, F i ∣ t * ∏ u ∈ range k, B u) :
+    (∏ i ∈ range k, M i) * (∏ i ∈ range k, F i)^(2^k - 1) ≤
+      (t * ∏ i ∈ range k, M i)^(2^k - 1) := by
+  let P (i : ℕ) := ∏ u ∈ range i, M u
+  let H := ∏ i ∈ range k, F i
+  have step (i : ℕ) (hi : i < k) : P (i+1) * H ≤ t * P k * (P i)^2 := by
+    have hsub : range i ⊆ range k := range_mono hi.le
+    have hcop : (F i).Coprime (∏ u ∈ range k \ range i, B u) := by
+      apply Nat.Coprime.prod_right
+      intro u hu
+      simp only [mem_sdiff, mem_range, not_lt] at hu
+      exact hc i hi u hu.1 hu.2
+    have hd' : F i ∣ t * ∏ u ∈ range i, B u := by
+      apply hcop.dvd_of_dvd_mul_right
+      rw [mul_assoc, mul_comm (∏ u ∈ range i, B u), prod_sdiff hsub]
+      exact hd i hi
+    have hp : 0 < ∏ u ∈ range i, B u :=
+      prod_pos fun u hu => hpos u ((mem_range.mp hu).trans hi)
+    have hsum : (∏ u ∈ range i, F u) * F i ≤ t * (P i)^2 := by
+      calc
+        _ ≤ (∏ u ∈ range i, F u) * (t * ∏ u ∈ range i, B u) :=
+          Nat.mul_le_mul_left _ (Nat.le_of_dvd (Nat.mul_pos ht hp) hd')
+        _ = t * ∏ u ∈ range i, F u * B u := by rw [prod_mul_distrib]; ring
+        _ ≤ t * ∏ u ∈ range i, M u ^ 2 :=
+          Nat.mul_le_mul_left _ (prod_le_prod fun u hu => hsize u ((mem_range.mp hu).trans hi))
+        _ = _ := by rw [prod_pow]
+    have hsub' : range (i+1) ⊆ range k := range_mono hi
+    have htail : (∏ u ∈ range k \ range (i+1), F u) ≤ ∏ u ∈ range k \ range (i+1), M u :=
+      prod_le_prod fun u hu => hf u (mem_range.mp (mem_sdiff.mp hu).1)
+    have hle := Nat.mul_le_mul_left (P (i+1)) (Nat.mul_le_mul htail hsum)
+    rw [← prod_range_succ, prod_sdiff hsub'] at hle
+    apply hle.trans_eq
+    change _ = t * (∏ u ∈ range k, M u) * (P i)^2
+    rw [← prod_sdiff (f := M) hsub']
+    change P (i+1) * _ = t * (_ * P (i+1)) * (P i)^2
+    ring
+  have aux (i : ℕ) (hi : i ≤ k) :
+      P i * H^(2^i - 1) ≤ (t * P k)^(2^i - 1) := by
+    induction i with
+    | zero => simp [P]
+    | succ i ih =>
+      have hp : 0 < 2^i := Nat.pow_pos (by decide)
+      have he : 2^(i+1) - 1 = 1 + (2^i - 1)*2 := by rw [pow_succ]; omega
+      rw [he, pow_add, pow_one, pow_mul, pow_add, pow_one, pow_mul]
+      calc
+        _ = P (i+1) * H * (H^(2^i - 1))^2 := by ring
+        _ ≤ t * P k * (P i)^2 * (H^(2^i - 1))^2 :=
+          Nat.mul_le_mul_right _ (step i hi)
+        _ = t * P k * (P i * H^(2^i - 1))^2 := by ring
+        _ ≤ _ := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (ih (by omega)) 2)
+  exact aux k le_rfl
+
 end
 end Yamamura.Research.LiftedOrderSieve

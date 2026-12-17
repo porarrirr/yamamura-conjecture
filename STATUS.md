@@ -39,8 +39,11 @@
 | 一般の奇平方で次数を超え p ord ≤ n exp(c√log m) を満たす上層奇付値の対数和を評価 (`sieve-all-roots`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [評価と検証範囲](research/strategies/lifted-order-sieve.md) | — |
 | 奇素数冪で全ての段・奇位数を合わせて対数和を O(a Aₕ Y) と冪節約誤差で評価 (`sieve-power-estimate`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [評価と検証範囲](research/strategies/lifted-order-sieve.md) | `sieve-lifted-bound` (予定), `sieve-cut-top` (予定) |
 | RH・二次 Dirichlet GRH 下の第1帯域評価と既存研究の上層の次数以下の評価 (`sieve-character-input`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 仮説 | [評価と検証範囲](research/strategies/lifted-order-sieve.md) | — |
-| 上記仮定の下で奇素数冪の全導手と一般の奇平方の上層で平方類の関係を保存 (`sieve-delete`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [評価と検証範囲](research/strategies/lifted-order-sieve.md) | `sieve-all-roots` (予定), `sieve-power-estimate` (予定), `sieve-character-input` (予定) |
+| 上記仮定の下で奇素数冪の全導手と一般の奇平方の上層で平方類の関係を保存 (`sieve-delete`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [評価と検証範囲](research/strategies/lifted-order-sieve.md) | `sieve-all-roots` (予定), `sieve-power-estimate` (予定), `sieve-mixed-estimate` (予定), `sieve-character-input` (予定) |
 | q=7·2⁹²+1、m=q と q⁶ で小さい p ord を除外後の全導手の独立性を整数計算で検査 (`sieve-example`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 実験済み | [評価と検証範囲](research/strategies/lifted-order-sieve.md) | — |
+| 局所位数が他の素数の冪と重なる場合も昇順の積から 1/(2ᵏ−1) の指数を得る (`sieve-mixed-order`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.LiftedOrderSieve.mixed_order_bound` | — |
+| 全ての奇数根で p ord ≤ nY の対数和を単元群の位数の逆数和で抑え、素因数の種類が有界なら冪節約 (`sieve-mixed-estimate`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [評価と検証範囲](research/strategies/lifted-order-sieve.md) | `sieve-mixed-order` (予定), `sieve-prime-bound` (予定) |
+| RH・二次 Dirichlet GRH 下で大きい奇合成数根の最小素因数の導手は非平方、完全相殺なら大きい共通奇付値が必要 (`sieve-composite-crossing`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [評価と検証範囲](research/strategies/lifted-order-sieve.md) | `sieve-mixed-estimate` (予定), `sieve-power-estimate` (予定), `sieve-character-input` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

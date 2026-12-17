@@ -229,6 +229,7 @@
       "depends_on": [
         "sieve-all-roots",
         "sieve-power-estimate",
+        "sieve-mixed-estimate",
         "sieve-character-input"
       ],
       "linked": [],
@@ -239,6 +240,38 @@
       "issue": 870,
       "state": "experiment",
       "depends_on": [],
+      "linked": [],
+      "evidence": "[評価と検証範囲](research/strategies/lifted-order-sieve.md)"
+    },
+    "sieve-mixed-order": {
+      "title": "局所位数が他の素数の冪と重なる場合も昇順の積から 1/(2ᵏ−1) の指数を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.LiftedOrderSieve",
+      "declaration": "Yamamura.Research.LiftedOrderSieve.mixed_order_bound"
+    },
+    "sieve-mixed-estimate": {
+      "title": "全ての奇数根で p ord ≤ nY の対数和を単元群の位数の逆数和で抑え、素因数の種類が有界なら冪節約",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "sieve-mixed-order",
+        "sieve-prime-bound"
+      ],
+      "linked": [],
+      "evidence": "[評価と検証範囲](research/strategies/lifted-order-sieve.md)"
+    },
+    "sieve-composite-crossing": {
+      "title": "RH・二次 Dirichlet GRH 下で大きい奇合成数根の最小素因数の導手は非平方、完全相殺なら大きい共通奇付値が必要",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "sieve-mixed-estimate",
+        "sieve-power-estimate",
+        "sieve-character-input"
+      ],
       "linked": [],
       "evidence": "[評価と検証範囲](research/strategies/lifted-order-sieve.md)"
     }

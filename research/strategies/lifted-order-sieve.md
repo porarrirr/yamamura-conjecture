@@ -15,7 +15,7 @@ A product always means a subset product of the $R_d$.
 
 **What the bounds give.** Assume RH and quadratic Dirichlet GRH for the
 following consequences, for sufficiently large $m$. The counting results
-in §§1–2 and the integer arguments in §4 are independent of these hypotheses.
+in §§1–2a and the integer arguments in §4 are independent of these hypotheses.
 
 * For **every** odd $m$, put $L=\log m$, $1\le B\le L^{2/3-\epsilon}$
   with $0<\epsilon<2/3$ fixed and $D(B)=\{d>1:d\mid n,\ n/d\le B\}$.
@@ -36,10 +36,16 @@ in §§1–2 and the integer arguments in §4 are independent of these hypothese
   The exponent $a$ may grow. The proof also gives a version measuring
   lifts beyond $n$.
 
+* For bounded $k=\omega(m)$ one can use **all** conductors and retain
+  just $p\nmid n$ with $p F_n(p)>n m^{1/(2^k-1)-\epsilon}$ for fixed
+  small $\epsilon>0$. If $m$ is composite, the factor at its least
+  prime divisor is nonsquare for large $m$. Thus a square full product
+  forces shared odd support of weight $\gg m$ even after this deletion.
+
 Equivalently, retaining just the indicated coordinates preserves all
 squareclass relations for the stated families. If the entire product is
 square, the complement of any nonsquare subproduct must match these odd
-valuations. Neither assertion gives a nonsquare subproduct at every root.
+valuations. For prime roots, these bounds still need a nonsquare subproduct as input.
 
 ### Inputs and comparison
 
@@ -213,6 +219,115 @@ in the main term (the proof of (4) also works for this rounding).
 The construction and estimates of the weights, the Fourier argument,
 the asymptotics and the applications to resultants are paper arguments.
 
+## 2a. A bound using the full unit group at an arbitrary odd square
+
+There is a second extension that does not restrict the parity of the
+orders. Define
+$
+ \mathcal B(m)=\frac n{\varphi(n)}
+       \sum_{x\in(\mathbb Z/n)^\times}\frac1{\operatorname{ord}_n(x)},
+ \qquad k=\omega(m),\quad \theta_k=\frac1{2^k-1}.
+$
+Uniformly for $1\le Y\le m$, for some absolute $\delta>0$,
+$
+ \sum_{\substack{p\nmid n\\ p F_n(p)\le nY}}\log p
+    \ll Y\mathcal B(m)+m^{1-\delta},\qquad
+ \mathcal B(m)\le m^{1-\theta_k+o(1)}.                              \tag{2a}
+$
+The sum ranges over primes of **all** sizes. The second bound is useful
+in particular for bounded $k$. The factor $n/\varphi(n)$ is part of
+the main term. Compare [#982 §2](https://github.com/porarrirr/yamamura-conjecture/blob/1b4ea3251e5e0e25044f9a55ff6aa57c7a1a4d66/research/strategies/top-odd-order.md)
+for a reciprocal sum on odd-order subgroups and the earlier argument
+using the sizes of primes in ascending order.
+
+### Partition by the individual lift depths
+
+Write $m=\prod_{i=1}^k r_i^{a_i}$ in increasing prime order,
+$M_i=r_i^{a_i}$. For a unit $x$ represented by an integer, record
+$
+ f_i=\operatorname{ord}_{r_i}(x),\quad
+ j_i=\max\{1\le j\le2a_i:x^{f_i}\equiv1\bmod r_i^j\},\quad
+ B_i=r_i^{2a_i-j_i}.
+$
+By the local order formula the order at $r_i^{2a_i}$ is $f_i B_i$.
+Within this class the global order is
+$
+ F=\operatorname{lcm}_i(f_i B_i)=t\prod_i B_i,\qquad
+ t=\frac{\operatorname{lcm}_i f_i}{\gcd(\operatorname{lcm}_i f_i,\prod_i B_i)}.
+$
+Indeed each $f_i$ is coprime to $B_i$ and the $B_i$ are pairwise
+coprime. Set $N=\prod_i r_i^{j_i}$, so $F=t n/N$.
+Let $\rho$ be the class size divided by $n$. We have
+$\rho\le \prod_i\varphi(f_i)/N$ by ignoring the upper restrictions
+on the depths.
+
+To count this class up to $T=\lfloor nY/F\rfloor$, first impose
+exact order $f_i$ modulo $r_i^{j_i}$. For each $j_i<2a_i$, remove
+the same order modulo $r_i^{j_i+1}$ by inclusion-exclusion. Thus each
+term has modulus $Q\mid n$, obtained from $N$ by raising some exponents
+by one. Invert the exact orders as in §2. Each resulting term tests
+membership in a subgroup $U$ of units modulo $Q$ of size
+$\prod_i s_i\le\prod_i f_i\le m$, where $s_i\mid f_i$. All class
+choices and all inversion terms together number $m^{o(1)}$. For example
+they are bounded by $\tau_0(n)2^k\prod_i\tau_0(r_i-1)^2$.
+For any $\eta>0$ use $\tau_0(x)\le C_\eta x^\eta$ and $k=o(\log m)$
+(the product of $k$ distinct primes is at least $k!$).
+
+### Uniform interval error for mixed moduli
+
+For a dilation coprime to $n$, the argument for (4) still gives
+discrepancy $O(m^{1-\beta})$ for $U$, for some absolute $\beta>0$.
+Here is the extra step needed when projection is not injective.
+Use the trivial bound for $|U|\le m^{1/2}$. Otherwise write $D>1$ for
+the additive conductor of a nonzero frequency modulo $Q$.
+If $Q/D\le m^{1/4}$, the image of $U$ has size at least
+$|U|/(Q/D)>m^{1/4}\ge D^{1/8}$. Bourgain's estimate at $D$, multiplied
+by the size of the kernel, bounds the Fourier sum by
+$|U|D^{-\tau}\le m^{1-\tau/4}$ for absolute $\tau>0$.
+The normalized interval coefficients have total absolute sum $O(\log(2Q))$.
+If $Q/D>m^{1/4}$, the normalized coefficients at frequencies of this
+conductor sum in absolute value to $O((D/Q)\log(2D))$ by the geometric
+progression bound at fractions $b/D$. Use the trivial Fourier sum bound
+$m$ and sum over at most $\tau_0(n)=m^{o(1)}$ choices of $D$.
+Dilation by a unit permutes each conductor. This proves the assertion.
+
+After inversion the count of multiples of $u$ coprime to $n$ is
+$\rho T/u+O(m^{1-\beta'})$ with some fixed $\beta'>0$. The density is
+exactly $\rho$ because each term is periodic modulo a divisor of $n$
+and a complete period modulo $n$ counts the specified class. Apply the
+sieve of §2 with weights supported on squarefree integers coprime to $n$,
+$z=\lfloor m^{\beta'/8}\rfloor$ and $G\ge(\varphi(n)/n)\log z$.
+For the last bound, split each integer into its part supported on
+primes of $n$ and its coprime part, and bound the reciprocal sum over
+the former by $n/\varphi(n)$. Summing the errors over all classes still
+saves a fixed power of $m$. The main terms, after weighting primes by
+at most $3\log m$, are bounded by a constant times
+$
+ \frac n{\varphi(n)} \sum_{\rm classes}\rho\,\frac{nY}{F}
+    =Y\mathcal B(m).
+$
+This proves the first bound in (2a).
+
+### The exponent for a bounded number of prime factors
+
+Write $P_i=\prod_{u\le i}M_u$, $P_0=1$ and $H_0=\prod_i f_i$.
+Since $f_i\mid t\prod_u B_u$ and $f_i<r_i$, no $B_u$ with $u\ge i$
+can supply a factor of $f_i$. Hence
+$
+  \left(\prod_{u<i}f_u\right)f_i\le t\prod_{u<i} f_u B_u\le tP_{i-1}^2.
+$
+Use $f_u\le M_u$ on the remaining tail. This gives
+$P_i H_0\le tm P_{i-1}^2$. Iterating,
+$
+  m H_0^{2^k-1}\le (tm)^{2^k-1},
+  \qquad
+  \rho\,n/F\le H_0/t\le m^{1-\theta_k}.
+$
+The integer inequality is `mixed_order_bound` in Lean, with the
+divisibility, coprimality and size hypotheses exposed. Sum over
+$m^{o(1)}$ classes and use $n/\varphi(n)=m^{o(1)}$ to finish (2a).
+The saving has no fixed positive exponent when $k$ grows without bound.
+
 ## 3. Passing to actual odd valuations
 
 For a positive integer $V$ put $b(V)=\prod_{v_p(V)\ {\rm odd}}p$.
@@ -257,6 +372,52 @@ two, then $R_{q^i}\equiv2\bmod3$ for every $i$ by #991 §3. Any product
 of an odd number of these factors is nonsquare and (1) applies to it.
 The full product has an even number of factors. No conclusion about
 the parity of its valuations follows just from these signs.
+
+### A forced crossing at every sufficiently large composite root
+
+Assume RH and quadratic Dirichlet GRH. If $k$ is bounded, put
+$Y=m^{\theta_k-\epsilon}$ with $0<\epsilon<\theta_k$. By (2a)
+the weight removed by discarding $p\mid n$ and $p F_n(p)\le nY$
+is $o(m)$. Thus (5) holds with a smaller constant after this deletion
+for **every nonsquare product of any of the conductors**. For each
+retained prime and every divisor $d>1$ of $n$,
+$
+      p F_d(p)>Yd,                                                     \tag{7}
+$
+since reduction modulo $d$ has kernel of size at most $n/d$.
+In particular a selected factor with $d\ge n/Y$ cannot be divisible
+by such a prime below the degree. This allows a power of $m$ in place
+of $B$ in the above-degree conclusion for bounded $k$.
+
+There is a subproduct to which this applies without a separate sign
+hypothesis. Suppose $m$ is composite, and let $r$ be its least prime
+divisor. The following nonsquareness step also works with unbounded $k$
+and is a special case of [#284](https://github.com/porarrirr/yamamura-conjecture/pull/284)
+and [#973](https://github.com/porarrirr/yamamura-conjecture/blob/c1aa5fd5988a73d31e6ac2bb842a9304a4aa4f4d/research/strategies/granville-conductors.md).
+We have
+$
+ C=\Phi_r(-2)=(2^r+1)/3\equiv3\bmod 8,\qquad
+ \log C=O(r)=O(\sqrt m).
+$
+If $R_r$ were square, the nontrivial quadratic character of $b(C)$
+would be $+1$ throughout $(2n/5,9n/20)$ at primes not dividing $2C$,
+by the second-band reduction used below. Omitting the primes of $2C$
+costs $O(\log(2C))$ in the smoothed sum over primes. Applying the same
+explicit formula as for (5), now with a fixed interior weight in this
+second interval, would give
+$n\ll m\log(4C)+m\log^2 n+\log(2C)=o(n)$.
+Thus $R_r$ is nonsquare for all sufficiently large odd composite $m$.
+
+Consequently, **if the full product is square**, the odd support of
+$R_r$ must be shared with its complement with total weight $\gg m$
+away from $p\mid n$. For bounded $k$ this holds with (7) at the same
+time. In particular for $k=2,3$ the exponents of $m$ in (7) can be
+taken arbitrarily close to $1/3,1/7$ respectively from below.
+For $k=1$ and $a\ge2$, (1) gives the stronger $Y=\kappa m/(a A_h)$.
+Here a shared prime need only occur at **some** other conductor, possibly
+well below the top. No crossing of two specified factors and no general
+lower bound $p>n$ for these crossings is asserted. For prime roots the
+estimate $\log C=O(\sqrt m)$ is unavailable.
 
 ## 4. Two finite certificates without a zero hypothesis
 

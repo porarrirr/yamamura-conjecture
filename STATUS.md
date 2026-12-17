@@ -36,6 +36,9 @@
 | EK(log log X＋h) ≤ c log X で h 個の積の符号を指定し、その張る空間外の全ての積を多数の行で検出する（h = D または K ≥ 100D） (`sampled-matrix`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [根拠と適用範囲](research/strategies/sampled-conductor-rank.md) | `sampled-bias` (予定) |
 | 選んだ行で検出した独立性を c₁ n^δ 以下の素数を削除しても保つ (`sampled-delete`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [根拠と適用範囲](research/strategies/sampled-conductor-rank.md) | `sampled-matrix` (予定), `sampled-strip` (予定) |
 | 13,665 ビットの次数で全 16 導手の 65,534 個の非空真部分積と全積の負符号の個数を検算 (`sampled-example`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 実験済み | [根拠と適用範囲](research/strategies/sampled-conductor-rank.md) | — |
+| 最大位数を保つユニタリ約数への射影と原始奇付値（#1037 §2、#994） (`sampled-projection`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [根拠と適用範囲](research/strategies/sampled-conductor-rank.md) | — |
+| 任意の 2≤B≤log X で、長さを選ぶ前に B−1 行と log U ≪ B log log X を満たす共通の U を構成する (`sampled-universal`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [根拠と適用範囲](research/strategies/sampled-conductor-rank.md) | `sampled-strip` (予定), `sampled-projection` (予定) |
+| 同じ300素数で法81の全80列を分離し、18導手では全積だけを失い、集合外の1663で回復する (`sampled-blind`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 実験済み | [根拠と適用範囲](research/strategies/sampled-conductor-rank.md) | — |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

@@ -390,3 +390,146 @@ one cannot choose (5) after selecting the primes. Nor does high
 rank on proper products force a negative full-product test. The
 example isolates the latter obstruction without furnishing any
 residual root or any square discriminant.
+
+## 7. A common table before the lengths are chosen
+
+There is a different, uniform consequence of (2). Assume the same
+$Z(\delta)$, with $X$ sufficiently large. For **every** integer
+$2\le B\le L$ we can choose $B-1$ distinct primes in one common
+second band and an even integer $U$ satisfying
+$$
+             \gcd(U/2,B)=1,\qquad \log U\ll_\delta B\log L.        \tag{6}
+$$
+They work simultaneously for **all** odd $n\in[X^2,1.01^2X^2]$
+and **all** lengths $l\mid n$ with $U\mid l-1$. In a rational
+square relation among those $V_l$, even across degrees, every
+nonzero label $(l-1)/2\bmod B$ must occur evenly. In this assertion
+the polynomial is formed separately at each actual degree.
+If $B\le c_{\epsilon,\delta}L/\log L$ we have $U\le X^\epsilon$.
+For example all odd roots $m\equiv1\bmod U$ in the interval
+with $2B\nmid m^2-1$ are detected, by using $l=n=m^2$.
+
+Here one has to allow different divisors of $B$. We give details
+since restrictions on $U$ could otherwise force some of the labels
+to disappear. Use the same $P,e,W,M$ as in §3 with $H=C\log L$,
+$C>100/\delta$. Given a nonempty subset $S$ of $1,\ldots,B-1$,
+choose a label with largest additive order $s$. Let $d\mid B$ contain
+the full prime powers of $B$ at the primes of $s$ and no others.
+By [#1037, §2](https://github.com/porarrirr/yamamura-conjecture/blob/dbd6b9a3fb44c588302e7c89ff8f6ecf76470ba9/research/strategies/mixed-residue-support.md),
+the selected label retains order $s$ and has a singleton fibre
+modulo $d$. For odd $d$ put $b=d$ and for even $d$ put $b=2d$.
+Write $h_0=2b$, $J=\mathbb Q(\zeta_{h_0})$, and use compatible roots.
+Let
+$$
+ c_0=\begin{cases}2/\zeta_b&d\text{ odd},\\
+             \sqrt 2/\zeta_{2b}&d\text{ even},\end{cases}
+ \qquad u_S=\prod_{j\in S}3(1+2\zeta_b^{2j}).
+$$
+For squarefree $t\mid B$ put $J_t=\mathbb Q(\zeta_{h_0t})$,
+$F_t=J_t(c_0^{1/b})$ and $G_t=F_t(\sqrt{u_S})$. We have
+$[F_t:J_t]=b$. In the odd case the valuation at 2 is 1 or 2.
+In the even case $8\mid h_0$ and the valuation of $c_0$ at 2
+is a power of 2, excluding $\ell$-th powers for odd primes $\ell\mid b$.
+A square root of $c_0$ in a cyclotomic field would put $\sqrt[4]2$
+in the union of cyclotomic fields, impossible by nonnormality.
+Thus $c_0$ is not an $\ell$-th power for any prime $\ell\mid b$.
+The cyclic radical group must have full order, since a proper
+subgroup of multipliers would fix a radical power giving one of
+these roots. Both fields are abelian over $J_t$. The reasoning
+of §§2–3 gives (2) with the same error bound. Indeed $N\ll B^3$,
+$\log|\Delta|\ll B^4$ by the same power bases, and one may omit
+all primes dividing $6B(2^b-(-1)^b)$.
+
+Use primes $p=1+h_0 v$ and put $D_v=2v$ for odd $d$ and $D_v=v$
+for even $d$. For $(v,B)=1$ the exponent $D_v$ is invertible
+modulo $b$. Set $x=(2^{D_v})^{D_v^{-1}\bmod b}$.
+Then $x^b=1$ and $x^{D_v}=2^{D_v}$ since $(2/p)=1$ for even $d$.
+There are $r_b=\varphi(h_0)/\varphi(b)$ embeddings of $J$ over a
+specified primitive image of $\zeta_b$. The splitting condition
+$c_0^{2v}=1$ gives $2^{D_v}=\zeta_b^{D_v}$ in both cases.
+Consequently the weights for $t\mid v$ and for $t\mid v$ with a
+negative product are respectively
+$$
+ \frac{a_{F_t}(p)}{b r_b[J_t:J]},\qquad
+ \frac{a_{F_t}(p)-a_{G_t}(p)/[G_t:F_t]}{b r_b[J_t:J]}.              \tag{7}
+$$
+Each weight is that for $t=1$ times the indicator $t\mid v$ because
+all matching embeddings lift with multiplicity $[J_t:J]$ exactly
+in that case. This holds even when $(v,B)>1$. Both weights are
+nonnegative and the second is bounded by the first. On $(v,B)=1$
+they are indicators for primitive $x$ and for primitive $x$ with
+the required sign. This uses $\zeta_b^2$ of order $d$ in $u_S$.
+
+The unsigned log-weighted main term is
+$M g(t)/(b r_b)$ with $g(t)=\varphi(h_0)/\varphi(h_0t)$.
+The signed selection has half that main term when $[G_t:F_t]=2$
+and is zero when the degree is 1. We use exact inclusion-exclusion
+for $(v,B)=1$. If $s>3$, the odd valuation from
+[#1037, §2](https://github.com/porarrirr/yamamura-conjecture/blob/dbd6b9a3fb44c588302e7c89ff8f6ecf76470ba9/research/strategies/mixed-residue-support.md)
+is over some $\rho\ge5$ outside $2b$. It uses
+[Granville, Theorem 1](https://arxiv.org/pdf/1212.6306#page=2)
+at base 2, also [#994](https://github.com/porarrirr/yamamura-conjecture/pull/994).
+For $\rho\nmid t$ the field $F_t$ stays unramified there, so
+$[G_t:F_t]=2$. Sift first away from $\rho$. If $\rho\mid B$,
+subtract the unsigned upper bound for $\rho\mid v$ after the
+other exclusions. This leaves at least $1/2-g(\rho)\ge1/4$
+times the unsigned main term away from $\rho$.
+
+For $s=2$ we have $d$ a power of 2 and $u_S=-3$. For $s=3$ we
+have $d$ a power of 3 and the product is either $\pm3\sqrt{-3}$
+or 27 times a square in $J$ (order-two labels contribute 9).
+The singleton at order three has odd valuation at 3 in $J_t$
+because the ramification index is twice an odd integer and
+$F_t/J_t$ has odd degree. For $s=2$ the only possible extra
+prime to omit first is 3, and for the order-three pair it is 2.
+Away from this prime the last degree is two, by unramifiedness
+at 3 for $-3$, and by $i\notin J_t$ and odd radical degree for 27.
+If the extra prime divides $B$, all its multiples in $v$ have
+positive product already. Indeed $3\mid v$ gives $p\equiv1\bmod3$
+for $-3$, and $2\mid v$ gives $p\equiv1\bmod12$ for 27. Equivalently
+the respective square root is then in $J_t$ for $t$ divisible by
+the extra prime. Thus nothing negative is lost in this final exclusion.
+
+For every prime $\ell\mid B$, $1-g(\ell)\ge1/\ell$. The surviving
+main term is therefore $\gg M/B^2$. Summing (2) over at most $B$
+divisors costs $O_\delta(P^{1-\delta}L^{11})$, negligible for our
+choice of $C$. We have more than $B$ distinct witness primes for
+each nonempty subset since an individual surviving weight costs
+at most $O(\log P)$. Every unit sign row now uses labels
+$j=1,\ldots,B-1$ and entries $3(1+2x^{2j})$.
+
+While fewer than $B-1$ independent rows have been chosen, take
+a nonzero binary vector annihilating all of them. Choose an unused
+prime whose row pairs to 1 with that vector. This increases the
+rank, with no union bound or simultaneous prescription. At full
+rank take $U=2\operatorname{lcm}_p v_p$. This gives (6).
+For each admissible length, $D_v\mid l-1$ and $b\mid 2B$ give
+$2^l=2x^{l-1}=2x^{2j_l}$ modulo the prime. Section 4 proves the
+assertion about $V_l$. This proof uses only the projection and odd
+valuation from #1037, independently of its fixed-field sieve.
+The argument chooses $U$ in (6) after choosing the rows.
+
+### The same 300 primes in two different degrees
+
+In §6 the same rows actually have rank 80 on **all** nonzero
+labels modulo 81. Taking $j=l-1\bmod81$ merely permutes columns
+from §7. Before the last row the rank is 79. With the $U$ of §6,
+more than $10^{1964}$ odd roots $m\equiv1\bmod U$ with
+$m^2\in[A,1.01A]$ have $m^2\not\equiv1\bmod81$. The script
+counts the corresponding progressions modulo $81U$ exactly.
+
+Keep every one of these primes. This time take $n'=q'^{18}$
+where $q'\equiv8\bmod81$, $q'\equiv1\bmod 2^{400}U$,
+$q'<2^{800}$, $227^{(q'-1)/2}=-1\bmod q'$ and
+$n'\in[A,1.01A]$. The script finds the first such certified prime
+as in §6. Now 8 has order 18 modulo 81. Exactly the last length
+has zero label, and the other 17 labels are distinct and nonzero.
+Thus all 300 tests are positive on the full product, even though
+the matrix has rank 17 and every one of the 262,142 nonempty proper
+products has a negative test. Direct powering and binary enumeration
+give between 112 and 188 negative tests for each such proper product.
+The script checks a separate prime $p=1663$ with $e=1277$ which is
+in the second band of $n'$ and **does** detect the full product.
+The failure is confined to this table. The remaining obstruction
+is to find such an outside test for an arbitrary root, or to certify
+a surviving odd valuation without using the second band.

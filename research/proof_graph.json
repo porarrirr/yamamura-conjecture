@@ -178,6 +178,33 @@
       "depends_on": [],
       "linked": [],
       "evidence": "[根拠と適用範囲](research/strategies/sampled-conductor-rank.md)"
+    },
+    "sampled-projection": {
+      "title": "最大位数を保つユニタリ約数への射影と原始奇付値（#1037 §2、#994）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[根拠と適用範囲](research/strategies/sampled-conductor-rank.md)"
+    },
+    "sampled-universal": {
+      "title": "任意の 2≤B≤log X で、長さを選ぶ前に B−1 行と log U ≪ B log log X を満たす共通の U を構成する",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "sampled-strip",
+        "sampled-projection"
+      ],
+      "linked": [],
+      "evidence": "[根拠と適用範囲](research/strategies/sampled-conductor-rank.md)"
+    },
+    "sampled-blind": {
+      "title": "同じ300素数で法81の全80列を分離し、18導手では全積だけを失い、集合外の1663で回復する",
+      "issue": 871,
+      "state": "experiment",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[根拠と適用範囲](research/strategies/sampled-conductor-rank.md)"
     }
   }
 }

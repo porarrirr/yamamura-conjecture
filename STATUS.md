@@ -30,6 +30,14 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 差の表現数は集合内の単元倍で不変 (`compressed-scale`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CompressedFourier.reps_scale` | — |
+| 乗法で閉じた単元集合の差のモーメントを一座標で正規化する (`compressed-moment`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CompressedFourier.moment` | `compressed-scale` (参照確認済み) |
+| 部分群の加法エネルギーの二乗に対する上位群の三次モーメントによる評価 (`compressed-energy`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CompressedFourier.energy` | `compressed-moment` (参照確認済み) |
+| 整数積の重複度と積の符号化から周波数の個数を制限する (`compressed-frequency`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CompressedFourier.frequency_count` | — |
+| 法を超える周波数の積を商と剰余で数える (`compressed-wrap`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CompressedFourier.wrapped` | `compressed-frequency` (参照確認済み) |
+| 二素因数までの対数不等式から誤差の指数 5/6 + β/6 を導く (`compressed-two`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CompressedFourier.interpolate` | — |
+| 三素因数までの対数不等式から誤差の指数 11/13 + 9β/52 を導く (`compressed-three`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CompressedFourier.interpolate_three` | — |
+| 奇数根の上位導手を割る次数以下の素数を、偶付値も含めて局所位数と短い周波数で評価する (`compressed-support`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/compressed-fourier.md) | `compressed-energy` (予定), `compressed-wrap` (予定), `compressed-two` (予定), `compressed-three` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

@@ -15,7 +15,7 @@ namespace Yamamura.Research.TranslatedSquareBlocks
 
 open Polynomial ClearedTruncatedLog TruncatedLogConductorProduct OddSquare SeedPattern
 
-private lemma full (t : ℕ) : conductorProduct (2*t+1) =
+theorem full (t : ℕ) : conductorProduct (2*t+1) =
     (bandGeom ℤ t).resultant (bandIntegral (2*t+1) (bandLCM (2*t+1))) (2*t) (2*t+1) := by
   let n := 2*t+1
   have hn : 0 < n := Nat.succ_pos _

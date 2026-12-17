@@ -45,8 +45,15 @@
 | N! の約数を全て平方に保ち、N より大きい指数で種の符号を指定する (`seed-tail-signs`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.SeedPattern.tail_pattern` | `binary-seed-private` (参照確認済み) |
 | 位置ごとに平行移動した判別式の積に整数を掛けた後の非平方判定 (`translated-product`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TranslatedSquareBlocks.translated_product` | `full-band-sign` (参照確認済み) |
 | 有限個の無限素数集合から選んだ各素数の冪を、任意に大きい共通の二進区間に入れる (`aligned-prime-sets`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.PrimeBandAlignment.align` | — |
-| 連続する奇合成数根の任意長区間を作り、N! の任意の約数を掛けても判別式の各非空部分積が非平方 (`independent-blocks`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.IndependentSquareBlocks.independent` | `seed-tail-signs` (参照確認済み), `aligned-prime-sets` (参照確認済み), `translated-product` (参照確認済み) |
+| 連続する奇合成数根の任意長区間を作り、N! の任意の約数を掛けても判別式の各非空部分積が非平方 (`independent-blocks`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.IndependentSquareBlocks.independent` | `block-sign-matrix` (参照確認済み), `translated-product` (参照確認済み) |
 | 任意の十分長い指定短区間内に判別式が独立な連続奇合成数根の組を多数取る (`translated-short-interval`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [素数の短区間定理を使う定量版](research/strategies/translated-square-blocks.md) | `binary-characteristic` (予定), `translated-product` (予定) |
+| 同じ区間に並べた奇合成数根で複数の符号列を同時に実現する (`block-sign-matrix`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.IndependentSquareBlocks.matrix` | `seed-tail-signs` (参照確認済み), `aligned-prime-sets` (参照確認済み) |
+| 第2帯域で定数項を除いた整数終結式と 3(2ⁿ+1) の符号が一致 (`constant-free-band`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RamifiedSign.norm_sign` | `full-band-sign` (参照確認済み) |
+| 奇数 d < q と素数 q で H_d(1) が法 q の単元なら次数 d qᵉ の全導手積の記号を次数 d に帰着 (`ramified-full-sign`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RamifiedSign.ramified_sign` | — |
+| u² < q、定数項を除いた終結式が法 q で非平方、かつ H_{u²}(1) が単元なら全ての正冪で対称群 (`ramified-full-symmetric`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RamifiedSign.symmetric` | `ramified-full-sign` (参照確認済み) |
+| 定数項を除く複数の終結式の同時非零符号を任意に大きい分岐素数に移す (`ramified-transfer`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CommonRamifiedTowers.transfer` | `ramified-full-sign` (参照確認済み) |
+| 整数倍の冪による二進開区間への全点同時再帰 (`integer-dyadic-return`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.DyadicReturn.common` | — |
+| 任意の有限上限まで第2帯域検査を避ける奇合成数根の等差数列で共通の分岐素数から対称群を証明 (`common-ramified-towers`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CommonRamifiedTowers.common` | `ramified-transfer` (参照確認済み), `ramified-full-symmetric` (参照確認済み), `integer-dyadic-return` (参照確認済み), `constant-free-band` (参照確認済み), `block-sign-matrix` (参照確認済み) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

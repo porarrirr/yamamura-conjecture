@@ -40,7 +40,7 @@ def require(ok, *details):
 def main():
     windows = {}
     for path in Path(__file__).parent.glob("OddSquareConsecutive[0-9]*.lean"):
-        for k, data in re.findall(r"window (\d+) (\[.*?\]) \(by decide \+kernel\)",
+        for k, data in re.findall(r"window (\d+) (\[.*?\]) \(by(?:\n| decide \+kernel\))",
                                   path.read_text(encoding="utf-8"), re.S):
             require(int(k) not in windows, k, "repeated interval")
             windows[int(k)] = ast.literal_eval(data)

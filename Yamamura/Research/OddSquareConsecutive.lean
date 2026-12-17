@@ -2,11 +2,7 @@ module
 
 public import Yamamura.Research.OddSquareReduction
 import all Yamamura.Research.OddSquareReduction
-import Yamamura.Research.OddSquareConsecutive38
-import Yamamura.Research.OddSquareConsecutive58
 import Yamamura.Research.OddSquareConsecutive70
-import Yamamura.Research.OddSquareConsecutive81
-import Yamamura.Research.OddSquareConsecutive97
 import Yamamura.Research.OddSquareConsecutive111
 
 /-! # The odd square prefix through every unsigned 64-bit root -/
@@ -16,17 +12,9 @@ namespace Yamamura.Research.OddSquare.Consecutive
 
 private theorem windows {k : ℕ} (hl : 38 ≤ k) (hu : k ≤ 125) :
     ∀ m : ℕ, m % 2 = 1 → 6 * 2^k ≤ m^2 → m^2 < 7 * 2^k → ∃ p, Detects m p := by
-  by_cases h : k ≤ 57
-  · exact windows38 hl h
-  by_cases h : k ≤ 69
-  · exact windows58 (by omega) h
   by_cases h : k ≤ 80
-  · exact windows70 (by omega) h
-  by_cases h : k ≤ 96
-  · exact windows81 (by omega) h
-  by_cases h : k ≤ 110
-  · exact windows97 (by omega) h
-  exact windows111 (by omega) hu
+  · exact through80 hl h
+  exact through125 (by omega) hu
 
 /-- The endpoints are the least roots reaching 6·2^38 and 6·2^126. -/
 theorem detects {m : ℕ} (hl : 1284239 ≤ m) (hu : m < 22592555198148962257)

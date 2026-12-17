@@ -122,6 +122,14 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "effective-odd-towers": {
+      "title": "固定した奇数 b > 1 について (cbᵗ)² 次の平方判別式を任意の連続 H 指数で O_b(H / log log log H) 個に抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[対数の分離と第2帯域](research/strategies/effective-towers.md)"
     }
   }
 }

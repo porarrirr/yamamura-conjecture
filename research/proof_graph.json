@@ -93,6 +93,59 @@
       "module": "Yamamura.Research.OddSquareConductor",
       "declaration": "Yamamura.Research.OddSquare.symmetric_of_conductor_witness"
     },
+    "rough-split-plus": {
+      "title": "第2帯域で p=4v+1、v が奇数、p≡2 (mod 3)、p≡2,4 (mod 7)、m²≡3 (mod v) の奇数根を検出",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.RoughSplitPeriod",
+      "declaration": "Yamamura.Research.OddSquare.RoughSplitPeriod.plus_three"
+    },
+    "rough-split-minus": {
+      "title": "第2帯域で p=16v+1、v が奇数、p≡2 (mod 3)、p≡2,4 (mod 7)、v ∣ m²+3 の奇数根を両符号で検出",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.RoughSplitPeriod",
+      "declaration": "Yamamura.Research.OddSquare.RoughSplitPeriod.minus_three"
+    },
+    "rough-split-minimal": {
+      "title": "3 ∤ m の奇数根で p−1 の奇数部分が m²+3 を割るとき、2 進付値 1,2,3 では第2帯域で検出不能",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.RoughSplitPeriod",
+      "declaration": "Yamamura.Research.OddSquare.RoughSplitPeriod.no_smaller_two_part"
+    },
+    "rough-split-towers": {
+      "title": "根 87768731·7877ʲ と 58816621·6449ʲ の全ての j ≥ 0 で判別式の非平方性と対称群を証明",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "rough-split-plus",
+        "rough-split-minus"
+      ],
+      "linked": [
+        "rough-split-plus",
+        "rough-split-minus"
+      ],
+      "module": "Yamamura.Research.RoughSplitPeriod",
+      "declaration": "Yamamura.Research.OddSquare.RoughSplitPeriod.examples"
+    },
+    "rough-split-sieve": {
+      "title": "固定整数 t ≠ 0,1,−12a² に対し、分解素数だけの中間区間の欠落条件から第2帯域の検出素数を供給",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "rough-split-plus",
+        "rough-split-minus"
+      ],
+      "linked": [],
+      "evidence": "[合同条件・半次元篩と切替後の定数](research/strategies/rough-split-periods.md)"
+    },
     "first-band-finite": {
       "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
       "issue": 872,

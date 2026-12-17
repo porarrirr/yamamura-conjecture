@@ -93,6 +93,51 @@
       "module": "Yamamura.Research.OddSquareConductor",
       "declaration": "Yamamura.Research.OddSquare.symmetric_of_conductor_witness"
     },
+    "squarefree-reciprocity": {
+      "title": "平方自由な奇数導手 hp > 3 で、非原始素数 p ≡ 3 mod 4 が Φ_{hp}(−2) の平方自由部分になる可能性を排除",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.SquarefreeCyclotomic",
+      "declaration": "Yamamura.Research.SquarefreeCyclotomic.reciprocity"
+    },
+    "squarefree-primitive": {
+      "title": "平方自由な奇数 d > 3 に対し Φ_d(−2) の奇付値の素数で −2 の位数が d のものが存在",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "squarefree-reciprocity"
+      ],
+      "linked": [
+        "squarefree-reciprocity"
+      ],
+      "module": "Yamamura.Research.SquarefreeCyclotomic",
+      "declaration": "Yamamura.Research.SquarefreeCyclotomic.primitive_odd"
+    },
+    "squarefree-independence": {
+      "title": "平方自由な奇数 d > 1 の Φ_d(−2) の任意の非空な有限部分積は非平方",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "squarefree-primitive"
+      ],
+      "linked": [
+        "squarefree-primitive"
+      ],
+      "module": "Yamamura.Research.SquarefreeCyclotomic",
+      "declaration": "Yamamura.Research.SquarefreeCyclotomic.independent"
+    },
+    "squarefree-transfer": {
+      "title": "オイラー関数の値の総和を制限し、指定した奇平方次数の平方自由な導手因子の平方類の独立性を導く",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "squarefree-independence"
+      ],
+      "linked": [],
+      "evidence": "[第2帯域での移行と階数](research/strategies/squarefree-cyclotomic-reciprocity.md)"
+    },
     "first-band-finite": {
       "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
       "issue": 872,

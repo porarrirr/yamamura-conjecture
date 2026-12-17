@@ -122,6 +122,15 @@
       "module": "Yamamura.Research.OverlappingCauchyRows",
       "declaration": "Yamamura.Research.OverlappingCauchyRows.shifted_dense"
     },
+    "shared-cauchy": {
+      "title": "異なる評価点と極からなる正方コーシー行列の核は自明",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OverlappingCauchyRows",
+      "declaration": "Yamamura.Research.OverlappingCauchyRows.cauchy_kernel"
+    },
     "shared-fibre-support": {
       "title": "次数 q² より大きい標数で各 q 乗像ごとに q の 2/3 乗規模の非零点を残す",
       "issue": 870,
@@ -142,10 +151,22 @@
       "state": "candidate",
       "depends_on": [
         "shared-fibre-support",
-        "shared-shift-dense"
+        "shared-shift-dense",
+        "shared-cauchy"
       ],
       "linked": [],
       "evidence": "[高次の係数と左逆](research/strategies/overlapping-cauchy-rows.md)"
+    },
+    "shared-integral-groups": {
+      "title": "次数以下の素数と重根を含め全導手を組ごとに整数行列で縮小",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "shared-parent-inverse",
+        "shared-cauchy"
+      ],
+      "linked": [],
+      "evidence": "[標数ごとの階数と整数行列](research/strategies/overlapping-cauchy-rows.md)"
     },
     "odd-residual-witness": {
       "title": "残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件）",

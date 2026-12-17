@@ -5,6 +5,7 @@ public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
+import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -321,5 +322,51 @@ theorem shifted_dense [DecidableEq F] {r a b l : ℕ}
   intro c
   have hz : L.rangeRestrict (B c) = 0 := hJ ((hB c).trans (map_zero J).symm)
   exact congrArg Subtype.val hz
+
+/-- Both Cauchy matrices used for small characteristics, and the
+specialization of the high block at zero, have trivial kernel. -/
+theorem cauchy_kernel {n : ℕ} (x z c : Fin (n+1) → F)
+    (hx : Function.Injective x) (hz : Function.Injective z)
+    (hreg : ∀ i j, x i ≠ z j)
+    (hv : ∀ i, ∑ j, c j / (x i - z j) = 0) : c = 0 := by
+  classical
+  let P : F[X] := ∑ j, C (c j) *
+    ∏ k ∈ Finset.univ.erase j, (X - C (z k))
+  have hd : P.natDegree ≤ n := by
+    apply natDegree_sum_le_of_forall_le
+    intro j _
+    apply (natDegree_C_mul_le _ _).trans
+    apply (natDegree_prod_le _ _).trans
+    simp [Finset.card_erase_of_mem]
+  have he (i : Fin (n+1)) : P.eval (x i) = 0 := by
+    let D := ∏ j, (x i - z j)
+    calc
+      _ = (∑ j, c j / (x i - z j)) * D := by
+        simp only [P, eval_finsetSum, eval_mul, eval_C, eval_prod, eval_sub, eval_X,
+          Finset.sum_mul]
+        apply Finset.sum_congr rfl
+        intro j hj
+        unfold D
+        rw [← Finset.prod_erase_mul _ _ hj, mul_comm (∏ k ∈ Finset.univ.erase j, (x i - z k)),
+          ← mul_assoc, div_mul_cancel₀ _ (sub_ne_zero.mpr (hreg i j))]
+      _ = 0 := by rw [hv, zero_mul]
+  have hp : P = 0 := by
+    by_contra hn
+    have h : (Finset.univ.image x).card ≤ P.natDegree := by
+      apply card_le_degree_of_subset_roots
+      intro a ha
+      obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp (Finset.mem_val.mp ha)
+      exact (mem_roots hn).mpr (he i)
+    rw [Finset.card_image_of_injective _ hx, Finset.card_univ, Fintype.card_fin] at h
+    omega
+  funext j
+  have h : P.eval (z j) = 0 := by rw [hp, eval_zero]
+  simp only [P, eval_finsetSum, eval_mul, eval_C, eval_prod, eval_sub, eval_X] at h
+  rw [Finset.sum_eq_single_of_mem j (Finset.mem_univ j)] at h
+  · exact (mul_eq_zero.mp h).resolve_right (Finset.prod_ne_zero_iff.mpr fun k hk =>
+      sub_ne_zero.mpr (hz.ne (Finset.mem_erase.mp hk).1.symm))
+  · intro i _ hi
+    rw [Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨hi.symm, Finset.mem_univ j⟩)
+      (sub_self (z j)), mul_zero]
 
 end Yamamura.Research.OverlappingCauchyRows

@@ -190,6 +190,84 @@ def check_pair():
         print("q, p, shift, scaled resultants mod p^2", q, p, shift, lo, hi)
 
 
+def matrix_rank(rows, p):
+    """Row reduction over the prime field."""
+    pivots = {}
+    for v in rows:
+        for j, x in enumerate(v):
+            if not x:
+                continue
+            if j not in pivots:
+                inv = pow(x, -1, p)
+                pivots[j] = [a * inv % p for a in v]
+                break
+            for i in range(j, len(v)):
+                v[i] = (v[i] - x * pivots[j][i]) % p
+    return len(pivots)
+
+
+def gcd_degree(a, b, p):
+    """Polynomials stored in ascending order."""
+    while b:
+        inv = pow(b[-1], -1, p)
+        while len(a) >= len(b):
+            m = a[-1]*inv % p
+            start = len(a) - len(b)
+            for j, x in enumerate(b):
+                a[start+j] = (a[start+j] - m*x) % p
+            while a and a[-1] == 0:
+                a.pop()
+        a, b = b, a
+    return len(a) - 1
+
+
+def check_small_characteristic():
+    """Compare the integral matrix with the digit formula, including p | q."""
+    from math import lcm
+
+    tested = ramified = short = singular = ramified_singular = 0
+    for q in [*range(2, 26), 33]:
+        scale = lcm(*range(1, q*q+1))
+        coeff = [scale] + [scale//j for j in range(1, q*q+1)]
+        for p in primes(q*q):
+            h = q
+            while h % p == 0:
+                h //= p
+            mult = q//h
+            power = 1
+            while power*p <= q*q:
+                power *= p
+            t = q*q//power
+            assert 0 < t < h or (t == h*h and p > h*h)
+            for y in sorted({1, p-1, 2 % p} - {0}):
+                # Form the integral matrix without using the leading digit.
+                v = [0]*q
+                for j, z in enumerate(coeff):
+                    if z % p:
+                        v[j % q] = (v[j % q] + z * pow(y, j//q, p)) % p
+                columns = []
+                for _ in range(q):
+                    columns.append(v)
+                    v = [v[-1]*y % p] + v[:-1]
+                rank = matrix_rank(columns, p)
+                # y^(p^(e-a)) = y in the prime field.
+                divisor = [p-y] + [0]*(h-1) + [1]
+                digit = [0] + [pow(j, -1, p) for j in range(1, t+1)]
+                assert rank == mult * (h - gcd_degree(divisor, digit, p))
+                if t < h:
+                    assert rank >= mult * max(h-t+1, (t+1)//2)
+                else:
+                    assert rank >= mult and rank**3 >= q*q
+                assert 3*rank >= q or rank**3 >= q*q
+                tested += 1
+                ramified += int(mult > 1)
+                short += int(t < h)
+                singular += int(rank < q)
+                ramified_singular += int(mult > 1 and rank < q)
+    print("integral tests, p | q, short, singular, singular with p | q",
+          tested, ramified, short, singular, ramified_singular)
+
+
 def budget(q, r, h, w, k, a):
     m = h*h
     assert 2 <= h and 0 < w < q and 0 < k <= m <= q and a > 0
@@ -211,4 +289,5 @@ if __name__ == "__main__":
     check_square_contacts()
     check_blocks()
     check_pair()
+    check_small_characteristic()
     check_budgets()

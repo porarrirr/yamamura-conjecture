@@ -23,7 +23,9 @@ parameters $p,y,c$. No zero hypothesis or splitting assumption is used.
 For $q\ge1\,284\,239$ we can take $k=4$, giving $r\ge83$ in each fibre.
 A second substitution in §5 gives **$r\ge102$** on this same range,
 including $y=1$. Section 5 spells out the effect on the two
-resultants at the actual constant $c=1$.
+resultants at the actual constant $c=1$. Sections 6–7 treat each
+conductor group separately and pass to integer matrices, including at
+primes dividing the degree.
 
 The disjoint blocks of
 [#987, (2)](https://github.com/porarrirr/yamamura-conjecture/blob/b95bcb794737e4b6d83d266db52aa3e3eadd2443/research/strategies/long-cauchy-rows.md)
@@ -393,15 +395,117 @@ A pair of odd valuations has even sum. For composite $q$ this reduction
 need not recover the individual valuations within a group, but none
 of their contributions to the total has been discarded.
 
-## 7. Verification boundary and reproduction
+## 7. Removing the restriction on the prime for the integral matrices
+
+For the actual integral polynomial $A_n=L_nF_n$ one can remove the
+coprimality restriction on the modulus in the **size reduction** of
+§6. We no longer require the pivots to lie in the same high rows. In
+fact the resulting smaller matrices can be taken over $\mathbb Z$
+with determinants preserved up to sign, before selecting a prime.
+
+### Characteristic at most the degree
+
+Let $n=q^2$, let $p\le n$ be prime, and take any $y\ne0$ over
+$\overline{\mathbb F}_p$. Write $q=p^a h$ with $p\nmid h$ and let
+$p^e$ be the largest power of $p$ at most $n$. Put $t=\lfloor n/p^e\rfloor$.
+Write $R$ for the rank of multiplication by $A_n$ modulo $T^q-y$.
+The following bounds include inseparable fibres:
+$$
+ \begin{array}{ll}
+ t<h & R\ge p^a\max\{h-t+1,\lceil t/2\rceil\}\ \ge q/3,\\
+ t=h^2 & R\ge p^a>q^{2/3}.
+ \end{array}                                                   \tag{6}
+$$
+These cases exhaust all possibilities, so $R\ge q^{2/3}$ for $q\ge27$.
+
+For context, compare the small-prime Cauchy and incomplete-block
+arguments of [#102](https://github.com/porarrirr/yamamura-conjecture/tree/2f0e76f9539b6564fbe1ca8ee432885fce49a3b1)
+and [#169](https://github.com/porarrirr/yamamura-conjecture/tree/914f530ac340c999d648d8cb5fc61a0e3215c48f).
+Here we take the entire $q$-dimensional multiplication algebra at a
+fixed parent, retaining its nilpotents. Indeed, $e\ge 2a$ and
+$P=p^{e-2a}$ is the largest power of $p$ at most $h^2$.
+If $P=1$, then $p>h^2$ and $t=h^2$. Otherwise $P^2\ge pP>h^2$,
+so $t=\lfloor h^2/P\rfloor<h$. Since $p\le q^2$, in the former
+case $a>0$ and $p^a\ge p>h^2$, which implies $(p^a)^3>q^2$.
+
+Only indices divisible by $p^e$ survive the clearing of denominators:
+$$
+ A_n(T)\equiv (L_n/p^e)H_t(T^{p^e}),\qquad
+ H_t(X)=\sum_{j=1}^t X^j/j \pmod p .
+$$
+The scalar is a unit and $t<p$. Over the algebraic closure each
+distinct root $x$ of $T^q-y$ contributes a factor of length $p^a$.
+In this factor $T^{p^e}=x^{p^e}$, so multiplication acts by a scalar,
+even when $p\mid q$. The points $x^{p^e}$ are precisely the $h$ distinct
+roots of $X^h=z$ for $z=y^{p^{e-a}}$. Consequently
+$$
+ R=p^a\left(h-\deg\gcd(X^h-z,H_t)\right).                         \tag{7}
+$$
+
+If $t<h$, at most $t-1$ of the $h$ points are zeros because
+$H_t(0)=0$. For $c=\lceil t/2\rceil$ the matrix
+$(1/(1+i+j))_{0\le i,j<c}$ is nonsingular. Its entries are coefficients
+of $H_t$ at exponents $1+i+j\le t<h$. By the same power averaging
+as in §2, now with all exponents below $h$, the matrix is a sum of one
+rank-one matrix per nonzero value. This proves both bounds in the first case.
+
+If $t=h^2$, use the basis $X,X^2,\ldots,X^h$ modulo $X^h-z$, valid
+since $z\ne0$. The coefficient vector of $H_t$ is
+$$
+ \left(\frac1{i+hj}\right)_{\substack{1\le i\le h\\0\le j<h}}
+                  (1,z,\ldots,z^{h-1})^{\mathsf T}.
+$$
+The square matrix is nonsingular, so there is at least one nonzero
+value. In both uses of a Cauchy matrix, distinct rows and distinct
+poles are ensured by $t<p$. More explicitly, a dependence gives
+a sum of simple fractions vanishing at as many distinct regular
+points as there are poles. Clearing the poles leaves smaller degree,
+forcing all residues to vanish. This argument is `cauchy_kernel`
+in Lean. This proves (6).
+
+### One reduction over the integers
+
+Use a nonnegative $s$ as in §6. For $p>q^2$ the rank of multiplication
+by $A_n$ is at least $s+1$ by §6. For $p\le q^2$ this follows from
+(6), since the substitutions have $s+1\le q^{2/3}$ and $q\ge27$.
+For the power substitution with $k\ge2$ one has $s+1\le9k^2$
+and $q\ge19456k^3$. For the threshold substitution use $102^3<q^2$.
+
+Over every prime field, passing from the full fibre at 1 to the lower
+quotient by $\Psi_q$ loses at most one rank, since the quotient map
+has one-dimensional kernel and intertwines multiplication. Thus the
+lower integral matrix has rank at least $s$ modulo every prime. For
+each upper group work over $\mathbb F_p[Y]/(\Phi_d(Y))$. Here $Y$ is
+a unit. Every residue field has rank at least $s+1$ in the binomial
+test, since extending a field preserves rank. As in §6 this gives an
+identity block of size $s+1$ by invertible operations over the finite
+ring, using both row and column operations. On restriction of scalars
+we get rank at least $\varphi(d)(s+1)$ over $\mathbb F_p$. This
+argument also covers $p\mid d$ and needs no splitting into distinct
+roots of $\Phi_d$ in characteristic $p$.
+
+An integer matrix of rank at least $b$ modulo every prime has its
+first $b$ Smith factors equal to 1. Indeed, a zero or a prime divisor
+at any of these positions would force rank below $b$ at some prime
+by the divisibility chain. Removing the corresponding identity blocks
+by unimodular operations therefore gives **integer** matrices of the
+sizes in §6 with the same group determinants up to sign. No
+coprimality condition on a testing prime remains. This is an existence
+statement about the unit factors, not an efficient algorithm to
+compute Smith forms. It does not force an odd valuation in the
+remaining factors.
+
+## 8. Verification boundary and reproduction
 
 The Lean module treats the dense subspace for arbitrary linear
 constraints, mixed divisibility even at overlapping poles, the
 simultaneous auxiliary system with an arbitrary linear test, polynomial
 elimination, the two numerical budgets and the passage from a family
-of polynomial multiples in a kernel to dense rows. The Fourier identity,
+of polynomial multiples in a kernel to dense rows. It also proves the
+triviality of the kernel of a square Cauchy matrix. The Fourier identity,
 the construction of the specific polynomial-part tests, the translation
-and pole argument and the applications to the resultants and the high rows in §6 are paper steps.
+and pole argument, the applications to the resultants and the high
+rows in §6, and the rest of the integral argument in §7 are paper steps.
 In particular the lower bound (1) is a proof candidate.
 
 Run with Lean 4.36.0, the repository Mathlib pin and Python 3.12.16:
@@ -469,6 +573,15 @@ both valuations are 1 and $129\cdot30$ is a square modulo 151. The
 compression keeps the two odd valuations visible even though their
 sum is even. The changed constant makes this a test of the reduction
 only.
+
+For (6)–(7) the check takes $q=2,\ldots,25$ and $q=33$, every prime
+$p\le q^2$ and every distinct nonzero residue from $\{1,-1,2\}$.
+It builds columns directly from the cleared integer coefficients and
+compares row reduction with the gcd in (7). Of 3,867 tests, 3,823
+have $t<h$, 75 have $p\mid q$, 89 are singular and 6 are singular
+with $p\mid q$. For example $(q,p,y)=(15,3,1)$ has $h=5,t=2$ and
+four nonzero values giving rank 12. No separability of the original
+fibre is used.
 
 The checks of (2) use $q=19456 k^3$ at the excluded endpoint
 $r=9k^2-16k+2$ for $2\le k\le4096$ and the separate threshold

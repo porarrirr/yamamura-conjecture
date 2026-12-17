@@ -122,6 +122,14 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "dyadic-depth": {
+      "title": "奇平方の第3四半で全導手積の高次の2進合同と平方仮定から必要な素因数を求める",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[2進対数と導手別の付値](research/strategies/dyadic-depth.md)"
     }
   }
 }

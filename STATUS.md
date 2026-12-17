@@ -30,6 +30,9 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| Granville の定理、積分型素イデアル評価と短区間の等差数列素数定理（外部入力） (`common-core-inputs`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/common-odd-core-progression.md) | — |
+| 共通の等差数列で増大する全ての奇数 u と指数 j に対し (uqʲ)² 次の全導手を分離 (`common-core-progression`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/common-odd-core-progression.md) | `common-core-inputs` (予定) |
+| 2049ビットの素数 q を含む等差数列で 1,503 通りの全導手の独立性を検算 (`common-core-certificate`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 実験済み | [証明案と適用範囲](research/strategies/common-odd-core-progression.md) | — |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

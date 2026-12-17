@@ -108,17 +108,17 @@ theorem secondBandIntegral_map {p e n L : ℕ} [Fact p.Prime]
   rw [hlq, Nat.cast_mul, Nat.cast_two]
 
 
-/-- The second-band resultant modulo the prime; no division by its value is used. -/
-theorem secondBandIntegral_resultant_mod {p e m L : ℕ} [Fact p.Prime]
-    (he : 0 < e) (hlo : 2*p^e ≤ 2*m+1) (hhi : 2*m+1 < 3*p^e)
-    (hD : ∀ k : ℕ, 0 < k → k ≤ 2*m+1 → k ∣ L) (hmax : ¬ p^(e+1) ∣ L)
+/-- The geometric length can differ from the truncation degree. This
+allows every odd divisor to be tested at the same ambient degree. -/
+theorem secondBandIntegral_resultant_mod_length {p e m n L : ℕ} [Fact p.Prime]
+    (he : 0 < e) (hlo : 2*p^e ≤ n) (hhi : n < 3*p^e)
+    (hD : ∀ k : ℕ, 0 < k → k ≤ n → k ∣ L) (hmax : ¬ p^(e+1) ∣ L)
     (hthree : (3 : ZMod p) ≠ 0) :
-    ((resultant (bandGeom ℤ m) (bandIntegral (2*m+1) L) (2*m) (2*m+1) : ℤ) : ZMod p) =
+    ((resultant (bandGeom ℤ m) (bandIntegral n L) (2*m) n : ℤ) : ZMod p) =
       ((L/(2*p^e) : ℕ) : ZMod p)^(2*m) * ((2^(2*m+1)+1)/3) := by
   let q := p^e
   let K := ZMod p
   let f := Int.castRingHom K
-  let n := 2*m+1
   let G := bandGeom K m
   let c : K := ((L/(2*q) : ℕ) : K)
   let B : K[X] := C c * (X * (X-C (-2)))
@@ -163,6 +163,15 @@ theorem secondBandIntegral_resultant_mod {p e m L : ℕ} [Fact p.Prime]
   change ((bandGeom K m).resultant (C c * (X * (X-C (-2)))) (2*m) 2)^(p^e) = _
   rw [secondBand_resultant m c hthree, ZMod.pow_card_pow]
 
+
+/-- The second-band resultant modulo the prime; no division by its value is used. -/
+theorem secondBandIntegral_resultant_mod {p e m L : ℕ} [Fact p.Prime]
+    (he : 0 < e) (hlo : 2*p^e ≤ 2*m+1) (hhi : 2*m+1 < 3*p^e)
+    (hD : ∀ k : ℕ, 0 < k → k ≤ 2*m+1 → k ∣ L) (hmax : ¬ p^(e+1) ∣ L)
+    (hthree : (3 : ZMod p) ≠ 0) :
+    ((resultant (bandGeom ℤ m) (bandIntegral (2*m+1) L) (2*m) (2*m+1) : ℤ) : ZMod p) =
+      ((L/(2*p^e) : ℕ) : ZMod p)^(2*m) * ((2^(2*m+1)+1)/3) :=
+  secondBandIntegral_resultant_mod_length he hlo hhi hD hmax hthree
 
 theorem secondBandIntegral_resultant_not_isSquare {p e m L : ℕ} [Fact p.Prime]
     (he : 0 < e) (hlo : 2*p^e ≤ 2*m+1) (hhi : 2*m+1 < 3*p^e)

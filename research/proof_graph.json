@@ -105,6 +105,231 @@
       "linked": [],
       "evidence": "[証明案と仮定](research/strategies/odd-cyclotomic-period.md)"
     },
+    "conductor-expand": {
+      "title": "q が d を割るとき Φ_(d q^t)(x) = Φ_d(x^(q^t))",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ConductorPeriodShift",
+      "declaration": "Yamamura.Research.ConductorPeriodShift.expand_eval_pow"
+    },
+    "conductor-period": {
+      "title": "q^t ≡ 1 mod (p−1) なら移動後の Φ_(d q^t)(−2) は同じ剰余",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "conductor-expand"
+      ],
+      "linked": [
+        "conductor-expand"
+      ],
+      "module": "Yamamura.Research.ConductorPeriodShift",
+      "declaration": "Yamamura.Research.ConductorPeriodShift.eval_period"
+    },
+    "conductor-row-reject": {
+      "title": "対角行が負になる導手を含む全ての移動後の部分積が有理非平方",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "conductor-period",
+        "atom-transfer"
+      ],
+      "linked": [
+        "conductor-period",
+        "atom-transfer"
+      ],
+      "module": "Yamamura.Research.ConductorPeriodShift",
+      "declaration": "Yamamura.Research.ConductorPeriodShift.Row.reject"
+    },
+    "conductor-mixed": {
+      "title": "各導手を別々に移動しても全行の周期条件から像の単射性と独立性が従う",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "conductor-row-reject",
+        "conductor-period"
+      ],
+      "linked": [
+        "conductor-row-reject",
+        "conductor-period"
+      ],
+      "module": "Yamamura.Research.ConductorPeriodShift",
+      "declaration": "Yamamura.Research.ConductorPeriodShift.mixed"
+    },
+    "conductor-synchronized": {
+      "title": "一組の第2帯域の検査素数で全ての移動後の部分積を同時に判定",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "conductor-mixed"
+      ],
+      "linked": [
+        "conductor-mixed"
+      ],
+      "module": "Yamamura.Research.ConductorPeriodShift",
+      "declaration": "Yamamura.Research.ConductorPeriodShift.synchronized"
+    },
+    "conductor-return": {
+      "title": "共通周期の任意の倍数で同じ次数の導手の独立性を再現",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "conductor-synchronized"
+      ],
+      "linked": [
+        "conductor-synchronized"
+      ],
+      "module": "Yamamura.Research.ConductorPeriodShift",
+      "declaration": "Yamamura.Research.ConductorPeriodShift.repeat_at_multiples"
+    },
+    "conductor-window": {
+      "title": "検査素数が P 以下で q と p−1 が互いに素なら長さ P^|D| ごとに独立な集合が出現",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "conductor-return"
+      ],
+      "linked": [
+        "conductor-return"
+      ],
+      "module": "Yamamura.Research.ConductorPeriodShift",
+      "declaration": "Yamamura.Research.ConductorPeriodShift.every_window"
+    },
+    "conductor-delete": {
+      "title": "奇平方次数で判別式が平方なら独立な集合の空でない任意の部分を除いた積は非平方",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ConductorPeriodShift",
+      "declaration": "Yamamura.Research.ConductorPeriodShift.Independent.after_deletion"
+    },
+    "conductor-delete-symmetric": {
+      "title": "独立な集合から空でない部分を除いた積が平方なら対称群",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "conductor-delete"
+      ],
+      "linked": [
+        "conductor-delete"
+      ],
+      "module": "Yamamura.Research.ConductorPeriodShift",
+      "declaration": "Yamamura.Research.ConductorPeriodShift.Independent.symmetric_of_deletion"
+    },
+    "conductor-window-obstruction": {
+      "title": "移動区間の端での整除から同じ個数の実際の導手と全ての除去条件を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "conductor-window",
+        "conductor-delete"
+      ],
+      "linked": [
+        "conductor-window",
+        "conductor-delete"
+      ],
+      "module": "Yamamura.Research.ConductorPeriodShift",
+      "declaration": "Yamamura.Research.ConductorPeriodShift.window_obstruction"
+    },
+    "conductor-reduce-height": {
+      "title": "法 p−1 で縮小した指数での非平方判定を元の次数の第2帯域で使う",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ConductorHeight",
+      "declaration": "Yamamura.Research.ConductorPeriodShift.detects_of_reduction"
+    },
+    "conductor-full-height": {
+      "title": "縮小した奇数の全導手のうち一つだけが負なら元の平方次数の全導手積を検出",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "conductor-reduce-height"
+      ],
+      "linked": [
+        "conductor-reduce-height"
+      ],
+      "module": "Yamamura.Research.ConductorHeight",
+      "declaration": "Yamamura.Research.ConductorPeriodShift.Row.detects_of_height"
+    },
+    "conductor-ternary-height": {
+      "title": "指数を 3^6 に縮小し次数 3^44358 を素数47で検出",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "conductor-reduce-height"
+      ],
+      "linked": [
+        "conductor-reduce-height"
+      ],
+      "module": "Yamamura.Research.ConductorHeight",
+      "declaration": "Yamamura.Research.ConductorPeriodShift.ternary_height"
+    },
+    "conductor-ternary-symmetric": {
+      "title": "全ての a ≥ 0 で次数 (3^22179 · 47^a)^2 の判別式は非平方でガロア群は対称群",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "conductor-ternary-height"
+      ],
+      "linked": [
+        "conductor-ternary-height"
+      ],
+      "module": "Yamamura.Research.ConductorHeight",
+      "declaration": "Yamamura.Research.ConductorPeriodShift.ternary_symmetric"
+    },
+    "conductor-moving-rows": {
+      "title": "固定した奇素数 q と奇数 C に対し全ての十分大きい次数 C q^K で小さい検査素数による対角行を構成（解析的証明案）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[証明案・仮定・整数検算](research/strategies/prime-power-period-transfer.md)"
+    },
+    "conductor-dense-runs": {
+      "title": "C q^K の全ての長さ K^ε の指数区間で増大する連続導手の独立性と平方時の相殺条件",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "conductor-moving-rows",
+        "conductor-mixed",
+        "conductor-window-obstruction"
+      ],
+      "linked": [],
+      "evidence": "[証明案・仮定・整数検算](research/strategies/prime-power-period-transfer.md)"
+    },
+    "conductor-quadratic-zeros": {
+      "title": "原始実二次指標の L 関数の非自明零点の実部が 1−δ 以下（外部入力、δ=1/2 は二次指標の GRH）",
+      "issue": 871,
+      "state": "hypothesis",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[証明案・仮定・整数検算](research/strategies/prime-power-period-transfer.md)"
+    },
+    "conductor-upper-runs": {
+      "title": "C q^K の上部の導手の独立性を次数超に移す（零点の仮定別の範囲）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "conductor-dense-runs",
+        "conductor-quadratic-zeros"
+      ],
+      "linked": [],
+      "evidence": "[証明案・仮定・整数検算](research/strategies/prime-power-period-transfer.md)"
+    },
+    "conductor-ternary-period-check": {
+      "title": "次数 3^44358 の上下6導手を混ぜた64通りを分離し上位6導手の次数超での独立性を検算",
+      "issue": 871,
+      "state": "experiment",
+      "depends_on": [
+        "atom-transfer"
+      ],
+      "linked": [],
+      "evidence": "[証明案・仮定・整数検算](research/strategies/prime-power-period-transfer.md)"
+    },
     "odd-residual-witness": {
       "title": "残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件）",
       "issue": 1,

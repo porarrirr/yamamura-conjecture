@@ -21,6 +21,17 @@
 | 別案（#223・#250）で n ≥ 8 の十分条件を二つの解析的評価と奇平方次数の残余命題に整理 (`degree-route-reduction`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 数学的証明候補 | [仮定と適用範囲](research/strategies/route-audit.md) | — |
 | 正整数 a,b,r,s で a²r b²s が非平方 ⇔ r,s を最大公約数で割った少なくとも一方に奇付値がある (`residual-parity`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ResidualParity.residual_criterion` | — |
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |
+| d>1 なら 4ᵈ+1 に 6 が非平方となる素因数がある (`quartic-supply`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.QuarticBandTwo.supply` | — |
+| q が素数で p>5 が 4ᑫ+1 を割る素数なら法 p での 2 の位数は 4q (`quartic-order`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.QuarticBandTwo.exact_order` | — |
+| 任意の素数 q ごとに位数 4q の候補素数 p≡1 mod 4q を得る (`quartic-prime`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.QuarticBandTwo.prime_supply` | `quartic-supply` (参照確認済み), `quartic-order` (参照確認済み) |
+| 4ᑫ+1 の小さい約数の大きさと合同条件から候補の素数性と非平方性を証明 (`quartic-certify`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.QuarticBandTwo.certify` | `quartic-order` (参照確認済み) |
+| n≡1 mod 4 で (2ⁿ)²=−1 なら 6 の非平方性を 3(2ⁿ+1) に移す (`quartic-class`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.QuarticBandTwo.fourth` | — |
+| 奇数 m で d∣m² の候補が第2帯域にあれば実際の検出条件が成立 (`quartic-detects`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.QuarticBandTwo.Candidate.detects` | `quartic-class` (参照確認済み) |
+| 各素数 q に対し同じ候補 p で帯域条件を満たす q∣m² の全奇数根とその p 冪倍で対称群を得る (`quartic-family`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.QuarticBandTwo.family` | `quartic-prime` (参照確認済み), `quartic-detects` (参照確認済み) |
+| 既検証範囲外の素数根 1,284,739 の二進第3四半区間と第2帯域の証人を確認 (`quartic-example`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.QuarticBandTwo.beyond` | `quartic-certify` (参照確認済み), `quartic-detects` (参照確認済み) |
+| 根 1,284,739·574,514,724,977ᵃ の全 a≥0 で非平方性と対称群 (`quartic-tower`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.QuarticBandTwo.beyond_tower` | `quartic-example` (参照確認済み) |
+| 次数 3⁴⁸·5¹²⁶·181²ᵃ の全 a≥0 で非平方性と対称群 (`quartic-mixed`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.QuarticBandTwo.mixed` | `quartic-detects` (参照確認済み) |
+| q∣m に対する位数 4q の証人で、導手 q と q² の符号を分けて混合導手の符号を決定 (`quartic-isolation`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [証明と適用範囲](research/strategies/quartic-band-two.md) | `quartic-class` (予定), `quartic-detects` (予定) |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |
@@ -30,6 +41,7 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 全ての第3四半区間の奇素数根 q で 4ᑫ+1 の候補が第2帯域に入るという強化 (`quartic-only`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 反証済み | [q=29 の反例](research/failures/quartic-band-only.md) | — |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

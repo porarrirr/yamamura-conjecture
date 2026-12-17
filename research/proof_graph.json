@@ -102,6 +102,34 @@
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved"
     },
+    "grid-determinant": {
+      "title": "加法格子を含む指数集合で調和値の共通イデアルを多帯域の行列式で評価",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[行列式と適用範囲](research/strategies/harmonic-additive-grids.md)"
+    },
+    "grid-index": {
+      "title": "任意の導手 d で指数 φ(d)/ord_d(p) が o(log d) 以下の全付値を一括評価",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "grid-determinant"
+      ],
+      "linked": [],
+      "evidence": "[行列式と適用範囲](research/strategies/harmonic-additive-grids.md)"
+    },
+    "grid-lower": {
+      "title": "q−1=2ᵃℓ、ℓ が奇素数、2ᵃ=o(log q) で下層の完全分解部分に対数下界を与える",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "grid-index"
+      ],
+      "linked": [],
+      "evidence": "[行列式と適用範囲](research/strategies/harmonic-additive-grids.md)"
+    },
     "explicit-estimates": {
       "title": "既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する",
       "issue": 872,

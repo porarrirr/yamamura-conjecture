@@ -40,6 +40,58 @@
       "depends_on": [],
       "linked": []
     },
+    "power-fibre-size": {
+      "title": "Hₖ(X)/X の相異なる零点 w 個が同じ w 乗を持つとき w < k かつ w² + w ≤ 2k",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.TernarySupport",
+      "declaration": "Yamamura.Research.TernarySupport.fibre_bound"
+    },
+    "power-fibre-parameters": {
+      "title": "同じ零点条件と p=1+af, n=uf, kp≤n, u≤Bw から 2a<u, a(u+B)<2B² と a≥2 なら B>3",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "power-fibre-size"
+      ],
+      "linked": [
+        "power-fibre-size"
+      ],
+      "module": "Yamamura.Research.TernarySupport",
+      "declaration": "Yamamura.Research.TernarySupport.parameter_bound"
+    },
+    "ternary-small-support": {
+      "title": "次数 3ᴷ で余因子 B までの奇付値の候補を次数以下で O(B) 個に制限し、B≤3 なら排除",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "power-fibre-parameters"
+      ],
+      "linked": [],
+      "evidence": "[証明案と計算手順](research/strategies/ternary-conductor-rank.md)"
+    },
+    "ternary-three": {
+      "title": "全ての K≥4 で次数 3ᴷ の上位3導手の各部分積が平方になることと次数超で平方になることは同値",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "ternary-small-support"
+      ],
+      "linked": [],
+      "evidence": "[証明案と計算手順](research/strategies/ternary-conductor-rank.md)"
+    },
+    "ternary-full-rank": {
+      "title": "次数 3²⁴³² の全 2,432 導手の独立性と、次数超での上位10導手の独立性を整数検算",
+      "issue": 871,
+      "state": "experiment",
+      "depends_on": [
+        "ternary-small-support"
+      ],
+      "linked": [],
+      "evidence": "[証明案と計算手順](research/strategies/ternary-conductor-rank.md)"
+    },
     "odd-residual-witness": {
       "title": "残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件）",
       "issue": 1,

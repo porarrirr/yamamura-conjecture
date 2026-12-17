@@ -30,8 +30,14 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
-| 奇数根 m の正規化指数が小さい場合に素因数を復元し、重みで候補数を制限する (`carmichael-inverse`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [正規化した指数と逆向きの列挙](research/strategies/carmichael-exception-list.md) | — |
+| 奇数 m は λ(m²) を割る (`carmichael-integral`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CarmichaelExceptionList.root_dvd` | — |
+| 前段までの積 u と p−1 ∣ tu を使って素数冪の積を復元する (`carmichael-reconstruct`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CarmichaelExceptionList.reconstruct` | — |
+| m ≤ X、ω(m) ≤ k、λ(m²) ≤ Ym の全奇数根を有限候補に含める (`carmichael-covers`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CarmichaelExceptionList.covers` | `carmichael-integral` (参照確認済み), `carmichael-reconstruct` (参照確認済み) |
+| 各段の重みの和を約数和の上界で制限する (`carmichael-weight`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CarmichaelExceptionList.level_weight` | — |
+| 正規化指数が小さい奇数根の個数に対する有限の重み付き上界 (`carmichael-count`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CarmichaelExceptionList.count` | `carmichael-covers` (参照確認済み), `carmichael-weight` (参照確認済み) |
+| ω(m) ≤ (log X)^ρ、λ(m²) ≤ Ym の奇数根の個数を Y X^(ρ+o(1)) 以下に抑える（0 ≤ ρ < 1） (`carmichael-inverse`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [正規化した指数と逆向きの列挙](research/strategies/carmichael-exception-list.md) | `carmichael-count` (予定) |
 | 単元群の指数に応じて上位導手の素数を制限し、余因子と根の例外数を同時に評価する (`carmichael-support`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [正規化した指数と逆向きの列挙](research/strategies/carmichael-exception-list.md) | `carmichael-inverse` (予定) |
+| 指数と素因数個数で指定した奇数根 120,442 個の残余条件を整数演算で検査する (`carmichael-residual-check`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 実験済み | [条件別の件数と検算手順](research/strategies/carmichael-exception-list.md) | `carmichael-covers` (予定), `odd-prefix` (予定), `odd-residual-iff` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

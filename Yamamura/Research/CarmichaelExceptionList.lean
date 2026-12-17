@@ -3,7 +3,7 @@ module
 public import Mathlib.NumberTheory.ArithmeticFunction.Carmichael
 public import Mathlib.NumberTheory.Divisors
 public import Mathlib.Data.Nat.Log
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Finset.Max
@@ -46,8 +46,8 @@ def levels (X t : ℕ) : ℕ → Finset ℕ
   | k + 1 => levels X t k ∪ (levels X t k).biUnion (children X t)
 
 theorem levels_mono (X t : ℕ) : Monotone (levels X t) :=
-  monotone_nat_of_le_succ fun k => by
-    rw [levels X t (k + 1)]
+  monotone_nat_of_le_succ fun _ => by
+    simp only [levels]
     exact subset_union_left
 
 private theorem strip (p q a t u : ℕ) (hp : p.Prime) (hq : 1 < q) (hle : q ≤ p)
@@ -161,7 +161,7 @@ private theorem level_le {X t k u : ℕ} (hx : 1 ≤ X) (hu : u ∈ levels X t k
     exact (mem_filter.mp hv).2
 
 variable (w : ℕ → ℝ) (hn : ∀ x, 0 ≤ w x)
-    (hs : ∀ u d a : ℕ, w (u * (d + 1) ^ (a + 1)) ≤ w u * w d)
+    (hs : ∀ u d a : ℕ, 0 < d → w (u * (d + 1) ^ (a + 1)) ≤ w u * w d)
 
 include hn hs in
 private theorem child_weight {X t u : ℕ} {B : ℝ}
@@ -171,7 +171,7 @@ private theorem child_weight {X t u : ℕ} {B : ℝ}
   refine (sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun i _ _ => hn i)).trans ?_
   refine (sum_image_le_of_nonneg (fun i _ => hn i)).trans ?_
   refine (sum_le_sum (g := fun z : ℕ × ℕ => w u * w z.1)
-    (fun z _ => hs u z.1 z.2)).trans ?_
+    (fun z hz => hs u z.1 z.2 (Nat.pos_of_mem_divisors (mem_product.mp hz).1))).trans ?_
   rw [sum_product]
   simp only [sum_const, card_range, nsmul_eq_mul, ← mul_sum]
   rw [mul_left_comm, mul_comm (Nat.log 2 X : ℝ)]
@@ -195,7 +195,7 @@ theorem level_weight {X t k : ℕ} (hx : 1 ≤ X) (h1 : w 1 = 1)
       refine (union_sum s (children X t) w hn).trans ?_
       rw [sum_mul]
       exact sum_le_sum fun u h => child_weight w hn hs (hb u (level_le hx h))
-    rw [levels X t (k + 1), pow_succ]
+    rw [levels, pow_succ]
     refine hu.trans ((add_le_add le_rfl hg).trans ?_)
     rw [← mul_one_add]
     exact mul_le_mul_of_nonneg_right ih (add_nonneg zero_le_one hc)

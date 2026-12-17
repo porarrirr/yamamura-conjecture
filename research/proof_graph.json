@@ -123,11 +123,70 @@
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
     },
+    "carmichael-integral": {
+      "title": "奇数 m は λ(m²) を割る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.CarmichaelExceptionList",
+      "declaration": "Yamamura.Research.CarmichaelExceptionList.root_dvd"
+    },
+    "carmichael-reconstruct": {
+      "title": "前段までの積 u と p−1 ∣ tu を使って素数冪の積を復元する",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.CarmichaelExceptionList",
+      "declaration": "Yamamura.Research.CarmichaelExceptionList.reconstruct"
+    },
+    "carmichael-covers": {
+      "title": "m ≤ X、ω(m) ≤ k、λ(m²) ≤ Ym の全奇数根を有限候補に含める",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "carmichael-integral",
+        "carmichael-reconstruct"
+      ],
+      "linked": [
+        "carmichael-integral",
+        "carmichael-reconstruct"
+      ],
+      "module": "Yamamura.Research.CarmichaelExceptionList",
+      "declaration": "Yamamura.Research.CarmichaelExceptionList.covers"
+    },
+    "carmichael-weight": {
+      "title": "各段の重みの和を約数和の上界で制限する",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.CarmichaelExceptionList",
+      "declaration": "Yamamura.Research.CarmichaelExceptionList.level_weight"
+    },
+    "carmichael-count": {
+      "title": "正規化指数が小さい奇数根の個数に対する有限の重み付き上界",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "carmichael-covers",
+        "carmichael-weight"
+      ],
+      "linked": [
+        "carmichael-covers",
+        "carmichael-weight"
+      ],
+      "module": "Yamamura.Research.CarmichaelExceptionList",
+      "declaration": "Yamamura.Research.CarmichaelExceptionList.count"
+    },
     "carmichael-inverse": {
-      "title": "奇数根 m の正規化指数が小さい場合に素因数を復元し、重みで候補数を制限する",
+      "title": "ω(m) ≤ (log X)^ρ、λ(m²) ≤ Ym の奇数根の個数を Y X^(ρ+o(1)) 以下に抑える（0 ≤ ρ < 1）",
       "issue": 871,
       "state": "candidate",
-      "depends_on": [],
+      "depends_on": [
+        "carmichael-count"
+      ],
       "linked": [],
       "evidence": "[正規化した指数と逆向きの列挙](research/strategies/carmichael-exception-list.md)"
     },
@@ -140,6 +199,18 @@
       ],
       "linked": [],
       "evidence": "[正規化した指数と逆向きの列挙](research/strategies/carmichael-exception-list.md)"
+    },
+    "carmichael-residual-check": {
+      "title": "指数と素因数個数で指定した奇数根 120,442 個の残余条件を整数演算で検査する",
+      "issue": 871,
+      "state": "experiment",
+      "depends_on": [
+        "carmichael-covers",
+        "odd-prefix",
+        "odd-residual-iff"
+      ],
+      "linked": [],
+      "evidence": "[条件別の件数と検算手順](research/strategies/carmichael-exception-list.md)"
     }
   }
 }

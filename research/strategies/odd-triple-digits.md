@@ -213,11 +213,59 @@ subcover. Every orbit index differs by a bounded integer from a return
 to that ball. Adding 1521 gives the assertion. No independence of the
 three logarithmic coordinates is used.
 
-## 6. Reproduction and remaining goal
+## 6. Intervals for roots with an arbitrary large prime factor
+
+The same calculation gives a cut on which the opposite side is a unit.
+Fix an odd $b$ satisfying one of the rows and take $m=bq$ with $q>b$
+a large prime. Write $U=\prod_{1<d\mid b^2}R_d(n)$ and
+$V=\prod_{q\mid d\mid n}R_d(n)$. Use an integer scale $t\ge1$ and the
+open interval $n/p^{2t}\in I$.
+
+| condition | $p$ | $I$ | $j,c$ | $v_p(U)$ |
+|---|---:|---|---|---|
+| $3\mid b$ | 13 | $(3.17,3.19)$ | $3,2$ | $13^{2v_{13}(b)}$ |
+| $5\mid b$ | 11 | $(25,25.1)$ | $2,3$ | $11^{2v_{11}(b)}$ |
+| $165\mid b$ | 331 | $(13.1,13.2)$ | $13,33\ldots66$ | $3\cdot331^{2v_{331}(b)}$ |
+
+For the 11 row the exponent $e$ is $2t+1$, for the others $2t$.
+In every row $v_p(V)=0$. For the 13 row the monic $3H_3/X$ equals
+$(X-9)^2$ and $9$ has order three. Formula (2) gives $B_9(0)=3$ with
+sole exceptional digit 5. For the 11 row the monic $2H_2/X$ equals
+$X-9$, with order five, $B_9(0)=0$ and exceptional digits $0,2,9$.
+The checker verifies the 24 additional root and digit pairs. In the
+331 row use §1. In all cases the active orders divide $b$, and every
+$p$-power dividing $n$ already divides $b^2$ since $q>p$ eventually.
+Thus every nonunit conductor lies on the $U$ side. For a single order
+one may use the Lean reduction with unused second order $n+1$.
+
+For each row and fixed $0<\epsilon<1$, there are at least
+$H^{1-\epsilon}$ scales $1\le t\le H$ at which **every** such $m$ in
+the interval is strict third quarter and escapes every second-band test
+through $P=\lfloor c_\epsilon\log H\log\log H\rfloor$, for some
+$c_\epsilon>0$ and all sufficiently large $H$. At each sufficiently large
+such scale there are $\gg_b p^t/t$ prime choices by the prime number
+theorem applied to $(\sqrt{\inf I}\,p^t/b,\sqrt{\sup I}\,p^t/b)$.
+One may discard any fixed number of small scales.
+
+Indeed use the counting argument of §4 with $2\log p$ in the numerator,
+512 intervals per coordinate and $u_r=\max(1,\lfloor\log r/\log 27\rfloor)$
+for $r=2$ and the primes $7\le r\le P$. This places $n$ at
+$D_r r^{k_r/u_r}$ with $D_r$ differing multiplicatively from $n/p^{2t}$
+by at most $27^{1/256}<1.014$. In the three rows respectively $D_r$ lies
+in $(3,3.5)$, $(24,26)$ and $(12,14)$, implying the dyadic condition.
+For $r\ge27$ one grid step has ratio at least 27, excluding digit two.
+For $7\le r<27$ the step is $r$ and only the middle row can have
+digit two, at $r=11$. There $5\mid n$ and $n$ is odd, so $2^n=-1$
+modulo 11. The detector sees zero, which is a square. The test at 5
+always fails as in §4. This proves the assertion even for $b=3$ and
+$b=5$, with no extraneous prime factors required.
+
+
+## 7. Reproduction and remaining goal
 
 Run `python3 Yamamura/Research/check_odd_triple_digits.py` with Python 3.12.16 (standard library, assertions enabled).
 The script checks both quotient identities, all $3(331+439)=2310$
-root and next-digit pairs, and both families' integer inequalities.
+root and next-digit pairs of §1, the 24 additional pairs of §6 and both families' integer inequalities.
 It checks each prime up to 191 for the $a=25$ control. It does not
 construct a polynomial of degree $12045^{3042}$.
 Run `lake build Yamamura.Research.OddTripleDigits` for the conditional full-product calculation.

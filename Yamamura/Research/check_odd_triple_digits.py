@@ -83,6 +83,18 @@ def detected(n, r, e):
     return 2*r**e <= n < 3*r**e and pow(3*(pow(2, n, r)+1), (r-1)//2, r) == r-1
 
 
+def check_single_rows():
+    for p, j, z, d, multiplicity, base, exceptions in [
+            (13, 3, 9, 3, 2, 3, [5]), (11, 2, 9, 5, 1, 0, [0, 2, 9])]:
+        f = [j*pow(i, -1, p) % p for i in range(1, j+1)]
+        for _ in range(multiplicity):
+            f = divide_root(f, z, p)
+        assert f == [1]
+        assert next(i for i in range(1, p) if pow(z, i, p) == 1) == d
+        assert next_digits(p, j, z) == (base, exceptions)
+        print("single row", p, j, z, d, base, exceptions)
+
+
 def check_tower():
     s = 396825
     assert s % 330 == 165 and s % 331
@@ -119,3 +131,4 @@ if __name__ == "__main__":
         check_table(prime, *args)
     check_seed()
     check_tower()
+    check_single_rows()

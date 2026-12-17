@@ -30,6 +30,13 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 乗法で動かした実関数の相関上界から複素指標を掛けた和を評価 (`geometric-multiplier`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.GeometricBand.multiplier_bound` | — |
+| 第2帯域の負符号から次数区間と根の剰余類に共通する素数と全塔の対称群を得る (`geometric-window`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.GeometricBand.common_of_sign` | — |
+| 共通の第2帯域証人がない区間数を重みの分散と符号和の二乗和で抑える (`geometric-exceptions`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.GeometricBand.exception_bound` | `geometric-window` (参照確認済み) |
+| 3 ≤ t ≤ 4096 で 9ᵗ ≤ m² < 10·9ᵗ⁻¹、m ≡ 3ᵗ (mod M) の奇数根に共通の証人を検証 (`geometric-ternary-windows`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.GeometricBand.ternary_windows` | `geometric-window` (参照確認済み) |
+| 1 ≤ t ≤ 4096 の全ての次数 9ᵗ で判別式の非平方性と対称群を証明 (`geometric-ternary-powers`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.GeometricBand.ternary_powers` | `geometric-ternary-windows` (参照確認済み) |
+| ω(c) ≤ H^(1/125) で奇数根 cbᵗ の H 項と、第3四半区間を動く単元類の例外数を O(H^(197/200)) に抑える (`geometric-band-power-saving`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [仮定と紙上の証明案](research/strategies/geometric-band-power-saving.md) | `geometric-multiplier` (予定), `geometric-exceptions` (予定) |
+| b,c を固定し q \| b を素数とすると、根 cbᵗ の上位 κ log H 個の導手 m²/qʲ が次数超で独立（例外 O(H^0.995)） (`geometric-upper-rank`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [上層の独立性 §7](research/strategies/geometric-band-power-saving.md#7-independence-on-a-growing-set-of-upper-conductors) | `geometric-band-power-saving` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

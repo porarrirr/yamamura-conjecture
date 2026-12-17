@@ -27,14 +27,16 @@
 | 全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値 (`odd-residual-iff`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_iff_residual` | — |
 | 全導手積の奇付値から奇平方次数の判別式非平方性を導く (`conductor-odd`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.TruncatedLogConductorProduct.discr_not_isSquare_of_odd_conductorProduct` | — |
 | 残余集合での全導手積の奇付値を仮定して全奇平方（m ≥ 3）を解く (`odd-conductor-reduction`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み・依存未解消 | `Yamamura.Research.OddSquare.symmetric_of_conductor_witness` | `odd-residual-witness` (予定), `odd-residual-iff` (参照確認済み), `conductor-odd` (参照確認済み) |
-| 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
-| 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
-| 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
-| 各証人の重みの上界と正の基準値から、証人数に 1 を加えた逆数を評価 (`tower-reciprocal`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [有限評価 §6](research/strategies/uniform-tower-signs.md) | — |
-| 相異なる証人が K 個以下の項数を、項ごとの基準値と重みの偏差で制限 (`tower-few-hits`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [有限評価 §6](research/strategies/uniform-tower-signs.md) | `tower-reciprocal` (予定) |
+| 各証人の重みの上界と正の基準値から、証人数に 1 を加えた逆数を評価 (`tower-reciprocal`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TowerMultiplicity.reciprocal` | — |
+| 相異なる証人が K 個以下の項数を、項ごとの基準値と重みの偏差で制限 (`tower-few-hits`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TowerMultiplicity.few_hits` | `tower-reciprocal` (参照確認済み) |
 | 二種類の円分値の選択と逆元の符号を 293 個の位数で検算 (`tower-pool-check`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 実験済み | [検算 §7](research/strategies/uniform-tower-signs.md) | — |
 | 固定奇数 b>1 と任意の正奇数 c で cbᵗ が第2帯域の検出を逃れる項数を連続 H 項中 O_b(H/log log H) に抑える (`uniform-geometric-detection`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [二つの素数集合と周期 §1–5](research/strategies/uniform-tower-signs.md) | — |
 | 同じ条件で検出素数が K 個以下の項数を O_b((K+1)H/log log H) に抑える (`uniform-tower-multiplicity`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証人の個数 §6](research/strategies/uniform-tower-signs.md) | `tower-few-hits` (予定), `uniform-geometric-detection` (予定) |
+| 円分体と Kummer 拡大を含む数体の Dedekind ゼータ関数の GRH（条件付き評価のみの仮定） (`tower-dedekind-grh`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
+| Dedekind GRH の下で固定奇数 b>1 と任意の正奇数 c に対し cbᵗ の第2帯域未検出項数を O_b(H^(1−1/3000)) に抑える (`uniform-tower-power`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [二つの素数集合と冪節約](research/strategies/tower-power-dichotomy.md) | `tower-dedekind-grh` (予定) |
+| 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
+| 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
+| 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

@@ -1,4 +1,4 @@
-"""Small exact tests for the two prime pools and mixed inverse signs.
+"""Small exact tests for the two prime pools, inverse signs and fixed signs.
 
 Run from the repository root with Python 3.12, standard library only.
 These tests do not establish the analytic estimates.
@@ -6,7 +6,7 @@ These tests do not establish the analytic estimates.
 
 from collections import Counter
 from functools import cache
-from math import gcd, prod
+from math import gcd, isqrt, lcm, prod
 
 
 def jacobi(a, n):
@@ -140,6 +140,46 @@ def check_bands():
         assert hits[-2] > 0 or c == large
 
 
+def check_fixed_signs():
+    # Test the local conclusion of (8), independently of the sieve estimates.
+    pool = []
+    for p in range(7, 10**6, 72):
+        if pow(2, (p - 1) // 3, p) != 1:
+            continue
+        if any(p % d == 0 for d in range(2, isqrt(p) + 1)):
+            continue
+        s = (p - 1) // 6
+        if any(s % (d * d) == 0 for d in range(2, isqrt(s) + 1)):
+            continue
+        assert pow(2, s, p) == 1 and pow(6, (p - 1) // 2, p) == p - 1
+        pool.append((p, s))
+    c = lcm(*(s for _, s in pool))
+    assert c % 2 == 1 and c % 3 != 0
+    counts = [0] * 128
+    for p, s in pool:
+        assert c % s == 0
+        # Find the highest power at the start by integer binary search.
+        lo, hi = 0, 2 * c.bit_length()
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            if p**mid <= c*c:
+                lo = mid
+            else:
+                hi = mid
+        q = p**lo
+        n = c*c
+        for i in range(len(counts)):
+            n *= 9
+            while q*p <= n:
+                q *= p
+            if q >= p and 2*q <= n < 3*q:
+                counts[i] += 1
+    print("fixed signs:", len(pool), "bits:", c.bit_length(),
+          "min/max/total hits:", min(counts), max(counts), sum(counts))
+    assert (len(pool), min(counts), max(counts), sum(counts)) == (992, 18, 49, 4085)
+
+
 if __name__ == "__main__":
     check_orders()
     check_bands()
+    check_fixed_signs()

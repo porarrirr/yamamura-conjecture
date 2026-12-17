@@ -93,6 +93,72 @@
       "module": "Yamamura.Research.OddSquareConductor",
       "declaration": "Yamamura.Research.OddSquare.symmetric_of_conductor_witness"
     },
+    "tower-reciprocal": {
+      "title": "各証人の重みの上界と正の基準値から、証人数に 1 を加えた逆数を評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.TowerMultiplicity",
+      "declaration": "Yamamura.Research.TowerMultiplicity.reciprocal"
+    },
+    "tower-few-hits": {
+      "title": "相異なる証人が K 個以下の項数を、項ごとの基準値と重みの偏差で制限",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "tower-reciprocal"
+      ],
+      "linked": [
+        "tower-reciprocal"
+      ],
+      "module": "Yamamura.Research.TowerMultiplicity",
+      "declaration": "Yamamura.Research.TowerMultiplicity.few_hits"
+    },
+    "tower-pool-check": {
+      "title": "二種類の円分値の選択と逆元の符号を 293 個の位数で検算",
+      "issue": 871,
+      "state": "experiment",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[検算 §7](research/strategies/uniform-tower-signs.md)"
+    },
+    "uniform-geometric-detection": {
+      "title": "固定奇数 b>1 と任意の正奇数 c で cbᵗ が第2帯域の検出を逃れる項数を連続 H 項中 O_b(H/log log H) に抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[二つの素数集合と周期 §1–5](research/strategies/uniform-tower-signs.md)"
+    },
+    "uniform-tower-multiplicity": {
+      "title": "同じ条件で検出素数が K 個以下の項数を O_b((K+1)H/log log H) に抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "tower-few-hits",
+        "uniform-geometric-detection"
+      ],
+      "linked": [],
+      "evidence": "[証人の個数 §6](research/strategies/uniform-tower-signs.md)"
+    },
+    "tower-dedekind-grh": {
+      "title": "円分体と Kummer 拡大を含む数体の Dedekind ゼータ関数の GRH（条件付き評価のみの仮定）",
+      "issue": 871,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
+    "uniform-tower-power": {
+      "title": "Dedekind GRH の下で固定奇数 b>1 と任意の正奇数 c に対し cbᵗ の第2帯域未検出項数を O_b(H^(1−1/3000)) に抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "tower-dedekind-grh"
+      ],
+      "linked": [],
+      "evidence": "[二つの素数集合と冪節約](research/strategies/tower-power-dichotomy.md)"
+    },
     "first-band-finite": {
       "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
       "issue": 872,
@@ -122,51 +188,6 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
-    },
-    "tower-reciprocal": {
-      "title": "各証人の重みの上界と正の基準値から、証人数に 1 を加えた逆数を評価",
-      "issue": 871,
-      "state": "candidate",
-      "depends_on": [],
-      "linked": [],
-      "evidence": "[有限評価 §6](research/strategies/uniform-tower-signs.md)"
-    },
-    "tower-few-hits": {
-      "title": "相異なる証人が K 個以下の項数を、項ごとの基準値と重みの偏差で制限",
-      "issue": 871,
-      "state": "candidate",
-      "depends_on": [
-        "tower-reciprocal"
-      ],
-      "linked": [],
-      "evidence": "[有限評価 §6](research/strategies/uniform-tower-signs.md)"
-    },
-    "tower-pool-check": {
-      "title": "二種類の円分値の選択と逆元の符号を 293 個の位数で検算",
-      "issue": 871,
-      "state": "experiment",
-      "depends_on": [],
-      "linked": [],
-      "evidence": "[検算 §7](research/strategies/uniform-tower-signs.md)"
-    },
-    "uniform-geometric-detection": {
-      "title": "固定奇数 b>1 と任意の正奇数 c で cbᵗ が第2帯域の検出を逃れる項数を連続 H 項中 O_b(H/log log H) に抑える",
-      "issue": 871,
-      "state": "candidate",
-      "depends_on": [],
-      "linked": [],
-      "evidence": "[二つの素数集合と周期 §1–5](research/strategies/uniform-tower-signs.md)"
-    },
-    "uniform-tower-multiplicity": {
-      "title": "同じ条件で検出素数が K 個以下の項数を O_b((K+1)H/log log H) に抑える",
-      "issue": 871,
-      "state": "candidate",
-      "depends_on": [
-        "tower-few-hits",
-        "uniform-geometric-detection"
-      ],
-      "linked": [],
-      "evidence": "[証人の個数 §6](research/strategies/uniform-tower-signs.md)"
     }
   }
 }

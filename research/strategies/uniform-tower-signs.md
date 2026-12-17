@@ -33,6 +33,9 @@ We replace the singular primes altogether, keep small prime factors in the order
 and condition on a short common period when almost every large prime divides $c$.
 There is no estimate for the first useful numerical threshold here.
 
+Under GRH for Dedekind zeta functions, a [separate argument](tower-power-dichotomy.md)
+gives a power saving for arbitrary $c$. Sections 1–7 here are unconditional.
+
 ## 1. Two different prime pools
 
 The positive-base supply for inactive orders uses the Mersenne

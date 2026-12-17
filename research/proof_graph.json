@@ -68,6 +68,17 @@
       "linked": [],
       "evidence": "[証明案 §§4–6](research/strategies/conductor-sign-matrices.md)"
     },
+    "conductor-growing-matrix": {
+      "title": "Ω(m)(τ(m²)−1) ≤ c log log X の範囲で素因数の個数と指数を変え、全導手の符号を指定する",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "conductor-free-matrix",
+        "conductor-repeat-cuts"
+      ],
+      "linked": [],
+      "evidence": "[増大する法と例外零点の処理 §8](research/strategies/conductor-sign-matrices.md#8-allowing-the-conductor-count-to-grow)"
+    },
     "conductor-prime-pair": {
       "title": "素数根の2導手の各符号を共通の検査素数で指定し、最後の検査だけで全積を検出",
       "issue": 870,

@@ -340,3 +340,122 @@ relation at a **prescribed** residual root. The ability to choose
 the prime factors in §5 is essential. Neither computed root is
 residual, and a square sign on a finite list cannot establish
 membership in the residual set.
+
+## 8. Allowing the conductor count to grow
+
+There is a tradeoff between the size of a test prime and the number
+of columns. Put $V=\sqrt L$. For an absolute sufficiently small
+$c_0>0$ allow the prime-factor exponents and their number to depend
+on $X$, subject to
+$$
+              E D\le c_0\log L .
+$$
+For example one may use a prime power with exponent up to a small
+constant times $\sqrt{\log\log X}$. For squarefree roots of $r$
+prime factors the bound is $r(3^r-1)\le c_0\log\log X$.
+
+Fix $0<\epsilon<1$, $B$ and $C$ as in §1. The free-matrix and
+repeated-conductor conclusions still hold, with the following
+parameters and uniform counts.
+
+* Use $K=\lfloor cV/E\rfloor$, $\log p_s\sim V$ and $U\le X^{\alpha/E}$
+  with $c,\alpha>0$ sufficiently small depending on the fixed data.
+* There are at least $X^{(1-\epsilon)r/E}$ roots for each matrix,
+  and at least $X^{(1-\epsilon)/E}$ choices of the last prime in
+  each of the $\lfloor K/D\rfloor$ intervals in the repeated case.
+* In the small-prime option replace the two bounds by
+  $c_1\sqrt{L/E}$ and $c_1L/E$ respectively. The deletion assertion
+  in §6 is unchanged.
+
+We prove the uniform estimates here. Choose the first $r2^D$ primes
+at least five as the auxiliary primes. The largest is at most
+$\exp(O(D))$ by the prime number theorem. Each index is at most
+$\exp(O(ED))$, and $\log B_j(w)\le t_j(w)\log 3$. Hence
+$\log M\le \exp(O(ED))\le V^{1/6}$ by reducing $c_0$. In particular
+the auxiliary primes are below $L^4$. Section 2 gives the same
+residue class construction for each $X$.
+
+Use the thresholds of §4, now with $e=\lfloor2V\rfloor$,
+$P=(T^2/2)^{1/e}$ and $\Delta=P/L^{C+6}$. Then
+$\log P=V+O(1)$ and the boundary displacement is negligible even
+after increasing $C$ by two for the small-prime option. We need to
+sieve the primes in this window with a growing initial modulus.
+We give the details because using an absolute error term for a
+single class in a very biased progression could lose the main term.
+
+**Keeping the exceptional term common.** Write $z=L^4$ and
+$D_0=z^{C_0}$ for the level from §4. Ask whether for some
+$d\le D_0$ the modulus $Md$ has a nonprincipal real character with
+a real zero $\beta>1-V^{-1/2}$. If so, choose one such character
+and its primitive conductor $f$. Replace $M$ by
+$M'=\operatorname{lcm}(M,f)$, so that
+$\log M'\le V^{1/6}+O(\log L)$. Extend the class in (1) to a
+reduced class modulo $M'$ different from 1 at every new odd prime.
+This is possible by CRT. At primes already dividing $M$ take any
+unit lift. The extension preserves every sign. If there is no such
+zero keep $M'=M$ and the original class.
+
+In the first case the induced character with conductor $f$ has
+the same zero at **every** multiple $Q$ of $M'$ up to
+$M'\exp(V^{1/3})$. The added Euler factors are nonzero at $\beta$.
+Since $13\log Q<V^{1/2}$ for large $V$, the uniqueness region in
+[Thorner–Zaman §1.1](https://arxiv.org/pdf/2108.10878#page=1)
+makes this the exceptional zero for each such modulus.
+Consequently the factor $\lambda$ of their Theorem 1.1 is identical
+on all classes extending the chosen class, within each window.
+It is $\gg (M')^{-1/2}$ by (1.2) at modulus $M'$. In the second
+case set $\lambda=1$. For each modulus $M'd$, $d\le D_0$, the
+true factor in this case differs from 1 by $O(\exp(-\sqrt V/2))$,
+directly by integration.
+
+For all $Q=M'd$ in the sieve the weighted count for the simultaneous
+class is therefore
+$$
+ \frac{\lambda\Delta}{\varphi(Q)}
+       \left(1+O(\exp(-c_2\sqrt V))\right)
+$$
+with an absolute $c_2>0$. Indeed $\lambda\Delta/\varphi(Q)$ is
+$P^{1-o(1)}$ and $\log((P+\Delta)/\Delta)=O_C(\log L)$.
+The denominator in the exponent of Theorem 1.1 is
+$O(V^{2/5}(\log V)^{1/5})$. This gives the stated relative error
+even in the first case. The level and all sieve coefficient losses
+are at most polynomial in $V$. Apply §4 omitting the primes of
+$M'$ to retain at least
+$$
+           \gg \frac{\lambda\Delta}{\varphi(M')\log z}
+$$
+in logarithmic prime weight. Omitting more primes from the sieve
+only increases its independent density lower bound.
+
+**Avoiding prior factors.** There are $O(L)$ primes dividing $U$
+or any earlier $v_s$. For a prime $z<\ell\le\exp(V^{1/3})$ from
+this list, no removal is needed if $\ell\mid M'$. Otherwise apply
+the same theorem modulo $M'\ell$ with the added condition
+$p\equiv1\bmod\ell$. In the first case the common exceptional
+factor persists. In the second case the actual factor is at most
+2 and at least a constant times $(M'\ell)^{-1/2}$ by (1.2),
+sufficient for the size hypothesis. Thus the cost is
+$O(\lambda\Delta/(\varphi(M')(\ell-1)))$ in both cases.
+This totals $O(L/z)$ times the unsifted main term. For larger
+$\ell$ even the trivial total
+$O(LV(1+\Delta\exp(-V^{1/3})))$ is negligible by the bound on
+$\log M'$ and the lower bound for $\lambda$. This proves the
+greedy choice of all tests with pairwise coprime $v_s$.
+
+**Uniform boxes.** We have
+$\log(U\prod_s v_s)\le(\alpha+c+o(1))L/E$.
+To make the boxes in §5 uniform take $r-1$ equally spaced numbers
+in $[1,2]$ and one last number 4, then divide all by their weighted
+geometric mean with weights $a_i/E$. For $r=1$ use 1. All resulting
+centers in units of $X^{1/E}$ are bounded above and away from zero.
+The gap between distinct initial centers is $\gg 1/r$.
+Their relative radii in §5 change any powered product by
+$O(E L^{-(C+2)})$, smaller than the available relative length in
+each cell. The last center remains separated since $m_*/X\le1.01$.
+Now $\log x=L/E+O(1)$, $E=O(\log L)$ and $\log(x/h)=O_C(\log L)$
+in the prime progression estimate of §5. Choosing $\gamma$ small
+in terms of $\epsilon$ gives at least $X^{(1-\epsilon)/E}$ choices
+in each box. This proves both counts. The same proof with the
+smaller local cutoffs costs $O((c_1^2+B^2c_1)L/E)$ in $\log U$,
+which fits the new budget. The common first band used to delete
+small supports is independent of the number of columns.

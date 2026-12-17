@@ -22,6 +22,14 @@
 | 正整数 a,b,r,s で a²r b²s が非平方 ⇔ r,s を最大公約数で割った少なくとも一方に奇付値がある (`residual-parity`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ResidualParity.residual_criterion` | — |
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
+| 残る局所位数の最小公倍数 j を指定すると必ず除かれる素数の集合が決まる (`tame-forced`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TameLcm.forced_subset` | — |
+| 最小公倍数の減少率を必ず除かれる成分の位数の積で抑える (`tame-loss`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TameLcm.loss` | — |
+| 強制される成分を取り去った重みで位数の減少率を含む元の重みを抑える (`tame-erase`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TameLcm.erase_forced` | `tame-forced` (参照確認済み), `tame-loss` (参照確認済み) |
+| 残る最小公倍数を固定した重みの総和を一つの積で抑える (`tame-fibre`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TameLcm.fibre` | `tame-erase` (参照確認済み) |
+| 全ての欠落集合で重みを合計し、元の最小公倍数の約数個数と積で評価 (`tame-budget`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TameLcm.budget` | `tame-fibre` (参照確認済み) |
+| 全奇数根の上層で次数以下の奇付値素数の対数和を O(m B (log log m)^10 / log m) に抑える (`tame-support`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [仮定・証明案・検算](research/strategies/tame-lcm.md) | `tame-budget` (予定) |
+| リーマン予想と原始二次指標の一般化リーマン予想 (`tame-zeros`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 仮説 | [仮定・証明案・検算](research/strategies/tame-lcm.md) | — |
+| 余因子が log m / (log log m)^11 以下の導手で次数以下の座標を除いても平方類の関係が保存される (`tame-rank`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [仮定・証明案・検算](research/strategies/tame-lcm.md) | `tame-support` (予定), `tame-zeros` (予定) |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |
 | 全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値 (`odd-residual-iff`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_iff_residual` | — |

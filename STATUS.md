@@ -30,7 +30,21 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
-| 第2帯域の素数を桁ごとに選び、n−1 の最初の欠落素数冪を検出する有限判定 (`growing-residue-table`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [有限判定と検算](research/strategies/growing-one-residue.md) | — |
+| 補因子と法が互いに素なら冪根の位相を正規化できる (`growing-normalize`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.GrowingResidues.normalize` | — |
+| 共通の倍数条件と一つの剰余から法 p の 2ⁿ を計算する (`growing-residue-value`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.GrowingResidues.Row.value` | — |
+| 法が n−1 を割ると対象の符号は必ず平方になる (`growing-blind`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.GrowingResidues.Row.blind` | `growing-residue-value` (参照確認済み) |
+| 各桁に第2帯域の検出素数があれば n−1 の最初の欠落素数冪を検出できる (`growing-residue-table`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.GrowingResidues.Supply.detect` | `growing-residue-value` (参照確認済み) |
+| 桁の供給と共通の倍数条件から、残余根で lcm(1,…,Y) が m²−1 を割る (`growing-residue-rigid`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.GrowingResidues.Supply.rigidity` | `growing-residue-table` (参照確認済み) |
+| 桁の供給と欠落素数冪から、全塔での非平方性と対称群へ接続する (`growing-residue-tower`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.GrowingResidues.Supply.tower` | `growing-residue-table` (参照確認済み) |
+| 3·2²⁵⁴ からの区間で 6 素数により Y = 9 の全桁を供給する (`growing-nine`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.GrowingResidues.supply_nine` | — |
+| 上記区間で 1417694555596 ∣ m²−1 かつ 2520 ∤ m²−1 の奇数根を全塔で解く (`growing-nine-tower`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.GrowingResidues.nine_tower` | `growing-nine` (参照確認済み), `growing-residue-tower` (参照確認済み) |
+| 一つの根号と符号積の平方根を加えた体までの Dedekind ゼータの GRH (`growing-dedekind`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 仮説 | [根拠と適用範囲](research/strategies/growing-one-residue.md) | — |
+| Dedekind GRH の下、例外素数の逆数和が小さければ対数の固定正冪まで各桁の検出素数を供給する (`growing-residue-sieve`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [根拠と適用範囲](research/strategies/growing-one-residue.md) | `growing-dedekind` (予定) |
+| 同じ仮定で増大する奇数法（φ(B) ≥ B/2）と 2 冪法（B ≥ 16）の非零列を同時に分離する (`growing-residue-rank`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [根拠と適用範囲](research/strategies/growing-one-residue.md) | `growing-dedekind` (予定) |
+| 任意に大きな第3四分区間で全ての構成行が 9 を返す奇平方を構成できる (`growing-residue-obstruction`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [根拠と適用範囲](research/strategies/growing-one-residue.md) | `growing-blind` (予定) |
+| 同一次数で素因数に合同条件を課し、対数の正冪個の全導手因子を独立にする（Dedekind GRH 下） (`growing-conductor-rank`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [根拠と適用範囲](research/strategies/growing-one-residue.md) | `growing-residue-rank` (予定) |
+| 任意の法で最大位数の射影と原始奇付値を得る（#1037 §2、#994） (`growing-mixed-order`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [根拠と適用範囲](research/strategies/growing-one-residue.md) | — |
+| 増大する偶奇混合法でも、φ(B) ≥ B/3 の下で (l−1)/2 の非零列の独立性を得る (`growing-mixed-rank`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [根拠と適用範囲](research/strategies/growing-one-residue.md) | `growing-dedekind` (予定), `growing-mixed-order` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

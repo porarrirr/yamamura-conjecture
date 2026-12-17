@@ -22,35 +22,67 @@ def prime_power(n, p):
 def check_fields():
     """Check every odd-order subgroup of size >1 in the indicated prime fields."""
     tested = 0
-    good = []
+    good = {-1: [], 1: []}
     for p in primes(3000):
         if p == 2:
             continue
-        by_order = {}
+        odd = p-1
+        while odd % 2 == 0:
+            odd //= 2
+        seen = set()
         for x in range(2, p):
-            # Only roots with odd order can occur.
-            if pow(x, (p-1)//gcd(p-1, 1 << (p-1).bit_length()), p) != 1:
-                continue
-            if x in by_order:
+            if x in seen or pow(x, odd, p) != 1:
                 continue
             y, subgroup = x, {1}
             while y != 1:
                 subgroup.add(y)
                 y = y*x % p
             r = len(subgroup)
-            if r in by_order.values():
-                continue
-            for a in range(1, r):
-                if gcd(a, r) == 1:
-                    by_order[pow(x, a, p)] = r
+            seen.update(pow(x,a,p) for a in range(1,r) if gcd(a,r) == 1)
             tested += 1
-            if all(Z(1-y).jacobi(p) == -1 for y in subgroup if y != 1):
+            signs = {int(Z(1-y).jacobi(p)) for y in subgroup if y != 1}
+            if len(signs) == 1:
                 assert (p-1) % (4*r) == 0
                 assert p >= 4*r*(r-2)+1
                 assert p >= (2*r-2+Z(2).jacobi(p))**2
-                good.append((r, p))
-    assert (3, 13) in good
-    print("prime fields", tested, len(good), "sharp", [(r,p) for r,p in good if p == 4*r*(r-2)+1])
+                good[signs.pop()].append((r, p))
+    assert (3, 13) in good[-1]
+    print("prime fields", tested, len(good[-1]), len(good[1]), "sharp",
+          [(r,p) for r,p in good[-1]+good[1] if p == 4*r*(r-2)+1])
+
+
+def check_commuting_rows():
+    """All pairs of odd subsets of the six nonzero exponents modulo 7."""
+    q = 7
+    odd_sets = [[i+1 for i in range(q-1) if (mask >> i) & 1]
+                for mask in range(1 << (q-1)) if mask.bit_count() % 2]
+    count = 0
+    for p in (197, 491, 883):
+        assert Z(p).is_prime() and (p-1) % (q*q) == 0
+        z = next(i for i in range(2,p) if pow(i,q,p) == 1)
+        values = [int(Z(1-pow(z,i,p)).jacobi(p)) for i in range(q)]
+        for U in odd_sets:
+            for V in odd_sets:
+                rows = [prod(values[i*j % q] for j in V) for i in U]
+                cols = [prod(values[i*j % q] for i in U) for j in V]
+                assert prod(rows) == prod(cols)
+                assert len(set(rows)) > 1 or len(set(cols)) > 1 or rows[0] == cols[0]
+                count += 1
+    print("commuting rows", count)
+
+
+def check_pair_minima():
+    """Enumerate the two-number congruence test, without any primality assumption."""
+    for q in primes(500):
+        if q < 7:
+            continue
+        n = q*q
+        options = [2*k*n+1 for k in range(1,65) if k % 3 != 1]
+        least = min(a*b for a in options for b in options if a < b and a*b%8 == 1)
+        assert least == (4*n+1)*(12*n+1)
+        assert (4*n*(n+3)+1)*(2*q-1) > least
+        assert (4*n+1)**3 > least
+        assert min(x for x in options if x%8 == 1) == 16*n+1
 
 
 def block_check(m, blocks, expected):
@@ -61,7 +93,7 @@ def block_check(m, blocks, expected):
     L = Z(lcm(*range(1, n+1)))
     G = Poly([1]*n)
     A = Poly([L]+[L//i for i in range(1, n+1)]) % G
-    one, inv, rem = RatPoly(A).xgcd(RatPoly(G))
+    one, inv, _ = RatPoly(A).xgcd(RatPoly(G))
     assert one == 1
     # Verify the scaled inverse by an independent polynomial multiplication.
     b, t = inv.numer(), inv.denom()
@@ -110,7 +142,7 @@ def check_prime_power(q, a, expected):
     print("small primes", q, a, len(pp), A1, e, hits)
     if q in (41, 227):
         assert q % 3 == 2 and 2*pp[3] <= n
-        print("common-site bound", 4*n*n+1)
+        print("common-site bound", (4*n+1)*(12*n+1))
 
 
 def check_lift():
@@ -135,6 +167,8 @@ def check_lift():
 
 if __name__ == "__main__":
     check_fields()
+    check_commuting_rows()
+    check_pair_minima()
     check_prime_power(13, 2, [(313,1,1), (677,2,1), (1171,1,1), (2939,1,1)])
     check_lift()
     check_prime_power(41, 1, [(83,1,1)])

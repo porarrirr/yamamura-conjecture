@@ -45,55 +45,61 @@ theorem correlation (hF : ringChar F ≠ 2) (a b : F) :
   simp only [hx, sum_sub_distrib, Equiv.sum_comp e, quadraticChar_sum_zero hF, ite_eq_right hab]
   simp
 
-private def diff (x a : F) : ℤ :=
-  quadraticChar F (x - a) - quadraticChar F (x - -a)
+private def kernel (s : ℤ) (x a : F) : ℤ :=
+  quadraticChar F (x - a) + s * quadraticChar F (x - -a)
 
-private theorem inner (hF : ringChar F ≠ 2) {a b : F} (hne : a ≠ -b) :
-    ∑ x : F, diff x a * diff x b =
+private theorem inner (hF : ringChar F ≠ 2) {s : ℤ} (hs : s = 1 ∨ s = -1)
+    {a b : F} (hne : a ≠ -b) :
+    ∑ x : F, kernel s x a * kernel s x b ≤
       if a = b then 2 * (Fintype.card F : ℤ) else 0 := by
   have hne' : -a ≠ b := fun h => hne (by rw [← h, neg_neg])
-  simp only [diff, sub_mul, mul_sub, sum_sub_distrib, correlation hF, ite_eq_right hne,
-    ite_eq_right hne', neg_inj]
-  split <;> ring
+  rcases hs with rfl|rfl
+  · simp only [kernel, one_mul, add_mul, mul_add, sum_add_distrib, correlation hF,
+      ite_eq_right hne, ite_eq_right hne', neg_inj]
+    split <;> linarith
+  · simp only [kernel, neg_one_mul, ← sub_eq_add_neg, sub_mul, mul_sub,
+      sum_sub_distrib, correlation hF, ite_eq_right hne, ite_eq_right hne', neg_inj]
+    split <;> linarith
 
-private theorem energy (hF : ringChar F ≠ 2) (S : Finset F)
-    (hsep : ∀ a ∈ S, ∀ b ∈ S, a ≠ -b) :
-    ∑ x : F, (∑ a ∈ S, diff x a) ^ 2 = (S.card : ℤ) * (2 * Fintype.card F) := by
+private theorem energy (hF : ringChar F ≠ 2) {s : ℤ} (hs : s = 1 ∨ s = -1)
+    (S : Finset F) (hsep : ∀ a ∈ S, ∀ b ∈ S, a ≠ -b) :
+    ∑ x : F, (∑ a ∈ S, kernel s x a) ^ 2 ≤ (S.card : ℤ) * (2 * Fintype.card F) := by
   simp only [pow_two, sum_mul_sum]
   rw [sum_comm]
   calc
-    _ = ∑ _a ∈ S, (2 * (Fintype.card F : ℤ)) := by
-      refine sum_congr rfl fun a ha => ?_
+    _ ≤ ∑ _a ∈ S, (2 * (Fintype.card F : ℤ)) := by
+      refine sum_le_sum fun a ha => ?_
       rw [sum_comm]
       calc
-        _ = ∑ b ∈ S, (if a = b then (2 * (Fintype.card F : ℤ)) else 0) :=
-          sum_congr rfl fun b hb => inner hF (hsep a ha b hb)
+        _ ≤ ∑ b ∈ S, (if a = b then (2 * (Fintype.card F : ℤ)) else 0) :=
+          sum_le_sum fun b hb => inner hF hs (hsep a ha b hb)
         _ = _ := by simp [ha]
     _ = _ := by simp
 
-private theorem neg_energy (a x : F) :
-    diff (-x) a = -(quadraticChar F (-1)) * diff x a := by
-  unfold diff
+private theorem neg_energy {s : ℤ} (hs : s = 1 ∨ s = -1) (a x : F) :
+    kernel s (-x) a = (s * quadraticChar F (-1)) * kernel s x a := by
+  unfold kernel
   rw [show -x - a = -1 * (x - -a) by ring, show -x - -a = -1 * (x - a) by ring,
     map_mul, map_mul]
-  ring
+  rcases hs with rfl|rfl <;> ring
 
 /-- The signed sums at the two disjoint sets S and -S already account for
-twice their contribution at S alone. -/
-theorem doubled_bound (hF : ringChar F ≠ 2) (S : Finset F) (hS : S.Nonempty)
-    (hsep : ∀ a ∈ S, ∀ b ∈ S, a ≠ -b) (t : ℤ)
-    (hrow : ∀ x ∈ S, ∑ a ∈ S, (quadraticChar F (x - a) -
-      quadraticChar F (x + a)) = t) :
+twice their contribution at S alone. Both constant character signs work. -/
+theorem doubled_bound (hF : ringChar F ≠ 2) {s : ℤ} (hs : s = 1 ∨ s = -1)
+    (S : Finset F) (hS : S.Nonempty) (hsep : ∀ a ∈ S, ∀ b ∈ S, a ≠ -b) (t : ℤ)
+    (hrow : ∀ x ∈ S, ∑ a ∈ S, (quadraticChar F (x - a) +
+      s * quadraticChar F (x + a)) = t) :
     t ^ 2 ≤ (Fintype.card F : ℤ) := by
-  let g (x : F) := (∑ a ∈ S, diff x a) ^ 2
+  let g (x : F) := (∑ a ∈ S, kernel s x a) ^ 2
+  have hs2 : s^2 = 1 := sq_eq_one_iff.mpr hs
   have hneg (x : F) : g (-x) = g x := by
-    simp only [g, neg_energy, ← mul_sum, mul_pow, neg_sq,
+    simp only [g, neg_energy hs, ← mul_sum, mul_pow, hs2,
       quadraticChar_sq_one (neg_ne_zero.mpr (one_ne_zero : (1 : F) ≠ 0)), one_mul]
   have hval : ∑ x ∈ S, g x = S.card * t ^ 2 := by
     calc
       _ = ∑ _x ∈ S, t ^ 2 := by
         refine sum_congr rfl fun x hx => ?_
-        simp only [g, diff, sub_neg_eq_add, hrow x hx]
+        simp only [g, kernel, sub_neg_eq_add, hrow x hx]
       _ = _ := by simp
   have hd : Disjoint S (S.image Neg.neg) := by
     refine disjoint_left.mpr fun x hx h => ?_
@@ -104,39 +110,41 @@ theorem doubled_bound (hF : ringChar F ≠ 2) (S : Finset F) (hS : S.Nonempty)
   have hi : ∑ x ∈ S.image Neg.neg, g x = ∑ x ∈ S, g x := by
     rw [sum_image (fun _ _ _ _ h => neg_injective h)]
     simp only [hneg]
-  have he : ∑ x : F, g x = (S.card : ℤ) * (2 * Fintype.card F) := energy hF S hsep
-  rw [sum_union hd, hi, hval, he] at hle
+  have he : ∑ x : F, g x ≤ (S.card : ℤ) * (2 * Fintype.card F) := energy hF hs S hsep
+  rw [sum_union hd, hi, hval] at hle
   have hc : 0 < (S.card : ℤ) := by exact_mod_cast (card_pos.mpr hS)
   apply (mul_le_mul_iff_right₀ hc).mp
   linarith
 
-/-- In the one-place case the reciprocity test is negative at every nonidentity
+/-- In the one-place case the reciprocity test is constant at every nonidentity
 ratio. Squaring the ratio gives the sign at the sum of two distinct elements. -/
-theorem singleton_bound (hF : ringChar F ≠ 2) (S : Finset F) (hS : S.Nonempty)
+theorem singleton_bound (hF : ringChar F ≠ 2) {s : ℤ} (hs : s = 1 ∨ s = -1)
+    (S : Finset F) (hS : S.Nonempty)
     (hsep : ∀ a ∈ S, ∀ b ∈ S, a ≠ -b)
     (hsq : ∀ a ∈ S, quadraticChar F a = 1)
     (hsign : ∀ a ∈ S, ∀ b ∈ S, a ≠ b →
-      quadraticChar F (1 - b / a) = -1 ∧ quadraticChar F (1 - (b / a)^2) = -1) :
+      quadraticChar F (1 - b / a) = s ∧ quadraticChar F (1 - (b / a)^2) = s) :
     (2 * (S.card : ℤ) - 2 + quadraticChar F 2)^2 ≤ (Fintype.card F : ℤ) := by
-  rw [← neg_sq]
-  apply doubled_bound hF S hS hsep
+  have hs2 : s^2 = 1 := sq_eq_one_iff.mpr hs
+  rw [← one_mul ((2 * (S.card : ℤ) - 2 + quadraticChar F 2)^2), ← hs2, ← mul_pow]
+  apply doubled_bound hF hs S hS hsep
   intro x hx
   have hx0 : x ≠ 0 := by
     intro hz
     exact hsep x hx x hx (by rw [hz, neg_zero])
   have point (a : F) (ha : a ∈ S) :
-      quadraticChar F (x - a) - quadraticChar F (x + a) =
-        -2 + if a = x then 2 - quadraticChar F 2 else 0 := by
+      quadraticChar F (x - a) + s * quadraticChar F (x + a) =
+        2*s + if a = x then s * (quadraticChar F 2 - 2) else 0 := by
     by_cases hax : a = x
     · rw [ite_eq_left hax, hax, sub_self, quadraticChar_zero, ← two_mul, map_mul, hsq x hx]
       ring
     obtain ⟨h1, h2⟩ := hsign x hx a ha (Ne.symm hax)
     have hplus : quadraticChar F (1 + a / x) = 1 := by
       rw [show 1 - (a / x)^2 = (1 - a / x) * (1 + a / x) by ring, map_mul, h1] at h2
-      omega
+      exact mul_left_cancel₀ (show s ≠ 0 by omega) (h2.trans (mul_one s).symm)
     rw [ite_eq_right hax, show x - a = x * (1 - a / x) by field_simp,
       show x + a = x * (1 + a / x) by field_simp, map_mul, map_mul, hsq x hx, h1, hplus]
-    decide
+    ring
   rw [sum_congr rfl point, sum_add_distrib]
   simp only [sum_const, nsmul_eq_mul, sum_ite_eq', ite_eq_left hx]
   ring
@@ -187,17 +195,18 @@ theorem distinct_pair {Q r s : ℕ} (hr : 3 ≤ r) (hs : 3 ≤ s)
   rw [mul_comm]
   exact aux s r hs (by omega) hQ
 
-/-- The rounded estimate from the negative ratio signs and the field-size
+/-- The rounded estimate from the constant ratio signs and the field-size
 congruence. The latter follows on paper from the odd order and inversion. -/
-theorem single_place (hF : ringChar F ≠ 2) (S : Finset F) (hr : 3 ≤ S.card)
+theorem single_place (hF : ringChar F ≠ 2) {s : ℤ} (hs : s = 1 ∨ s = -1)
+    (S : Finset F) (hr : 3 ≤ S.card)
     (hsep : ∀ a ∈ S, ∀ b ∈ S, a ≠ -b)
     (hsq : ∀ a ∈ S, quadraticChar F a = 1)
     (hsign : ∀ a ∈ S, ∀ b ∈ S, a ≠ b →
-      quadraticChar F (1 - b / a) = -1 ∧ quadraticChar F (1 - (b / a)^2) = -1)
+      quadraticChar F (1 - b / a) = s ∧ quadraticChar F (1 - (b / a)^2) = s)
     (hc : ∃ k : ℕ, Fintype.card F = 1 + 4 * S.card * k) :
     4 * S.card * (S.card - 2) + 1 ≤ Fintype.card F := by
   obtain ⟨k, hk⟩ := hc
-  have he := singleton_bound hF S (card_pos.mp (by omega)) hsep hsq hsign
+  have he := singleton_bound hF hs S (card_pos.mp (by omega)) hsep hsq hsign
   apply round_bound hr hk
   rcases quadraticChar_dichotomy (Ring.two_ne_zero hF) with h|h <;>
     rw [h] at he <;> nlinarith

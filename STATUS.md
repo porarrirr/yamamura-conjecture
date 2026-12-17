@@ -30,6 +30,16 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 有限可換環で全ての差の符号が同じ非零値なら、標識数の二乗は環の大きさ未満 (`contact-constant`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.OddContactCost.constant_card` | — |
+| 差の符号が負なら、二つの標識から負の乗数を作れる (`contact-negative`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddContactCost.signed_card` | `contact-constant` (参照確認済み) |
+| 分岐素数の一軌道に対応し得る二群分の重複度の数値評価 (`contact-allocation`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddContactCost.ramified_slots` | — |
+| 負の符号を持つ群と分岐素数で評価する群の共通下界 (`contact-block`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddContactCost.Block.bound` | `contact-negative` (参照確認済み) |
+| 各群のデータ・収容数・偶数性を仮定した対消去後の積の下界 (`contact-product`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddContactCost.cost` | `contact-block` (参照確認済み) |
+| 各群のデータと付値の偶奇条件の下で積の上限から奇付値を得る (`contact-odd`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddContactCost.odd_of_small` | `contact-product` (参照確認済み) |
+| 全導手積に対する群ごとの仮定と重複度の上限から対称群へ (`contact-symmetric`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [導手ごとの符号と重複度](research/strategies/odd-contact-cost.md) | `contact-odd` (予定), `conductor-odd` (予定) |
+| 第3四分位で全積が平方なら重複度の積は全ての非自明な平方自由約数の積を超える (`contact-radicals`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [導手ごとの符号と重複度](research/strategies/odd-contact-cost.md) | `contact-product` (予定), `contact-allocation` (予定) |
+| 第3四分位の奇素数冪根で最上層が非平方、全積が平方なら重複度の積は次数の二乗を超える (`contact-towers`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [導手ごとの符号と重複度](research/strategies/odd-contact-cost.md) | `contact-constant` (予定) |
+| 第3四分位の素数根 q ≥ 29 で上層が非平方、全積が平方なら重複度の積は (4q²+1)(12q²+1) 以上 (`contact-prime-floor`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [導手ごとの符号と重複度](research/strategies/odd-contact-cost.md) | `contact-constant` (予定), `contact-radicals` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

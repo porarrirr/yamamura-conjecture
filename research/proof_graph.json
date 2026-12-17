@@ -217,6 +217,26 @@
       ],
       "linked": [],
       "evidence": "[調和和の通常シフトと上位導手](research/strategies/clipped-row-compression.md)"
+    },
+    "clipped-four-sieve": {
+      "title": "K が法12で 2,4,6,8 のとき、4候補の平方自由部分を法8と法13の条件から除く",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.TernaryFour",
+      "declaration": "Yamamura.Research.TernaryFour.square_of_top_four"
+    },
+    "clipped-four-transfer": {
+      "title": "K ≥ 17 が法12で 2,4,6,8 のとき、上位4導手の任意の部分積の平方判定を次数超の素数に限定",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "clipped-five",
+        "clipped-four-sieve"
+      ],
+      "linked": [],
+      "evidence": "[調和和の通常シフトと上位導手](research/strategies/clipped-row-compression.md)"
     }
   }
 }

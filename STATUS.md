@@ -39,6 +39,8 @@
 | 3 冪次数の上位導手で余因子が小さいとき、次数以下の全素因数が完全分解する (`clipped-split`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [調和和の通常シフトと上位導手](research/strategies/clipped-row-compression.md) | `clipped-compression` (予定) |
 | K ≥ 17、n = 3^K の上位5導手で次数以下の素因数を 1 + ad（a は偶数、a ≤ n/(2d)）に絞る (`clipped-five`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [調和和の通常シフトと上位導手](research/strategies/clipped-row-compression.md) | — |
 | 任意の偶数指数の等差数列で上位・下位各 H 導手と全積の全符号を実現し、上位の素因数を次数超に限定 (`clipped-signs`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [調和和の通常シフトと上位導手](research/strategies/clipped-row-compression.md) | `clipped-split` (予定) |
+| K が法12で 2,4,6,8 のとき、4候補の平方自由部分を法8と法13の条件から除く (`clipped-four-sieve`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TernaryFour.square_of_top_four` | — |
+| K ≥ 17 が法12で 2,4,6,8 のとき、上位4導手の任意の部分積の平方判定を次数超の素数に限定 (`clipped-four-transfer`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [調和和の通常シフトと上位導手](research/strategies/clipped-row-compression.md) | `clipped-five` (予定), `clipped-four-sieve` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

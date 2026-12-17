@@ -274,6 +274,73 @@ $t=3,5,7,9$, $t\le b\le55$, every prime $b<p<200$. Across 7,176
 comparisons the only positive degree is $(b,t,p,\delta_p)=(10,3,11,1)$.
 This last test checks the implementation on small inputs.
 
+### When the top four retain their square classes above the degree
+
+Suppose $K\ge17$ and $K\bmod12\in\{2,4,6,8\}$. Put $d=3^{K-3}$.
+Then for **every subset** of the four rows with conductors
+$d,3d,9d,27d$, the product $N$ is a square if and only if
+$v_p(N)$ is even for every $p>n$. Thus restriction to primes above
+the degree preserves the rank of these four rows. This strengthens
+the three-row argument of [#988, section 2](https://github.com/porarrirr/yamamura-conjecture/blob/198bc37da42d237b3a547489c6c96d834df3cf32/research/strategies/ternary-conductor-rank.md)
+on four of the six even residue classes. It does not assert rank four.
+
+First $N\equiv1\bmod8$. To see this for a single row of conductor
+$D\in\{d,3d,9d,27d\}$, put $M=2^{\lfloor\log_2 n\rfloor}$ and
+$c=L_n/M$ odd. For each primitive $D$-th root $\zeta$, working at 2,
+$
+ \frac{L_n(1+H_n(\zeta))}{c\zeta^M}
+ \equiv 1+2U(\zeta)+4V(\zeta)\pmod8,\qquad
+ U(\zeta)=\zeta^{-M/2}+\frac{[3M/2\le n]}{3}\zeta^{M/2}.
+$
+Here $V$ is the sum of $\zeta^{(j-4)M/4}/j$ over odd $j$ with
+$1\le j\le7$ and $jM/4\le n$. The constant term is zero modulo 8
+after normalization since $8\mid M$. Each nonconstant term in
+$U,V,U^2$ sums to zero over the primitive roots. Indeed its exponent
+is not divisible by $D/3$ and the sum is the difference of the sums
+over all $D$-th and $(D/3)$-th roots. Thus
+$
+ \sum U=\sum V=0,\qquad
+ \sum_{\zeta<\xi}U(\zeta)U(\xi)
+ =-\tfrac12\sum U^2=-[3M/2\le n]\varphi(D)/3
+$
+for any ordering. The last quantity is even. The product of the leading
+factors is $c^{\varphi(D)}\equiv1\bmod8$. This proves the congruence
+by expanding through degree two in the correction terms.
+
+Assume all valuations above $n$ are even. The resultants are positive
+by conjugate pairing and nonvanishing. By (6), their possible prime
+factors up to $n$ are $p_a=1+ad$ for even $2\le a\le12$. For $a=10,12$
+the only possible row has leading digit two (also for the occurrence
+of $a=12$ at conductor $3d$). The root would be $-2$, which has
+nonsquare character because $d\equiv3\bmod8$ and $p_a\equiv7,5\bmod8$,
+respectively. It cannot have odd order.
+
+If $p_8$ occurs, the digit is three. A nonzero root requires
+$2x^2+3x+6=0$ over $\mathbf F_{p_8}$ since $d\mid p_8-1$.
+Then $-39$ is a square there, and $(-3/p_8)=1$ since $p_8\equiv1\bmod3$.
+Quadratic reciprocity gives that $p_8$ is a square modulo 13. The
+following table rules this factor out in all four cases, and rules out
+at least one of $p_2,p_4$. All listed divisors are proper.
+
+| $K\bmod12$ | Exclusion for $p_8$ | Another exclusion |
+|---:|---|---|
+| 2 | $p_8\equiv8\bmod13$, a nonsquare | $5\mid p_2$ |
+| 4 | $5\mid p_8$ | $13\mid p_4$ |
+| 6 | $7\mid p_8$ | $5\mid p_2$ |
+| 8 | $5\mid p_8$ | $7\mid p_4$ |
+
+The remaining squarefree part could contain $p_6\equiv3\bmod8$ and
+at most one of $p_2\equiv7$, $p_4\equiv5\bmod8$. No nonempty
+subproduct is 1 modulo 8. Since $N$ is odd, its square multiplier
+is 1 modulo 8, so the squarefree part is empty. The reverse implication
+is immediate.
+
+[`TernaryFour.square_of_top_four`](../../Yamamura/Research/TernaryFour.lean)
+checks the table and the last implication from a decomposition as
+a square times the four optional factors, the square test modulo 13
+on the last factor and $N\equiv1\bmod8$. The reduction to these inputs,
+including the cyclotomic expansion and reciprocity, is a paper argument.
+
 ## 5. Removing the split candidates on many exponents
 
 Here is a consequence of `clipped-split` which also controls products.

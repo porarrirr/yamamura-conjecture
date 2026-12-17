@@ -122,6 +122,226 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "contact-pairs": {
+      "title": "全ての差の符号が一定で非零なら、負の乗数との一次結合から順序対を復元できる",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OddContactCost",
+      "declaration": "Yamamura.Research.OddContactCost.difference_injective"
+    },
+    "contact-projective": {
+      "title": "一点との差の逆元を取り、符号を揃えた点の個数の二乗を有限環の大きさで抑える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "contact-pairs"
+      ],
+      "linked": [
+        "contact-pairs"
+      ],
+      "module": "Yamamura.Research.OddContactCost",
+      "declaration": "Yamamura.Research.OddContactCost.projective_card"
+    },
+    "contact-interchange": {
+      "title": "二重積の順序交換で、偶数個の列と一定の符号から行数の偶数性を導く",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OddContactCost",
+      "declaration": "Yamamura.Research.OddContactCost.component_even"
+    },
+    "contact-constant": {
+      "title": "負の乗数を持つ有限可換環で符号 1 の元の差が一定非零符号なら、個数の二乗は環の大きさ未満",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "contact-pairs"
+      ],
+      "linked": [
+        "contact-pairs"
+      ],
+      "module": "Yamamura.Research.OddContactCost",
+      "declaration": "Yamamura.Research.OddContactCost.constant_card"
+    },
+    "contact-negative": {
+      "title": "差の符号が負なら、二つの標識から負の乗数を作れる",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "contact-constant"
+      ],
+      "linked": [
+        "contact-constant"
+      ],
+      "module": "Yamamura.Research.OddContactCost",
+      "declaration": "Yamamura.Research.OddContactCost.signed_card"
+    },
+    "contact-allocation": {
+      "title": "分岐素数の一軌道に対応し得る二群分の重複度の数値評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OddContactCost",
+      "declaration": "Yamamura.Research.OddContactCost.ramified_slots"
+    },
+    "contact-block": {
+      "title": "負の符号を持つ群と分岐素数で評価する群の共通下界",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "contact-negative"
+      ],
+      "linked": [
+        "contact-negative"
+      ],
+      "module": "Yamamura.Research.OddContactCost",
+      "declaration": "Yamamura.Research.OddContactCost.Block.bound"
+    },
+    "contact-paired": {
+      "title": "素数ごとの収容条件から消去した対と残る剰余体の積を評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OddContactCost",
+      "declaration": "Yamamura.Research.OddContactCost.paired_le"
+    },
+    "contact-weighted": {
+      "title": "各群の重みの二乗が残る剰余体の積以下なら重みの積も対応する上限以下",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "contact-paired"
+      ],
+      "linked": [
+        "contact-paired"
+      ],
+      "module": "Yamamura.Research.OddContactCost",
+      "declaration": "Yamamura.Research.OddContactCost.weighted_le"
+    },
+    "contact-product": {
+      "title": "各群のデータ・収容数・偶数性を仮定した対消去後の積の下界",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "contact-block",
+        "contact-paired"
+      ],
+      "linked": [
+        "contact-block",
+        "contact-paired"
+      ],
+      "module": "Yamamura.Research.OddContactCost",
+      "declaration": "Yamamura.Research.OddContactCost.cost"
+    },
+    "contact-odd": {
+      "title": "各群のデータと付値の偶奇条件の下で積の上限から奇付値を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "contact-product"
+      ],
+      "linked": [
+        "contact-product"
+      ],
+      "module": "Yamamura.Research.OddContactCost",
+      "declaration": "Yamamura.Research.OddContactCost.odd_of_small"
+    },
+    "contact-symmetric": {
+      "title": "全導手積に対する群ごとの仮定と重複度の上限から対称群へ",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "contact-odd",
+        "conductor-odd",
+        "contact-supply"
+      ],
+      "linked": [
+        "contact-odd",
+        "conductor-odd"
+      ],
+      "module": "Yamamura.Research.OddContactGalois",
+      "declaration": "Yamamura.Research.OddContactCost.symmetric"
+    },
+    "contact-radicals": {
+      "title": "第3四分位で全積が平方なら重複度の積は対消去後も全ての非自明な平方自由約数 r に関する ∏(2r−1) 以上",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "contact-projective",
+        "contact-weighted",
+        "contact-product",
+        "contact-allocation"
+      ],
+      "linked": [],
+      "evidence": "[導手ごとの符号と重複度](research/strategies/odd-contact-cost.md)"
+    },
+    "contact-towers": {
+      "title": "第3四分位の奇素数冪根で最上層が非平方、全積が平方なら重複度の積は次数の二乗を超える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "contact-constant"
+      ],
+      "linked": [],
+      "evidence": "[導手ごとの符号と重複度](research/strategies/odd-contact-cost.md)"
+    },
+    "contact-prime-floor": {
+      "title": "第3四分位の素数根 q ≥ 29 で上層が非平方、全積が平方なら重複度の積は (4q²+1)(12q²+1) 以上",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "contact-constant",
+        "contact-radicals"
+      ],
+      "linked": [],
+      "evidence": "[導手ごとの符号と重複度](research/strategies/odd-contact-cost.md)"
+    },
+    "contact-tower-floor": {
+      "title": "第3四分位の奇素数冪根 m ≥ 29 で最上層が非平方、全積が平方なら重複度の積は (4m²+1)(12m²+1) 以上",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "contact-towers",
+        "contact-projective",
+        "contact-radicals"
+      ],
+      "linked": [],
+      "evidence": "[導手ごとの符号と重複度](research/strategies/odd-contact-cost.md)"
+    },
+    "contact-mixed": {
+      "title": "3進先頭桁が2のとき q ≡ 2 mod 3 の各素因数で全冪導手の重みを他の群に同時に掛ける",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "contact-radicals",
+        "contact-projective",
+        "contact-weighted"
+      ],
+      "linked": [],
+      "evidence": "[導手ごとの符号と重複度](research/strategies/odd-contact-cost.md)"
+    },
+    "contact-components": {
+      "title": "全積が平方かつ根と互いに素で、対を除いた奇付値が一つの標数に集中すれば各連結成分の積も平方",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "contact-interchange"
+      ],
+      "linked": [],
+      "evidence": "[導手ごとの符号と重複度](research/strategies/odd-contact-cost.md)"
+    },
+    "contact-supply": {
+      "title": "各残余根で全導手積に対する群のデータと相殺を排除する上限を与える（十分条件）",
+      "issue": 871,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
     }
   }
 }

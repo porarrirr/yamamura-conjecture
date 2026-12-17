@@ -122,6 +122,35 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "odd-order-cover": {
+      "title": "導手 d から欠けた素数冪 u を取り除き、奇位数と p ord_d(p) < m² を法 (m/u)² の共通条件へ移す",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OddOrderSupport",
+      "declaration": "Yamamura.Research.OddOrderSupport.cover"
+    },
+    "odd-order-prefix": {
+      "title": "局所通過率が 1/A 以下の位置の累積確率を総減少量で抑える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OddOrderSupport",
+      "declaration": "Yamamura.Research.OddOrderSupport.rare_prefix"
+    },
+    "odd-order-support": {
+      "title": "任意の奇数 m で余因子 B ≤ log m の上位導手の次数以下の奇付値の対数和を O(m B log(2B)/log m) に抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "odd-order-cover",
+        "odd-order-prefix"
+      ],
+      "linked": [],
+      "evidence": "[奇位数と導手の分割](research/strategies/odd-order-support.md)"
     }
   }
 }

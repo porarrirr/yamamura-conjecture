@@ -45,7 +45,7 @@ of unit groups. Thus (1) also covers tests
 $p\operatorname{ord}_d(p)\le d e^{c\sqrt L}$ at any divisor $d$,
 even a different one from those witnessing the majority.
 
-[PR #998 `1](https://github.com/porarrirr/yamamura-conjecture/blob/6cd241a80c37e0ab42f026aa48ebc5eeff568b1b/research/strategies/lifted-order-sieve.md)
+[PR #998 §1](https://github.com/porarrirr/yamamura-conjecture/blob/6cd241a80c37e0ab42f026aa48ebc5eeff568b1b/research/strategies/lifted-order-sieve.md)
 treats $p>n$ and $n/d\le L$ with $c<\sqrt{\log2}$.
 Here the admissible $c$ depends on the requested proportion, with the
 same endpoint for $\rho=1,a=0$. There is no cofactor bound.
@@ -56,7 +56,7 @@ since $D=0.0201355\ldots>0.02$.
 uses a majority test to discard primes near the **root** $m$.
 Here we combine the test with the lift compression in
 [PR #982](top-odd-order.md) near and above the **degree** $n$.
-For bounded $k$ the stronger full-range result of #998 `2a applies.
+For bounded $k$ the stronger full-range result of #998 §2a applies.
 
 ## 2. Finite count and proof of (1)
 
@@ -150,7 +150,7 @@ The factor $R/m$ pays for repeated prime powers here.
 ## 4. Rank and necessary cancellations
 
 For this section assume RH and quadratic Dirichlet GRH, with the
-smoothed explicit formula of [#982 `5](top-odd-order.md).
+smoothed explicit formula of [#982 §5](top-odd-order.md).
 Use either window above. Delete the prime rows in that window
 (the two inequalities on $p$ and $pF(p)$, with $p\nmid n$)
 from the matrix $(v_p(V_d)\bmod 2)$. On the columns
@@ -228,10 +228,11 @@ At $s=80$, $A=2$, $B=1$, $C=2$, $T=1000$, (2) bounds the count
 by $0.362324m$ and the eligible conductors number more than half
 of all divisors. These are tests of the finite estimate. They do not
 count new symmetric groups or certify asymptotic constants.
+
 ## 6. Removing all rows through the degree for a different family
 
 This extension uses the harmonic-fibre argument of
-[#1005 $1–2](https://github.com/porarrirr/yamamura-conjecture/blob/2121d049f87872b10e96cdf4d9f9e7c4df5b98f3/research/strategies/harmonic-fibre-degree.md).
+[#1005 §§1–2](https://github.com/porarrirr/yamamura-conjecture/blob/2121d049f87872b10e96cdf4d9f9e7c4df5b98f3/research/strategies/harmonic-fibre-degree.md).
 Let $k=\omega(m)\to\infty$ without a restriction on multiplicities.
 For each $d\mid n$ put $R_d=\operatorname{rad}(d)$ (in this note $V_d$
 denotes the resultant), $W_d=d/R_d$, and define
@@ -250,7 +251,7 @@ Consider primes with an odd valuation in at least one $V_d$ for
 $d\in\mathcal D$. The total log weight of those satisfying
 $$
        p\le n\qquad\text{or}\qquad
-       p>n,\qquad p\min_{e\in\mathcal D}\operatorname{ord}_e(p)\le nY
+       p>n\quad\text{and}\quad p\min_{e\in\mathcal D}\operatorname{ord}_e(p)\le nY
                                                                         \tag{8}
 $$
 is at most

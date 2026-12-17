@@ -40,6 +40,94 @@
       "depends_on": [],
       "linked": []
     },
+    "tame-forced": {
+      "title": "残る局所位数の最小公倍数 j を指定すると必ず除かれる素数の集合が決まる",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.TameLcm",
+      "declaration": "Yamamura.Research.TameLcm.forced_subset"
+    },
+    "tame-loss": {
+      "title": "最小公倍数の減少率を必ず除かれる成分の位数の積で抑える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.TameLcm",
+      "declaration": "Yamamura.Research.TameLcm.loss"
+    },
+    "tame-erase": {
+      "title": "強制される成分を取り去った重みで位数の減少率を含む元の重みを抑える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "tame-forced",
+        "tame-loss"
+      ],
+      "linked": [
+        "tame-forced",
+        "tame-loss"
+      ],
+      "module": "Yamamura.Research.TameLcm",
+      "declaration": "Yamamura.Research.TameLcm.erase_forced"
+    },
+    "tame-fibre": {
+      "title": "残る最小公倍数を固定した重みの総和を一つの積で抑える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "tame-erase"
+      ],
+      "linked": [
+        "tame-erase"
+      ],
+      "module": "Yamamura.Research.TameLcm",
+      "declaration": "Yamamura.Research.TameLcm.fibre"
+    },
+    "tame-budget": {
+      "title": "全ての欠落集合で重みを合計し、元の最小公倍数の約数個数と積で評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "tame-fibre"
+      ],
+      "linked": [
+        "tame-fibre"
+      ],
+      "module": "Yamamura.Research.TameLcm",
+      "declaration": "Yamamura.Research.TameLcm.budget"
+    },
+    "tame-support": {
+      "title": "全奇数根の上層で次数以下の奇付値素数の対数和を O(m B (log log m)^10 / log m) に抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "tame-budget"
+      ],
+      "linked": [],
+      "evidence": "[仮定・証明案・検算](research/strategies/tame-lcm.md)"
+    },
+    "tame-zeros": {
+      "title": "リーマン予想と原始二次指標の一般化リーマン予想",
+      "issue": 871,
+      "state": "hypothesis",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[仮定・証明案・検算](research/strategies/tame-lcm.md)"
+    },
+    "tame-rank": {
+      "title": "余因子が log m / (log log m)^11 以下の導手で次数以下の座標を除いても平方類の関係が保存される",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "tame-support",
+        "tame-zeros"
+      ],
+      "linked": [],
+      "evidence": "[仮定・証明案・検算](research/strategies/tame-lcm.md)"
+    },
     "odd-residual-witness": {
       "title": "残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件）",
       "issue": 1,

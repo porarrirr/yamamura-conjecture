@@ -122,6 +122,178 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "sieve-order-power": {
+      "title": "奇素数冪での位数を法 q の位数とその持ち上げの深さから計算",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.LiftedOrderSieve",
+      "declaration": "Yamamura.Research.LiftedOrderSieve.order_at_power"
+    },
+    "sieve-reduce-cut": {
+      "title": "p と位数の積の上限を位数が一定な最終段の上限に変換",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "sieve-order-power"
+      ],
+      "linked": [
+        "sieve-order-power"
+      ],
+      "module": "Yamamura.Research.LiftedOrderSieve",
+      "declaration": "Yamamura.Research.LiftedOrderSieve.reduce_cut"
+    },
+    "sieve-cut-top": {
+      "title": "いずれかの段での正規化した上限を最上位に移す",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "sieve-reduce-cut"
+      ],
+      "linked": [
+        "sieve-reduce-cut"
+      ],
+      "module": "Yamamura.Research.LiftedOrderSieve",
+      "declaration": "Yamamura.Research.LiftedOrderSieve.cut_at_top"
+    },
+    "sieve-prime-bound": {
+      "title": "最小公倍数での倍数個数の誤差から有限集合中の素数を上から評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.LiftedOrderSieve",
+      "declaration": "Yamamura.Research.LiftedOrderSieve.prime_bound"
+    },
+    "sieve-weights": {
+      "title": "平方自由な添字の篩の重みを構成し、二次形式の値と絶対値和を評価",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[§§2–2a](research/strategies/lifted-order-sieve.md)"
+    },
+    "sieve-discrepancy": {
+      "title": "Bourgain の定理を使い、位数を指定した整数の等差数列での誤差を一様に評価",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[§§2–2a](research/strategies/lifted-order-sieve.md)"
+    },
+    "sieve-layer-bound": {
+      "title": "等差数列の誤差と重み条件から位数を指定した素数を上から評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "sieve-prime-bound",
+        "sieve-weights",
+        "sieve-discrepancy"
+      ],
+      "linked": [
+        "sieve-prime-bound"
+      ],
+      "module": "Yamamura.Research.LiftedOrderSieve",
+      "declaration": "Yamamura.Research.LiftedOrderSieve.layer_bound"
+    },
+    "sieve-lifted-bound": {
+      "title": "奇素数 q で各段の整数列の誤差・重み条件・法 q の位数集合を仮定し p ord ≤ K qᵇ の素数個数を一括評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "sieve-reduce-cut",
+        "sieve-layer-bound"
+      ],
+      "linked": [
+        "sieve-reduce-cut",
+        "sieve-layer-bound"
+      ],
+      "module": "Yamamura.Research.LiftedOrderSieve",
+      "declaration": "Yamamura.Research.LiftedOrderSieve.lifted_prime_bound"
+    },
+    "sieve-all-roots": {
+      "title": "一般の奇平方で次数を超え p ord ≤ n exp(c√log m) を満たす上層奇付値の対数和を評価",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[評価と検証範囲](research/strategies/lifted-order-sieve.md)"
+    },
+    "sieve-power-estimate": {
+      "title": "奇素数冪で全ての段・奇位数を合わせて対数和を O(a Aₕ Y) と冪節約誤差で評価",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "sieve-lifted-bound",
+        "sieve-cut-top"
+      ],
+      "linked": [],
+      "evidence": "[評価と検証範囲](research/strategies/lifted-order-sieve.md)"
+    },
+    "sieve-character-input": {
+      "title": "RH・二次 Dirichlet GRH 下の第1・第2帯域評価と既存研究の上層の次数以下の評価",
+      "issue": 871,
+      "state": "hypothesis",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[評価と検証範囲](research/strategies/lifted-order-sieve.md)"
+    },
+    "sieve-delete": {
+      "title": "RH・二次 Dirichlet GRH 下で一般の奇平方の上層、素因数の種類が有界なら全導手の平方類の関係を保存",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "sieve-all-roots",
+        "sieve-power-estimate",
+        "sieve-mixed-estimate",
+        "sieve-character-input"
+      ],
+      "linked": [],
+      "evidence": "[評価と検証範囲](research/strategies/lifted-order-sieve.md)"
+    },
+    "sieve-example": {
+      "title": "q=7·2⁹²+1、m=q と q⁶ で小さい p ord を除外後の全導手の独立性を整数計算で検査",
+      "issue": 870,
+      "state": "experiment",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[評価と検証範囲](research/strategies/lifted-order-sieve.md)"
+    },
+    "sieve-mixed-order": {
+      "title": "局所位数が他の素数の冪と重なる場合も昇順の積から 1/(2ᵏ−1) の指数を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.LiftedOrderSieve",
+      "declaration": "Yamamura.Research.LiftedOrderSieve.mixed_order_bound"
+    },
+    "sieve-mixed-estimate": {
+      "title": "全ての奇数根で p ord ≤ nY の対数和を単元群の位数の逆数和で抑え、素因数の種類が有界なら冪節約",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "sieve-mixed-order",
+        "sieve-prime-bound",
+        "sieve-weights",
+        "sieve-discrepancy"
+      ],
+      "linked": [],
+      "evidence": "[評価と検証範囲](research/strategies/lifted-order-sieve.md)"
+    },
+    "sieve-composite-crossing": {
+      "title": "RH・二次 Dirichlet GRH 下で十分大きい奇合成数根の最小素因数の導手は非平方、完全相殺なら共通奇付値の対数和は ≫ m",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "sieve-mixed-estimate",
+        "sieve-power-estimate",
+        "sieve-character-input"
+      ],
+      "linked": [],
+      "evidence": "[評価と検証範囲](research/strategies/lifted-order-sieve.md)"
     }
   }
 }

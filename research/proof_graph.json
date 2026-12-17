@@ -236,21 +236,26 @@
     "forced-328-chain": {
       "title": "第3四分区間で全51段の検出表から334ビットの整数の整除を強制する",
       "issue": 871,
-      "state": "candidate",
+      "state": "formal",
       "depends_on": [],
       "linked": [],
-      "evidence": "[根拠と適用範囲](research/strategies/forced-band-interval.md)"
+      "module": "Yamamura.Research.ForcedWindow328",
+      "declaration": "Yamamura.Research.ForcedBandInterval.Window328.chain"
     },
     "forced-328": {
       "title": "2^328 ≤ m² < 2^329 の全ての奇数根で判別式の非平方性と対称群を得る",
       "issue": 870,
-      "state": "candidate",
+      "state": "formal",
       "depends_on": [
         "forced-328-chain",
         "forced-dyadic"
       ],
-      "linked": [],
-      "evidence": "[根拠と適用範囲](research/strategies/forced-band-interval.md)"
+      "linked": [
+        "forced-328-chain",
+        "forced-dyadic"
+      ],
+      "module": "Yamamura.Research.ForcedWindow328",
+      "declaration": "Yamamura.Research.ForcedBandInterval.Window328.result"
     },
     "forced-bounded-start": {
       "title": "全ての十分大きい二進区間で 8 から有界な倍率で整除を強制できるという主張",

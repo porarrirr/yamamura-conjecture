@@ -40,8 +40,8 @@
 | 2^6525 ≤ m² < 2^6526 の全奇数根について合同条件を加えず判別式の非平方性と対称群を得る有限証明案 (`forced-window`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [根拠と適用範囲](research/strategies/forced-band-interval.md) | `forced-certificate` (予定), `forced-dyadic` (予定) |
 | k = 402, 863, 2196, 2449 の各二進区間でも全段を整数演算で再検査する (`forced-other-tables`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 実験済み | [根拠と適用範囲](research/strategies/forced-band-interval.md) | — |
 | 4つの追加二進区間の全奇数根で判別式の非平方性と対称群を得る有限証明案 (`forced-other-windows`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [根拠と適用範囲](research/strategies/forced-band-interval.md) | `forced-other-tables` (予定), `forced-dyadic` (予定) |
-| 第3四分区間で全51段の検出表から334ビットの整数の整除を強制する (`forced-328-chain`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [根拠と適用範囲](research/strategies/forced-band-interval.md) | — |
-| 2^328 ≤ m² < 2^329 の全ての奇数根で判別式の非平方性と対称群を得る (`forced-328`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [根拠と適用範囲](research/strategies/forced-band-interval.md) | `forced-328-chain` (予定), `forced-dyadic` (予定) |
+| 第3四分区間で全51段の検出表から334ビットの整数の整除を強制する (`forced-328-chain`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.ForcedBandInterval.Window328.chain` | — |
+| 2^328 ≤ m² < 2^329 の全ての奇数根で判別式の非平方性と対称群を得る (`forced-328`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.ForcedBandInterval.Window328.result` | `forced-328-chain` (参照確認済み), `forced-dyadic` (参照確認済み) |
 | 全ての十分大きい二進区間で 8 から有界な倍率で整除を強制できるという主張 (`forced-bounded-start`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 反証済み | [根拠と適用範囲](research/failures/bounded-first-multiplier.md) | — |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。

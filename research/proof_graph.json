@@ -122,6 +122,213 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "upper-short-triples": {
+      "title": "非主指標の短い和に対する有限上限から st ≡ Qa (mod ℓ) の解数を評価",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.UpperProductEnergy",
+      "declaration": "Yamamura.Research.UpperProductEnergy.triple_bound"
+    },
+    "upper-gap-encoding": {
+      "title": "異なる二素数積が法 Q で一致する組を、整数差の商を用いて三つ組に単射",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.UpperProductEnergy",
+      "declaration": "Yamamura.Research.UpperProductEnergy.gap_injection"
+    },
+    "upper-products": {
+      "title": "二素数積の剰余数と短い指標和から各区間で平方根規模の個数上限を導く",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "upper-short-triples",
+        "upper-gap-encoding"
+      ],
+      "linked": [
+        "upper-short-triples",
+        "upper-gap-encoding"
+      ],
+      "module": "Yamamura.Research.UpperProductEnergy",
+      "declaration": "Yamamura.Research.UpperProductEnergy.square_root"
+    },
+    "upper-order-budget": {
+      "title": "q² を含む実際の導手から f = ord_{q²}(p) < p、fp ≤ Cq² を導く（p > C、p ∤ q）",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.UpperConductorSupport",
+      "declaration": "Yamamura.Research.UpperConductorSupport.order_budget"
+    },
+    "upper-index-roots": {
+      "title": "法 Q の単元群で f 乗根の個数を f φ(Q)/λ(Q) 以下に抑える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.UpperConductorSupport",
+      "declaration": "Yamamura.Research.UpperConductorSupport.roots_by_index"
+    },
+    "upper-index-union": {
+      "title": "任意の q > 1 で短い指標和の有限上限から q² を含む導手の素因数 p ≤ n を全次数 n ≤ Cq² で一括評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "upper-order-budget",
+        "upper-products",
+        "upper-index-roots"
+      ],
+      "linked": [
+        "upper-order-budget",
+        "upper-products",
+        "upper-index-roots"
+      ],
+      "module": "Yamamura.Research.UpperConductorSupport",
+      "declaration": "Yamamura.Research.UpperConductorSupport.support_index"
+    },
+    "upper-projected": {
+      "title": "短い指標和の有限上限を仮定し、m = bq の m² 次上位導手で位数を法 q² に射影して数える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "upper-products",
+        "upper-index-roots"
+      ],
+      "linked": [
+        "upper-products",
+        "upper-index-roots"
+      ],
+      "module": "Yamamura.Research.UpperConductorSupport",
+      "declaration": "Yamamura.Research.UpperConductorSupport.projected_top"
+    },
+    "upper-near-top": {
+      "title": "任意の q > 1 で短い指標和の有限上限から q² 次の上位導手の素因数 p ≤ q² と p > q かつ p ord_{q²}(p) ≤ Cq² の和集合を一括評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "upper-projected"
+      ],
+      "linked": [
+        "upper-projected"
+      ],
+      "module": "Yamamura.Research.UpperConductorSupport",
+      "declaration": "Yamamura.Research.UpperConductorSupport.near_top"
+    },
+    "upper-union-limit": {
+      "title": "単元群が巡回群なら上層の一括評価で指数の損失を除く",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "upper-index-union"
+      ],
+      "linked": [
+        "upper-index-union"
+      ],
+      "module": "Yamamura.Research.UpperConductorSupport",
+      "declaration": "Yamamura.Research.UpperConductorSupport.support"
+    },
+    "upper-family": {
+      "title": "同一の q で複数の奇平方にまたがる下層の奇付値素数が上限を超えれば少なくとも一つで対称群",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "upper-union-limit",
+        "conductor-odd"
+      ],
+      "linked": [
+        "upper-union-limit",
+        "conductor-odd"
+      ],
+      "module": "Yamamura.Research.UpperConductorSupport",
+      "declaration": "Yamamura.Research.UpperConductorSupport.family"
+    },
+    "upper-pointwise": {
+      "title": "指定した奇平方で下層の奇付値素数が上限を超えれば非平方性と対称群",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "upper-family"
+      ],
+      "linked": [
+        "upper-family"
+      ],
+      "module": "Yamamura.Research.UpperConductorSupport",
+      "declaration": "Yamamura.Research.UpperConductorSupport.symmetric"
+    },
+    "upper-interval-input": {
+      "title": "一般の Dirichlet GRH から短い非主指標和の IntervalBound q K を K = q^o(1) で得る",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[証明案 §3](research/strategies/upper-square-root-energy.md)"
+    },
+    "upper-burgess": {
+      "title": "Pólya–Vinogradov と Burgess で無条件に IntervalBound q K を K ≤ q^(3/11+o(1)) で得る",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[証明案 §3](research/strategies/upper-square-root-energy.md)"
+    },
+    "upper-union-asymptotic": {
+      "title": "奇素数冪 q で上層を割る次数以下の素数は q^o(1) (C + √(Cq)) 個以下（一般の Dirichlet GRH）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "upper-union-limit",
+        "upper-interval-input"
+      ],
+      "linked": [],
+      "evidence": "[証明案 §3](research/strategies/upper-square-root-energy.md)"
+    },
+    "upper-bounded-omega": {
+      "title": "奇数 m の素因数の種類が有界なら余因子が小さい全導手で次数以下の素因数に冪の節約（一般の Dirichlet GRH）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "upper-near-top",
+        "upper-interval-input"
+      ],
+      "linked": [],
+      "evidence": "[証明案 §4](research/strategies/upper-square-root-energy.md)"
+    },
+    "upper-few-primes": {
+      "title": "ω(m) ≤ 2, 3 に対して上位導手と位数による和集合を無条件に評価（固定余因子上限で指数 32/33, 54/55）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "upper-projected",
+        "upper-near-top",
+        "upper-burgess"
+      ],
+      "linked": [],
+      "evidence": "[証明案 §4](research/strategies/upper-square-root-energy.md)"
+    },
+    "upper-rank-retention": {
+      "title": "ω(m) 有界かつ余因子が小さいとき、p > m² かつ p ord_{m²}(p) > C m² で上位導手の平方類の階数を保つ（一般の Dirichlet GRH）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "upper-bounded-omega"
+      ],
+      "linked": [],
+      "evidence": "[証明案 §5](research/strategies/upper-square-root-energy.md)"
+    },
+    "upper-quadratic-retention": {
+      "title": "ω(m) ≤ 3 で上記の階数保存に必要な零点仮説を RH と二次 Dirichlet GRH に制限（余因子の許容範囲は縮小）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "upper-few-primes"
+      ],
+      "linked": [],
+      "evidence": "[証明案 §5](research/strategies/upper-square-root-energy.md)"
     }
   }
 }

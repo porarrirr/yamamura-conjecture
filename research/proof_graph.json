@@ -93,6 +93,44 @@
       "module": "Yamamura.Research.OddSquareConductor",
       "declaration": "Yamamura.Research.OddSquare.symmetric_of_conductor_witness"
     },
+    "upper-support-count": {
+      "title": "素数と二個の積の剰余から素数の個数に二種類の上限を与える",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.UpperSupport",
+      "declaration": "Yamamura.Research.UpperSupport.support_bound"
+    },
+    "upper-support-small": {
+      "title": "大きな導手因子を共有する終結式を割る次数以下の素数の個数を抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "upper-support-count"
+      ],
+      "linked": [],
+      "evidence": "[上層の小さい素数の個数と149ビットの例、§§1–3・5](research/strategies/large-conductor-support.md)"
+    },
+    "upper-support-zero-input": {
+      "title": "実二次体全体に対する零点の実部の上限から一様な平滑明示公式を得る",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[仮定する零点領域と平滑明示公式、§4](research/strategies/large-conductor-support.md)"
+    },
+    "upper-support-large": {
+      "title": "RH・実二次指標のGRHの下で上層の非自明な平方類が次数より上に残す奇付値の対数和を下から抑える",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "upper-support-small",
+        "upper-support-zero-input"
+      ],
+      "linked": [],
+      "evidence": "[第1帯域の対数和と共通奇付値の必要量、§§1・4](research/strategies/large-conductor-support.md)"
+    },
     "first-band-finite": {
       "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
       "issue": 872,

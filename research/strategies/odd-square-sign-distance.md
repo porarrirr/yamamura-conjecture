@@ -160,6 +160,122 @@ The $A_e$ are auxiliary integers. Transferring a negative sign to the
 actual conductor product still needs a suitable prime, or a different
 argument for its odd valuation.
 
+## Restricting the exponents to primes near the second band
+
+There is a stronger supply theorem for products with a short expansion.
+Here we use published estimates for prime sums. Put $U_e=(2^e+1)/3$
+for $1<e\mid n$, and write the square class of $D$ as a product of $h$
+distinct $U_e$. This is a triangular change since
+$U_e=\prod_{1<f\mid e}A_f$. The top term $U_n$ occurs. For example,
+$D=U_n$ always has $h=1$.
+
+There is an absolute $c>0$ such that for all sufficiently large $n$ and
+$
+ h\le c\sqrt{\log n}/\log\log n
+$
+each sign occurs on at least a fraction $1/(16\cdot 2^{\max(1,h-1)})$
+of the **primes** $n/6<b<n/4$. In particular, there are $n^{1-o(1)}$
+different primes $\ell$ with $(D/\ell)=-1$ whose orders of 2 are
+distinct primes in that interval. For $D=U_n$, the fraction of negative
+orders supplied is $1/2+o(1)$. This last fraction also holds for every
+$D$ above at $n=q^2$ with $q$ prime. The order restriction is on
+$b$, not on the size of $\ell$.
+
+### The prime inverse estimate needed here
+
+Write $e(z)=\exp(2\pi i z)$ in this paragraph. Sample $b$ uniformly
+from the indicated primes, and put $V=b^{-1}\bmod 2n$. These primes
+are all coprime to $2n$ for large $n$ since every prime divisor of
+$n$ divides $m=\sqrt n$. Let $V'=V+2sT\bmod 2n$ with $T$ independent
+and uniform modulo $R$. We claim, uniformly in integers $a$,
+$
+ \left|\mathbb E e(aV/(2n))-\mathbb E e(aV'/(2n))\right|
+ \ll \exp(-c_1\sqrt{\log n}) . \tag{3}
+$
+Reduce $a/(2n)$ to $u/Q$ in lowest terms. If $Q\mid 2s$ the two
+characters agree. Otherwise the second mean vanishes by the geometric
+sum. There is an odd prime $p$ with $v_p(Q)=v_p(n)\ge2$.
+The first mean now only involves inverses modulo $Q$.
+
+For $Q\ge\exp(\sqrt{\log n})$ apply
+[Fouvry–Shparlinski, §3, Theorems 3.1 and 3.2](https://www.impan.pl/shop/publication/transaction/download/product/82801#page=13)
+to the two endpoints $x\asymp n$ and subtract. Section 3.1 permits the
+initial interval version of the sum. For $x^{3/4}\le Q\le 2n\le x^{4/3}$
+the upper bound is
+$(x^{15/16}+Q^{1/4}x^{2/3})Q^\epsilon$ for arbitrarily small fixed
+$\epsilon>0$, up to a constant. Below $x^{3/4}$ use the bound in
+§3.3 following (3.10), allowing extra logarithms,
+$
+ \ll (\log x)^4
+ \bigl(x\tau(Q)^{1/2}Q^{-1/2}+x^{4/5}\tau(Q)Q^{1/4}\bigr).
+$
+Since $\tau(Q)=Q^{o(1)}$ and $4/5+3/16<1$, division by the prime count
+$\asymp n/\log n$ proves (3) in this range.
+
+For smaller $Q$ use
+[Thorner–Zaman, Theorem 1.1 and (1.7)](https://arxiv.org/pdf/2108.10878#page=2)
+on $(y/2,y]$, uniformly for $n/6\le y\le n/2$ and every unit class
+$r\bmod Q$. In their notation $\lambda\gg Q^{-1/2}$, so
+$\lambda y/(2\varphi(Q))\ge y^{32/37+\epsilon}$ for a small fixed
+$\epsilon>0$. The denominator in the error exponent is
+$O(\sqrt{\log n})$. The logarithmically weighted prime count equals
+$
+ \frac{y}{2\varphi(Q)}(1-C_y\chi(r))
+ + O\left(\frac{y}{\varphi(Q)}\exp(-c_2\sqrt{\log n})\right),
+$
+with $C_y=0$ unless there is an exceptional real character $\chi$,
+and $|C_y|\le1$. Both main terms cancel on multiplying by
+$e(u r^{-1}/Q)$ and summing over the units. Indeed $\chi$ is constant
+on the lifts modulo $Q$ of each unit modulo $Q/p$: the kernel has odd
+order $p$. Inversion permutes each group of lifts onto the lifts of
+its inverse, and the phases sum to zero on them. This is why comparing
+with $V'$ avoids needing an effective lower bound beyond (1.7).
+
+To obtain arbitrary initial sums for partial summation, the same
+dyadic estimate applies down to $y\ge\sqrt n$ by the same bounds
+with adjusted constants. Sum over successive halvings and bound the
+remaining tail trivially. Partial summation removes $\log b$, proving
+(3) for the desired prime interval.
+
+### Applying (3)
+
+On the group modulo $2n$, extend the sign for $U_e$ by the function
+which is $+1$ on $e/2<v\bmod 2e<3e/2$ and $-1$ elsewhere. It agrees
+at $V$ by the inverse calculation and $(3/M_b)=-1$ for odd $b\ge3$
+since $M_b\equiv7\bmod 12$. It also gives the correct sign at $V'$
+when using the representative of its inverse between 3 and $2n+1$.
+Each extended function has sum of absolute normalized Fourier
+coefficients $O(\log(2n))$: a single interval modulo $2e$ has nonzero
+frequency coefficients bounded by $O(1/\min(j,2e-j))$ for
+$1\le j<2e$, by summing a geometric progression, and periodic lifting
+does not change this norm. Hence the product has norm at most
+$(C\log(2n))^h$ by convolution. By (3) its averages at $V$ and $V'$
+differ by $O((C\log(2n))^h\exp(-c_1\sqrt{\log n}))$.
+
+For each lower $e$ in this product choose one $p\mid n/e$, and let
+$R_0$ be the product of the distinct chosen primes. When there is no
+lower term choose any one prime of $R$. Conditional on $V'\bmod 2n/R_0$,
+the lift $V'$ is uniform over the $R_0$ possibilities, since $R_0\mid R$.
+The top interval has length $(R_0\pm1)/2$ in that coordinate, and each
+lower bit has period $R_0/p$ for its chosen prime. Equation (1) with
+$R_0$ gives each sign proportion at least $1/(8\cdot2^{\max(1,h-1)})$.
+Taking $c$ small enough absorbs the Fourier error above. Each negative
+$b$ supplies a prime $\ell\mid M_b$ with negative character, and its
+order must be the prime $b$ since no prime has order one for 2.
+
+For $U_n$ alone the large-modulus estimate already shows that $V/(2n)$
+is equidistributed by Weyl's criterion: each fixed nonzero frequency
+has reduced denominator $\asymp n$. For $n=q^2$ use instead the exact
+smaller count $(q-1)/2$ at each class and $h\le2$ in (3).
+In either case the number of negative prime exponents is
+$(1/24+o(1))n/\log n$ by the prime number theorem.
+
+If the root is residual and $D=U_n$, then every negative $\ell$ so
+obtained satisfies $\ell\ge4b+1>2n/3$, apart from at most one exponent
+with $b\ge n/4-1/2$, which we can discard. Indeed $\ell\equiv1\bmod 2b$
+and the alternative $2b+1$ would be strictly between $n/3$ and $n/2$.
+No argument here forces the smaller alternative.
+
 ## Reproduction
 
 Use CPython 3.12.16, standard library only.
@@ -181,3 +297,12 @@ $R=3,15,35,105,1155,15015$ and checks the jump count and mean bound.
 For $15015$ there are 5,760 choices and total weight 43,248,384.
 These finite computations are independent checks, with no inference
 to other indices from the sample.
+
+The order-placement check uses two third-quarter roots. For $m=631,645$
+there are respectively 2,933 and 3,051 primes $b$ in $(n/6,n/4)$.
+The inverse formula gives 1,509 and 1,506 negative tests for $U_n$.
+Of these, 81 and 78 have $p=2b+1$ prime in the second band with
+$2^b=1\bmod p$. Direct Euler tests of $3(2^n+1)$ at these $p$ leave
+40 and 33 negative signs. Both roots are outside the residual set.
+Even among eligible factors the sign of the whole Mersenne number
+does not determine the sign at the individual factor.

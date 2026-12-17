@@ -80,8 +80,36 @@ def check_cubes(r):
     print("R, choices, total weight:", r, count, total)
 
 
+def prime_orders(m):
+    n = m*m
+    assert n >> (n.bit_length()-3) == 6
+    prime = bytearray([1])*(n+1)
+    for a in range(2, n+1):
+        if prime[a]:
+            prime[2*a::a] = bytes(n//a-1)
+    total = negative = eligible = placed = 0
+    for b in range(n//6+1, n//4+1):
+        if not prime[b]:
+            continue
+        total += 1
+        v = pow(b, -1, 2*n)
+        if n < 2*v < 3*n:
+            continue
+        negative += 1
+        p = 2*b+1
+        if not (2*p <= n < 3*p and prime[p] and pow(2, b, p) == 1):
+            continue
+        eligible += 1
+        if pow(3*(pow(2, n, p)+1), b, p) == p-1:
+            placed += 1
+    print("m, prime orders, negative, eligible, placed:",
+          m, total, negative, eligible, placed)
+
+
 if __name__ == "__main__":
     check_fibres()
+    for m in (631, 645):
+        prime_orders(m)
     for r in (3, 5, 15, 21, 33, 35):
         d = exact_distance(r)
         assert 8*(1 << len(factors(r)))*d >= r

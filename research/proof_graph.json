@@ -150,6 +150,25 @@
       ],
       "linked": [],
       "evidence": "[証明案と検算](research/strategies/odd-square-sign-distance.md)"
+    },
+    "odd-prime-inverse-estimates": {
+      "title": "Fouvry–Shparlinski と Thorner–Zaman の素数和の評価（外部入力）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[証明案と外部入力](research/strategies/odd-square-sign-distance.md)"
+    },
+    "odd-square-prime-orders": {
+      "title": "Uₙ を含む少数の Uₑ の積で、2 の位数が n/6 と n/4 の間の異なる素数となる検出素数を n^(1−o(1)) 個得る",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "odd-square-sign-distance",
+        "odd-prime-inverse-estimates"
+      ],
+      "linked": [],
+      "evidence": "[証明案と外部入力](research/strategies/odd-square-sign-distance.md)"
     }
   }
 }

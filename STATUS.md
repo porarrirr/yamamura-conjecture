@@ -33,6 +33,8 @@
 | 奇数の平方自由な R で半区間の指示関数と真の約数を周期とする列の和との距離を R/(8·2^ω(R)) 以上と評価 (`odd-interval-distance`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と検算](research/strategies/odd-square-sign-distance.md) | — |
 | 各奇平方の各単元類で最大導手を含む全ての補助積の両符号に個数下界を与える (`odd-square-sign-distance`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と検算](research/strategies/odd-square-sign-distance.md) | `odd-interval-distance` (予定) |
 | 検出素数での 2 の位数の逆数和に下界を与え、残余根なら第2帯域外でこの量を強制 (`odd-square-order-mass`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と検算](research/strategies/odd-square-sign-distance.md) | `odd-square-sign-distance` (予定) |
+| Fouvry–Shparlinski と Thorner–Zaman の素数和の評価（外部入力） (`odd-prime-inverse-estimates`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と外部入力](research/strategies/odd-square-sign-distance.md) | — |
+| Uₙ を含む少数の Uₑ の積で、2 の位数が n/6 と n/4 の間の異なる素数となる検出素数を n^(1−o(1)) 個得る (`odd-square-prime-orders`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と外部入力](research/strategies/odd-square-sign-distance.md) | `odd-square-sign-distance` (予定), `odd-prime-inverse-estimates` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

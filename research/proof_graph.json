@@ -122,6 +122,142 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "compressed-scale": {
+      "title": "差の表現数は集合内の単元倍で不変",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.CompressedFourier",
+      "declaration": "Yamamura.Research.CompressedFourier.reps_scale"
+    },
+    "compressed-moment": {
+      "title": "乗法で閉じた単元集合の差のモーメントを一座標で正規化する",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "compressed-scale"
+      ],
+      "linked": [
+        "compressed-scale"
+      ],
+      "module": "Yamamura.Research.CompressedFourier",
+      "declaration": "Yamamura.Research.CompressedFourier.moment"
+    },
+    "compressed-energy": {
+      "title": "部分群の加法エネルギーの二乗に対する上位群の三次モーメントによる評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "compressed-moment"
+      ],
+      "linked": [
+        "compressed-moment"
+      ],
+      "module": "Yamamura.Research.CompressedFourier",
+      "declaration": "Yamamura.Research.CompressedFourier.energy"
+    },
+    "compressed-frequency": {
+      "title": "整数積の重複度と積の符号化から周波数の個数を制限する",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.CompressedFourier",
+      "declaration": "Yamamura.Research.CompressedFourier.frequency_count"
+    },
+    "compressed-wrap": {
+      "title": "法を超える周波数の積を商と剰余で数える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "compressed-frequency"
+      ],
+      "linked": [
+        "compressed-frequency"
+      ],
+      "module": "Yamamura.Research.CompressedFourier",
+      "declaration": "Yamamura.Research.CompressedFourier.wrapped"
+    },
+    "compressed-two": {
+      "title": "二素因数までの対数不等式から誤差の指数 5/6 + β/6 を導く",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.CompressedFourier",
+      "declaration": "Yamamura.Research.CompressedFourier.interpolate"
+    },
+    "compressed-three": {
+      "title": "三素因数までの対数不等式から誤差の指数 11/13 + 9β/52 を導く",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.CompressedFourier",
+      "declaration": "Yamamura.Research.CompressedFourier.interpolate_three"
+    },
+    "compressed-support": {
+      "title": "奇数根の上位導手を割る次数以下の素数を、偶付値も含めて局所位数と短い周波数で評価する",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "compressed-energy",
+        "compressed-wrap",
+        "compressed-two",
+        "compressed-three"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/compressed-fourier.md)"
+    },
+    "loss-doubling": {
+      "title": "対数の増加が各段で2倍以下なら全体も対応する冪で抑えられる",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ConductorLoss",
+      "declaration": "Yamamura.Research.ConductorLoss.doubling"
+    },
+    "loss-skip": {
+      "title": "第2段以降で導手の指数が減ると対数の倍増を一回省ける条件",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "loss-doubling"
+      ],
+      "linked": [
+        "loss-doubling"
+      ],
+      "module": "Yamamura.Research.ConductorLoss",
+      "declaration": "Yamamura.Research.ConductorLoss.skip"
+    },
+    "loss-cofactor": {
+      "title": "最初の素数だけが欠ける場合と後続段での省略から余因子を含む評価を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "loss-doubling",
+        "loss-skip"
+      ],
+      "linked": [
+        "loss-doubling",
+        "loss-skip"
+      ],
+      "module": "Yamamura.Research.ConductorLoss",
+      "declaration": "Yamamura.Research.ConductorLoss.cofactor"
+    },
+    "compressed-range": {
+      "title": "素因数が k 種類以下の奇数根で上位導手の余因子の指数を 1/2^(k−1) 未満まで広げる",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "compressed-energy",
+        "loss-cofactor"
+      ],
+      "linked": [],
+      "evidence": "[導手ごとの位数と余因子 §7](research/strategies/compressed-fourier.md#7-enlarging-the-conductor-range-by-keeping-the-order-at-the-actual-conductor)"
     }
   }
 }

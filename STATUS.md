@@ -30,6 +30,13 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 剰余 j の加法位数 B/gcd(B,j) を消去整数の整除条件で特徴付ける (`mixed-period`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.MixedResidueSupport.period_iff` | — |
+| 位数に含まれる素因数の全冪を法の互いに素な因子の一方に集める (`mixed-split`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.MixedResidueSupport.split_support` | — |
+| 非空の非零剰余集合で、最大位数を保ちその剰余だけを残す射影を取る (`mixed-project`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.MixedResidueSupport.project` | `mixed-period` (参照確認済み), `mixed-split` (参照確認済み) |
+| 固定した任意の法で、極大位数の射影から非空な各列積の負符号を一つのフロベニウス類に指定する (`mixed-private-sign`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [根拠と適用範囲](research/strategies/mixed-residue-support.md) | `mixed-project` (予定) |
+| 固定体のフロベニウス類で第2帯域と補因子の素因数制約を同時に保つ（#949 §§3–4 の紙上入力） (`mixed-band-supply`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [根拠と適用範囲](research/strategies/mixed-residue-support.md) | — |
+| 共通の補因子条件の下、偶奇混合法で全非零列を分離し同一次数内の導手積の平方関係を制限する (`mixed-rank`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [根拠と適用範囲](research/strategies/mixed-residue-support.md) | `mixed-private-sign` (予定), `mixed-band-supply` (予定) |
+| 法 2 から 72 の全列と、1253 ビットの一つの奇平方次数に含まれる全 8 導手の独立性を有限検算 (`mixed-matrix`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 実験済み | [根拠と適用範囲](research/strategies/mixed-residue-support.md) | — |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

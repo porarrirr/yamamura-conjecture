@@ -114,7 +114,6 @@ theorem split_pairs :
   rw [Nat.mul_div_cancel' dx, mul_left_comm, Nat.mul_div_cancel' dy]
   exact he
 
-
 private def slot (N X x y : ℕ) := x * X^2 / (y * N)
 
 private theorem slot_le {x y : ℕ} (hn : 0 < N) (hy : 0 < y) (hxy : x ≤ y) :
@@ -195,7 +194,6 @@ theorem reduced_bound (hn : 0 < N) :
       exact Prod.ext_iff.mpr (ratio_eq hn hy.1 hv.1 hx.1 hu.1 hx.2 hu.2
         (Nat.Coprime.symm hxy) (Nat.Coprime.symm huv) he' he).symm
 
-
 variable {r : ℕ} {M A : ℝ}
 
 /-- Convert a bound for primitive fractions through r to all pairs at any
@@ -218,7 +216,8 @@ theorem spread (hr : 0 < r) (hM : 0 ≤ M)
       rw [one_mul]
       exact_mod_cast Nat.pow_le_pow_left (le_of_not_ge hw) 2
     have h2 : (((y^2/r^2 : ℕ)) : ℝ) ≤ (y : ℝ)^2 / (r : ℝ)^2 := by
-      simpa only [Nat.cast_pow] using (Nat.cast_div_le (α := ℝ) (m := y^2) (n := r^2))
+      apply (le_div_iff₀ (by positivity : (0:ℝ) < (r:ℝ)^2)).mpr
+      exact_mod_cast Nat.div_mul_le_self (y^2) (r^2)
     calc
       _ ≤ (S.card : ℝ) * (2 * (((y^2/r^2 : ℕ) : ℝ) + 1)) := by
         exact_mod_cast reduced_bound (S := S) (X := y) (pow_pos hr 2)
@@ -269,7 +268,6 @@ private theorem fourth_bound {x f b R : ℝ} (hx : 0 < x) (hf : 0 ≤ f)
     _ ≤ 8*b*f*(4*f)^2 := mul_le_mul_of_nonneg_left
       (pow_le_pow_left₀ (by positivity) hshort 2) (by positivity)
     _ = _ := by ring
-
 
 /-- One short-direction density controls the second moments at every
 length. Either it is small or it satisfies a quartic inequality. -/

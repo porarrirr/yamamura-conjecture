@@ -2,7 +2,8 @@
 
 from collections import Counter, defaultdict
 from fractions import Fraction
-from math import gcd, isqrt, lcm
+from itertools import product
+from math import gcd, isqrt, lcm, prod
 
 
 def primes(n):
@@ -148,7 +149,88 @@ def partitions():
     print("unit representatives, local classes, in range:", units, classes, counts[("in range",)])
 
 
+def composite_fractions():
+    """Coset labels and spacing at composite square moduli (§9.2)."""
+    total = lengths = 0
+    for P in (15, 21, 33, 35, 39, 55, 77, 105, 1155):
+        factors = [r for r in primes(11 if P == 1155 else P) if P % r == 0]
+        assert prod(factors) == P
+        end = P*P if P <= 105 else P
+        for orders in product(*(divisors(r-1) for r in factors)):
+            total += 1
+            f = prod(orders)
+            buckets = defaultdict(list)
+            R = K = 0
+            for h in range(1, end + 1):
+                if gcd(h, P) == 1:
+                    label = tuple(pow(h, g, r*r) for r, g in zip(factors, orders))
+                    bucket = buckets[label]
+                    K += 2*sum(gcd(h, u) == 1 for u in bucket) + (h == 1)
+                    R += 2*len(bucket) + 1
+                    bucket.append(h)
+                assert K <= 2*f*(1 + h*h//(P*P))
+                lengths += 1
+            assert R == sum(len(v)**2 for v in buckets.values())
+            if end == P*P:
+                assert all(len(v) == f for v in buckets.values())
+                assert f*len(buckets) == prod(r*(r-1) for r in factors)
+    print("composite CRT groups, lengths:", total, lengths)
+
+
+def masks():
+    """Check the index divisibility and frequency losses of §9.1–3."""
+    total = pieces = 0
+
+    def choices(r, a):
+        yield 0, 0, 1
+        for e in range(1, 2*a+1):
+            for j in range(1, e+1):
+                for g in divisors(r-1):
+                    yield e, j, g
+
+    for m in (105, 165, 315, 1155):
+        factors = [(r, 2 if m % (r*r) == 0 else 1)
+                   for r in primes(11) if m % r == 0]
+        assert prod(r**a for r, a in factors) == m
+        full = [r**(2*a-1)*(r-1) for r, a in factors]
+        K = prod(full)//lcm(*full)
+        for groups in product(*(choices(r, a) for r, a in factors)):
+            if not any(e for e, j, g in groups):
+                continue
+            total += 1
+            B = G = F = P0 = 1
+            phi = []
+            patterns = []
+            for (r, a), (e, j, g) in zip(factors, groups):
+                b = r**(e-j)
+                B *= b
+                G *= g
+                F = lcm(F, b*g)
+                phi.append(r**(e-1)*(r-1) if e else 1)
+                # W factor, retained square prime, squared cost outside P.
+                if a == 1 and j == 2:
+                    P0 *= r
+                    patterns.append([(1, r, 1), (r, 1, r), (r*r, 1, r*r)])
+                elif a == j == 1:
+                    patterns.append([(1, 1, r), (r, 1, r*r)])
+                else:
+                    patterns.append([(1, 1, g*g)])
+            assert F % B == 0 and (G*B) % F == 0
+            I = prod(phi)//lcm(*phi)
+            assert I % (G*B//F) == 0 and K % I == 0
+            for pattern in product(*patterns):
+                w, p, cost = (prod(v) for v in zip(*pattern))
+                assert gcd(w, p) == 1 and P0 % p == 0
+                assert cost * P0 <= m*w
+                pieces += 1
+    print("local order tuples, frequency patterns:", total, pieces)
+
+
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run without -O")
     fractions()
     mixed()
     partitions()
+    composite_fractions()
+    masks()

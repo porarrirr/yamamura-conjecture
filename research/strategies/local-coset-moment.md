@@ -20,6 +20,13 @@ $$
  m^{o(1)}\left(C(mY)^{2/3} + C^{1/2}m^{7/10}\right).                 \tag{1}
 $$
 
+[Section 9](#9-a-bound-without-a-restriction-on-the-number-of-primes)
+gives a second estimate, with **no bound on the number of prime
+factors**, using the index $K=\varphi(n)/\lambda(n)$ of a largest
+cyclic subgroup. At $Y=C=1$ its exponent is $2/3$ if $K=m^{o(1)}$.
+[Section 8](#8-a-pointwise-test-of-the-mixed-case) tests the actual
+odd valuations and square classes at one mixed example.
+
 In particular the set of **all primes** $p\le n$ dividing any one of
 $R_d(n)=\operatorname{Res}(\Phi_d,L_nF_n)$ in this range has the bound
 (1) at $C=1$. Here $F_n=1+\sum_{i=1}^n X^i/i$ and
@@ -144,8 +151,8 @@ subgroup modulo $r$. Indeed, average the multiplicative characters
 trivial on that subgroup and use the prime Gauss sum bound. Multiples
 of $r^2$ cost $f$ each. These two sets add at most $1+f^2/r^2$ to
 $J(H)$ and are absorbed by the displayed bound (5). This proves (5).
-The same Gauss sum argument at modulus $s$ prime gives a square mean
-root $\ll\min(g,\sqrt s)$ for a subgroup of size $g$, including
+The same Gauss sum argument at modulus $s$ prime gives a root mean
+square $\ll\min(g,\sqrt s)$ for a subgroup of size $g$, including
 frequencies divisible by $s$.
 
 For a real $Z\ge1$ define $B_r(f,Z)$ by the right hand side of (5)
@@ -288,7 +295,7 @@ product, or the odd valuations match, including above the degree.
 
 ## 7. Verification boundary
 
-The finite count of §2 is the Lean part. Sections 1 and 3–6, the
+The finite count of §2 is the Lean part. Sections 1, 3–6 and 9, the
 identification of the coset statistic and the asymptotic estimates
 are paper arguments. No analytic hypothesis is added to Lean.
 
@@ -308,5 +315,263 @@ It checks the three terms of the final mixed estimate at all 19,580
 local order pairs with odd primes $s<r\le113$, and the main-term and
 partition inequalities for 84,634 unit representatives in 1,489
 classes for odd $3\le m\le81$ with at most two prime factors and
-$D\le\sqrt m$. These checks concern the auxiliary bounds. They do
+$D\le\sqrt m$. For §9 the same script checks 194 CRT groups over 553,186 lengths
+(all local order divisors at $P=15,21,33,35,39,55,77,105$ through
+$P^2$, and at $P=1155$ through $P$), and the divisibilities and
+frequency factors for 16,376 local tuples and 310,064 patterns at
+$m=105,165,315,1155$. These checks concern the auxiliary bounds. They do
 not certify additional residual roots.
+
+## 8. A pointwise test of the mixed case
+
+This is an independent finite check of how much the order count
+can overestimate the **odd** support. In the $a=j=1,D=1$ case
+one can have $s\mid f$. Take
+
+$$
+ s=17,\quad q=1253377,\quad m=sq=21307409,\quad n=m^2=454005678293281.
+$$
+
+The conductors with $n/d\le\sqrt m$ are exactly
+$d=q^2 z$ for $z=1,17,289$. The prime $565561318417$ has order
+$153$ at all three, with order $17$ at $289$. It passes the local
+degree test at all three ($b=802$). Yet **none of the three has
+any odd valuation at a prime $\le n$**, and the three classes on
+primes **above** $n$ are linearly independent over $\mathbb F_2$.
+This tests an obstruction to relying on small primes at these
+conductors. It does not give a residual root: the top bits of $n$
+are $110$, but $107$ detects $n$ in the second band.
+
+### Exhaustion through the degree
+
+Write $H_b=\sum_{i=1}^b X^i/i$. As in §1 we have $b<p$ and also
+$b<m$ (use $b<p$ for $p\le m$, $b\le n/p$ otherwise). For
+$p\nmid n$ the valuation of $R_d$ is a multiple of
+$F=\mathrm{ord}_d(p)$: this resultant is the norm of $L_n F_n(\zeta_d)$,
+and every prime ideal above $p$ in the cyclotomic field has residue
+degree $F$. Hence only odd $F\le b-1$ need testing. For $p=2$ we have
+$b=1$, for $p=17$ the reductions of primitive $d$-th roots have
+order divisible by $q$ and no $17^i$ for $1\le i\le16$ equals $1$
+modulo $q$. For $p=q$, $b=289$, and the code checks
+$\gcd(H_{289}/X,X^{289}-1)=1$ modulo $q$, covering all $z$.
+
+We justify removing the possible factor $q$ from $F$ in this
+particular example (compare [#1005](https://github.com/porarrirr/yamamura-conjecture/pull/1005)
+and [#1011](https://github.com/porarrirr/yamamura-conjecture/pull/1011)).
+If $q\mid F$, then $\mathrm{ord}_{d/q}(p)=F/q$ since
+$q\nmid\varphi(qz)$. A primitive $d$-th root $x$ with $H_b(x)=0$
+therefore has minimal polynomial $X^q-y$ over $\mathbb F_p(y)$,
+$y=x^q$. This is impossible for $b<q$. Otherwise reduction modulo
+$X^q-y$ forces
+$$
+ \sum_{a=0}^{u_i-1}\frac{y^a}{i+qa}=0,\qquad
+ u_i=1+\lfloor (b-i)/q\rfloor,\quad 1\le i<q.
+$$
+At least $(q-1)/2$ indices share a value $1\le u_i=u\le17$.
+Multiplying by the denominators gives a polynomial in $i$ of
+degree at most $u-1$, nonzero at zero since its value there is
+$\prod_{a=1}^{u-1}qa$. The indices are distinct modulo $p>b\ge q$,
+a contradiction.
+
+Consequently $p^{153}=1\bmod q^2$ since $q-1=153\cdot2^{13}$.
+The 153 powers of $79956655808$ are distinct even modulo $q$
+and exhaust the roots (each is simple modulo $q$).
+For $z=17,289$ the odd-order residues are precisely the units
+$1\bmod 17$. For each pair of local classes the script forms the
+representative $c\in[1,d]$ and the exact order $F$ by CRT and lcm.
+It tests the progression starting at $c$ with step $d$ up to
+$n/(F+1)$, discarding even numbers, $1$, the two primes dividing
+$m$, failures of Fermat's necessary tests and cases $b\le F$.
+The remaining checks are stronger than required:
+$\gcd(H_b/X,X^d-1)=1\bmod p$, so all orders dividing $d$ are
+excluded there. We do not need a primality assumption about
+numbers surviving the negative filters.
+
+| $z$ | odd candidates before Fermat tests | gcd tests | largest $b$ tested |
+|---|---:|---:|---:|
+| 1 | 541 | 48 | 802 |
+| 17 | 38 | 3 | 802 |
+| 289 | 27 | 1 | 802 |
+
+### Independence above the degree
+
+For each of the eight primes $P$ in the script, $2P\le n<3P$ and
+$P\nmid n$. Modulo $P$ the norm is the product over primitive
+$d$-th roots of a constant times $(X(1+X/2))^P$. The constant
+and the denominator contribute squares since $\varphi(d)$ is
+even, and the product of the roots is one. The Legendre bit is
+therefore the bit of $\Phi_d(-2)$, and all entries are nonzero
+before taking bits. For $d=k\,\mathrm{rad}(d)$ we evaluate
+$\Phi_{\mathrm{rad}(d)}((-2)^k)$ by the one- and two-prime
+formulas, with invertible denominators checked by modular inversion.
+
+Using columns $(s,s^2,q,sq,s^2q,q^2,sq^2,n)$ from the low bit,
+the rows are $93,177,194,92,35,97,164,111$. They have rank eight,
+so **every nonempty subproduct** is nonsquare. In particular
+each nonempty subproduct of the top three has a prime of odd
+valuation above $n$ by the preceding exhaustion and positivity
+of the norms. The eight primes used to compute the bits detect the
+square classes, and do not themselves divide these norms.
+
+[Reproduce the test](../../Yamamura/Research/check_mixed_conductors.py)
+with CPython 3.12.16:
+
+~~~sh
+python3 Yamamura/Research/check_mixed_conductors.py
+~~~
+
+This uses integer arithmetic only. Primality certificates exhibit
+an element of order $P-1$ and check the prime factors of $P-1$
+by trial division. Polynomial products use integer multiplication
+with slots wider than the unreduced coefficient bound. Reversed
+division checks the high coefficients before each reduction.
+This finite example is separate from the asymptotic proof and
+is not formalized in Lean.
+
+## 9. A bound without a restriction on the number of primes
+
+There is another way to use §2: take a **single composite square**
+as the modulus of the ratio count. Keep the count in §1 and now allow
+any odd $m>1$, $1\le C,Y\le m$. Put
+$$
+ K=\frac{\varphi(m^2)}{\lambda(m^2)},\qquad M=CYK
+$$
+where $\lambda$ is the exponent of the unit group. Then the count is
+$$
+ \lesssim M+\min\left(m^{2/3}M^{4/9},\
+                        m^{71/104}M^{1/4},\ m^{45/52}\right).          \tag{7}
+$$
+In particular the exponent at $Y=C=1$ is at most $2/3$ when
+$K=m^{o(1)}$. This supplements (1): for two prime factors and *large*
+$K$, (1) may give more. The same proof lets $M$ in (7) be replaced by
+$\max_d CD\varphi(d)/\lambda(d)$ over the specified conductors.
+The normalization by the group exponent is as in
+[#1017](https://github.com/porarrirr/yamamura-conjecture/pull/1017).
+For $C\ge1$ this bounds the union of primes dividing the corresponding
+resultants through the degree and the primes **above** the degree
+satisfying the order inequality. The latter condition is a restriction
+and is not automatic for large prime divisors.
+
+### 9.1. The constant frequency
+
+Use §4 with any number of primes. The number of classes is still
+$m^{o(1)}$: the choices for $d$ and the indices each cost at most
+$\tau(n)$ and $\prod_{r\mid m}\tau(r-1)\le A_\epsilon^{\omega(m)}m^\epsilon$
+for every $\epsilon>0$ (here and below products indexed by $r$ are
+over primes). Constants per prime cost $m^{o(1)}$ by the factorial
+lower bound on the product of distinct primes. Put $o_r=g_r b_r$
+and $v_r=\varphi(r^{e_r})$. Since $o_r\mid v_r$,
+$$
+ \frac{G}{t}=\frac{\prod o_r}{\operatorname{lcm} o_r}
+ \ \Big|\ \frac{\prod v_r}{\operatorname{lcm} v_r}
+ =\frac{\varphi(d)}{\lambda(d)}\ \Big|\ K .
+$$
+Indeed, at any auxiliary prime increasing one valuation raises the
+sum by at least as much as the maximum. Apply this twice, using
+$\varphi(r^e)\mid\varphi(r^{2a})$ even at $e=0$.
+Thus $G/Z=CDG/t\le M$ for $Z=t/(CD)$. If $Z\le1$, counting full
+periods as in §4 suffices. Assume $Z>1$.
+
+### 9.2. Unit frequencies for a product of square moduli
+
+Let $P$ be a squarefree product of the primes with $a_r=1,j_r=2$,
+possibly omitting some of them. Write $S$ for the CRT product of the
+local groups, $f=|S|=\prod_{r\mid P}g_r\le P$. Take any unit multiplier
+in the corresponding sum $T(h)$ modulo $P^2$. For $1\le H\le m^2$
+and $V=\max(1,f/H)$ the **first absolute moment on units**, divided
+by $H$, is
+$$
+ \lesssim \min\big(P^{2/3}V^{4/9},\
+                   P^{71/104}V^{1/4},\ P^{45/52}\big).                 \tag{8}
+$$
+The empty product has sum 1. Otherwise write $T_U$ for the value on
+a unit coset $U$. By orthogonality, (5)'s fourth moment argument, and
+the stronger full-group energy estimate below, respectively,
+$$
+ \sum_U |T_U|^2\le P^2,\qquad
+ \sum_U |T_U|^4\lesssim \min(P^3 f^{1/2},P^{45/13}).
+$$
+For clarity, [Shkredov, Solodkova and Vyugin, Theorem 24](https://arxiv.org/pdf/1302.3839#page=16)
+gives $E_2(\Gamma)\ll r^{32/13}(\log r)^{14/13}$ for the group
+in §3. The normalized difference identity there gives
+$E_2(S_r)/g_r\le E_2(\Gamma)/(r-1)$ by termwise inclusion.
+Multiplication by $r^2$ bounds the local sum of fourth powers on
+unit cosets by $\ll r^{45/13}(\log r)^{14/13}$. Factor all the coset
+sums by CRT. The products of logarithmic losses are $m^{o(1)}$,
+using $(\log r)^c\ll_{\epsilon,c}r^\epsilon$. This already proves the
+last entry in (8) by the maximum. For related counts of short ratios
+in the full prime-square group see also that paper's proof of Theorem 28.
+
+For the other two entries assume $f^3>P^2$, or the trivial $f$ suffices.
+With $\lambda_U$ the number of frequencies in $U$, the proof in §2
+works verbatim for $P$ in place of $r$: the gcd, spacing, multiplication
+and harmonic sum do not require primality. Thus
+$$
+ \frac{\sum_U \lambda_U^2}{H^2}
+ \lesssim (1+f^{3/4}P^{-1/2})/H+f/P^2
+ \ll P^{-1/2}f^{-1/4}V .
+$$
+Cauchy–Schwarz with the second moment bounds the first absolute mean
+by $\lesssim P^{3/4}f^{-1/8}V^{1/2}$. Take its geometric mean with
+the trivial $f$ using weights $8/9,1/9$ for the first entry of (8).
+Cauchy–Schwarz with the fourth moment instead bounds the mean square.
+After taking a square root, the two bounds for the first absolute mean are
+$$
+ \lesssim P^{5/8}f^{1/16}V^{1/4},\qquad
+ \lesssim P^{77/104}f^{-1/16}V^{1/4}.
+$$
+Their geometric mean gives the middle entry. Floors in a real length
+$H\ge1$ change the estimates by at most a constant.
+
+### 9.3. All frequencies
+
+Let $P_0$ be the product of all $r$ with $a_r=1,j_r=2$.
+At a prime with $a_r\ge2$ always use the trivial $g_r\le r^{a_r/2}$.
+At $a_r=1,j_r=1$ use $\sqrt r$ for $r\nmid h$ and $r$ otherwise.
+For $r\mid P_0$ use $\sqrt r$ if $r\parallel h$ and $r$ if $r^2\mid h$.
+The remaining primes in $P_0$ give the product $P$ in (8).
+
+Partition $1\le h\le H$ by these divisibility choices. Put
+$$
+ W=\prod_{\substack{a_r=j_r=1\\r\mid h}} r
+      \prod_{r\mid P_0} r^{\min(2,v_r(h))}.
+$$
+Here $v_r(h)$ denotes valuation. Outside $P$ the total cost is
+at most $(m/P_0)^{1/2} W^{1/2}$. Write $h=W h'$, discard restrictions
+on $h'$ except $(h',P)=1$, and apply (8) up to $H/W$ with the
+multiplier changed by the unit $W$ modulo $P^2$. Empty ranges contribute
+zero. Dividing by $H$ instead of $H/W$ leaves $W^{-1/2}$, which
+covers the loss from
+$\max(1,fW/H)\le W\max(1,G/H)$ since all three exponents of $V$ in
+(8) are at most $1/2$. For each exponent $\alpha$ of $P$ we have
+$(m/P_0)^{1/2}P^\alpha\le m^\alpha$. There are at most $3^{\omega(m)}$
+parts. Finally the normalized interval factor in §4 costs at most
+$\min(1,H/Z)$ per block, absorbing the increase from $G/Z$ to $G/H$
+when $H<Z$. This proves (7).
+
+### 9.4. Consequence in a dyadic interval
+
+For fixed $k$ and $X/2<m\le X$ with $\omega(m)\le k$, sum the counts
+in (7) over odd $m$ with common $1\le C,Y\le X/2$. Writing $A=CY$,
+the sum, even weighting primes by $\log p$ instead of counting them,
+is bounded by
+$$
+ X^{1+o(1)}\left(A+\min(X^{2/3}A^{4/9},\
+                       X^{71/104}A^{1/4},\ X^{45/52})\right).          \tag{9}
+$$
+Indeed $t_0=\lambda(m^2)/m$ is integral since
+$r^a\mid\varphi(r^{2a})$ for every $r^a\parallel m$. For each $t_0\le X$
+there are $X^{o(1)}$ such roots: in increasing prime order, after
+a prefix of prime powers of product $u$, the next prime satisfies
+$r-1\mid t_0 u$ by stripping the primes $\ge r$ from $t_0m$.
+There are at most $\max_{z\le X^2}\tau(z)$ choices and at most
+$\log_2 X$ choices for the exponent at each of the boundedly many
+steps. This is the fixed-$k$ case of #1017's inverse enumeration.
+As $K\le X/t_0$, summing gives $\sum K^\delta\le X^{1+o(1)}$
+for $0\le\delta\le1$, proving (9) by summing each bound separately.
+The logarithm costs $O(\log X)$ since the candidates are at most $X^3$.
+
+For example $Y=\sqrt X,C=1$ gives $X^{1+21/26+o(1)}$ total over
+the interval, including all exceptional roots in this fixed-$k$ set.
+Neither this average nor the pointwise estimate provides an odd
+valuation on the complementary conductors at a specified root.

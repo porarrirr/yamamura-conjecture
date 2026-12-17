@@ -122,6 +122,147 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "row-erase": {
+      "title": "調和係数の分母を一つ除く操作を微分で表す",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.HarmonicFibreDegree",
+      "declaration": "Yamamura.Research.HarmonicFibreDegree.erase_row"
+    },
+    "row-power": {
+      "title": "等長の全行に共通する分離的因子を行数乗して取り出す",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "row-erase"
+      ],
+      "linked": [
+        "row-erase"
+      ],
+      "module": "Yamamura.Research.HarmonicFibreDegree",
+      "declaration": "Yamamura.Research.HarmonicFibreDegree.block_power"
+    },
+    "row-degree": {
+      "title": "分母が消えない等長の行で共通因子の次数を評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "row-power"
+      ],
+      "linked": [
+        "row-power"
+      ],
+      "module": "Yamamura.Research.HarmonicFibreDegree",
+      "declaration": "Yamamura.Research.HarmonicFibreDegree.row_bound"
+    },
+    "row-clipped": {
+      "title": "長短の二群の行から pFw ≤ 2n を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "row-degree"
+      ],
+      "linked": [
+        "row-degree"
+      ],
+      "module": "Yamamura.Research.HarmonicFibreDegree",
+      "declaration": "Yamamura.Research.HarmonicFibreDegree.clipped_bound"
+    },
+    "row-extract": {
+      "title": "M(Xʷ) による整除から各剰余の行の整除を導く",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.HarmonicFibreDegree",
+      "declaration": "Yamamura.Research.HarmonicFibreDegree.extract_row"
+    },
+    "row-harmonic": {
+      "title": "長さ b の調和多項式を M(Xʷ) が割り切り pb ≤ n なら p w² deg M ≤ 2n（分離的で原点を除く）",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "row-clipped",
+        "row-extract"
+      ],
+      "linked": [
+        "row-clipped",
+        "row-extract"
+      ],
+      "module": "Yamamura.Research.HarmonicFibreDegree",
+      "declaration": "Yamamura.Research.HarmonicFibreDegree.harmonic_degree"
+    },
+    "row-support-sieve": {
+      "title": "奇付値を持つ次数以下の素数の対数和を相対位数の逆数で評価",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "row-harmonic"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/harmonic-fibre-degree.md)"
+    },
+    "row-support-top": {
+      "title": "任意の奇数根で上位導手の奇付値の対数和を B m (log log m)⁴ / log m の定数倍以下に抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "row-support-sieve"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/harmonic-fibre-degree.md)"
+    },
+    "row-support-weight": {
+      "title": "全導手で重み d / m² を付けた次数以下の奇付値の対数和を o(m) に抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "row-support-sieve"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/harmonic-fibre-degree.md)"
+    },
+    "row-support-retain": {
+      "title": "RH と二次 Dirichlet GRH の下で上位導手の平方類の関係を次数超で保存",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "row-support-top"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/harmonic-fibre-degree.md)"
+    },
+    "row-support-scan": {
+      "title": "共通位数に含まれる素数の走査で単元の密度の任意の固定冪を吸収（#1002 §3 の拡張）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[補遺 §7](research/strategies/harmonic-fibre-degree.md)"
+    },
+    "row-support-global": {
+      "title": "余因子が m^(1/2−ε) 以下なら重複込みの重み付き対数和を O(m/log m)、全導手なら O(m/√(log m)) に抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "row-support-sieve",
+        "row-support-scan"
+      ],
+      "linked": [],
+      "evidence": "[補遺 §7](research/strategies/harmonic-fibre-degree.md)"
+    },
+    "row-support-log": {
+      "title": "RH と二次 Dirichlet GRH の下で余因子 κ log m まで上位導手の平方類の関係を次数超で保存",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "row-support-global"
+      ],
+      "linked": [],
+      "evidence": "[補遺 §7](research/strategies/harmonic-fibre-degree.md)"
     }
   }
 }

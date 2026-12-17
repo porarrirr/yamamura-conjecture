@@ -30,6 +30,12 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 2 ≤ x < y ともに 2ʰ の倍数かつ法 3 で −1、h ≥ 3 のとき Φ₆(y)/Φ₆(x) が整数平方なら x^(2^(h−2)) < 2y (`sixth-dyadic-gap`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TripleGap.dyadic_gap` | — |
+| 奇数 3 ≤ h < k < h·2^(h−2) なら Φ₆(2ᵏ)/Φ₆(2ʰ) は整数平方にならない (`triple-gap`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TripleGap.gap` | `sixth-dyadic-gap` (参照確認済み) |
+| 素数 q ≥ 5、j ≥ 1 で Φ_{6qʲ}(2) は非平方 (`triple-atom`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TripleGap.atom_nonsquare` | `triple-gap` (参照確認済み) |
+| 同じ Φ_{6qʲ}(2) には 2 の位数が 6qʲ である奇付値の素因数がある (`triple-atom-primitive`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TripleGap.atom_primitive` | `triple-atom` (参照確認済み) |
+| 同じ素数の奇付値が 2^(3qʲ)+1 に残る (`triple-primitive`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TripleGap.primitive` | `triple-atom-primitive` (参照確認済み) |
+| 異なる正奇数 h で Φ₆(2ʰ) の平方類を分離し、3 と q の冪からなる導手を扱う (`sixth-classes`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [全指数への拡張と導手積](research/strategies/two-ended-cyclotomic.md) | `triple-gap` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

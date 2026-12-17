@@ -122,6 +122,14 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "growing-residue-table": {
+      "title": "第2帯域の素数を桁ごとに選び、n−1 の最初の欠落素数冪を検出する有限判定",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[有限判定と検算](research/strategies/growing-one-residue.md)"
     }
   }
 }

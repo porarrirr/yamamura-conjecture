@@ -40,22 +40,22 @@ private theorem res_bound (j : ℕ) (hd : 1 < d) :
     rw [cyclotomic_eq_prod_X_sub_primitiveRoots (Complex.isPrimitiveRoot_exp d h0),
       resultant_prod_left _ _ _ _ (by simp) le_rfl]
     simp only [natDegree_X_sub_C, resultant_X_sub_C_left _ _ _ le_rfl]
-  rw [Nat.cast_natAbs, ← Complex.norm_intCast, he, norm_prod]
+  rw [Nat.cast_natAbs, Int.cast_abs, ← Complex.norm_intCast, he, norm_prod]
   refine (Finset.prod_le_prod (fun _ _ => norm_nonneg _) (fun z hz =>
     eval_bound j z ((isPrimitiveRoot_of_mem_primitiveRoots hz).norm'_eq_one h0))).trans ?_
   rw [Finset.prod_const, Complex.card_primitiveRoots]
 
 private theorem denom_log (j : ℕ) : Real.log (denominator j : ℝ) ≤ (Real.log 4 + 4) * j := by
-  have hd : denominator j ∣ Chebyshev.lcmUpto j := by
-    unfold denominator Chebyshev.lcmUpto
+  have hd : denominator j ∣ Nat.lcmUpto j := by
+    unfold denominator Nat.lcmUpto
     apply Finset.lcm_dvd
     intro i hi
-    exact Finset.dvd_lcm (f := id) (Finset.mem_Icc.mpr
+    exact Finset.dvd_lcm (f := id) (b := i+1) (Finset.mem_Icc.mpr
       ⟨Nat.succ_pos i, Finset.mem_range.mp hi⟩)
-  have hle := Nat.le_of_dvd (Chebyshev.lcmUpto_pos _) hd
+  have hle := Nat.le_of_dvd (Nat.lcmUpto_pos _) hd
   have hp := Nat.pos_of_ne_zero (denominator_ne_zero j)
   refine (Real.log_le_log (by exact_mod_cast hp)
-    (show (denominator j : ℝ) ≤ Chebyshev.lcmUpto j by exact_mod_cast hle)).trans ?_
+    (show (denominator j : ℝ) ≤ Nat.lcmUpto j by exact_mod_cast hle)).trans ?_
   rw [← Chebyshev.psi_eq_log_lcmUpto]
   exact Chebyshev.psi_le_const_mul_self (by positivity)
 

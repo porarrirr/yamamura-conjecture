@@ -3,7 +3,7 @@
 Research candidate for [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870)
 and [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871).
 The previous [third moment bound, §8](https://github.com/porarrirr/yamamura-conjecture/blob/8836ef6a5fbf98b242929a110c00eb75a35dcfae/research/strategies/upper-frequency.md)
-gave exponent $4/7$ for fixed $C$. We get **$8/15$** by counting
+gave exponent $4/7$ for fixed $C$. We get **$12/23$** by counting
 distinct triples moved by the same multiplier. The main estimate counts
 short integer relations by composing two of them modulo a prime.
 There is no hypothesis on zeros of L-functions or on the distribution
@@ -25,7 +25,7 @@ Then, uniformly for $C\ge1$, for each $\epsilon>0$,
 
 $$
  |\mathcal P(C,q)| \ll_\epsilon
- q^\epsilon\left(C+C^{3/4}q^{1/2}+C^{3/5}q^{8/15}\right). \tag{1}
+ q^\epsilon\left(C+C^{3/4}q^{1/2}+C^{14/23}q^{12/23}\right). \tag{1}
 $$
 
 For $C=1$ this counts **all** prime divisors through the degree
@@ -81,7 +81,7 @@ $$
  M^2\le10 C U. \tag{3}
 $$
 
-We can assume $M>1600C$ for the remaining argument. There are
+There are
 $O(\log(2Q))$ intervals for each of at most $\tau(q-1)$ orders in
 this case. Throughout, $q^{o(1)}$ comes from logarithms and the
 elementary divisor bound on integers of size $q^{O(1)}$, uniformly
@@ -152,109 +152,141 @@ $$
 Subtracting the identity in §3 lets us use this gap without a term of
 size $M^3$ in the upper bound for $E$.
 
-## 5. Count short normals by walks of length two
+## 5. Count small normals by mixed multiplicative energy
 
-We claim that
-
-$$
- \sum_{\text{rank two }v}1/h_v\ll q^{o(1)} C^{1/4} M^{9/4}. \tag{7}
-$$
-
-Set $Z=M^{3/4} C^{-1/4}$. Heights at least $Z$ contribute at most
-$M^3/Z$, as desired. Group the rest in dyadic intervals $B/2<h_v\le B$,
-where $1\le B\le 2Z$. Fix the third prime $\ell=p_3$ and put
-$A=P\setminus\{\ell\}$. Its members represent distinct nonzero residues
-modulo $\ell$ since the interval has length $U<\ell$. By (3),
+Write $S=\sum_{\text{rank two }v}1/h_v$. We claim
 
 $$
- \ell> U\ge M^2/(10 C),\qquad
- B^2/\ell < 40\sqrt{C/M}<1. \tag{8}
+ S\ll q^{o(1)}\left(C^{1/6}M^{13/6}+M^{19/7}q^{-2/7}\right). \tag{7}
 $$
 
-On $A$ join distinct $t,w$ when $u t\equiv v w\bmod \ell$ for some
-signed integers $1\le |u|,|v|\le B$. This symmetric relation includes
-$(p_1,p_2)$ from every triple under consideration, by reducing the
-normal equation modulo $\ell$. Count edges with both orientations
-and denote this count by $J$. A bound for $J$ suffices even if a
-pair admits many integer relations, since the three primes determine
-the whole triple and its plane.
+We will use the comparison of the mixed multiplicative energies of
+two different intervals as in
+[Banks and Shparlinski, Lemma 3.2 and §4.1](https://arxiv.org/pdf/1907.03943).
+For this application we give a direct signed version. Keeping all
+integer representations of a ratio, and using the height restriction
+from (6) in the long interval term, improves the
+[one-label argument](https://github.com/porarrirr/yamamura-conjecture/blob/8bb7e2ae393f1521f3eb48f93af5ee60813cb068/research/strategies/upper-projective-triples.md)
+with exponent $8/15$.
 
-### Endpoint count
-
-For a fixed $t\in A$, first count signed pairs $r,s$ with
-$1\le |r|,|s|\le B^2$ and $rt\equiv sz\bmod\ell$ for some $z\in A$.
-Each pair has a unique such $z$ if any. Divide by the common gcd
-and normalize the sign so the reduced denominator is positive.
-At reduced height $d$ (larger absolute entry) there are at most
-$2 B^2/d$ signed multiples per direction. Reduction preserves the
-congruence by (8).
-
-In a dyadic block $L/2<d\le L$, $L\le2 B^2$, there are $O(L^2)$
-directions in all. For fixed $z$ there are $O(1+L^2/\ell)$.
-Indeed the determinant of two distinct reduced directions for
-$t,z$ is a nonzero multiple of $\ell$. Separate the sign of the
-numerator and whether to invert the absolute ratio so it is in
-$[0,1]$. Within each of the four classes the absolute determinant
-is unchanged, and the new denominators are at most $L$. Thus
-successive ratios differ by at least $\ell/L^2$.
-
-It follows that the number of pairs for the fixed start is
+Set $Z=(Mq)^{2/7}$. Heights at least $Z$ contribute at most
+$M^3/Z=M^{19/7}q^{-2/7}$. Group the rest in dyadic blocks
+$B/2<h_v\le B$, with $1\le B\le 2Z$. Use only nonempty blocks.
+As a rank two triple has at least one extra image, (6) gives
+$B<16U^2/Q$. Fix the third prime $\ell=p_3$ and put
+$A=P\setminus\{\ell\}$. Its elements are distinct nonzero residues
+modulo $\ell$ since $U<\ell$. We have
 
 $$
- \begin{aligned}
- &\ll B^2\sum_L\min\{L,\ M/L+ML/\ell\}\\
- &\ll B^2\left(\sqrt M+M B^2/\ell\right)
- \ll B^2\sqrt{CM}. \tag{9}
- \end{aligned}
+ \ell>U\ge M^2/(10C),\qquad \ell>q\sqrt B/4,\qquad B^2<\ell. \tag{8}
 $$
 
-For the second line sum $L$ up to $\sqrt M$ and $M/L$ above it,
-and use the geometric sum of all $L$ in the last term. The last
-inequality uses (8). The two counts in the minimum are both needed
-when a reduced direction has many signed multiples.
+The last inequality holds for sufficiently large $q$ since
+$B\le2q^{4/7}$ and $B^2/\ell<4B^{3/2}/q$. Bounded $q$ costs
+$O(C)$ in (1) by the trivial count.
 
-### Recovering a walk
+### All labels for an edge
 
-Choose one witnessing pair $(u,v)$ for each oriented edge. A walk
-$t\to w\to z$ produces $(r,s)=(u_1 u_2,v_1 v_2)$ as above.
-For a fixed start and pair there are at most
-$4\tau(|r|)\tau(|s|)=q^{o(1)}$ choices of the two ordered pairs
-of factors. The first edge then determines $w$ because $v_1$ is
-invertible and the residues of $A$ are distinct. The same argument
-determines $z$. This includes walks returning to the start.
-
-By (9) the number of walks per start is at most
-$q^{o(1)}B^2\sqrt{CM}$. By symmetry the total is the sum of squared
-degrees, at least $J^2/M$ by Cauchy–Schwarz. Therefore
+For an integer $1\le H<\ell$ let $J(H)$ count ordered choices
 
 $$
- J\ll q^{o(1)} B C^{1/4} M^{5/4}. \tag{10}
+ t,w\in A,\qquad 1\le |u|,|v|\le H,\qquad ut\equiv vw\pmod\ell.
 $$
 
-Multiply by $M$ choices for $\ell$ and by $2/B$ for the reciprocal
-height. Summing over $O(\log(2q))$ blocks proves (7).
+This includes loops and all signed pairs. The number of triples
+in our block with this third prime is at most $J(B)$, by reducing
+$a p_1+b p_2+c\ell=0$ modulo $\ell$. We will show
+
+$$
+ \frac{J(B)}B\ll q^{o(1)}
+ \left(M+\frac{M^{3/2}}{\ell^{1/6}}
+               +\frac{M^{3/2}B}{\sqrt\ell}\right). \tag{9}
+$$
+
+Let $T=\max(B,\lfloor\ell^{1/3}\rfloor)$, so $T^2<\ell$.
+Use the symmetric graph on $A$ with one edge $t\to w$ for
+each allowed label $(u,v)$ at scale $T$. For each walk
+$t\to w\to z$ the products $(r,s)=(u_1u_2,v_1v_2)$ give a label
+from $t$ to $z$ at scale $T^2$. For fixed $t,z,r,s$ there are
+at most $4\tau(|r|)\tau(|s|)=q^{o(1)}$ pairs of labels. The first
+label recovers $w$ uniquely as $v_1$ is invertible. The number
+of walks is the sum of squared degrees, so Cauchy–Schwarz gives
+
+$$
+ J(T)^2\le q^{o(1)} M J(T^2). \tag{10}
+$$
+
+### Comparing scales by primitive directions
+
+For fixed endpoints reduce the fraction $r/s$ and make its denominator
+positive. A primitive direction of height $d$ (larger absolute entry)
+contributes exactly $2\lfloor H/d\rfloor$ labels at scale $H<\ell$
+whenever it satisfies the congruence. Reduction is reversible since
+all common factors here are units modulo $\ell$.
+Consequently $J(B)/B\le2J(T)/T$, and directions with $d\le T$ contribute
+at most $2T J(T)$ to $J(T^2)$.
+
+For $d>T$, group heights by $L/2<d\le L$ with $L=T^2,T^2/2,\dots$
+stopping after the last $L>T$. For fixed endpoints the determinant
+of two distinct reduced directions is a nonzero multiple of $\ell$.
+Separate by sign and by whether to invert the absolute ratio to put
+it in $[0,1]$. Within each of the four classes the absolute determinant
+is unchanged and denominators are at most $L$. The corresponding ratios
+have gaps at least $\ell/L^2$. There are at most $4(1+L^2/\ell)$
+directions, each contributing at most $4T^2/L$ signed labels.
+Summing the geometric series and counting at most $M^2$ endpoint pairs,
+
+$$
+ J(T^2)\le 2T J(T)+64 M^2 (T+T^4/\ell). \tag{11}
+$$
+
+Combining (10) and (11), either the first term dominates and
+$J(T)/T\ll q^{o(1)}M$, or the second gives at most
+$q^{o(1)}M^{3/2}(T^{-1/2}+T/\sqrt\ell)$ up to an absolute factor.
+This proves (9) with the stated choice of $T$.
+
+### Sum over the third prime
+
+Multiply (9) by $2M$ to account for the reciprocal height and
+the choice of $\ell$. The first two terms cost
+$O(q^{o(1)}C^{1/6}M^{13/6})$ by (8). For the last term use
+the **other** lower bound for $\ell$ in (8), obtaining
+
+$$
+ M^{5/2}B/\sqrt\ell\le 2M^{5/2} B^{3/4}q^{-1/2}
+ \ll M^{5/2}(Mq)^{3/14}q^{-1/2}=M^{19/7}q^{-2/7}.
+$$
+
+There are $O(\log(2q))$ height blocks. This proves (7).
 
 ## 6. Exponents, application and remaining problem
 
 If $E\le2 E_3$, (2), (4) and (5) imply
-$M^4\ll M f^2 U^3/Q^2\le C^3 Q$. If $E\le2 E_2$, then (6) and (7)
-give
+$M^4\ll M f^2 U^3/Q^2\le C^3 Q$. Otherwise $E\le2 E_2$ and
+(2), (4), (6) and (7) give
 
 $$
- M^{15/4} \ll q^{o(1)} C^{1/4}(fU)^2/Q
- \le q^{o(1)} C^{9/4} Q.
+ M^6\ll q^{o(1)}C^2Q
+   \left(C^{1/6}M^{13/6}+M^{19/7}q^{-2/7}\right).
 $$
 
-One alternative must hold. Taking roots, adding the small cases
-and summing as in §2 proves (1).
+If the first term dominates raise the inequality to the sixth
+power, otherwise to the seventh. Respectively we get
+
+$$
+ M^{23}\ll q^{o(1)} C^{13} q^{12}
+ \quad\text{or}\quad M^{23}\ll q^{o(1)} C^{14} q^{12}.
+$$
+
+Taking roots, adding the small cases and summing as in §2 proves (1).
 
 For the odd-square task write $T$ for the product of the $R_d(m^2)$
 over $q^2\mid d\mid m^2$, $D$ for the remaining product with $d>1$.
 If $DT$ is a square, every prime occurring to odd valuation in $D$
 also occurs to odd valuation in $T$. For fixed $b$, **all** such
 primes through $m^2=(bq)^2$ must fit in the set of size
-$q^{8/15+o(1)}$ above. For $b=1$ this applies to the two individual
-layers. For example, a lower bound $q^{8/15+\delta}$, with fixed
+$q^{12/23+o(1)}$ above. For $b=1$ this applies to the two individual
+layers. For example, a lower bound $q^{12/23+\delta}$, with fixed
 $\delta>0$, on the number of distinct odd-valuation primes of $D$
 through the degree would suffice for all sufficiently large $q$.
 We have no such lower bound. The argument also leaves primes above
@@ -271,17 +303,23 @@ checks the following finite inequalities.
 * `direction_count`, `plane_excess` count directions by an integer
   bin index from the indicated determinant separation. In (6)
   the gap is $Qh_v$. In §5 use gap $\ell$ in each of the four classes.
-* `path_bound`, `compressed_paths` recover the two edges from their
-  labels and start, count by the code image and the maximal fibre,
-  and pass to the edge count. Here use vertices in the units modulo
-  $\ell$, labels $(u,v)$ of value $u/v$, and code $(u_1u_2,v_1v_2)$.
-  The arithmetic bounds on code counts and fibre sizes are inputs.
+* `path_bound`, `compressed_paths` prove the two-step walk inequality
+  from symmetric multiplicities, a multiplication rule on labels and
+  a uniform bound on the number of factorizations. In (10) take
+  vertices in the units modulo $\ell$, labels $(u,v)$ of value $u/v$
+  and codes $(u_1u_2,v_1v_2)$. The divisor bound and (11) are on paper.
 * `exponent`, `subgroup_bound` combine the small case and (4)
   with a disjunction of geometric bounds. To apply the latter theorem,
-  use $CQ$ for its modulus parameter, a constant times $C^2$ for
-  its first bound coefficient and $C^5 q^{o(1)}$ for its second,
-  rounded up. Indeed $(CQ)^2 E\ll C^2 M^3 U^3$ in the first case
-  and $(CQ E)^4\ll q^{o(1)} C^5 U^8 M^9$ in the second.
+  use $CQ$ for its modulus parameter. The three alternatives, with
+  constants rounded up, are
+  $$
+  \begin{aligned}
+   (CQ)^2 E &\ll C^2 M^3 U^3,\\
+   (CQ E)^6 &\ll q^{o(1)} C^7 U^{12} M^{13},\\
+   (CQ E)^7(CQ)&\ll q^{o(1)} C^8 U^{14} M^{19}.
+  \end{aligned}
+  $$
+  The last line uses $q^{-2} Q=1$.
 
 The resultant and subgroup reductions, the passage to lattice ranks,
 the arithmetic estimates for the walks, the height sum and the
@@ -295,7 +333,7 @@ lake build Yamamura.Research.UpperProjectiveTriples
 python3 Yamamura/Research/check_upper_projective_triples.py
 python3 -m unittest discover -s tests
 python3 scripts/generate_status.py
-python3 scripts/verify.py --report .lake/triples-audit.json
+python3 scripts/verify.py --report .lake/triples-final-audit.json
 ~~~
 
 [Integer controls](../../Yamamura/Research/check_upper_projective_triples.py)
@@ -317,5 +355,10 @@ test the following auxiliary statements.
   third prime $\ell$, and every power of two $1\le B\le16$ with
   $B^2<\ell$. For 380 graphs, 94,020 oriented edges and 2,416,914
   walks, check endpoint recovery, factor multiplicities, determinant
-  gaps in the four classes and the degree inequalities. These finite
-  checks do not establish any asymptotic estimate.
+  gaps in the four classes and the degree inequalities. At the same scales,
+  also check (10) with the exact maximum factor count, and (11),
+  including loops and all labels. This gives 430,420 labelled edges
+  and 46,314,368 weighted walks. In 309 of 380 cases the walk count
+  exceeds $J(T^2)$, so simply discarding the multiplicity factor
+  in the walk count would fail. These finite checks do not establish
+  any asymptotic estimate.

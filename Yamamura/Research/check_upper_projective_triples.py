@@ -110,10 +110,33 @@ def controls():
     return counts
 
 
+def weighted(A, ell, T, counts):
+    """Test the mixed energy inequality including loops and all labels."""
+    def distribution(h):
+        hist = Counter(a*t % ell for a in A for t in range(1, h+1))
+        return [hist[r] + hist[-r % ell] for r in range(ell)]
+
+    m = len(A)
+    small, large = distribution(T), distribution(T*T)
+    j = sum(x*x for x in small)
+    big = sum(x*x for x in large)
+    factors = Counter(a*b for a in range(1,T+1) for b in range(1,T+1))
+    D = 4 * max(factors.values())**2
+    degrees = [2 * sum(small[a*t % ell] for t in range(1,T+1)) for a in A]
+    walks = sum(d*d for d in degrees)
+    assert sum(degrees) == j
+    assert j*j <= m * walks and walks <= D * big
+    assert ell*big <= 2*ell*T*j + 64*m*m*(ell*T + T**4)
+    counts['labels'] += j
+    counts['weighted walks'] += walks
+    counts['failures of unweighted bound'] += walks > big
+
+
 def graph_check(P, ell, B, counts):
     A = [p for p in P if p != ell]
     m = len(A)
     assert len({p % ell for p in A}) == m and B*B < ell
+    weighted(A, ell, B, counts)
     signed = [i for i in range(-B, B+1) if i]
     ratios = {a * pow(b, -1, ell) % ell: (a, b) for a, b in product(signed, repeat=2)}
     edges = {t: {w: ratios[w * pow(t, -1, ell) % ell] for w in A

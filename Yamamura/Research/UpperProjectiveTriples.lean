@@ -81,12 +81,12 @@ theorem triple_lower {G : Type*} [Group G] [Fintype G] [DecidableEq G] (P : Fins
       rw [pow_succ, sq]
       exact Nat.mul_le_mul_right _ (Nat.mul_le_mul (by omega) (by omega))
 
-/-- The entries of e can be edge counts. A uniform bound per starting
-vertex for two consecutive edges controls the square of the total. -/
-theorem path_bound (s : Finset V) (e : V → V → ℕ) (L : ℕ)
-    (hs : ∀ x y, e x y = e y x)
-    (h : ∀ x ∈ s, ∑ y ∈ s, ∑ z ∈ s, e x y * e y z ≤ L) :
-    (∑ x ∈ s, ∑ y ∈ s, e x y)^2 ≤ s.card^2 * L := by
+/-- Symmetric edge multiplicities turn the total number of two-step
+walks into a second moment on the vertex set. -/
+theorem path_bound (s : Finset V) (e : V → V → ℕ)
+    (hs : ∀ x y, e x y = e y x) :
+    (∑ x ∈ s, ∑ y ∈ s, e x y)^2 ≤ s.card *
+      ∑ x ∈ s, ∑ y ∈ s, ∑ z ∈ s, e x y * e y z := by
   have he : (∑ y ∈ s, (∑ z ∈ s, e y z)^2) =
       ∑ x ∈ s, ∑ y ∈ s, ∑ z ∈ s, e x y * e y z := by
     rw [sum_comm (s := s) (t := s) (f := fun x y => ∑ z ∈ s, e x y * e y z)]
@@ -95,11 +95,60 @@ theorem path_bound (s : Finset V) (e : V → V → ℕ) (L : ℕ)
     rw [sq, sum_mul]
     refine sum_congr rfl fun x _ => ?_
     rw [mul_sum, hs y x]
-  have hc := sq_sum_le_card_mul_sum_sq (s := s) (f := fun x => ∑ y ∈ s, e x y)
-  rw [he, Nat.cast_id] at hc
-  have hu := Finset.sum_le_sum h
-  rw [sum_const, smul_eq_mul] at hu
-  exact hc.trans (by rw [sq s.card, mul_assoc]; exact Nat.mul_le_mul_left _ hu)
+  rw [← he]
+  simpa using sq_sum_le_card_mul_sum_sq (s := s) (f := fun x => ∑ y ∈ s, e x y)
+
+/-- Edge multiplicity for a list of allowed multipliers. Different
+labels having the same multiplier contribute separately. -/
+def edges {A G : Type*} [Group G] [DecidableEq G] (labels : Finset A)
+    (value : A → G) (x y : G) : ℕ :=
+  (labels.filter fun a => value a * x = y).card
+
+/-- Compress each pair of edge labels to one larger label. The bound D
+on the number of factorizations gives the doubling inequality for
+mixed multiplicative energy, without choosing one label per edge. -/
+theorem compressed_paths {G A B : Type*} [Group G] [DecidableEq G] [DecidableEq B]
+    (s : Finset G) (labels : Finset A) (value : A → G)
+    (codes : Finset B) (mult : B → G) (code : A × A → B) {D : ℕ}
+    (hs : ∀ x y, edges labels value x y = edges labels value y x)
+    (hm : ∀ p ∈ labels ×ˢ labels, code p ∈ codes ∧ mult (code p) = value p.2 * value p.1)
+    (hd : ∀ c ∈ codes, ((labels ×ˢ labels).filter fun p => code p = c).card ≤ D) :
+    (∑ x ∈ s, ∑ y ∈ s, edges labels value x y)^2 ≤ s.card *
+       (D * ∑ x ∈ s, ∑ z ∈ s, edges codes mult x z) := by
+  apply le_trans (path_bound s _ hs)
+  apply Nat.mul_le_mul_left
+  rw [mul_sum]
+  apply sum_le_sum
+  intro x _
+  rw [sum_comm, mul_sum]
+  apply sum_le_sum
+  intro z _
+  let pairs := (labels ×ˢ labels).filter fun p => mult (code p) * x = z
+  let through (p : A × A) := value p.1 * x
+  have hpair : pairs.card ≤ D * edges codes mult x z := by
+    refine card_le_mul_card_image_of_maps_to (f := code) (fun p hp => ?_) D ?_
+    · obtain ⟨hp, he⟩ := mem_filter.mp hp
+      exact mem_filter.mpr ⟨(hm p hp).1, he⟩
+    · intro c hc
+      apply le_trans _ (hd c (mem_filter.mp hc).1)
+      exact card_le_card (filter_subset_filter _ (filter_subset _ _))
+  apply le_trans _ hpair
+  have bound : ∑ y ∈ s, (pairs.filter (fun p => through p = y)).card ≤ pairs.card := by
+    rw [sum_card_fiberwise_eq_card_filter]
+    exact card_filter_le _ _
+  apply le_trans _ bound
+  apply sum_le_sum
+  intro y _
+  unfold edges
+  rw [← card_product]
+  apply card_le_card
+  intro p hp
+  obtain ⟨ha, hb⟩ := mem_product.mp hp
+  obtain ⟨ha, hxy⟩ := mem_filter.mp ha
+  obtain ⟨hb, hyz⟩ := mem_filter.mp hb
+  have hp' : p ∈ labels ×ˢ labels := mem_product.mpr ⟨ha, hb⟩
+  refine mem_filter.mpr ⟨mem_filter.mpr ⟨hp', ?_⟩, hxy⟩
+  rw [(hm p hp').2, mul_assoc, hxy, hyz]
 
 private def boxIndex (B g x y : ℕ) : ℕ := x * B^2 / (y*g)
 
@@ -161,14 +210,15 @@ theorem plane_excess (s : Finset V) (x y : V → ℕ) {U Q h : ℕ}
   rw [show 8 * U^2 = 2 * (2*U)^2 by ring]
   exact Nat.sub_le_iff_le_add.mpr he
 
-/-- Full-rank triples give a fourth-power bound. The grouped plane
-estimate instead gives a fifteenth-power bound. No asymptotics enter. -/
-theorem exponent {M f U Q E C K : ℕ}
+/-- Full-rank triples give a fourth-power bound. Each term in the
+grouped plane estimate gives a twenty-third-power bound. No asymptotics enter. -/
+theorem exponent {M f U Q E C K L : ℕ}
     (hm : 0 < M) (hq : 0 < Q) (hf : M ≤ f) (hu : f*U ≤ Q)
     (hl : M^6 ≤ 8 * f^2 * E)
-    (h : Q^2 * E ≤ C * M^3 * U^3 ∨ (Q * E)^4 ≤ K * U^8 * M^9) :
-    M^4 ≤ 8 * C * Q ∨ M^15 ≤ 8^4 * K * Q^4 := by
-  rcases h with h | h
+    (h : Q^2 * E ≤ C * M^3 * U^3 ∨
+      (Q * E)^6 ≤ K * U^12 * M^13 ∨ (Q * E)^7 * Q ≤ L * U^14 * M^19) :
+    M^4 ≤ 8 * C * Q ∨ M^23 ≤ 8^6 * K * Q^6 ∨ M^23 ≤ 8^7 * L * Q^6 := by
+  rcases h with h | h | h
   · left
     apply Nat.le_of_mul_le_mul_left _ (show 0 < M^3 * Q^2 by positivity)
     calc
@@ -180,25 +230,36 @@ theorem exponent {M f U Q E C K : ℕ}
       _ = 8 * C * M^3 * (f*U)^3 := by ring
       _ ≤ 8 * C * M^3 * Q^3 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hu 3)
       _ = _ := by ring
-  · right
-    apply Nat.le_of_mul_le_mul_left _ (show 0 < M^9 * Q^4 by positivity)
+  · right; left
+    apply Nat.le_of_mul_le_mul_left _ (show 0 < M^13 * Q^6 by positivity)
     calc
-      _ = Q^4 * (M^6)^4 := by ring
-      _ ≤ Q^4 * (8*f^2*E)^4 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hl 4)
-      _ = 8^4 * f^8 * (Q*E)^4 := by ring
-      _ ≤ 8^4 * f^8 * (K * U^8 * M^9) := Nat.mul_le_mul_left _ h
-      _ = 8^4 * K * M^9 * (f*U)^8 := by ring
-      _ ≤ 8^4 * K * M^9 * Q^8 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hu 8)
+      _ = Q^6 * (M^6)^6 := by ring
+      _ ≤ Q^6 * (8*f^2*E)^6 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hl 6)
+      _ = 8^6 * f^12 * (Q*E)^6 := by ring
+      _ ≤ 8^6 * f^12 * (K * U^12 * M^13) := Nat.mul_le_mul_left _ h
+      _ = 8^6 * K * M^13 * (f*U)^12 := by ring
+      _ ≤ 8^6 * K * M^13 * Q^12 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hu 12)
+      _ = _ := by ring
+  · right; right
+    apply Nat.le_of_mul_le_mul_left _ (show 0 < M^19 * Q^8 by positivity)
+    calc
+      _ = Q^8 * (M^6)^7 := by ring
+      _ ≤ Q^8 * (8*f^2*E)^7 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hl 7)
+      _ = 8^7 * f^14 * ((Q*E)^7 * Q) := by ring
+      _ ≤ 8^7 * f^14 * (L * U^14 * M^19) := Nat.mul_le_mul_left _ h
+      _ = 8^7 * L * M^19 * (f*U)^14 := by ring
+      _ ≤ 8^7 * L * M^19 * Q^14 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hu 14)
       _ = _ := by ring
 
 /-- Explicit reduction for a finite subgroup. The geometric bounds are
 hypotheses on the count of extra multipliers, with the identity removed. -/
 theorem subgroup_bound {G : Type*} [Group G] [Fintype G] [DecidableEq G] (P : Finset G)
-    {U Q C K : ℕ} (hq : 0 < Q) (hu : Fintype.card G * U ≤ Q)
+    {U Q C K L : ℕ} (hq : 0 < Q) (hu : Fintype.card G * U ≤ Q)
     (h : let E := ∑ x ∈ univ.erase (1 : G), hits P x * (hits P x - 1) * (hits P x - 2)
-         Q^2 * E ≤ C * P.card^3 * U^3 ∨ (Q * E)^4 ≤ K * U^8 * P.card^9) :
+         Q^2 * E ≤ C * P.card^3 * U^3 ∨
+           (Q * E)^6 ≤ K * U^12 * P.card^13 ∨ (Q * E)^7 * Q ≤ L * U^14 * P.card^19) :
     P.card^2 ≤ 6 * Fintype.card G ∨ P.card^4 ≤ 8 * C * Q ∨
-      P.card^15 ≤ 8^4 * K * Q^4 := by
+      P.card^23 ≤ 8^6 * K * Q^6 ∨ P.card^23 ≤ 8^7 * L * Q^6 := by
   have hf := Finset.card_le_univ P
   by_cases hsize : 2 * (P.card + 2 * Fintype.card G) ≤ P.card^2
   · right
@@ -211,55 +272,5 @@ theorem subgroup_bound {G : Type*} [Group G] [Fintype G] [DecidableEq G] (P : Fi
   left
   omega
 
-
-/-- Label each directed edge by one allowed small ratio. Two labels
-recover a walk from its start. Group their pairs by an arbitrary
-compression (in the application, multiply numerators and denominators).
-Only codes with an endpoint in the vertex set need to be counted. -/
-theorem compressed_paths {G A B : Type*} [Group G] [DecidableEq B]
-    (s : Finset G) (labels : Finset A) (value : A → G)
-    (adj : G → G → Prop) [DecidableRel adj] (label : G → G → A)
-    (code : A × A → B) (codes : G → Finset B) {D N : ℕ}
-    (hs : ∀ x y, adj x y ↔ adj y x)
-    (he : ∀ x ∈ s, ∀ y ∈ s, adj x y → label x y ∈ labels ∧ value (label x y) * x = y)
-    (hm : ∀ x ∈ s, ∀ p ∈ labels ×ˢ labels,
-      value p.2 * (value p.1 * x) ∈ s → code p ∈ codes x)
-    (hd : ∀ c, ((labels ×ˢ labels).filter fun p => code p = c).card ≤ D)
-    (hn : ∀ x ∈ s, (codes x).card ≤ N) :
-    (∑ x ∈ s, (s.filter fun y => adj x y).card)^2 ≤ s.card^2 * (D * N) := by
-  classical
-  simp only [card_filter]
-  refine path_bound s (fun x y => if adj x y then 1 else 0) (D*N)
-    (fun x y => by simp only [hs x y]) ?_
-  intro x hx
-  let paths := (s ×ˢ s).filter fun p => adj x p.1 ∧ adj p.1 p.2
-  let pairs := (labels ×ˢ labels).filter fun p => value p.2 * (value p.1 * x) ∈ s
-  let liftPair (p : G × G) := (label x p.1, label p.1 p.2)
-  let recover (p : A × A) := (value p.1 * x, value p.2 * (value p.1 * x))
-  have hl (p : G × G) (hp : p ∈ paths) : liftPair p ∈ pairs ∧ recover (liftPair p) = p := by
-    obtain ⟨⟨hy, hz⟩, hxy, hyz⟩ := (show (p.1 ∈ s ∧ p.2 ∈ s) ∧
-      adj x p.1 ∧ adj p.1 p.2 by simpa only [paths, mem_filter, mem_product] using hp)
-    obtain ⟨ha, ha'⟩ := he x hx _ hy hxy
-    obtain ⟨hb, hb'⟩ := he _ hy _ hz hyz
-    simp [liftPair, pairs, recover, ha, ha', hb, hb', hz]
-  have hp : paths.card ≤ pairs.card :=
-    card_le_card_of_injOn liftPair (fun p h => (hl p h).1) (fun p h q k heq =>
-      (hl p h).2.symm.trans ((congrArg recover heq).trans (hl q k).2))
-  have hc : pairs.card ≤ D * (codes x).card := by
-    refine card_le_mul_card_image_of_maps_to (f := code) (fun p h =>
-      hm x hx p (mem_filter.mp h).1 (mem_filter.mp h).2) D ?_
-    intro c _
-    apply le_trans _ (hd c)
-    exact card_le_card (filter_subset_filter _ (filter_subset _ _))
-  have hcalc : paths.card = ∑ y ∈ s, ∑ z ∈ s,
-      (if adj x y then 1 else 0 : ℕ) * (if adj y z then 1 else 0 : ℕ) := by
-    simp only [paths, card_filter, sum_product]
-    apply sum_congr rfl
-    intro y hy
-    apply sum_congr rfl
-    intro z hz
-    by_cases h : adj x y <;> simp [h]
-  rw [← hcalc]
-  exact hp.trans (hc.trans (Nat.mul_le_mul_left _ (hn x hx)))
 
 end Yamamura.Research.UpperProjectiveTriples

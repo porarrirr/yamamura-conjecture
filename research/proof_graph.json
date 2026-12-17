@@ -50,6 +50,14 @@
       ],
       "linked": []
     },
+    "power-two-progressions": {
+      "title": "2 冪を含む法の素数分布を無条件で評価し、第3帯域の半周期判定を 2^v₂(m²−1) ≤ P^ρ まで拡張",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[第3帯域の半周期と法の2冪部分](research/strategies/power-two-progressions.md)"
+    },
     "odd-prefix": {
       "title": "奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認",
       "issue": 1,

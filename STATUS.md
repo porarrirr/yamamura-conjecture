@@ -21,6 +21,14 @@
 | 別案（#223・#250）で n ≥ 8 の十分条件を二つの解析的評価と奇平方次数の残余命題に整理 (`degree-route-reduction`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 数学的証明候補 | [仮定と適用範囲](research/strategies/route-audit.md) | — |
 | 正整数 a,b,r,s で a²r b²s が非平方 ⇔ r,s を最大公約数で割った少なくとも一方に奇付値がある (`residual-parity`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ResidualParity.residual_criterion` | — |
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |
+| p=8v+1、v 奇数、2^(2v)=−1 のとき z²=−1 なら 1+z は非零平方 (`zero-fourth`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddSquare.ZeroShiftDetector.fourth` | — |
+| さらに p≡2 (mod 3) なら v の各奇数倍 s で 3(1+2ˢ) は法 p で非平方 (`zero-negative`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddSquare.ZeroShiftDetector.negative` | `zero-fourth` (参照確認済み) |
+| 第2帯域で上記の v が奇平方 m² を割るとき根 m を検出 (`zero-detects`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddSquare.ZeroShiftDetector.detects` | `zero-negative` (参照確認済み) |
+| 奇数根 1284605·953ʲ（j ≥ 0）で判別式の非平方性と対称群を証明 (`zero-tower`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddSquare.ZeroShiftDetector.tower` | `zero-detects` (参照確認済み) |
+| 固定体 ℚ(ζ₈, 2^(1/4)) における重み付き素数分布評価と整数の分布評価 (`zero-fixed-field`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [§3 の (3)・(4) と #946 の固定法の場合](research/strategies/zero-shift-divisor-rank.md) | — |
+| m の欠落素数の逆数和が小さければ全導手積を検出する素数を ≫ P/(log P)³ 個供給 (`zero-primes`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [零シフトの篩と位数の選別](research/strategies/zero-shift-divisor-rank.md) | `zero-detects` (予定), `zero-fixed-field` (予定) |
+| 同じ仮定で検出素数の行と m²/s の素因数の種類が有界な列だけで累積導手積の符号行列の階数 ≫ P^(1/2+δ) (`zero-divisor-rank`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [大篩による約数の選択と各行の分離](research/strategies/zero-shift-divisor-rank.md) | `zero-primes` (予定) |
+| R≡2 の合同条件で R の最大冪を含む上層でも同じ階数を得る。Rᵃ≥m^(1/2+ε) と実二次 GRH・RH の下では次数超の素数だけで階数を保つ (`zero-upper-rank`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [上層への制限と #966 の支持評価](research/strategies/zero-shift-divisor-rank.md) | `zero-divisor-rank` (予定) |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |

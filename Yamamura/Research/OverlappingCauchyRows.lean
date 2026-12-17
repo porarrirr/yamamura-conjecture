@@ -190,7 +190,7 @@ theorem eliminate {m a : ℕ} (R : Fin (m+1) → Fin m → F[X])
       intro b c
       funext j
       apply Subtype.ext
-      simp [Finset.smul_sum, smul_mul_assoc] }
+      simp [Finset.smul_sum] }
   have hn : ¬ Function.Injective T := by
     intro hi
     let : Module.Finite F U := Module.Finite.equiv (degreeLTEquiv F (m*a+1)).symm

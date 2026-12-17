@@ -40,6 +40,71 @@
       "depends_on": [],
       "linked": []
     },
+    "jacobi-pulse-coeff": {
+      "title": "位数 r の元に対し中央区間の指示関数のフーリエ係数が非零",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.JacobiPulse",
+      "declaration": "Yamamura.Research.JacobiPulse.pulse_coeff"
+    },
+    "jacobi-pulse-separation": {
+      "title": "短い周期と周期 r を持つ列の和から中央区間を分離",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "jacobi-pulse-coeff"
+      ],
+      "linked": [
+        "jacobi-pulse-coeff"
+      ],
+      "module": "Yamamura.Research.JacobiPulse",
+      "declaration": "Yamamura.Research.JacobiPulse.pulse_not_sum"
+    },
+    "odd-jacobi-period": {
+      "title": "任意の異なる奇数 d > 3 のヤコビ記号列は同時に独立",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "jacobi-pulse-separation"
+      ],
+      "linked": [],
+      "evidence": "[証明案と仮定](research/strategies/odd-cyclotomic-period.md)"
+    },
+    "atom-residue": {
+      "title": "第2帯域で全ての導手 d > 2 の整数終結式を Φ_d(−2) に還元",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.AtomTransfer",
+      "declaration": "Yamamura.Research.AtomTransfer.residue"
+    },
+    "atom-transfer": {
+      "title": "第2帯域で非平方の補助部分積から実際の導手部分積の非平方性を導く",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "atom-residue"
+      ],
+      "linked": [
+        "atom-residue"
+      ],
+      "module": "Yamamura.Research.AtomTransfer",
+      "declaration": "Yamamura.Research.AtomTransfer.transfer"
+    },
+    "odd-simultaneous-signs": {
+      "title": "指定次数での複数導手の同時符号と階数（増大する集合には一様評価を仮定）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "odd-jacobi-period",
+        "atom-transfer"
+      ],
+      "linked": [],
+      "evidence": "[証明案と仮定](research/strategies/odd-cyclotomic-period.md)"
+    },
     "odd-residual-witness": {
       "title": "残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件）",
       "issue": 1,

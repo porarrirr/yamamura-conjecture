@@ -122,6 +122,24 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "wild61-class": {
+      "title": "全奇平方で各導手の61進付値と全積の平方類を決定し、付値の最良上界を与える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[61進の計算と証明案](research/strategies/wild-61-orbit.md)"
+    },
+    "wild61-prime": {
+      "title": "全ての奇素数根で61は全積を割らず、先頭桁3のとき単元の指標で判定する",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "wild61-class"
+      ],
+      "linked": [],
+      "evidence": "[61進の計算と証明案](research/strategies/wild-61-orbit.md)"
     }
   }
 }

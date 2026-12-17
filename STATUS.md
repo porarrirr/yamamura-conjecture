@@ -18,6 +18,10 @@
 
 | 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
 | --- | --- | --- | --- |
+| 分解した第4帯域の非自明根上の積を三つの幾何和で評価 (`paired-unremoved`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.PairedFourth.unremoved` | — |
+| 第4帯域で零を与える2点を単数に置き換えた積を明示的な平方因子まで計算 (`paired-removed`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.PairedFourth.removed` | — |
+| p=86,093,443 の第4帯域で奇平方の全導手積の付値と平方類を先頭3桁以内で分類 (`paired-character`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と再現手順](research/strategies/paired-fourth-band.md) | `paired-unremoved` (予定), `paired-removed` (予定) |
+| 第4帯域で全剰余と全第2桁を検算し、唯一の例外で全第3桁の奇付値を確認 (`paired-count`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 実験済み | [証明案と再現手順](research/strategies/paired-fourth-band.md) | `paired-character` (予定) |
 | 別案（#223・#250）で n ≥ 8 の十分条件を二つの解析的評価と奇平方次数の残余命題に整理 (`degree-route-reduction`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 数学的証明候補 | [仮定と適用範囲](research/strategies/route-audit.md) | — |
 | 正整数 a,b,r,s で a²r b²s が非平方 ⇔ r,s を最大公約数で割った少なくとも一方に奇付値がある (`residual-parity`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ResidualParity.residual_criterion` | — |
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |

@@ -3,7 +3,9 @@ module
 public import Yamamura.Research.OddSquareReduction
 public import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.GroupTheory.OrderOfElement
+import all Yamamura.Research.OddSquareReduction
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.IntervalCases
 import Mathlib.NumberTheory.LegendreSymbol.Basic
 
@@ -147,7 +149,7 @@ private theorem hit {b p j : ℕ} (e d c : ℕ)
     (hd : d ∣ common) (hb : c^b % p = 1) (hx : c^d % p = 2^d % p)
     (ha : 3*(2*c^j+1) % p ≠ 0)
     (hn : (3*(2*c^j+1) % p)^(p/2) % p ≠ 1) : Hit b j := by
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   have hb' := congrArg (fun a : ℕ => (a : ZMod p)) hb
   have hx' := congrArg (fun a : ℕ => (a : ZMod p)) hx
   simp only [ZMod.natCast_mod, Nat.cast_pow, Nat.cast_one, Nat.cast_ofNat] at hb' hx'
@@ -179,17 +181,19 @@ theorem supply_nine : Supply left right common 9 := by
     omega
   have finite : ∀ r < 10, ∀ a < 4, r.Prime → r^(a+1) ≤ 9 → ¬ r^(a+1) ∣ 8 →
       (r = 3 ∧ a = 0) ∨ (r = 3 ∧ a = 1) ∨
-      (r = 5 ∧ a = 0) ∨ (r = 7 ∧ a = 0) := by decide
+      (r = 5 ∧ a = 0) ∨ (r = 7 ∧ a = 0) := by
+    intro s hs k hk
+    interval_cases s <;> interval_cases k <;> decide
   change Hit (r^(a+1)) (r^a*j)
   rcases finite r hr' a ha hr hh h8 with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
   · interval_cases j
-    · apply hit (p := 103) 38 34 46 <;> decide
-    · apply hit (p := 1543) 24 514 861 <;> decide
-  · interval_cases j <;> apply hit (p := 6733) 20 748 4639 <;> decide
+    · apply hit (p := 103) 38 34 46 (by norm_num) <;> decide +kernel
+    · apply hit (p := 1543) 24 514 861 (by norm_num) <;> decide +kernel
+  · interval_cases j <;> apply hit (p := 6733) 20 748 4639 (by norm_num) <;> decide +kernel
   · interval_cases j
-    · apply hit (p := 4391) 21 878 1263 <;> decide
-    all_goals apply hit (p := 2141) 23 428 997 <;> decide
-  · interval_cases j <;> apply hit (p := 4397) 21 628 3480 <;> decide
+    · apply hit (p := 4391) 21 878 1263 (by norm_num) <;> decide +kernel
+    all_goals apply hit (p := 2141) 23 428 997 (by norm_num) <;> decide +kernel
+  · interval_cases j <;> apply hit (p := 4397) 21 628 3480 (by norm_num) <;> decide +kernel
 
 theorem nine_tower (ho : m % 2 = 1) (hl : left ≤ m^2) (hh : m^2 ≤ right)
     (hu : common ∣ m^2 - 1) (hgap : ¬ 2520 ∣ m^2 - 1) :

@@ -30,6 +30,14 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 同じ位数の減少を生む全ての欠落集合に共通する素数の積で減少率を抑える (`omitted-forced`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OmittedOrders.forced_bound` | — |
+| 局所位数の減少率を欠落素数の積で割った総和を、約数の個数と調和和で抑える (`omitted-harmonic`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OmittedOrders.harmonic_loss` | `omitted-forced` (参照確認済み) |
+| 位数の減少率が小さい素数の局所位数積と全体の最小公倍数の最大公約数を割る (`omitted-divisor`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OmittedOrders.loss_dvd_budget` | `omitted-forced` (参照確認済み) |
+| 欠落させる素数の積の上限だけで位数の減少率の重み付き総和を評価する (`omitted-budget`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OmittedOrders.harmonic_budget` | `omitted-harmonic` (参照確認済み), `omitted-divisor` (参照確認済み) |
+| 全ての十分大きな奇数根で余因子 B ≤ log m の上層の次数以下の奇付値素数の対数和を m B (log m)⁻¹⁺ᵒ⁽¹⁾ 以下に抑える (`omitted-support`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [欠落素数と局所位数 §1–5](research/strategies/omitted-orders.md) | `omitted-budget` (予定) |
+| RH と二次 Dirichlet GRH の下で B ≤ (log m)^(1−ε) の上層の平方類の関係を次数超で保存する (`omitted-retention`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [平方類の関係 §6](research/strategies/omitted-orders.md) | `omitted-support` (予定) |
+| 任意の十分大きな奇数根 m で余因子 B ≤ m^(2/5−η)（固定 0 < η < 2/5） の上層の次数以下の奇付値素数の対数和を O(mB/log m) に抑え、欠落最大素因数の裾を評価する (`omitted-uniform`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [#1002 の走査と篩を使用する別証明 §7](research/strategies/omitted-orders.md) | — |
+| RH と二次 Dirichlet GRH の下で B = o(log m) の上層、および √log m より大きい素数が欠ける §7.4 の族で非平方部分積に次数超の奇付値を対数和 ≫ m だけ残す (`omitted-uniform-rank`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [第1帯域の下限と一様評価 §§6–7](research/strategies/omitted-orders.md) | `omitted-uniform` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

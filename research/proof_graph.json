@@ -122,6 +122,88 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "ram-support-moment": {
+      "title": "幾何和の一次モーメントを境界項込みで評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "declaration": "Yamamura.Research.RamifiedOddSupport.first_moment",
+      "module": "Yamamura.Research.RamifiedOddSupport"
+    },
+    "ram-support-row": {
+      "title": "非自明な根に対する一行の逆数和を任意の可換環で三次の剰余まで分解",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "ram-support-moment"
+      ],
+      "linked": [
+        "ram-support-moment"
+      ],
+      "declaration": "Yamamura.Research.RamifiedOddSupport.row_identity",
+      "module": "Yamamura.Research.RamifiedOddSupport"
+    },
+    "ram-support-31": {
+      "title": "法31の第7帯域で正規化した二桁目の式が31通り全てで非零",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "declaration": "Yamamura.Research.RamifiedOddSupport.digit31",
+      "module": "Yamamura.Research.RamifiedOddSupport"
+    },
+    "ram-support-37": {
+      "title": "法37の第9帯域で正規化した二桁目の式が零となる桁は10のみ",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "declaration": "Yamamura.Research.RamifiedOddSupport.digit37",
+      "module": "Yamamura.Research.RamifiedOddSupport"
+    },
+    "ram-support-seed": {
+      "title": "分岐層の付値が偶数になる条件と局所記号の相殺を、余因子と有限精度で検査",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "ram-support-row"
+      ],
+      "linked": [],
+      "evidence": "[分岐層の除去と奇付値の判定](research/strategies/ramified-odd-support.md)"
+    },
+    "ram-support-odd": {
+      "title": "第3四分位で全積が平方なら実際の奇付値の場所数と深い軌道の補正から全群の下限を得る",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "ram-support-seed"
+      ],
+      "linked": [],
+      "evidence": "[分岐層の除去と奇付値の判定](research/strategies/ramified-odd-support.md)"
+    },
+    "ram-support-digits": {
+      "title": "分岐の高さを問わず、先頭桁と根の約数から全導手積の31進・37進付値を確定",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "ram-support-seed",
+        "ram-support-31",
+        "ram-support-37"
+      ],
+      "linked": [],
+      "evidence": "[分岐層の除去と奇付値の判定](research/strategies/ramified-odd-support.md)"
+    },
+    "ram-support-simultaneous": {
+      "title": "指定した有限上限まで第2帯域が空の奇平方で29個の分岐素数に奇付値を同時に残す",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "ram-support-seed"
+      ],
+      "linked": [],
+      "evidence": "[分岐層の除去と奇付値の判定](research/strategies/ramified-odd-support.md)"
     }
   }
 }

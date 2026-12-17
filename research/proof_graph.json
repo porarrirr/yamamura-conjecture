@@ -93,36 +93,6 @@
       "module": "Yamamura.Research.OddSquareConductor",
       "declaration": "Yamamura.Research.OddSquare.symmetric_of_conductor_witness"
     },
-    "first-band-finite": {
-      "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
-      "issue": 872,
-      "state": "formal",
-      "depends_on": [],
-      "linked": [],
-      "module": "Yamamura.Research.EffectiveGrhNonsquare",
-      "declaration": "Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved"
-    },
-    "explicit-estimates": {
-      "title": "既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する",
-      "issue": 872,
-      "state": "open",
-      "depends_on": [],
-      "linked": []
-    },
-    "first-band-conditional": {
-      "title": "二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る",
-      "issue": 872,
-      "state": "formal",
-      "depends_on": [
-        "explicit-estimates",
-        "first-band-finite"
-      ],
-      "linked": [
-        "first-band-finite"
-      ],
-      "module": "Yamamura.Research.EffectiveGrhNonsquare",
-      "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
-    },
     "ram-support-moment": {
       "title": "幾何和の一次モーメントを境界項込みで評価",
       "issue": 871,
@@ -204,6 +174,46 @@
       ],
       "linked": [],
       "evidence": "[分岐層の除去と奇付値の判定](research/strategies/ramified-odd-support.md)"
+    },
+    "ram-support-example": {
+      "title": "69,630ビットの奇平方で第2帯域の最小の証人は 1,783,163、全導手積の983進付値は966,289",
+      "state": "experiment",
+      "issue": 871,
+      "depends_on": [
+        "ram-support-seed"
+      ],
+      "linked": [],
+      "evidence": "[整数検算と桁判定](research/strategies/ramified-odd-support.md)"
+    },
+    "first-band-finite": {
+      "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.EffectiveGrhNonsquare",
+      "declaration": "Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved"
+    },
+    "explicit-estimates": {
+      "title": "既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する",
+      "issue": 872,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
+    "first-band-conditional": {
+      "title": "二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る",
+      "issue": 872,
+      "state": "formal",
+      "depends_on": [
+        "explicit-estimates",
+        "first-band-finite"
+      ],
+      "linked": [
+        "first-band-finite"
+      ],
+      "module": "Yamamura.Research.EffectiveGrhNonsquare",
+      "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
     }
   }
 }

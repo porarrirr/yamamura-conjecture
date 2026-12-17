@@ -27,9 +27,6 @@
 | 全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値 (`odd-residual-iff`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_iff_residual` | — |
 | 全導手積の奇付値から奇平方次数の判別式非平方性を導く (`conductor-odd`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.TruncatedLogConductorProduct.discr_not_isSquare_of_odd_conductorProduct` | — |
 | 残余集合での全導手積の奇付値を仮定して全奇平方（m ≥ 3）を解く (`odd-conductor-reduction`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み・依存未解消 | `Yamamura.Research.OddSquare.symmetric_of_conductor_witness` | `odd-residual-witness` (予定), `odd-residual-iff` (参照確認済み), `conductor-odd` (参照確認済み) |
-| 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
-| 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
-| 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
 | 幾何和の一次モーメントを境界項込みで評価 (`ram-support-moment`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RamifiedOddSupport.first_moment` | — |
 | 非自明な根に対する一行の逆数和を任意の可換環で三次の剰余まで分解 (`ram-support-row`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RamifiedOddSupport.row_identity` | `ram-support-moment` (参照確認済み) |
 | 法31の第7帯域で正規化した二桁目の式が31通り全てで非零 (`ram-support-31`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RamifiedOddSupport.digit31` | — |
@@ -38,6 +35,10 @@
 | 第3四分位で全積が平方なら実際の奇付値の場所数と深い軌道の補正から全群の下限を得る (`ram-support-odd`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [分岐層の除去と奇付値の判定](research/strategies/ramified-odd-support.md) | `ram-support-seed` (予定) |
 | 分岐の高さを問わず、先頭桁と根の約数から全導手積の31進・37進付値を確定 (`ram-support-digits`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [分岐層の除去と奇付値の判定](research/strategies/ramified-odd-support.md) | `ram-support-seed` (予定), `ram-support-31` (予定), `ram-support-37` (予定) |
 | 指定した有限上限まで第2帯域が空の奇平方で29個の分岐素数に奇付値を同時に残す (`ram-support-simultaneous`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [分岐層の除去と奇付値の判定](research/strategies/ramified-odd-support.md) | `ram-support-seed` (予定) |
+| 69,630ビットの奇平方で第2帯域の最小の証人は 1,783,163、全導手積の983進付値は966,289 (`ram-support-example`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 実験済み | [整数検算と桁判定](research/strategies/ramified-odd-support.md) | `ram-support-seed` (予定) |
+| 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
+| 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
+| 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

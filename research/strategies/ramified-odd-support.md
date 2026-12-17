@@ -435,6 +435,33 @@ In particular the witnesses persist beyond every fixed prefix length
 of the second-band test. The construction is silent about the larger
 prime bases at the same $m$.
 
+### A concrete square beyond the certified prefix
+
+The [integer certificate](../../Yamamura/Research/check_ramified_odd_example.py)
+constructs an odd square $n=m^2$ of 69,630 bits with $m$ of 34,815 bits.
+For this example the second band contains primes, but **none** up to
+1,783,162 gives a nonsquare test. The smallest second-band witness is
+$(q,e)=(1\,783\,163,3353)$. Thus this root is outside the residual set.
+The first two digits in base 983 are $(6,0)$ and $v_{983}(m)=1$.
+Equation (7) gives $v_{983}(W)=966\,289$. Its contributions at
+$491,491\cdot983,491\cdot983^2$ are $1,982,965\,306$ respectively.
+
+Set $p=983$, $A_0=p\cdot491^2$, $U_0=p^{7004}$,
+$H=6U_0+\lfloor U_0/2048\rfloor$, $\delta=2^{69500}$. For all 133,897
+primes $5\le q\le1\,783\,163$ the interval $[H-\delta,H+\delta]$
+crosses neither a power of $q$ nor a second-band boundary. The code
+certifies these inequalities with integers. For the 4,163 primes in the
+band let $J$ be the lcm of 2 and $(q-1)/\gcd(q-1,A_0)$. It is coprime
+to $A_0$. Choose the largest $m=A_0 z$ below $\sqrt H$ (allow equality)
+such that $m\equiv1\bmod J$ and $z\equiv1\bmod p$. The script checks
+the interval, all band symbols by Fermat reduction, and the order and
+second-digit tests at 983 independently. For this last test
+$$
+ H_6(X)=164X(X+421)(X^4+170X^3+682X^2+899X+962)\pmod {983}.
+$$
+The quartic is irreducible and has no odd-order root. The linear root
+562 has order 491 and $c=830$. This computation avoids constructing $W$.
+
 ## 6. Reproduction and open issue
 
 [RamifiedOddSupport.lean](../../Yamamura/Research/RamifiedOddSupport.lean)
@@ -447,6 +474,7 @@ With CPython 3.12.16, python-flint 0.9.0, Lean and Mathlib 4.36.0, run
 
 ~~~sh
 python3 Yamamura/Research/check_ramified_odd_support.py
+python3 Yamamura/Research/check_ramified_odd_example.py
 lake build Yamamura.Research.RamifiedOddSupport
 python3 -m unittest discover -s tests
 python3 scripts/verify.py --report .lake/wild.json

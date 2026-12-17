@@ -30,6 +30,14 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 有限群の部分集合で、恒等元を除いた乗数が同時に移す相異なる三つ組の個数を下から評価 (`projective-triples`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.UpperProjectiveTriples.triple_lower` | — |
+| 対称な隣接関係で各出発点からの長さ2の歩道数を辺数の上限に変換 (`projective-paths`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.UpperProjectiveTriples.path_bound` | — |
+| 二辺の係数の組をまとめ、終点の条件を満たす像の個数と各逆像の上限から辺数を抑える (`projective-codes`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.UpperProjectiveTriples.compressed_paths` | `projective-paths` (参照確認済み) |
+| 行列式の差の下限と分母・傾きの上限から有理方向の個数を評価 (`projective-directions`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.UpperProjectiveTriples.direction_count` | — |
+| 行列式の差が法と高さの積以上なら平面上の余分な像を評価 (`projective-plane`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.UpperProjectiveTriples.plane_excess` | `projective-directions` (参照確認済み) |
+| 位数と区間の積の上限、三つ組に対する二つの幾何的評価の選言から部分集合の大きさを制限 (`projective-exponent`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.UpperProjectiveTriples.subgroup_bound` | `projective-triples` (参照確認済み) |
+| 短区間の素数の三つ組を階数で分け、平面の原始法線の高さの逆数和を M^(9/4) q^o(1) 以下に抑える (`projective-geometry`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [三つ組と長さ2の道](research/strategies/upper-projective-triples.md) | `projective-codes` (予定), `projective-plane` (予定) |
+| 固定 C で q² \| d \| n ≤ Cq² の終結式のいずれかを割る p ≤ n の総数を q^(8/15+o(1)) 以下に抑える (`projective-upper`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [三つ組と長さ2の道](research/strategies/upper-projective-triples.md) | `projective-geometry` (予定), `projective-exponent` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

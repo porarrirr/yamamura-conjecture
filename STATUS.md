@@ -23,6 +23,12 @@
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
+| 第2帯域で付値1を与える桁の式は隣接する二つの桁で同時には消えない (`prescribed-adjacent`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.PrescribedOddContacts.adjacent` | — |
+| 導手ごとの付値表を仮定し、分岐を含む全導手積の付値を求める (`prescribed-tower`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.PrescribedOddContacts.full_depth` | — |
+| 奇数根で指定した導手の付値表から対称群を導く (`prescribed-symmetric`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.PrescribedOddContacts.symmetric` | `prescribed-tower` (参照確認済み), `conductor-odd` (参照確認済み) |
+| 第2帯域で付値が奇数となる導手を一つに特定し、他の全導手の付値も求める (`prescribed-digit`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案・検算・依存する評価](research/strategies/prescribed-odd-contacts.md) | — |
+| 小さい検査素数の周期の最小公倍数を抑え、互いに素な奇数位数と共通の桁区間を選ぶ (`prescribed-sieve`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案・検算・依存する評価](research/strategies/prescribed-odd-contacts.md) | `prescribed-adjacent` (予定) |
+| 小素数の第2帯域判定を避けながら各素数で単元符号と分岐を含む奇付値を指定する (`prescribed-patterns`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案・検算・依存する評価](research/strategies/prescribed-odd-contacts.md) | `prescribed-digit` (予定), `prescribed-sieve` (予定), `prescribed-symmetric` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |
 | 全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値 (`odd-residual-iff`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_iff_residual` | — |
 | 全導手積の奇付値から奇平方次数の判別式非平方性を導く (`conductor-odd`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.TruncatedLogConductorProduct.discr_not_isSquare_of_odd_conductorProduct` | — |

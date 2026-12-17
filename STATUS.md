@@ -35,6 +35,7 @@
 | α=4/5 のとき奇数根 cbᵗ の連続 H 指数で未検出数と指定判別式平方類の個数を H^(4/5+ε) のオーダーに抑える（§1 の条件下） (`fp-geometric`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [§6](research/strategies/geometric-full-period.md) | `fp-spectrum` (予定), `fp-few` (予定) |
 | 固定 b,c と q∣b で上位 floor(log_q H / 20) 導手と全積に全符号を実現、例外 O(H^0.89) (`fp-patterns`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [§7](research/strategies/geometric-full-period.md) | `fp-spectrum` (予定) |
 | 区間開始時の導手から選ぶ積との相殺を制限し、新たな導手だけの積に O(H^(4/5+ε)) の例外界を与える（§7.1 の条件下） (`fp-blocks`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [§7.1](research/strategies/geometric-full-period.md) | `fp-spectrum` (予定) |
+| 任意の正奇数 c に対し、固定符号の素数供給と可変個の因子を使い未検出数を O_b(H^(89/90)) に抑える（§1 の入力下） (`fp-variable`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [§§1–5](research/strategies/geometric-variable-factors.md) | `fp-sum` (予定), `fp-few` (予定) |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |

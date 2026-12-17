@@ -115,6 +115,34 @@ def ranks(P, t, c, J):
           len(ds), len(pivots), len(hist), min(hist.values()), max(hist.values()))
 
 
+def composite(b, c):
+    """Exercise the composite R in the unrestricted-multiplier argument."""
+    checked, largest, length = 0, 0, 0
+    periods = Counter()
+    for p in primerange(5, 8193):
+        order = int(n_order(2, p))
+        factors = [r for r, e in factorint(p-1).items()
+                   if r%2 and e == 1 and (b*c)%r and order%r == 0]
+        if len(factors) < 2:
+            continue
+        R = prod(factors)
+        k = (p-1)//R
+        v = int(totient(k))
+        l = int(n_order(pow(b*b, v, R), R))
+        T = int(totient(p-1))
+        assert gcd(R, k) == 1 and T == v*int(totient(R)) and T%(v*l) == 0
+        a = c*c*pow(b*b, 14, p-1)%(p-1)
+        assert a*pow(b*b, v*l, p-1)%(p-1) == a
+        for _ in range(v*l):
+            assert gcd(a, R) == 1 and pow(2, a, p) != p-1
+            a = a*b*b%(p-1)
+        checked += 1
+        largest = max(largest, len(factors))
+        length += v*l
+        periods[T] += 1
+    print(b, c, checked, largest, length, max(periods.values()))
+
+
 if __name__ == "__main__":
     print("P H b c primes period_sum max_fibre collisions active negative missed min_negative")
     for scale, length in [(128, 430), (512, 2436), (1024, 5792)]:
@@ -124,3 +152,6 @@ if __name__ == "__main__":
     ranks(65536, 16, 1, 5)
     ranks(131072, 14, 35, 6)
     ranks(65536, 30, 7, 5)
+    print("b c composite_primes max_factors reduced_period_sum max_totient_fibre")
+    for base, multiplier in [(3, 1), (5, 21), (7, 11)]:
+        composite(base, multiplier)

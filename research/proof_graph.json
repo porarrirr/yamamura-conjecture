@@ -188,6 +188,17 @@
       "linked": [],
       "evidence": "[§7.1](research/strategies/geometric-full-period.md)"
     },
+    "fp-variable": {
+      "title": "任意の正奇数 c に対し、固定符号の素数供給と可変個の因子を使い未検出数を O_b(H^(89/90)) に抑える（§1 の入力下）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "fp-sum",
+        "fp-few"
+      ],
+      "linked": [],
+      "evidence": "[§§1–5](research/strategies/geometric-variable-factors.md)"
+    },
     "odd-composite-witness": {
       "title": "残余集合の合成数 m で全導手積に奇付値の素数を見つける",
       "issue": 871,

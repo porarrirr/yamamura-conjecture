@@ -42,6 +42,10 @@ nonconstant Fourier terms of the **band weight**. This last step allows
 period products well above $H$, where direct completion over the joint
 period loses a power.
 
+The [supplement](geometric-variable-factors.md) gives a separate bound
+$O_b(H^{89/90})$ for **unrestricted** $c$, using the fixed-sign prime
+supply from #1013 and a variable number of factors.
+
 There is a further simultaneous result in §7 for $J$ upper conductors and
 the full product. Section 7.1 treats cancellation against prescribed blocks
 of earlier conductors. None of these bounds resolves all the individual exceptions,

@@ -30,6 +30,8 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 局所位数の最小公倍数から全導手に共通の素因数集合を選び、外れた素数の積で位数比を抑える (`odd-order-selection`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddOrderSelection.uniform_bound` | — |
+| 任意の大きな奇数 m で、余因子 ≤ (log m)^(1−ε) の導手の次数以下の奇付値支持の対数和が o(m) (`uniform-odd-support`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [位数の選択と上位導手の合併](research/strategies/uniform-odd-support.md) | `odd-order-selection` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

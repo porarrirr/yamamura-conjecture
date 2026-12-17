@@ -122,6 +122,25 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "odd-order-selection": {
+      "title": "局所位数の最小公倍数から全導手に共通の素因数集合を選び、外れた素数の積で位数比を抑える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OddOrderSelection",
+      "declaration": "Yamamura.Research.OddOrderSelection.uniform_bound"
+    },
+    "uniform-odd-support": {
+      "title": "任意の大きな奇数 m で、余因子 ≤ (log m)^(1−ε) の導手の次数以下の奇付値支持の対数和が o(m)",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "odd-order-selection"
+      ],
+      "linked": [],
+      "evidence": "[位数の選択と上位導手の合併](research/strategies/uniform-odd-support.md)"
     }
   }
 }

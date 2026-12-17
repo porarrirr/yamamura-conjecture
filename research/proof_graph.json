@@ -208,6 +208,17 @@
       ],
       "linked": [],
       "evidence": "[証明案と検算](research/strategies/line-sum-heights.md)"
+    },
+    "line-mixed": {
+      "title": "余因子を固定し、上位各導手の相対ノルムを独立に回転した全ての積で下層との重複を除く",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "line-interpolation",
+        "line-total"
+      ],
+      "linked": [],
+      "evidence": "[証明案と検算](research/strategies/line-sum-heights.md)"
     }
   }
 }

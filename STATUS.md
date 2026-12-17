@@ -38,6 +38,7 @@
 | 指数表の格子の次元による調和値の多重補間とノルムの下界 (`line-interpolation`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [証明案と検算](research/strategies/line-sum-heights.md) | — |
 | 素数冪導手で完全分解する素数の全付値を素因数の種類数の固定上限で下から評価 (`line-split`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [証明案と検算](research/strategies/line-sum-heights.md) | `line-interpolation` (予定), `line-total` (予定) |
 | 素数冪次数で下層との相殺を除いた完全分解部分の一様下界 (`line-tower`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と検算](research/strategies/line-sum-heights.md) | `line-split` (予定) |
+| 余因子を固定し、上位各導手の相対ノルムを独立に回転した全ての積で下層との重複を除く (`line-mixed`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と検算](research/strategies/line-sum-heights.md) | `line-interpolation` (予定), `line-total` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

@@ -24,7 +24,7 @@ $B$ supported on primes $p\equiv1\bmod d$, with all multiplicities.
 Thus $(E_d)_{[d]}$ counts only split primes after cancelling equal
 depths at conjugate places. The contribution of $p=q$ is never counted.
 
-For an odd prime $\ell$ put
+For real $\ell\ge 2$ put
 $$
  h(\ell)=(1-1/\ell)\ell^{-1/(2(\ell-1))}.
 $$
@@ -152,8 +152,9 @@ difference is zero. This proves (4).
 
 [LineSumHeights.lean](../../Yamamura/Research/LineSumHeights.lean)
 checks the real-valued finite argument. Use the depths times $\log p$,
-$w_v(x)=t(v)x$, $c(x)=-x$. For each excluded prime the label map sets
-the chosen coordinate to zero, or zero rows can simply be left out of the sum over primes.
+$w_v(x)=t(v)x$, $c(x)=-x$. Omit zero rows before summation. For each
+remaining excluded prime the label map sets one coordinate to zero,
+choosing a direction corresponding to a prime divisor of the residue degree.
 The lemmas `dot_eq_zero` and `gain_eq_zero` handle a whole fibre,
 `gain_le` and `conjugate_variation` bound an arbitrary row,
 and `total_le` sums the bounds. The ideal interpretation is on paper.
@@ -324,7 +325,6 @@ $$
  \liminf\frac{\log E_d(\mathcal P)}{nN}
       \ge \frac{r}{eD\delta}=\frac1e\prod_i h(s_i).                  \tag{8}
 $$
-The displayed formula defining $h$ is used also at nonprime sizes.
 Take all odd prime divisors of $\varphi(d)$, so $\mathcal P$
 consists precisely of the completely split primes. With a fixed cap
 $H\ge3$ choose $s_i=\min(\ell_i,H)$. There are finitely many size
@@ -332,7 +332,77 @@ lists under the hypothesis of (1). The error from replacing $h(s_i)$
 by $h(\ell_i)$ is at most $k(1-h(H))$. Send $H$ to infinity after
 the liminf. This proves (1) and completes (2).
 
-## 6. Reproduction and limits
+## 6. A whole upper group at a fixed odd cofactor
+
+This also handles the following cancellation before taking rational
+norms, related to the independent conjugations in
+[#935](https://github.com/porarrirr/yamamura-conjecture/pull/935).
+Fix an odd integer $b\ge1$, let $B=b^2$, $Q=q^{2\nu}$, $q\nmid B$,
+$n=BQ$, $\nu\ge1$, and now use $K=\mathbb Q(Z)$, $Z=\zeta_Q$.
+For **each** $v\mid B$ choose an arbitrary unit $r_v\bmod Q$.
+For any nonempty subset $S$ of the divisors of $B$ form
+$$
+ z_S=\prod_{v\in S}\prod_{\operatorname{ord}(\xi)=v} A(Z^{r_v}\xi)
+ \ \in O_K,\qquad
+ F_S=\mathcal N\big((z_S)((z_S)+(\bar z_S))^{-1}\big).
+$$
+The inner product is a relative norm. Its rational norm is $R_{Qv}$
+since $Q$ and $v$ are coprime. The exponents $r_v$ affect the
+common part deleted in $F_S$. For $V=\prod_{d\mid n,\ d>1,\ Q\nmid d}R_d$
+put $U_S=(F_S)_{[Q]}/\gcd((F_S)_{[Q]},V)$. Uniformly in $S$, the
+orientations $r_v$ and $\nu$, for $\omega(q-1)\le k$ and $q\to\infty$,
+$$
+ \frac{\log U_S}{n^2}
+ \ge\frac1{eB}\prod_{\substack{\ell\mid q-1\\\ell\ {\rm odd\ prime}}}h(\ell)
+       -o_{b,k}(1).                                                  \tag{9}
+$$
+When $S$ contains all divisors, squareness of the full conductor
+product forces $U_S$ square for **every** orientation. For a smaller
+$S$ this implication needs squareness of $V\prod_{v\in S}R_{Qv}$.
+
+To check the interpolation, take $d=Q$ in §§2–5 and work with $z_S$.
+The finite inequality (4) is unchanged with $R_d$ replaced by
+$\prod_{v\in S}R_{Qv}$ and $E_d$ by $F_S$. Fix $S$ on the subsequence.
+In the polynomial of §4 replace each variable at a signed index $t$
+by the product of $s_0=\sum_{v\in S}\varphi(v)$ variables at
+$$
+                         Z^{t r_v}\xi,\qquad
+             v\in S,\quad \operatorname{ord}(\xi)=v .
+$$
+These sets of roots are disjoint for different $t$ by the coprime
+orders and the unit condition. They all have order at least $Q$.
+The exponents on the expanded variables are still affine in exactly
+the same $L_0r$ free coordinates for $L_0$ interpolation blocks
+(writing $L_0$ for the block count of §4).
+The total degree per block is multiplied by $s_0$, a fixed constant,
+and the exponent arrays are still distinct.
+
+For (7) adjoin $\mu_B$ to the constants, extending the character by the
+fixed twists $\xi$. More explicitly, take a common primitive $B$th root
+and represent each term as its fixed power times $Z^{a_j}$, using
+the new list of exponents $a_j=t r_v$. Apply the saturated-subgroup
+argument to the latter list. Equal $a_j$ are allowed since different
+twists give different pairs. The independence over $\mathbb Q(\mu_B)$
+in (7) follows from $[\mathbb Q(\mu_{BQ}):\mathbb Q(\mu_B)]=\varphi(Q)$.
+Enlarge $m$ by taking its least common multiple with $B$ and choose the
+block primes greater than $m$. In the band argument all roots of the
+same order $Qv$ give the same degree test. The finitely many orders
+are comparable with $n$, so the discarded primes have total log weight
+$o(n)$. The products after powering by $w_i$ and by the band prime
+are in $K$ since these powers permute the primitive twists.
+Divisibility in $\mathbb Q(\mu_{BQ})$ descends to $O_K$ by intersection,
+or by applying integrality to the quotient by a rational integer.
+The extra degree factor $s_0$ is present in both the common ideal
+calculation and the archimedean bound, so (6) still gives $\rho$.
+This yields (8) with denominator $n\varphi(Q)$. Finally every lower
+conductor divides $n/q$ and $\log V\le (1+o(1))n^2/q$, proving (9).
+
+For example if $b=3$, $q\ne3$, this combines $Q,3Q,9Q$ with
+independent orientations. The only contribution subtracted at the end
+comes from divisors of $9Q/q$. Neither the assertion nor the argument
+requires the three individual rational squareclasses to be distinct.
+
+## 7. Reproduction and limits
 
 Use Lean 4.36.0 with the committed Mathlib pin, Python 3.12.16 and SymPy
 1.14.0 from the repository root.

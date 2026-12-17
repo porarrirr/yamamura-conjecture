@@ -34,22 +34,28 @@ Thus the stated divisibility follows even when $g_p=1$.
 
 **Theorem 1.** Put $\mathcal R=\{r>1:r\mid\mathrm{rad}(m)\}$. If $W$ is a square, then
 $$
- \boxed{\quad C>\prod_{r\in\mathcal R}r
+ \boxed{\quad C\ge\prod_{r\in\mathcal R}(2r-1)>\prod_{r\in\mathcal R}r
        =\mathrm{rad}(m)^{2^{\omega(m)-1}}.\quad}                         \tag{1}
 $$
-The right side can be multiplied by the cost of any of the simultaneous
+Both lower bounds can be multiplied by the cost of any simultaneous
 pair removals in §3. Without the square assumption one can omit at most
 one block per prime of odd valuation in $W$ and keep the strict bound
-for the remaining product when nonempty (§4). In particular $C=1$
-forces at least $2^{\omega(m)}-1$ distinct odd valuations.
+for the smaller product when nonempty, and the non-strict bound for the larger one (§4). In particular $C=1$
+forces at least $2^{\omega(m)}-1$ distinct odd valuations. When the leading
+ternary digit of $n$ is 2, (5a) below strengthens the bound at every
+prime divisor $q\equiv2\bmod3$, also for mixed $m$.
 
 **Theorem 2.** If $m=q^a$ for an odd prime $q$, $S=R_n$ is **not** a square
-and $W$ is a square, then $C>n^2$. For $a=1$, $q\ge29$, one has
+and $W$ is a square, then $C>n^2$. For **all** $m=q^a\ge29$, one has
 $$
- \boxed{\quad C\ge(4q^2+1)(12q^2+1).\quad}                              \tag{2}
+ \boxed{\quad C\ge(4n+1)(12n+1).\quad}                              \tag{2}
 $$
 When $q\ne3$, $q\equiv2\bmod 3$ and the leading ternary digit of $n$ is 2,
 the nonsquare premise on $S$ holds automatically (§6).
+
+An additional restriction when $\gcd(W,m)=1$ is Theorem 3 in §3.
+If $W$ is square and any component of the erasure graph has nonsquare
+norm product, at least two rational primes must survive the erasure.
 
 No zero hypothesis, exceptional set estimate or lower cutoff on $m$
 is needed for (1). Compare the residue-class tests in
@@ -59,10 +65,14 @@ and the analytic estimate for remaining odd depths in
 Two concurrent approaches [#1032](https://github.com/porarrirr/yamamura-conjecture/blob/a1968092a5406cef8c6fa932e860104e22b0e674/research/strategies/radical-collision.md)
 and [#1033](https://github.com/porarrirr/yamamura-conjecture/blob/dd66458c3739cac67addbd4e6a0301135f8d23c8/research/strategies/radical-subgroup-bounds.md)
 also obtain (3) and use character correlations. Their quantities differ.
-For example #1032 uses exponent $g_p-1$ for $g_p>0$, which can exceed
-$\lfloor g_p/2\rfloor$. Its top-layer bound uses a negative sign
+For example the first version of #1032 uses exponent $g_p-1$ for $g_p>0$, which can exceed
+$\lfloor g_p/2\rfloor$. Its original top-layer bound uses a negative sign
 and restricts to primes dividing $S$. Here (2) allows either sign
-and includes **all** primes. The argument below uses all nonzero differences of exponents, including
+and includes **all** primes. The [later revision of #1032](https://github.com/porarrirr/yamamura-conjecture/blob/ed4b1175bcf94f46a4baf1f84d6b73f405712bff/research/strategies/radical-collision.md)
+also obtains the two-layer threshold for both signs, already for primes
+$q\ge7$. Here §7 extends the threshold to prime powers, and §3 treats
+a single surviving prime across all radical blocks after erasures.
+The argument below uses all nonzero differences of exponents, including
 nonunits, to bound the size of a product of residue fields. This also
 works when $q-1$ has large 2-part. The statistic $C$ includes repeated
 geometric roots at ramified primes and can overcount odd depths.
@@ -150,7 +160,7 @@ $\delta_p=\sum(f_P+f_{P'})/2$ over erased pairs at $p$, summed over blocks.
 Each summand is integral. Zero erasures are allowed.
 
 Take the product $K$ of the remaining residue fields in this block.
-It is nonempty by (3). Let $\chi$ be the product of their characters
+There is at least one factor by (3). Let $\chi$ be the product of their characters
 and $u_i=(\bar z_d^i)_{(d,P)}$ for $0\le i<r$. Then
 $\chi(u_i)=1$ by odd order and $\chi(u_i-u_j)=-1$ for every $i\ne j$
 by (3). Choose $c'=u_0-u_1$ of sign $-1$. The map
@@ -167,6 +177,115 @@ where $s_{r,p}$ is the sum of the remaining residue degrees over $p$.
 The same proof works for any common nonzero difference sign when an
 element of sign $-1$ is available. We will use this version in a single
 field where all differences can be squares.
+
+### Doubling the labels after erasure
+
+One can sharpen (4) to
+$$
+                        (2r-1)^2\le |K|.                              \tag{4a}
+$$
+First $\chi(-1)=1$ by reversing a difference, and $\chi(2)=1$.
+For the latter, the dyadic computation in §6, applied to an arbitrary
+$d\mid n$, gives
+$R_d\equiv1+4(c_d(3)+c_d(4))\bmod8$ with $c_d$ the Ramanujan sum.
+For $k=3,4$ the sum of $c_d(k)$ over this block is the product over
+$q\mid r$ of the sums over **nonidentity** $q^{2v_q(m)}$-th roots
+of their $k$-th powers. These sums are all $-1$, including for $q=3$,
+since $q^{2v_q(m)}\nmid k$. Thus the block norm is 1 modulo 8.
+Removing even depths changes its square class by nothing. Removing a
+pair contributes $p^{f_P+f_{P'}}$, a square, so $|K|\equiv1\bmod8$.
+The product of the quadratic characters of 2 equals the Jacobi symbol
+$(2/|K|)=1$.
+
+Now $1-z^{2b}=(1-z^b)(1+z^b)$ and (3) give
+$\chi(u_i+u_j)=1$ for $i\ne j$, using that $r$ is odd. The diagonal
+uses $\chi(2)=1$. Take the $2r$ points $w=\pm u_i$ and give them labels
+$\epsilon(w)=\pm1$ respectively. All differences of distinct points
+are units and have sign $-\epsilon(w)\epsilon(w')$. Delete $a=u_0$
+and replace every remaining point by $v_w=(w-a)^{-1}$. Since
+$$
+    (v_w-v_{w'})(w-a)(w'-a)=w'-w,
+$$
+all the new differences have sign $-1$. Use the same injection on
+these $2r-1$ points with a multiplier of negative sign. The image may
+now contain zero, giving the non-strict (4a). This proof works in
+the product ring, even if **none** of the separate fields has constant
+difference signs. It avoids any character-sum estimate.
+
+For a single field with constant **positive** difference signs, odd
+order labels and $\chi(2)=1$, all differences in $\{0\}\cup\{\pm u_i\}$
+have positive sign. The injection with a nonsquare multiplier then
+gives $(2r+1)^2\le |K|$. In both arguments the set of signed points
+is disjoint because $r$ and the characteristics are odd.
+
+### A single surviving rational prime
+
+Suppose $\gcd(W,m)=1$, so every block satisfies §2. Form a graph
+on **all** conductors, with one edge for each pair erased in §3.
+Isolated vertices count as components. We obtain a restriction independent
+of the numerical size of $C$.
+
+**Theorem 3.** Suppose $W$ is a square. If the odd contacts left after
+any fixed admissible erasure are all above one rational prime $p$, then
+$$
+                 \prod_{d\in E}R_d\quad\text{is a square}
+                 \quad\text{for each connected component }E.          \tag{4b}
+$$
+In particular, taking no erasures, a single nonsquare $R_d$ forces at
+least two distinct rational primes below the odd contacts. More generally
+a nonsquare component product forces two distinct primes **after**
+the chosen erasure. These need not be odd valuations of $W$.
+For prime powers $\gcd(W,m)=1$ is automatic. The two-conductor
+interchange in [#1032, §6.2](https://github.com/porarrirr/yamamura-conjecture/blob/ed4b1175bcf94f46a4baf1f84d6b73f405712bff/research/strategies/radical-collision.md)
+is the special case with two isolated vertices.
+
+To prove it, fix a prime $q\mid m$ and look at blocks with $q\mid r$.
+Specialize (3) to exponents $(r/q)b$ with $b\in(\mathbb Z/q)^\times$.
+Write $f_q=\mathrm{ord}_q(p)$ and fix $x$ of order $q$ in
+$\mathbb F_{p^{f_q}}$. Every remaining projected root of order $q$
+can be written as $x^i$ for a unit $i\bmod q$ after choosing an
+embedding. If $f_P/f_q$ is even the character on this subfield is
+trivial. The parity of that ratio is constant across the block because
+$f_P/\mathrm{ord}_r(p)$ is odd. An even ratio would give $+1$ for
+the entire block, contrary to (3). Thus every remaining place in the
+block uses the same quadratic character on this subfield.
+
+Let $h(b)=\chi_{\mathbb F_{p^{f_q}}}(1-x^b)$ and let $I_r$ denote
+the multiset of the labels $i$ of the surviving contacts in the block.
+Count places, with one label per place. The equations are
+$$
+                \prod_{i\in I_r}h(ib)=-1
+                \quad\text{for every unit }b\bmod q.
+$$
+If $f_q$ is even, every such contact has even degree. Otherwise its
+degree is odd. In fact the parity of all the $f_q$ is common, by
+applying the ratio argument to the block $r=\mathrm{rad}(m)$.
+If that parity is even, every surviving contact already has even
+degree and each erasure contributed even degree within its component.
+This proves (4b) in that case.
+
+Assume then that all degrees are odd. Every erasure removes an even
+sum of degrees, so the total number of surviving places is even.
+The number of blocks is odd, and at least one has even cardinality.
+For two blocks sharing $q$, take the product of $h(ij)$ over their two
+label multisets in both orders. This gives
+$(-1)^{|I_r|}=(-1)^{|I_{r'}|}$. Every block shares a prime with the
+full radical block. Consequently **every** block has even cardinality.
+
+Finally let $I_E$ be the submultiset belonging to one component in this
+block. Multiply all its rotations $t_d$ by the same unit modulo $r$.
+This preserves all matches, and it can induce any unit modulo $q$.
+The other components are fixed. Hence $\prod_{i\in I_E}h(ib)$ has
+a constant sign $t$ independent of $b$. Interchanging products with
+the full block now gives
+$$
+               (-1)^{|I_E|}=t^{|I_r|}=1 .
+$$
+Every component has even remaining degree over $p$, and all removed
+pairs were internal to their components with even degree at their own
+prime. This proves (4b). The common prime for the remaining places and
+the freedom to rotate an entire component are both essential to this
+argument.
 
 ## 4. Ramification and the global inequality
 
@@ -191,14 +310,15 @@ in $X^{p^e}$ and $e\ge2a$. Hence the contribution of the orbit to $g_p$
 is at least $(p^2-1)f$.
 
 Only $\mathrm{rad}(h)$ and $p\,\mathrm{rad}(h)$ can choose the same
-orbit. Each such $r$ satisfies $r\le ph<p^{f+1}$ since $h\mid p^f-1$.
+orbit. Each such $r$ satisfies $2r\le 2ph<p^{f+1}$ since $h$ is odd and
+divides the even number $p^f-1$.
 Assign $s_{r,p}=2(f+1)$ for the chosen orbit and zero at other primes
 dividing $m$. Give the blocks from §2 zero at every prime dividing $m$.
 The allocations fit even in the case $p=3,f=1$, since
 $$
  4(f+1)\le 2\left\lfloor (p^2-1)f/2\right\rfloor .
 $$
-Different orbits are disjoint. This proves (4) also for the excluded
+Different orbits are disjoint. This proves (4) and (4a) also for the excluded
 blocks and the first inequality in (5) for all primes. At $p\mid m$
 the assigned sum is even by construction, regardless of $v_p(W)$.
 
@@ -209,15 +329,58 @@ $$
  < \prod_p p^{\sum_r s_{r,p}+2\delta_p}
  \le C^2.
 $$
-This proves (1) with the extra factor. In the absence of a square
+Replacing (4) with (4a) gives the same calculation with $r$ replaced
+by $2r-1$ and the strict sign replaced by $\le$. This proves (1)
+with the extra factor. In the absence of a square
 assumption, for each $p\nmid m$ with $v_p(W)$ odd choose one block
 with $s_{r,p}$ odd and remove the union of the chosen blocks.
 For the remaining set $T$, each column sum plus $2\delta_p$ is at most
 $2\lfloor g_p/2\rfloor$. Indeed any originally odd sum lost at least
 one, and an originally even sum could only decrease. When $T$ is
-nonempty this gives $C>(\prod_{r\in T}r)\prod_p p^{\delta_p}$.
+nonempty this gives
+$C\ge(\prod_{r\in T}(2r-1))\prod_p p^{\delta_p}>(\prod_{r\in T}r)\prod_p p^{\delta_p}$.
 In particular even a large odd depth at one simple root accounts
 for only one block in this argument.
+
+### Simultaneous refinement at prime powers in mixed degrees
+
+Suppose the leading ternary digit of $n$ is 2. For **every** $q\mid m$
+with $q\equiv2\bmod3$ one can replace its single factor $2q-1$ in (1) by
+$$
+                         \prod_{j=1}^{2v_q(m)}(2q^j-1).               \tag{5a}
+$$
+Keep the other radical blocks, and restrict any erasures to those other
+blocks. This works even if the chosen primes divide each other's layer
+norms. For instance when $m=q^a$ the exponent of $q$ in the simpler
+lower bound $\prod_{j=1}^{2a} q^j$ is $a(2a+1)$. For $a\ge2$ this
+grows faster in $q$ than (2).
+
+To see this, split the block of $q$ into the conductors $d=q^j$.
+Reduction modulo 3 as in §6 gives $R_d\equiv q\bmod3$ because $3\nmid d$,
+so each conductor has an odd contact. Also $R_d\equiv1\bmod8$ by
+$c_d(3)=c_d(4)$ as $q\ge5$. If $R_d$ is prime to $m$, the calculation
+of (6) applies with $A(1)$ in place of $L/n$ at $q$. Thus all nonzero
+exponents give the same sign and the doubled construction of §3
+gives $(2d-1)^2$ for this conductor, for either sign. A product of
+fields has an element of sign $-1$ by choosing a nonsquare in one factor
+and ones in the others. In the positive case one even gets $(2d+1)^2$.
+
+If $q\nmid A(1)$ but a prime $p\mid m$ divides $R_d$, then $p\ne q$
+and the orbit in §4 has order exactly $d$. It can be chosen by only
+one such refined conductor and at most one unsplit block, of radical
+$pq$. As $2d<p^{f+1}$, the two allocations from §4 still suffice.
+In all cases retain the odd-contact counts at unramified primes so
+that (5) is unchanged.
+
+Finally, if $q\mid A(1)$, use the root 1 at $q$ for **all** the
+refined conductors of this $q$. No other block uses this orbit.
+For $a=v_q(m)$ its available multiplicity is at least $q^{2a}-1$,
+whereas paying $2(j+1)$ for conductor $q^j$ suffices and requires
+$$
+            \sum_{j=1}^{2a}2(j+1)=4a^2+6a\le q^{2a}-1 .
+$$
+The inequality follows by the binomial expansion of $(1+24)^a$.
+This proves (5a) with the same paired exponents in $C$.
 
 ## 5. A single prime-power conductor
 
@@ -343,16 +506,95 @@ contact in either layer contributes at least $2q-1$ separately.
   parity and degree calculations above. Finally
   $n^2(2q-1)>(4n+1)(12n+1)$ for $q\ge29$.
 
-This proves (2). In particular the argument allows an arbitrary number
+This proves (2) for prime roots. In particular the argument allows an arbitrary number
 of other odd contacts when the top has a single odd-degree one. The
 quantity bounded in (2) includes within-layer collisions. It need not
 equal the common divisor of the two layer norms.
+
+### Extension of (2) to all prime-power roots $m=q^a\ge29$
+
+In fact the same threshold holds for every odd prime power in this
+range. Keep $S$ nonsquare and $W$ square. Write $T=(4n+1)(12n+1)$,
+so $T<49n^2$ as $n\ge841$. We give the details because the residue
+degrees in different layers can now differ.
+
+For each $p\in B$ reserve one pair as in §6, of cost at least
+$X^{(u+1)/2}$. If $u>1$, then
+$$
+            X^{(u+1)/2}\ge(2D)^2\,7^{(u-3)/2}
+                         \ge 4n^2/9 .
+$$
+The second inequality follows by induction in steps of two from $u=3$.
+For $|B|\ge3$ the bound $(2n+1)^3$ suffices. For $|B|=2$ any $u>1$
+suffices by multiplication by $2n+1$. Each selection uses disjoint
+places with even total degree in each column.
+
+Here is a useful extra contribution for $q=3$. We have $9<n$ and
+$R_9\equiv5\bmod8$ by $c_9(3)=-3$, $c_9(4)=0$. If $|B|=1$,
+its prime is 1 modulo 8. If $|B|=2$, both primes have the same odd
+residue modulo 8. Except when this residue is 5, no product of a subset
+of $B$ is 5 modulo 8. Thus in these cases some $\ell\notin B$
+has $v_\ell(R_9)$ odd. Pair one odd-degree odd contact there with one
+at another **lower** conductor above $\ell$, possible since the total
+and top valuations are even. This pair contributes at least 19 by the
+argument of §6 with 9 in place of $n$ (the companion degree is at least
+$\mathrm{ord}_3(\ell)$). The contribution is independent of both
+the reserved pairs and extra pairs confined to the top.
+
+For $|B|=2$ with both $u=1$ write $X_i=1+2k_i n$. The $k_i$ are
+distinct and congruent modulo 4. For $q\ne3$ the proof for two primes
+in §7 applies unchanged. For $q=3$ the same minimum $k_1\ge2,k_2\ge6$
+in increasing order holds if both primes are 5 modulo 8. Otherwise
+even $(2n+1)^2$ times the extra 19 suffices.
+
+Now $B=\{p\}$. For $u>1$ use $X\ge8D+1$. If $q\ge5$, then $u\ge5$,
+$D\ge5$ and $64\cdot41^{(u-3)/2}>49u^2$, first at $u=5$ and then
+by induction. If $q=3$, the bound $64n^2/9$ follows as above with
+$8D$ in place of $2D$, and the extra 19 applies.
+
+Suppose $u=1$. We have $X\equiv1\bmod 8n$. An additional odd-degree
+odd contact in the top requires an additional pair there, contributing
+at least $2n+1$. For $q=3$ use $X\ge8n+1$ and the extra 19.
+For $q\ne3$ we have $X\ge16n+1$ since $8n+1$ is divisible by 3, and
+the additional pair costs at least $4n+1$, also by reduction modulo 3.
+
+In the remaining case the top has exactly one odd-degree odd contact.
+Its field has size $X\equiv1\bmod8$. The constant sign in (7) permits
+the doubled construction of §3 for **either** sign, giving
+$X\ge(2n-1)^2$. A further factor of at least 13 suffices for $T$.
+For $q=3$ use the extra 19. For $q\ge5$, the reserved pair cannot be
+the only contacts by (3) and §3. Any additional even-degree contact
+costs at least $2q-1$ and any additional pair of odd-degree contacts
+costs at least $2q+1$. This proves the claim for $q\ge7$.
+
+For $q=5$, the only possible additional cost below 13 is 11. Indeed
+a half-degree power of an even-degree place is $-1\bmod 5$, and 9
+is excluded by $3\nmid W$. A pair of odd-degree places costing 11
+must be two degree-one places above 11 in conductor 5 because
+$25\nmid 10$. To rule out precisely this case, let $t$ be the largest
+power of 11 up to $n$. Modulo 11 the polynomial $A$ is a nonzero
+scalar times $H_k(X^t)$ with $H_k=\sum_{i=1}^k X^i/i$ and
+$k=\lfloor n/t\rfloor$. On roots of order 5, $X^t=X$.
+For $k=1,\ldots,10$ the primitive fifth roots where $H_k$ vanishes are
+
+| $k$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| roots | ∅ | 9 | 3 | 5 | 4 | ∅ | 3 | ∅ | 3, 9 | ∅ |
+
+The only pair has
+$(\frac{1-3}{11})(\frac{1-9}{11})=+1$. Erase the reserved pair
+after aligning its projections of order 5. The two remaining contacts
+would have to give $-1$ for **every** exponent in (3), so choose the
+exponent undoing the rotation at 5. This is impossible. This completes
+the extension, including all cases $q=3,5$.
 
 ## 8. Checks and first open goal
 
 [OddContactCost.lean](../../Yamamura/Research/OddContactCost.lean)
 proves the counting step (§3), the numerical allocation inequality
-and the product implication (§4). Its `Block` hypotheses specify the
+and the product implication (`4). The doubled calculation uses
+`projective_card` with reciprocals of the differences and `weighted_le`
+with weights $2r-1$. The double product in (4b) uses `component_even`. The `Block` hypotheses specify the
 finite ring and signs, or the bounds at a ramified orbit.
 [OddContactGalois.lean](../../Yamamura/Research/OddContactGalois.lean)
 applies the small-product implication to the actual absolute conductor
@@ -392,14 +634,18 @@ are included separately. In particular $m=21$ has at least three
 distinct odd valuations by §4.
 
 At $m=117$, the whole gcd modulo 3 is $(X-1)^{80}$, testing the
-ramified root 1 in §4. Five separate finite-field controls test the
-injection, including both constant signs. These examples lie outside
-the residual range and do not address its size.
+ramified root 1 in §4. Five finite-field controls test the injection, including both
+constant signs. Six more check the projected sets and every ordered
+pair, including products of two fields at orders 5, 7, 9, 15 and 21
+where neither character is constant on the initial differences. The
+ten rows for 11 in §7 are exhausted directly. These finite-field
+controls make no claim of harmonic contacts. All tested $m$ lie
+outside the residual range and do not address its size.
 
 **Open.** For a residual root one still needs to contradict the
 necessary lower bound or obtain a witness by another argument. In
-particular, for a prime root with $S$ nonsquare, it would suffice to
+particular, for a prime-power root of size at least 29 with $S$ nonsquare, it would suffice to
 bound $C$ below the threshold (2), including primes larger than $n$
-and multiple roots in the same layer. If $S$ is square, a lower-layer
+and multiple roots in the same layer. For a prime root with $S$ square, a lower-layer
 odd valuation suffices, but its existence is open. Neither `odd-prime-witness`
 nor `odd-composite-witness` is discharged here.

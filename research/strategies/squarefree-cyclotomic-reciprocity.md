@@ -194,3 +194,51 @@ $3(1+2^n)$ up to squares. The divisor recursion was compared against
 1,072 direct polynomial evaluations for $d\le120$. There were 35
 negative full-product signs, first at $595\,263\,744\,149$.
 This is a nonresidual control. These finite calculations are outside Lean.
+
+### A two-band certificate for every conductor at this same degree
+
+[check_squarefree_full_rank.py](../../Yamamura/Research/check_squarefree_full_rank.py)
+tests the stronger statement that **all 728** actual factors $R_d(n)$,
+$d\mid n$, $d>1$, are independent even after deleting the valuation
+rows at every prime $\le60\,000$. It takes the same Python and SymPy
+versions and no inputs.
+
+~~~sh
+python3 Yamamura/Research/check_squarefree_full_rank.py
+~~~
+
+Work over $\mathbb F_2$, encoding a negative quadratic symbol by 1.
+Use a column for each of the 6,057 primes up to the cutoff and one for
+each of the 728 products $V_d=\prod_{e\mid d,\ e>1}R_e(n)$.
+In increasing index order the change from factors to products is
+unitriangular. In Band 2 the column of $V_d$ is the character of
+$3(1+2^d)$, since the product of the corresponding atoms is
+$(1+2^d)/3$. All symbols on the selected rows are nonzero.
+In Band 1 all $V_d$ are square units. The two lists of primes below
+are consecutive starting just above the indicated lower endpoint.
+
+| Band | Lower endpoint | Last prime | Rows | Cumulative rank |
+|---|---:|---:|---:|---:|
+| 2 | $n/3$ | 595,263,935,351 | 7,200 | 6,775 |
+| 1 | $n/2$ | 892,895,617,123 | 32 | 6,785 |
+
+The initial deficit is **forced**. For
+$d=3,5,7,9,11,13,15,21,25,33$, all primes occurring to odd
+valuation in $3(1+2^d)$ lie below the cutoff. Thus in Band 2 each
+of these ten different product columns equals a specified sum of
+small-prime columns. The rank computation shows these relations span
+the entire kernel of the first 7,200 rows. The restriction of the
+next 32 rows to these ten relations has rank ten. The check verifies
+both ranks, the relations on every Band 2 row, and the cumulative
+rank. It also verifies that the Band 2 product columns alone have rank
+728. For speed it uses tables of squares and quadratic reciprocity on
+the small-prime columns, comparing with Euler's criterion at both ends
+of each sample.
+
+A nonempty subproduct with even valuations outside the cutoff would
+be a square times a product of the small primes, by positivity. This
+would give a nonzero kernel vector on the combined matrix. Hence there
+are 728 independent valuation columns outside the cutoff. This proof
+is for this one degree. It does not identify the large valuation primes
+with the character probes, or yield a uniform lower bound on rank at
+residual roots.

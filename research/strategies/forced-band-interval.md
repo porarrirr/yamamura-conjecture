@@ -93,8 +93,10 @@ least significant word first. Zero requires a proof that $1+Uj$
 is a nonsquare modulo $r$. A positive word encodes $256p+e$.
 The checker verifies the band, the period and the quadratic character
 by integer modular powers. To check primality, it verifies
-$5\le p\le6201^2$ and $\gcd(p,6201!)=1$. A composite would have
-a divisor in $[2,6201]$. For negative character it checks nonvanishing
+$5\le p\le b^2$ and $\gcd(p,b!)=1$. Here $b$ is 9, 79 or 6201
+according as $p\le81$, $81<p\le6241$ or $p>6241$. A composite
+would have a divisor in $[2,b]$. The smaller cutoffs avoid including
+the candidate prime itself in the factorial. For negative character it checks nonvanishing
 as well as failure of Euler's square test. The proof of correctness
 uses Fermat's theorem only after establishing primality.
 
@@ -117,7 +119,7 @@ for k in 328 402 863 2196 2449; do
     python3 Yamamura/Research/check_forced_band_interval.py --k "$k" --write ".lake/steps$k.txt"
 done
 python3 Yamamura/Research/check_forced_band_interval.py --k 328 --lean-rows .lake/rows328.lean
-sed -n '/^-- BEGIN GENERATED TABLE$/,/^-- END GENERATED TABLE$/p' \\
+sed -n '/^-- BEGIN GENERATED TABLE$/,/^-- END GENERATED TABLE$/p' \
     Yamamura/Research/ForcedWindow328.lean | sed '1d;$d' | cmp - .lake/rows328.lean
 lake build Yamamura.Research.ForcedWindow328
 python3 -m unittest discover -s tests
@@ -153,8 +155,10 @@ The final $U$ has 6,538 bits and $\lfloor U/H\rfloor=2867$.
 
 ## What is missing
 
-There is no guarantee of the first step, much less continued growth,
-at an arbitrary dyadic index. In particular the band condition
+[A growing obstruction](../failures/bounded-first-multiplier.md) shows
+that no bounded first multiplier works for all indices, even with
+subdivision of the quarter. Any uniform argument using this induction
+must address the initial step as well as subsequent growth. In particular the band condition
 depends on that index even when $U,r,p$ are fixed. The next
 pointwise problem is to force a divisor larger than the interval
 endpoint for every remaining index, or to handle the surviving roots

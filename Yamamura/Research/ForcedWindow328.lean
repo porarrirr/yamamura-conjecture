@@ -53,14 +53,16 @@ private theorem negative_sound {p a : ℕ} (hp : p.Prime)
   simpa only [ZMod.val_natCast, ZMod.val_one, Nat.mod_eq_of_lt (power_lt hp.pos _ _ _)]
     using congrArg ZMod.val hv
 
-private theorem prime_sound {p : ℕ} (hp : 5 ≤ p) (hb : p ≤ 6201^2)
-    (hg : p.gcd (Nat.factorial 6201) = 1) : p.Prime := by
+private def bound (p : ℕ) : ℕ :=
+  if p ≤ 81 then 9 else if p ≤ 6241 then 79 else 6201
+
+private theorem prime_sound {p : ℕ} (hp : 5 ≤ p) (hb : p ≤ (bound p)^2)
+    (hg : p.gcd (Nat.factorial (bound p)) = 1) : p.Prime := by
   refine Nat.prime_def_le_sqrt.mpr ⟨by omega, fun j hj hle hd => ?_⟩
-  have hsq := Nat.le_sqrt.mp hle
-  have hi : j ≤ 6201 := by
-    by_contra! hj'
-    have := Nat.mul_le_mul (show 6202 ≤ j by omega) (show 6202 ≤ j by omega)
-    omega
+  have hi : j ≤ bound p := by
+    rw [pow_two] at hb
+    exact Nat.le_of_not_gt fun h =>
+      (Nat.not_lt_of_ge ((Nat.le_sqrt.mp hle).trans hb)) (Nat.mul_self_lt_mul_self h)
   have := Nat.dvd_gcd hd (Nat.dvd_factorial (by omega : 0 < j) hi)
   rw [hg, Nat.dvd_one] at this
   omega
@@ -72,7 +74,7 @@ private def test (U r j code : ℕ) : Bool :=
     let p := code/256
     let e := code%256
     let z := power p 2 26 (U%(p-1))
-    5 ≤ p && p ≤ 6201^2 && p.gcd (Nat.factorial 6201) == 1 &&
+    5 ≤ p && p ≤ (bound p)^2 && p.gcd (Nat.factorial (bound p)) == 1 &&
       0 < e && 2*p^e ≤ A && H ≤ 3*p^e &&
       power p z 10 r == 1 && negative p (3*(1+2*power p z 10 j))
 
@@ -86,7 +88,7 @@ private theorem test_sound {U r j code : ℕ} (hr : r.Prime)
     apply negative_sound hr hc
     refine ⟨(a : ZMod r), ?_⟩
     change (1+U*j)%r = a^2%r at h
-    simpa only [ZMod.natCast_mod, Nat.cast_pow, pow_two] using
+    simpa only [ZMod.natCast_mod, pow_two, Nat.cast_mul] using
       congrArg (fun x : ℕ => (x : ZMod r)) h
   · let p := code/256
     let e := code%256
@@ -130,8 +132,9 @@ private theorem block_sound {U r i data : ℕ} (hr : r.Prime)
 
 private theorem cover {U r : ℕ} (data : ℕ) (hr : r.Prime)
     (h : block U r (r-1) data = true) : Covers A H U r :=
-  ⟨hr.pos, fun j hj hjr => block_sound hr h j hj (by omega)⟩
+  ⟨hr.pos, fun j hj hjr => block_sound (i := r-1) hr h j hj (by omega)⟩
 
+set_option exponentiation.threshold 512
 set_option maxRecDepth 50000
 set_option maxHeartbeats 2000000
 

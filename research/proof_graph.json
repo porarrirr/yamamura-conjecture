@@ -251,6 +251,14 @@
       ],
       "linked": [],
       "evidence": "[根拠と適用範囲](research/strategies/forced-band-interval.md)"
+    },
+    "forced-bounded-start": {
+      "title": "全ての十分大きい二進区間で 8 から有界な倍率で整除を強制できるという主張",
+      "issue": 871,
+      "state": "refuted",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[根拠と適用範囲](research/failures/bounded-first-multiplier.md)"
     }
   }
 }

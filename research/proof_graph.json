@@ -77,6 +77,82 @@
       "module": "Yamamura.Research.TruncatedLogConductorProduct",
       "declaration": "Yamamura.Research.TruncatedLogConductorProduct.discr_not_isSquare_of_odd_conductorProduct"
     },
+    "mixed-mersenne": {
+      "title": "j > 6 で 2ʲ−1 に奇付値を持つ原始素数を得る外部定理を Lean に接続する",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[Granville の定理と特殊化 §2](research/strategies/mixed-divisors.md)"
+    },
+    "mixed-band-supply": {
+      "title": "符号付きの非平方整数を大きさ 3ᴮ まで第1・第2帯域で検出する入力（B は次数に依存）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[素数分布の仮定と範囲 §4](research/strategies/mixed-divisors.md)"
+    },
+    "mixed-atoms": {
+      "title": "MersenneInput から重複素因数も許す奇数 d > 1 の Φ_d(−2) の独立性を導く",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "mixed-mersenne"
+      ],
+      "linked": [],
+      "module": "Yamamura.Research.MixedDivisors",
+      "declaration": "Yamamura.Research.MixedDivisors.independent"
+    },
+    "mixed-residue": {
+      "title": "第2帯域で d > 2 の各導手終結式を Φ_d(−2) と共通の定数の φ(d) 乗で計算",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.MixedDivisors",
+      "declaration": "Yamamura.Research.MixedDivisors.second_residue"
+    },
+    "mixed-product": {
+      "title": "MersenneInput と第2帯域の検出仮定から合計 φ(d) ≤ B の空でない奇導手積の非平方性を導く",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "mixed-atoms",
+        "mixed-residue",
+        "mixed-band-supply"
+      ],
+      "linked": [
+        "mixed-atoms",
+        "mixed-residue"
+      ],
+      "module": "Yamamura.Research.MixedDivisors",
+      "declaration": "Yamamura.Research.MixedDivisors.nonsquare"
+    },
+    "mixed-overlap": {
+      "title": "二帯域と MersenneInput を仮定し、判別式が平方なら合計 φ(d) ≤ B の各部分積と補積は 3ᴮ を超える平方自由部分を共有",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "mixed-product",
+        "mixed-band-supply"
+      ],
+      "linked": [
+        "mixed-product"
+      ],
+      "module": "Yamamura.Research.MixedDivisors",
+      "declaration": "Yamamura.Research.MixedDivisors.overlap"
+    },
+    "mixed-rank": {
+      "title": "指定した奇平方の導手の独立な本数を τ(m²) で下から評価し、合計 φ(d) の制限による損失を決定",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "mixed-overlap"
+      ],
+      "linked": [],
+      "evidence": "[仮定・証明案と計算 §§4–6](research/strategies/mixed-divisors.md)"
+    },
     "odd-conductor-reduction": {
       "title": "残余集合での全導手積の奇付値を仮定して全奇平方（m ≥ 3）を解く",
       "issue": 1,

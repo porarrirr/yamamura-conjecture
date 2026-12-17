@@ -93,6 +93,113 @@
       "module": "Yamamura.Research.OddSquareConductor",
       "declaration": "Yamamura.Research.OddSquare.symmetric_of_conductor_witness"
     },
+    "odd-atom-source": {
+      "title": "(2ᵈ+1)/3 の奇付値を持つ特性素因数を全奇数 d>1 で供給する（Granville の定理1）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/odd-atom-transfer.md)"
+    },
+    "odd-atom-family": {
+      "title": "特性素因数を仮定して、重複素因数も許す相異なる奇指数の Φ_d(−2) の非空積を分離",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "odd-atom-source"
+      ],
+      "linked": [],
+      "module": "Yamamura.Research.OddAtomTransfer",
+      "declaration": "Yamamura.Research.OddAtomTransfer.independent"
+    },
+    "odd-seed-family": {
+      "title": "特性素因数を仮定して、相異なる奇指数の (2ᵈ+1)/3 の非空積を分離",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "odd-atom-source"
+      ],
+      "linked": [],
+      "module": "Yamamura.Research.OddAtomTransfer",
+      "declaration": "Yamamura.Research.OddAtomTransfer.seed_independent"
+    },
+    "common-odd-supply": {
+      "title": "同一区間の全奇平方の全導手で特異素数を一括除去し、小さい非平方を同時に検出する素数集合を与える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/odd-atom-transfer.md)"
+    },
+    "two-band-packets": {
+      "title": "共通の二帯域の素数と非平方の補助積から複数次数の導手積の小さい捻りを排除",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "common-odd-supply"
+      ],
+      "linked": [],
+      "module": "Yamamura.Research.OddAtomTransfer",
+      "declaration": "Yamamura.Research.OddAtomTransfer.separate"
+    },
+    "two-band-degrees": {
+      "title": "共通の二帯域の素数と特性素因数から相異なる奇数次数の全導手積を分離",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "odd-seed-family",
+        "two-band-packets"
+      ],
+      "linked": [
+        "odd-seed-family",
+        "two-band-packets"
+      ],
+      "module": "Yamamura.Research.OddAtomTransfer",
+      "declaration": "Yamamura.Research.OddAtomTransfer.across_degrees"
+    },
+    "two-band-discriminants": {
+      "title": "全導手積の分離を相異なる奇平方次数の判別式の積に移す",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "two-band-degrees"
+      ],
+      "linked": [
+        "two-band-degrees"
+      ],
+      "module": "Yamamura.Research.OddAtomTransfer",
+      "declaration": "Yamamura.Research.OddAtomTransfer.discriminants"
+    },
+    "last-degree-transition": {
+      "title": "最後の次数だけが第2帯域に入る素数で、それ以前の任意の導手積との相殺を排除",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OddAtomTransfer",
+      "declaration": "Yamamura.Research.OddAtomTransfer.last_degree"
+    },
+    "transition-exceptions": {
+      "title": "二次指標の GRH の下で小さい導手の積を過去の全導手から分離できない根を評価",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "odd-atom-family",
+        "last-degree-transition"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/odd-atom-transfer.md)"
+    },
+    "transition-control": {
+      "title": "連続32奇数根で10,000超の素数に限っても全4,306導手の平方類が次数をまたいで独立",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "last-degree-transition"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/odd-atom-transfer.md)"
+    },
     "first-band-finite": {
       "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
       "issue": 872,

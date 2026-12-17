@@ -23,6 +23,11 @@
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
+| 第3帯域で位数 3 のずれが生む二つの Lucas トレースはともに y²−3y−27=0 を満たす (`third-cubic-trace`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddSquare.ThirdBandCubicTrace.trace` | — |
+| スカラーの判定が 9 になるときも第3帯域で位数 3 のずれから検出する条件 (`third-cubic-detects`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddSquare.ThirdBandCubicTrace.detects` | `third-cubic-trace` (参照確認済み) |
+| 3h が p²−1 を割るとき位数 3 の判定を全ての p 冪倍へ移して対称群を証明 (`third-cubic-tower`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddSquare.ThirdBandCubicTrace.tower` | `third-cubic-detects` (参照確認済み) |
+| 3 の倍数 2,568,543 とその全ての 23 冪倍の判別式非平方性と対称群 (`third-cubic-23`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddSquare.ThirdBandCubicTrace.example23` | `third-cubic-tower` (参照確認済み) |
+| 指定した根で 3 進付値を固定し、2 進付値に上限を課さずに第3帯域の素数を選ぶ (`third-cubic-supply`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [第3帯域の三次のずれ](research/strategies/third-band-cubic-trace.md) | `third-cubic-tower` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |
 | 全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値 (`odd-residual-iff`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_iff_residual` | — |
 | 全導手積の奇付値から奇平方次数の判別式非平方性を導く (`conductor-odd`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.TruncatedLogConductorProduct.discr_not_isSquare_of_odd_conductorProduct` | — |

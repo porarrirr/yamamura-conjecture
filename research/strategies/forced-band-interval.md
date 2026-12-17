@@ -1,26 +1,35 @@
-# An entire dyadic interval by successively forcing divisors of the degree minus one
+# Six entire dyadic windows by forcing divisors of the degree minus one
 
 For [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870)
 and [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871).
-This is a finite arithmetic proof candidate. It uses no GRH, no
+The argument is finite. It uses no GRH, no
 assumption on prime distribution and no prescribed congruence on
-the root beyond oddness. The large certificate is checked in Python.
+the root beyond oddness. All six certificates are checked in Python.
 The [Lean module](../../Yamamura/Research/ForcedBandInterval.lean)
-separates the general induction and the first three steps from the
-remaining computation.
+proves the general induction and the first three steps for $k=6525$.
+[Window328](../../Yamamura/Research/ForcedWindow328.lean) supplies
+the whole computation for $k=328$ in Lean. The other five numerical
+certificates are proof candidates outside Lean.
 
 ## Statement
 
-For every positive odd $m$ in
-$$
-                   2^{6525}\le m^2<2^{6526}
-$$
+For each $k$ in the table and every odd $m$ with $2^k\le m^2<2^{k+1}$,
 the discriminant of the truncated logarithm is nonsquare and its
 Galois group is the symmetric group. Put
 $$
-             A=6\cdot2^{6523},\qquad H=7\cdot2^{6523}.
+             A=6\cdot2^{k-2},\qquad H=7\cdot2^{k-2}.
 $$
-In the difficult quarter $A\le m^2<H$, one of **6,143** listed
+
+| $k$ | steps | admissible nonzero digits | distinct primes | largest prime | final $U$ bits | $\lfloor U/H\rfloor$ |
+|---:|---:|---:|---:|---:|---:|---:|
+| 328 | 51 | 3,375 | 285 | 38,447,813 | 334 | 20 |
+| 402 | 66 | 4,121 | 361 | 12,852,001 | 411 | 284 |
+| 863 | 120 | 16,136 | 801 | 236,293,201 | 873 | 406 |
+| 2196 | 251 | 88,568 | 2,005 | 496,215,721 | 2,202 | 27 |
+| 2449 | 269 | 110,852 | 2,286 | 190,943,773 | 2,451 | 2 |
+| 6525 | 625 | 665,403 | 6,143 | 586,037,813 | 6,538 | 2,867 |
+
+Consider $k=6525$. In the difficult quarter $A\le m^2<H$, one of **6,143** listed
 primes $p\le586037813$ detects $m$. The prime may depend on $m$.
 The same prime gives nonsquare discriminant and symmetric group at
 all degrees $(mp^i)^2$, $i\ge0$. There are more than $6\cdot10^{980}$
@@ -60,6 +69,8 @@ we deduce an increasingly large divisor of $n-1$ under
 the assumption of failure. A large final divisor alone would be
 useless without checking all the intervening steps.
 
+Here is the start for $k=6525$.
+
 | step | input $U$ | $r$ | nonzero digits | primes | output |
 |---:|---:|---:|---|---|---:|
 | 1 | 8 | 2 | 1 | 257 | 16 |
@@ -72,7 +83,27 @@ $m^2$ has to be expanded. In the [Lean source](../../Yamamura/Research/ForcedBan
 the propositions are named `Covers` and `Forced`. A chain to the upper
 endpoint implies the detection, tower and whole dyadic conclusions
 by `Forced.detect`, `Forced.tower` and `Forced.dyadic`.
-The numerical input after 144 is **outside** Lean.
+The numerical input after 144 for $k=6525$ is **outside** Lean.
+
+## Checking the full 328 window in the kernel
+
+For $k=328$, each of the 51 multipliers is prime. In `Window328`,
+each block has one 34-bit word for each digit from $r-1$ down to 1,
+least significant word first. Zero requires a proof that $1+Uj$
+is a nonsquare modulo $r$. A positive word encodes $256p+e$.
+The checker verifies the band, the period and the quadratic character
+by integer modular powers. To check primality, it verifies
+$5\le p\le6201^2$ and $\gcd(p,6201!)=1$. A composite would have
+a divisor in $[2,6201]$. For negative character it checks nonvanishing
+as well as failure of Euler's square test. The proof of correctness
+uses Fermat's theorem only after establishing primality.
+
+Each block has its own proof by `decide +kernel`. The table may be
+regenerated in Python. No fact about the generator, its runtime, or
+the Python checker is a premise of `Window328.chain` or `Window328.result`.
+The chain forces a 334-bit modulus. The general dyadic theorem
+then discharges the full interval, including roots divisible by
+a witness prime.
 
 ## Reproduction
 
@@ -82,15 +113,21 @@ On CPython 3.12.16, standard library only, run the following commands from the r
 mkdir -p .lake
 python3 Yamamura/Research/check_forced_band_interval.py --write .lake/steps.txt
 python3 Yamamura/Research/check_forced_band_interval.py --read .lake/steps.txt
-lake build Yamamura.Research.ForcedBandInterval
+for k in 328 402 863 2196 2449; do
+    python3 Yamamura/Research/check_forced_band_interval.py --k "$k" --write ".lake/steps$k.txt"
+done
+python3 Yamamura/Research/check_forced_band_interval.py --k 328 --lean-rows .lake/rows328.lean
+sed -n '/^-- BEGIN GENERATED TABLE$/,/^-- END GENERATED TABLE$/p' \\
+    Yamamura/Research/ForcedWindow328.lean | sed '1d;$d' | cmp - .lake/rows328.lean
+lake build Yamamura.Research.ForcedWindow328
 python3 -m unittest discover -s tests
 python3 scripts/verify.py --report .lake/forced.json
 ```
 
 Each certificate line consists of $r$ and the primes for that step.
-Its generated text has SHA-256
+For $k=6525$ (the default) the generated text has SHA-256
 `716a69d1a967165fdb5fe5460390c70ff005d5bdebf7090b9c42312ca682df00`.
-The first eleven small lists are embedded in the
+For this index the first eleven small lists are embedded in the
 [script](../../Yamamura/Research/check_forced_band_interval.py).
 They were found by scanning small primes, grouping by the order
 of 2 and testing which digits could still occur. Their product

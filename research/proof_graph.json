@@ -122,6 +122,24 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "carmichael-inverse": {
+      "title": "奇数根 m の正規化指数が小さい場合に素因数を復元し、重みで候補数を制限する",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[正規化した指数と逆向きの列挙](research/strategies/carmichael-exception-list.md)"
+    },
+    "carmichael-support": {
+      "title": "単元群の指数に応じて上位導手の素数を制限し、余因子と根の例外数を同時に評価する",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "carmichael-inverse"
+      ],
+      "linked": [],
+      "evidence": "[正規化した指数と逆向きの列挙](research/strategies/carmichael-exception-list.md)"
     }
   }
 }

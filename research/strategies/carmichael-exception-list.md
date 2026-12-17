@@ -1,0 +1,240 @@
+# 単元群の指数から相殺候補の多い奇数根を逆に列挙する
+
+[#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) の合成数根に関する数学的証明案。
+[有限探索の Lean ファイル](../../Yamamura/Research/CarmichaelExceptionList.lean) ・
+[整数検算](../../Yamamura/Research/check_carmichael_exception_list.py)
+
+## 1. 結論
+
+奇数 $m>1$, $n=m^2$, $L_n=\operatorname{lcm}(1,\ldots,n)$ とする。
+$F_n=1+\sum_{i=1}^n X^i/i$ とし、$1<d\mid n$ で
+$R_d=\operatorname{Res}(\Phi_d,L_n F_n)$ を考える。導手を変えても次数と定数項は固定する。
+$\lambda$ を Carmichael 関数とし
+$$
+ T(m)=\lambda(m^2)/m,\qquad I(d)=\varphi(d)/\lambda(d)
+$$
+と置く。奇数根では $T(m)$ は正整数である。
+
+$1\le B\le m$, $1\le C\le m$ とする。次の二集合の和集合を $P_m(B,C)$ と書く。
+
+* ある $d\mid n$, $d>1$, $n/d\le B$ について $R_d$ を割る素数 $p\le n$。偶付値を含む。
+* $p>n$ で、これらの導手の**いずれか**について $p\operatorname{ord}_d(p)\le Cn$ となる素数。終結式の整除を要しない。
+
+根ごとに、零点の仮定なしで
+$$
+       \#P_m(B,C)\le m^{o(1)}\big(m^{7/8}+BCm/T(m)\big).                 \tag{1}
+$$
+より正確には第2項の代わりに $Cn/\min_{d}\lambda(d)$ を使える。
+ここでの最小値は対象の導手のみで取る。
+
+任意の固定 $0\le\rho<1$ と $k\le(\log X)^\rho$ に対して
+$$
+ \#\{m\le X:m\text{ odd},\ \omega(m)\le k,\ T(m)\le Y\}
+                 \le Y X^{\rho+o(1)}\quad(1\le Y\le X).                 \tag{2}
+$$
+$k=(\log X)^{o(1)}$ なら右辺を $YX^{o(1)}$ にできる。
+この上界を持つ上位集合は $T(m)$ の上限から生成できる。
+
+したがって $X/2<m\le X$ で $\omega(m)\le k$, $B=X^\beta,C=X^\gamma$ とし、
+$\beta,\gamma\ge0$, $0<\eta\le1/8$, $\beta+\gamma+\eta+\rho<1$ とする。
+$T(m)\le X^{\beta+\gamma+\eta}$ のリストを除くと
+$$
+    \sum_{p\in P_m(B,C)}\log p \le X^{1-\eta+o(1)}.                     \tag{3}
+$$
+除いた根は $X^{\beta+\gamma+\eta+\rho+o(1)}$ 個以下である。
+指数は全て固定とする。特に固定個の素因数なら任意の $\beta+\gamma<1$ に届く。
+$B=\sqrt X$, $C=1$, $\eta=1/8$ では例外を $X^{5/8+o(1)}$ 個に限る。
+
+[PR #1007 §7](https://github.com/porarrirr/yamamura-conjecture/blob/2ee3d3cd71fcf8a859dcefb2a858d1a2376d0500/research/strategies/compressed-fourier.md)
+の $\beta<2^{1-k}$ は全ての根が対象である。ここでは根ごとに検査できる条件と引き換えに範囲を広げる。
+[#1008](https://github.com/porarrirr/yamamura-conjecture/pull/1008) の境界での障害とも両立する。
+リストは相殺を排除できなかった根の上位集合であり、残余条件を満たす根のリストではない。
+
+## 2. 正規化指数による生成と個数
+
+奇素数 $r$, $r^a\parallel m$ について
+$r^a\mid r^{2a-1}(r-1)=\lambda(r^{2a})\mid\lambda(m^2)$ なので $m\mid\lambda(m^2)$。
+いま $T(m)=t$ と固定する。$m$ の異なる素数を小さい順に読む。
+次の素数 $p$ より前の素数冪の積を $u$ とすれば、$p-1\mid tm$ で
+$m/u$ の素因数は全て $p$ 以上だから
+$$
+                         p-1\mid tu.                                   \tag{4}
+$$
+従って $u=1$ から始め、$d\mid tu$ と $1\le a\le E=\lfloor\log_2 X\rfloor$ を取り、
+$u(d+1)^a\le X$ ならその積を次の候補にする。各段で元の $u$ も残す。
+$t=1,\ldots,\lfloor Y\rfloor$ の各々で $k$ 段後の和集合を取れば (2) の全根が含まれる。
+
+実装では $p=d+1$ が奇素数かつ直前の素数より大きい場合に絞り、
+$p^{a-1}\mid t$ を課してよい。これは $p^{2a-1}\mid tm$ から従う。
+逆に、これらを各段で満たした積 $v$ は $T(v)\mid t$ を満たす。
+実際 $p-1\mid tu$ と $p^{a-1}\mid t$ から $p^{2a-1}(p-1)\mid tv$。
+全ての $p^a\parallel v$ について最小公倍数を取ればよい。
+最後に $T(v)=t$ のときだけ出力する。こうすれば重複しない。
+
+$0<\sigma<1$ とし、$w(v)=v^{-\sigma}$ ($v\ge1$), $w(0)=0$ とする。
+$A=\max_{1\le z\le YX}\sum_{d\mid z}w(d)$ とすれば、各 $u$ の子の重みの和は
+$EA w(u)$ 以下である。各段の全重みは元の候補も数えて高々 $1+EA$ 倍。
+各根の重みは $X^{-\sigma}$ 以上だから、個数は
+$$
+                     Y X^\sigma(1+EA)^k                                \tag{5}
+$$
+以下である。これは枝を絞る前から成立する。
+$z\le X^2$ なら $\omega(z)\ll\log X$ であり、相異なる素数を小さい順に $r_j$ と書けば
+$$
+ \log\sum_{d\mid z}d^{-\sigma}
+ \le \sum_{r\mid z,\ r\text{ prime}}-\log(1-r^{-\sigma})
+ \ll_\sigma \sum_{j\le\omega(z)}(j+1)^{-\sigma}
+ \ll_\sigma (\log X)^{1-\sigma}.
+$$
+従って任意の固定 $\sigma>\rho$ で $k\log(1+EA)=o(\log X)$。
+$\sigma$ を $\rho$ に近付けると (2) になる。$k=(\log X)^{o(1)}$ のときは
+任意の固定 $\sigma>0$ を使える。この議論で根ごとに $X^{o(1)}$ 個の選択を
+$k$ 回掛けてなお $X^{o(1)}$ とする必要はない。
+
+## 3. 導手を固定した位数の計数
+
+$D=n/d$ とする。法 $n$ から法 $d$ への単元の還元は全射である。
+その核の位数は $K=\varphi(n)/\varphi(d)\le D$。
+$\lambda(n)\mid K\lambda(d)$ だから
+$$
+ I(d)\le I(n)\le m/T(m),\qquad n/\lambda(d)\le Dm/T(m).                \tag{6}
+$$
+ここで $D$ が $K$ の倍数とは限らない。例えば $m=15,d=9$ では $D=25,K=20$ であり、
+$\lambda(225)=60$ は $25\lambda(9)=150$ を割らない。
+[PR #1000 §1](https://github.com/porarrirr/yamamura-conjecture/blob/82fdc71cd1057002413693d386417df299f28d44/research/strategies/upper-square-root-energy.md)
+の位数条件を導手 $d$ のままで用いる。
+$p\le n$, $p\nmid n$, $p\mid R_d$ なら、$p^e\le n<p^{e+1}$ として
+$f=\operatorname{ord}_d(p)<j=\lfloor n/p^e\rfloor<p$。
+実際 $L_n F_n$ の還元は非零定数と $(\sum_{i=1}^j X^i/i)^{p^e}$ の積。
+原始 $d$ 乗根での消滅から、零根を除いた次数 $j-1$ の多項式に次数 $f$ の因子がある。
+よって $pf\le n$ である。$p\mid n$ は別途 $\omega(m)$ 個以内である。
+
+### 素数の積だけを使う上界
+
+位数を $f$ と固定する。有限可換群には指数と同じ位数の元があり、それが生成する部分群の
+各剰余類には $f$ 乗して 1 となる元が高々 $f$ 個ある。従って全体で高々 $If$ 個 ($I=I(d)$)。
+$p\le n$ の上記の素数を $M$ 個とすると、$n/f$ までの整数と
+$(n/f)^2$ までの二素数の積をそれぞれ数えて
+$$
+ M\le I(f+D),\qquad M(M+1)f\le 2I(f^2+nD).
+$$
+同じ素数を二度使うことを許し、順序を除くと一意分解から積は全て異なる。
+$f^2<n$ だから $M\le 2ID$ または $M^3\le 8I^2 nD$。
+一方 $p>n$, $pf\le Cn$ なら $(n,Cn/f]$ で各剰余を高々 $CD/f$ 回数えればよい。
+実際 $n$ は $d$ の倍数で、各剰余の出現回数は $1+CD/f-D$ 以下である。
+従ってこちらは高々 $ICD$ 個でよい。
+位数と導手の選択は $\tau(\varphi(d)),\tau(n)\le m^{o(1)}$ 通りなので、
+$\#P_m(B,C)\le m^{o(1)}(BC I(n)+(m^2 B I(n)^2)^{1/3})$。
+以下では第1項と別の誤差を得る。
+
+### 短い区間の分布を使う上界
+
+#1007 §§2–4 の計数で、主項を実際の $\lambda(d)$ に応じて残す。
+任意の $Z\ge1$ に対して
+$$
+ \#\{x\ge1:(x,d)=1,\ x\operatorname{ord}_d(x)\le Zn\}
+ \le m^{o(1)}(Zn/\lambda(d)+m^{7/8}).                                  \tag{7}
+$$
+$d$ の各素因数 $r$ で $r^b\parallel d$ とし、$f_r=\operatorname{ord}_r(x)$,
+$j_r=\min(b,v_r(x^{f_r}-1))$ とする。$x=1$ では $j_r=b$。
+$B_r=r^{b-j_r}$, $B_0=\prod B_r$, $Q=d/B_0$, $H=\prod f_r$ と置く。
+奇素数での付値の持ち上げより $F=\operatorname{ord}_d(x)=\operatorname{lcm}_r(f_r B_r)$。
+この分類の個数は $\prod_{r\mid d} b\tau(r-1)=m^{o(1)}$ 以下。
+実際 $\prod b\le\tau(d)$ で、任意の固定 $\epsilon>0$ について
+$\prod\tau(r-1)\le C_\epsilon^{\omega(d)}d^\epsilon$,
+$\omega(d)=O(\log m/\log\log m)$ を使える。
+
+分類を一つ固定する。法 $Q$ で各 $r^{j_r}$ における $f_r$ 乗根からなる直積群 $U$ を取り、
+この群に入る $x\le Zn/F$ を全て数える。$|U|=H$。
+法 $d$ への全ての持ち上げは $F$ 乗して 1 になる。
+実際 $x^{f_r}\equiv1\pmod{r^{j_r}}$ なら $x^{f_r B_r}\equiv1\pmod{r^b}$ である。
+従って $HB_0\le I(d)F$。区間の長さからの主項は
+$$
+                  \frac{Zn H}{FQ}\le \frac{Zn I(d)}d\le \frac{Zn}{\lambda(d)}.
+$$
+
+誤差を確認する。各 $r^a\parallel m$ の局所和を、周波数 $h$ を法 $r^{j_r}$ に移して調べる。
+中国剰余定理による単元倍は付値を変えない。$j_r\ge3$ なら $a\ge2$ で
+絶対値は $r\le r^{a/2}$ 以下。$j_r\le2$ で周波数が非零なら絶対値は対数因子を除き $O(r^{7/8})$ 以下である。
+これを示すため、局所部分群を $S$、加法的な差の表現数を $R_S(c)$、
+$E_i(S)=\sum_c R_S(c)^i$ とする。法 $r$ の場合、単元周波数の和は $S$ の剰余類上で一定で、
+四乗和から $|\widehat S(h)|^4\le r E_2(S)/|S|\le r^3$。
+法 $r^2$ で $r\mid h$, $r^2\nmid h$ の場合も、$S$ の法 $r$ への射影が単射なので同じ。
+
+法 $r^2$ の単元周波数では $S$ は全ての $(r-1)$ 乗根からなる群 $G$ に入る。
+[Shkredov, Corollary 7](https://arxiv.org/pdf/1208.6124#page=5) より $E_3(G)\ll r^3\log r$。
+ここで非零の $r$ 乗剰余の群と $G$ は一致する。
+$E_{i+1}(S)=|S|\sum_{x\in S} R_S(x-1)^i$ は差を第2成分で割れば従う。
+Cauchy–Schwarz と $S\subseteq G$ から
+$$
+ E_2(S)^2\le |S|^3 E_3(G)/|G|,\qquad
+ |\widehat S(h)|^4\le r^2 E_2(S)/|S|\ll r^{7/2}\sqrt{\log r}.
+$$
+従ってこの場合の上界には $(\log r)^{1/8}$ も付ける。全局所定数と対数因子の積は $m^{o(1)}$。
+局所周波数が零の成分では自明な上界 $r$ を用い、
+$|\widehat U(h)|\le m^{7/8+o(1)}(h,Q)^{1/8}$ を得る。
+区間の Fourier 展開で非零周波数 $1\le |h|\le Q/2$ の正規化係数は $O(1/|h|)$。
+$$
+ \sum_{1\le h\le Q/2}\frac{(h,Q)^{1/8}}h
+ \le (1+\log Q)\sum_{v\mid Q}v^{-7/8}=m^{o(1)}
+$$
+なので (7) が従う。(6) と (7) を $Z=C$ で全導手に適用すれば (1) になる。
+
+## 4. 平方類を調べる際の帰結と限界
+
+(2) を二進区間で合計し $I(n)\le m/T(m)$ を使うと
+$$
+ \sum_{\substack{X/2<m\le X,\ m\text{ odd}\\ \omega(m)\le k}} I(m^2)
+       \le X^{1+\rho+o(1)} .
+$$
+従って (1) の集合の対数和を同じ範囲で足すと
+$X^{15/8+o(1)}+BC X^{1+\rho+o(1)}$ 以下である。
+また $0<\rho<1$ なら $k=\lfloor(\log X)^\rho\rfloor$ を取ってよい。
+$\omega(m)>k$ の整数は
+$X(\sum_{p\le X}1/p)^k/k!\le X\exp(-c_\rho(\log X)^\rho\log\log X)$ 個以下。
+最初の不等式は $k$ 個の相異なる素因数の積の倍数を数え、次は素数逆数和と階乗の評価を用いた。
+これを加えれば (3) には素因数個数を制限しない版もある。
+
+平方類の主張に限り RH と原始二次 Dirichlet 指標に対する GRH を仮定する。
+[第1帯域の下界 #982 §5](https://github.com/porarrirr/yamamura-conjecture/blob/1b4ea3251e5e0e25044f9a55ff6aa57c7a1a4d66/research/strategies/top-odd-order.md)
+によれば、任意の非平方な導手部分積 $V$ に対し $v_p(V)$ が奇数となる素数の対数和は $\gg m$。
+各 $R_d$ は法 2 の単項式還元と複素共役対から正である。
+$n/2<p<n$ で各 $R_d$ は平方単元なので、$V$ の平方自由部分に対応する非主二次指標は
+この全区間で 1 になる。台が $(1/2,1)$ の非負で非零な固定平滑関数を使うと、
+明示公式による重み付き和の上界は $O(\sqrt n\log(4\operatorname{sf}(V)))$、
+素数冪で指数 2 以上の部分は $O(\sqrt n\log^2 n)$、主指標での主項は $\gg n$。
+これが上の下界を与える。
+
+(3) のリスト外では、対象導手の部分積が非平方なら、次を同時に満たす奇付値の素数だけで
+対数和 $\gg m$ が残る。
+$$
+                 p>n,\qquad p\operatorname{ord}_d(p)> Cn
+                 \quad\text{（対象の全ての }d\text{）}.
+$$
+すなわち、これらの行への制限は対象導手が張る平方類上で単射になる。
+全導手積が平方なら、非平方な対象部分積の補積はこれらの行を全て共有する必要がある。
+一つの素数で相殺が起きないことまでは導けない。全ての対象導手が個別に平方の場合も残る。
+特に (2) は残余集合の小ささだけからその集合と例外リストが交わらないことを保証しない。
+固定目標と採用経路は変更しない。
+
+## 5. 検証範囲
+
+Lean と Mathlib は 4.36.0。有限の補題は §2 の整数性、探索の網羅性、一般の非負な重みに対する
+(5) の形の不等式である。重みの特殊化と漸近評価、§3 の終結式と Fourier 評価、
+§4 の解析的な帰結は紙上の候補である。
+
+CPython 3.12.16 で $1\le m\le200000$ の全奇数を直接調べ、
+$T(m)\le120$, $\omega(m)\le5$ で枝を絞った復元と比較した。
+別に $X=300,Y=12,k=4$ で枝を絞る前の各段の重みを有理数 $1/u$ で照合した。
+次数以下の位数による個数上界、次数超で $C=2,7$ の個数上界は
+$3\le m\le51$ の全奇数から全ての $1<d\mid m^2$ を取って検算する。
+位数条件の試験であり、残余根の除外数には含めない。
+
+~~~sh
+lake exe cache get
+lake build Yamamura.Research.CarmichaelExceptionList
+python3 Yamamura/Research/check_carmichael_exception_list.py
+python3 -m unittest discover -s tests
+python3 scripts/generate_status.py
+python3 scripts/verify.py --report .lake/carmichael.json
+~~~

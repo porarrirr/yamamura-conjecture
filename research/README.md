@@ -21,6 +21,11 @@
 
 この集合が空かどうかは仮定しない。[奇平方の証明と有限検証](strategies/odd-square-galois-bridge.md) に範囲と根拠がある。
 
+上の定義を満たす根には、さらに **$m\ge22\,592\,555\,198\,148\,962\,257$** が必要になる。
+[OddSquareConsecutive.lean](../Yamamura/Research/OddSquareConsecutive.lean) の
+`residual_lower_bound` と `symmetric_iff_tail` がこの下限と残る同値命題を与える。
+[連続する88区間の証明](strategies/consecutive-odd-squares.md) は素数根・合成数根ともに適用できる。
+
 ## 課題別の入口
 
 | 課題と証明グラフの項目 | 次に示すこと | 手掛かり |

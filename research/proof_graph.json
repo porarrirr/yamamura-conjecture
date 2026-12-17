@@ -33,6 +33,77 @@
       "depends_on": [],
       "linked": []
     },
+    "dilate-jet": {
+      "title": "異なる二点に極を持つ対数の打切りについて、低次数多項式の代入の単射性を示す",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[証明案と検査](research/strategies/dilated-harmonic-roots.md)"
+    },
+    "dilate-parameters": {
+      "title": "二つの打切り対数を用いる補助多項式の次数と方程式数の不等式",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.DilatedHarmonicRoots",
+      "declaration": "Yamamura.Research.DilatedHarmonicRoots.parameters"
+    },
+    "dilate-exponent": {
+      "title": "次数評価 hL ≤ 3h+3j と h の選択から L⁸ ≤ 5⁸j⁷ を導く",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.DilatedHarmonicRoots",
+      "declaration": "Yamamura.Research.DilatedHarmonicRoots.intersection_exponent"
+    },
+    "dilate-intersection": {
+      "title": "j < p で Hⱼ(X) と Hⱼ(αX) の共通非零根を α ≠ 0,1 で一様に 5j^(7/8) 個以下に抑える",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "dilate-jet",
+        "dilate-parameters",
+        "dilate-exponent"
+      ],
+      "linked": [],
+      "evidence": "[証明案と検査](research/strategies/dilated-harmonic-roots.md)"
+    },
+    "dilate-ratio": {
+      "title": "d 乗根の相異なる順序対を比ごとに数え、各交差数の上限 L から s(s−1) ≤ L(d−1) を導く",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.DilatedHarmonicRoots",
+      "declaration": "Yamamura.Research.DilatedHarmonicRoots.ratio_bound"
+    },
+    "dilate-orbit": {
+      "title": "交差数の一様上界を仮定して d 乗根の集合の個数 s が s¹⁶ ≤ 6⁸d⁸j⁷ を満たすことを示す",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "dilate-ratio",
+        "dilate-intersection"
+      ],
+      "linked": [
+        "dilate-ratio"
+      ],
+      "module": "Yamamura.Research.DilatedHarmonicRoots",
+      "declaration": "Yamamura.Research.DilatedHarmonicRoots.orbit_bound"
+    },
+    "dilate-orders": {
+      "title": "素数根 q の下層終結式を割る p ≤ q² で法 q の位数を抑え、合成数根の共通奇付値の候補も制限する",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "dilate-orbit"
+      ],
+      "linked": [],
+      "evidence": "[証明案と検査](research/strategies/dilated-harmonic-roots.md)"
+    },
     "odd-composite-witness": {
       "title": "残余集合の合成数 m で全導手積に奇付値の素数を見つける",
       "issue": 871,

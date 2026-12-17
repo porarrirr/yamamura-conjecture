@@ -93,6 +93,106 @@
       "module": "Yamamura.Research.OddSquareConductor",
       "declaration": "Yamamura.Research.OddSquare.symmetric_of_conductor_witness"
     },
+    "shift-increments": {
+      "title": "剰余集合の等差平行移動で新たに現れる元の個数は広義単調減少",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.TriangularHarmonicShifts",
+      "declaration": "Yamamura.Research.TriangularHarmonicShifts.decreasing"
+    },
+    "triangular-columns": {
+      "title": "調和次数とずらしの和を制限し、重複を除いた整数指数の総数の下界",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "shift-increments"
+      ],
+      "linked": [
+        "shift-increments"
+      ],
+      "module": "Yamamura.Research.TriangularHarmonicShifts",
+      "declaration": "Yamamura.Research.TriangularHarmonicShifts.triangular_count"
+    },
+    "triangular-conditions": {
+      "title": "微分の各階で拡大する剰余集合の大きさの和の上界",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "shift-increments"
+      ],
+      "linked": [
+        "shift-increments"
+      ],
+      "module": "Yamamura.Research.TriangularHarmonicShifts",
+      "declaration": "Yamamura.Research.TriangularHarmonicShifts.conditions"
+    },
+    "triangular-surplus": {
+      "title": "間隔仮定なしに単項式の個数が微分条件数の上界を厳密に超える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "triangular-columns",
+        "triangular-conditions"
+      ],
+      "linked": [
+        "triangular-columns",
+        "triangular-conditions"
+      ],
+      "module": "Yamamura.Research.TriangularHarmonicShifts",
+      "declaration": "Yamamura.Research.TriangularHarmonicShifts.surplus"
+    },
+    "triangular-index-four": {
+      "title": "q ≥ 428080、(q−1)/4 ≤ g < j < 3q での次元・独立性・次数の数値不等式",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.TriangularHarmonicShifts",
+      "declaration": "Yamamura.Research.TriangularHarmonicShifts.small_index"
+    },
+    "triangular-index-eight": {
+      "title": "q ≥ 1284239、(q−1)/8 ≤ g < j < q での次元・独立性・次数の数値不等式",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.TriangularHarmonicShifts",
+      "declaration": "Yamamura.Research.TriangularHarmonicShifts.prime_index"
+    },
+    "triangular-harmonic-roots": {
+      "title": "定数項を許す長さ j < p の調和多項式の相異なる d 乗根零点数は G⁴ < 1000 d²j を満たす",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "triangular-surplus"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/triangular-harmonic-shifts.md)"
+    },
+    "triangular-prime-pair": {
+      "title": "素数根 q ≥ 1284239、q−1 = 2ᵃr（1 ≤ a ≤ 3、r は奇素数）で次数以下の共通奇付値を排除",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "triangular-harmonic-roots",
+        "triangular-index-eight"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/triangular-harmonic-shifts.md)"
+    },
+    "triangular-triple-pair": {
+      "title": "根 3q、素数 q ≥ 428080、q−1 = 2ᵃr（1 ≤ a ≤ 2、r は奇素数）で次数以下の共通奇付値を排除",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "triangular-harmonic-roots",
+        "triangular-index-four"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/triangular-harmonic-shifts.md)"
+    },
     "first-band-finite": {
       "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
       "issue": 872,

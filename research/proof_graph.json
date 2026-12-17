@@ -59,11 +59,20 @@
       "module": "Yamamura.Research.OddSquareReduction",
       "declaration": "Yamamura.Research.OddSquare.symmetric_prefix"
     },
+    "one-shift-tests": {
+      "title": "この判定を使う残余候補ごとに r, j, k と必要個数 R を選び、範囲内の全非零桁で Supply の個数条件を満たす検査を構成する",
+      "issue": 870,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
     "one-shift-many": {
       "title": "m²−1 の最初の非零桁に合う余因子から R 個以上の異なる第2帯域の証人を得る",
       "issue": 870,
       "state": "formal",
-      "depends_on": [],
+      "depends_on": [
+        "one-shift-tests"
+      ],
       "linked": [],
       "module": "Yamamura.Research.OneShiftRigidity",
       "declaration": "Yamamura.Research.OddSquare.OneShift.rigidity"
@@ -73,7 +82,8 @@
       "issue": 871,
       "state": "formal",
       "depends_on": [
-        "one-shift-many"
+        "one-shift-many",
+        "one-shift-tests"
       ],
       "linked": [
         "one-shift-many"

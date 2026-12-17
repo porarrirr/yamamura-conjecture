@@ -93,6 +93,91 @@
       "module": "Yamamura.Research.OddSquareConductor",
       "declaration": "Yamamura.Research.OddSquare.symmetric_of_conductor_witness"
     },
+    "divisor-band-length": {
+      "title": "第2帯域の打ち切り次数 n と幾何級数の長さを独立に選んだ終結式の合同式",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.SecondBandCoefficients",
+      "declaration": "Yamamura.secondBandIntegral_resultant_mod_length"
+    },
+    "divisor-band-residue": {
+      "title": "任意の奇数 s に対し次数 n の導手 d ∣ s, d > 1 の積を法 p で評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "divisor-band-length"
+      ],
+      "linked": [
+        "divisor-band-length"
+      ],
+      "module": "Yamamura.Research.DivisorSignTransfer",
+      "declaration": "Yamamura.Research.DivisorSignTransfer.residue"
+    },
+    "divisor-basis": {
+      "title": "任意の導手部分積に整数平方を掛け、約数ごとの累積積に変換して単集合の逆像を特定",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.DivisorSignTransfer",
+      "declaration": "Yamamura.Research.DivisorSignTransfer.expansion"
+    },
+    "divisor-band-proper": {
+      "title": "全次数の単独テストを除く分離条件から全ての空でない真部分積の非平方性を示す",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "divisor-basis",
+        "divisor-band-residue"
+      ],
+      "linked": [
+        "divisor-basis",
+        "divisor-band-residue"
+      ],
+      "module": "Yamamura.Research.DivisorSignTransfer",
+      "declaration": "Yamamura.Research.DivisorSignTransfer.proper"
+    },
+    "divisor-band-independent": {
+      "title": "全ての非空部分集合の分離条件から実際の導手終結式の平方類の独立性を示す",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "divisor-basis",
+        "divisor-band-residue"
+      ],
+      "linked": [
+        "divisor-basis",
+        "divisor-band-residue"
+      ],
+      "module": "Yamamura.Research.DivisorSignTransfer",
+      "declaration": "Yamamura.Research.DivisorSignTransfer.independent"
+    },
+    "divisor-band-symmetric": {
+      "title": "奇平方次数で全ての部分集合の分離条件から判別式非平方性と対称群を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "divisor-band-independent"
+      ],
+      "linked": [
+        "divisor-band-independent"
+      ],
+      "module": "Yamamura.Research.DivisorSignTransfer",
+      "declaration": "Yamamura.Research.DivisorSignTransfer.symmetric"
+    },
+    "divisor-fixed-labels": {
+      "title": "一定の法で約数剰余が分離し各素因数に共通の合同条件がある場合の、導手積の関係の制限",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "divisor-band-proper",
+        "divisor-band-independent"
+      ],
+      "linked": [],
+      "evidence": "[同一次数の導手積の分離](research/strategies/divisor-sign-transfer.md)"
+    },
     "first-band-finite": {
       "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
       "issue": 872,

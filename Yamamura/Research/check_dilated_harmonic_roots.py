@@ -1,7 +1,8 @@
 """Finite checks for the arithmetic, common-root and jet calculations."""
+from itertools import combinations_with_replacement
 from math import comb
 
-from sympy import ZZ, isprime, primerange
+from sympy import ZZ, isprime, nextprime, primerange
 from sympy.polys.galoistools import gf_diff, gf_gcd
 
 
@@ -78,6 +79,35 @@ def jets():
     print(f"full jet ranks {tests}")
 
 
+def power_jets():
+    """Include nested exponents. Their rational derivatives share some poles."""
+    tests = largest = 0
+    families = [(1, 2), (2, 3), (2, 4), (1, 2, 3), (2, 3, 5), (2, 4, 8), (1, 3, 4, 6)]
+    for powers in families:
+        for c in (1, 2):
+            for width in (1, 2):
+                size = comb(c+len(powers), c)
+                j = 1 + size*(width-1) + sum(powers)*size*(size-1)//2
+                p = int(nextprime(j))
+                terms = {}
+                for a in powers:
+                    h = [0]*j
+                    for i in range(1, (j-1)//a+1):
+                        h[i*a] = pow(i, -1, p)
+                    terms[a] = h
+                rows = []
+                for degree in range(c+1):
+                    for indices in combinations_with_replacement(powers, degree):
+                        z = [1] + [0]*(j-1)
+                        for a in indices:
+                            z = multiply(z, terms[a], j, p)
+                        rows.extend([0]*r + z[:j-r] for r in range(width))
+                assert len(rows) == width*size and independent(rows, p)
+                largest = max(largest, j)
+                tests += 1
+    print(f"full power jet ranks {tests}, largest length {largest}")
+
+
 def order_example():
     q = 11031521092850429
     r = (q-1)//4
@@ -90,5 +120,6 @@ def order_example():
 
 if __name__ == "__main__":
     jets()
+    power_jets()
     geometric_intersections()
     order_example()

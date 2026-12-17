@@ -122,6 +122,32 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "common-core-inputs": {
+      "title": "Granville の定理、積分型素イデアル評価と短区間の等差数列素数定理（外部入力）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/common-odd-core-progression.md)"
+    },
+    "common-core-progression": {
+      "title": "共通の等差数列で増大する全ての奇数 u と指数 j に対し (uqʲ)² 次の全導手を分離",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "common-core-inputs"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/common-odd-core-progression.md)"
+    },
+    "common-core-certificate": {
+      "title": "2049ビットの素数 q を含む等差数列で 1,503 通りの全導手の独立性を検算",
+      "issue": 871,
+      "state": "experiment",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/common-odd-core-progression.md)"
     }
   }
 }

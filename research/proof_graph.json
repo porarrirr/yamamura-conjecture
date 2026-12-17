@@ -40,6 +40,51 @@
       "depends_on": [],
       "linked": []
     },
+    "inverse-period-detects": {
+      "title": "第2帯域で p ≡ 3 (mod 8) かつ (p−1)/2 ∣ m²+A のとき、逆指数 −A の符号から m を判定",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.InverseSplitPeriod",
+      "declaration": "Yamamura.Research.OddSquare.InverseSplitPeriod.detects"
+    },
+    "inverse-period-mass": {
+      "title": "m²+A を割らない素数冪の費用で逆指数による検出素数の重みを下から評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "inverse-period-detects"
+      ],
+      "linked": [
+        "inverse-period-detects"
+      ],
+      "module": "Yamamura.Research.InverseSplitPeriod",
+      "declaration": "Yamamura.Research.OddSquare.InverseSplitPeriod.mass"
+    },
+    "inverse-period-towers": {
+      "title": "逆指数で検出する重みが残れば一つの素数 p が全ての (mpᵃ)² を解く",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "inverse-period-mass"
+      ],
+      "linked": [
+        "inverse-period-mass"
+      ],
+      "module": "Yamamura.Research.InverseSplitPeriod",
+      "declaration": "Yamamura.Research.OddSquare.InverseSplitPeriod.towers"
+    },
+    "inverse-period-sieve": {
+      "title": "指定範囲の 1 mod 4 の素数で m²+a² を割らないものの逆数和が小さいとき、半次元篩で検出素数を供給",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "inverse-period-towers"
+      ],
+      "linked": [],
+      "evidence": "[逆指数と半次元篩](research/strategies/inverse-split-period.md)"
+    },
     "odd-residual-witness": {
       "title": "残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件）",
       "issue": 1,

@@ -7,6 +7,11 @@ finite exponential moment and tail **given** a local correlation bound.
 The analytic estimates, its application to characters and the algorithm
 below are mathematical arguments, outside the checked result.
 
+The [full-band supplement](sparse-band-full.md) proves a paper
+extension to every eligible prime in a dyadic range that varies with
+the input, at a larger scale $P$. It also gives finite counts throughout
+a third-quarter progression with the moving endpoints included.
+
 ## 1. Claim
 
 For all sufficiently large integers $X$ there is a deterministic set
@@ -122,7 +127,7 @@ For completeness use the smoothed explicit formula as in
 [the Artin manuscript, §9](https://github.com/openai/math/blob/main/preprints/Primitive-roots-for-every-admissible-integer-base-October-4-2026/primitive-roots-all-integer-bases.pdf)
 or the integrated prime-ideal formula in
 [Grenié–Molteni](https://arxiv.org/abs/1312.4465). We detail why
-the zero-free input suffices. For a Galois field of degree $g$ and
+the zero-free input suffices. For a Galois number field of degree $g$ and
 absolute discriminant $\Delta$ the integrated von Mangoldt sum
 $$
  \sum_{N\mathfrak a\le x}\Lambda_K(\mathfrak a)(x-N\mathfrak a)

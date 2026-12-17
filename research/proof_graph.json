@@ -77,22 +77,6 @@
       "module": "Yamamura.Research.TruncatedLogConductorProduct",
       "declaration": "Yamamura.Research.TruncatedLogConductorProduct.discr_not_isSquare_of_odd_conductorProduct"
     },
-    "odd-conductor-reduction": {
-      "title": "残余集合での全導手積の奇付値を仮定して全奇平方（m ≥ 3）を解く",
-      "issue": 1,
-      "state": "formal",
-      "depends_on": [
-        "odd-residual-witness",
-        "odd-residual-iff",
-        "conductor-odd"
-      ],
-      "linked": [
-        "odd-residual-iff",
-        "conductor-odd"
-      ],
-      "module": "Yamamura.Research.OddSquareConductor",
-      "declaration": "Yamamura.Research.OddSquare.symmetric_of_conductor_witness"
-    },
     "ideal-prime-part": {
       "title": "原始 D 乗根を含む数体の整イデアルの絶対ノルムの p 部分は法 D で 1（p と D は互いに素）",
       "issue": 871,
@@ -281,6 +265,22 @@
       ],
       "linked": [],
       "evidence": "[証明案と整数検算](research/strategies/cyclotomic-valuation-order.md)"
+    },
+    "odd-conductor-reduction": {
+      "title": "残余集合での全導手積の奇付値を仮定して全奇平方（m ≥ 3）を解く",
+      "issue": 1,
+      "state": "formal",
+      "depends_on": [
+        "odd-residual-witness",
+        "odd-residual-iff",
+        "conductor-odd"
+      ],
+      "linked": [
+        "odd-residual-iff",
+        "conductor-odd"
+      ],
+      "module": "Yamamura.Research.OddSquareConductor",
+      "declaration": "Yamamura.Research.OddSquare.symmetric_of_conductor_witness"
     },
     "first-band-finite": {
       "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",

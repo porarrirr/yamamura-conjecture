@@ -38,6 +38,12 @@
 | ω(m) ≤ (log X)^ρ、λ(m²) ≤ Ym の奇数根の個数を Y X^(ρ+o(1)) 以下に抑える（0 ≤ ρ < 1） (`carmichael-inverse`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [正規化した指数と逆向きの列挙](research/strategies/carmichael-exception-list.md) | `carmichael-count` (予定) |
 | 単元群の指数に応じて上位導手の素数を制限し、余因子と根の例外数を同時に評価する (`carmichael-support`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [正規化した指数と逆向きの列挙](research/strategies/carmichael-exception-list.md) | `carmichael-inverse` (予定) |
 | 指数と素因数個数で指定した奇数根 120,442 個の残余条件を整数演算で検査する (`carmichael-residual-check`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 実験済み | [条件別の件数と検算手順](research/strategies/carmichael-exception-list.md) | `carmichael-covers` (予定), `odd-prefix` (予定), `odd-residual-iff` (予定) |
+| 整除条件が閉じる U は λ(m²) ∣ tm を満たす全奇数根の公倍数になる (`carmichael-closure`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CarmichaelClosure.dvd_of_closed` | — |
+| 不足する素数冪がある場合に整除条件を保ったまま素数を一つ掛ける (`carmichael-extension`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CarmichaelClosure.extend_root` | — |
+| 正整数 t ごとに λ(m²) ∣ tm の奇数根の有界性と有限の整除条件の同値を示す (`carmichael-bounded`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CarmichaelClosure.bounded_iff` | `carmichael-closure` (参照確認済み), `carmichael-extension` (参照確認済み) |
+| v の素因数が全て法 11739 で 1 なら λ(m²) ∣ 2vm を満たす奇数 m は 903 を割る (`carmichael-residue`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CarmichaelClosure.dvd_903_of_factors` | `carmichael-closure` (参照確認済み) |
+| λ(m²) ∣ 2m を満たす奇数 m は 903 を割る (`carmichael-two`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CarmichaelClosure.dvd_903` | `carmichael-residue` (参照確認済み) |
+| 奇数 m > 903 なら λ(m²) ≥ 4m (`carmichael-lower`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CarmichaelClosure.four_mul_le` | `carmichael-integral` (参照確認済み), `carmichael-two` (参照確認済み) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

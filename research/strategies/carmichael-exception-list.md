@@ -42,13 +42,13 @@ $$
     \sum_{p\in P_m(B,C)}\log p \le X^{1-\eta+o(1)}.                     \tag{3}
 $$
 除いた根は $X^{\beta+\gamma+\eta+\rho+o(1)}$ 個以下である。
-指数は全て固定とする。特に固定個の素因数なら任意の $\beta+\gamma<1$ に届く。
+指数は全て固定とする。特に素因数の個数が有界なら任意の $\beta+\gamma<1$ に届く。
 $B=\sqrt X$, $C=1$, $\eta=1/8$ では例外を $X^{5/8+o(1)}$ 個に限る。
 
 [PR #1007 §7](https://github.com/porarrirr/yamamura-conjecture/blob/2ee3d3cd71fcf8a859dcefb2a858d1a2376d0500/research/strategies/compressed-fourier.md)
 の $\beta<2^{1-k}$ は全ての根が対象である。ここでは根ごとに検査できる条件と引き換えに範囲を広げる。
 [#1008](https://github.com/porarrirr/yamamura-conjecture/pull/1008) の境界での障害とも両立する。
-リストは相殺を排除できなかった根の上位集合であり、残余条件を満たす根のリストではない。
+リストは (3) の評価を適用する際に除いた根の上位集合であり、残余条件そのものを判定しない。
 
 ## 2. 正規化指数による生成と個数
 
@@ -219,8 +219,8 @@ $$
 
 ## 5. 検証範囲
 
-Lean と Mathlib は 4.36.0。有限の補題は §2 の整数性、探索の網羅性、一般の非負な重みに対する
-(5) の形の不等式である。重みの特殊化と漸近評価、§3 の終結式と Fourier 評価、
+Lean と Mathlib は 4.36.0。Lean での証明は §2 の整数性、探索の網羅性、一般の非負な重みに対する
+(5) の形の不等式、§7 の整除条件と有界性の同値、(9) および $m>903$ での下界を扱う。重みの特殊化と漸近評価、§3 の終結式と Fourier 評価、
 §4 の解析的な帰結は紙上の候補である。
 
 CPython 3.12.16 で $1\le m\le200000$ の全奇数を直接調べ、
@@ -232,7 +232,7 @@ $3\le m\le51$ の全奇数から全ての $1<d\mid m^2$ を取って検算した
 
 ~~~sh
 lake exe cache get
-lake build Yamamura.Research.CarmichaelExceptionList
+lake build Yamamura.Research.CarmichaelExceptionList Yamamura.Research.CarmichaelClosure
 python3 Yamamura/Research/check_carmichael_exception_list.py
 python3 -m unittest discover -s tests
 python3 scripts/generate_status.py
@@ -288,3 +288,63 @@ python3 Yamamura/Research/check_carmichael_residual.py
 ~~~
 
 CPython 3.12.16、標準ライブラリのみ。平方剰余の再検査を含めて 6.64 秒、最大 RSS 23,520 KiB。
+
+## 7. 素因数の個数と根の大きさを同時に外せる条件
+
+[有界性の証明](../../Yamamura/Research/CarmichaelClosure.lean)。
+正整数 $t$ に対して
+$$
+ S_t=\{m\ge1:m\ \text{odd},\ \lambda(m^2)\mid tm\}
+    =\{m\ge1:m\ \text{odd},\ T(m)\mid t\}
+$$
+と置く。ここでは $T(m)$ の**整除**を課す。$T(m)\le Y$ の列挙なら $1\le t\le Y$ の和集合を取る。
+
+**判定条件。** $S_t$ が有界であることと、次の条件を満たす正整数 $U$ が存在することは同値である。
+$$
+ \text{任意の奇素数 }p\text{ について}\quad
+ p-1\mid tU\ \Longrightarrow\ p^{v_p(t)+1}\mid U .                    \tag{8}
+$$
+与えられた $U$ については $tU$ の約数しか調べない。
+全ての $t$ でこのような $U$ が存在するかどうかは、この同値からは分からない。
+
+**十分性。** $m\in S_t$ とする。$v_p(m)\le v_p(U)$ を小さい $p$ から順に示す。
+$p\mid m$ なら $p-1\mid tm$ で、その素因数は全て $p$ 未満なので帰納法から $p-1\mid tU$。
+また $a=v_p(m)$ として $p^{2a-1}\mid tm$ より $a\le v_p(t)+1$。従って (8) より $m\mid U$。
+
+**必要性。** $1\in S_t$ なので、有界なら最大元 $U$ がある。もし $p-1\mid tU$ だが
+$a=v_p(U)\le v_p(t)$ なら、$Up$ も $S_t$ に入る。実際、$p$ 以外の素数冪の条件は保たれる。
+$p^{2a+1}$ と $p-1$ は互いに素でどちらも $tUp$ を割るため、その積も $tUp$ を割る。
+よって $\lambda((Up)^2)\mid tUp$ となり最大性に反する。これで (8) が必要となる。
+有界なら最大元が全ての元の最小公倍数でもある。しかも有界でない場合、どの元からでも
+この一素数の乗算で次の元を作れる。従って $U$ を求められないだけでは非有界性は結論できない。
+
+$t=2$ では §6 の約数計算が $U=903$ に対する (8) を与える。従って
+$\lambda(m^2)\mid2m$ なら $m\mid903$。$m>1$ で $T(m)$ は正の偶数なので
+$$
+              m>903,\quad m\ \text{odd}\quad\Longrightarrow\quad
+              \lambda(m^2)\ge4m .
+$$
+特に全ての残余根でこの不等式が必要である。
+
+### 同じ U で無限個の倍率を扱う
+
+$M=3\cdot7\cdot13\cdot43=11739$ とする。正整数 $v$ の全ての素因数が法 $M$ で 1 なら
+$$
+              m\ \text{odd},\quad \lambda(m^2)\mid2vm
+                  \quad\Longrightarrow\quad m\mid903 .                 \tag{9}
+$$
+例えば $46957=4M+1$ は素数なので $v=46957^j$（$j\ge0$）を全て許す。
+(9) の対象となる倍率は無限にあるが、適用できる根は有限個である。
+
+実際 $t=2v,\ U=903$ とする。奇素数 $p$ が $p-1\mid tU$ を満たすとき
+$p=2de+1$ と書ける。ここで $d\mid903,\ e\mid v$。従って $e\equiv1\bmod M$。
+次の下段の数は $M$ と $2d+1$ をともに割るので $p$ も割る。
+
+| $d$ | 1 | 3 | 7 | 21 | 43 | 129 | 301 | 903 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 共通の素因数 | 3 | 7 | 3 | 43 | 3 | 7 | 3 | 13 |
+
+$p$ 自身がこの素因数と等しくなければならない。最後の列では $p\ge1807$ で不可能。
+従って $p\in\{3,7,43\}$ であり、$p$ は $v$ を割らない。これで (8) が成立する。
+特に $m>903$ なら $T(m)/2$ は法 11739 で 1 と異なる素因数を少なくとも一つ持つ。
+$T(m)=4$ の場合はこの必要条件を満たすので、(9) では排除できない。

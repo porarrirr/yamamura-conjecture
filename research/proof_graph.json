@@ -211,6 +211,80 @@
       ],
       "linked": [],
       "evidence": "[条件別の件数と検算手順](research/strategies/carmichael-exception-list.md)"
+    },
+    "carmichael-closure": {
+      "title": "整除条件が閉じる U は λ(m²) ∣ tm を満たす全奇数根の公倍数になる",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.CarmichaelClosure",
+      "declaration": "Yamamura.Research.CarmichaelClosure.dvd_of_closed"
+    },
+    "carmichael-extension": {
+      "title": "不足する素数冪がある場合に整除条件を保ったまま素数を一つ掛ける",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.CarmichaelClosure",
+      "declaration": "Yamamura.Research.CarmichaelClosure.extend_root"
+    },
+    "carmichael-bounded": {
+      "title": "正整数 t ごとに λ(m²) ∣ tm の奇数根の有界性と有限の整除条件の同値を示す",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "carmichael-closure",
+        "carmichael-extension"
+      ],
+      "linked": [
+        "carmichael-closure",
+        "carmichael-extension"
+      ],
+      "module": "Yamamura.Research.CarmichaelClosure",
+      "declaration": "Yamamura.Research.CarmichaelClosure.bounded_iff"
+    },
+    "carmichael-residue": {
+      "title": "v の素因数が全て法 11739 で 1 なら λ(m²) ∣ 2vm を満たす奇数 m は 903 を割る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "carmichael-closure"
+      ],
+      "linked": [
+        "carmichael-closure"
+      ],
+      "module": "Yamamura.Research.CarmichaelClosure",
+      "declaration": "Yamamura.Research.CarmichaelClosure.dvd_903_of_factors"
+    },
+    "carmichael-two": {
+      "title": "λ(m²) ∣ 2m を満たす奇数 m は 903 を割る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "carmichael-residue"
+      ],
+      "linked": [
+        "carmichael-residue"
+      ],
+      "module": "Yamamura.Research.CarmichaelClosure",
+      "declaration": "Yamamura.Research.CarmichaelClosure.dvd_903"
+    },
+    "carmichael-lower": {
+      "title": "奇数 m > 903 なら λ(m²) ≥ 4m",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "carmichael-integral",
+        "carmichael-two"
+      ],
+      "linked": [
+        "carmichael-integral",
+        "carmichael-two"
+      ],
+      "module": "Yamamura.Research.CarmichaelClosure",
+      "declaration": "Yamamura.Research.CarmichaelClosure.four_mul_le"
     }
   }
 }

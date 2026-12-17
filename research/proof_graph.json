@@ -122,6 +122,41 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "multiplier-detects": {
+      "title": "50ビットの法で倍率を指定し、奇数 u ≤ 1001、1 ≤ j ≤ 3 の根 u aʲ を同時に第2帯域で検出",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.CommonMultipliers",
+      "declaration": "Yamamura.Research.OddSquare.CommonMultipliers.detects"
+    },
+    "multiplier-symmetric": {
+      "title": "同じ倍率で各根 u aʲ に素数 p を与え、全ての根 u aʲ pᵗ の判別式非平方性と対称群を証明",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "multiplier-detects"
+      ],
+      "linked": [
+        "multiplier-detects"
+      ],
+      "module": "Yamamura.Research.CommonMultipliers",
+      "declaration": "Yamamura.Research.OddSquare.CommonMultipliers.symmetric"
+    },
+    "multiplier-block": {
+      "title": "明示した連続 2^1991 項の等差数列の各倍率で 1503 通りの奇平方次数を証明",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "multiplier-symmetric"
+      ],
+      "linked": [
+        "multiplier-symmetric"
+      ],
+      "module": "Yamamura.Research.CommonMultipliers",
+      "declaration": "Yamamura.Research.OddSquare.CommonMultipliers.block"
     }
   }
 }

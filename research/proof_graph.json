@@ -122,6 +122,14 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "order-half-boundary": {
+      "title": "二素数積の根で余因子が平方根以下なら、奇数位数 f と 2f < 先頭桁を満たす候補素数の対数和は常に o(m) となる",
+      "issue": 871,
+      "state": "refuted",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[第3四半区間での反証と実際の終結式からの排除](research/failures/order-half-boundary.md)"
     }
   }
 }

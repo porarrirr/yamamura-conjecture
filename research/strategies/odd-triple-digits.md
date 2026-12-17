@@ -96,8 +96,7 @@ The multiplicity two at $267$ counts once because the product runs over
 distinct characteristic-zero roots of unity.
 
 At a conductor $p^u d\mid n$ with $p\nmid d$, the contributions therefore
-sum to $\varphi(p^u)$ if $d$ is active and zero otherwise. This includes
-$t=p^u>1$ with tame order one among the units. The equality uses the
+sum to $\varphi(p^u)$ if $d$ is active and zero otherwise. The conductors $p^u>1$ with tame order one are among the units. The equality uses the
 product of values at primitive roots of a monic cyclotomic polynomial.
 Summing over $0\le u\le w$ gives (1) since $\sum_{u=0}^w\varphi(p^u)=p^w$.
 Each term for $u>0$ is even. In **LocalTable** take the extra function to
@@ -160,6 +159,29 @@ contributes at least $(\log P)/2$ to $\psi(P)=O(P)$. Hence $L\log L\ll P$.
 The lower bound on $a$ ensures unboundedness. The division of each
 logarithmic coordinate by a mesh of ratio at least seven lets the
 number of boxes per prime stay constant as $P$ grows.
+
+**Counting version.** For any fixed $0<\epsilon<1$, at least
+$H^{1-\epsilon}$ distinct exponents $0\le a\le H$ give the strict
+third quarter and evade every detector up to
+$c_\epsilon\log H\log\log H$, for a sufficiently small positive
+$c_\epsilon$ and all sufficiently large $H$. Every such term has (3).
+
+Indeed use the same coordinates with $2\log331$ in place of
+$2P\log331$ and take multiples from $0$ through $H$. A most populated
+box contains at least $(H+1)/128^{\pi(P)+1}$ of them. Subtract the
+first index in this box from all the others. Each difference $t\ge2$
+works with $a=t-2$ by the same ratio calculation, giving at least
+$(H+1)/128^{\pi(P)+1}-2$ distinct exponents. With
+$P=\lfloor c_\epsilon\log H\log\log H\rfloor$ the denominator is at
+most $H^{\epsilon/2}$ by the Chebyshev bound for small enough
+$c_\epsilon$. This proves the claim. In particular a fixed finite prime
+list misses a positive lower density of these exponents.
+
+This is compatible with the upper bounds proposed in
+[#1012](https://github.com/porarrirr/yamamura-conjecture/pull/1012)
+and [#1013](https://github.com/porarrirr/yamamura-conjecture/pull/1013)
+for exponents with no detector **of any size**. Here primes beyond
+the displayed cutoff are unrestricted.
 
 This argument concerns the **second-band** tests only. At the same
 degree the fixed prime 331 already supplies (3). We have no conclusion

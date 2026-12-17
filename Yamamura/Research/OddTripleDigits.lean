@@ -43,7 +43,8 @@ theorem value (hn : 2 ≤ n) (ha : 1 < a) (hb : 1 < b) (ht : LocalTable n p a b 
   rw [conductorProduct, Int.natAbs_prod, Nat.factorization_prod hz, Finsupp.finsetSum_apply]
   unfold LocalTable at ht
   rw [Finset.sum_congr rfl ht, Finset.sum_add_distrib, Finset.sum_add_distrib,
-    Finset.sum_add_distrib, ← Finset.mul_sum, he a ha, he b hb, he _ hc, hl]
+    Finset.sum_add_distrib, ← Finset.mul_sum, he a ha, he b hb, he _ hc]
+  simp only [hl]
 
 /-- A third occurrence restores an odd valuation when both basic orders occur. -/
 theorem nonsquare {m : ℕ} (hn : n = m * m) (hm : Odd m) (hn2 : 2 ≤ n)
@@ -55,11 +56,11 @@ theorem nonsquare {m : ℕ} (hn : n = m * m) (hm : Odd m) (hn2 : 2 ≤ n)
   refine Odd.add_even ?_ (even_two_mul _)
   by_cases h₁ : a ∣ n
   · by_cases h₂ : b ∣ n
-    · rw [if_pos h₁, if_pos h₂, if_pos ⟨h₁, h₂⟩]
+    · rw [ite_eq_left h₁, ite_eq_left h₂, ite_eq_left ⟨h₁, h₂⟩]
       exact ⟨1, rfl⟩
-    · rw [if_pos h₁, if_neg h₂, if_neg (fun h => h₂ h.2)]
+    · rw [ite_eq_left h₁, ite_eq_right h₂, ite_eq_right (fun h => h₂ h.2)]
       exact ⟨0, rfl⟩
-  · rw [if_neg h₁, if_pos (hit.resolve_left h₁), if_neg (fun h => h₁ h.1)]
+  · rw [ite_eq_right h₁, ite_eq_left (hit.resolve_left h₁), ite_eq_right (fun h => h₁ h.1)]
     exact ⟨0, rfl⟩
 
 end Yamamura.Research.OddTripleDigits

@@ -22,6 +22,10 @@
 | 正整数 a,b,r,s で a²r b²s が非平方 ⇔ r,s を最大公約数で割った少なくとも一方に奇付値がある (`residual-parity`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ResidualParity.residual_criterion` | — |
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
+| 第2帯域で p ≡ 3 (mod 8) かつ (p−1)/2 ∣ m²+A のとき、逆指数 −A の符号から m を判定 (`inverse-period-detects`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.OddSquare.InverseSplitPeriod.detects` | — |
+| m²+A を割らない素数冪の費用で逆指数による検出素数の重みを下から評価 (`inverse-period-mass`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddSquare.InverseSplitPeriod.mass` | `inverse-period-detects` (参照確認済み) |
+| 逆指数で検出する重みが残れば一つの素数 p が全ての (mpᵃ)² を解く (`inverse-period-towers`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.OddSquare.InverseSplitPeriod.towers` | `inverse-period-mass` (参照確認済み) |
+| 指定範囲の 1 mod 4 の素数で m²+a² を割らないものの逆数和が小さいとき、半次元篩で検出素数を供給 (`inverse-period-sieve`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [逆指数と半次元篩](research/strategies/inverse-split-period.md) | `inverse-period-towers` (予定) |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |
 | 全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値 (`odd-residual-iff`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_iff_residual` | — |

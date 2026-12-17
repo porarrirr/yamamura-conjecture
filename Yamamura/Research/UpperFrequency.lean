@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Data.Finset.Prod
 public import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Tactic.Ring
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-! # Counting small primes and short frequencies in the same residue classes -/
@@ -106,4 +107,65 @@ theorem exponent_bound {M f C q : ℕ} (hc : 0 < C) (hq : 0 < q)
           a * d * (e * b) * (g * c) from by intros; ac_rfl) _ _ _ _ _ _
       _ ≤ 8 ^ 11 * C ^ 7 * q ^ 7 := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by decide))
 
+/-- On a dyadic interval, combine the two-prime bounds (9) with the three
+alternatives (12) supplied by the cubic moment and the lattice count. -/
+theorem fourth_sevenths_bound {M f C q U : ℕ} (hc : 0 < C) (hq : 0 < q)
+    (hf : f ≤ q)
+    (hp : M ^ 2 * f ≤ 4 * C ^ 2 * q ^ 2)
+    (hd : M ^ 2 * q ^ 2 ≤ 2 * f * (4 * U ^ 2 + q ^ 2))
+    (hm : M ^ 5 ≤ 2 ^ 9 * C * q ^ 2 * f ∨
+      M ^ 3 * U ≤ 2 ^ 14 * C * q ^ 2 * f ∨ M ^ 7 ≤ 2 ^ 34 * C ^ 4 * q ^ 4) :
+    M ^ 7 ≤ 32 ^ 7 * C ^ 4 * q ^ 4 := by
+  rcases hm with h | h | h
+  · calc
+      M ^ 7 = M ^ 5 * M ^ 2 := by ring
+      _ ≤ 2 ^ 9 * C * q ^ 2 * f * M ^ 2 := Nat.mul_le_mul_right _ h
+      _ = 2 ^ 9 * C * q ^ 2 * (M ^ 2 * f) := by ring
+      _ ≤ 2 ^ 9 * C * q ^ 2 * (4 * C ^ 2 * q ^ 2) := Nat.mul_le_mul_left _ hp
+      _ = 2 ^ 11 * C ^ 3 * q ^ 4 := by ring
+      _ ≤ 32 ^ 7 * C ^ 4 * q ^ 4 := Nat.mul_le_mul_right _
+        (Nat.mul_le_mul (by decide) (Nat.pow_le_pow_right hc (by decide)))
+  · apply (Nat.pow_le_pow_iff_left (by decide : 2 ≠ 0)).mp
+    rcases Nat.lt_or_ge U q with hu | hu
+    · have hsmall : M ^ 2 ≤ 10 * q := by
+        apply Nat.le_of_mul_le_mul_right _ (Nat.pow_pos hq (n := 2))
+        calc
+          M ^ 2 * q ^ 2 ≤ 2 * f * (4 * U ^ 2 + q ^ 2) := hd
+          _ ≤ 2 * q * (4 * q ^ 2 + q ^ 2) := Nat.mul_le_mul (Nat.mul_le_mul_left _ hf)
+            (Nat.add_le_add_right (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hu.le 2)) _)
+          _ = 10 * q * q ^ 2 := by ring
+      calc
+        (M ^ 7) ^ 2 = (M ^ 2) ^ 7 := by ring
+        _ ≤ (10 * q) ^ 7 := Nat.pow_le_pow_left hsmall _
+        _ = 10 ^ 7 * 1 * q ^ 7 := by ring
+        _ ≤ 32 ^ 14 * C ^ 8 * q ^ 8 := Nat.mul_le_mul
+          (Nat.mul_le_mul (by decide) (Nat.one_le_pow _ _ hc))
+          (Nat.pow_le_pow_right hq (by decide))
+        _ = (32 ^ 7 * C ^ 4 * q ^ 4) ^ 2 := by ring
+    · have hlarge : M ^ 2 * q ^ 2 ≤ 10 * f * U ^ 2 := by
+        calc
+          M ^ 2 * q ^ 2 ≤ 2 * f * (4 * U ^ 2 + q ^ 2) := hd
+          _ ≤ 2 * f * (4 * U ^ 2 + U ^ 2) := Nat.mul_le_mul_left _
+            (Nat.add_le_add_left (Nat.pow_le_pow_left hu 2) _)
+          _ = 10 * f * U ^ 2 := by ring
+      have h₈ : M ^ 8 ≤ 10 * 2 ^ 28 * C ^ 2 * q ^ 2 * f ^ 3 := by
+        have hpos : 0 < q ^ 2 * U ^ 2 :=
+          Nat.mul_pos (Nat.pow_pos hq) (Nat.pow_pos (lt_of_lt_of_le hq hu))
+        apply Nat.le_of_mul_le_mul_right _ hpos
+        calc
+          M ^ 8 * (q ^ 2 * U ^ 2) = (M ^ 3 * U) ^ 2 * (M ^ 2 * q ^ 2) := by ring
+          _ ≤ (2 ^ 14 * C * q ^ 2 * f) ^ 2 * (10 * f * U ^ 2) :=
+            Nat.mul_le_mul (Nat.pow_le_pow_left h 2) hlarge
+          _ = 10 * 2 ^ 28 * C ^ 2 * q ^ 2 * f ^ 3 * (q ^ 2 * U ^ 2) := by ring
+      calc
+        (M ^ 7) ^ 2 = M ^ 8 * M ^ 6 := by ring
+        _ ≤ 10 * 2 ^ 28 * C ^ 2 * q ^ 2 * f ^ 3 * M ^ 6 := Nat.mul_le_mul_right _ h₈
+        _ = 10 * 2 ^ 28 * C ^ 2 * q ^ 2 * (M ^ 2 * f) ^ 3 := by ring
+        _ ≤ 10 * 2 ^ 28 * C ^ 2 * q ^ 2 * (4 * C ^ 2 * q ^ 2) ^ 3 :=
+          Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hp 3)
+        _ = 10 * 2 ^ 34 * C ^ 8 * q ^ 8 := by ring
+        _ ≤ 32 ^ 14 * C ^ 8 * q ^ 8 := Nat.mul_le_mul_right _
+          (Nat.mul_le_mul_right _ (by decide))
+        _ = (32 ^ 7 * C ^ 4 * q ^ 4) ^ 2 := by ring
+  · exact h.trans (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by decide)))
 end Yamamura.Research.UpperFrequency

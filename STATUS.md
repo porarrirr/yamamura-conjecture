@@ -29,6 +29,11 @@
 | 残余集合での全導手積の奇付値を仮定して全奇平方（m ≥ 3）を解く (`odd-conductor-reduction`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み・依存未解消 | `Yamamura.Research.OddSquare.symmetric_of_conductor_witness` | `odd-residual-witness` (予定), `odd-residual-iff` (参照確認済み), `conductor-odd` (参照確認済み) |
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
+| 固定した外部座標ごとの誤差を、交わらない検査の重みを保って合算 (`grid-local-error`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.GridSieve.local_error` | — |
+| 交わる検査の個数による同時通過の重み上界 (`grid-count`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.GridSieve.grid_bound` | `grid-local-error` (参照確認済み) |
+| 同時に許されるラベルが少なければ、各ラベル列はある位置で短い候補リストに入る (`grid-prefix`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.GridRecovery.recover` | — |
+| 共通の第2帯域で局所誤差と大きさの条件から各残余根の短い剰余リストを得る (`grid-residual-list`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.ResidualGrid.residual_list` | `grid-count` (参照確認済み), `grid-prefix` (参照確認済み) |
+| 多変数の第2帯域判定で X 以下の残余根の個数と候補列挙時間を exp((log log X)^(1+o(1))) 以下に抑える (`grid-exceptions`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [素数供給と例外の復元](research/strategies/many-factor-grid.md) | `grid-residual-list` (予定) |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。

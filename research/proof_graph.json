@@ -109,6 +109,62 @@
       "depends_on": [],
       "linked": []
     },
+    "grid-local-error": {
+      "title": "固定した外部座標ごとの誤差を、交わらない検査の重みを保って合算",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.GridSieve",
+      "declaration": "Yamamura.Research.GridSieve.local_error"
+    },
+    "grid-count": {
+      "title": "交わる検査の個数による同時通過の重み上界",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "grid-local-error"
+      ],
+      "linked": [
+        "grid-local-error"
+      ],
+      "module": "Yamamura.Research.GridSieve",
+      "declaration": "Yamamura.Research.GridSieve.grid_bound"
+    },
+    "grid-prefix": {
+      "title": "同時に許されるラベルが少なければ、各ラベル列はある位置で短い候補リストに入る",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.GridRecovery",
+      "declaration": "Yamamura.Research.GridRecovery.recover"
+    },
+    "grid-residual-list": {
+      "title": "共通の第2帯域で局所誤差と大きさの条件から各残余根の短い剰余リストを得る",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "grid-count",
+        "grid-prefix"
+      ],
+      "linked": [
+        "grid-count",
+        "grid-prefix"
+      ],
+      "module": "Yamamura.Research.ResidualGrid",
+      "declaration": "Yamamura.Research.ResidualGrid.residual_list"
+    },
+    "grid-exceptions": {
+      "title": "多変数の第2帯域判定で X 以下の残余根の個数と候補列挙時間を exp((log log X)^(1+o(1))) 以下に抑える",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "grid-residual-list"
+      ],
+      "linked": [],
+      "evidence": "[素数供給と例外の復元](research/strategies/many-factor-grid.md)"
+    },
     "first-band-conditional": {
       "title": "二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る",
       "issue": 872,

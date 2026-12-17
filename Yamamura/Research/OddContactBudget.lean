@@ -2,7 +2,7 @@ module
 
 public import Yamamura.Research.TruncatedLogConductorProduct
 public import Yamamura.Research.OddSquareGalois
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 /-! # Counting odd geometric contacts after removing local rows
 

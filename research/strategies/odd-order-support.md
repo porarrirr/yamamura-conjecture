@@ -295,6 +295,130 @@ the alternative that all the selected upper factors are squares.
 The argument supplies no lower bound on the rank before deletion.
 It makes no claim that the residual set is empty.
 
+## 6. Counting the same prime at multiple conductors
+
+This separate refinement uses the stronger harmonic inequality in
+[#1005 §§1–2](https://github.com/porarrirr/yamamura-conjecture/blob/2121d049f87872b10e96cdf4d9f9e7c4df5b98f3/research/strategies/harmonic-fibre-degree.md).
+It is independent of the proof of (1). Write
+$S_d=\sum_{p\le n,\ v_p(R_d)\text{ odd}}\log p$ and
+$T(E)=\sum_{d\in E}(d/n)S_d$. For $0<\epsilon<1/2$ we claim
+$$
+ T(\{1<d\mid n\})\ll m/\sqrt L,\qquad
+ T(\{1<d\mid n:n/d\le m^{1/2-\epsilon}\})\ll_\epsilon m/L.              \tag{6}
+$$
+Here and below the sets consist of divisors. In particular the bound
+$O(mB/L)$ in (1) holds even with repetitions for $1\le B\le m^{1/4}$,
+by multiplying the second bound by $B$. Neither assertion uses GRH.
+
+For the input from #1005, let $R=\operatorname{rad}(d)$, $W_d=d/R$,
+$g=\operatorname{ord}_R(p)$, $f=\operatorname{ord}_d(p)$, $w=f/g$.
+The stronger inequality is $pfw\le 2n$. Indeed the minimal polynomial
+of $\xi^w$ in §1 has degree $g$ since the order of that root is
+$d/w$, divisible by $R$ and dividing $p^g-1$. It divides every row.
+For any $a$ rows of one length $l$, their common separable factor
+of degree $g$ occurs to power $a$ in the polynomial with coefficient
+$1/\prod_i(i+jw)$ at $X^j$ for $0\le j<l$. To see this, deleting row
+$i$ applies $wX\partial_X+i$. Subtract two such deletions and use
+induction to get divisibility to power $a-1$ of the polynomial and
+its derivative. Separability, nonzero constant term and $a-1<p$
+give the last power for $a\ge2$. Thus $ag\le l-1$. Sum over the
+two length groups to get $wg\le2\lfloor k/w\rfloor$.
+
+Apply §2 with modulus $d$ and cutoff $2n/(fw)$, retaining $m$ as
+the size parameter: $Q\le m^2$, $|U|\le R\le m$, $T\le2n$ and
+the number of terms over all divisors remains $m^{o(1)}$.
+The same cyclic count as in §2 now gives, with $k_R=\omega(R)$,
+$E_R=R/\varphi(R)$ and $t_d=g/\gcd(g,W_d)$,
+$$
+ \frac dn S_d\ll R2^{-k_R-e} E_R\,\mathbb E_y(1/t_d)+O(m^{1-\delta}).
+                                                                         \tag{7}
+$$
+Indeed $d/\varphi(d)=E_R$, the number of allowed $y$ is
+$\varphi(R)2^{-k_R-e}$, and the inner sum over the cyclic factor
+is $t_d^{-1}\sum_{j\mid W_d/(g,W_d)}\varphi(j)/j^2\le E_R/t_d$.
+Primes of $m$ are absorbed in the error. We may ignore $R<\sqrt m$
+at total cost $m^{1/2+o(1)}$ in the main terms.
+
+**Two consequences of the scan.** Group by $m=uM$ as before, now
+allowing all $u$ with $M\ge R\ge\sqrt m$. Use $W=M^2/R$ and $t,\gamma,s$
+at this full modulus. For each fixed $h\ge0$, §3 gives
+$$
+ E_R^h\log(2\gamma r_*)\ll_h 2^s V^{h+1}.
+                                                                         \tag{8}
+$$
+Indeed its proof costs only $(b+1)^{2h+4}/2^b$ in place of
+$(b+1)^6/2^b$. We can also take
+$$
+ k_R\ll (e+1)\tau(tJ^2)2^s+(s+1)^2 V                                  \tag{9}
+$$
+by enlarging $X$ with the same exponential tail. To verify this, count
+the trials with $a_r<1$ along the true path. For fixed $s,t$ sum over
+possible lists of all $s$ marks. A path with at least $z$ such trials
+has probability at most $2^{-z/2}$ times the product of $\sqrt{a_r}$
+over all trials. Summing these products costs at most
+$\prod_{i<s}(3+(e+1)tJ^2 2^i)$ by the segment argument of §3
+(the terminal segment costs at most one, and the geometric sum at
+nonunit fractions is $\le1/(\sqrt2-1)$). Taking
+$z=C(s+1)^2(1+e+\log J+\log t+x)$ for a sufficiently large absolute $C$
+and summing over $s,t$ gives probability $O(\exp(-x))$.
+Every remaining trial has $h_r\mid tJ^2P_s$, proving (9).
+In particular $k_R\ll 2^s J^{1/4} t^{1/8} V$ by the divisor bound.
+Since $l=\log M\le\log J+k_R\log r_*$, (8) with $h=6$ yields
+$$
+ E_R^3 \sqrt l\ll 2^s J^{1/8}t^{1/16} V^4.                              \tag{10}
+$$
+For the $\log J$ term use (8) and $\log(2\gamma r_*)\ge1$.
+
+**Summing the conductor choices.** For fixed $M$, choose the exponent
+of $r$ in $d$ independently and uniformly from $1,\ldots,2a$ for
+$r^a\parallel M$, independently of $y$. At each $r\parallel M$
+dividing $\gamma$, exponent one costs a further factor $1/r$ in
+$1/t_d$ relative to $1/t$. At every other prime no increase is possible.
+Write $U$ for the primes $r\parallel M$ not dividing $\gamma$.
+For any event $A$ depending only on the exponent choices at $U$
+for fixed $y$, we obtain
+$$
+ \frac{R}{M}2^{-k_R}\sum_{d:\operatorname{rad}(d)=R,\ d\mid M^2}
+       \frac{\mathbf1_A}{t_d}
+ \ll \frac{E_R}{J^{1/4}2^s t}\Pr(A\mid y).
+                                                                         \tag{11}
+$$
+Indeed the choices contribute $a/r^{a-1}$ per prime after normalization.
+For $a=1$ at a marked prime multiply by $(1+1/r)/2$.
+At $a\ge2$ allow a factor 2 to pay for a mark, and use
+$2a\ll r^{3(a-1)/4}$ with constant one for $r\ge7$ and a bounded
+joint loss at $3,5$. The remaining Euler factors cost at most $E_R$.
+
+Combining (7) and (11), the main terms divided by $M$ are
+$$
+ \ll\mathbb E_y\frac{E_R^2\Pr(A\mid y)}{2^{s+e}J^{1/4}t}.
+$$
+For the unrestricted sum take $A$ certain. By (10) this is
+$O(1/(E_R\sqrt l))$, since all fixed moments of $X$ are bounded and
+the powers of $J,t,2^e$ absorb polynomials of their logarithms.
+
+In the restricted sum, $M^2/d\le M^{1/2-\epsilon}$ since
+$u^2 M^2/d\le (uM)^{1/2-\epsilon}$. Thus take $A$ to be the event that
+the sum of $\log r$ over $r\in U$ with exponent one is at most
+$(1/2-\epsilon)l$. We have
+$\sum_{r\in U}\log r\ge l-2\log J-\log\gamma$.
+If the subtracted terms total at most $\epsilon l$, the random sum
+has mean at least $(1/2-\epsilon/2)l$ and variance at most
+$l\log r_*/4$. Chebyshev, or the trivial bound in the other case, gives
+$$
+ \Pr(A\mid y)\ll_\epsilon (\log(2\gamma r_*)+\log J)/l .
+$$
+Apply (8) with $h=3$ to obtain $O_\epsilon(1/(E_R l))$ for the normalized
+main terms. Finally $M/E_R=\varphi(M)$, $l\ge L/2$, and summing over
+$M\mid m$ proves both parts of (6).
+
+For example, under the assumptions of §5 the conductors for which
+$R_d$ is nonsquare but has no odd valuation above $n$ have total
+weight $\sum d/n\ll 1/\sqrt L$, by the first-band lower bound.
+The estimate counts even the lower conductors, with their stated weights.
+A collection of small total weight can still include factors needed for
+cancellation.
+
 ## Verification
 
 ```sh

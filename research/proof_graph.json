@@ -151,6 +151,16 @@
       ],
       "linked": [],
       "evidence": "[奇位数と導手の分割](research/strategies/odd-order-support.md)"
+    },
+    "odd-order-weighted": {
+      "title": "全導手の次数以下の奇付値の対数和を d/n で重み付けし O(m/√(log m))、n/d ≤ m^(1/2−ε) では Oε(m/log m) に抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "odd-order-prefix"
+      ],
+      "linked": [],
+      "evidence": "[相対位数と導手ごとの重み付き和](research/strategies/odd-order-support.md)"
     }
   }
 }

@@ -33,6 +33,7 @@
 | 導手 d から欠けた素数冪 u を取り除き、奇位数と p ord_d(p) < m² を法 (m/u)² の共通条件へ移す (`odd-order-cover`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddOrderSupport.cover` | — |
 | 局所通過率が 1/A 以下の位置の累積確率を総減少量で抑える (`odd-order-prefix`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddOrderSupport.rare_prefix` | — |
 | 任意の奇数 m で余因子 B ≤ log m の上位導手の次数以下の奇付値の対数和を O(m B/log m) に抑える (`odd-order-support`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [奇位数と導手の分割](research/strategies/odd-order-support.md) | `odd-order-cover` (予定), `odd-order-prefix` (予定) |
+| 全導手の次数以下の奇付値の対数和を d/n で重み付けし O(m/√(log m))、n/d ≤ m^(1/2−ε) では Oε(m/log m) に抑える (`odd-order-weighted`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [相対位数と導手ごとの重み付き和](research/strategies/odd-order-support.md) | `odd-order-prefix` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

@@ -162,6 +162,24 @@
       "linked": [],
       "evidence": "[証明案 §8 と検算](research/strategies/binary-split-rows.md)"
     },
+    "mixed-exponent-patterns": {
+      "title": "奇数 c を固定し c²·3ᴷ·5ᴸ などの各指数を独立に動かして、高位導手の次数超の独立性と全符号を任意の十分大きな箱で得る",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "ternary-top-patterns"
+      ],
+      "linked": [],
+      "evidence": "[証明案 §9 と検算](research/strategies/binary-split-rows.md)"
+    },
+    "mixed-full-example": {
+      "title": "次数 3⁴⁸·5¹²⁶ の全6,222導手で有理平方類を分離し、上位14導手は次数超の素数だけで分離する",
+      "issue": 871,
+      "state": "experiment",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[符号行列と候補の再現](Yamamura/Research/check_binary_split_rows.py)・[根拠 §9](research/strategies/binary-split-rows.md)"
+    },
     "odd-residual-witness": {
       "title": "残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件）",
       "issue": 1,

@@ -2,7 +2,7 @@
 
 Paper proofs for [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871)
 under [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1).
-The Lean scope is specified in §9. The results below are unconditional.
+The Lean scope is specified in §10. The results below are unconditional.
 
 Write $A_n=L_n(1+\sum_{i=1}^n X^i/i)$, $L_n=\operatorname{lcm}(1,\ldots,n)$,
 $R_d=\operatorname{Res}(\Phi_d,A_n)$ for $1<d\mid n$, and
@@ -77,10 +77,18 @@ prescribed finite set of primes in the first band. All patterns of
 second-band signs for the high conjugates, a fixed lower block and
 the whole product occur together at each constructed degree.
 
+**Several exponents.** Section 9 permits arbitrary fixed odd $c$ and
+independent exponents in $c^2 3^K5^L$, or in a product over primes
+$q$ with $q-1$ a power of two. Each sufficiently far out box of a
+fixed side length contains exponents realizing all joint patterns
+and above-degree independence for any fixed list of high cofactors.
+At $3^{48}5^{126}$ all 6222 rational conductor classes are independent,
+and the top 14 are independent even using only primes above the degree.
+
 These results address different quantifiers. The first applies
 even to a residual input satisfying (1). Every degree in the second
-result is detected at seven. The degrees in §8 also have a witness,
-possibly beyond any prescribed bound. Both families lie outside the
+result is detected at seven. The degrees in §§8–9 also have a witness,
+possibly beyond any prescribed bound. These families lie outside the
 residual set.
 
 ## 2. Prime ideals in fixed relative intervals
@@ -572,7 +580,8 @@ by the order of three modulo $(p-1)/3^t$, ignoring modulus one.
 Whenever $K>K_*$ and $2p^e<n<3p^e$, the sign vector is the chosen one.
 Indeed in the two-term reduction the scalar has even norm exponent,
 the monomial contributes one, and the $p^e$-power map fixes the
-residue field of $E$ at the selected place. For a high conductor $a3^j$, choose the primitive root as
+residue field of $E$ at the selected place. For a high conductor
+$a3^j$, choose the primitive root as
 a product of compatible roots of order $3^j$ and $a$. With $z=\zeta_Q$
 the norm of $2+\zeta_{a3^j}$ down to $F$ is
 $$
@@ -693,7 +702,211 @@ rational cyclotomic value separately. This checks the auxiliary
 formulas only. The bound on $K_*$ for the progression, the simultaneous
 bands and above-degree independence are not inferred from this example.
 
-## 9. Verification boundary and remaining goal
+## 9. Several independently varying exponents
+
+Here the fixed multiplier can be **any odd square**. For instance the
+two exponents in $c^2 3^K5^L$ can be varied independently, even at
+very different scales. This is not a count along a single ray.
+
+Let $\mathcal Q$ be a fixed nonempty set of odd primes $q$ for which
+$q-1$ is a power of two. Fix an odd $c\ge1$ and let
+$$
+ n=c^2\prod_{q\in\mathcal Q} q^{K_q}.
+$$
+For each $q$ prescribe any infinite arithmetic progression of positive
+even $K_q$. Fix $t_q\ge1$, set $T=\prod q^{t_q}$,
+$E=\mathbb Q(\zeta_T)$ and let $F$ be the fixed field of the Sylow
+2-subgroup $H$ of $\operatorname{Gal}(E/\mathbb Q)$. This field is
+totally real of odd degree $h=\prod q^{t_q-1}$.
+
+Choose any two finite sets of positive integers $\mathcal L$ and
+$\mathcal D$ all of which divide $n$ once every exponent is large,
+with $1\notin\mathcal D$. Take the high conductors $D=n/\ell$ for
+$\ell\in\mathcal L$ and the low conductors $d\in\mathcal D$. For
+any fixed $B$, there is a constant $C$ such that **each box**
+$\prod_q [x_q,x_q+C]$ with all $x_q$ sufficiently large contains a
+vector on the prescribed progressions for which:
+
+* $n$ is strictly in the third dyadic quarter. All second-band sign
+  patterns on the $h|\mathcal L|$ high conjugates over $F$, the
+  $|\mathcal D|$ low rational columns and $W$ occur at degree-one
+  places over $p>B$ with $v_q(p-1)=t_q$ for every $q\in\mathcal Q$.
+  In particular the Galois group is symmetric.
+* The combined list is independent on valuation parities above
+  $p>\kappa_F\log n$ as in §8. The high list alone is independent
+  above **$p>n$**. Each prime used there satisfies
+  $p\equiv1\bmod\prod_{q\in\mathcal Q}q$. Both versions descend to
+  the rational columns. No complete splitting in $E$ above the degree
+  is asserted in general.
+
+One may thus include **all** eligible fixed cofactors up to a chosen
+bound. For comparison, the pure rank statement of
+[#1022](https://github.com/porarrirr/yamamura-conjecture/blob/912b9a29fbdce7c33ce7c06a2beb05e0b93c3bf7/research/strategies/clipped-row-compression.md)
+also specifies an arithmetic progression for one exponent and gives
+a quantitative count with a growing range of excluded small-prime
+support. We keep the lists fixed and include mixed conductors and
+separate real conjugates.
+
+### The orbit when orders have a common factor
+
+Write $D=aU$ with $U$ supported on $\mathcal Q$ and $a$ prime to
+$\prod q$. Thus $a$ is fixed for each $\ell$. Ignore the finitely
+many primes dividing $2cT$ since they will be below the logarithmic
+cutoff. If an ideal above $p$ gives an odd valuation of a high
+relative norm, the residue degree in the conductor field must be odd
+because the degree of $F$ is odd. Thus $p\equiv1\bmod q$ for every
+$q\in\mathcal Q$, by the power-of-two assumption on $q-1$.
+
+Set $u=\operatorname{ord}_a(p)$ (one for $a=1$), and put
+$$
+    w=\operatorname{ord}_U(p)=U/\gcd(U,p-1),\qquad
+    w'=w/\gcd(w,u).
+$$
+The formula for $w$ follows by lifting at each $q$. Taking every
+$u$-th Frobenius power freezes the $a$-component of a primitive
+root $\alpha$ and leaves exactly $w'$ distinct conjugates. They
+are the roots of $X^{w'}-\alpha^{w'}$. In fact $v_q(p^u-1)=
+v_q(p-1)+v_q(u)$ gives $U\mid w'(p^u-1)$, while $a\mid p^u-1$.
+This accounts for the possible common factors of $u,w$.
+
+If $p\le n$, §6 applied to these $w'$ roots yields
+$$
+   (w/\varphi(a))^2\le (w')^2\le 2n/p< 2a\ell w ,
+$$
+where $U/w\mid p-1$ was used. Thus $w<2a\ell\varphi(a)^2$ and
+$$
+           p=1+A U/w,\qquad 1\le A<a\ell w .
+$$
+These give a fixed finite list per cofactor. Keep only $w$ supported
+on $\mathcal Q$. At a sufficiently large starting vector $K_*$,
+$U_*/w$ is an integer divisible by every $q\in\mathcal Q$ for every
+candidate. Require all exponent increments to be multiples of the
+orders of all $q$ modulo each $1+A U_*/w$. Any later vector with
+all coordinates increased makes every candidate divisible by its
+strictly smaller initial value. This eliminates all the indicated
+primes through $n$. For $p>n$ the same rows give $(w')^2\le n$,
+so even $\gcd(U,p-1)\ge\sqrt n/(a\ell\varphi(a))$.
+
+### Simultaneous sign tests and boxes
+
+Choose the starting vector far out on the given progressions in
+the strict dyadic quarter, possible by irrational rotation in any
+one coordinate. Keep the high and low indices disjoint and leave an
+intermediate index by taking every coordinate large. The auxiliary
+list at $n_*$ is independent over $E$ by the argument of §8.
+Indeed a primitive prime of order $2d$ with $d>3$ odd cannot be any
+$q\in\mathcal Q$, as $2d\nmid q-1$. The index-three factor 3
+is nonsquare in $E$ since $\mathbb Q(\sqrt3)$ ramifies at two.
+The extra condition $v_q(p-1)=t_q$ for every $q$ is independent
+of the multiquadratic tests: the extension obtained by raising
+each $t_q$ by one has group $\prod_q C_q$ over $E$, of odd order.
+Require nonidentity in every such factor.
+
+For each selected test prime the relative auxiliary value equals
+$$
+     \prod_{\sigma\in H}\ \prod_{\operatorname{ord}\xi=a}
+               (2^{U/T}+\sigma(\zeta_T)\xi).
+$$
+All lifts of a primitive $T$-th root under the $(U/T)$-th power
+are primitive of order $U$, and raising to $U/T$ permutes the
+primitive $a$-th roots. At the initial vector $T\mid U_*/T$ for
+every high index. For each $q$ impose on its increment divisibility
+by the order of $q$ modulo $(p-1)/q^{t_q}$. The change in the
+exponent $U/T$ is then zero modulo $p-1$, coordinate by coordinate,
+as in §5. The same applies to $n$ for $W$. Use a common step $M$
+also divisible by all progression steps and the orders for
+compositeness.
+
+For the finite pools and the variance argument in §8, first vary
+only one coordinate $q_0$ by $Mu$, using $\log_p q_0$ in place of
+$\log_p3$. Exclude all primes dividing $2cT$ from the pools. The same
+six-exponentials proof and lower bound on small returns work for any
+such $M$. This gives a vector satisfying the strict sign and dyadic
+conditions. No exclusion of composite candidates is needed yet.
+
+Keep one test per pattern and a neighborhood small enough to
+preserve all these conditions. For **each** coordinate separately,
+positive multiples of $M$ returning its vector of logarithmic phases
+near zero have bounded gaps. Take the error per coordinate less
+than the available margin divided by $2|\mathcal Q|$. Adding any
+tuple of these returns to the vector just found keeps every open
+condition, and all coordinates now exceed their starting values.
+The product of these bounded-gap sets meets the asserted boxes.
+Finally use the first-band argument of §8 for the fixed Galois field
+$F$ (the same proof of §2 applies), followed by the exclusion above
+the logarithmic cutoff. This proves the claim.
+
+There is also a version on a prescribed ray, which does not follow
+just by intersecting boxes with the ray. Given $K_q=k_q+v_q u$ with
+fixed positive slopes $v_q$ and all coordinates staying in their
+progressions, choose the starting vector on the ray. In the phase
+argument replace $q_0$ by $b=\prod q^{v_q}$ and move the parameter
+by $M$. The same proof works since the test primes do not divide $b$,
+so $1,\log_p b$ are independent, and the six-exponentials argument
+only uses algebraicity of $b$ and this independence. Returns of this
+one rotation give bounded gaps in $u$. This includes $n=c^2 15^{2u}$.
+
+For $\mathcal Q=\{3,5\}$ the script separately checks the norm
+formula over the odd cubic subfield of $\mathbb Q(\zeta_{45})$,
+the two exponent shifts, and the orbit calculation when $\gcd(u,w)>1$.
+It uses $U=3^i5^j$ with $i=4,5$ and $j=2,3$, $a=1,7$, and primes
+through 10000 with $v_3(p-1)=2$, $v_5(p-1)=1$. The orbit check
+also uses primes $p\equiv1\bmod15$ through 10000 without the exact
+valuation restrictions. There were 208 norm and shift checks and
+1216 orbit checks, of which 394 had a nontrivial common factor.
+The test concerns these identities only.
+
+### A single mixed degree with no offset
+
+For the explicit odd square $n=3^{48}5^{126}$, take $T=45$, so $F$
+is the same real cubic as in §7. Take all 14 cofactors $\ell\mid n$
+through 243, and all 13 low divisors $1<d\mid n$ through 243.
+The integer checks in the script give the following stronger finite
+statements, independent of the distribution arguments.
+
+* The degree is strictly in the third dyadic quarter. Among the primes
+  up to one million with $p\equiv1\bmod45$, in the second band, and
+  with nonzero auxiliary product, 100 are usable. At the three real
+  places modulo each such prime the list of §9 has rank
+  $3\cdot14+13+1=56$, and the version with rational high norms has
+  rank 28. Hence the discriminant is nonsquare. The high conjugates
+  and the high rational columns alone have ranks 42 and 14 respectively
+  on valuations **above the degree**, as proved next.
+* For $D=n/\ell$ the only possible odd valuations above primes $p\le n$
+  other than two, three and five have $p=1+A D/w$ as above, with $a=1$,
+  $w=D/\gcd(D,p-1)$, $A$ even and $\gcd(A,w)=1$. Now $kA<\ell w$
+  and $w^2+w\le2k$ imply $A(w+1)<2\ell$. For $w=1$ we also have
+  $k>1$, so $2A<\ell$. Enumerating divisors $w\mid D$ below $2\ell$
+  subject to these necessary conditions gives 735 triples
+  $(\ell,w,A)$. For every candidate $x=1+A D/w$ the check finds
+  $2^{x-1}\not\equiv1\bmod x$, proving compositeness. At two there
+  is a single monomial. Modulo three the reduced root retains a fifth
+  root component of degree at least four, whereas $k\le2$. Modulo
+  five it retains a ninth root component of degree at least six,
+  whereas $k\le4$. Thus both are units by the leading reduction.
+  The elements are totally positive, so §7 turns independence of
+  signs into independence on ideal valuations. There are no odd
+  valuations left through the degree. The orbit products descend to
+  rational valuations.
+* On all rational places, **all 6222 rational columns** are independent.
+  For the same $A_n$ take the products of the $R_d$ for $1<d\mid 3^i5^j$,
+  with $0\le i\le48$, $0\le j\le126$, $(i,j)\ne(0,0)$. These are
+  related to the original columns by a triangular binary matrix with
+  diagonal one, in order of increasing divisor. At a second-band
+  prime not dividing $30(2^n+1)$ the bit for this product is the
+  symbol of $3(2^{3^i5^j}+1)$, by the same reduction as for $W$.
+  The script scans primes in increasing order through 3184123, using
+  6224 such rows to reach full rank. This proves square-class
+  independence and hence valuation independence by positivity.
+* Replacing the 14 high rational columns by their triples even gives
+  **6250 independent classes over $F$**. A square relation, normed
+  to the rationals, forces all the other rational coefficients to
+  vanish since $[F:\mathbb Q]=3$. The remaining high coefficients
+  vanish by the rank 42 just proved. This last statement and the
+  rank 6222 use all primes. There is no claim that all the lower
+  columns can be separated using just $p>n$.
+
+## 10. Verification boundary and remaining goal
 
 * [BinarySplitRows.lean](../../Yamamura/Research/BinarySplitRows.lean)
   proves annihilation of periodic rows, closure of the output, the
@@ -724,5 +937,5 @@ The unresolved step is to force an odd **rational** valuation of $W$
 at each prescribed residual root. On a pure tower even a high rank
 in a block permits its entire sum to be canceled by the complementary
 block. The full-product tests at seven or at the primes in
-§8 do not apply to a residual root. For a general root the matched labels in §4 could
+§§8–9 do not apply to a residual root. For a general root the matched labels in §4 could
 also be paired within the same conductor.

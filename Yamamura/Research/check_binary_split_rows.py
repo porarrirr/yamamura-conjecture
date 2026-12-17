@@ -1,6 +1,6 @@
 """Exact checks for binary-split-rows.md. Run under CPython without -O."""
 
-from math import isqrt, lcm
+from math import gcd, isqrt, lcm
 
 
 def primes(limit):
@@ -198,10 +198,182 @@ def mixed_patterns():
     print("mixed auxiliary primes, sign patterns", count, len(seen))
 
 
+def several_exponents():
+    def order(x, m):
+        if m == 1:
+            return 1
+        y, i = x % m, 1
+        while y != 1:
+            y = y * x % m
+            i += 1
+        return i
+
+    def phi_value(u, a):
+        # Phi_{15}(-x) = (x^15+1)(x+1)/((x^3+1)(x^5+1)).
+        def at(v):
+            x = 1 << (v // 15)
+            return (x ** 15 + 1) * (x + 1) // ((x ** 3 + 1) * (x ** 5 + 1))
+        return at(u) if a == 1 else at(u * a) // at(u)
+
+    h = [i for i in range(45) if pow(i, 4, 45) == 1]
+    assert len(h) == 8 and len({i * j % 45 for i in h for j in (1, 2, 4)}) == 24
+    norm_count, orbit_count, shared = 0, 0, 0
+    for i in (4, 5):
+        for j in (2, 3):
+            u = 3 ** i * 5 ** j
+            for a in (1, 7):
+                atom = phi_value(u, a)
+                for p in primes(10000):
+                    if p % 15 != 1:
+                        continue
+                    w, f = u // gcd(u, p - 1), order(p, a)
+                    v = w // gcd(w, f)
+                    assert order(p, u) == w
+                    assert order(pow(p, f, a * u), a * u) == v
+                    assert v * (pow(p, f, a * u) - 1) % (a * u) == 0
+                    orbit_count += 1
+                    shared += int(v != w)
+                    if p % 45 != 1 or p % 135 == 1 or p % 225 == 1:
+                        continue
+                    z = next(y for b in range(2, p)
+                             if pow(y := pow(b, (p - 1) // 45, p), 15, p) != 1
+                             and pow(y, 9, p) != 1)
+                    k = u // 45
+                    x = pow(2, k, p)
+                    d = order(3, (p - 1) // 9)
+                    e = order(5, (p - 1) // 5)
+                    moved = k * pow(3, d, p - 1) * pow(5, e, p - 1)
+                    assert pow(2, moved, p) == x
+                    result = 1
+                    for t in (1, 2, 4):
+                        val = 1
+                        for g in h:
+                            b = pow(z, t * g, p)
+                            if a == 1:
+                                factor = x + b
+                            else:
+                                factor = sum((-b) ** l * x ** (6 - l) for l in range(7))
+                            val = val * factor % p
+                        result = result * val % p
+                    assert result == atom % p
+                    norm_count += 1
+    assert norm_count > 0 and shared > 0
+    print("mixed two-exponent norms, orbits, shared-factor orbits",
+          norm_count, orbit_count, shared)
+
+
+def concrete_box():
+    n = 3 ** 48 * 5 ** 126
+    dyadic = 1 << (n.bit_length() - 3)
+    assert 6 * dyadic < n < 7 * dyadic
+    labels = [l for l in range(1, 244) if n % l == 0]
+    assert len(labels) == 14
+    candidates = 0
+    for l in labels:
+        d = n // l
+        for w in range(1, 2 * l):
+            if d % w:
+                continue
+            for a in range(2, 2 * l // (w + 1) + 1, 2):
+                if gcd(a, w) > 1 or a * (w + 1) >= 2 * l or (w == 1 and 2 * a >= l):
+                    continue
+                x = 1 + a * (d // w)
+                assert pow(2, x - 1, x) != 1
+                candidates += 1
+    assert candidates == 735
+    rows, norms = [], []
+    exps = [g for g in range(45) if pow(g, 4, 45) == 1]
+    for p in primes(1000000):
+        if p % 45 != 1 or not band_power(n, p):
+            continue
+        full = 3 * (pow(2, n, p) + 1) % p
+        if not full:
+            continue
+        z = next(y for b in range(2, p) if pow(y := pow(b, (p - 1) // 45, p), 15, p) != 1
+                 and pow(y, 9, p) != 1)
+
+        def bit(x):
+            assert x % p
+            return int(pow(x, (p - 1) // 2, p) == p - 1)
+
+        def atom(d):
+            v = pow(2, d, p) + 1
+            if d % 3 == 0:
+                v *= pow(pow(2, d // 3, p) + 1, -1, p)
+            if d % 5 == 0:
+                v *= pow(pow(2, d // 5, p) + 1, -1, p)
+            if d % 15 == 0:
+                v *= pow(2, d // 15, p) + 1
+            return v % p
+
+        small = [bit(full)] + [bit(atom(d)) for d in labels[1:]]
+        rational = small.copy()
+        triples = []
+        for l in labels:
+            d = n // l
+            x = pow(2, d // 45, p)
+            triple = []
+            for t in (1, 2, 4):
+                value = 1
+                for g in exps:
+                    value = value * (x + pow(z, t * g, p)) % p
+                triple.append(value)
+            v = atom(d)
+            assert triple[0] * triple[1] * triple[2] % p == v
+            rational.append(bit(v))
+            triples.append([bit(y) for y in triple])
+        norms.append(sum(v << j for j, v in enumerate(rational)))
+        for s in range(3):
+            data = small + [t[(s + j) % 3] for t in triples for j in range(3)]
+            rows.append(sum(v << j for j, v in enumerate(data)))
+    print("concrete mixed degree, candidates, test primes, ranks",
+          n, candidates, len(norms), rank(rows), rank(norms))
+    assert len(norms) == 100
+    assert independent_columns(rows, 56) and independent_columns(norms, 28)
+
+
+def full_mixed_rank():
+    # A row for the products over all 1 < d | 3^i 5^j at the SAME degree.
+    n = 3 ** 48 * 5 ** 126
+    size = 49 * 127 - 1
+    bit_chars = bytes.maketrans(b"\x00\x01", b"01")
+    basis = {}
+    tested = 0
+    for p in primes(5000000):
+        if p < 7 or not band_power(n, p) or (pow(2, n, p) + 1) % p == 0:
+            continue
+        tested += 1
+        m = (p - 1) // 2
+        base = pow(3, m, p)
+        v = 2
+        data = bytearray()
+        for i in range(49):
+            z = v
+            for j in range(127):
+                data.append(pow(z + 1, m, p) != base)
+                z = pow(z, 5, p)
+            v = pow(v, 3, p)
+        assert data[0] == 0
+        row = int(data[1:].translate(bit_chars), 2)
+        while row:
+            col = row.bit_length() - 1
+            if col not in basis:
+                basis[col] = row
+                break
+            row ^= basis[col]
+        if len(basis) == size:
+            break
+    print("all mixed rational columns, usable primes, last prime", len(basis), tested, p)
+    assert len(basis) == size and tested == 6224 and p == 3184123
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("assertions are required")
     small_checks()
     mixed_patterns()
+    several_exponents()
     check_seed(174, 800000)
     check_seed(302, 1000000)
+    concrete_box()
+    full_mixed_rank()

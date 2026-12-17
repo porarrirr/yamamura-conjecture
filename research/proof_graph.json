@@ -33,6 +33,43 @@
       "depends_on": [],
       "linked": []
     },
+    "prime-real-projection": {
+      "title": "2 が完全分解する実部分体で素数根の二層の第 2 桁を分離し、剰余次数を制限した階数を計算",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[実部分体と二層の付値](research/strategies/real-prime-layer-separation.md)"
+    },
+    "prime-real-band": {
+      "title": "外部の Dedekind ERH を仮定して実部分体の二次拡大で奇付値の対数和を q/6−d(2 log q+4) 以上にする",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[実部分体と二層の付値](research/strategies/real-prime-layer-separation.md)"
+    },
+    "prime-real-odd": {
+      "title": "3 が非自明に作用する小さい実商で、上層の全共役を加えても残る下層の奇付値の階数と、整列後の対に必要な重み",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "prime-real-projection",
+        "prime-real-band"
+      ],
+      "linked": [],
+      "evidence": "[実部分体と二層の付値](research/strategies/real-prime-layer-separation.md)"
+    },
+    "prime-real-cases": {
+      "title": "素数根 117964801 の 3 次商と 167772161 の 5 次商での適用条件、後者の完全分解素数への限定",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "prime-real-odd"
+      ],
+      "linked": [],
+      "evidence": "[実部分体と二層の付値](research/strategies/real-prime-layer-separation.md)"
+    },
     "odd-composite-witness": {
       "title": "残余集合の合成数 m で全導手積に奇付値の素数を見つける",
       "issue": 871,

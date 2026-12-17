@@ -59,6 +59,63 @@
       "module": "Yamamura.Research.OddSquareReduction",
       "declaration": "Yamamura.Research.OddSquare.symmetric_prefix"
     },
+    "pp-odd-project": {
+      "title": "個々の素数冪導手 d>3 で他の素数冪の寄与を除く射影と、その 2 進第 1 桁の階数",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[各層の奇付値と有理付値](research/strategies/prime-power-odd-rank.md)"
+    },
+    "pp-odd-band": {
+      "title": "円分体とその二次拡大の零点領域を仮定し、中立帯から奇付値の場所の対数重みに下界を与える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[各層の奇付値と有理付値](research/strategies/prime-power-odd-rank.md)"
+    },
+    "pp-odd-rank": {
+      "title": "小さい各素数冪導手で、上層・下層・別の素数冪の全共役を許しても残る奇付値の階数。±1 に限ると φ(φ(d)/2) 以上",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "pp-odd-project",
+        "pp-odd-band"
+      ],
+      "linked": [],
+      "evidence": "[各層の奇付値と有理付値](research/strategies/prime-power-odd-rank.md)"
+    },
+    "pp-odd-cost": {
+      "title": "外部の Dedekind ERH の下で、第 3 四分位の合成数根 m≥1,284,239 で全積が平方なら対の対数和は mΩ(m)/96 以上",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "pp-odd-project",
+        "pp-odd-band"
+      ],
+      "linked": [],
+      "evidence": "[各層の奇付値と有理付値](research/strategies/prime-power-odd-rank.md)"
+    },
+    "pp-odd-mixed": {
+      "title": "同じゼータ関数の仮定の下で混合導手の相殺後にも残る対の下界と、相異なる導手による明示的な強化（式 8・9）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "pp-odd-band",
+        "pp-odd-cost"
+      ],
+      "linked": [],
+      "evidence": "[各層の奇付値と有理付値](research/strategies/prime-power-odd-rank.md)"
+    },
+    "pp-odd-control": {
+      "title": "次数 9^159354000 で 37,109,1297 の素イデアル上の階数は計 74、有理付値は各 2、19 では 1",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[各層の奇付値と有理付値](research/strategies/prime-power-odd-rank.md)"
+    },
     "odd-residual-iff": {
       "title": "全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値",
       "issue": 1,

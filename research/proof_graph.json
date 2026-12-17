@@ -33,6 +33,93 @@
       "depends_on": [],
       "linked": []
     },
+    "zero-fourth": {
+      "title": "p=8v+1、v 奇数、2^(2v)=−1 のとき z²=−1 なら 1+z は非零平方",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ZeroShiftDetector",
+      "declaration": "Yamamura.Research.OddSquare.ZeroShiftDetector.fourth"
+    },
+    "zero-negative": {
+      "title": "さらに p≡2 (mod 3) なら v の各奇数倍 s で 3(1+2ˢ) は法 p で非平方",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "zero-fourth"
+      ],
+      "linked": [
+        "zero-fourth"
+      ],
+      "module": "Yamamura.Research.ZeroShiftDetector",
+      "declaration": "Yamamura.Research.OddSquare.ZeroShiftDetector.negative"
+    },
+    "zero-detects": {
+      "title": "第2帯域で上記の v が奇平方 m² を割るとき根 m を検出",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "zero-negative"
+      ],
+      "linked": [
+        "zero-negative"
+      ],
+      "module": "Yamamura.Research.ZeroShiftDetector",
+      "declaration": "Yamamura.Research.OddSquare.ZeroShiftDetector.detects"
+    },
+    "zero-tower": {
+      "title": "奇数根 1284605·953ʲ（j ≥ 0）で判別式の非平方性と対称群を証明",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "zero-detects"
+      ],
+      "linked": [
+        "zero-detects"
+      ],
+      "module": "Yamamura.Research.ZeroShiftDetector",
+      "declaration": "Yamamura.Research.OddSquare.ZeroShiftDetector.tower"
+    },
+    "zero-fixed-field": {
+      "title": "固定体 ℚ(ζ₈, 2^(1/4)) における重み付き素数分布評価と整数の分布評価",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[§3 の (3)・(4) と #946 の固定法の場合](research/strategies/zero-shift-divisor-rank.md)"
+    },
+    "zero-primes": {
+      "title": "m の欠落素数の逆数和が小さければ全導手積を検出する素数を ≫ P/(log P)³ 個供給",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "zero-detects",
+        "zero-fixed-field"
+      ],
+      "linked": [],
+      "evidence": "[零シフトの篩と位数の選別](research/strategies/zero-shift-divisor-rank.md)"
+    },
+    "zero-divisor-rank": {
+      "title": "同じ仮定で検出素数の行と m²/s の素因数の種類が有界な列だけで累積導手積の符号行列の階数 ≫ P^(1/2+δ)",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "zero-primes"
+      ],
+      "linked": [],
+      "evidence": "[大篩による約数の選択と各行の分離](research/strategies/zero-shift-divisor-rank.md)"
+    },
+    "zero-upper-rank": {
+      "title": "R≡2 の合同条件で R の最大冪を含む上層でも同じ階数を得る。Rᵃ≥m^(1/2+ε) と実二次 GRH・RH の下では次数超の素数だけで階数を保つ",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "zero-divisor-rank"
+      ],
+      "linked": [],
+      "evidence": "[上層への制限と #966 の支持評価](research/strategies/zero-shift-divisor-rank.md)"
+    },
     "odd-composite-witness": {
       "title": "残余集合の合成数 m で全導手積に奇付値の素数を見つける",
       "issue": 871,

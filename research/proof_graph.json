@@ -122,6 +122,84 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "geometric-multiplier": {
+      "title": "乗法で動かした実関数の相関上界から複素指標を掛けた和を評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.GeometricBand",
+      "declaration": "Yamamura.Research.GeometricBand.multiplier_bound"
+    },
+    "geometric-window": {
+      "title": "第2帯域の負符号から次数区間と根の剰余類に共通する素数と全塔の対称群を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.GeometricBand",
+      "declaration": "Yamamura.Research.GeometricBand.common_of_sign"
+    },
+    "geometric-exceptions": {
+      "title": "共通の第2帯域証人がない区間数を重みの分散と符号和の二乗和で抑える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "geometric-window"
+      ],
+      "linked": [
+        "geometric-window"
+      ],
+      "module": "Yamamura.Research.GeometricBand",
+      "declaration": "Yamamura.Research.GeometricBand.exception_bound"
+    },
+    "geometric-ternary-windows": {
+      "title": "3 ≤ t ≤ 4096 で 9ᵗ ≤ m² < 10·9ᵗ⁻¹、m ≡ 3ᵗ (mod M) の奇数根に共通の証人を検証",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "geometric-window"
+      ],
+      "linked": [
+        "geometric-window"
+      ],
+      "module": "Yamamura.Research.GeometricTernary",
+      "declaration": "Yamamura.Research.GeometricBand.ternary_windows"
+    },
+    "geometric-ternary-powers": {
+      "title": "1 ≤ t ≤ 4096 の全ての次数 9ᵗ で判別式の非平方性と対称群を証明",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "geometric-ternary-windows"
+      ],
+      "linked": [
+        "geometric-ternary-windows"
+      ],
+      "module": "Yamamura.Research.GeometricTernary",
+      "declaration": "Yamamura.Research.GeometricBand.ternary_powers"
+    },
+    "geometric-band-power-saving": {
+      "title": "ω(c) ≤ H^(1/125) で奇数根 cbᵗ の H 項と、第3四半区間を動く単元類の例外数を O(H^(197/200)) に抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "geometric-multiplier",
+        "geometric-exceptions"
+      ],
+      "linked": [],
+      "evidence": "[仮定と紙上の証明案](research/strategies/geometric-band-power-saving.md)"
+    },
+    "geometric-upper-rank": {
+      "title": "b,c を固定し q | b を素数とすると、根 cbᵗ の上位 κ log H 個の導手 m²/qʲ が次数超で独立（例外 O(H^0.995)）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "geometric-band-power-saving"
+      ],
+      "linked": [],
+      "evidence": "[上層の独立性 §7](research/strategies/geometric-band-power-saving.md#7-independence-on-a-growing-set-of-upper-conductors)"
     }
   }
 }

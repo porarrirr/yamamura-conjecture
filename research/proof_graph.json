@@ -210,6 +210,54 @@
       ],
       "linked": [],
       "evidence": "[証明案と適用範囲](research/strategies/compressed-fourier.md)"
+    },
+    "loss-doubling": {
+      "title": "対数の増加が各段で2倍以下なら全体も対応する冪で抑えられる",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ConductorLoss",
+      "declaration": "Yamamura.Research.ConductorLoss.doubling"
+    },
+    "loss-skip": {
+      "title": "第2段以降で導手の指数が減ると対数の倍増を一回省ける条件",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "loss-doubling"
+      ],
+      "linked": [
+        "loss-doubling"
+      ],
+      "module": "Yamamura.Research.ConductorLoss",
+      "declaration": "Yamamura.Research.ConductorLoss.skip"
+    },
+    "loss-cofactor": {
+      "title": "最初の素数だけが欠ける場合と後続段での省略から余因子を含む評価を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "loss-doubling",
+        "loss-skip"
+      ],
+      "linked": [
+        "loss-doubling",
+        "loss-skip"
+      ],
+      "module": "Yamamura.Research.ConductorLoss",
+      "declaration": "Yamamura.Research.ConductorLoss.cofactor"
+    },
+    "compressed-range": {
+      "title": "素因数が k 種類以下の奇数根で上位導手の余因子の指数を 1/2^(k−1) 未満まで広げる",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "compressed-energy",
+        "loss-cofactor"
+      ],
+      "linked": [],
+      "evidence": "[導手ごとの位数と余因子 §7](research/strategies/compressed-fourier.md#7-enlarging-the-conductor-range-by-keeping-the-order-at-the-actual-conductor)"
     }
   }
 }

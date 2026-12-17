@@ -105,6 +105,60 @@ def energy():
     return totals
 
 
+def conductor_controls():
+    """Check the recurrence, including omitted and partly retained primes."""
+    totals = Counter()
+    for m in range(3, 106, 2):
+        fac = list(factor(m))
+        K = 2**(len(fac)-1)
+        for es in product(*(range(2*a+1) for _, a in fac)):
+            d = prod(r**e for (r, _), e in zip(fac, es))
+            if d == 1:
+                continue
+            phi = prod((r-1)*r**(e-1) for (r, _), e in zip(fac, es) if e)
+            D = m*m//d
+            for x in range(1, d+1):
+                if gcd(x, d) != 1:
+                    continue
+                B = H = 1
+                fs = []
+                ds = []
+                for (r, a), e in zip(fac, es):
+                    f = order(x, r, r-1) if e else 1
+                    j = int(e > 0)
+                    while j < e and pow(x, f, r**(j+1)) == 1:
+                        j += 1
+                    B *= r**(e-j)
+                    H *= f
+                    fs.append(f)
+                    ds.append(r**(2*a-e))
+                F = order(x, d, phi)
+                assert F % B == 0
+                # T = t m / H. Use integer numerators throughout.
+                t = F//B
+                un, ud = m, H
+                for i, (f, loss) in enumerate(zip(fs, ds)):
+                    if i == 0:
+                        assert f <= t
+                    else:
+                        assert f*H*ud <= t*m*un
+                        if loss > 1:
+                            assert f <= loss
+                    un *= f
+                    ud *= loss
+                assert un * D == m * ud
+                totals['all'] += 1
+                if D**K <= m:
+                    assert m * D**(K-1) * H**(2*K-1) <= (t*m)**(2*K-1)
+                    totals['in range'] += 1
+                    if any(loss > 1 for loss in ds[1:]):
+                        totals['skipped step'] += 1
+                    elif D > 1:
+                        totals['first only'] += 1
+    return totals
+
+
 if __name__ == "__main__":
     print(dict(local_partition()))
     print(dict(energy()))
+    print(dict(conductor_controls()))

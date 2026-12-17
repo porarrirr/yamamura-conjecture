@@ -38,6 +38,10 @@
 | 二素因数までの対数不等式から誤差の指数 5/6 + β/6 を導く (`compressed-two`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CompressedFourier.interpolate` | — |
 | 三素因数までの対数不等式から誤差の指数 11/13 + 9β/52 を導く (`compressed-three`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CompressedFourier.interpolate_three` | — |
 | 奇数根の上位導手を割る次数以下の素数を、偶付値も含めて局所位数と短い周波数で評価する (`compressed-support`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/compressed-fourier.md) | `compressed-energy` (予定), `compressed-wrap` (予定), `compressed-two` (予定), `compressed-three` (予定) |
+| 対数の増加が各段で2倍以下なら全体も対応する冪で抑えられる (`loss-doubling`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.ConductorLoss.doubling` | — |
+| 第2段以降で導手の指数が減ると対数の倍増を一回省ける条件 (`loss-skip`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.ConductorLoss.skip` | `loss-doubling` (参照確認済み) |
+| 最初の素数だけが欠ける場合と後続段での省略から余因子を含む評価を得る (`loss-cofactor`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.ConductorLoss.cofactor` | `loss-doubling` (参照確認済み), `loss-skip` (参照確認済み) |
+| 素因数が k 種類以下の奇数根で上位導手の余因子の指数を 1/2^(k−1) 未満まで広げる (`compressed-range`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [導手ごとの位数と余因子 §7](research/strategies/compressed-fourier.md#7-enlarging-the-conductor-range-by-keeping-the-order-at-the-actual-conductor) | `compressed-energy` (予定), `loss-cofactor` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

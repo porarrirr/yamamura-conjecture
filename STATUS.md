@@ -30,6 +30,21 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 調和係数の分母を一つ除く操作を微分で表す (`row-erase`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.HarmonicFibreDegree.erase_row` | — |
+| 等長の全行に共通する分離的因子を行数乗して取り出す (`row-power`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.HarmonicFibreDegree.block_power` | `row-erase` (参照確認済み) |
+| 分母が消えない等長の行で共通因子の次数を評価 (`row-degree`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.HarmonicFibreDegree.row_bound` | `row-power` (参照確認済み) |
+| 長短の二群の行から pFw ≤ 2n を得る (`row-clipped`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.HarmonicFibreDegree.clipped_bound` | `row-degree` (参照確認済み) |
+| M(Xʷ) による整除から各剰余の行の整除を導く (`row-extract`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.HarmonicFibreDegree.extract_row` | — |
+| 長さ b の調和多項式を M(Xʷ) が割り切り pb ≤ n なら p w² deg M ≤ 2n（分離的で原点を除く） (`row-harmonic`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.HarmonicFibreDegree.harmonic_degree` | `row-clipped` (参照確認済み), `row-extract` (参照確認済み) |
+| 奇数 d の各素因数を保つ r への位数比 w により、d = Dw と D ∣ pᵍ−1 を得る (`relative-strip`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.ActualRelativeDegree.strip_order` | — |
+| 位数比に対応する円分因子を下の最小多項式 M の M(Xʷ) として復元 (`relative-descent`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.ActualRelativeDegree.descend_factor` | — |
+| p ≤ n が整数終結式 R_d(n) を割り d が奇数かつ p と互いに素なら Fw ≤ 2⌊n/pᵉ⌋ (`relative-actual`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.ActualRelativeDegree.actual_relative_degree` | `relative-strip` (参照確認済み), `relative-descent` (参照確認済み), `row-harmonic` (参照確認済み) |
+| pᵏ が奇数 d の全素因数で同符号の ±1 なら p ≤ n かつ p ∣ R_d(n) から 2d² < (pᵏ)²⌊n/pᵉ⌋ (`signed-power-cut`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.SmallPrimeConductor.conductor_cut` | `relative-actual` (参照確認済み) |
+| 同符号条件の下で導手の上限を超える全因子を除いても全導手積の p 進付値は不変 (`signed-power-low`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.SmallPrimeConductor.valuation_low` | `signed-power-cut` (参照確認済み) |
+| 奇数 m ≥ 3 で同符号条件と上限内の積の奇付値から次数 m² の対称群を得る (`signed-power-galois`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.SmallPrimeConductor.symmetric_of_low` | `signed-power-low` (参照確認済み), `conductor-odd` (参照確認済み) |
+| n = 3ᵃ で 1 < d ∣ n、p ≤ n、p ∣ R_d(n) なら 3d < n、さらに p² ≤ n なら 2d² < n (`ternary-upper-cut`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.SmallPrimeConductor.ternary_cut` | `signed-power-cut` (参照確認済み) |
+| m = 3ᵃ5ᶜ（a,c ≥ 1）で全導手積の 11 進付値が 1 となる先頭 2 桁を分類し、第3四分区間内の指数の相対密度を計算 (`signed-power-digits`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [紙上の証明と有限検算](research/strategies/actual-relative-degree.md) | `signed-power-low` (予定) |
+| m = 3^(15+5t) 5^(5t−9) で全導手積の 11 進付値 1 と第3四分区間を保ち、増大する範囲の第2帯域判定を避ける指数を下から数える (`signed-power-escape`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [第5節の個数評価と端点検算](research/strategies/actual-relative-degree.md) | `signed-power-digits` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

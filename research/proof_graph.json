@@ -122,6 +122,187 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "row-erase": {
+      "title": "調和係数の分母を一つ除く操作を微分で表す",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.HarmonicFibreDegree",
+      "declaration": "Yamamura.Research.HarmonicFibreDegree.erase_row"
+    },
+    "row-power": {
+      "title": "等長の全行に共通する分離的因子を行数乗して取り出す",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "row-erase"
+      ],
+      "linked": [
+        "row-erase"
+      ],
+      "module": "Yamamura.Research.HarmonicFibreDegree",
+      "declaration": "Yamamura.Research.HarmonicFibreDegree.block_power"
+    },
+    "row-degree": {
+      "title": "分母が消えない等長の行で共通因子の次数を評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "row-power"
+      ],
+      "linked": [
+        "row-power"
+      ],
+      "module": "Yamamura.Research.HarmonicFibreDegree",
+      "declaration": "Yamamura.Research.HarmonicFibreDegree.row_bound"
+    },
+    "row-clipped": {
+      "title": "長短の二群の行から pFw ≤ 2n を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "row-degree"
+      ],
+      "linked": [
+        "row-degree"
+      ],
+      "module": "Yamamura.Research.HarmonicFibreDegree",
+      "declaration": "Yamamura.Research.HarmonicFibreDegree.clipped_bound"
+    },
+    "row-extract": {
+      "title": "M(Xʷ) による整除から各剰余の行の整除を導く",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.HarmonicFibreDegree",
+      "declaration": "Yamamura.Research.HarmonicFibreDegree.extract_row"
+    },
+    "row-harmonic": {
+      "title": "長さ b の調和多項式を M(Xʷ) が割り切り pb ≤ n なら p w² deg M ≤ 2n（分離的で原点を除く）",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "row-clipped",
+        "row-extract"
+      ],
+      "linked": [
+        "row-clipped",
+        "row-extract"
+      ],
+      "module": "Yamamura.Research.HarmonicFibreDegree",
+      "declaration": "Yamamura.Research.HarmonicFibreDegree.harmonic_degree"
+    },
+    "relative-strip": {
+      "title": "奇数 d の各素因数を保つ r への位数比 w により、d = Dw と D ∣ pᵍ−1 を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ActualRelativeDegree",
+      "declaration": "Yamamura.Research.ActualRelativeDegree.strip_order"
+    },
+    "relative-descent": {
+      "title": "位数比に対応する円分因子を下の最小多項式 M の M(Xʷ) として復元",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ActualRelativeDegree",
+      "declaration": "Yamamura.Research.ActualRelativeDegree.descend_factor"
+    },
+    "relative-actual": {
+      "title": "p ≤ n が整数終結式 R_d(n) を割り d が奇数かつ p と互いに素なら Fw ≤ 2⌊n/pᵉ⌋",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "relative-strip",
+        "relative-descent",
+        "row-harmonic"
+      ],
+      "linked": [
+        "relative-strip",
+        "relative-descent",
+        "row-harmonic"
+      ],
+      "module": "Yamamura.Research.ActualRelativeDegree",
+      "declaration": "Yamamura.Research.ActualRelativeDegree.actual_relative_degree"
+    },
+    "signed-power-cut": {
+      "title": "pᵏ が奇数 d の全素因数で同符号の ±1 なら p ≤ n かつ p ∣ R_d(n) から 2d² < (pᵏ)²⌊n/pᵉ⌋",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "relative-actual"
+      ],
+      "linked": [
+        "relative-actual"
+      ],
+      "module": "Yamamura.Research.SmallPrimeConductor",
+      "declaration": "Yamamura.Research.SmallPrimeConductor.conductor_cut"
+    },
+    "signed-power-low": {
+      "title": "同符号条件の下で導手の上限を超える全因子を除いても全導手積の p 進付値は不変",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "signed-power-cut"
+      ],
+      "linked": [
+        "signed-power-cut"
+      ],
+      "module": "Yamamura.Research.SmallPrimeConductor",
+      "declaration": "Yamamura.Research.SmallPrimeConductor.valuation_low"
+    },
+    "signed-power-galois": {
+      "title": "奇数 m ≥ 3 で同符号条件と上限内の積の奇付値から次数 m² の対称群を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "signed-power-low",
+        "conductor-odd"
+      ],
+      "linked": [
+        "signed-power-low",
+        "conductor-odd"
+      ],
+      "module": "Yamamura.Research.SmallPrimeConductor",
+      "declaration": "Yamamura.Research.SmallPrimeConductor.symmetric_of_low"
+    },
+    "ternary-upper-cut": {
+      "title": "n = 3ᵃ で 1 < d ∣ n、p ≤ n、p ∣ R_d(n) なら 3d < n、さらに p² ≤ n なら 2d² < n",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "signed-power-cut"
+      ],
+      "linked": [
+        "signed-power-cut"
+      ],
+      "module": "Yamamura.Research.SmallPrimeConductor",
+      "declaration": "Yamamura.Research.SmallPrimeConductor.ternary_cut"
+    },
+    "signed-power-digits": {
+      "title": "m = 3ᵃ5ᶜ（a,c ≥ 1）で全導手積の 11 進付値が 1 となる先頭 2 桁を分類し、第3四分区間内の指数の相対密度を計算",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "signed-power-low"
+      ],
+      "linked": [],
+      "evidence": "[紙上の証明と有限検算](research/strategies/actual-relative-degree.md)"
+    },
+    "signed-power-escape": {
+      "title": "m = 3^(15+5t) 5^(5t−9) で全導手積の 11 進付値 1 と第3四分区間を保ち、増大する範囲の第2帯域判定を避ける指数を下から数える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "signed-power-digits"
+      ],
+      "linked": [],
+      "evidence": "[第5節の個数評価と端点検算](research/strategies/actual-relative-degree.md)"
     }
   }
 }

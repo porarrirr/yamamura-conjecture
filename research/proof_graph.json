@@ -93,6 +93,137 @@
       "module": "Yamamura.Research.OddSquareConductor",
       "declaration": "Yamamura.Research.OddSquare.symmetric_of_conductor_witness"
     },
+    "full-fibre-rows": {
+      "title": "m > 1 で m 個の根での消滅から定数項の影響を受けない m−1 行を抽出",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.FullSquareFibre",
+      "declaration": "Yamamura.Research.FullSquareFibre.rows_of_fibre"
+    },
+    "full-fibre-exclusion": {
+      "title": "m > 1、素数 p∤m の標数で実際の分母払い多項式は原始 m² 乗根の一繊維で全消滅しない",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "full-fibre-rows"
+      ],
+      "linked": [
+        "full-fibre-rows"
+      ],
+      "module": "Yamamura.Research.FullSquareFibre",
+      "declaration": "Yamamura.Research.FullSquareFibre.no_fibre"
+    },
+    "full-fibre-step": {
+      "title": "m > 1、最上位の終結式を割る素数 p∤m で pˢ=1+mk なら k と m は互いに素でない",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "full-fibre-exclusion"
+      ],
+      "linked": [
+        "full-fibre-exclusion"
+      ],
+      "module": "Yamamura.Research.FullSquareFibre",
+      "declaration": "Yamamura.Research.FullSquareFibre.not_coprime_step"
+    },
+    "full-fibre-prime": {
+      "title": "素数根 q の上層の素因数 p≠q で pˢ≡1 mod q なら pˢ≡1 mod q²",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "full-fibre-step"
+      ],
+      "linked": [
+        "full-fibre-step"
+      ],
+      "module": "Yamamura.Research.FullSquareFibre",
+      "declaration": "Yamamura.Research.FullSquareFibre.lift"
+    },
+    "full-fibre-ramified": {
+      "title": "次数が p の正冪なら非自明な全導手の終結式は p と互いに素",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.FullSquareFibre",
+      "declaration": "Yamamura.Research.FullSquareFibre.unramified"
+    },
+    "full-fibre-some": {
+      "title": "奇数 m ≥ 3、最上位の素因数 p∤m、s > 0 で rad(m)∣pˢ−1 なら、ある素数 r∣m で vᵣ(pˢ−1)>vᵣ(m)",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "full-fibre-step"
+      ],
+      "linked": [
+        "full-fibre-step"
+      ],
+      "module": "Yamamura.Research.FullSquareFibre",
+      "declaration": "Yamamura.Research.FullSquareFibre.some_lift"
+    },
+    "full-fibre-power": {
+      "title": "奇素数 q、a ≥ 1、m=qᵃ の最上位の全素因数 p で p^(q−1)≡1 mod q^(a+1)",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "full-fibre-some",
+        "full-fibre-ramified"
+      ],
+      "linked": [
+        "full-fibre-some",
+        "full-fibre-ramified"
+      ],
+      "module": "Yamamura.Research.FullSquareFibre",
+      "declaration": "Yamamura.Research.FullSquareFibre.prime_power_lift"
+    },
+    "full-fibre-witness": {
+      "title": "各残余根 m の下位積で奇付値の素数 p∤m と s > 0 で、全素数 r∣m に対し 1 ≤ vᵣ(pˢ−1) ≤ vᵣ(m) となるものを探す（十分条件）",
+      "issue": 871,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
+    "full-fibre-symmetric": {
+      "title": "奇数 m ≥ 3、下位積で奇付値の素数 p∤m、s > 0、rad(m)∣pˢ−1、全素数 r∣m で vᵣ(pˢ−1) ≤ vᵣ(m) なら対称群",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "full-fibre-witness",
+        "full-fibre-some",
+        "conductor-odd"
+      ],
+      "linked": [
+        "full-fibre-some",
+        "conductor-odd"
+      ],
+      "module": "Yamamura.Research.FullSquareFibre",
+      "declaration": "Yamamura.Research.FullSquareFibre.symmetric_of_no_lift"
+    },
+    "full-fibre-power-witness": {
+      "title": "各残余根 m=qᵃ（奇素数 q、a ≥ 1）の下位積で p^(q−1)≢1 mod q^(a+1) となる奇付値の素数 p を探す（十分条件）",
+      "issue": 871,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
+    "full-fibre-power-symmetric": {
+      "title": "奇素数 q、a ≥ 1、m=qᵃ の下位積で奇付値の素数 p が p^(q−1)≢1 mod q^(a+1) を満たせば対称群",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "full-fibre-power-witness",
+        "full-fibre-power",
+        "conductor-odd"
+      ],
+      "linked": [
+        "full-fibre-power",
+        "conductor-odd"
+      ],
+      "module": "Yamamura.Research.FullSquareFibre",
+      "declaration": "Yamamura.Research.FullSquareFibre.symmetric_prime_power"
+    },
     "first-band-finite": {
       "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
       "issue": 872,

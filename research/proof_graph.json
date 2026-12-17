@@ -43,68 +43,85 @@
     "odd-contact-rows": {
       "title": "冪零な元が生成する核を通して、剰余体上の全射を持ち上げる",
       "issue": 871,
-      "state": "candidate",
+      "state": "formal",
       "depends_on": [],
       "linked": [],
-      "evidence": "[同時消去と必要な奇付値](research/strategies/odd-contact-forests.md)"
+      "module": "Yamamura.Research.OddContactForests",
+      "declaration": "Yamamura.Research.OddContactForests.solve_rows"
     },
     "odd-contact-lift": {
       "title": "選んだ全ての行を同時に零にし、各導手の係数の偶奇を保つ",
       "issue": 871,
-      "state": "candidate",
+      "state": "formal",
       "depends_on": [
         "odd-contact-rows"
       ],
-      "linked": [],
-      "evidence": "[同時消去と必要な奇付値](research/strategies/odd-contact-forests.md)"
+      "linked": [
+        "odd-contact-rows"
+      ],
+      "module": "Yamamura.Research.OddContactForests",
+      "declaration": "Yamamura.Research.OddContactForests.lift_kernel"
     },
     "odd-contact-pair": {
       "title": "隣り合う共役の積を 2 冪回反復した結果を平方因子まで決定する",
       "issue": 871,
-      "state": "candidate",
+      "state": "formal",
       "depends_on": [],
       "linked": [],
-      "evidence": "[同時消去と必要な奇付値](research/strategies/odd-contact-forests.md)"
+      "module": "Yamamura.Research.OddContactForests",
+      "declaration": "Yamamura.Research.OddContactForests.iterate_pair"
     },
     "odd-contact-descent": {
       "title": "ノルム −1 のない巡回 2 冪拡大で最後の非平方から有理平方類を得る",
       "issue": 871,
-      "state": "candidate",
+      "state": "formal",
       "depends_on": [
         "odd-contact-pair"
       ],
-      "linked": [],
-      "evidence": "[同時消去と必要な奇付値](research/strategies/odd-contact-forests.md)"
+      "linked": [
+        "odd-contact-pair"
+      ],
+      "module": "Yamamura.Research.OddContactForests",
+      "declaration": "Yamamura.Research.OddContactForests.rational_companion"
     },
     "odd-contact-erase": {
       "title": "局所の付値列と非平方条件を仮定し、指定行の消去を保って有理平方類に降下する",
       "issue": 871,
-      "state": "candidate",
+      "state": "formal",
       "depends_on": [
         "odd-contact-lift",
         "odd-contact-descent"
       ],
-      "linked": [],
-      "evidence": "[同時消去と必要な奇付値](research/strategies/odd-contact-forests.md)"
+      "linked": [
+        "odd-contact-lift",
+        "odd-contact-descent"
+      ],
+      "module": "Yamamura.Research.OddContactForests",
+      "declaration": "Yamamura.Research.OddContactForests.erase_and_descend"
     },
     "odd-contact-column": {
       "title": "対の重みが小さい有限表で和が奇数の列を得る",
       "issue": 871,
-      "state": "candidate",
+      "state": "formal",
       "depends_on": [],
       "linked": [],
-      "evidence": "[同時消去と必要な奇付値](research/strategies/odd-contact-forests.md)"
+      "module": "Yamamura.Research.OddContactBudget",
+      "declaration": "Yamamura.Research.OddContactBudget.odd_column"
     },
     "odd-contact-symmetric": {
       "title": "全積と同じ列の偶奇と各組の下界、対の重みの上界から判別式の非平方性と対称群を得る",
       "issue": 871,
-      "state": "candidate",
+      "state": "formal",
       "depends_on": [
         "odd-contact-column",
         "conductor-odd"
       ],
-      "linked": [],
-      "evidence": "[同時消去と必要な奇付値](research/strategies/odd-contact-forests.md)"
+      "linked": [
+        "odd-contact-column",
+        "conductor-odd"
+      ],
+      "module": "Yamamura.Research.OddContactBudget",
+      "declaration": "Yamamura.Research.OddContactBudget.symmetric_of_budget"
     },
     "odd-contact-cost": {
       "title": "第3四分位の合成数根で、RH と Dirichlet GRH の下で全積が平方なら独立な偶数行を消した後も対の対数和が max(1,2^ω(m)−2)√m/16 以上",

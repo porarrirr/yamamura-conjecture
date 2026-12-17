@@ -33,6 +33,141 @@
       "depends_on": [],
       "linked": []
     },
+    "quartic-supply": {
+      "title": "d>1 なら 4ᵈ+1 に 6 が非平方となる素因数がある",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.QuarticBandTwo",
+      "declaration": "Yamamura.Research.QuarticBandTwo.supply"
+    },
+    "quartic-order": {
+      "title": "q が素数で p>5 が 4ᑫ+1 を割る素数なら法 p での 2 の位数は 4q",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.QuarticBandTwo",
+      "declaration": "Yamamura.Research.QuarticBandTwo.exact_order"
+    },
+    "quartic-prime": {
+      "title": "任意の素数 q ごとに位数 4q の候補素数 p≡1 mod 4q を得る",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "quartic-supply",
+        "quartic-order"
+      ],
+      "linked": [
+        "quartic-supply",
+        "quartic-order"
+      ],
+      "module": "Yamamura.Research.QuarticBandTwo",
+      "declaration": "Yamamura.Research.QuarticBandTwo.prime_supply"
+    },
+    "quartic-certify": {
+      "title": "4ᑫ+1 の小さい約数の大きさと合同条件から候補の素数性と非平方性を証明",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "quartic-order"
+      ],
+      "linked": [
+        "quartic-order"
+      ],
+      "module": "Yamamura.Research.QuarticBandTwo",
+      "declaration": "Yamamura.Research.QuarticBandTwo.certify"
+    },
+    "quartic-class": {
+      "title": "n≡1 mod 4 で (2ⁿ)²=−1 なら 6 の非平方性を 3(2ⁿ+1) に移す",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.QuarticBandTwo",
+      "declaration": "Yamamura.Research.QuarticBandTwo.fourth"
+    },
+    "quartic-detects": {
+      "title": "奇数 m で d∣m² の候補が第2帯域にあれば実際の検出条件が成立",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "quartic-class"
+      ],
+      "linked": [
+        "quartic-class"
+      ],
+      "module": "Yamamura.Research.QuarticBandTwo",
+      "declaration": "Yamamura.Research.QuarticBandTwo.Candidate.detects"
+    },
+    "quartic-family": {
+      "title": "各素数 q に対し同じ候補 p で帯域条件を満たす q∣m² の全奇数根とその p 冪倍で対称群を得る",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "quartic-prime",
+        "quartic-detects"
+      ],
+      "linked": [
+        "quartic-prime",
+        "quartic-detects"
+      ],
+      "module": "Yamamura.Research.QuarticBandTwo",
+      "declaration": "Yamamura.Research.QuarticBandTwo.family"
+    },
+    "quartic-example": {
+      "title": "既検証範囲外の素数根 1,284,739 の二進第3四半区間と第2帯域の証人を確認",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "quartic-certify",
+        "quartic-detects"
+      ],
+      "linked": [
+        "quartic-certify",
+        "quartic-detects"
+      ],
+      "module": "Yamamura.Research.QuarticBandTwo",
+      "declaration": "Yamamura.Research.QuarticBandTwo.beyond"
+    },
+    "quartic-tower": {
+      "title": "根 1,284,739·574,514,724,977ᵃ の全 a≥0 で非平方性と対称群",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "quartic-example"
+      ],
+      "linked": [
+        "quartic-example"
+      ],
+      "module": "Yamamura.Research.QuarticBandTwo",
+      "declaration": "Yamamura.Research.QuarticBandTwo.beyond_tower"
+    },
+    "quartic-mixed": {
+      "title": "次数 3⁴⁸·5¹²⁶·181²ᵃ の全 a≥0 で非平方性と対称群",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "quartic-detects"
+      ],
+      "linked": [
+        "quartic-detects"
+      ],
+      "module": "Yamamura.Research.QuarticBandTwo",
+      "declaration": "Yamamura.Research.QuarticBandTwo.mixed"
+    },
+    "quartic-isolation": {
+      "title": "q∣m に対する位数 4q の証人で、導手 q と q² の符号を分けて混合導手の符号を決定",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "quartic-class",
+        "quartic-detects"
+      ],
+      "linked": [],
+      "evidence": "[証明と適用範囲](research/strategies/quartic-band-two.md)"
+    },
     "odd-composite-witness": {
       "title": "残余集合の合成数 m で全導手積に奇付値の素数を見つける",
       "issue": 871,
@@ -122,6 +257,14 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "quartic-only": {
+      "title": "全ての第3四半区間の奇素数根 q で 4ᑫ+1 の候補が第2帯域に入るという強化",
+      "issue": 870,
+      "state": "refuted",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[q=29 の反例](research/failures/quartic-band-only.md)"
     }
   }
 }

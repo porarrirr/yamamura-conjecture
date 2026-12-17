@@ -122,6 +122,94 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "projective-triples": {
+      "title": "有限群の部分集合で、恒等元を除いた乗数が同時に移す相異なる三つ組の個数を下から評価",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.UpperProjectiveTriples",
+      "declaration": "Yamamura.Research.UpperProjectiveTriples.triple_lower"
+    },
+    "projective-paths": {
+      "title": "対称な辺の重複度の下で、全ての長さ2の歩道数から辺数を評価",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.UpperProjectiveTriples",
+      "declaration": "Yamamura.Research.UpperProjectiveTriples.path_bound"
+    },
+    "projective-codes": {
+      "title": "二辺の係数対を積にまとめ、因数分解の個数と長い区間の混合乗法エネルギーから短い区間の値を抑える",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "projective-paths"
+      ],
+      "linked": [
+        "projective-paths"
+      ],
+      "module": "Yamamura.Research.UpperProjectiveTriples",
+      "declaration": "Yamamura.Research.UpperProjectiveTriples.compressed_paths"
+    },
+    "projective-directions": {
+      "title": "行列式の差の下限と分母・傾きの上限から有理方向の個数を評価",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.UpperProjectiveTriples",
+      "declaration": "Yamamura.Research.UpperProjectiveTriples.direction_count"
+    },
+    "projective-plane": {
+      "title": "行列式の差が法と高さの積以上なら平面上の余分な像を評価",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "projective-directions"
+      ],
+      "linked": [
+        "projective-directions"
+      ],
+      "module": "Yamamura.Research.UpperProjectiveTriples",
+      "declaration": "Yamamura.Research.UpperProjectiveTriples.plane_excess"
+    },
+    "projective-exponent": {
+      "title": "位数と区間の積の上限、三つ組の幾何的評価の選言から部分集合の大きさの4乗または23乗を制限",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "projective-triples"
+      ],
+      "linked": [
+        "projective-triples"
+      ],
+      "module": "Yamamura.Research.UpperProjectiveTriples",
+      "declaration": "Yamamura.Research.UpperProjectiveTriples.subgroup_bound"
+    },
+    "projective-geometry": {
+      "title": "三つ組を階数で分け、平面の原始法線の高さの逆数和を混合乗法エネルギーで評価",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "projective-codes",
+        "projective-plane"
+      ],
+      "linked": [],
+      "evidence": "[三つ組と長さ2の道](research/strategies/upper-projective-triples.md)"
+    },
+    "projective-upper": {
+      "title": "固定 C で q² | d | n ≤ Cq² の終結式のいずれかを割る p ≤ n の総数を q^(12/23+o(1)) 以下に抑える",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "projective-geometry",
+        "projective-exponent"
+      ],
+      "linked": [],
+      "evidence": "[三つ組と長さ2の道](research/strategies/upper-projective-triples.md)"
     }
   }
 }

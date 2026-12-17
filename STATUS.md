@@ -30,6 +30,14 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 打切り対数の反復微分で Z と対数変数の重みの和を抑え、必要な係数の範囲を限定 (`weighted-rectangle`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.WeightedHarmonicOrbits.jet_rectangle` | — |
+| 重み付きの係数条件から非自明な同時解を構成 (`weighted-kernel`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.WeightedHarmonicOrbits.jet_kernel` | `weighted-rectangle` (参照確認済み) |
+| 代入後の単項式族の独立性の下で、複数の冪における打切り対数の共通零点数を評価 (`weighted-harmonic`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.WeightedHarmonicOrbits.harmonic_zeros` | `weighted-kernel` (参照確認済み) |
+| Xʲ 未満の係数列の独立性から全ての Z 冪を含む族の独立性を導く (`weighted-lift`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.WeightedHarmonicOrbits.lift_independence` | — |
+| 短い係数列の独立性と指数の条件の下で、一つの零点から共役数 f の五乗を評価 (`weighted-orbit`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.WeightedHarmonicOrbits.orbit_bound` | `weighted-harmonic` (参照確認済み), `weighted-lift` (参照確認済み) |
+| 異なる正整数冪の打切り対数の積に対する短い係数列の独立性 (`weighted-rank`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [係数行列の小行列式](research/strategies/weighted-harmonic-orbits.md) | — |
+| 素数根 q の下層を割る p ≤ q² の位数は O(q^(4/5) (log q)^(6/5)) (`weighted-lower`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [下層への適用](research/strategies/weighted-harmonic-orbits.md) | `weighted-orbit` (予定), `weighted-rank` (予定) |
+| 固定 b と素数 q の根 bq で次数以下の共通素数の寄与を中間の位数へ制限 (`weighted-mixed`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [共通素数の重み](research/strategies/weighted-harmonic-orbits.md) | `weighted-orbit` (予定), `weighted-rank` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

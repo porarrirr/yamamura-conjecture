@@ -93,6 +93,195 @@
       "module": "Yamamura.Research.OddSquareConductor",
       "declaration": "Yamamura.Research.OddSquare.symmetric_of_conductor_witness"
     },
+    "ideal-prime-part": {
+      "title": "原始 D 乗根を含む数体の整イデアルの絶対ノルムの p 部分は法 D で 1（p と D は互いに素）",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.CyclotomicValuationOrder",
+      "declaration": "Yamamura.Research.CyclotomicValuationOrder.norm_pow"
+    },
+    "resultant-prime-part": {
+      "title": "任意の整数係数多項式と Φ_d の終結式で、p 部分は p と互いに素な全ての D | d を法として 1",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "ideal-prime-part"
+      ],
+      "linked": [
+        "ideal-prime-part"
+      ],
+      "module": "Yamamura.Research.CyclotomicValuationOrder",
+      "declaration": "Yamamura.Research.CyclotomicValuationOrder.resultant_pow"
+    },
+    "order-divides-depth": {
+      "title": "法 D での p の位数が Φ_d との終結式の p 進付値を割り切る（D | d、p と D は互いに素）",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "resultant-prime-part"
+      ],
+      "linked": [
+        "resultant-prime-part"
+      ],
+      "module": "Yamamura.Research.CyclotomicValuationOrder",
+      "declaration": "Yamamura.Research.CyclotomicValuationOrder.order_dvd"
+    },
+    "even-order-removal": {
+      "title": "n = BN で B の各素因数を法とする p の位数が偶数なら全積の付値の偶奇は N の非自明な約数だけで決まる（p と B は互いに素）",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "order-divides-depth"
+      ],
+      "linked": [
+        "order-divides-depth"
+      ],
+      "module": "Yamamura.Research.CyclotomicValuationOrder",
+      "declaration": "Yamamura.Research.CyclotomicValuationOrder.parity_core"
+    },
+    "two-order-parity": {
+      "title": "n = Bq² で B の各素因数に対する p の位数が偶数なら導手 q と q² だけで全積の付値の偶奇を決定（p と B は互いに素）",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "even-order-removal"
+      ],
+      "linked": [
+        "even-order-removal"
+      ],
+      "module": "Yamamura.Research.CyclotomicValuationOrder",
+      "declaration": "Yamamura.Research.CyclotomicValuationOrder.two_conductors"
+    },
+    "two-order-mismatch": {
+      "title": "奇数 Bq で B の各素因数に対する位数が偶数の素数 p が導手 q と q² の付値の偶奇を分ければ判別式は非平方",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "two-order-parity",
+        "conductor-odd"
+      ],
+      "linked": [
+        "two-order-parity",
+        "conductor-odd"
+      ],
+      "module": "Yamamura.Research.CyclotomicValuationOrder",
+      "declaration": "Yamamura.Research.CyclotomicValuationOrder.discr_of_mismatch"
+    },
+    "ternary-order-mismatch": {
+      "title": "奇数 3ᵃq で p ≡ 2 mod 3 が導手 q と q² の付値の偶奇を分ければ判別式は非平方",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "two-order-mismatch"
+      ],
+      "linked": [
+        "two-order-mismatch"
+      ],
+      "module": "Yamamura.Research.CyclotomicValuationOrder",
+      "declaration": "Yamamura.Research.CyclotomicValuationOrder.ternary_mismatch"
+    },
+    "cyclotomic-nonnegative": {
+      "title": "d > 2 で Φ_d と整数係数多項式の終結式は非負",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.TernaryConductorPair",
+      "declaration": "Yamamura.Research.TernaryConductorPair.resultant_nonneg"
+    },
+    "ternary-conductor-value": {
+      "title": "3進の先頭桁が2なら全ての d > 2 で実際の終結式は法3で Φ_d(1) に一致（指数は正）",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.TernaryConductorPair",
+      "declaration": "Yamamura.Research.TernaryConductorPair.value_mod_three"
+    },
+    "probe-shared-depth": {
+      "title": "奇数 ℓᵃq で導手 q の終結式が法 ℓ で非平方かつ判別式が平方なら、法 ℓ で非平方の素数が q と q² の両方で奇付値",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "cyclotomic-nonnegative",
+        "two-order-mismatch"
+      ],
+      "linked": [
+        "cyclotomic-nonnegative",
+        "two-order-mismatch"
+      ],
+      "module": "Yamamura.Research.TernaryConductorPair",
+      "declaration": "Yamamura.Research.TernaryConductorPair.shared_at"
+    },
+    "probe-common-divisor": {
+      "title": "奇数 ℓᵃq で導手 q の終結式が法 ℓ で非平方、両終結式の共通素因数が全て法 ℓ で平方なら対称群",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "probe-shared-depth"
+      ],
+      "linked": [
+        "probe-shared-depth"
+      ],
+      "module": "Yamamura.Research.TernaryConductorPair",
+      "declaration": "Yamamura.Research.TernaryConductorPair.symmetric_of_gcd"
+    },
+    "ternary-odd-power": {
+      "title": "3進の先頭桁が2で素数 q > 2 が法3で2なら、任意の正の q 冪導手に奇付値を持つ法3で2の素数が存在",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "ternary-conductor-value",
+        "cyclotomic-nonnegative"
+      ],
+      "linked": [
+        "ternary-conductor-value",
+        "cyclotomic-nonnegative"
+      ],
+      "module": "Yamamura.Research.TernaryConductorPair",
+      "declaration": "Yamamura.Research.TernaryConductorPair.prime_power_odd"
+    },
+    "ternary-shared-depth": {
+      "title": "3ᵃq で上記の3進条件の下、判別式が平方なら法3で2の素数が導手 q と q² で共に奇付値",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "ternary-odd-power",
+        "ternary-order-mismatch"
+      ],
+      "linked": [
+        "ternary-odd-power",
+        "ternary-order-mismatch"
+      ],
+      "module": "Yamamura.Research.TernaryConductorPair",
+      "declaration": "Yamamura.Research.TernaryConductorPair.shared_odd"
+    },
+    "ternary-pair-symmetric": {
+      "title": "3ᵃq で上記の3進条件の下、法3で2の素数での共通奇付値がなければ対称群",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "ternary-shared-depth"
+      ],
+      "linked": [
+        "ternary-shared-depth"
+      ],
+      "module": "Yamamura.Research.TernaryConductorPair",
+      "declaration": "Yamamura.Research.TernaryConductorPair.symmetric_of_no_shared"
+    },
+    "ternary-upper-control": {
+      "title": "q = 7·2⁹² + 1、m = 3ᵃq（0 ≤ a ≤ 4）で導手 q² に必ず次数より大きい奇付値の素数が存在",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "ternary-odd-power",
+        "order-divides-depth"
+      ],
+      "linked": [],
+      "evidence": "[証明案と整数検算](research/strategies/cyclotomic-valuation-order.md)"
+    },
     "first-band-finite": {
       "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
       "issue": 872,

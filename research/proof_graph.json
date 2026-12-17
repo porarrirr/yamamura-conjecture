@@ -101,21 +101,26 @@
     "shared-shift-rank": {
       "title": "一つの関係の多項式倍が全て消えるときの像の次元を制限",
       "issue": 870,
-      "state": "candidate",
+      "state": "formal",
       "depends_on": [],
       "linked": [],
-      "evidence": "[平行移動と極の計数](research/strategies/overlapping-cauchy-rows.md)"
+      "module": "Yamamura.Research.OverlappingCauchyRows",
+      "declaration": "Yamamura.Research.OverlappingCauchyRows.shifted_rank"
     },
     "shared-shift-dense": {
       "title": "多項式倍の消滅から非零成分の多い行を同時に選択",
       "issue": 870,
-      "state": "candidate",
+      "state": "formal",
       "depends_on": [
         "shared-shift-rank",
         "shared-dense"
       ],
-      "linked": [],
-      "evidence": "[平行移動と極の計数](research/strategies/overlapping-cauchy-rows.md)"
+      "linked": [
+        "shared-shift-rank",
+        "shared-dense"
+      ],
+      "module": "Yamamura.Research.OverlappingCauchyRows",
+      "declaration": "Yamamura.Research.OverlappingCauchyRows.shifted_dense"
     },
     "shared-fibre-support": {
       "title": "次数 q² より大きい標数で各 q 乗像ごとに q の 2/3 乗規模の非零点を残す",
@@ -132,8 +137,8 @@
       "evidence": "[平行移動と極の計数](research/strategies/overlapping-cauchy-rows.md)"
     },
     "shared-parent-inverse": {
-      "title": "全ての親で共通に使える調和係数行列の左逆と二導手の行列の縮小",
-      "issue": 870,
+      "title": "全ての親で共通に使える調和係数行列の左逆と全導手の行列の縮小",
+      "issue": 871,
       "state": "candidate",
       "depends_on": [
         "shared-fibre-support",

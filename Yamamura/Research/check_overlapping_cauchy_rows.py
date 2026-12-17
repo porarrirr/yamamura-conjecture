@@ -136,33 +136,51 @@ def check_blocks():
 
 def check_pair():
     """Compare the two compressed determinants with actual products over roots."""
-    from math import lcm
+    from math import gcd, lcm
 
     # Final example is a change of constant, from simultaneous-norm-contact.md.
     for q, p, shift in [(3, 1531, 0), (3, 9649, 0), (5, 751, 0),
-                        (7, 197, 0), (5, 151, -88)]:
-        assert q in primes(q) and p in primes(p) and (p-1) % (q*q) == 0
+                        (7, 197, 0), (9, 163, 0), (15, 1801, 0), (5, 151, -88)]:
+        assert p in primes(p) and (p-1) % (q*q) == 0
         s, mod = (q-3)//2, p**2
         scale = lcm(*range(1, q*q+1)) % mod
         roots = [pow(t, p, mod) for t in range(1, p) if pow(t, q*q, p) == 1]
         assert len(roots) == q*q and all(pow(t, q*q, mod) == 1 for t in roots)
         parents = {pow(t, q, mod) for t in roots}
         assert len(parents) == q
-        # Quotient by Phi_q: T^(q-1) is minus the sum of the earlier basis terms.
+        # In the lower quotient T^(q-1) is minus the sum of the earlier basis terms.
         full = multiplication(q, 1, mod, 1+shift)
         lower = [[(a-b) % mod for a, b in zip(r[:-1], full[-1][:-1])] for r in full[:-1]]
         lo = unit_block(lower, s, p)[0] * pow(scale, q-1, mod) % mod
-        hi = pow(scale, q*(q-1), mod)
+        def order(x):
+            return next(d for d in range(1, q*q+1) if pow(x, d, mod) == 1)
+
+        by_parent = defaultdict(lambda: 1)
+        by_order = defaultdict(lambda: 1)
+        hi = 1
         for y in parents - {1}:
             mat = multiplication(q, y, mod, 1+shift)
-            hi = hi * unit_block(mat, s+1, p)[0] % mod
+            u = unit_block(mat, s+1, p)[0] * pow(scale, q, mod) % mod
+            hi = hi * u % mod
+            d = order(y)
+            by_parent[d] = by_parent[d] * u % mod
         direct = [1, 1]
         for t in roots:
             if t == 1:
                 continue
             i = int(t not in parents)
-            direct[i] = direct[i] * scale * (value(q*q, mod, t) + shift) % mod
+            u = scale * (value(q*q, mod, t) + shift) % mod
+            direct[i] = direct[i] * u % mod
+            e = order(t)
+            by_order[e] = by_order[e] * u % mod
         assert [lo, hi] == direct
+        grouped = defaultdict(lambda: 1)
+        for e, z in by_order.items():
+            d = e // gcd(e, q)
+            grouped[d] = grouped[d] * z % mod
+        assert grouped.pop(1) == lo and grouped == by_parent
+        if q in (9, 15):
+            print("conductor residues", sorted(by_order.items()), "groups", sorted(grouped.items()))
         assert lo and hi  # Both valuations are strictly below 2.
         if p == 9649:
             assert determinant(full, mod) % p == 0 and lo % p != 0

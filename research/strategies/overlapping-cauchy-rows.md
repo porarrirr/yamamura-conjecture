@@ -342,40 +342,56 @@ block after the initial folding.
    Here the size claim concerns the remaining matrix; it is not a
    running time claim for finding the pivots.
 
-### Two actual resultants with one contact allowed on each side
+### The actual product for all odd square roots
 
-Let $q$ now be an odd prime as in §5. Here is a way to use both
-blocks without introducing the extraneous value at 1. Work over
-$B=\mathbb Z/M\mathbb Z$ for any $M>1$ coprime to $L_{q^2}$.
-Assume $s\ge1$. The lower algebra has modulus $\Phi_q(T)$, with
-basis indices $0,\ldots,q-2$. The first $s$ columns of multiplication
-by $F_{q^2}$, restricted to rows $s,\ldots,q-2$, have full column
-rank at every residue field. Otherwise some $U\ne0$ and $V$ of
-degrees $<s$ satisfy $UF_{q^2}=V$ modulo $\Phi_q$. Multiplication
-by $T-1$ gives the forbidden relation in the full fibre over 1
-with both degrees at most $s$. This proves that $s$ unit pivots
-can be removed from the lower matrix. The argument covers primes
-at which $F_{q^2}(1)=0$ in the residue field.
+Let $q$ now be any odd integer in the range of the substitution, and
+$s\ge1$. Work over $B=\mathbb Z/M\mathbb Z$ for any $M>1$ coprime to
+$L_{q^2}$. Write $\Psi_q(T)=1+T+\cdots+T^{q-1}$. The exact factorization
+$$
+ \frac{T^{q^2}-1}{T-1}=\Psi_q(T)\prod_{\substack{d\mid q\\d>1}}\Phi_d(T^q),
+ \qquad
+ \Phi_d(T^q)=\prod_{\substack{e\mid q^2\\e/\gcd(e,q)=d}}\Phi_e(T)
+ \quad(d\mid q)
+$$
+follows by taking the $q$-th power of each root and reading its order.
+The factor for $d=1$ on the right of the second identity contains
+$T-1$, which is deliberately omitted in the first identity. Thus the
+lower group consists of all $e>1$ dividing $q$. The other groups partition
+all conductors dividing $q^2$ that do not divide $q$. For a prime $q$
+the two groups are exactly the conductors $q$ and $q^2$.
 
-For the upper algebra take $B'=B[Y]/(\Phi_q(Y))$ and $T^q=Y$.
-The identity $\Phi_{q^2}(T)=\Phi_q(T^q)$ identifies this with the
-actual upper algebra. Remove $s+1$ unit pivots over $B'$ as above.
-Upon writing each entry as its multiplication matrix on the free
-$B$-module $B'$, all invertible operations over $B'$ remain invertible
-over $B$. Multiplication by $L_{q^2}$ is a unit throughout. The two
-remaining sizes over $B$ are consequently
+The lower algebra has modulus $\Psi_q(T)$, with basis indices
+$0,\ldots,q-2$. The first $s$ columns of multiplication by $F_{q^2}$,
+restricted to rows $s,\ldots,q-2$, have full column rank over every
+residue field. Otherwise some $U\ne0$ and $V$ of degrees $<s$ satisfy
+$UF_{q^2}=V$ modulo $\Psi_q$. Multiplication by $T-1$ gives the forbidden
+relation in the full fibre over 1 with both degrees at most $s$. This
+proves that $s$ unit pivots can be removed from the lower matrix. The
+argument covers primes at which $F_{q^2}(1)$ vanishes.
+
+For each $d>1$ dividing $q$ take $B_d=B[Y]/(\Phi_d(Y))$ and $T^q=Y$.
+Eliminating $Y$ gives the quotient by $\Phi_d(T^q)$. Remove $s+1$ unit
+pivots over $B_d$ as above. Upon writing each entry as its multiplication
+matrix on the free $B$-module $B_d$, all invertible operations over
+$B_d$ remain invertible over $B$. Multiplication by $L_{q^2}$ is a
+unit throughout. The remaining sizes over $B$ are
 $$
-       q-1-s,\qquad (q-1)(q-s-1).
+       q-1-s,\qquad \varphi(d)(q-s-1)\quad (d\mid q,\ d>1).
 $$
-The original total size $q^2-1$ drops by $q(s+1)-1$. In particular
-at $s=101$ this removes $102q-1$ coordinates. All unit factors must
-be retained if one needs angular components. Taking $M=p^e$ preserves
-each valuation truncated at $e$, since the determinant of multiplication
-in a monic polynomial quotient is its resultant with that polynomial
-first. Hence an odd **sum** of the two known valuations (both strictly
-below $e$) is still a witness of the kind used by
-[the full-product theorem](../../Yamamura/Research/TruncatedLogConductorProduct.lean).
-A pair of odd valuations has even sum and is not such a witness.
+Since $\sum_{d\mid q,\,d>1}\varphi(d)=q-1$, the original total size
+$q^2-1$ drops by $q(s+1)-1$. In particular at $s=101$ this removes
+$102q-1$ coordinates. All unit factors must be retained if one needs
+angular components.
+
+Taking $M=p^a$ preserves the valuation of each **group product**
+truncated at $a$, since the determinant of multiplication in a monic
+polynomial quotient is its resultant with that polynomial first,
+and resultants are multiplicative in that argument. If all group
+valuations are strictly below $a$, an odd sum is a witness for the
+[full-product theorem](../../Yamamura/Research/TruncatedLogConductorProduct.lean).
+A pair of odd valuations has even sum. For composite $q$ this reduction
+need not recover the individual valuations within a group, but none
+of their contributions to the total has been discarded.
 
 ## 7. Verification boundary and reproduction
 
@@ -421,9 +437,9 @@ as an independent small test, outside the stated asymptotic range.
 All 21 identities hold, including two matrices singular modulo $p$.
 Two pivots require a row interchange.
 
-A further test works directly with both conductors for odd primes
+A further test works directly with all conductors for odd integers
 $q$. It forms the lower matrix by reducing the columns modulo
-$\Phi_q$, removes $s$ unit pivots, and takes the product of the
+$\Psi_q$, removes $s$ unit pivots, and takes the product of the
 compressed upper tests over the nontrivial parents. Here $s=(q-3)/2$
 again, so for $q=3$ the lower matrix is unchanged. It checks each
 result separately against the product over the corresponding lifted
@@ -436,7 +452,16 @@ $p^2$ for constant $1+\delta$.
 | 3 | 9,649 | 0 | 3137311 | 90858406 | (0,0) |
 | 5 | 751 | 0 | 94626 | 295279 | (1,0) |
 | 7 | 197 | 0 | 29047 | 7269 | (0,0) |
+| 9 | 163 | 0 | 1382 | 9291 | (0,1) |
+| 15 | 1,801 | 0 | 3233387 | 2787941 | (0,0) |
 | 5 | 151 | −88 | 19479 | 4530 | (1,1) |
+
+The upper column combines all groups with $d>1$. The check also
+compares each group separately. For $q=15$, parent orders $3,5,15$
+give the conductor sets $\{9,45\},\{25,75\},\{225\}$ with respective
+residues $2851868,265524,1997790$ modulo $1801^2$, and the lower
+group is $\{3,5,15\}$. At $q=9$ the valuation 1 occurs at conductor
+81, where the residue is $12388=163\cdot76$.
 
 At $p=9649$ the value at 1 vanishes modulo $p$ but neither resultant
 does. The last row reuses the [shifted collision](simultaneous-norm-contact.md):

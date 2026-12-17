@@ -283,12 +283,10 @@ theorem shifted_rank {r a b : ℕ} (L : (Fin (r+a+1) → F) →ₗ[F] (Fin b →
       apply Subtype.ext
       exact mul_smul_comm t C f.val }
   let G := (degreeLTEquiv F (r+a+1)).toLinearMap ∘ₗ T
-  have hg (f : U) : G f ∈ L.ker := by
-    have hD : f.val.natDegree ≤ a := by
-      have hp := f.property
-      unfold U at hp
-      rwa [degreeLT_succ_eq_degreeLE, mem_degreeLE, ← natDegree_le_iff_degree_le] at hp
-    exact h f.val hD (small_prod hC f.property)
+  have bound (D : F[X]) (hD : D ∈ degreeLT F (a+1)) : D.natDegree ≤ a := by
+    rwa [degreeLT_succ_eq_degreeLE, mem_degreeLE, ← natDegree_le_iff_degree_le] at hD
+  have hg (f : U) : G f ∈ L.ker :=
+    h f.val (bound f.val f.property) (small_prod hC f.property)
   let I := G.codRestrict L.ker hg
   have hinj : Function.Injective I := by
     intro f g heq

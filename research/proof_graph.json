@@ -93,6 +93,66 @@
       "module": "Yamamura.Research.OddSquareConductor",
       "declaration": "Yamamura.Research.OddSquare.symmetric_of_conductor_witness"
     },
+    "top-order-compress": {
+      "title": "同じ剰余と共通の h = gcd(指数,n/R) を持つ単元の差の h 倍は奇数 n の倍数",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.TopOddOrder",
+      "declaration": "Yamamura.Research.TopOddOrder.compress"
+    },
+    "top-order-count": {
+      "title": "許される剰余と最大公約数で、指数との積が Cn 未満の候補数を抑える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "top-order-compress"
+      ],
+      "linked": [
+        "top-order-compress"
+      ],
+      "module": "Yamamura.Research.TopOddOrder",
+      "declaration": "Yamamura.Research.TopOddOrder.count"
+    },
+    "top-order-mean": {
+      "title": "任意の奇数 m で、法 m² の奇数位数の逆数和を評価し、少数の素因数で偶数位数も許す",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/top-odd-order.md)"
+    },
+    "top-odd-support": {
+      "title": "任意の奇平方で、上層に奇付値を持つ次数以下の素数の対数和を零点仮説なしで評価",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "top-order-count"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/top-odd-order.md)"
+    },
+    "top-odd-rank": {
+      "title": "余因子がゆっくり増える範囲で、次数以下の付値を削除しても上層の全ての平方類関係を保存（RH と二次指標の GRH）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "top-odd-support"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/top-odd-order.md)"
+    },
+    "top-odd-control": {
+      "title": "136ビット奇平方次数で上層50導手を次数超の素数の奇付値だけで分離する整数検算",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "top-order-compress"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/top-odd-order.md)"
+    },
     "first-band-finite": {
       "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
       "issue": 872,
@@ -122,6 +182,74 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "majority-local": {
+      "title": "奇素数を法とする剰余とその負の組から奇数位数の重みを評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OddOrderMajority",
+      "declaration": "Yamamura.Research.OddOrderMajority.local_sum"
+    },
+    "majority-tail": {
+      "title": "指定個数以上の局所成分が奇数位数となる剰余を重み付きで一括評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "majority-local"
+      ],
+      "linked": [
+        "majority-local"
+      ],
+      "module": "Yamamura.Research.OddOrderMajority",
+      "declaration": "Yamamura.Research.OddOrderMajority.tail"
+    },
+    "majority-count": {
+      "title": "奇数位数を持つ素数の集合が整数ごとに異なる場合の個数上界",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "majority-tail",
+        "top-order-count"
+      ],
+      "linked": [
+        "majority-tail",
+        "top-order-count"
+      ],
+      "module": "Yamamura.Research.OddOrderMajority",
+      "declaration": "Yamamura.Research.OddOrderMajority.count"
+    },
+    "majority-window": {
+      "title": "奇平方の次数付近から上で、過半の素因数を含む導手全体の奇付値を制限",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "majority-count"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/odd-order-majority.md)"
+    },
+    "majority-rank": {
+      "title": "RH と二次 Dirichlet GRH の下で過半の素因数を含む導手の平方類の関係を保つ",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "majority-window"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/odd-order-majority.md)"
+    },
+    "majority-fibres": {
+      "title": "ω(m) が増大する奇平方で m/gcd(m,d/rad(d)) による導手族から次数以下と低位数の奇付値を除く",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "majority-tail",
+        "top-order-count"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/odd-order-majority.md)"
     }
   }
 }

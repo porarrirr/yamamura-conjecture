@@ -27,9 +27,21 @@
 | 全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値 (`odd-residual-iff`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_iff_residual` | — |
 | 全導手積の奇付値から奇平方次数の判別式非平方性を導く (`conductor-odd`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.TruncatedLogConductorProduct.discr_not_isSquare_of_odd_conductorProduct` | — |
 | 残余集合での全導手積の奇付値を仮定して全奇平方（m ≥ 3）を解く (`odd-conductor-reduction`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み・依存未解消 | `Yamamura.Research.OddSquare.symmetric_of_conductor_witness` | `odd-residual-witness` (予定), `odd-residual-iff` (参照確認済み), `conductor-odd` (参照確認済み) |
+| 同じ剰余と共通の h = gcd(指数,n/R) を持つ単元の差の h 倍は奇数 n の倍数 (`top-order-compress`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TopOddOrder.compress` | — |
+| 許される剰余と最大公約数で、指数との積が Cn 未満の候補数を抑える (`top-order-count`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TopOddOrder.count` | `top-order-compress` (参照確認済み) |
+| 任意の奇数 m で、法 m² の奇数位数の逆数和を評価し、少数の素因数で偶数位数も許す (`top-order-mean`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/top-odd-order.md) | — |
+| 任意の奇平方で、上層に奇付値を持つ次数以下の素数の対数和を零点仮説なしで評価 (`top-odd-support`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/top-odd-order.md) | `top-order-count` (予定) |
+| 余因子がゆっくり増える範囲で、次数以下の付値を削除しても上層の全ての平方類関係を保存（RH と二次指標の GRH） (`top-odd-rank`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/top-odd-order.md) | `top-odd-support` (予定) |
+| 136ビット奇平方次数で上層50導手を次数超の素数の奇付値だけで分離する整数検算 (`top-odd-control`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/top-odd-order.md) | `top-order-compress` (予定) |
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 奇素数を法とする剰余とその負の組から奇数位数の重みを評価 (`majority-local`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddOrderMajority.local_sum` | — |
+| 指定個数以上の局所成分が奇数位数となる剰余を重み付きで一括評価 (`majority-tail`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddOrderMajority.tail` | `majority-local` (参照確認済み) |
+| 奇数位数を持つ素数の集合が整数ごとに異なる場合の個数上界 (`majority-count`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddOrderMajority.count` | `majority-tail` (参照確認済み), `top-order-count` (参照確認済み) |
+| 奇平方の次数付近から上で、過半の素因数を含む導手全体の奇付値を制限 (`majority-window`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/odd-order-majority.md) | `majority-count` (予定) |
+| RH と二次 Dirichlet GRH の下で過半の素因数を含む導手の平方類の関係を保つ (`majority-rank`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/odd-order-majority.md) | `majority-window` (予定) |
+| ω(m) が増大する奇平方で m/gcd(m,d/rad(d)) による導手族から次数以下と低位数の奇付値を除く (`majority-fibres`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/odd-order-majority.md) | `majority-tail` (予定), `top-order-count` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

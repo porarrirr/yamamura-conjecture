@@ -23,6 +23,12 @@
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
+| 任意の小さい固定 η > 0 について P < p ≤ 2P に p−1 の素因数 r > P^(1−η) を持つ素数が ≫ P/log P 個ある（外部原稿） (`box-prime-input`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 仮説 | [仮定と証明案](research/strategies/four-base-band.md) | — |
+| 位数が L^s 未満の有限可換群の s 元に高さ L 未満の非自明な整数関係がある (`box-relation`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.FourBaseBand.short_relation` | — |
+| 各素数で許容付値を超す方向が高々 k 個なら、N 個の指数の積は M^k Δ^N を割る（各指数は M の約数） (`box-index`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.FourBaseBand.direction_product` | — |
+| 独立な s 個の底から作る有限個の方向で、定数個を除き多くの素数に対して位数が P^(s/(s+1)−3η) 以上 (`box-direction`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [仮定と証明案](research/strategies/four-base-band.md) | `box-prime-input` (予定), `box-relation` (予定), `box-index` (予定) |
+| 独立な奇数の底 s ≥ 4 個の指数を動かすと、第2帯域の例外割合は s=4 で O(H^(−1/21+ε))（GRH 不使用、乗数の制限あり） (`box-band`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [仮定と証明案](research/strategies/four-base-band.md) | `box-direction` (予定) |
+| 4個の底、8方向、76個の素数 r で行列式の整除と指数の関係を検査し、8⁴ 点を各方向の直線に分割 (`box-checks`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 実験済み | [仮定と証明案](research/strategies/four-base-band.md) | — |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |
 | 全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値 (`odd-residual-iff`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_iff_residual` | — |
 | 全導手積の奇付値から奇平方次数の判別式非平方性を導く (`conductor-odd`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.TruncatedLogConductorProduct.discr_not_isSquare_of_odd_conductorProduct` | — |

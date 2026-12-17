@@ -50,6 +50,62 @@
       ],
       "linked": []
     },
+    "box-prime-input": {
+      "title": "任意の小さい固定 η > 0 について P < p ≤ 2P に p−1 の素因数 r > P^(1−η) を持つ素数が ≫ P/log P 個ある（外部原稿）",
+      "issue": 871,
+      "state": "hypothesis",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[仮定と証明案](research/strategies/four-base-band.md)"
+    },
+    "box-relation": {
+      "title": "位数が L^s 未満の有限可換群の s 元に高さ L 未満の非自明な整数関係がある",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.FourBaseBand",
+      "declaration": "Yamamura.Research.FourBaseBand.short_relation"
+    },
+    "box-index": {
+      "title": "各素数で許容付値を超す方向が高々 k 個なら、N 個の指数の積は M^k Δ^N を割る（各指数は M の約数）",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.FourBaseBand",
+      "declaration": "Yamamura.Research.FourBaseBand.direction_product"
+    },
+    "box-direction": {
+      "title": "独立な s 個の底から作る有限個の方向で、定数個を除き多くの素数に対して位数が P^(s/(s+1)−3η) 以上",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "box-prime-input",
+        "box-relation",
+        "box-index"
+      ],
+      "linked": [],
+      "evidence": "[仮定と証明案](research/strategies/four-base-band.md)"
+    },
+    "box-band": {
+      "title": "独立な奇数の底 s ≥ 4 個の指数を動かすと、第2帯域の例外割合は s=4 で O(H^(−1/21+ε))（GRH 不使用、乗数の制限あり）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "box-direction"
+      ],
+      "linked": [],
+      "evidence": "[仮定と証明案](research/strategies/four-base-band.md)"
+    },
+    "box-checks": {
+      "title": "4個の底、8方向、76個の素数 r で行列式の整除と指数の関係を検査し、8⁴ 点を各方向の直線に分割",
+      "issue": 871,
+      "state": "experiment",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[仮定と証明案](research/strategies/four-base-band.md)"
+    },
     "odd-prefix": {
       "title": "奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認",
       "issue": 1,

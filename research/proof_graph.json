@@ -94,7 +94,7 @@
       "declaration": "Yamamura.Research.OddSquare.symmetric_of_conductor_witness"
     },
     "full-fibre-rows": {
-      "title": "m 個の根での消滅から定数項の影響を受けない m−1 行を抽出",
+      "title": "m > 1 で m 個の根での消滅から定数項の影響を受けない m−1 行を抽出",
       "issue": 871,
       "state": "formal",
       "depends_on": [],
@@ -103,7 +103,7 @@
       "declaration": "Yamamura.Research.FullSquareFibre.rows_of_fibre"
     },
     "full-fibre-exclusion": {
-      "title": "p∤m の全標数で実際の分母払い多項式は原始 m² 乗根の一繊維で全消滅しない",
+      "title": "m > 1、素数 p∤m の標数で実際の分母払い多項式は原始 m² 乗根の一繊維で全消滅しない",
       "issue": 871,
       "state": "formal",
       "depends_on": [
@@ -116,7 +116,7 @@
       "declaration": "Yamamura.Research.FullSquareFibre.no_fibre"
     },
     "full-fibre-step": {
-      "title": "最上位の終結式を割る p∤m で pˢ=1+mk なら k と m は互いに素でない",
+      "title": "m > 1、最上位の終結式を割る素数 p∤m で pˢ=1+mk なら k と m は互いに素でない",
       "issue": 871,
       "state": "formal",
       "depends_on": [
@@ -151,7 +151,7 @@
       "declaration": "Yamamura.Research.FullSquareFibre.unramified"
     },
     "full-fibre-some": {
-      "title": "奇数根 m の最上位の素因数 p∤m で rad(m) が pˢ−1 を割れば、ある r∣m で vᵣ(pˢ−1)>vᵣ(m)（s>0）",
+      "title": "奇数 m ≥ 3、最上位の素因数 p∤m、s > 0 で rad(m)∣pˢ−1 なら、ある素数 r∣m で vᵣ(pˢ−1)>vᵣ(m)",
       "issue": 871,
       "state": "formal",
       "depends_on": [
@@ -164,7 +164,7 @@
       "declaration": "Yamamura.Research.FullSquareFibre.some_lift"
     },
     "full-fibre-power": {
-      "title": "奇素数冪根 qᵃ の最上位の全素因数で p^(q−1)≡1 mod q^(a+1)",
+      "title": "奇素数 q、a ≥ 1、m=qᵃ の最上位の全素因数 p で p^(q−1)≡1 mod q^(a+1)",
       "issue": 871,
       "state": "formal",
       "depends_on": [
@@ -178,11 +178,19 @@
       "module": "Yamamura.Research.FullSquareFibre",
       "declaration": "Yamamura.Research.FullSquareFibre.prime_power_lift"
     },
+    "full-fibre-witness": {
+      "title": "各残余根 m の下位積で奇付値の素数 p∤m と s > 0 で、全素数 r∣m に対し 1 ≤ vᵣ(pˢ−1) ≤ vᵣ(m) となるものを探す（十分条件）",
+      "issue": 871,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
     "full-fibre-symmetric": {
-      "title": "下位の全導手積の奇付値と全ての r∣m での持ち上げの失敗から対称群を得る",
+      "title": "奇数 m ≥ 3、下位積で奇付値の素数 p∤m、s > 0、rad(m)∣pˢ−1、全素数 r∣m で vᵣ(pˢ−1) ≤ vᵣ(m) なら対称群",
       "issue": 871,
       "state": "formal",
       "depends_on": [
+        "full-fibre-witness",
         "full-fibre-some",
         "conductor-odd"
       ],
@@ -193,11 +201,19 @@
       "module": "Yamamura.Research.FullSquareFibre",
       "declaration": "Yamamura.Research.FullSquareFibre.symmetric_of_no_lift"
     },
+    "full-fibre-power-witness": {
+      "title": "各残余根 m=qᵃ（奇素数 q、a ≥ 1）の下位積で p^(q−1)≢1 mod q^(a+1) となる奇付値の素数 p を探す（十分条件）",
+      "issue": 871,
+      "state": "open",
+      "depends_on": [],
+      "linked": []
+    },
     "full-fibre-power-symmetric": {
-      "title": "奇素数冪根で下位積に上記合同式を破る奇付値があれば対称群",
+      "title": "奇素数 q、a ≥ 1、m=qᵃ の下位積で奇付値の素数 p が p^(q−1)≢1 mod q^(a+1) を満たせば対称群",
       "issue": 871,
       "state": "formal",
       "depends_on": [
+        "full-fibre-power-witness",
         "full-fibre-power",
         "conductor-odd"
       ],

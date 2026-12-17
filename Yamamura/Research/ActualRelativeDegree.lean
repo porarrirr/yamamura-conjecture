@@ -122,11 +122,11 @@ theorem leading_reduction (he : 0 < e) (hl : p ^ e ≤ n) (hu : n < p ^ (e + 1))
 
 /-- A local factor of a genuine integral resultant. The power of Frobenius,
 the extraneous factor X and the padding in the Sylvester matrix are removed. -/
-theorem actual_factor (hd : 1 < d) (hpd : p.Coprime d) (he : 0 < e)
+theorem core_factor (hd : 1 < d) (he : 0 < e)
     (hl : p ^ e ≤ n) (hu : n < p ^ (e + 1)) (hj : j = n / p ^ e)
     (hr : (p : ℤ) ∣ (cyclotomic d ℤ).resultant (integralPoly n (denominator n))) :
     ∃ Q : (ZMod p)[X], Irreducible Q ∧ Q ∣ cyclotomic d (ZMod p) ∧
-      Q ∣ core p j ∧ Q.natDegree = orderOf (ZMod.unitOfCoprime p hpd) := by
+      Q ∣ core p j := by
   classical
   let A := integralPoly n (denominator n)
   let B := A.map (algebraMap ℤ (ZMod p))
@@ -151,18 +151,36 @@ theorem actual_factor (hd : 1 < d) (hpd : p.Coprime d) (he : 0 < e)
     (ne_zero_of_dvd_ne_zero hf (EuclideanDomain.gcd_dvd_left _ _))
   have hF := hg.trans (EuclideanDomain.gcd_dvd_left F B)
   have hB := hg.trans (EuclideanDomain.gcd_dvd_right F B)
-  refine ⟨Q, hQ, hF, ?_, ?_⟩
-  · obtain ⟨c, hc, hc'⟩ := leading_reduction he hl hu hj
-    change B = _ at hc'
-    rw [hc'] at hB
-    rcases hQ.prime.dvd_mul.mp hB with h | h
-    · exact (hQ.not_isUnit (isUnit_of_dvd_unit h (isUnit_C.mpr (isUnit_iff_ne_zero.mpr hc)))).elim
-    rcases hQ.prime.dvd_mul.mp (hQ.prime.dvd_of_dvd_pow h) with h | h
-    · exact h
-    have h0 := X_dvd_iff.mp ((hQ.dvd_symm irreducible_X h).trans hF)
-    rw [show F = cyclotomic d (ZMod p) from rfl, cyclotomic_coeff_zero _ hd] at h0
-    exact (one_ne_zero h0).elim
-  · simpa using natDegree_of_dvd_cyclotomic_of_irreducible (K := ZMod p) (p := p)
+  refine ⟨Q, hQ, hF, ?_⟩
+  obtain ⟨c, hc, hc'⟩ := leading_reduction he hl hu hj
+  change B = _ at hc'
+  rw [hc'] at hB
+  rcases hQ.prime.dvd_mul.mp hB with h | h
+  · exact (hQ.not_isUnit (isUnit_of_dvd_unit h (isUnit_C.mpr (isUnit_iff_ne_zero.mpr hc)))).elim
+  rcases hQ.prime.dvd_mul.mp (hQ.prime.dvd_of_dvd_pow h) with h | h
+  · exact h
+  have h0 := X_dvd_iff.mp ((hQ.dvd_symm irreducible_X h).trans hF)
+  rw [show F = cyclotomic d (ZMod p) from rfl, cyclotomic_coeff_zero _ hd] at h0
+  exact (one_ne_zero h0).elim
+
+/-- Leading digit one excludes every conductor, even one divisible by p. -/
+theorem no_first_digit (hd : 1 < d) (he : 0 < e)
+    (hl : p ^ e ≤ n) (hu : n < p ^ (e + 1)) (hj : n / p ^ e = 1) :
+    ¬ (p : ℤ) ∣ (cyclotomic d ℤ).resultant (integralPoly n (denominator n)) := by
+  intro hr
+  obtain ⟨Q, hQ, _, hf⟩ := core_factor hd he hl hu hj.symm hr
+  have hc : core p 1 = 1 := by simp [core]
+  rw [hc] at hf
+  exact hQ.not_isUnit (isUnit_of_dvd_one hf)
+
+theorem actual_factor (hd : 1 < d) (hpd : p.Coprime d) (he : 0 < e)
+    (hl : p ^ e ≤ n) (hu : n < p ^ (e + 1)) (hj : j = n / p ^ e)
+    (hr : (p : ℤ) ∣ (cyclotomic d ℤ).resultant (integralPoly n (denominator n))) :
+    ∃ Q : (ZMod p)[X], Irreducible Q ∧ Q ∣ cyclotomic d (ZMod p) ∧
+      Q ∣ core p j ∧ Q.natDegree = orderOf (ZMod.unitOfCoprime p hpd) := by
+  obtain ⟨Q, hQ, hF, hf⟩ := core_factor hd he hl hu hj hr
+  refine ⟨Q, hQ, hF, hf, ?_⟩
+  simpa using natDegree_of_dvd_cyclotomic_of_irreducible (K := ZMod p) (p := p)
       (f := 1) (by simp) hpd hF hQ
 
 theorem actual_order_lt (hd : 1 < d) (hpd : p.Coprime d) (he : 0 < e)

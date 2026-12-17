@@ -41,7 +41,8 @@ private theorem res_bound (j : ℕ) (hd : 1 < d) :
       resultant_prod_left _ _ _ _ (by simp) le_rfl]
     simp only [natDegree_X_sub_C, resultant_X_sub_C_left _ _ _ le_rfl]
   rw [Nat.cast_natAbs, Int.cast_abs, ← Complex.norm_intCast, he, norm_prod]
-  refine (Finset.prod_le_prod (fun _ _ => norm_nonneg _) (fun z hz =>
+  refine (Finset.prod_le_prod₀ (s := primitiveRoots d ℂ) (f := fun z => ‖B.eval z‖)
+    (g := fun _ => (j : ℝ) * denominator j) (fun _ _ => norm_nonneg _) (fun z hz =>
     eval_bound j z ((isPrimitiveRoot_of_mem_primitiveRoots hz).norm'_eq_one h0))).trans ?_
   rw [Finset.prod_const, Complex.card_primitiveRoots]
 

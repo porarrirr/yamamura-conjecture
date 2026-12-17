@@ -30,6 +30,15 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 有限体の二次指標で集合と符号反転した集合の行和を同時に評価 (`subgroup-row`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RadicalSubgroup.row_bound` | — |
+| 奇数位数 r の部分群で全ての非自明な差が非平方かつ 2 が平方なら剰余体の大きさは (2r−1)² 以上 (`subgroup-single`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.RadicalSubgroup.subgroup_bound` | `subgroup-row` (参照確認済み) |
+| 局所付値の上限と平方因子の分解から、部分積の奇付値と共通因子による整除を得る (`subgroup-budget`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RadicalSubgroup.budget` | — |
+| 補積の奇付値を含めた上限の不足から全導手積に残る奇付値を得る (`subgroup-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RadicalSubgroup.witness` | `subgroup-budget` (参照確認済み) |
+| 指定された重みと厳密な不等式から奇平方次数の対称群に接続 (`subgroup-symmetric`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.RadicalSubgroup.symmetric` | `subgroup-witness` (参照確認済み), `conductor-odd` (参照確認済み) |
+| 全ての素因数集合で (2r−1)² を強制し、素数冪では負符号の全導手を数える (`subgroup-all`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [符号と下限の証明案](research/strategies/radical-subgroup-bounds.md) | `subgroup-single` (予定), `subgroup-budget` (予定) |
+| 3進先頭桁が2のとき 3 と ℓ ≡ 2 mod 3 の全混合導手で同時に相殺に必要な量を下から抑える (`subgroup-grid`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [符号と下限の証明案](research/strategies/radical-subgroup-bounds.md) | `subgroup-row` (予定), `subgroup-budget` (予定) |
+| 混合導手を個別に選ぶ条件と 3 冪・5 冪の全組への適用 (`subgroup-mixed`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [符号と下限の証明案](research/strategies/radical-subgroup-bounds.md) | `subgroup-row` (予定), `subgroup-budget` (予定) |
+| 素数根で上層が非平方なら上層の奇数剰余次数だけから下限を得て、二層の合計も合同類別に制限 (`subgroup-two-layers`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [符号と下限の証明案](research/strategies/radical-subgroup-bounds.md) | `subgroup-row` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

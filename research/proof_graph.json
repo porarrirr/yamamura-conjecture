@@ -122,6 +122,108 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "subgroup-row": {
+      "title": "有限体の二次指標で集合と符号反転した集合の行和を同時に評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.RadicalSubgroup",
+      "declaration": "Yamamura.Research.RadicalSubgroup.row_bound"
+    },
+    "subgroup-single": {
+      "title": "奇数位数 r の部分群で全ての非自明な差が非平方かつ 2 が平方なら剰余体の大きさは (2r−1)² 以上",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "subgroup-row"
+      ],
+      "linked": [
+        "subgroup-row"
+      ],
+      "module": "Yamamura.Research.RadicalSubgroup",
+      "declaration": "Yamamura.Research.RadicalSubgroup.subgroup_bound"
+    },
+    "subgroup-budget": {
+      "title": "局所付値の上限と平方因子の分解から、部分積の奇付値と共通因子による整除を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.RadicalSubgroup",
+      "declaration": "Yamamura.Research.RadicalSubgroup.budget"
+    },
+    "subgroup-witness": {
+      "title": "補積の奇付値を含めた上限の不足から全導手積に残る奇付値を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "subgroup-budget"
+      ],
+      "linked": [
+        "subgroup-budget"
+      ],
+      "module": "Yamamura.Research.RadicalSubgroup",
+      "declaration": "Yamamura.Research.RadicalSubgroup.witness"
+    },
+    "subgroup-symmetric": {
+      "title": "指定された重みと厳密な不等式から奇平方次数の対称群に接続",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "subgroup-witness",
+        "conductor-odd"
+      ],
+      "linked": [
+        "subgroup-witness",
+        "conductor-odd"
+      ],
+      "module": "Yamamura.Research.RadicalSubgroup",
+      "declaration": "Yamamura.Research.RadicalSubgroup.symmetric"
+    },
+    "subgroup-all": {
+      "title": "全ての素因数集合で (2r−1)² を強制し、素数冪では負符号の全導手を数える",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "subgroup-single",
+        "subgroup-budget"
+      ],
+      "linked": [],
+      "evidence": "[符号と下限の証明案](research/strategies/radical-subgroup-bounds.md)"
+    },
+    "subgroup-grid": {
+      "title": "3進先頭桁が2のとき 3 と ℓ ≡ 2 mod 3 の全混合導手で同時に相殺に必要な量を下から抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "subgroup-row",
+        "subgroup-budget"
+      ],
+      "linked": [],
+      "evidence": "[符号と下限の証明案](research/strategies/radical-subgroup-bounds.md)"
+    },
+    "subgroup-mixed": {
+      "title": "混合導手を個別に選ぶ条件と 3 冪・5 冪の全組への適用",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "subgroup-row",
+        "subgroup-budget"
+      ],
+      "linked": [],
+      "evidence": "[符号と下限の証明案](research/strategies/radical-subgroup-bounds.md)"
+    },
+    "subgroup-two-layers": {
+      "title": "素数根で上層が非平方なら上層の奇数剰余次数だけから下限を得て、二層の合計も合同類別に制限",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "subgroup-row"
+      ],
+      "linked": [],
+      "evidence": "[符号と下限の証明案](research/strategies/radical-subgroup-bounds.md)"
     }
   }
 }

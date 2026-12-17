@@ -102,6 +102,95 @@
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved"
     },
+    "crossing-height": {
+      "title": "各素数の冪を短い調和和の終結式に割り当てるときの個数上界",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.PrimeSquareCrossings",
+      "declaration": "Yamamura.Research.PrimeSquareCrossings.height_count"
+    },
+    "crossing-same": {
+      "title": "同じ素数に対する剰余・高さ・零点数の三つの対数不等式を合成",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.PrimeSquareCrossings",
+      "declaration": "Yamamura.Research.PrimeSquareCrossings.same_bound"
+    },
+    "crossing-distinct": {
+      "title": "異なる素数に対する二つの法の個数上界と零点数の対数不等式を合成",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.PrimeSquareCrossings",
+      "declaration": "Yamamura.Research.PrimeSquareCrossings.different_bound"
+    },
+    "crossing-parity": {
+      "title": "判別式が平方のとき二部分積の付値の偶奇の差を残りの導手に移す",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "conductor-odd"
+      ],
+      "linked": [
+        "conductor-odd"
+      ],
+      "module": "Yamamura.Research.PrimeSquareCrossings",
+      "declaration": "Yamamura.Research.PrimeSquareCrossings.transfer"
+    },
+    "crossing-weight": {
+      "title": "例外集合の外で必要な次数超または残りの導手の奇付値に重みを付ける",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "crossing-parity"
+      ],
+      "linked": [
+        "crossing-parity"
+      ],
+      "module": "Yamamura.Research.PrimeSquareCrossings",
+      "declaration": "Yamamura.Research.PrimeSquareCrossings.forced_weight"
+    },
+    "crossing-symmetric": {
+      "title": "例外と残りの相殺候補の重みが不足する場合の対称群判定",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "crossing-weight"
+      ],
+      "linked": [
+        "crossing-weight"
+      ],
+      "module": "Yamamura.Research.PrimeSquareCrossings",
+      "declaration": "Yamamura.Research.PrimeSquareCrossings.symmetric"
+    },
+    "crossing-support": {
+      "title": "近い二素数積の根で、素数導手と平方因子を持つ導手の次数以下の共通素数を制限",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "crossing-height",
+        "crossing-same",
+        "crossing-distinct"
+      ],
+      "linked": [],
+      "evidence": "[証明案と範囲](research/strategies/prime-square-crossings.md)"
+    },
+    "crossing-residual": {
+      "title": "二帯域の検出仮定の下で、素数導手の積の相殺を根の導手または次数超に絞る",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "crossing-support",
+        "crossing-weight"
+      ],
+      "linked": [],
+      "evidence": "[証明案と範囲](research/strategies/prime-square-crossings.md)"
+    },
     "explicit-estimates": {
       "title": "既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する",
       "issue": 872,

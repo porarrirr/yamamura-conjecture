@@ -217,8 +217,8 @@ theorem strip_order (ho : Odd d) (hpd : p.Coprime d) (hr : r ∣ d)
         w * orderOf (ZMod.unitOfCoprime p (hpd.of_dvd_right hr)) ∧
       D ∣ p ^ orderOf (ZMod.unitOfCoprime p (hpd.of_dvd_right hr)) - 1 := by
   have hp : p.Prime := Fact.out
-  haveI : NeZero d := ⟨ho.pos.ne'⟩
-  haveI : NeZero r := ⟨(Nat.pos_of_dvd_of_pos hr ho.pos).ne'⟩
+  have : NeZero d := ⟨ho.pos.ne'⟩
+  have : NeZero r := ⟨(Nat.pos_of_dvd_of_pos hr ho.pos).ne'⟩
   have hpr := hpd.of_dvd_right hr
   let g := orderOf (ZMod.unitOfCoprime p hpr)
   let F := orderOf (ZMod.unitOfCoprime p hpd)
@@ -257,15 +257,15 @@ theorem descend_factor (hd : 1 < d) (hpd : p.Coprime d)
     ∃ M : (ZMod p)[X], M ≠ 0 ∧ M.Separable ∧ IsCoprime M X ∧
       M.natDegree = orderOf (ZMod.unitOfCoprime p hpD) ∧ expand (ZMod p) w M ∣ Q := by
   have hp : p.Prime := Fact.out
-  haveI : Fact (Irreducible Q) := ⟨hq⟩
+  have : Fact (Irreducible Q) := ⟨hq⟩
   have nz (a : ℕ) (ha : p.Coprime a) : NeZero (a : ZMod p) :=
     ⟨fun h => hp.coprime_iff_not_dvd.mp ha ((ZMod.natCast_eq_zero_iff _ _).mp h)⟩
-  haveI := nz d hpd
-  haveI := nz D hpD
-  haveI : NeZero (d : AdjoinRoot Q) := by
+  have := nz d hpd
+  have := nz D hpD
+  have : NeZero (d : AdjoinRoot Q) := by
     exact ⟨fun h => NeZero.ne (d : ZMod p) ((algebraMap (ZMod p) (AdjoinRoot Q)).injective
       (by rw [map_natCast, map_zero, h]))⟩
-  haveI : NeZero (D : AdjoinRoot Q) := by
+  have : NeZero (D : AdjoinRoot Q) := by
     exact ⟨fun h => NeZero.ne (D : ZMod p) ((algebraMap (ZMod p) (AdjoinRoot Q)).injective
       (by rw [map_natCast, map_zero, h]))⟩
   have hx : IsPrimitiveRoot (AdjoinRoot.root Q) d := by
@@ -309,7 +309,7 @@ theorem actual_relative_degree (hd : 1 < d) (ho : Odd d) (hpd : p.Coprime d)
         w * orderOf (ZMod.unitOfCoprime p (hpd.of_dvd_right hr)) ∧
       p^e * orderOf (ZMod.unitOfCoprime p hpd) * w ≤ 2*n := by
   have hp : p.Prime := Fact.out
-  haveI : NeZero r := ⟨by omega⟩
+  have : NeZero r := ⟨by omega⟩
   obtain ⟨w, D, hw, hed, hrD, hwg, hret⟩ := strip_order ho hpd hr hs
   have hD : 1 < D := hr1.trans_le (Nat.le_of_dvd
     (Nat.pos_of_dvd_of_pos (show D ∣ d from ⟨w, hed⟩) ho.pos) hrD)
@@ -342,7 +342,7 @@ theorem actual_relative_degree (hd : 1 < d) (ho : Odd d) (hpd : p.Coprime d)
     | zero => omega
     | succ i =>
       rw [coeff_mul_X, core, finsetSum_coeff]
-      simp [coeff_C_mul_X_pow, Nat.succ_le_iff]
+      simp
   · intro k hk hk'
     rw [ne_eq, ZMod.natCast_eq_zero_iff]
     exact fun h => (hk'.trans_lt hb).not_ge (Nat.le_of_dvd hk h)

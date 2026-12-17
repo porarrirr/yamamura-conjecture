@@ -30,6 +30,13 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 2ᵈ+1 を分母とするヤコビ記号を短いベズー係数で判定 (`signed-plus-exit`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.SignedEuclid.plusExit` | — |
+| 奇数 d の 2ᵈ−1 を分母とするヤコビ記号を短いベズー係数で判定 (`signed-minus-exit`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.SignedEuclid.minusExit` | — |
+| r が c を割るとき、指数 1+2ci の両符号を区間で決定 (`signed-inverse-interval`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.SignedEuclid.interval` | `signed-plus-exit` (参照確認済み), `signed-minus-exit` (参照確認済み) |
+| 奇数の指数を持つ真の部分群に対応する短周期列の和からヤコビ記号を分離 (`signed-period-separation`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.JacobiSeparation.separation` | `signed-inverse-interval` (参照確認済み) |
+| 符号列の周期から 2 の位数が最大の奇付値素数を得る (`signed-full-order`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CharacteristicRepunit.full_order` | `signed-period-separation` (参照確認済み) |
+| 全ての k > 1、k ≠ 6 で 2ᵏ−1 の奇付値の原始素因数を証明 (`binary-characteristic`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CharacteristicRepunit.characteristic` | `signed-full-order` (参照確認済み) |
+| 全ての d > 3 で 3(2ᵈ+1) に小さい正の添字と共有しない奇付値素数がある (`binary-seed-private`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CharacteristicRepunit.seed_private` | `binary-characteristic` (参照確認済み) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

@@ -50,6 +50,69 @@
       ],
       "linked": []
     },
+    "prescribed-adjacent": {
+      "title": "第2帯域で付値1を与える桁の式は隣接する二つの桁で同時には消えない",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.PrescribedOddContacts",
+      "declaration": "Yamamura.Research.PrescribedOddContacts.adjacent"
+    },
+    "prescribed-tower": {
+      "title": "導手ごとの付値表を仮定し、分岐を含む全導手積の付値を求める",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.PrescribedOddContacts",
+      "declaration": "Yamamura.Research.PrescribedOddContacts.full_depth"
+    },
+    "prescribed-symmetric": {
+      "title": "奇数根で指定した導手の付値表から対称群を導く",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "prescribed-tower",
+        "conductor-odd"
+      ],
+      "linked": [
+        "prescribed-tower",
+        "conductor-odd"
+      ],
+      "module": "Yamamura.Research.PrescribedOddContacts",
+      "declaration": "Yamamura.Research.PrescribedOddContacts.symmetric"
+    },
+    "prescribed-digit": {
+      "title": "第2帯域で付値が奇数となる導手を一つに特定し、他の全導手の付値も求める",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[証明案・検算・依存する評価](research/strategies/prescribed-odd-contacts.md)"
+    },
+    "prescribed-sieve": {
+      "title": "小さい検査素数の周期の最小公倍数を抑え、互いに素な奇数位数と共通の桁区間を選ぶ",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "prescribed-adjacent"
+      ],
+      "linked": [],
+      "evidence": "[証明案・検算・依存する評価](research/strategies/prescribed-odd-contacts.md)"
+    },
+    "prescribed-patterns": {
+      "title": "小素数の第2帯域判定を避けながら各素数で単元符号と分岐を含む奇付値を指定する",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "prescribed-digit",
+        "prescribed-sieve",
+        "prescribed-symmetric"
+      ],
+      "linked": [],
+      "evidence": "[証明案・検算・依存する評価](research/strategies/prescribed-odd-contacts.md)"
+    },
     "odd-prefix": {
       "title": "奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認",
       "issue": 1,

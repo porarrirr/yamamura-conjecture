@@ -1,0 +1,81 @@
+"""Exact period and second-band controls. No approximation of logarithms."""
+from collections import Counter
+from math import gcd
+from sympy import divisors, factorint, n_order, primerange, totient
+
+
+def tests(P, b, c):
+    """For finite controls take r > P^(3/5), k < r and j <= P^(2/5)."""
+    for p in primerange(P + 1, 2 * P + 1):
+        r = max(factorint(p - 1))
+        k = (p - 1) // r
+        if r**5 <= P**3 or k >= r or b*c % r == 0 or pow(2, k, p) == 1:
+            continue
+        u = int(totient(k))
+        t = int(n_order(pow(b*b, u, r), r))
+        j = (r - 1) // t
+        if j**5 <= P**2:
+            yield p, r, k, j, u*t
+
+
+def sign(p, n):
+    a = 3 * (1 + pow(2, n, p))
+    z = pow(a, (p - 1)//2, p)
+    assert z in (1, p-1)
+    return 1 if z == 1 else -1
+
+
+def control(P, H, b, c):
+    rows = list(tests(P, b, c))
+    assert rows
+    tags, periods, counts = set(), [], Counter()
+    t0 = (2*P).bit_length()
+    for p, r, k, j, T in rows:
+        assert 0 < T <= p-1 and T*j == int(totient(k))*(r-1)
+        assert (k, j, T) not in tags
+        tags.add((k, j, T))
+        periods.append(T)
+        counts.update(divisors(T))
+        x = c*c*pow(b*b, t0, p-1) % (p-1)
+        for _ in range(T):
+            assert x % r and x*pow(b*b, T, p-1) % (p-1) == x
+            sign(p, x)
+            x = x*b*b % (p-1)
+
+    # Count all ordered pairs of coincident rational frequencies in two ways.
+    mass = sum(gcd(a, b1) for a in periods for b1 in periods)
+    assert mass == sum(int(totient(d))*z*z for d, z in counts.items())
+    mult = max(Counter(periods).values())
+    assert mult <= max(row[2] for row in rows)*max(row[3] for row in rows)
+    assert all(z*d <= 2*P*mult for d, z in counts.items())
+    assert mass <= len(rows)*max(len(divisors(t)) for t in periods)*mult*(2*P)
+
+    # Track p^e <= n/2 < p^(e+1) by integer multiplication.
+    powers = {p: 1 for p, *_ in rows}
+    n = c*c*b**(2*t0)
+    misses, active, negative, minimum = 0, 0, 0, len(rows)
+    for t in range(t0, t0+H):
+        witnesses = 0
+        for p, r, k, j, T in rows:
+            y = powers[p]
+            while 2*p*y <= n:
+                y *= p
+            powers[p] = y
+            if y > 1 and n < 3*y:
+                assert 2*y <= n
+                a = c*c*pow(b*b, t0 + (t-t0) % T, p-1) % (p-1)
+                assert n % (p-1) == a
+                active += 1
+                witnesses += sign(p, a) < 0
+        misses += witnesses == 0
+        minimum = min(minimum, witnesses)
+        negative += witnesses
+        n *= b*b
+    print(P, H, b, c, len(rows), sum(periods), mult, mass, active, negative, misses, minimum)
+
+
+if __name__ == "__main__":
+    print("P H b c primes period_sum max_fibre collisions active negative missed min_negative")
+    for scale, length in [(128, 430), (512, 2436), (1024, 5792)]:
+        for base, multiplier in [(3, 1), (5, 21), (7, 11)]:
+            control(scale, length, base, multiplier)

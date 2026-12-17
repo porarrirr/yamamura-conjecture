@@ -33,6 +33,146 @@
       "depends_on": [],
       "linked": []
     },
+    "fp-code": {
+      "title": "p−1=kr で余因子と指数から各周期の重複度を抑える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.FullPeriod",
+      "declaration": "Yamamura.Research.FullPeriod.period_fibre"
+    },
+    "fp-multiple": {
+      "title": "重複度 M、周期上限 X で d の倍数の個数に d を掛けると MX 以下",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.FullPeriod",
+      "declaration": "Yamamura.Research.FullPeriod.multiples"
+    },
+    "fp-row": {
+      "title": "一周期との最大公約数の和を約数ごとに評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "fp-multiple"
+      ],
+      "linked": [
+        "fp-multiple"
+      ],
+      "module": "Yamamura.Research.FullPeriod",
+      "declaration": "Yamamura.Research.FullPeriod.gcd_row"
+    },
+    "fp-sum": {
+      "title": "全周期の対の最大公約数を対角込みで評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "fp-row"
+      ],
+      "linked": [
+        "fp-row"
+      ],
+      "module": "Yamamura.Research.FullPeriod",
+      "declaration": "Yamamura.Research.FullPeriod.gcd_sum"
+    },
+    "fp-rational": {
+      "title": "既約分母ごとの周波数の重複度の二乗和を抑える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "fp-sum"
+      ],
+      "linked": [
+        "fp-sum"
+      ],
+      "module": "Yamamura.Research.FullPeriod",
+      "declaration": "Yamamura.Research.FullPeriod.rational_collisions"
+    },
+    "fp-large": {
+      "title": "大きい既約分母での一周波数の重複度の上界",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "fp-multiple"
+      ],
+      "linked": [
+        "fp-multiple"
+      ],
+      "module": "Yamamura.Research.FullPeriod",
+      "declaration": "Yamamura.Research.FullPeriod.large_denominator"
+    },
+    "fp-arc": {
+      "title": "余弦和の非対角上界から短い弧に入る位相の個数を抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[§5](research/strategies/geometric-full-period.md)"
+    },
+    "fp-gap": {
+      "title": "第2帯域の符号と重みの差から全塔を証明する素数の個数を評価",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[§6](research/strategies/geometric-full-period.md)"
+    },
+    "fp-few": {
+      "title": "二つの二次モーメントを仮定し、全塔の証人が少ない添字の個数を抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "fp-gap"
+      ],
+      "linked": [],
+      "evidence": "[§6](research/strategies/geometric-full-period.md)"
+    },
+    "fp-supply": {
+      "title": "p−1 の最大素因数分布と Kummer 体の GRH 下の位数評価から周期を選択",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "fp-code"
+      ],
+      "linked": [],
+      "evidence": "[§2](research/strategies/geometric-full-period.md)"
+    },
+    "fp-spectrum": {
+      "title": "個別の指標和、周波数の間隔、二階微分から第2帯域の二次モーメントを評価",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "fp-supply",
+        "fp-rational",
+        "fp-large",
+        "fp-arc"
+      ],
+      "linked": [],
+      "evidence": "[§5](research/strategies/geometric-full-period.md)"
+    },
+    "fp-geometric": {
+      "title": "奇数根 cbᵗ の連続 H 指数で未検出数と指定判別式平方類の個数を H^(4/5+ε) のオーダーに抑える（§1 の条件下）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "fp-spectrum",
+        "fp-few"
+      ],
+      "linked": [],
+      "evidence": "[§6](research/strategies/geometric-full-period.md)"
+    },
+    "fp-patterns": {
+      "title": "固定 b,c と q∣b で上位 floor(log_q H / 20) 導手と全積に全符号を実現、例外 O(H^0.89)",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "fp-spectrum"
+      ],
+      "linked": [],
+      "evidence": "[§7](research/strategies/geometric-full-period.md)"
+    },
     "odd-composite-witness": {
       "title": "残余集合の合成数 m で全導手積に奇付値の素数を見つける",
       "issue": 871,

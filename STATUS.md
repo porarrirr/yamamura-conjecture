@@ -21,6 +21,19 @@
 | 別案（#223・#250）で n ≥ 8 の十分条件を二つの解析的評価と奇平方次数の残余命題に整理 (`degree-route-reduction`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 数学的証明候補 | [仮定と適用範囲](research/strategies/route-audit.md) | — |
 | 正整数 a,b,r,s で a²r b²s が非平方 ⇔ r,s を最大公約数で割った少なくとも一方に奇付値がある (`residual-parity`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ResidualParity.residual_criterion` | — |
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |
+| p−1=kr で余因子と指数から各周期の重複度を抑える (`fp-code`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.FullPeriod.period_fibre` | — |
+| 重複度 M、周期上限 X で d の倍数の個数に d を掛けると MX 以下 (`fp-multiple`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.FullPeriod.multiples` | — |
+| 一周期との最大公約数の和を約数ごとに評価 (`fp-row`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.FullPeriod.gcd_row` | `fp-multiple` (参照確認済み) |
+| 全周期の対の最大公約数を対角込みで評価 (`fp-sum`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.FullPeriod.gcd_sum` | `fp-row` (参照確認済み) |
+| 既約分母ごとの周波数の重複度の二乗和を抑える (`fp-rational`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.FullPeriod.rational_collisions` | `fp-sum` (参照確認済み) |
+| 大きい既約分母での一周波数の重複度の上界 (`fp-large`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.FullPeriod.large_denominator` | `fp-multiple` (参照確認済み) |
+| 余弦和の非対角上界から短い弧に入る位相の個数を抑える (`fp-arc`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [§5](research/strategies/geometric-full-period.md) | — |
+| 第2帯域の符号と重みの差から全塔を証明する素数の個数を評価 (`fp-gap`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [§6](research/strategies/geometric-full-period.md) | — |
+| 二つの二次モーメントを仮定し、全塔の証人が少ない添字の個数を抑える (`fp-few`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [§6](research/strategies/geometric-full-period.md) | `fp-gap` (予定) |
+| p−1 の最大素因数分布と Kummer 体の GRH 下の位数評価から周期を選択 (`fp-supply`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [§2](research/strategies/geometric-full-period.md) | `fp-code` (予定) |
+| 個別の指標和、周波数の間隔、二階微分から第2帯域の二次モーメントを評価 (`fp-spectrum`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [§5](research/strategies/geometric-full-period.md) | `fp-supply` (予定), `fp-rational` (予定), `fp-large` (予定), `fp-arc` (予定) |
+| 奇数根 cbᵗ の連続 H 指数で未検出数と指定判別式平方類の個数を H^(4/5+ε) のオーダーに抑える（§1 の条件下） (`fp-geometric`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [§6](research/strategies/geometric-full-period.md) | `fp-spectrum` (予定), `fp-few` (予定) |
+| 固定 b,c と q∣b で上位 floor(log_q H / 20) 導手と全積に全符号を実現、例外 O(H^0.89) (`fp-patterns`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [§7](research/strategies/geometric-full-period.md) | `fp-spectrum` (予定) |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |

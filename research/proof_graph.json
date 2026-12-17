@@ -50,6 +50,42 @@
       ],
       "linked": []
     },
+    "conductor-free-matrix": {
+      "title": "素因数の指数を固定し、共通の第2帯域の各素数で全導手の符号を個別に指定",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[証明案 §§1–5](research/strategies/conductor-sign-matrices.md)"
+    },
+    "conductor-repeat-cuts": {
+      "title": "最後の素因数だけが異なる多数の次数で同じ導手を含む全列を帯域の切り替えで分離",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "conductor-free-matrix"
+      ],
+      "linked": [],
+      "evidence": "[証明案 §§4–6](research/strategies/conductor-sign-matrices.md)"
+    },
+    "conductor-prime-pair": {
+      "title": "素数根の2導手の各符号を共通の検査素数で指定し、最後の検査だけで全積を検出",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "conductor-free-matrix"
+      ],
+      "linked": [],
+      "evidence": "[2列の場合](research/strategies/conductor-sign-matrices.md)"
+    },
+    "conductor-two-roots": {
+      "title": "素因数を共有する463桁の2根で16列を分離し、65,535通りの非空積を検算",
+      "issue": 871,
+      "state": "experiment",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[整数検算](Yamamura/Research/check_conductor_sign_matrices.py)"
+    },
     "odd-prefix": {
       "title": "奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認",
       "issue": 1,

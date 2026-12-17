@@ -23,6 +23,10 @@
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
+| 素因数の指数を固定し、共通の第2帯域の各素数で全導手の符号を個別に指定 (`conductor-free-matrix`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案 §§1–5](research/strategies/conductor-sign-matrices.md) | — |
+| 最後の素因数だけが異なる多数の次数で同じ導手を含む全列を帯域の切り替えで分離 (`conductor-repeat-cuts`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案 §§4–6](research/strategies/conductor-sign-matrices.md) | `conductor-free-matrix` (予定) |
+| 素数根の2導手の各符号を共通の検査素数で指定し、最後の検査だけで全積を検出 (`conductor-prime-pair`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [2列の場合](research/strategies/conductor-sign-matrices.md) | `conductor-free-matrix` (予定) |
+| 素因数を共有する463桁の2根で16列を分離し、65,535通りの非空積を検算 (`conductor-two-roots`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 実験済み | [整数検算](Yamamura/Research/check_conductor_sign_matrices.py) | — |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |
 | 全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値 (`odd-residual-iff`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_iff_residual` | — |
 | 全導手積の奇付値から奇平方次数の判別式非平方性を導く (`conductor-odd`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.TruncatedLogConductorProduct.discr_not_isSquare_of_odd_conductorProduct` | — |

@@ -37,6 +37,16 @@
 | 符号列の周期から 2 の位数が最大の奇付値素数を得る (`signed-full-order`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CharacteristicRepunit.full_order` | `signed-period-separation` (参照確認済み) |
 | 全ての k > 1、k ≠ 6 で 2ᵏ−1 の奇付値の原始素因数を証明 (`binary-characteristic`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CharacteristicRepunit.characteristic` | `signed-full-order` (参照確認済み) |
 | 全ての d > 3 で 3(2ᵈ+1) に小さい正の添字と共有しない奇付値素数がある (`binary-seed-private`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CharacteristicRepunit.seed_private` | `binary-characteristic` (参照確認済み) |
+| 任意の B で 4 ≤ d ≤ B の全ての 3(2ᵈ+1) に指定した符号を同一の任意に大きい素数で実現 (`seed-arbitrary-signs`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.SeedPattern.prime_pattern` | `seed-tail-signs` (参照確認済み) |
+| 奇数 p ≥ 3 で第3四半区間と第2帯域の共通部分に任意個の区間を置く (`common-dyadic-band`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.DyadicBandPlacement.blocks` | — |
+| 奇数次数の第2帯域で全導手積と 3(2ⁿ+1) のヤコビ記号が一致 (`full-band-sign`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TranslatedSquareBlocks.full_sign` | — |
+| 一つの素数で任意の有限符号列を連続する奇数根の全導手積に何度でも実現 (`translated-signs`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TranslatedSquareBlocks.prescribed` | `seed-arbitrary-signs` (参照確認済み), `common-dyadic-band` (参照確認済み), `full-band-sign` (参照確認済み) |
+| 第3四半区間に任意長の連続する奇数根を任意組置き、同一素数による全塔で対称群を証明 (`translated-symmetric`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TranslatedSquareBlocks.symmetric_blocks` | `translated-signs` (参照確認済み) |
+| N! の約数を全て平方に保ち、N より大きい指数で種の符号を指定する (`seed-tail-signs`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.SeedPattern.tail_pattern` | `binary-seed-private` (参照確認済み) |
+| 位置ごとに平行移動した判別式の積に整数を掛けた後の非平方判定 (`translated-product`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TranslatedSquareBlocks.translated_product` | `full-band-sign` (参照確認済み) |
+| 有限個の無限素数集合から選んだ各素数の冪を、任意に大きい共通の二進区間に入れる (`aligned-prime-sets`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.PrimeBandAlignment.align` | — |
+| 連続する奇合成数根の任意長区間を作り、N! の任意の約数を掛けても判別式の各非空部分積が非平方 (`independent-blocks`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.IndependentSquareBlocks.independent` | `seed-tail-signs` (参照確認済み), `aligned-prime-sets` (参照確認済み), `translated-product` (参照確認済み) |
+| 任意の十分長い指定短区間内に判別式が独立な連続奇合成数根の組を多数取る (`translated-short-interval`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [素数の短区間定理を使う定量版](research/strategies/translated-square-blocks.md) | `binary-characteristic` (予定), `translated-product` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

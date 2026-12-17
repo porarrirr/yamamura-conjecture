@@ -207,6 +207,130 @@
       ],
       "module": "Yamamura.Research.CharacteristicRepunit",
       "declaration": "Yamamura.Research.CharacteristicRepunit.seed_private"
+    },
+    "seed-arbitrary-signs": {
+      "title": "任意の B で 4 ≤ d ≤ B の全ての 3(2ᵈ+1) に指定した符号を同一の任意に大きい素数で実現",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "seed-tail-signs"
+      ],
+      "linked": [
+        "seed-tail-signs"
+      ],
+      "module": "Yamamura.Research.SeedPattern",
+      "declaration": "Yamamura.Research.SeedPattern.prime_pattern"
+    },
+    "common-dyadic-band": {
+      "title": "奇数 p ≥ 3 で第3四半区間と第2帯域の共通部分に任意個の区間を置く",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.DyadicBandPlacement",
+      "declaration": "Yamamura.Research.DyadicBandPlacement.blocks"
+    },
+    "full-band-sign": {
+      "title": "奇数次数の第2帯域で全導手積と 3(2ⁿ+1) のヤコビ記号が一致",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.TranslatedSquareBlocks",
+      "declaration": "Yamamura.Research.TranslatedSquareBlocks.full_sign"
+    },
+    "translated-signs": {
+      "title": "一つの素数で任意の有限符号列を連続する奇数根の全導手積に何度でも実現",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "seed-arbitrary-signs",
+        "common-dyadic-band",
+        "full-band-sign"
+      ],
+      "linked": [
+        "seed-arbitrary-signs",
+        "common-dyadic-band",
+        "full-band-sign"
+      ],
+      "module": "Yamamura.Research.TranslatedSquareBlocks",
+      "declaration": "Yamamura.Research.TranslatedSquareBlocks.prescribed"
+    },
+    "translated-symmetric": {
+      "title": "第3四半区間に任意長の連続する奇数根を任意組置き、同一素数による全塔で対称群を証明",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "translated-signs"
+      ],
+      "linked": [
+        "translated-signs"
+      ],
+      "module": "Yamamura.Research.TranslatedSquareBlocks",
+      "declaration": "Yamamura.Research.TranslatedSquareBlocks.symmetric_blocks"
+    },
+    "seed-tail-signs": {
+      "title": "N! の約数を全て平方に保ち、N より大きい指数で種の符号を指定する",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "binary-seed-private"
+      ],
+      "linked": [
+        "binary-seed-private"
+      ],
+      "module": "Yamamura.Research.SeedPattern",
+      "declaration": "Yamamura.Research.SeedPattern.tail_pattern"
+    },
+    "translated-product": {
+      "title": "位置ごとに平行移動した判別式の積に整数を掛けた後の非平方判定",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "full-band-sign"
+      ],
+      "linked": [
+        "full-band-sign"
+      ],
+      "module": "Yamamura.Research.TranslatedSquareBlocks",
+      "declaration": "Yamamura.Research.TranslatedSquareBlocks.translated_product"
+    },
+    "aligned-prime-sets": {
+      "title": "有限個の無限素数集合から選んだ各素数の冪を、任意に大きい共通の二進区間に入れる",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.PrimeBandAlignment",
+      "declaration": "Yamamura.Research.PrimeBandAlignment.align"
+    },
+    "independent-blocks": {
+      "title": "連続する奇合成数根の任意長区間を作り、N! の任意の約数を掛けても判別式の各非空部分積が非平方",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "seed-tail-signs",
+        "aligned-prime-sets",
+        "translated-product"
+      ],
+      "linked": [
+        "seed-tail-signs",
+        "aligned-prime-sets",
+        "translated-product"
+      ],
+      "module": "Yamamura.Research.IndependentSquareBlocks",
+      "declaration": "Yamamura.Research.IndependentSquareBlocks.independent"
+    },
+    "translated-short-interval": {
+      "title": "任意の十分長い指定短区間内に判別式が独立な連続奇合成数根の組を多数取る",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "binary-characteristic",
+        "translated-product"
+      ],
+      "linked": [],
+      "evidence": "[素数の短区間定理を使う定量版](research/strategies/translated-square-blocks.md)"
     }
   }
 }

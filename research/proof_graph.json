@@ -50,6 +50,64 @@
       ],
       "linked": []
     },
+    "third-cubic-trace": {
+      "title": "第3帯域で位数 3 のずれが生む二つの Lucas トレースはともに y²−3y−27=0 を満たす",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ThirdBandCubicTrace",
+      "declaration": "Yamamura.Research.OddSquare.ThirdBandCubicTrace.trace"
+    },
+    "third-cubic-detects": {
+      "title": "スカラーの判定が 9 になるときも第3帯域で位数 3 のずれから検出する条件",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "third-cubic-trace"
+      ],
+      "linked": [
+        "third-cubic-trace"
+      ],
+      "module": "Yamamura.Research.ThirdBandCubicTrace",
+      "declaration": "Yamamura.Research.OddSquare.ThirdBandCubicTrace.detects"
+    },
+    "third-cubic-tower": {
+      "title": "3h が p²−1 を割るとき位数 3 の判定を全ての p 冪倍へ移して対称群を証明",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "third-cubic-detects"
+      ],
+      "linked": [
+        "third-cubic-detects"
+      ],
+      "module": "Yamamura.Research.ThirdBandCubicTrace",
+      "declaration": "Yamamura.Research.OddSquare.ThirdBandCubicTrace.tower"
+    },
+    "third-cubic-23": {
+      "title": "3 の倍数 2,568,543 とその全ての 23 冪倍の判別式非平方性と対称群",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "third-cubic-tower"
+      ],
+      "linked": [
+        "third-cubic-tower"
+      ],
+      "module": "Yamamura.Research.ThirdBandCubicTrace",
+      "declaration": "Yamamura.Research.OddSquare.ThirdBandCubicTrace.example23"
+    },
+    "third-cubic-supply": {
+      "title": "指定した根で 3 進付値を固定し、2 進付値に上限を課さずに第3帯域の素数を選ぶ",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "third-cubic-tower"
+      ],
+      "linked": [],
+      "evidence": "[第3帯域の三次のずれ](research/strategies/third-band-cubic-trace.md)"
+    },
     "odd-prefix": {
       "title": "奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認",
       "issue": 1,

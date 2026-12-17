@@ -120,6 +120,26 @@
       "linked": [],
       "evidence": "[証明案・検算・依存する評価](research/strategies/radical-majority.md)"
     },
+    "radical-weight": {
+      "title": "各素数の寄与の総和と一組あたりの重みの仮定から、導手の根基の積に関する下界を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.RadicalMajority",
+      "declaration": "Yamamura.Research.RadicalMajority.weighted"
+    },
+    "radical-size": {
+      "title": "分岐を含むフロベニウス軌道の重みから、一次係数との最大公約数に必要な大きさを求める",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "radical-derivative",
+        "radical-weight"
+      ],
+      "linked": [],
+      "evidence": "[証明案・検算・依存する評価](research/strategies/radical-majority.md)"
+    },
     "odd-residual-iff": {
       "title": "全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値",
       "issue": 1,

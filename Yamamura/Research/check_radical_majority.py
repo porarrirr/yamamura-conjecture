@@ -131,6 +131,33 @@ def dyadic_real(m,q):
     print("real mod 8",m,q,count)
 
 
+def ramified():
+    # The r=3 block at m=117. Here H_2(1)=0 mod 3.
+    m,p,prec = 117,3,12
+    n = m*m
+    mod = p**prec
+    assert n//6561 == 2 and factors(m)[p] == 2
+    assert 6*8192 < 4*n < 7*8192
+    L = Z(lcm(*range(1,n+1)))
+    A = [int((L//max(1,k)) % mod) for k in range(n+1)]
+    R,J = 1,0
+    for d in (3,9,27,81):
+        coeff = [0]*d
+        for k,c in enumerate(A):
+            coeff[k%d] = (coeff[k%d]+c)%mod
+        phi = nmod_poly([int(a)%mod for a in Poly.cyclotomic(d)],mod)
+        P = nmod_poly([1],mod)
+        Q = nmod_poly([],mod)
+        for a in range(1,d):
+            if a%3:
+                u = nmod_poly([coeff[(a*i)%d] for i in range(d)],mod)
+                P,Q = P*u % phi, (Q*u+P) % phi
+        assert P.degree() <= 0 and Q.degree() <= 0 and int(P[0])%p == 0
+        R,J = R*int(P[0]) % mod, (J*int(P[0])+R*int(Q[0])) % mod
+    assert R % p**4 == 0 and J % p**3 == 0
+    print("ramified mod",mod,"block",R,"linear",J)
+
+
 def path_case(m,path):
     n = m*m
     M = 1 << (n.bit_length()-1)
@@ -153,6 +180,7 @@ def path_case(m,path):
 
 
 if __name__ == "__main__":
+    ramified()
     for m in (7,21):
         check(m)
     for m in range(5,201,2):

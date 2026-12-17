@@ -217,13 +217,78 @@ $v_p(\gcd(W,J))\ge k-1\ge k/2$. For one charge the preceding
 paragraph suffices. All other marked blocks have distinct strict
 majority witnesses. This proves (1), including the case $J=0$.
 
+### The size of a prime that pays for a cancellation
+
+Write $H=\gcd(W,J)$ and let $\mathcal B$ be the marked blocks. One
+can distinguish witnesses **outside** $H$ from all costs within $H$.
+For every $r\in\mathcal B$ choose one prime $p_r\mid R_r$ such that
+$p_r\mid H$ or $v_{p_r}(W)$ is odd. This is possible by §§3–5.
+Put $\mathcal C=\{r\in\mathcal B:p_r\mid H\}$. Then
+$
+ \boxed{\quad\prod_{r\in\mathcal C}(2r+1)\ \le\
+         H\operatorname{rad}(H).\quad} \tag{5}
+$
+Every $r\in\mathcal B\setminus\mathcal C$ gives a distinct rational
+odd valuation at $p_r\ge2r+1$ outside $H$. In particular, if $W$ is
+square then
+$
+ H^2\ \ge\ H\operatorname{rad}(H)\ \ge\ \prod_{r\in\mathcal B}(2r+1).
+$
+These are additional constraints to (1). If the $2r+1$ are sorted,
+at most the length of the longest initial segment with product at
+most $H\operatorname{rad}(H)$ can be lost. This also works with the
+weaker upper estimate $H^2$ in that comparison.
+
+Here is the local argument, including primes of ramification.
+Write $p=p_r$, necessarily odd. For $p\nmid r$ set
+$w_r=\operatorname{ord}_r(p)$. For $p\mid r$ set
+$w_r=2v_p(m)\operatorname{ord}_{r/p}(p)$, with order 1 at modulus 1.
+Then
+$
+ p^{w_r}\ge2r+1,\qquad
+ p^{w_r}\mid R_r,\qquad p^{w_r-1}\mid R_r'(0).
+$
+For the size bound use $p^f\ge 2h+1$ for $h$ odd prime to $p$
+and $f=\operatorname{ord}_h(p)$, by parity, including $h=1$.
+In the ramified case apply this with $h=r/p$ and use the additional
+factor at least $p$ from the remaining powers.
+
+For divisibility, choose $d\in\mathcal D_r$ that contributes $p$,
+and write $d=p^i h$ with $p\nmid h$. In the integers of an unramified
+extension of $\mathbb Q_p$ containing the $h$-th roots, group the
+factors over primitive $h$-roots $\xi$ as
+$
+ \operatorname{Res}_X(\Phi_{p^i}(X),A(\xi X)+Z).
+$
+This includes $i=0$. Its reduction has constant term
+$A(\bar\xi)^{\varphi(p^i)}$ by reduction of the cyclotomic polynomial.
+At least one such root vanishes and so does its entire Frobenius orbit
+of length $\operatorname{ord}_h(p)$. This length is at least the order
+at the prime-to-$p$ part of $r$. If $p\mid r$, all $2v_p(m)$ positive
+choices of $i$ occur for that **same** $h$ and orbit. Thus there are at
+least $w_r$ separate integral factors with constant term divisible by
+$p$ in the unramified ring. The product rule loses at most one.
+These divisibilities descend to rational integers.
+
+For any prime used by the assignment, the product over blocks gives
+$
+ v_p(H)\ \ge\ \sum_{r:p_r=p} w_r-1.
+$
+Hence outside $H$ the weight must be one and there is just one block
+using $p$. Inside $H$ multiply the inequalities $2r+1\le p_r^{w_r}$
+and use one extra copy of each prime in $\operatorname{rad}(H)$.
+This proves (5). It does not require factoring the derivative to use
+the $H^2$ version.
+
 ## 6. Scope and replay
 
 [RadicalMajority.lean](../../Yamamura/Research/RadicalMajority.lean)
 proves (2) from the two residue inputs and primitive coordinates,
 (3) from those inputs and the indicated sign, and the distinct-prime
 count from the divisibility $R_iR_j\mid W$ for different indices.
-The harmonic congruences, real-field argument and (1) are paper results.
+The weighted theorem proves the product estimate from the local sum bounds,
+primality, the size inequalities and the support divisibility. The harmonic
+congruences, real-field argument, derivative and local inputs are paper results.
 
 [The exact checker](../../Yamamura/Research/check_radical_majority.py)
 computes the constant and linear terms together in each cyclotomic
@@ -235,7 +300,11 @@ the paired residue sum for every applicable single prime at odd
 $m\le200$ in the quarter ($41,113,119$), and for $D=65$ at $m=325$.
 It exhausts the multiplier cuts for the paths $5,13$ at $325$ and
 $5,193,61$ at $58865$. It does not compute the derivative gcds of
-these larger inputs.
+these larger inputs. For a ramified check at $m=117$, the $r=3$
+block contains $d=3,9,27,81$. The script verifies that all four have
+zero constant term modulo 3 and that both $R_3$ and $R_3'(0)$ vanish
+modulo $3^{12}$ by direct multiplication. This is a lower bound on
+their valuations, not an assertion of equality.
 
 ~~~sh
 python3 Yamamura/Research/check_radical_majority.py

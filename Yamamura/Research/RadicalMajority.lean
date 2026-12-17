@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 import Mathlib.Tactic.Ring
 
@@ -121,5 +122,38 @@ theorem count {ι : Type*} {s : Finset ι} {W : ℕ} {R : ι → ℕ}
     have hj' := (hf j hj).2.2
     rw [hij] at hi'
     omega
+
+/-- Weighted version of the collision bound. H is the derivative gcd and
+L can be the product of the distinct primes used by the blocks. The local
+product rule loses at most one copy of each such prime. -/
+theorem weighted {s : Finset ℕ} {p w : ℕ → ℕ} {H L : ℕ}
+    (hh : H ≠ 0) (hl : L ≠ 0)
+    (hp : ∀ r ∈ s, (p r).Prime)
+    (hd : ∀ r ∈ s, p r ∣ L)
+    (hs : ∀ r ∈ s, 2*r + 1 ≤ p r ^ w r)
+    (hj : ∀ l : ℕ, l.Prime → (∑ r ∈ s, if p r = l then w r else 0) ≤
+      H.factorization l + 1) :
+    (∏ r ∈ s, (2*r + 1)) ≤ H * L := by
+  have hn (r : ℕ) (hr : r ∈ s) : p r ^ w r ≠ 0 :=
+    pow_ne_zero _ (hp r hr).ne_zero
+  have hw : (∏ r ∈ s, p r ^ w r) ∣ H * L := by
+    apply (Nat.factorization_prime_le_iff_dvd (Finset.prod_ne_zero_iff.mpr hn)
+      (mul_ne_zero hh hl)).mp
+    intro l hprime
+    rw [Nat.factorization_prod_apply hn, Nat.factorization_mul hh hl, Finsupp.add_apply]
+    have he (r : ℕ) (hr : r ∈ s) :
+        (p r ^ w r).factorization l = if p r = l then w r else 0 := by
+      rw [(hp r hr).factorization_pow, Finsupp.single_apply]
+    rw [Finset.sum_congr rfl he]
+    by_cases h : l ∣ L
+    · exact (hj l hprime).trans (Nat.add_le_add_left
+        ((hprime.dvd_iff_one_le_factorization hl).mp h) _)
+    · have h0 (r : ℕ) (hr : r ∈ s) : (if p r = l then w r else 0) = 0 := by
+        have hpr : p r ≠ l := fun heq => h (heq ▸ hd r hr)
+        simp [hpr]
+      rw [Finset.sum_eq_zero h0]
+      exact Nat.zero_le _
+  exact (Finset.prod_le_prod₀ (fun _ _ => Nat.zero_le _) hs).trans
+    (Nat.le_of_dvd (Nat.pos_of_ne_zero (mul_ne_zero hh hl)) hw)
 
 end Yamamura.Research.RadicalMajority

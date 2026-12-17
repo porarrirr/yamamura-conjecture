@@ -122,6 +122,77 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "sixth-dyadic-gap": {
+      "title": "2 ≤ x < y ともに 2ʰ の倍数かつ法 3 で −1、h ≥ 3 のとき Φ₆(y)/Φ₆(x) が整数平方なら x^(2^(h−2)) < 2y",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.TripleGap",
+      "declaration": "Yamamura.Research.TripleGap.dyadic_gap"
+    },
+    "triple-gap": {
+      "title": "奇数 3 ≤ h < k < h·2^(h−2) なら Φ₆(2ᵏ)/Φ₆(2ʰ) は整数平方にならない",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "sixth-dyadic-gap"
+      ],
+      "linked": [
+        "sixth-dyadic-gap"
+      ],
+      "module": "Yamamura.Research.TripleGap",
+      "declaration": "Yamamura.Research.TripleGap.gap"
+    },
+    "triple-atom": {
+      "title": "素数 q ≥ 5、j ≥ 1 で Φ_{6qʲ}(2) は非平方",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "triple-gap"
+      ],
+      "linked": [
+        "triple-gap"
+      ],
+      "module": "Yamamura.Research.TriplePrimitive",
+      "declaration": "Yamamura.Research.TripleGap.atom_nonsquare"
+    },
+    "triple-atom-primitive": {
+      "title": "同じ Φ_{6qʲ}(2) には 2 の位数が 6qʲ である奇付値の素因数がある",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "triple-atom"
+      ],
+      "linked": [
+        "triple-atom"
+      ],
+      "module": "Yamamura.Research.TriplePrimitive",
+      "declaration": "Yamamura.Research.TripleGap.atom_primitive"
+    },
+    "triple-primitive": {
+      "title": "同じ素数の奇付値が 2^(3qʲ)+1 に残る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "triple-atom-primitive"
+      ],
+      "linked": [
+        "triple-atom-primitive"
+      ],
+      "module": "Yamamura.Research.TriplePrimitive",
+      "declaration": "Yamamura.Research.TripleGap.primitive"
+    },
+    "sixth-classes": {
+      "title": "異なる正奇数 h で Φ₆(2ʰ) の平方類を分離し、3 と q の冪からなる導手を扱う",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "triple-gap"
+      ],
+      "linked": [],
+      "evidence": "[全指数への拡張と導手積](research/strategies/two-ended-cyclotomic.md)"
     }
   }
 }

@@ -22,6 +22,19 @@
 | 正整数 a,b,r,s で a²r b²s が非平方 ⇔ r,s を最大公約数で割った少なくとも一方に奇付値がある (`residual-parity`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ResidualParity.residual_criterion` | — |
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
+| 非自明な周期をもつ付値行と直交する係数でその行を消去 (`split-periodic`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.BinarySplitRows.kill_periodic` | — |
+| 付値の畳み込みが周期関数の直交補空間に残る (`split-fibre`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.BinarySplitRows.fibre_mask` | — |
+| 複数の導手を合わせても各素数の出力が同じ空間に残る (`split-rows`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.BinarySplitRows.rows_mask` | `split-fibre` (参照確認済み) |
+| 許容係数上で核が零なら各導手に非周期的な行をもつ相異なる素数を割り当てる (`split-matching`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.BinarySplitRows.split_matching` | `split-periodic` (参照確認済み), `split-rows` (参照確認済み) |
+| 付値の分解と核の条件の下で判別式が平方なら各割当素数に別の奇付値が必要 (`split-companions`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.BinarySplitRows.companions` | `split-matching` (参照確認済み), `conductor-odd` (参照確認済み) |
+| 全共役の付値の独立性から有理ノルムの任意の非空部分積を検出 (`split-norm`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.BinarySplitRows.norm_detection` | — |
+| 法 p−1 の 3 冪部分を指数側で吸収して 3 の冪だけ指数を移す (`ternary-move`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TernaryShift.move` | — |
+| 3 の倍数の奇数根で 7 が第2帯域に入れば非平方性と対称群を得る (`ternary-seven`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TernaryShift.seven` | — |
+| 指定次数の小さい導手で完全分解素数上の奇付値を分離する無条件の評価 (`binary-split-pointwise`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と検算](research/strategies/binary-split-rows.md) | `split-matching` (予定), `split-companions` (予定) |
+| 次数 3ᴷ だけで実円分体の共役および有理ノルムの次数超の階数を任意に大きくする (`ternary-oriented-rank`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と検算](research/strategies/binary-split-rows.md) | `split-norm` (予定), `ternary-move` (予定), `ternary-seven` (予定) |
+| 3ᴷ と 101²·3ᴷ の各系列で任意の固定段数の最上層を次数超で独立にし、全積と両端の符号を全通り実現する指数を有界間隔で得る (`ternary-top-patterns`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案 §8 と検算](research/strategies/binary-split-rows.md) | `split-norm` (予定), `ternary-move` (予定) |
+| 奇数 c を固定し c²·3ᴷ·5ᴸ などの各指数を独立に動かして、高位導手の次数超の独立性と全符号を任意の十分大きな箱で得る (`mixed-exponent-patterns`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案 §9 と検算](research/strategies/binary-split-rows.md) | `ternary-top-patterns` (予定) |
+| 次数 3⁴⁸·5¹²⁶ の全6,222導手で有理平方類を分離し、上位14導手は次数超の素数だけで分離する (`mixed-full-example`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 実験済み | [符号行列と候補の再現](Yamamura/Research/check_binary_split_rows.py)・[根拠 §9](research/strategies/binary-split-rows.md) | — |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |
 | 全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値 (`odd-residual-iff`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_iff_residual` | — |

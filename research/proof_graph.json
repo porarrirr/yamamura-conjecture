@@ -122,6 +122,93 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "coset-product": {
+      "title": "分子と分母を別々に記録し、単元の組数の二乗を長い区間の組数と約数上限で評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.LocalCosetMoment",
+      "declaration": "Yamamura.Research.LocalCosetMoment.square_pairs"
+    },
+    "coset-reduction": {
+      "title": "剰余条件を保つ既約分数の個数で単元の組数を上から評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.LocalCosetMoment",
+      "declaration": "Yamamura.Research.LocalCosetMoment.split_pairs"
+    },
+    "coset-spacing": {
+      "title": "法 N の指定された剰余集合に入る高さ X 以下の既約分数を行列式の間隔で評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.LocalCosetMoment",
+      "declaration": "Yamamura.Research.LocalCosetMoment.reduced_bound"
+    },
+    "coset-spread": {
+      "title": "法 r² の高さ r までの既約分数の密度から任意の長さで単元の組数を評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "coset-reduction",
+        "coset-spacing"
+      ],
+      "linked": [
+        "coset-reduction",
+        "coset-spacing"
+      ],
+      "module": "Yamamura.Research.LocalCosetMoment",
+      "declaration": "Yamamura.Research.LocalCosetMoment.spread"
+    },
+    "coset-density": {
+      "title": "法 r² の積で閉じた剰余集合の短い既約分数の密度に四次の不等式を与える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "coset-product",
+        "coset-spacing",
+        "coset-spread"
+      ],
+      "linked": [
+        "coset-product",
+        "coset-spacing",
+        "coset-spread"
+      ],
+      "module": "Yamamura.Research.LocalCosetMoment",
+      "declaration": "Yamamura.Research.LocalCosetMoment.density"
+    },
+    "coset-support": {
+      "title": "奇数 m、ω(m) ≤ 2、1 ≤ Y ≤ √m で余因子 ≤ Y の導手の終結式を割る次数以下の素数は ((mY)^(2/3) + m^(7/10)) m^o(1) 個以下",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "coset-density"
+      ],
+      "linked": [],
+      "evidence": "[局所二次モーメントによる評価](research/strategies/local-coset-moment.md)"
+    },
+    "coset-index": {
+      "title": "任意の奇数 m > 1 で K = φ(m²)/λ(m²), M = CYK とすると、余因子 ≤ Y で x ord_d(x) ≤ Cm² となる正整数は (M + min(m^(2/3) M^(4/9), m^(71/104) M^(1/4), m^(45/52))) m^o(1) 個以下",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "coset-density"
+      ],
+      "linked": [],
+      "evidence": "[合成数を法とする二次・四次モーメント](research/strategies/local-coset-moment.md#9-a-bound-without-a-restriction-on-the-number-of-primes)"
+    },
+    "coset-mixed-test": {
+      "title": "m = 21307409 の上位三導手の平方類は次数超で独立で、次数以下の付値は全て偶数（残余根の外）",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[全候補の列挙と平方類の検査](research/strategies/local-coset-moment.md#8-a-pointwise-test-of-the-mixed-case)"
     }
   }
 }

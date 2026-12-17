@@ -30,6 +30,14 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 分子と分母を別々に記録し、単元の組数の二乗を長い区間の組数と約数上限で評価 (`coset-product`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.LocalCosetMoment.square_pairs` | — |
+| 剰余条件を保つ既約分数の個数で単元の組数を上から評価 (`coset-reduction`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.LocalCosetMoment.split_pairs` | — |
+| 法 N の指定された剰余集合に入る高さ X 以下の既約分数を行列式の間隔で評価 (`coset-spacing`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.LocalCosetMoment.reduced_bound` | — |
+| 法 r² の高さ r までの既約分数の密度から任意の長さで単元の組数を評価 (`coset-spread`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.LocalCosetMoment.spread` | `coset-reduction` (参照確認済み), `coset-spacing` (参照確認済み) |
+| 法 r² の積で閉じた剰余集合の短い既約分数の密度に四次の不等式を与える (`coset-density`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.LocalCosetMoment.density` | `coset-product` (参照確認済み), `coset-spacing` (参照確認済み), `coset-spread` (参照確認済み) |
+| 奇数 m、ω(m) ≤ 2、1 ≤ Y ≤ √m で余因子 ≤ Y の導手の終結式を割る次数以下の素数は ((mY)^(2/3) + m^(7/10)) m^o(1) 個以下 (`coset-support`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [局所二次モーメントによる評価](research/strategies/local-coset-moment.md) | `coset-density` (予定) |
+| 任意の奇数 m > 1 で K = φ(m²)/λ(m²), M = CYK とすると、余因子 ≤ Y で x ord_d(x) ≤ Cm² となる正整数は (M + min(m^(2/3) M^(4/9), m^(71/104) M^(1/4), m^(45/52))) m^o(1) 個以下 (`coset-index`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [合成数を法とする二次・四次モーメント](research/strategies/local-coset-moment.md#9-a-bound-without-a-restriction-on-the-number-of-primes) | `coset-density` (予定) |
+| m = 21307409 の上位三導手の平方類は次数超で独立で、次数以下の付値は全て偶数（残余根の外） (`coset-mixed-test`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [全候補の列挙と平方類の検査](research/strategies/local-coset-moment.md#8-a-pointwise-test-of-the-mixed-case) | — |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

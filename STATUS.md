@@ -30,6 +30,10 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 重なり合う検査で、近傍だけの相関上界を全体の指数重みに移す (`sparse-band-tilt`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.SparseBandTail.tilted` | — |
+| 局所相関の仮定から全ての部分集合の指数モーメントを制限 (`sparse-band-moment`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.SparseBandTail.moment` | `sparse-band-tilt` (参照確認済み) |
+| 同じ仮定で、符号の和が閾値を超える有限ラベルの個数を制限 (`sparse-band-tail`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.SparseBandTail.tail` | `sparse-band-moment` (参照確認済み) |
+| 多変数の第2帯域判定で任意の符号への偏りを列挙し、残余根を exp((log log X)^(1+o(1))) 個以下に制限 (`sparse-band-decoding`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [素数の選択・相関・候補の復元](research/strategies/sparse-band-decoding.md) | `sparse-band-tail` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

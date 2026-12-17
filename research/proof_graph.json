@@ -122,6 +122,51 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "sparse-band-tilt": {
+      "title": "重なり合う検査で、近傍だけの相関上界を全体の指数重みに移す",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.SparseBandTail",
+      "declaration": "Yamamura.Research.SparseBandTail.tilted"
+    },
+    "sparse-band-moment": {
+      "title": "局所相関の仮定から全ての部分集合の指数モーメントを制限",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "sparse-band-tilt"
+      ],
+      "linked": [
+        "sparse-band-tilt"
+      ],
+      "module": "Yamamura.Research.SparseBandTail",
+      "declaration": "Yamamura.Research.SparseBandTail.moment"
+    },
+    "sparse-band-tail": {
+      "title": "同じ仮定で、符号の和が閾値を超える有限ラベルの個数を制限",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "sparse-band-moment"
+      ],
+      "linked": [
+        "sparse-band-moment"
+      ],
+      "module": "Yamamura.Research.SparseBandTail",
+      "declaration": "Yamamura.Research.SparseBandTail.tail"
+    },
+    "sparse-band-decoding": {
+      "title": "多変数の第2帯域判定で任意の符号への偏りを列挙し、残余根を exp((log log X)^(1+o(1))) 個以下に制限",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "sparse-band-tail"
+      ],
+      "linked": [],
+      "evidence": "[素数の選択・相関・候補の復元](research/strategies/sparse-band-decoding.md)"
     }
   }
 }

@@ -1,8 +1,10 @@
 # Odd valuations in separate prime-power layers
 
 Mathematical research for [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871).
-The conclusions use explicit analytic hypotheses below, except for the
-algebraic projections and the finite example. All statements here are
+For a square full product we obtain the explicit necessary
+cost $m\Omega(m)/96$ in (7) at every composite root in the residual
+range, using the external Dedekind zeta statement. The projections
+and the finite example use no zero hypothesis. All statements here are
 paper candidates. The example shows why an implication from high ideal
 rank alone to an odd rational column would fail even for the actual
 polynomial on a prescribed set of primes.
@@ -267,15 +269,104 @@ $$
 In particular at a fixed prime base $m=q^a$, as $a$ grows this
 requires $\gg_{q,\delta} n^\delta\log n$ in the third quarter.
 
-Under the stronger $Z_{1/2}$ the right side in (5) is
-$\gg m\Omega(m)$ for every sufficiently large **composite** $m$ in
-the quarter, where $\Omega$ counts factors with multiplicity. Indeed
-$n^{1/4}=\sqrt m$. At most one factor $q>\sqrt m$ is lost and its
-exponent is one. For every remaining $q\ge5$ with $a=v_q(m)$ we can
-take at least $\max(1,\lfloor a/2\rfloor)$ layers. For 3 take the
-layer 9 and all $3^j$ with $2\le j\le\lfloor a/2\rfloor$, counting
-9 only once. These give at least $a/5$ layers for every $a\ge1$
-once $m\ge81$. Since $\Omega(m)\ge2$ the loss is harmless.
+### Explicit version at the repository cutoff
+
+Here we use $Z_{1/2}$ for the actual tests. The external theorem
+[openai/math, family 384, pinned scope](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/384.md)
+is for every number field. The
+[independent check and exact statement](https://math.mit.edu/~drew/erh/index.html)
+cover the theorem `OAI.NumberTheory.ERH.extended_riemann_hypothesis`
+for analytic continuations agreeing with the ideal Dirichlet series
+in real part greater than one. Apply it to the ordinary continuations
+for $K_d,J$ in the open strip. On $\Re s=1$ use standard Dedekind
+zeta nonvanishing, also immediate away from the pole by applying
+$3+4\cos t+\cos(2t)\ge0$ to the logarithmic Euler product.
+This references an external input on Lean 4.34.1. The estimate below
+has not been connected to it in this project's Lean 4.36.0 build.
+
+For $m\ge1\,284\,239$ replace the right side in (3) by
+$$
+   B_d=m/6-D(2\log d+\log m+4).                                     \tag{6}
+$$
+Here are details so the dependence on the degree and the quadratic
+extension can be checked. Use the triangular smoothing of
+[#910, §4](https://github.com/porarrirr/yamamura-conjecture/blob/087e056cedcc9b04fda250dfd45309be06b36924/research/strategies/cm-fourth-depth.md)
+with $X=n/\sqrt2$, $h=\log(2)/4$,
+$$
+ w(u)=(u/X)^{-1/2}(2h-|\log(u/X)|)_+/(4h^2),\qquad
+ G(s)=\left(\frac{\sinh(h(s-1/2))}{h(s-1/2)}\right)^2 .
+$$
+The transform is $X^sG(s)$, $G(1)=G(0)\in[1,2]$, and $0\le w\le4$.
+Replace $f(u/n)$ by $w(u)$ in the same signed sum. At 2, a prime
+of $K_d$ of residue degree $f_0$ contributes at most $2f_0\log2$
+before weighting at the one possible rational power. This follows
+by checking split, inert and ramified cases in a quadratic extension.
+Thus the signed sum has absolute value at most $8D\log2$.
+
+The signed logarithmic derivative corresponds to
+$\zeta_{K_d}^2/\zeta_J=\zeta_{K_d}/L_{K_d}(\chi)$ where $\chi$ is
+quadratic. Its nontrivial zero and pole terms, counted without
+signs, are bounded by the zeros of $\zeta_J$ with multiplicity,
+by the holomorphy of the nonprincipal Hecke factor. Both fields
+are totally imaginary. Their trivial zero orders at negative integers
+cancel, and the signed order at zero is $2(D/2-1)-(D-1)=-1$.
+The pole at one contributes $XG(1)$. These residue calculations
+follow by Mellin inversion: on each fixed strip take heights avoiding
+zeros with logarithmic derivatives $O_J(\log^2 T)$ using the local
+zero count and partial fractions. Horizontal integrals tend to zero
+by quadratic decay. On the lines $\Re s=-k-1/2$ the functional
+equation and the absolutely convergent series on the reflected side
+bound the derivatives by $O_J(\log(2+k+|\Im s|))$, while the kernel
+gives geometric decay $(2/n)^k$.
+
+For $\rho=1/2+i\gamma$, $0\le G(\rho)\le100/(100+\gamma^2)$.
+Indeed $\mathrm{sinc}^2 x\le3/(3+x^2)$ follows from the sine product
+and $1-t\le e^{-t}$ for $|x|<\pi$, and from $1/x^2$ beyond,
+with $10h>\sqrt3$. Pairing zeros of the completed entire $\xi_J$
+about the centre in its logarithmic derivative gives
+$$
+ \sum_{\rho_J}G(\rho_J)\le 10\,\xi'_J/\xi_J(10.5)
+                  \le 5\log|\Delta_J|+2.1+5.2D .
+$$
+See [Grenié–Molteni, §2](https://arxiv.org/abs/1312.4463) for the
+completed function. Here $J$ has $D$ complex pairs. The Euler
+derivative of $\zeta_J$ is nonpositive at 10.5 and
+$\Gamma'/\Gamma(10.5)\le\log(10.5)$ by Jensen, with
+$10\log(10.5/(2\pi))<5.2$. Therefore
+$$
+ X\le \sqrt X(5\log|\Delta_J|+2.1+5.2D)+2+8D\log2 ,
+ \qquad \sqrt X\le 5\log|\Delta_J|+8D .
+$$
+Since $\sqrt X>5m/6$, the discriminant upper bound in §3 yields
+(6), using $\log4+8/5<4$. In (1) one may now use the explicit
+condition $D\sum_{p\in P_d\setminus P}\log p<B_d$, with the same
+support restriction as before. In (4) the bound is $B_d/b_d$.
+
+For $d\le\sqrt m$ we get $B_d\ge m/8$, because
+$\sqrt m/24\ge2\log m+4$ already at the cutoff and the gap is
+increasing there. Thus a square $W$ requires
+$$
+ \boxed{\quad
+ \log H_*\ \ge\ \sum_{p\nmid2m}\lfloor k_p/2\rfloor\log p
+ \ \ge\ \frac14\sum_{\substack{d=q^j\mid n\\d>3}}\max(0,B_d)
+ \ \ge\ \frac{m\Omega(m)}{96}\quad}                                  \tag{7}
+$$
+for every **composite** root in the specified range. Here $\Omega$
+counts factors with multiplicity. The factor $1/4$ comes from the
+two translates in all-primes mode and pairing the surviving roots.
+
+To check the last constant, at least $\Omega(m)/3$ eligible layers
+lie below or at $\sqrt m$. If some prime exceeds $\sqrt m$ its
+exponent is one and all powers of the other primes through their
+exponents in $m$ fit. For a factor 3 with exponent $a$, omit 3 itself
+and use $3^2,\ldots,3^a$, or just 9 when $a=1$. These are divisors
+of $n$ and there are at least $a/2$ of them. This gives at least $(\Omega(m)-1)/2$ layers when a
+large prime is lost, enough for $\Omega(m)\ge3$. For $\Omega(m)=2$
+the smaller factor supplies one layer, using 9 in the case of 3.
+If every prime is at most $\sqrt m$, each $q\ge5$ with exponent $a$
+supplies at least $\max(1,\lfloor a/2\rfloor)\ge a/3$ layers.
+For 3 the layers from 2 through $\min(2a,6)$ suffice for $1\le a\le8$
+since $3^6\le\sqrt m$, and $\lfloor a/2\rfloor-1\ge a/3$ for $a\ge9$.
 This argument gives no such bound for a prime root.
 
 The discriminant is $nW/L^{n-1}$. To contradict a square one still

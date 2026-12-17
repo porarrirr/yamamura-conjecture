@@ -87,7 +87,7 @@
       "evidence": "[各層の奇付値と有理付値](research/strategies/prime-power-odd-rank.md)"
     },
     "pp-odd-cost": {
-      "title": "該当二次拡大の Dedekind GRH の下で、第 3 四分位の十分大きな合成数根で全積が平方なら対の対数和は少なくとも定数倍の mΩ(m)",
+      "title": "外部の Dedekind ERH の下で、第 3 四分位の合成数根 m≥1,284,239 で全積が平方なら対の対数和は mΩ(m)/96 以上",
       "issue": 871,
       "state": "candidate",
       "depends_on": [

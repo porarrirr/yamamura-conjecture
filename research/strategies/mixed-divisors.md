@@ -2,7 +2,8 @@
 
 [Issue #871](https://github.com/porarrirr/yamamura-conjecture/issues/871) ·
 [Lean](../../Yamamura/Research/MixedDivisors.lean) ·
-[finite checks](../../Yamamura/Research/check_mixed_divisors.py)
+[finite checks](../../Yamamura/Research/check_mixed_divisors.py) ·
+[cofactor cut and shared-prime bounds](mixed-cofactor-cut.md)
 
 Fix an odd $m\ge3$ and $n=m^2$. Use the **same** integral polynomial
 $A_n=\operatorname{lcm}(1,\ldots,n)(1+\sum_{i=1}^n X^i/i)$ throughout.
@@ -100,6 +101,10 @@ makes $R(D)$ square. Removing the square factors of $|R(S)|$ now gives (1).
 The Lean declaration **overlap** ends here. It uses the fixed rational
 discriminant. Granville's theorem, a uniform source of the two tests, and
 the following counting argument are outside the verified implication.
+When $S$ consists of all nontrivial divisors of a single $t>2$ dividing $m^2$,
+**cofactor_overlap** removes the first of these external inputs. See
+[the companion note](mixed-cofactor-cut.md) for its weaker height condition,
+the bound on eligible primes through the degree, and the surviving orders.
 
 ## 4. Size of a uniformly separable family
 

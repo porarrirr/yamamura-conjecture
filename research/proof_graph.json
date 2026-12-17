@@ -129,22 +129,69 @@
       "module": "Yamamura.Research.MixedDivisors",
       "declaration": "Yamamura.Research.MixedDivisors.nonsquare"
     },
+    "mixed-first": {
+      "title": "任意の非平方な導手部分積について、第1帯域の検出仮定と判別式の平方性から補積との大きな共通平方自由部分を導く",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "mixed-band-supply"
+      ],
+      "linked": [],
+      "module": "Yamamura.Research.MixedDivisors",
+      "declaration": "Yamamura.Research.MixedDivisors.overlap_of_nonsquare"
+    },
     "mixed-overlap": {
       "title": "二帯域と MersenneInput を仮定し、判別式が平方なら合計 φ(d) ≤ B の各部分積と補積は 3ᴮ を超える平方自由部分を共有",
       "issue": 871,
       "state": "formal",
       "depends_on": [
         "mixed-product",
-        "mixed-band-supply"
+        "mixed-first"
       ],
       "linked": [
-        "mixed-product"
+        "mixed-product",
+        "mixed-first"
       ],
       "module": "Yamamura.Research.MixedDivisors",
       "declaration": "Yamamura.Research.MixedDivisors.overlap"
     },
+    "mixed-cofactor": {
+      "title": "t > 2 が m² を割り 2ᵗ+1 ≤ 3·3ᴮ なら、t の非自明な全約数で二帯域の検出仮定から共通平方自由部分の下限を導く",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "mixed-first",
+        "mixed-residue",
+        "mixed-band-supply"
+      ],
+      "linked": [
+        "mixed-first",
+        "mixed-residue"
+      ],
+      "module": "Yamamura.Research.MixedDivisors",
+      "declaration": "Yamamura.Research.MixedDivisors.cofactor_overlap"
+    },
+    "mixed-small-support": {
+      "title": "m=bq で q を含まない導手側の短い調和多項式と q を含む側の奇位数から、次数以下の共通素数の対数和を抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[小素数の上界と整数検査](research/strategies/mixed-cofactor-cut.md)"
+    },
+    "mixed-crossing": {
+      "title": "m=bq の帯域推定の下で、判別式が平方なら次数超または指定した位数範囲に共通奇付値が必要",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "mixed-cofactor",
+        "mixed-small-support"
+      ],
+      "linked": [],
+      "evidence": "[適用範囲と未解決点](research/strategies/mixed-cofactor-cut.md)"
+    },
     "mixed-rank": {
-      "title": "指定した奇平方の導手の独立な本数を τ(m²) で下から評価し、合計 φ(d) の制限による損失を決定",
+      "title": "合計 φ(d) の制約下で選べる最大列数を根ごとに両側から評価し、奇素数の連続積との比較から次の項を求める",
       "issue": 871,
       "state": "candidate",
       "depends_on": [

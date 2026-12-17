@@ -324,14 +324,13 @@ theorem small_square (h₁ : Tests n B 1) (hs : ∀ d ∈ s, 2 < d)
 
 /-- This rules out small representatives of either sign, so in particular
 the squarefree kernel of the absolute product exceeds 3^B. -/
-theorem large_kernel (hg : MersenneInput) (h₁ : Tests n B 1) (h₂ : Tests n B 2)
-    (hne : s.Nonempty) (hs : ∀ d ∈ s, 2 < d ∧ Odd d)
-    (hb : ∑ d ∈ s, d.totient ≤ B)
+theorem large_kernel (h₁ : Tests n B 1) (hs : ∀ d ∈ s, 2 < d)
+    (hn : ¬IsSquare (∏ d ∈ s, actual n d))
     {a z : ℤ} (hz : ∏ d ∈ s, actual n d = a*z^2) : 3^B < a.natAbs := by
   by_contra! ha
-  apply nonsquare hg h₂ hne hs hb
+  apply hn
   rw [hz]
-  exact (small_square h₁ (fun d hd => (hs d hd).1) ha hz).mul (IsSquare.sq _)
+  exact (small_square h₁ hs ha hz).mul (IsSquare.sq _)
 
 private theorem common_part {u v : ℕ} (hu : u ≠ 0) (h : IsSquare (u*v)) :
     ∃ a x y : ℕ, Squarefree a ∧ u = a*x^2 ∧ v = a*y^2 := by
@@ -356,24 +355,27 @@ private theorem common_part {u v : ℕ} (hu : u ≠ 0) (h : IsSquare (u*v)) :
 
 open TruncatedLogConductorProduct
 
-/-- A square discriminant would force a large *common squarefree part*
-across every nonempty cut of bounded total totient, at the given root. -/
-theorem overlap {m : ℕ} (ho : Odd m) (hg : MersenneInput)
-    (h₁ : Tests (m^2) B 1) (h₂ : Tests (m^2) B 2)
-    (hne : s.Nonempty) (hs : s ⊆ (m^2).divisors.erase 1)
-    (hb : ∑ d ∈ s, d.totient ≤ B) (hsq : IsSquare (truncatedLog (m^2)).discr) :
+private theorem odd_indices {m : ℕ} (ho : Odd m) (hs : s ⊆ (m^2).divisors.erase 1) :
+    ∀ i ∈ s, 2 < i ∧ Odd i := by
+  intro i hi
+  obtain ⟨hi1, hid⟩ := Finset.mem_erase.mp (hs hi)
+  have hodd : Odd i := (ho.pow (n := 2)).of_dvd_nat (Nat.mem_divisors.mp hid).1
+  exact ⟨by have := Nat.odd_iff.mp hodd; omega, hodd⟩
+
+/-- A first-band height test works with *any* certificate that the partial
+product is nonsquare, even for indices outside the totient budget. -/
+theorem overlap_of_nonsquare {m : ℕ} (ho : Odd m) (h₁ : Tests (m^2) B 1)
+    (hs : s ⊆ (m^2).divisors.erase 1) (hn : ¬IsSquare (∏ d ∈ s, actual (m^2) d))
+    (hsq : IsSquare (truncatedLog (m^2)).discr) :
     ∃ a x y : ℕ, Squarefree a ∧ 3^B < a ∧
       (∏ d ∈ s, actual (m^2) d).natAbs = a*x^2 ∧
       (∏ d ∈ (m^2).divisors.erase 1 \ s, actual (m^2) d).natAbs = a*y^2 := by
-  have hall (i) (hi : i ∈ s) : 2 < i ∧ Odd i := by
-    obtain ⟨hi1, hid⟩ := Finset.mem_erase.mp (hs hi)
-    have hodd : Odd i := (ho.pow (n := 2)).of_dvd_nat (Nat.mem_divisors.mp hid).1
-    exact ⟨by have := Nat.odd_iff.mp hodd; omega, hodd⟩
+  have hall (i) (hi : i ∈ s) : 2 < i := (odd_indices ho hs i hi).1
   let u := ∏ d ∈ s, actual (m^2) d
   let v := ∏ d ∈ (m^2).divisors.erase 1 \ s, actual (m^2) d
   have hu : u.natAbs ≠ 0 := by
     intro h
-    apply nonsquare hg h₂ hne hall hb
+    apply hn
     change IsSquare u
     rw [Int.natAbs_eq_zero.mp h]
     exact IsSquare.zero
@@ -388,9 +390,57 @@ theorem overlap {m : ℕ} (ho : Odd m) (hg : MersenneInput)
   obtain ⟨a, x, y, ha, hx, hy⟩ := common_part hu hv
   refine ⟨a, x, y, ha, ?_, hx, hy⟩
   rcases Int.natAbs_eq_iff.mp hx with h | h
-  · simpa using large_kernel hg h₁ h₂ hne hall hb (a := (a : ℤ)) (z := (x : ℤ))
+  · simpa using large_kernel h₁ hall hn (a := (a : ℤ)) (z := (x : ℤ))
       (by simpa only [Nat.cast_mul, Nat.cast_pow] using h)
-  · simpa using large_kernel hg h₁ h₂ hne hall hb (a := -(a : ℤ)) (z := (x : ℤ))
+  · simpa using large_kernel h₁ hall hn (a := -(a : ℤ)) (z := (x : ℤ))
       (by simpa only [Nat.cast_mul, Nat.cast_pow, neg_mul] using h)
+
+/-- A square discriminant would force a large *common squarefree part*
+across every nonempty cut of bounded total totient, at the given root. -/
+theorem overlap {m : ℕ} (ho : Odd m) (hg : MersenneInput)
+    (h₁ : Tests (m^2) B 1) (h₂ : Tests (m^2) B 2)
+    (hne : s.Nonempty) (hs : s ⊆ (m^2).divisors.erase 1)
+    (hb : ∑ d ∈ s, d.totient ≤ B) (hsq : IsSquare (truncatedLog (m^2)).discr) :
+    ∃ a x y : ℕ, Squarefree a ∧ 3^B < a ∧
+      (∏ d ∈ s, actual (m^2) d).natAbs = a*x^2 ∧
+      (∏ d ∈ (m^2).divisors.erase 1 \ s, actual (m^2) d).natAbs = a*y^2 := by
+  exact overlap_of_nonsquare ho h₁ hs (nonsquare hg h₂ hne (odd_indices ho hs) hb) hsq
+
+/-- Take *all* nontrivial divisors of an odd t dividing m². This does not
+use MersenneInput. The test of the cumulative atom only needs base two. -/
+theorem cofactor_overlap {m t : ℕ} (ho : Odd m) (ht : 2 < t) (hd : t ∣ m^2)
+    (h₁ : Tests (m^2) B 1) (h₂ : Tests (m^2) B 2)
+    (hb : 2^t + 1 ≤ 3 * 3^B) (hsq : IsSquare (truncatedLog (m^2)).discr) :
+    ∃ a x y : ℕ, Squarefree a ∧ 3^B < a ∧
+      (∏ d ∈ t.divisors.erase 1, actual (m^2) d).natAbs = a*x^2 ∧
+      (∏ d ∈ (m^2).divisors.erase 1 \ t.divisors.erase 1, actual (m^2) d).natAbs = a*y^2 := by
+  let s := t.divisors.erase 1
+  have hs : s ⊆ (m^2).divisors.erase 1 := by
+    intro i hi
+    obtain ⟨hne, hi⟩ := Finset.mem_erase.mp hi
+    exact Finset.mem_erase.mpr ⟨hne, Nat.mem_divisors.mpr
+      ⟨(Nat.mem_divisors.mp hi).1.trans hd, pow_ne_zero _ ho.pos.ne'⟩⟩
+  apply overlap_of_nonsquare ho h₁ hs _ hsq
+  let a := ∏ d ∈ s, atom d
+  have ha : 3*a = 2^t + 1 := by
+    have he : atom 1 = 3 := by norm_num [atom, cyclotomic_one]
+    have hp := all_atoms ((ho.pow (n := 2)).of_dvd_nat hd)
+    rw [← Finset.mul_prod_erase _ _ (Nat.mem_divisors.mpr ⟨one_dvd t, by omega⟩), he] at hp
+    exact hp
+  have hn : ¬IsSquare a := by
+    rintro ⟨z, hz⟩
+    have hmod : (3 : ZMod 4) * ((z : ZMod 4)*z) = 1 := by
+      have hz' := congrArg (fun x : ℕ => (x : ZMod 4)) ha
+      simp only [hz, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_pow, Nat.cast_add,
+        Nat.cast_one] at hz'
+      have h0 : (2 : ZMod 4)^t = 0 :=
+        pow_eq_zero_of_le (by omega : 2 ≤ t) (by decide)
+      rwa [h0, zero_add] at hz'
+    exact (show ∀ x : ZMod 4, 3 * (x*x) ≠ 1 by decide) _ hmod
+  obtain ⟨p, e, hp, hp3, he, hl, hu, ht'⟩ :=
+    h₂ a (by simpa using (show a ≤ 3^B by omega))
+      (mt Int.isSquare_natCast_iff.mp hn)
+  apply detect (fun d hd' => (odd_indices ho hs d hd').1) hp hp3 he hl hu
+  simpa only [Int.cast_natCast] using ht'
 
 end Yamamura.Research.MixedDivisors

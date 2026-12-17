@@ -36,6 +36,11 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 奇素数を法とする剰余とその負の組から奇数位数の重みを評価 (`majority-local`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddOrderMajority.local_sum` | — |
+| 指定個数以上の局所成分が奇数位数となる剰余を重み付きで一括評価 (`majority-tail`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddOrderMajority.tail` | `majority-local` (参照確認済み) |
+| 奇数位数を持つ素数の集合が整数ごとに異なる場合の個数上界 (`majority-count`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddOrderMajority.count` | `majority-tail` (参照確認済み), `top-order-count` (参照確認済み) |
+| 奇平方の次数付近から上で、過半の素因数を含む導手全体の奇付値を制限 (`majority-window`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/odd-order-majority.md) | `majority-count` (予定) |
+| RH と二次 Dirichlet GRH の下で過半の素因数を含む導手の平方類の関係を保つ (`majority-rank`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/odd-order-majority.md) | `majority-window` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

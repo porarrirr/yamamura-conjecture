@@ -182,6 +182,63 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "majority-local": {
+      "title": "奇素数を法とする剰余とその負の組から奇数位数の重みを評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OddOrderMajority",
+      "declaration": "Yamamura.Research.OddOrderMajority.local_sum"
+    },
+    "majority-tail": {
+      "title": "指定個数以上の局所成分が奇数位数となる剰余を重み付きで一括評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "majority-local"
+      ],
+      "linked": [
+        "majority-local"
+      ],
+      "module": "Yamamura.Research.OddOrderMajority",
+      "declaration": "Yamamura.Research.OddOrderMajority.tail"
+    },
+    "majority-count": {
+      "title": "奇数位数を持つ素数の集合が整数ごとに異なる場合の個数上界",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "majority-tail",
+        "top-order-count"
+      ],
+      "linked": [
+        "majority-tail",
+        "top-order-count"
+      ],
+      "module": "Yamamura.Research.OddOrderMajority",
+      "declaration": "Yamamura.Research.OddOrderMajority.count"
+    },
+    "majority-window": {
+      "title": "奇平方の次数付近から上で、過半の素因数を含む導手全体の奇付値を制限",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "majority-count"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/odd-order-majority.md)"
+    },
+    "majority-rank": {
+      "title": "RH と二次 Dirichlet GRH の下で過半の素因数を含む導手の平方類の関係を保つ",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "majority-window"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/odd-order-majority.md)"
     }
   }
 }

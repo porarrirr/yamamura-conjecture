@@ -17,18 +17,19 @@ $$
  P(B)=\{p\le n:p\text{ prime},\ v_p(R_d)\text{ odd for some } d\in D(B)\}.
 $$
 
-**Support theorem (paper candidate).** Assume RH and GRH for all primitive
-Dirichlet characters, including complex ones. Put $L=\log m$ and
+**Support theorem (paper candidate).** No zero hypothesis is needed for
+this bound. Put $L=\log m$ and
 $\ell=\log L$. Uniformly for all sufficiently large odd $m$ and integers
-$1\le B\le\ell$,
+$1\le B\le L$,
 $$
  \sum_{p\in P(B)}\log p
- \ll m\,\frac{B^{3/2}\log(2B)}{\ell}.                                    \tag{1}
+ \ll m\,\frac{B^{3/2}\log(2B)\ell^8}{L}.                                    \tag{1}
 $$
-In particular this is $o(m)$ for $B\le\ell^{2/3-\epsilon}$, for any fixed
-$0<\epsilon<2/3$. For $B=1$ the bound is $O(m/\log\log m)$.
+In particular this is $o(m)$ for $B\le L^{2/3-\epsilon}$, for any fixed
+$0<\epsilon<2/3$. For $B=1$ the bound is $O(m(\log\log m)^8/\log m)$.
 
-**Consequence.** In this latter range, deleting the valuation coordinates
+**Consequence assuming RH and quadratic Dirichlet GRH.** In this latter
+range, deleting the valuation coordinates
 at every prime $\le n$ preserves **all** squareclass relations among the
 $R_d$ with $d\in D(B)$. Every nonsquare product of them has odd valuations
 above $n$ of total logarithmic weight at least $c m$, with $c>0$ absolute.
@@ -41,10 +42,11 @@ largest prime factor.
 and [PR #970](https://github.com/porarrirr/yamamura-conjecture/blob/8836ef6a5fbf98b242929a110c00eb75a35dcfae/research/strategies/upper-frequency.md)
 give stronger estimates without GRH in their large-factor settings and
 count even valuations as well. Here we use odd valuations to restrict
-the order independently at many primes, then sum its reciprocal over a
-generally noncyclic group. Sections 1–3 are unconditional. The two finite
-arithmetic lemmas in §3 have Lean proofs. Section 4 needs GRH for general
-characters. Section 5 uses just the quadratic case and RH after (1).
+the order independently at many primes. Sections 1–4 are unconditional.
+Section 2 gives a related reciprocal-order estimate. The proof of (1)
+uses its group decomposition and primewise bounds, together with a
+Heilbronn sum estimate and an upper-bound sieve. The two finite arithmetic
+lemmas in §3 have Lean proofs. The zero assumptions first enter in §5.
 Section 6 is a separate unconditional calculation at a 136-bit degree.
 
 ## 1. From an odd valuation to a restricted order
@@ -73,7 +75,7 @@ and $u\le\sqrt B$. For each such squarefree $u\mid R$ form the subgroup
 $G_u$ of units modulo $n$ whose reduction modulo every $r\mid R$ with
 $r\nmid u$ has odd order. Call those primes $r$ restricted. The prime $p$
 belongs to $G_u$ since its order at every restricted prime divides $f$.
-The two necessary conditions used below are (2) and membership in $G_u$.
+We use both (2) and membership in $G_u$ below.
 
 ## 2. A reciprocal-order estimate without GRH
 
@@ -144,53 +146,234 @@ $$
 The odd subgroup has size at least $(r_i-1)/(2\ell)$, so this event has
 probability $O(1/\ell^2)$. Sum over $t\le\ell$. This proves (3).
 
-## 3. Counting small orders before using characters
+## 3. An unconditional count with two restrictions on the order
 
-Set $U=\exp(\sqrt L\,\ell^{1/4})$. Uniformly for $u$ as above, the
-number of positive integers $x$ representing elements of $G_u$ with
-$x F(x)<Bn$ and $F(x)\le U$ is
+For a fixed $u\mid R$, $u\le\sqrt B$, we will count primes $p$ that
+could occur in §1 for any of the allowed $d$ giving this $u$. It is
+enough to give the bound
 $$
- \ll m\exp(-c\sqrt L/\ell^{1/4}).                                        \tag{6}
+             \ll B\,2^{\omega(u)}m\,\frac{\ell^8}{L^2}.                   \tag{6}
 $$
-Allowing $x>n$ here is convenient.
+Primes dividing $n$ have already been put aside. The notation of §2
+will now be used with $y=p\bmod R$ and $g=\operatorname{ord}_R(p)$.
+Set
+$$
+ h=\gcd(F,W),\qquad Q=n/h,\qquad J=m/R.
+$$
+By the product decomposition of §2, $F$ is the lcm of $g$ and a divisor
+of $W$. Thus $\gamma\mid h$, $F=ht$ and $F/g=h/\gamma$.
 
-If $k_0\le \sqrt L/(4\ell^{1/4})$, the number of roots of $X^f=1$
-modulo $n$ is at most $f^{k_0}$ by cyclicity at each prime power.
-Each class contributes at most $B$ integers in $(0,Bn)$, and
-$B U^{k_0+1}\le m^{1/3}$ for large $m$.
-
-For larger $k_0$ it is important to omit the part of the order which
-is coprime to $n$. Put $h=\gcd(F(x),n)$. The three data
+We need the second restriction
 $$
- \left(x\bmod R,\ h,\ \lfloor xh/n\rfloor\right)                           \tag{7}
+ p < Q\min\left(\frac B t,\frac{2B^2\gamma^2}{h}\right).                 \tag{7}
 $$
-determine $x$. Indeed for $x,y$ with the same first two entries take
-$K=\operatorname{lcm}(F(x),F(y))$. Then $(K,n)=h$ and
-$n\mid x^K-y^K$. At every $r\mid n$ we have $x\equiv y\pmod r$.
-For distinct $x,y$, lifting the exponent gives
-$v_r(x-y)+v_r(K)\ge v_r(n)$, so $n\mid h(x-y)$. Equality of the last
-entries forces $x=y$. This argument works for arbitrary annihilating
-exponents. The congruence and the resulting cardinality bound are the
-Lean theorems `compress` and `count`.
+The first entry is (2). For the second, put
+$g'=\operatorname{ord}_{\operatorname{rad}(d)}(p)$ and $w=f/g'$.
+The Cauchy matrix calculation in §6 applies to any odd $d$ prime to $p$
+with this choice of $g'$. It gives $w^2<2k\le2n/p$.
+As $g'\mid g$ and $F\le B f$, this implies $pF^2<2B^2g^2n$.
 
-There are at most $R\,2^{-k_0+\omega(u)}$ choices of the first entry
-and $B$ of the last. Each $h\mid n$ with $h\le U$ has
-$j\ll \sqrt L/\ell^{3/4}=o(k_0)$ distinct primes, since $(j+1)!\le h$.
-For fixed support the number of exponent choices is at most
-$2^j m/R$, using $a\le r^{a-1}$ for $r^a\parallel m$.
-Thus the number of choices of $h$ is bounded by
+**Compression.** The data $(y,h,\lfloor ph/n\rfloor)$ determine $p$ for $pF<Bn$.
+More generally take two units $x_1,x_2$ with equal residues modulo $R$,
+and positive exponents annihilating them modulo $n$ with the same gcd
+$h$ with $W$. Let $K$ be the lcm of the exponents. Then $(K,W)=h$
+and $n\mid x_1^K-x_2^K$. For distinct units and each $r\mid n$,
+lifting the exponent gives $v_r(x_1-x_2)+v_r(K)\ge v_r(n)$.
+Also $R\mid x_1-x_2$ and $n=RW$, so we can replace $K$ by $h$ in
+the inequality. Therefore $x_1\equiv x_2\pmod Q$. At each $r$ this
+argument only needs equality of the $r$-components of the residues
+modulo $R$ to obtain equality modulo the $r$-part of $Q$.
+
+The Lean theorems `compress` and `count` prove the congruence and count for
+any factorization $n=RW$ with every prime of $n$ dividing $R$.
+Here there are at most $B$ choices of the last entry by (2).
+There are $\varphi(R)2^{-k_0+\omega(u)-e}$ allowed $y$.
+Summing over $h\mid W$ costs at most
 $$
- \frac mR\sum_{j\ll\sqrt L/\ell^{3/4}}\binom{k_0}{j}2^j
- \le \frac mR\exp(o(k_0)).
+ B\,2^{\omega(u)} R\,2^{-k_0-e}\tau(W)
+ \le B\,2^{\omega(u)}m\,2^{-e}J^{-1/3},
 $$
-Here $\binom{k_0}j\le(e_{\rm nat}k_0/j)^j$ for $j>0$, with
-$e_{\rm nat}=\exp(1)$. Multiplication proves (6).
+by the calculation in (5). We are done if $J>L^{12}$ or $2^e>L^4$.
+Assume the reverse inequalities throughout. Any bound saving $L^{-4}$
+against the unrestricted count of these triples is now more than sufficient.
 
-## 4. Summing the large orders under Dirichlet GRH
+### Small h
 
-We give the analytic input explicitly because $Bn/f$ can be smaller than
-the character modulus. Assume RH and GRH for every primitive Dirichlet
-character. For fixed nonnegative smooth $w$ supported in $(1/2,3)$, any
+Put $U=\exp(L/\ell^2)$. First take $h<U$.
+
+* Suppose every prime $r\mid R$ satisfies $r\le U^4$. For a uniform
+  divisor of $W$ the events $r\mid h$ are independent, each of probability
+  at least $1/2$. With $v_r^*=\log r/\log U\le4$, the probability of
+  $h<U$ is at most
+  $$
+      \exp(1)\prod_{r\mid R}(1+\exp(-v_r^*))/2
+      \le \exp(1-c\log R/\log U).
+  $$
+  This follows by applying Markov to the exponential of the negative
+  sum of the $v_r^*$ over primes in $h$. It is $O(\exp(-c'\ell^2))$
+  since $J\le L^{12}$. Sum by compression.
+* Otherwise fix $r\mid R$ with $r>U^4$. It occurs just once in $m$, is
+  restricted and does not divide $h$. If $t\le L^{10}$, then $g\le UL^{10}$,
+  so at most $O(U^2L^{20})$ residues are possible at $r$, by summing
+  the number of roots of $X^i=1$ for $i\le UL^{10}$. This is a negligible
+  fraction of the $(r-1)/2^{v_2(r-1)}\ge(r-1)/(2L^4)$ allowed residues.
+* For the same large $r$ and $t>L^{10}$, (7) gives $p<Q/L^9$.
+  Fix $h$ and the allowed residues except at $r$. Compression gives
+  at most one progression modulo $Q/r^2$. In that progression the
+  condition on $p\bmod r^2$ is membership in the $(r-1)$-st roots
+  of unity, since $r\nmid F$. For an interval of $N_0\le r^2$ consecutive
+  positions in any progression of step coprime to $r$, the number of
+  these roots is
+  $$
+       \frac{(r-1)N_0}{r^2}+O(r^{7/8}\log r).
+  $$
+  Indeed they are $x^r\bmod r^2$ for $1\le x<r$. For frequencies prime
+  to $r$, use [Heath-Brown and Konyagin, Q. J. Math. 51 (2000)](https://doi.org/10.1093/qjmath/51.2.221)
+  on the complete Heilbronn sum, dropping its last term. For nonzero
+  multiples of $r$ the sum is $-1$. Complete the interval by Fourier
+  inversion, whose normalized absolute coefficient sum is $O(\log r)$
+  by summing geometric series. Here $N_0\le r^2/L^9+1$, so the result
+  is $O(r/L^9)$, saving at least $L^4$ against the allowed residues.
+  This handles all small $h$.
+
+### Large h and free coordinates
+
+For $h\ge U$ put
+$$
+ H=\prod_{r\parallel m,\ r\mid h}r.
+$$
+Then $h/H\le J^3$ since $2a-1\le3(a-1)$ for $a\ge2$. In particular
+$\log H\ge L/(2\ell^2)$. Each prime of $H$ occurs just once in $Q$.
+Fix $h$ and the allowed components outside $H$. The remaining candidates
+lie in at most one progression of step $D=Q/H$, with $(D,H)=1$.
+Let $\mathcal A$ be the product of the allowed local subgroups modulo $H$.
+Its size is $H^{1-o(1)}$ uniformly: the unit factor is at least
+$H2^{-\omega(H)}$, and the additional loss is at most
+$2^{\omega(H)}L^4$.
+
+We record the elementary completion bound used twice below. For a subgroup
+$\mathcal B$ of the units modulo squarefree $H$, an interval of $N_0$
+terms in a progression of step coprime to $H$ meets $\mathcal B$ in
+$$
+ \frac{N_0|\mathcal B|}{H}+O(\sqrt H\,\tau(H)\log(2H)).
+$$
+Indeed the indicator is an average of Dirichlet characters. At additive
+frequency $j$ their complete sums are bounded by $\sqrt{H\gcd(j,H)}$
+by CRT and the ordinary prime Gauss sum bound (at zero local frequency
+use the trivial bound). For the nonconstant frequencies sum
+$\sqrt{\gcd(j,H)}/j$ up to $H/2$, grouping by divisors of $H$.
+This gives the displayed estimate after splitting off full periods.
+It also applies with error $H^{1/2+o(1)}$ to sums of subgroup indicators
+of absolute coefficient sum $H^{o(1)}$.
+
+The candidates with $p<Q/L^4$ now cost at most
+$|\mathcal A|/L^4+O(H^{1/2+o(1)})$ in each progression. For all others,
+(7) gives
+$$
+        t\le L^5,\qquad \gamma\ge \exp(0.4L/\ell^2).
+$$
+We next show that unless a negligible set of residues occurs, $\gamma$
+has sufficiently many distinct prime factors.
+
+### A restriction on the support of γ
+
+Put $s=\omega(\gamma)$. Consider the case $2^s<L/\ell^6$. Write the
+primes of $\gamma$ as $r_1<\cdots<r_s$. There exists $i$ with
+$$
+ r_i>\exp(\ell^3)\prod_{j<i}r_j.
+$$
+Otherwise $\log\operatorname{rad}(\gamma)\le(2^s-1)\ell^3<L/\ell^3$.
+But $\gamma\mid W=RJ^2$, so this contradicts the lower bound for
+$\gamma$ for large $m$. The exceptional prime $r_i$ is restricted.
+For fixed $\gamma,t$, the chance among allowed $y$ that the local order
+divides $\gamma t$ at $r_i$ is at most
+$$
+ \frac{2L^4\gcd(r_i-1,\gamma t)}{r_i-1}
+ \le \frac{2L^4 J^2 L^5\prod_{j<i}r_j}{r_i-1}
+ \ll L^{33}\exp(-\ell^3).
+$$
+There are at most $\exp(O(\ell^2))$ possibilities for $\gamma,t$:
+choose $O(\ell)$ primes from $k_0=O(L)$ and their exponents of size
+$O(L)$, then $t\le L^5$. Thus this case saves more than $L^4$ by
+compression, even if all $h\mid W$ are allowed for each exceptional $y$.
+
+## 4. Sieving the remaining large orders
+
+It remains to count primes with $h\ge U$, $t\le L^5$ and
+$2^{\omega(\gamma)}\ge L/\ell^6$. Fix $h$ and the components outside $H$
+as in §3. Let $\mathcal E\subseteq\mathcal A$ consist of the free
+components for which the order $g$ of the **whole** class $y$ satisfies
+$$
+ \gamma=(g,W)\mid h,\qquad g/\gamma\le L^5,\qquad
+ 2^{\omega(\gamma)}\ge L/\ell^6.
+$$
+There are at most $\tau(h)L^5=H^{o(1)}$ possible $g$, since
+$h\le H L^{36}$. For a fixed $g$ impose exact order by Möbius inversion
+over $j\mid g$. The requirement that the whole order divide $j$ either
+fails at a fixed component or gives the subgroup of $\mathcal A$ killed
+by $j$. Each inversion thus has absolute coefficient sum at most
+$\tau(g)=H^{o(1)}$. These estimates use only the elementary divisor
+bound $\tau(v)=v^{o(1)}$ and $\log L=o(\log H)$.
+
+Use the progression of step $D$ in $0<p<BQ$. For any positive integer
+$a$ prime to $n$, imposing divisibility by $a$ leaves a progression of
+$BH/a+O(1)$ terms with step $aD$ prime to $H$. By the completion bound,
+the count of its terms with residue in $\mathcal E$ is
+$$
+             B|\mathcal E|/a+O(H^{1/2+o(1)}).
+$$
+Here the terms are integers, prior to testing primality.
+
+For completeness use Selberg weights with $z=H^{1/20}$ and squarefree
+indices $d\le z$ coprime to $n$. Put
+$G=\sum_{j\le z,(j,n)=1}\mu^2(j)/\varphi(j)$ and define $\lambda_d$ by
+$$
+ \frac{\lambda_d}{d}
+   =\sum_{d\mid j,\ j\le z,\ (j,n)=1}
+           \frac{\mu(j/d)\mu(j)}{\varphi(j)G}.
+$$
+Then $\lambda_1=1$, $|\lambda_d|\le d$, and Möbius inversion and $\gcd(d,b)=\sum_{j\mid d,\ j\mid b}\varphi(j)$ give
+$$
+ \sum_{d,b}\frac{\lambda_d\lambda_b}{\operatorname{lcm}(d,b)}
+ =\sum_j\varphi(j)\left(\sum_{j\mid d}\lambda_d/d\right)^2=1/G.
+$$
+For each prime above $z$ the square of the divisor sum of the weights
+is one. Expanding it over the eligible integers bounds the prime count
+by $B|\mathcal E|/G+O(H^{7/10+o(1)})$, including the cost of primes
+up to $z$. Indeed the summed errors cost $O(z^4 H^{1/2+o(1)})$.
+Grouping reciprocals by their radical shows
+$$
+ G\ge\sum_{j\le z,(j,n)=1}1/j\ge\frac{\varphi(n)}n\sum_{j\le z}1/j.
+$$
+The second inequality follows by splitting off all factors supported
+on primes of $n$ in the unrestricted harmonic sum. Thus $1/G\ll
+(R/\varphi(R))\ell^2/L$.
+
+For each $h$ and each fixed choice outside $H$, the error term is
+$\ll |\mathcal A| L^{-4}$, so the total of errors is harmless by the
+initial count of triples. For the main term, sum $|\mathcal E|$ first
+over the fixed components and then over $h$. A given allowed $y$ can
+occur at most $\tau(W/\gamma)$ times. By the primewise calculation in
+(5),
+$$
+ \frac Rm 2^{-k_0}\tau(W/\gamma)\le\frac1{\tau(\gamma)}
+                      \le\frac{\ell^6}{L}.
+$$
+There are at most $\varphi(R)2^{-k_0+\omega(u)}$ allowed $y$. The total
+main term is consequently
+$$
+ \ll B\frac{R}{\varphi(R)}\frac{\ell^2}{L}
+       \varphi(R)2^{\omega(u)}\frac mR\frac{\ell^6}L,
+$$
+as asserted in (6). Finally multiply by $\log n=2L$, sum over $u$
+using $\sum_{u\le\sqrt B}2^{\omega(u)}\le\sum_{u\le\sqrt B}\tau(u)
+\ll\sqrt B\log(2B)$, and restore primes of $n$. This proves (1)
+without a zero hypothesis.
+
+
+## 5. Moving relations past the degree
+
+Assume RH and GRH for primitive quadratic Dirichlet characters. For fixed nonnegative smooth $w$ supported in $(1/2,3)$, a principal or quadratic
 character $\chi$ modulo $q$ and $X\ge1$ we use
 $$
  \sum_{a\ge1}\Lambda(a)\chi(a)w(a/X)
@@ -220,43 +403,6 @@ of each removed prime in $(X/2,3X)$ have total weight $O(\log p)$.
 See also [Assing, analytic number theory notes, Theorem 8 and p. 88](https://www.math.uni-bonn.de/people/assing/lectures/analytic_nt.pdf#page=88)
 for the corresponding sharp-cutoff explicit formula.
 
-For $f\mid\varphi(n)$ set $S_f=\{x\in G_u:F(x)=f\}$. Any subgroup
-indicator on the unit group is the average of its annihilating characters.
-By Möbius inversion on the subgroups $G_u\cap\{x:x^j=1\}$ for $j\mid f$,
-the indicator of $S_f$ is a character sum with absolute coefficient sum
-at most $2^{\omega(f)}$ and principal coefficient $|S_f|/\varphi(n)$.
-Take $w\ge1$ on $[1,2]$. Summing (8) over dyadic scales from
-$Bn/(2f)$ down to 1, including scale 1, bounds the prime weight up to
-$Bn/f$ belonging to $S_f$ by
-$$
- \ll \frac{Bn}{f}\frac{|S_f|}{\varphi(n)}
-     + 2^{\omega(f)}\sqrt{\frac{Bn}f}\log(2n).
-$$
-The two geometric sums are bounded by constant multiples of their
-largest terms. After reconstruction the indicator is nonnegative on
-prime powers. If $Bn/f<2$ the prime sum is empty.
-
-For $f>U$ sum the first terms using (3). For the error use
-$\alpha=1/\ell$. For large $m$,
-$$
- \sum_{\substack{f\mid\varphi(n)\\f>U}}\frac{2^{\omega(f)}}{\sqrt f}
- \le U^{-\alpha}
- \prod_{r\mid\varphi(n),\ r\ {\rm prime}}
-    \left(1+\frac{2}{r^{1/2-\alpha}-1}\right)
- \le \exp\left(-\frac{\sqrt L}{\ell^{3/4}}
-                     +O\left(\frac{\sqrt L}{\ell}\right)\right).
-$$
-Indeed for $r\le L$, partial summation with Chebyshev's upper bound
-gives $\sum r^{-1/2+\alpha}\ll\sqrt L/\ell$ over primes, since
-$L^\alpha=\exp(1)$. There are at most $2L/\ell$ larger prime factors.
-The error is negligible even after multiplication by any fixed power of $L$.
-For small orders use (6) times $\log n$ for primes up to $n$.
-This bounds the weight for one $u$ by $O(Bm\,2^{\omega(u)}/\ell)$.
-Finally $\sum_{u\le\sqrt B}2^{\omega(u)}\le\sum_{u\le\sqrt B}\tau(u)
-\ll\sqrt B\log(2B)$ by summing over divisors. This proves (1).
-
-## 5. Moving relations past the degree
-
 For a positive integer $z$ put $b(z)=\prod_{v_p(z)\ {\rm odd}}p$ and
 $\lambda(z)=\sum_{p>n,\ v_p(z)\ {\rm odd}}\log p$.
 For a subset $S\subseteq D(B)$ put $V=\prod_{d\in S}R_d$.
@@ -269,7 +415,7 @@ $b(V)$ of conductor $\le4b(V)$ and to the trivial character, using a
 fixed nonzero positive-integral weight inside $(3/4,9/10)$.
 The difference comes only from higher prime powers, of weight
 $O(\sqrt n\log^2 n)$. Hence $\log b(V)\ge c_0m$ for some absolute
-$c_0>0$ and large $m$. By (1), when $B\le\ell^{2/3-\epsilon}$,
+$c_0>0$ and large $m$. By (1), when $B\le L^{2/3-\epsilon}$,
 $$
     V\notin\mathbb Q^{\times2}\quad\Longrightarrow\quad
         \lambda(V)\ge c_0m/2.                                            \tag{9}
@@ -302,7 +448,7 @@ When $V$ is nonsquare, (9) already applies. This proves (10).
 Neither (9) nor (10) makes a nonempty actual product nonsquare by itself.
 In particular, a large auxiliary product is compatible with trivial
 actual parity. The first missing step at a prescribed residual root
-is to exclude all such trivialities and/or cancellations with the other
+is to exclude all such trivialities or cancellations with the other
 conductors so that the **full** product is nonsquare.
 
 ## 6. A 136-bit degree with no large prime factor
@@ -336,11 +482,12 @@ We have $F/f\le s$. In particular $p<s n/F$.
 Here is an additional bound to shorten the search, using the Cauchy
 matrix argument of [#79](https://github.com/porarrirr/yamamura-conjecture/pull/79)
 and [#167](https://github.com/porarrirr/yamamura-conjecture/pull/167).
-Let $w=f/g$ and $\xi$ be a primitive $d$-th root where the finite logarithm
-vanishes. Then $\xi^w\in\mathbb F_{p^g}$: at each $r^a\parallel d$ the
-order of $p^g$ is $r^{\max(0,a-v_r(p^g-1))}$ by lifting the exponent.
-Their product is $w$, so $d\mid w(p^g-1)$. The degree of $\xi$ over
-$\mathbb F_{p^g}$ is $w$. Group the powers by their residue classes
+For any odd conductor in §1 let $g'=\operatorname{ord}_{\operatorname{rad}(d)}(p)$,
+$w=f/g'$ and let $\xi$ be a primitive $d$-th root where the finite
+logarithm vanishes. Then $\xi^w\in\mathbb F_{p^{g'}}$: at each $r^a\parallel d$ the
+order of $p^{g'}$ is $r^{\max(0,a-v_r(p^{g'}-1))}$ by lifting the exponent.
+Their product is $w$, so $d\mid w(p^{g'}-1)$. The degree of $\xi$ over
+$\mathbb F_{p^{g'}}$ is $w$. Group the powers by their residue classes
 modulo $w$. Each row of length $l$ beginning at $i\in[1,w]$ gives
 $$
  \sum_{j=0}^{l-1}\frac{(\xi^w)^j}{i+jw}=0
@@ -351,7 +498,8 @@ $a+1$ or more, and the $w-c$ rows of length $a$ cannot number $a$ or
 more. Otherwise $l$ rows form a nonsingular Cauchy matrix on the
 nonzero vector starting with 1. All denominators lie in $[1,k]$ with
 $k<p$, and the row and column parameters are separately distinct modulo
-$p$. Thus $w\le 2a-1$, implying $w^2<2k$ and
+$p$. Thus $w\le 2a-1$, implying $w^2<2k$ as used in §3.
+For the present example $g'=g$ and $F/f\le s$, giving
 $$
                      pF^2<2(gs)^2n.                                     \tag{11}
 $$
@@ -395,11 +543,11 @@ above-degree conclusion about the extra column is inferred.
 
 ### Checks and scope
 
-The independent small tests use all odd $3\le m\le101$ for (4) and (7),
+The independent small tests use all odd $3\le m\le101$ for (4) and the compression in §3,
 giving 143,346 units and 140 sums over choices of $m,u$. They compute
 29 exact integer resultants for all odd $3\le m\le25$, $1<d\mid m^2$,
 $m^2/d\le49$, $\varphi(d)\le110$, and check the order restrictions away
-from $m$ at every prime up to $n$. This includes eight odd valuations.
+from $m$ at every prime up to $n$, including (7) at odd valuations. This includes eight odd valuations.
 The integer tests use CPython 3.12.16 and SymPy 1.14.0.
 
 ~~~sh

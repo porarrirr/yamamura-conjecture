@@ -47,7 +47,7 @@ def small_groups():
             if gcd(x, n) != 1:
                 continue
             f = order(x, n, phi, qs)
-            h = gcd(f, n)
+            h = gcd(f, W)
             tag = (x % R, h, x*h // n)
             assert tag not in buckets
             buckets.add(tag)
@@ -104,6 +104,8 @@ def small_resultants():
                 assert v % f == 0 and f*p < n and F % f == 0 and F//f <= n//d
                 if v % 2:
                     assert f % 2
+                    g = order(p, prod(factorint(m)), phi, factorint(phi))
+                    assert p*F**2 < 2*(n//d*g)**2*n
                     hits.append((n, d, p, v))
     print("actual resultants, odd valuations away from n", tests, hits)
 

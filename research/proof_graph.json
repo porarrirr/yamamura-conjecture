@@ -122,6 +122,24 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "coset-density": {
+      "title": "法 r² の短い既約分数の密度と単元対の個数を評価する Lean 候補",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[組数と四次不等式](Yamamura/Research/LocalCosetMoment.lean)"
+    },
+    "coset-support": {
+      "title": "奇数 m、ω(m) ≤ 2、1 ≤ Y ≤ √m で余因子 ≤ Y の導手を割る次数以下の素数は ((mY)^(2/3) + m^(7/10)) m^o(1) 個以下",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "coset-density"
+      ],
+      "linked": [],
+      "evidence": "[局所二次モーメントによる評価](research/strategies/local-coset-moment.md)"
     }
   }
 }

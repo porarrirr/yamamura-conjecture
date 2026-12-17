@@ -130,6 +130,24 @@
       "depends_on": [],
       "linked": [],
       "evidence": "[対数の分離と第2帯域](research/strategies/effective-towers.md)"
+    },
+    "effective-inverse-towers": {
+      "title": "(cbᵗ)² 次の任意の指定判別式平方類を連続 H 指数で O_b(H(log log log H)² / log log H) 個に抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "effective-odd-towers"
+      ],
+      "linked": [],
+      "evidence": "[逆元とヤコビ記号](research/strategies/inverse-towers.md)"
+    },
+    "tower-small-orders": {
+      "title": "b と互いに素な小位数のみで bᵗ の全指数を第2帯域で検出できる",
+      "issue": 871,
+      "state": "refuted",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[位数の上限による障害](research/failures/tower-order-cutoff.md)"
     }
   }
 }

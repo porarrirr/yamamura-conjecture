@@ -68,6 +68,46 @@
       "module": "Yamamura.Research.OddSquareReduction",
       "declaration": "Yamamura.Research.OddSquare.symmetric_iff_residual"
     },
+    "consecutive-detects": {
+      "title": "奇数 1,284,239 ≤ m < 22,592,555,198,148,962,257 の第3四半区間で検出素数が存在",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[連続する88区間の証明書](research/strategies/consecutive-odd-squares.md)"
+    },
+    "consecutive-bound": {
+      "title": "残余根 m は 22,592,555,198,148,962,257 以上",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "consecutive-detects"
+      ],
+      "linked": [],
+      "evidence": "[連続する88区間の証明書](research/strategies/consecutive-odd-squares.md)"
+    },
+    "consecutive-prefix": {
+      "title": "奇数 3 ≤ m < 22,592,555,198,148,962,257 で判別式は非平方かつガロア群は対称群",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "odd-prefix",
+        "consecutive-detects"
+      ],
+      "linked": [],
+      "evidence": "[連続する88区間の証明書](research/strategies/consecutive-odd-squares.md)"
+    },
+    "consecutive-tail": {
+      "title": "全奇平方での対称群を強化した下限以降の残余根の判別式非平方性に帰着",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "odd-residual-iff",
+        "consecutive-bound"
+      ],
+      "linked": [],
+      "evidence": "[連続する88区間の証明書](research/strategies/consecutive-odd-squares.md)"
+    },
     "conductor-odd": {
       "title": "全導手積の奇付値から奇平方次数の判別式非平方性を導く",
       "issue": 1,

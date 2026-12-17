@@ -239,6 +239,17 @@
       ],
       "linked": [],
       "evidence": "[証明案と適用範囲](research/strategies/odd-order-majority.md)"
+    },
+    "majority-fibres": {
+      "title": "ω(m) が増大する奇平方で m/gcd(m,d/rad(d)) による導手族から次数以下と低位数の奇付値を除く",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "majority-tail",
+        "top-order-count"
+      ],
+      "linked": [],
+      "evidence": "[証明案と適用範囲](research/strategies/odd-order-majority.md)"
     }
   }
 }

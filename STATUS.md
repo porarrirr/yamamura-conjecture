@@ -41,6 +41,7 @@
 | 奇数位数を持つ素数の集合が整数ごとに異なる場合の個数上界 (`majority-count`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OddOrderMajority.count` | `majority-tail` (参照確認済み), `top-order-count` (参照確認済み) |
 | 奇平方の次数付近から上で、過半の素因数を含む導手全体の奇付値を制限 (`majority-window`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/odd-order-majority.md) | `majority-count` (予定) |
 | RH と二次 Dirichlet GRH の下で過半の素因数を含む導手の平方類の関係を保つ (`majority-rank`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/odd-order-majority.md) | `majority-window` (予定) |
+| ω(m) が増大する奇平方で m/gcd(m,d/rad(d)) による導手族から次数以下と低位数の奇付値を除く (`majority-fibres`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/odd-order-majority.md) | `majority-tail` (予定), `top-order-count` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

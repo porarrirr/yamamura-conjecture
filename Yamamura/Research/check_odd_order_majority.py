@@ -74,6 +74,37 @@ def large():
     assert upper < lower
 
 
+def cost(m):
+    """Sum the exact left side of (10), grouped by u, in two ways."""
+    from fractions import Fraction
+    fac = factors(m)
+    table = {}
+
+    def visit(i, d, rad):
+        if i == len(fac):
+            u = m // gcd(m, d//rad)
+            table[u] = table.get(u, 0) + (m*m//d)*rad
+            return
+        r, a = list(fac.items())[i]
+        visit(i+1, d, rad)
+        for j in range(1, 2*a+1):
+            visit(i+1, d*r**j, rad*r)
+
+    visit(0, 1, 1)
+    assert len(table) == prod(a+1 for a in fac.values())
+    for u, value in table.items():
+        local = Fraction(m*u)
+        for r, a in fac.items():
+            if u % r:
+                local *= sum(Fraction(1, r**j) for j in range(a))
+            elif u % r**a == 0:
+                local *= 2
+        assert local == value
+        assert value <= m*u*(len(fac)+1)*2**len(factors(u))
+    return len(table)
+
+
 if __name__ == "__main__":
     print("roots, tags:", 99, sum(finite(m) for m in range(3, 201, 2)))
     large()
+    print("cost groups:", sum(cost(m) for m in range(3, 20000, 2)))

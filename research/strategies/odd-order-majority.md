@@ -228,3 +228,125 @@ At $s=80$, $A=2$, $B=1$, $C=2$, $T=1000$, (2) bounds the count
 by $0.362324m$ and the eligible conductors number more than half
 of all divisors. These are tests of the finite estimate. They do not
 count new symmetric groups or certify asymptotic constants.
+## 6. Removing all rows through the degree for a different family
+
+This extension uses the harmonic-fibre argument of
+[#1005 $1–2](https://github.com/porarrirr/yamamura-conjecture/blob/2121d049f87872b10e96cdf4d9f9e7c4df5b98f3/research/strategies/harmonic-fibre-degree.md).
+Let $k=\omega(m)\to\infty$ without a restriction on multiplicities.
+For each $d\mid n$ put $R_d=\operatorname{rad}(d)$ (in this note $V_d$
+denotes the resultant), $W_d=d/R_d$, and define
+$$
+ u(d)=m/\gcd(m,W_d),\qquad
+ \mathcal D=\{d>1:d\mid n,\ u(d)\le e^{\beta k}\}.
+$$
+Fix $\beta,c\ge0$ with $\beta+c<\log2$, and put $Y=e^{ck}$.
+This family includes all $d$ with $n/d\le e^{\beta k}$ and every
+multiple of $m\operatorname{rad}(m)$ dividing $n$, including that
+divisor itself. Indeed at $r^a\parallel m$ and $r^b\parallel d$
+(allow $b=0$) the exponent in $u$ is $(a-(b-1)_+)_+\le 2a-b$.
+For squarefree $m$ one has simply $u(d)=\operatorname{rad}(n/d)$.
+
+Consider primes with an odd valuation in at least one $V_d$ for
+$d\in\mathcal D$. The total log weight of those satisfying
+$$
+       p\le n\qquad\text{or}\qquad
+       p>n,\qquad p\min_{e\in\mathcal D}\operatorname{ord}_e(p)\le nY
+                                                                        \tag{8}
+$$
+is at most
+$$
+              m\exp\big(-(\log2-\beta-c-o(1))k\big).                   \tag{9}
+$$
+In particular the minimizing conductor need have no odd valuation at $p$.
+The estimate uses no zero hypothesis. Under RH and quadratic Dirichlet
+GRH, **every** nonsquare subproduct on $\mathcal D$ retains odd support
+of log weight $\gg m$ at $p>n$ with
+$p\operatorname{ord}_e(p)>nY$ simultaneously for all $e\in\mathcal D$.
+Apply the first-band argument of §4. For example with
+$\beta=c=1/3$ and $k/\log L\to\infty$, the cofactor allowance
+$e^{k/3}$ exceeds every fixed power of $\log m$.
+This assertion concerns a different collection from (7) and gives no
+positive rank on $\mathcal D$ by itself.
+
+### Summing the costs
+
+The essential inequality is
+$$
+       \sum_{d\in\mathcal D}\frac nd R_d
+              \le m\exp((\beta+o(1))k).                               \tag{10}
+$$
+Indeed the summand divided by $m$ is $m/W_d$. For fixed $u=u(d)$
+factor out $u$. At a prime $r^a\parallel m$ with $v_r(u)=0$, the remaining
+local sum over $a+1\le b\le 2a$ is $\sum_{i=0}^{a-1}r^{-i}$.
+For $0<v_r(u)<a$ there is one choice, contributing 1.
+At $v_r(u)=a$ there are two choices $b=0,1$, each contributing 1.
+The product is at most $(k+1)2^{\omega(u)}$ since $r_i\ge i+1$.
+Uniformly $\omega(u)=o(k)$ by $\omega(u)!\le u\le e^{\beta k}$.
+There are only $\exp(o(k))$ possible $u$: apply the divisor estimate
+of §2 with $T=\lceil e^{\beta k}\rceil$ and $m$ in place of $W$.
+This proves (10). It also shows every member of $\mathcal D$ omits
+only $o(k)$ primes of $m$, uniformly. Simply counting all conductors
+without the weight in (10) could lose a large factor from high powers.
+
+### Primes below the degree
+
+Write $S_d$ for the log weight through $n$ at $V_d$. We use the
+estimate **before** multiplying by $d/n$ in #1005 §2:
+$$
+ S_d\ll \frac nd R_d 2^{-\omega(d)}(k+1)+O(m^{1-\delta})              \tag{11}
+$$
+for an absolute $\delta>0$. Here are the details of the normalization.
+For a unit $x\bmod d$ put $f=\operatorname{ord}_d(x)$,
+$g=\operatorname{ord}_{R_d}(x)$ and $w=f/g$. The harmonic argument
+of #1005 §1 forces $pfw\le2n$ for $p\le n$ and $p\mid V_d$, $p\nmid n$.
+Odd valuation forces $f$ odd. On each class of local orders and lift
+depths use the integer discrepancy estimate (5) of that note and
+its upper sieve up to $\min(n,\lfloor2n/(fw)\rfloor)$.
+This uses [Bourgain, p. 351, Remarks (2)](https://comptes-rendus.academie-sciences.fr/mathematique/item/10.1016/j.crma.2007.01.019.pdf#page=3).
+For discrepancy exponent $\delta_0$ chosen in $(0,1/2)$, the error
+per class is $O((z^4m^{1-\delta_0}+z)\log n)$ for $z=\lfloor
+m^{\delta_0/8}\rfloor$, with only $m^{o(1)}$ classes. This already
+saves a fixed power **without** normalization. The main term is
+$$
+ \ll\frac n{\varphi(d)}
+       \sum_{x\bmod d\ {\rm unit},\ f\ {\rm odd}}\frac1{fw}.
+$$
+Over a fixed odd-order residue modulo $R_d$ the sum is
+$\frac{\gcd(g,W_d)}{g}\sum_{j\mid W_d/\gcd(g,W_d)}\varphi(j)/j^2$
+by the power map on the cyclic lift group. This is at most $k+1$
+by the same Euler product as in (10). There are at most
+$\varphi(R_d)2^{-\omega(d)}$ such residues and
+$\varphi(d)=W_d\varphi(R_d)$. The primes of $n$ cost at most $\log n$.
+This proves (11). Summing by (10) and $\omega(d)=k-o(k)$ proves the
+first half of (9), since $\tau(n)=m^{o(1)}$ and $k=o(\log m)$.
+
+### Primes above the degree
+
+Fix a testing conductor $e\in\mathcal D$. A prime $p$ counted via
+$e$ has $f=\operatorname{ord}_e(p)\le Y$. It has odd order at
+$k-o(k)$ primes of $e$ because it occurs oddly at some $V_d$ and
+both $d,e$ omit only $o(k)$ primes. Thus §2 applied at modulus $e$
+bounds the number of possible residues modulo $R_e$ by
+$R_e\exp(-(\log2-o(1))k)$: use any fixed proportion below one and
+then let it approach one. For $v=\gcd(f,W_e)$ there are
+$\exp(o(k))$ choices by the same small-divisor estimate.
+By #982 compression, fixing this pair of data puts $p$ in a single
+reduced residue class modulo $e/v$ with $p\le nY/v$.
+
+If $k>L^{1/3}$, each class contains at most $2(n/e)Y$ positive
+integers in the range and the log weight per prime is $O(L)=e^{o(k)}$.
+If $k\le L^{1/3}$ and $n/e\ge m^{1/4}$, use
+[Brun–Titchmarsh](https://link.springer.com/article/10.1007/s40993-022-00339-4#Sec3)
+instead. The ratio of cutoff to modulus is $(n/e)Y$ with logarithm
+at least $L/4$ and $(e/v)/\varphi(e/v)\le k+1$.
+The weight per class is therefore $\ll (k+1)(n/e)Y$.
+In both cases (10) yields (9) after summation over $e$.
+Finally when $k\le L^{1/3}$ and $n/e<m^{1/4}$, (4) at modulus $e$
+with $T=\lceil Y\rceil$, $C=\lfloor(n/e)Y\rfloor+1$ gives
+$m^{1/4}\exp(O(k^2+1))=m^{1/4+o(1)}$ integers per $e$. Even with
+$\tau(n)$ choices and log weights this is negligible. This completes (9).
+
+**Integer check.** The same script enumerates every divisor (including
+1 for this identity) of $m^2$ for every odd $3\le m\le19999$.
+It groups $(n/d)R_d$ by $u(d)$ and checks both the exact local product
+and its upper bound in (10) for all 57,216 groups.

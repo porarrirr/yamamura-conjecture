@@ -198,6 +198,79 @@ at most $X^{\eta/4}$. There are then at least $X^{1-\eta/4}-1$ different
 positive differences. Discarding $a<\sqrt X$ leaves at least $X^{1-\eta}$
 values for large $X$. This proves all four assertions.
 
+## 4. Simultaneous multipliers, including unbounded prime support
+
+The negative shift also permits a uniform extension of the claim. Fix
+$0<\beta<1/4$ and $0<\eta<1$. Keep the same $c$ small enough as above.
+For all sufficiently large $X$ there are at least $X^{1-\eta}$ distinct
+integers $2\sqrt X\le T_0\le X$ such that the following holds
+**simultaneously for every** pair of positive integers $u,v$ satisfying
+$
+ (u,78)=1,\qquad u\le(\log X)^\beta,\qquad
+ 3.02\le u^2/3^{2v}\le3.04.
+$
+Use $m=u\,3^{T_0-v}$ and $n=m^2$. Properties 1, 2 and 3 hold unchanged.
+Property 4 holds for
+$
+                      n/d\le c(\log X)/u^4 .                       \tag{3}
+$
+The range in (3) tends to infinity uniformly. For each $T_0$ these are
+distinct roots, by their 3-free parts. There are $\gg(\log X)^\beta$
+choices already for $v=\lfloor\log_3((\log X)^\beta/2)\rfloor$ by counting
+integers prime to 78 in the indicated interval. One may even require
+one such $u$ to contain **every prime** $5\le q\le c_\beta\log\log X$
+except 13. For sufficiently small $c_\beta>0$ their product is at most
+$(\log X)^{\beta/2}$ by the same Chebyshev bound. Multiples of this
+product with quotient 1 modulo 78 meet the interval for large $X$.
+
+To prove this take $T_0=Pv'$ from the positive box differences $v'$ in
+section 3. Discarding $T_0<2\sqrt X$ does not affect the claimed lower
+bound. The phases approximate $3^{2T_0}$ with the same errors for all
+multipliers. Multiplication by any number between 3.02 and 3.04 puts
+the factors $D_p$ strictly between 3 and $40/13$ since
+$3.02/1.005>3$ and $3.04\cdot1.005<40/13$.
+Also $13\nmid n$ and $3\mid n$. This proves the first three properties.
+
+For clarity, here are the changes in the proof for upper rows. Put
+$K=2(T_0-v)$, $d=l\,3^{K-r}$, $l\mid u^2$, $U=u^2 3^r$. Now
+$3^r\le n/d$ and $U\le c\log X$. For $p=3$ the digit is still one.
+If $p\mid u$, a reduced primitive root retains its component of order
+$3^{K-r}$. Its degree is at least $3^{K-r}/u^2$ by lifting the exponent,
+since $3^{v_3(p^2-1)}\le u^2$. This exceeds $b<p\le u$.
+
+At the remaining odd primes use $D,w,A,\sigma$ from section 2. Write
+$f=\operatorname{ord}_l(p)$, taking $f=1$ at $l=1$, and let
+$g=\gcd(w,f)$. There is no coprimality assumption on $3$ and $f$.
+The degree over $x^w$ is now $w'=w/g$ by taking the quotient
+$
+ \frac{\operatorname{lcm}(f,\epsilon w)}
+      {\operatorname{lcm}(f,\epsilon)},\qquad
+ \epsilon=1\text{ for }+,\quad \epsilon=2\text{ for }-.
+$
+Moreover $x^{w'}$ has order $lDg$ since $g\mid w$ and $3\nmid l$.
+Its degree is $\operatorname{lcm}(f,\epsilon g)=
+\operatorname{lcm}(f,\epsilon)$. Thus it generates the same field
+as $x^w$ and the orbit fills the **smaller** fibre over $x^{w'}$.
+
+When $w'>1$ the row argument gives $w'(w'+1)\le2b<2Ugw'$.
+Hence $w<2Ug^2$ and $b<2U^2g^2$. All of $b,w,g$ are bounded by fixed
+powers of $\log X$, so the same nonzero row resultant contradicts
+$\log p\gg\sqrt X$. When $w'=1$ we have $w=g\le l\le u^2$.
+For the minus sign $x^{p+1}$ has order dividing $lw$, so use $lw$
+in place of $l$ in the twisted reciprocal product. The Sylvester matrix
+has size $O(lwb)$ and the entry bound is $(bL_b)^{lw}$, still giving
+$\log p=O((lw)^2 b^2\log(2b))$ and the same contradiction.
+
+Finally let $w'=1$ and $\sigma=1$. Put $w=3^j$. Then
+$p=1+A3^{K-r-j}$ with $A\le Uw/2<2\cdot3^{2v+r+j}$.
+Remove $3^s$ from $A$ as before. Put $h=2v+r+j-s>0$,
+$t=K-r-j+s$ and $z=3^h+A/3^s$. Since $u^2/3^{2v}\ge3.02$,
+$
+ z\le 3^{2v+r+j}+Uw/2\le u^2 3^r w\le u^4(n/d)\le c\log X .
+$
+Now $\varphi(z)\mid P\mid2T_0=h+t$ so the same proper divisor
+argument applies. This proves the uniform assertion.
+
 ## Checks and scope
 
 Run `python3 Yamamura/Research/check_ternary_47.py` (CPython 3.12.16,

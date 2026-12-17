@@ -89,6 +89,16 @@
       "linked": [],
       "evidence": "[47 倍の 3 冪での全積と上位導手](research/strategies/ternary-47-band.md)"
     },
+    "ternary47-simultaneous": {
+      "title": "同一の指数の選択で、素因数の種類が無制限の倍率にも全積の奇付値と上位導手の制限を拡張",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "ternary47-family"
+      ],
+      "linked": [],
+      "evidence": "[47 倍の 3 冪での全積と上位導手](research/strategies/ternary-47-band.md)"
+    },
     "odd-residual-witness": {
       "title": "残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件）",
       "issue": 1,

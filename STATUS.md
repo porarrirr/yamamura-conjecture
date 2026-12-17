@@ -27,6 +27,7 @@
 | 3 \| n、13 ∤ n、先頭二桁が 3,0（13 進、最高冪の指数は2以上）なら全導手積の13進付値は1 (`ternary47-digit`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [47 倍の 3 冪での全積と上位導手](research/strategies/ternary-47-band.md) | `ternary47-contact` (予定) |
 | m = 47·3^a の指数合同から、47 の因子を含む上位導手でも次数以下の全素因数を除く (`ternary47-upper`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [47 倍の 3 冪での全積と上位導手](research/strategies/ternary-47-band.md) | `ternary47-composite` (予定) |
 | 47 倍の 3 冪で第3四分区間、増大する第2帯域検査の回避、全積の奇付値、上位導手の制限を同時に得る (`ternary47-family`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [47 倍の 3 冪での全積と上位導手](research/strategies/ternary-47-band.md) | `ternary47-digit` (予定), `ternary47-upper` (予定) |
+| 同一の指数の選択で、素因数の種類が無制限の倍率にも全積の奇付値と上位導手の制限を拡張 (`ternary47-simultaneous`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [47 倍の 3 冪での全積と上位導手](research/strategies/ternary-47-band.md) | `ternary47-family` (予定) |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |
 | 全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値 (`odd-residual-iff`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_iff_residual` | — |

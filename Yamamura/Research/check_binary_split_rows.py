@@ -158,9 +158,50 @@ def check_seed(k, limit):
         assert rank(complete) == 3 * (k - 1) + 1
 
 
+def mixed_patterns():
+    # Auxiliary signs only, with no restriction on the leading band here.
+    k = 16
+    n = 101 ** 2 * 3 ** k
+    assert 3 * 3 ** 8 < 2 * 101 ** 2 and 4 * 101 ** 2 < 7 * 3 ** 8
+    seen = set()
+    count = 0
+    for p in primes(852427):
+        if p % 9 != 1 or p % 27 == 1:
+            continue
+        full = 3 * (pow(2, n, p) + 1) % p
+        if not full:
+            continue
+        z = ninth_root(p)
+        x = pow(2, 3 ** (k - 2), p)
+        values = []
+        previous, old_atom = [1, 1, 1], 1
+        for a in (1, 101, 101 ** 2):
+            # Product over all a-th roots, followed by primitive extraction.
+            u = pow(x, a, p)
+            triple = []
+            for i in (1, 2, 4):
+                v = pow(z, i * a, p)
+                triple.append((u + v) * (u + pow(v, -1, p)) % p)
+            primitive = [v * pow(w, -1, p) % p for v, w in zip(triple, previous)]
+            y = pow(2, a * 3 ** (k - 1), p)
+            atom = (y * y - y + 1) % p
+            assert atom and primitive[0] * primitive[1] * primitive[2] % p == (
+                atom * pow(old_atom, -1, p) % p)
+            previous, old_atom = triple, atom
+            values.extend(primitive)
+        count += 1
+        bits = [int(pow(v, (p - 1) // 2, p) == p - 1) for v in values + [3, full]]
+        for shift in range(3):
+            row = [bits[3 * a + (i + shift) % 3] for a in range(3) for i in range(3)]
+            seen.add(tuple(row + bits[9:]))
+    assert count == 7522 and len(seen) == 2 ** 11
+    print("mixed auxiliary primes, sign patterns", count, len(seen))
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("assertions are required")
     small_checks()
+    mixed_patterns()
     check_seed(174, 800000)
     check_seed(302, 1000000)

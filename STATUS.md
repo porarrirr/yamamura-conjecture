@@ -32,6 +32,7 @@
 | 3 の倍数の奇数根で 7 が第2帯域に入れば非平方性と対称群を得る (`ternary-seven`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.TernaryShift.seven` | — |
 | 指定次数の小さい導手で完全分解素数上の奇付値を分離する無条件の評価 (`binary-split-pointwise`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と検算](research/strategies/binary-split-rows.md) | `split-matching` (予定), `split-companions` (予定) |
 | 次数 3ᴷ だけで実円分体の共役および有理ノルムの次数超の階数を任意に大きくする (`ternary-oriented-rank`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と検算](research/strategies/binary-split-rows.md) | `split-norm` (予定), `ternary-move` (予定), `ternary-seven` (予定) |
+| 3ᴷ と 101²·3ᴷ の各系列で任意の固定段数の最上層を次数超で独立にし、全積と両端の符号を全通り実現する指数を有界間隔で得る (`ternary-top-patterns`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案 §8 と検算](research/strategies/binary-split-rows.md) | `split-norm` (予定), `ternary-move` (予定) |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |
 | 全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値 (`odd-residual-iff`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_iff_residual` | — |

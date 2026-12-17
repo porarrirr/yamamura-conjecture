@@ -151,6 +151,17 @@
       "linked": [],
       "evidence": "[証明案と検算](research/strategies/binary-split-rows.md)"
     },
+    "ternary-top-patterns": {
+      "title": "3ᴷ と 101²·3ᴷ の各系列で任意の固定段数の最上層を次数超で独立にし、全積と両端の符号を全通り実現する指数を有界間隔で得る",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "split-norm",
+        "ternary-move"
+      ],
+      "linked": [],
+      "evidence": "[証明案 §8 と検算](research/strategies/binary-split-rows.md)"
+    },
     "odd-residual-witness": {
       "title": "残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件）",
       "issue": 1,

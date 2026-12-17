@@ -2,7 +2,7 @@
 
 Paper proofs for [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871)
 under [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1).
-The Lean scope is specified in §8. Both main results below are unconditional.
+The Lean scope is specified in §9. The results below are unconditional.
 
 Write $A_n=L_n(1+\sum_{i=1}^n X^i/i)$, $L_n=\operatorname{lcm}(1,\ldots,n)$,
 $R_d=\operatorname{Res}(\Phi_d,A_n)$ for $1<d\mid n$, and
@@ -69,9 +69,19 @@ though the compositeness argument requires a later exponent larger than
 twice every offset. Section 7 also gives $a=0$, $r=299$, $t=2$ by
 finite computation and a recurrence.
 
-These two results address different quantifiers. The first applies
+**The highest levels.** Section 8 removes the offset for any fixed
+$r,t$, without the quantitative count of §6. It also gives a single
+mixed tower $101^2 3^K$ with all $3r$ conductors in its highest $r$
+ternary levels independent above the degree, even with an arbitrary
+prescribed finite set of primes in the first band. All patterns of
+second-band signs for the high conjugates, a fixed lower block and
+the whole product occur together at each constructed degree.
+
+These results address different quantifiers. The first applies
 even to a residual input satisfying (1). Every degree in the second
-result is detected at seven, hence lies outside the residual set.
+result is detected at seven. The degrees in §8 also have a witness,
+possibly beyond any prescribed bound. Both families lie outside the
+residual set.
 
 ## 2. Prime ideals in fixed relative intervals
 
@@ -470,7 +480,220 @@ the corresponding numbers are 171 and 513. The first return only
 sets the new origin for the divisibility tests. The claim above
 the degree concerns the final returns, not the original finite matrices.
 
-## 8. Verification boundary and remaining goal
+## 8. Starting at the highest conductor, including mixed conductors
+
+The offset in §5 is unnecessary for **fixed** block lengths. We give
+a different argument, without a quantitative bound on the first return.
+It can simultaneously prescribe the signs of the whole product and a
+fixed lower block. It does not require any unproved independence of
+three or more phases.
+
+**Claim.** Fix $c=1$ or $101$, and fix $r,t\ge1$, $s\ge0$ and a bound
+$B\ge7$. Put $n=c^2 3^K$ and use the same $F,E,Q,h_+$ as in §5.
+Use the following list in $F$, with the last two types rational:
+
+1. all $h_+$ conjugates of the relative norm of $A_n(\zeta_D)$ to
+   $F$ for each $D=a3^{K-J}$, $a\mid c^2$, $0\le J<r$,
+2. $R_d$ for all $d>1$ dividing $c^2 3^s$,
+3. $W$.
+
+There is a bounded-gap set of positive even $K$ in the strict third
+dyadic quarter with all the following properties.
+
+* Every binary sign pattern of the list occurs at a degree-one place
+  above a prime $p>B$ with $v_3(p-1)=t$ in the second band. All entries
+  are units there. In particular the discriminant is nonsquare and the
+  group is symmetric.
+* The whole list is independent on prime-ideal valuation parities
+  above $p>\kappa_t\log n$ for a constant $\kappa_t>0$. The first part
+  alone is independent above **$p>n$**, with the primes split in $E$.
+  In both assertions we can instead use rational valuations with one
+  $R_D$ per orbit. Thus the top $r$ pure columns for $c=1$, or **all**
+  $3r$ columns in the top $r$ ternary levels for $c=101$, are independent
+  above the degree. The statement including $W$ also holds with $W$
+  replaced by the product of all intervening conductors.
+* For $c=1$ we can keep seven in the second band. For $c=101$ every
+  prime $p\le B$ is in the **first** band. In particular no second-band
+  witness need occur at any of those primes. The multiplier $101^2$
+  is independent of $r,t,s,B$.
+
+Here a band for $p$ always uses some positive power of $p$. This
+combines the pure-conductor support idea from #595 with the pairwise
+phase argument of
+[#702](https://github.com/porarrirr/yamamura-conjecture/blob/213ce6f1c9b418bfcd0dec3cc670595412f10bf4/research/strategies/exponent-density-six-exponentials.md).
+The sign patterns are on a recurrent family. This gives no uniform
+exception estimate of the kind studied in
+[#1012](https://github.com/porarrirr/yamamura-conjecture/pull/1012).
+
+### An exponent for computing signs
+
+Choose an even integer $K_*>2r+2t+s+20$ with the desired open conditions
+at two and seven for $c=1$, as in §5. For $c=101$ use the identity
+$$
+                 3/2<101^2 3^{-8}<7/4 .
+$$
+At the formal exponent $-8$ this puts the phase of $\log_p n$ strictly
+between $0$ and $\log_p2$ for every $p\le B$, and strictly inside
+the required quarter at two. Return close to this point by adding
+a sufficiently large even number to $-8$, taking $K_*$ large enough
+that every indicated band uses a positive power. The phase at three
+is constant. Write $n_*=c^2 3^{K_*}$.
+
+Compute an auxiliary list by replacing $A_n(X)$ with $2+X$ and $K$
+with $K_*$ everywhere, including in the whole product. This list is
+independent modulo squares in $E$. To see this, expand the last entry
+as the product over $1<d\mid n_*$ of $\Phi_d(-2)$. For a high index
+its factor is the product of the $h_+$ relative conjugates. There is
+at least one intermediate index, for instance $3^{s+1}$, so this
+expansion carries every nonzero binary choice to a nonzero choice of
+individual factors. For the largest active index greater than three,
+the primitive prime in §3 detects any active conjugate at a suitable
+place. For a rational factor that prime need only be unramified in
+$E$, which follows since it is not three. For the relative factors the
+inverse pairs partition the primitive roots, and the prime splits
+completely in the conductor field. If only index three remains,
+$\Phi_3(-2)=3$ is nonsquare in $E$: otherwise $\sqrt{-3}\in E$
+would give $i\in E$, impossible by ramification at two.
+
+For each pattern take primes of $E$ with this Frobenius sign vector in
+the extension adjoining the square roots of the auxiliary list. All
+patterns exist by the multiquadratic degree formula. Independently
+impose nonidentity Frobenius in $E(\zeta_{3Q})/E$, of degree three.
+These are now **fixed** fields. Ordinary Chebotarev (also the
+fixed-field case of Thorner–Zaman) supplies $\gg X/\log X$ distinct
+rational $p$ in $(X,2X)$ with such a degree-one place, since discarded
+higher residue degrees contribute $O(\sqrt X)$ and a rational prime
+gives at most $[E:\mathbb Q]$ places. Exclude primes dividing $6c$
+or any auxiliary entry and take $X>B$. Thus $v_3(p-1)=t$.
+
+Select finitely many such primes with places for each pattern as
+specified below. For each selected $p$ require $K-K_*$ divisible
+by the order of three modulo $(p-1)/3^t$, ignoring modulus one.
+Whenever $K>K_*$ and $2p^e<n<3p^e$, the sign vector is the chosen one.
+Indeed in the two-term reduction the scalar has even norm exponent,
+the monomial contributes one, and the $p^e$-power map fixes the
+residue field of $E$ at the selected place. For a high conductor $a3^j$, choose the primitive root as
+a product of compatible roots of order $3^j$ and $a$. With $z=\zeta_Q$
+the norm of $2+\zeta_{a3^j}$ down to $F$ is
+$$
+ \prod_{\operatorname{ord}\xi=a}
+       (2^{3^{j-t}}+z\xi)(2^{3^{j-t}}+z^{-1}\xi).
+$$
+In fact taking the norm over the lifts of $z$ raises $\xi$ to
+$3^{j-t}$, permuting those roots. The displayed expression is a
+polynomial in $2^{3^{j-t}}$ over $F$. At $j=K-J$ this argument is
+unchanged modulo $p$ from $j=K_*-J$ by `TernaryShift.move`.
+At each low conductor Frobenius simply permutes the primitive roots.
+For $W$ use $(2^n+1)/3$, with the same exponent transfer for $n$.
+All congruences concern the auxiliary factors, so one must still
+arrange the band at the chosen primes.
+
+### Removing the small primes in the high columns
+
+For a high index $D=a3^{K-J}$ the proof of §6 still applies. At two
+and three there is just one surviving monomial. If $p\equiv2\bmod3$
+the residue degree in the conductor field is even by restriction to
+the ternary part, including at $p=101$ if it ramifies. The residue
+degree in $F$ is odd. This eliminates all such primes from the parity
+of the relative norm. For $p\equiv1\bmod3$ put $b=v_3(p-1)$,
+$w=3^{\max(0,K-J-b)}$ as before. Since
+$3\nmid\varphi(a)$ for $a=1,101,101^2$, the powers of Frobenius fixing
+the $a$-part still cycle through the entire orbit of size $w$ on the
+ternary part. Hence the zeros contain all the roots of
+$X^w-\alpha^w$. The row argument works over the algebraic closure
+whether or not $\alpha^w$ belongs to the prime field.
+
+If $p=1+A3^b\le n$, then $kA<c^2 3^l$ with $l=K-b$ and $A\ge2$.
+It follows that
+$$
+     w^2\le 2k<c^2 3^l\le c^2 3^J w,\qquad
+     -\log_3(c^2)<l<2J+\log_3(c^2).
+$$
+Thus for $|l|\le 2r+10$ and $1\le A<c^2 3^l$ add the order of three
+modulo $1+A3^{K_*-l}$ to the required divisibilities of $K-K_*$.
+As in §6 every candidate is then composite. For $p>n$, $w^2\le n$
+forces $b\ge K/2-J-\log_3 c$, so the surviving primes split in
+$E$ for large $K$. These extra conditions do not depend on the
+places chosen for signs.
+
+### Simultaneous bands
+
+Write $K=K_*+Mu$ where $M$ is any even common multiple of the
+required orders. The following bounds are for $u=1,2,\ldots$ with
+$M$ fixed. The original open conditions on the small primes hold
+with lower density at least $\eta>0$ **independent of $M$**. Indeed
+a return within a fixed small box around zero in the coordinates
+$Mu\log_p3\bmod1$ suffices. Partition the torus into $L$ smaller
+boxes so that every difference within a box is such a return.
+Among the first $N$ points at least $N/L$ occupy one box. Subtract
+the first index there from each later index in that box to obtain
+at least $N/L-1$ distinct positive returns through $N$.
+
+For $p> \max(B,101)$ put $\alpha_p=\log_p3$. Each prime has at
+most one other prime $q$ for which $1,\alpha_p,\alpha_q$ are
+rationally dependent. Otherwise take $p$ and two distinct partners.
+For each partner write $\alpha_q=a\alpha_p+b$ with rational
+$a\ne0,b$. Then $\alpha_p\log q=(\log3-b\log q)/a$. The six
+exponentials obtained from $1,\alpha_p$ and the three logarithms
+of primes would all be algebraic, contradicting the
+[six exponentials theorem](https://mathworld.wolfram.com/SixExponentialsTheorem.html).
+The two sets are separately independent by unique factorization.
+
+Let $P$ be the number of patterns. For each pattern choose a finite
+pool of distinct test primes without dependent pairs, disjoint from
+the other pools, with
+$$
+                  \mu=\sum_p\frac{\log(3/2)}{\log p}>2P/\eta .
+$$
+The Chebotarev lower bound above allows this, since deleting one
+endpoint per dependent pair costs at most half the primes. We choose
+the pools **before** fixing $M$. For every such $M$ the phases
+$\log_p n_*+Mu\alpha_p\bmod1$ are individually and pairwise
+equidistributed. Indeed the average of any nonconstant Fourier
+character tends to zero by the geometric sum formula. This applies
+to intervals by approximation. Membership in
+$(\log_p2,\log_p3)$ is exactly the second band for large $u$.
+
+In each pool the number of hits therefore has limiting mean $\mu$
+and limiting variance at most $\mu$, by expanding its square. The
+upper density of no hit is at most $1/\mu$. Summing over the $P$
+pools costs less than $\eta/2$. Thus there are arbitrarily large
+$u$ with all the desired conditions. Choose one such $u$ and keep
+one hit per pattern. Small returns at these finitely many coordinates
+and the initial small-prime coordinates have bounded gaps, giving
+the claim on signs. We did not condition a pairwise distribution
+on the small primes.
+
+### From signs to valuations
+
+Unit signs at the chosen places give independence in $F^\times/F^{\times2}$.
+Every product in the list is a square unit modulo every degree-one
+prime of $F$ above a prime in the first interval of §3, for large $K$.
+Indeed the scalar has even exponent and the primitive roots pair
+with inverses. If its odd valuations were all above $p\le\kappa_t\log n$,
+then (3) and $\sum_{p\le x}\log p=O(x)$ would imply (2) for its
+quadratic extension of $F$, for small enough $\kappa_t$. A first-band
+inert place contradicts this as in §3. For the high columns, the
+exclusion just proved improves the cutoff to $n$. Taking orbit
+products preserves independence. For the rational version, an odd
+valuation in $F$ of a rational integer forces an odd rational
+valuation below it. Replacing $W$ by the intervening product merely
+adds all the other columns to its column in binary arithmetic.
+Finally a negative sign for $W$ is a second-band witness because
+$(2^n+1)/3$ and $3(2^n+1)$ differ by a square. This proves the claim.
+
+**Finite check of the auxiliary signs.** At $c=101$, $K_*=16$, $t=2$
+take just $J=0$, the three values of $a$, and the two rational entries
+$R_3,W$. The script finds all $2^{11}=2048$ patterns by $p=852427$
+among 7522 usable primes with $v_3(p-1)=2$, allowing the three
+orientations per prime. It computes the mixed values by dividing the
+products for all $101^\nu$-th roots by those for all $101^{\nu-1}$-th
+roots. It checks the product over the three orientations against the
+rational cyclotomic value separately. This checks the auxiliary
+formulas only. The bound on $K_*$ for the progression, the simultaneous
+bands and above-degree independence are not inferred from this example.
+
+## 9. Verification boundary and remaining goal
 
 * [BinarySplitRows.lean](../../Yamamura/Research/BinarySplitRows.lean)
   proves annihilation of periodic rows, closure of the output, the
@@ -500,6 +723,6 @@ python3 scripts/verify.py --report .lake/split.json
 The unresolved step is to force an odd **rational** valuation of $W$
 at each prescribed residual root. On a pure tower even a high rank
 in a block permits its entire sum to be canceled by the complementary
-block. The separate full-product test at seven does not apply to
-a residual root. For a general root the matched labels in §4 could
+block. The full-product tests at seven or at the primes in
+§8 do not apply to a residual root. For a general root the matched labels in §4 could
 also be paired within the same conductor.

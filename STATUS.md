@@ -22,6 +22,12 @@
 | 正整数 a,b,r,s で a²r b²s が非平方 ⇔ r,s を最大公約数で割った少なくとも一方に奇付値がある (`residual-parity`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ResidualParity.residual_criterion` | — |
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
+| 位数 r の元に対し中央区間の指示関数のフーリエ係数が非零 (`jacobi-pulse-coeff`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.JacobiPulse.pulse_coeff` | — |
+| 短い周期と周期 r を持つ列の和から中央区間を分離 (`jacobi-pulse-separation`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.JacobiPulse.pulse_not_sum` | `jacobi-pulse-coeff` (参照確認済み) |
+| 任意の異なる奇数 d > 3 のヤコビ記号列は同時に独立 (`odd-jacobi-period`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と仮定](research/strategies/odd-cyclotomic-period.md) | `jacobi-pulse-separation` (予定) |
+| 第2帯域で全ての導手 d > 2 の整数終結式を Φ_d(−2) に還元 (`atom-residue`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.AtomTransfer.residue` | — |
+| 第2帯域で非平方の補助部分積から実際の導手部分積の非平方性を導く (`atom-transfer`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.AtomTransfer.transfer` | `atom-residue` (参照確認済み) |
+| 指定次数での複数導手の同時符号と階数（増大する集合には一様評価を仮定） (`odd-simultaneous-signs`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と仮定](research/strategies/odd-cyclotomic-period.md) | `odd-jacobi-period` (予定), `atom-transfer` (予定) |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |
 | 全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値 (`odd-residual-iff`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_iff_residual` | — |

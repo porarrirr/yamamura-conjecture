@@ -40,6 +40,134 @@
       "depends_on": [],
       "linked": []
     },
+    "shared-dense": {
+      "title": "任意の線形条件下で非零成分を多く残す係数空間を構成",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OverlappingCauchyRows",
+      "declaration": "Yamamura.Research.OverlappingCauchyRows.dense_kernel"
+    },
+    "shared-mixed": {
+      "title": "分母が重なる場合にも混合項の分母の積を除去",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OverlappingCauchyRows",
+      "declaration": "Yamamura.Research.OverlappingCauchyRows.mixed_dvd"
+    },
+    "shared-auxiliary": {
+      "title": "全シフトの分母を一括して消去する双一次式を線形条件の下で構成",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "shared-mixed"
+      ],
+      "linked": [
+        "shared-mixed"
+      ],
+      "module": "Yamamura.Research.OverlappingCauchyRows",
+      "declaration": "Yamamura.Research.OverlappingCauchyRows.auxiliary"
+    },
+    "shared-eliminate": {
+      "title": "多項式係数で主列を消去し、残りの列の次数を制限",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OverlappingCauchyRows",
+      "declaration": "Yamamura.Research.OverlappingCauchyRows.eliminate"
+    },
+    "shared-power-budget": {
+      "title": "平方長で非零点数の下限に使うパラメータの一様検証",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OverlappingCauchyRows",
+      "declaration": "Yamamura.Research.OverlappingCauchyRows.square_parameters"
+    },
+    "shared-threshold": {
+      "title": "残余下限から各組に102点を残すための数値条件",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OverlappingCauchyRows",
+      "declaration": "Yamamura.Research.OverlappingCauchyRows.threshold_parameters"
+    },
+    "shared-shift-rank": {
+      "title": "一つの関係の多項式倍が全て消えるときの像の次元を制限",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OverlappingCauchyRows",
+      "declaration": "Yamamura.Research.OverlappingCauchyRows.shifted_rank"
+    },
+    "shared-shift-dense": {
+      "title": "多項式倍の消滅から非零成分の多い行を同時に選択",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "shared-shift-rank",
+        "shared-dense"
+      ],
+      "linked": [
+        "shared-shift-rank",
+        "shared-dense"
+      ],
+      "module": "Yamamura.Research.OverlappingCauchyRows",
+      "declaration": "Yamamura.Research.OverlappingCauchyRows.shifted_dense"
+    },
+    "shared-cauchy": {
+      "title": "異なる評価点と極からなる正方コーシー行列の核は自明",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OverlappingCauchyRows",
+      "declaration": "Yamamura.Research.OverlappingCauchyRows.cauchy_kernel"
+    },
+    "shared-fibre-support": {
+      "title": "次数 q² より大きい標数で各 q 乗像ごとに q の 2/3 乗規模の非零点を残す",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "shared-dense",
+        "shared-auxiliary",
+        "shared-eliminate",
+        "shared-power-budget",
+        "shared-threshold"
+      ],
+      "linked": [],
+      "evidence": "[平行移動と極の計数](research/strategies/overlapping-cauchy-rows.md)"
+    },
+    "shared-parent-inverse": {
+      "title": "全ての親で共通に使える調和係数行列の左逆と全導手の行列の縮小",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "shared-fibre-support",
+        "shared-shift-dense",
+        "shared-cauchy"
+      ],
+      "linked": [],
+      "evidence": "[高次の係数と左逆](research/strategies/overlapping-cauchy-rows.md)"
+    },
+    "shared-integral-groups": {
+      "title": "次数以下の素数と重根を含め全導手を組ごとに整数行列で縮小",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "shared-parent-inverse",
+        "shared-cauchy"
+      ],
+      "linked": [],
+      "evidence": "[標数ごとの階数と整数行列](research/strategies/overlapping-cauchy-rows.md)"
+    },
     "odd-residual-witness": {
       "title": "残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件）",
       "issue": 1,

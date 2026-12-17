@@ -22,6 +22,18 @@
 | 正整数 a,b,r,s で a²r b²s が非平方 ⇔ r,s を最大公約数で割った少なくとも一方に奇付値がある (`residual-parity`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ResidualParity.residual_criterion` | — |
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |
+| 任意の線形条件下で非零成分を多く残す係数空間を構成 (`shared-dense`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.OverlappingCauchyRows.dense_kernel` | — |
+| 分母が重なる場合にも混合項の分母の積を除去 (`shared-mixed`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.OverlappingCauchyRows.mixed_dvd` | — |
+| 全シフトの分母を一括して消去する双一次式を線形条件の下で構成 (`shared-auxiliary`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.OverlappingCauchyRows.auxiliary` | `shared-mixed` (参照確認済み) |
+| 多項式係数で主列を消去し、残りの列の次数を制限 (`shared-eliminate`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.OverlappingCauchyRows.eliminate` | — |
+| 平方長で非零点数の下限に使うパラメータの一様検証 (`shared-power-budget`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.OverlappingCauchyRows.square_parameters` | — |
+| 残余下限から各組に102点を残すための数値条件 (`shared-threshold`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.OverlappingCauchyRows.threshold_parameters` | — |
+| 一つの関係の多項式倍が全て消えるときの像の次元を制限 (`shared-shift-rank`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.OverlappingCauchyRows.shifted_rank` | — |
+| 多項式倍の消滅から非零成分の多い行を同時に選択 (`shared-shift-dense`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.OverlappingCauchyRows.shifted_dense` | `shared-shift-rank` (参照確認済み), `shared-dense` (参照確認済み) |
+| 異なる評価点と極からなる正方コーシー行列の核は自明 (`shared-cauchy`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.OverlappingCauchyRows.cauchy_kernel` | — |
+| 次数 q² より大きい標数で各 q 乗像ごとに q の 2/3 乗規模の非零点を残す (`shared-fibre-support`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [平行移動と極の計数](research/strategies/overlapping-cauchy-rows.md) | `shared-dense` (予定), `shared-auxiliary` (予定), `shared-eliminate` (予定), `shared-power-budget` (予定), `shared-threshold` (予定) |
+| 全ての親で共通に使える調和係数行列の左逆と全導手の行列の縮小 (`shared-parent-inverse`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [高次の係数と左逆](research/strategies/overlapping-cauchy-rows.md) | `shared-fibre-support` (予定), `shared-shift-dense` (予定), `shared-cauchy` (予定) |
+| 次数以下の素数と重根を含め全導手を組ごとに整数行列で縮小 (`shared-integral-groups`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [標数ごとの階数と整数行列](research/strategies/overlapping-cauchy-rows.md) | `shared-parent-inverse` (予定), `shared-cauchy` (予定) |
 | 残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件） (`odd-residual-witness`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 未解決 | — | `odd-prime-witness` (予定), `odd-composite-witness` (予定) |
 | 奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認 (`odd-prefix`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_prefix` | — |
 | 全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値 (`odd-residual-iff`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.OddSquare.symmetric_iff_residual` | — |

@@ -23,6 +23,11 @@ The constant term of $F_n$ is 1 throughout.
   among the nontrivial divisors of $n$. Up to weight $o(q)$, all their
   common prime factors through $n$ have order between
   $q^{1/2-\epsilon}$ and $q^{2/3+\epsilon}$ modulo $q$.
+* **Paper (§§5–6).** For every $1\le j<p$, if $G$ counts the distinct
+  $d$-th roots of unity at which $H_j$ vanishes in characteristic $p$,
+  then $G^4<2^{16}d^2j$. Thus for $p\le q^2$ dividing $R_q(q^2)$,
+  $\operatorname{ord}_q(p)<16q^{3/4}$ with no exceptional set. This
+  also gives a second proof of the $2/3$ threshold for fixed $b$.
 
 No section assumes RH or GRH. All estimates are for a specified root, with
 no averaging over roots. The problem of finding an odd valuation in the
@@ -262,7 +267,216 @@ example of sufficient hypotheses is given in
 [#980, §2](https://github.com/porarrirr/yamamura-conjecture/blob/b09c40e6a302397c0f37b53483b5ba50bac5db0f/research/strategies/mixed-cofactor-cut.md).
 Nothing in (5) or (7) assumes this additional input.
 
-## 5. Reproduction and scope
+## 5. A pointwise bound by selecting shifts
+
+We now give a second argument. It strengthens the pointwise bound in
+[#985, §5](https://github.com/porarrirr/yamamura-conjecture/blob/05f597e6a32f16b5d1526d9909542dac9613aade/research/strategies/weighted-harmonic-orbits.md).
+The selection and independence arguments in this section are **paper
+proofs**. The separation hypothesis of the Lean theorem in §1 is
+stronger than the one used here.
+
+**Claim.** Let $1\le j<p$, $p$ prime, $d\ge1$. In an algebraic closure
+of $\mathbb F_p$, let $G$ be the number of **distinct** solutions of
+$X^d=1,\ H_j(X)=0$, including 1 if applicable. Then
+$$
+                        G^4<2^{16}d^2j.                         \tag{8}
+$$
+No restriction on $d\bmod p$ is needed. We use two facts. First,
+spacing by $A$ already gives independence when the initial interval
+has few shifts and $j$ is sufficiently large. Second, when the shifts
+are crowded, the number of conditions after reduction modulo $X^d-1$
+decreases along with the number of usable shifts.
+
+### 5.1. Independence in a short interval
+
+Let $A,L,E$ be positive integers, $L<p$, and $\mathcal S$ a finite set
+of nonnegative shifts with pairwise distances at least $A$. Suppose any
+half-open interval of length $j$ contains at most $E$ shifts. Put $T_0=EL$.
+If
+$$
+       T_0(A-1)+T_0(T_0-1)/2 < K=j-A,                           \tag{9}
+$$
+then all $X^t(1-X)^i H_j^k$ with $t\in\mathcal S$, $0\le i<A$,
+$0\le k<L$ are independent over $\mathbb F_p$.
+
+Suppose a nontrivial linear combination vanishes. At each shift write its
+coefficient as a polynomial in a formal variable $Y$, with coefficients
+in $\mathbb F_p[X]$ of degree $<A$. The powers of $1-X$ form a basis for
+these coefficients. Remove zero blocks and divide by $X^{t_0}$ for the
+least remaining shift. Retain just the offsets $s=t-t_0<K$. There are
+at most $E$ of them, including 0. We obtain
+$$
+   \sum_s X^s P_s(X,H_j)=0\bmod X^K,\qquad
+   P_s(X,Y)=\sum_{k=0}^{c_s} P_{sk}(X)Y^k,\quad P_{s c_s}\ne0 .
+$$
+Put $T=\sum_s(c_s+1)\le T_0$. Form rows indexed by $r=0,1,\ldots$
+by concatenating the coefficients in $Y$ of
+$$
+ \nabla_s^r P_s,\qquad
+ \nabla_s=X(1-X)\partial_X+s(1-X)+X\partial_Y .
+$$
+Every row annihilates the column $(X^s H_j^k)_{s,k}$ modulo $X^K$.
+Indeed $\Theta$ preserves the ideal $(X^K)$ and the discrepancy in
+differentiating $H_j$ has a factor $X^{j+1}$. The row entries have
+$X$-degree at most $A-1+r$.
+
+**Rank of the first $T$ rows.** Work over $k_0=\mathbb F_p(X)$.
+For the rank argument only, multiply the columns in block $s$ by $X^s$.
+The rows are now successive iterates of the same operator
+$\nabla=\Theta+X\partial_Y$ applied blockwise to $(X^s P_s)_s$.
+Their span $W$ is stable under $\nabla$ by the product rule. The
+first dependence would make the preceding span stable as well, so it
+suffices to prove $\dim W=T$.
+
+Number entries in each block by depth $\ell$ from the top, so depth
+$\ell$ denotes the coefficient of $Y^{c_s-\ell}$ when $c_s\ge\ell$.
+The projection to depth 0 is onto. Indeed the top entries of row $r$
+are $\Theta^r(X^sP_{s c_s})$. Their initial orders $m_s$ at $r=0$
+belong to disjoint intervals $[s,s+A-1]$ below $p$. Divide each such
+column by $X^{m_s}$ and evaluate at 0. The first as many rows as
+blocks give the Vandermonde matrix $(m_s^r)_{r,s}$ times invertible
+column scalars.
+
+Let $W_\ell$ consist of vectors in $W$ vanishing at all depths $<\ell$.
+It is stable under $\nabla$. Assume its projection to depth $\ell$ is
+onto. The projection of $W_{\ell+1}$ to depth $\ell+1$ is stable under
+ordinary differentiation, since there $\nabla$ acts by $\Theta$ and
+$X(1-X)$ is invertible in $k_0$. If this projection were proper, its
+annihilator would contain a nonzero vector $z$ with $z'=0$. In fact
+the annihilator is stable under differentiation by the product rule.
+In a reduced row echelon basis the derivative of each basis vector
+has every pivot entry zero, so must vanish. This uses no assertion
+that the constants in $k_0$ are just $\mathbb F_p$.
+
+Choose an index $i$ with $z_i\ne0$. Lift the unit vector at $i$ at
+depth $\ell$ to $W_\ell$ and denote its next entries by $b_s$.
+Applying $\nabla$ gives a vector in $W_{\ell+1}$ with next entries
+$\Theta b_s+X(c_i-\ell)\delta_{is}$. Pair with $z$ and divide to get
+$$
+       \left(\sum_s b_s z_s/z_i\right)'=-\frac{c_i-\ell}{1-X}.
+$$
+This is impossible. A derivative of a rational function has zero
+residue at 1 by Laurent expansion, whereas $1\le c_i-\ell<L<p$.
+This proves surjectivity at every depth and hence full rank.
+
+The determinant of the first $T$ **unscaled** rows is therefore nonzero.
+Its degree is at most $T(A-1)+T(T-1)/2<K$. Multiplying the congruences
+by the adjugate shows it is divisible by $X^K$, using the component
+$s=k=0$ of the column, which is 1. This contradiction proves independence.
+
+### 5.2. Keeping enough coefficients
+
+Suppose (8) fails. Write $x=d/G,\ y=j/G,\ z=xy$. Then $x,y\ge1$,
+$j\ge2^{16}z^2$ and $G=j/y\ge2^{16}$. Take
+$$
+ B=L=\lceil12x\rceil,\quad E=\lceil16y\rceil,\quad
+ D=\lceil41z\rceil,\quad A=4D .
+$$
+In particular $L,D<p$. From the **set** of distinct integers
+$b'j+ud$ with $0\le b'<B,\ 0\le u<E$, repeatedly keep the least
+remaining $t$ and remove everything in $[t,t+A)$. Denote the kept
+set by $\mathcal S$, of size $P$. Its spacing is at least $A$, and
+each half-open interval of length $j$ contains at most $E$ elements
+by fixing $u$. We have $EL\le221z$ and $A\le168z$. Thus
+$$
+ (EL)(A-1)+(EL)(EL-1)/2 + A
+ \le (221\cdot168+221^2/2+168)z^2 < 2^{16}z^2\le j .
+$$
+By §5.1 there are $ALP$ independent terms available.
+
+Let $Q$ be the monic product of the distinct linear factors from the
+solutions except 1. It is defined over $\mathbb F_p$ by Frobenius
+stability, has degree at least $G-1$ and divides $X^d-1$ and $H_j$.
+Choose one original pair $(b',u)$ for each kept $t$. As in §1, modulo
+$Q$ all iterates of orders $0\le r<D$ have support in the residue set
+$$
+ \mathcal R=\{i+b''j\bmod d:0\le i<A+D,\ 0\le b''<2B\}.
+$$
+Here we bound the dimension by the number of residues, since $X^d=1$.
+Write $\mathcal R_0$ for the restriction $b''<B$. Then
+$\mathcal R=\mathcal R_0\cup(Bj+\mathcal R_0)$.
+
+For each distinct residue in $\mathcal R_0$ fix one representation
+$i+b''j$. The $E|\mathcal R_0|$ integers $i+b''j+ud$ are all distinct,
+since different base residues remain different modulo $d$, and varying
+$u$ for one base gives distinct integers. By the greedy covering, all
+these integers lie in the union of $[t,t+2A+D)$ over the $P$ kept
+shifts. Therefore
+$$
+ E|\mathcal R|\le 2P(2A+D),\qquad
+ D|\mathcal R|\le \frac{9 D}{2 E} A P < ALP .
+$$
+Indeed $9D/2\le189z<192z\le EL$. A nonzero combination $\Psi$ thus
+satisfies $Q\mid\Theta^r\Psi$ for all $0\le r<D$. Apply the multiplicity
+argument of §1 to each irreducible factor of $Q$. We obtain
+$$
+ \begin{aligned}
+ D(G-1)&\le\deg\Psi\le A-1+2(B-1)j+(E-1)d\\
+       &<168z+40zG .
+ \end{aligned}
+$$
+But $D(G-1)\ge41z(G-1)$ and $G>209$. This proves (8).
+
+## 6. Arithmetic consequences of (8)
+
+For $p\le n$ dividing $R_d(n)$ and $p\nmid d$, §1 places the whole
+Frobenius orbit of degree $g$ among the $G$ roots of §5, hence
+$g^4<2^{16}d^2j$. If $n=q^2$ and $d=q$ for an odd prime $q$, then
+$p=q$ is excluded by the monomial reduction. Every other such prime
+satisfies $j<q$, so
+$$
+                  \operatorname{ord}_q(p)<16 q^{3/4}.           \tag{10}
+$$
+For comparison, the pointwise exponent in #985 is $4/5$ with a
+logarithmic factor. Here no exceptions are needed even for even
+valuations.
+
+For $n=b^2q^2$ and $d=qe$ as in §3, fixing $b$ and taking $p\nmid bq$,
+(8) gives $f^4<2^{16}b e^2 q^3$ and
+$p\le n/j<2^{16}n d^2/f^4$. For a fixed $f\mid q-1$ there are at most
+$f$ possible residue classes modulo $q$. Thus the count at order $f$
+is at most
+$$
+                 f+2^{16}b^2 e^2 q^3/f^3.
+$$
+For $f\ge q^{2/3+\epsilon}$ this is $O_b(q^{3/4}+q^{1-3\epsilon})$.
+Summation over the orders and $e$ proves the fixed-$b$ conclusion of
+§3 again, even after weighting by $\log p$. The primes dividing $bq$
+can be dropped at cost $O(\log(bq))$. The dependence on $e$ in (5)
+is better for the second term of this new count, which matters when
+$b$ grows.
+
+### A subcase with no common odd valuation through the degree
+
+Let $q-1=2^k r$ with $r$ an odd prime and
+$$
+                         r^4\ge2^{16}q^3.                      \tag{11}
+$$
+Then no prime $p\le q^2$ has odd valuation in both $R_q(q^2)$ and
+$R_{q^2}(q^2)$. This is the argument of
+[#985, §5](https://github.com/porarrirr/yamamura-conjecture/blob/05f597e6a32f16b5d1526d9909542dac9613aade/research/strategies/weighted-harmonic-orbits.md)
+with the new sufficient condition (11). Indeed (10) excludes orders
+divisible by $r$. The valuation in the lower layer is a multiple of
+$f$. To see this, filter the $p$-primary cokernel of multiplication by
+$L_nF_n$ on $\mathbb Z[X]/(\Phi_q)$ by powers of $p$. The resultant
+is its determinant, nonzero by
+[binary reduction](../../Yamamura/Research/ActualBinaryResultant.lean).
+Each successive quotient is a module over a product of fields of
+degree $f$ by the factorization of $\Phi_q\bmod p$. Thus odd valuation
+requires $f=1$. Divisibility at the upper layer would imply
+$\operatorname{ord}_{q^2}(p)<j<q$. It must be 1 by the order-$q$
+kernel of reduction modulo $q$, impossible for $2\le p\le q^2$.
+
+If also $q\equiv2\bmod3$ and $2\cdot3^c\le q^2<3^{c+1}$, $c\ge1$,
+then each resultant is positive by conjugate pairing and is $2\bmod3$.
+Indeed the reduction is a unit times $(X(1-X))^{3^c}$, the two
+cyclotomic degrees are even, and $\Phi_q(1)=\Phi_{q^2}(1)=q$.
+Neither layer is square. A square discriminant would force matching
+valuation parities and hence a **common prime above $q^2$ congruent
+to $2\bmod3$ with odd valuation in both layers**. We have no exclusion
+of such a prime and do not assume infinitely many roots of this shape.
+
+## 7. Reproduction and scope
 
 Run from the repository root.
 
@@ -296,6 +510,28 @@ $106639639787873718809$, at $(u,v)=(5,58720258)$.
 It exceeds $896M^2U=504403218395039488$, so $p\nmid R_q(q^2)$ by (3).
 This computation excludes a candidate prime without expanding the
 resultant. It does not assert that $q$ belongs to the residual set.
+
+The same $p$ is also excluded by (8) since $f^4\ge 2^{16}q^2j$.
+
+For §5.1 the script directly row-reduces all families with
+$p\in\{37,67,101\}$, $j\in\{\lfloor p/2\rfloor,p-2,p-1\}$,
+$2\le A\le4$, $L,E\in\{2,3\}$ satisfying (9), first shift 0, $E$
+shifts in total and all gaps in $[A,AL)$. All 733 families have full
+rank. The use of $X^i$ in place of $(1-X)^i$ is an invertible basis
+change. For §5.2 it checks $E|\mathcal R|\le2P(2A+D)$ for every
+$1\le d,j\le24$, $1\le A,B,E\le4$, $D\in\{1,3\}$. Among the 73,728
+cases, 17,636 have $P<BE$.
+
+For (11) take the certified primes
+$$
+ q=15600926743123649,\qquad r=243764480361307,\qquad q-1=64r .
+$$
+The script checks (11) and $r^5\le324q^4(1+\lfloor\log_2 q\rfloor)^6$,
+so (7) of #985 does not apply. The two ternary conditions hold with
+$c=67$. This tests the exclusion through the degree on a third-quarter
+odd square. It is **not a residual root**. We have
+$2\cdot191^{14}\le q^2<3\cdot191^{14}$ and
+$[3(2^{q^2}+1)]^{95}\equiv-1\pmod{191}$.
 
 The first open arithmetic question for this approach is whether common
 odd valuations in (7) and above the degree can account for the entire

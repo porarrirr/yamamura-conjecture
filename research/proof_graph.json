@@ -201,6 +201,131 @@
       ],
       "linked": [],
       "evidence": "[近接した指数の選別と微分行列](research/strategies/harmonic-orbit-jets.md)"
+    },
+    "shared-digit-orders": {
+      "title": "次数と素数冪を変えても同じ p と先頭桁 j で現れる相異なる導手の位数和は j 未満",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "orbit-local-factor"
+      ],
+      "linked": [
+        "orbit-local-factor"
+      ],
+      "module": "Yamamura.Research.SharedHarmonicDigits",
+      "declaration": "Yamamura.Research.SharedHarmonicDigits.sum_orders"
+    },
+    "shared-digit-short": {
+      "title": "先頭桁 j で実際の終結式を割る p は長さ j の調和多項式の整数終結式も割る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "orbit-local-factor"
+      ],
+      "linked": [
+        "orbit-local-factor"
+      ],
+      "module": "Yamamura.Research.SharedHarmonicDigits",
+      "declaration": "Yamamura.Research.SharedHarmonicDigits.Hit.dvd_short"
+    },
+    "shared-digit-nonzero": {
+      "title": "長さ j ≥ 1 の調和多項式を分母払いして X で割ると導手 t > 1 の終結式は非零",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.SharedHarmonicDigits",
+      "declaration": "Yamamura.Research.SharedHarmonicDigits.shortRes_ne_zero"
+    },
+    "shared-digit-few": {
+      "title": "同じ p と桁 j で j ≤ A ord を満たす相異なる導手は A 個未満",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "shared-digit-orders"
+      ],
+      "linked": [
+        "shared-digit-orders"
+      ],
+      "module": "Yamamura.Research.SharedHarmonicDigits",
+      "declaration": "Yamamura.Research.SharedHarmonicDigits.few"
+    },
+    "shared-digit-product": {
+      "title": "異なる次数の素数を重複して掛けた積は小さい導手の桁別終結式の積の (A−1) 乗を割る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "shared-digit-few",
+        "shared-digit-short"
+      ],
+      "linked": [
+        "shared-digit-few",
+        "shared-digit-short"
+      ],
+      "module": "Yamamura.Research.SharedHarmonicDigits",
+      "declaration": "Yamamura.Research.SharedHarmonicDigits.product_dvd"
+    },
+    "shared-digit-height": {
+      "title": "桁 j と導手 t の整数終結式の絶対値の対数を (log 4 + 5) j φ(t) で抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "shared-digit-nonzero"
+      ],
+      "linked": [],
+      "evidence": "[異なる次数での共通素因数の計数](research/strategies/shared-harmonic-digits.md)"
+    },
+    "shared-digit-weight": {
+      "title": "同じ素数の次数間の重複を含む対数和を (A−1)(log 4 + 5) と桁和と φ の和の積で抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "shared-digit-height",
+        "shared-digit-nonzero",
+        "shared-digit-product"
+      ],
+      "linked": [],
+      "evidence": "[異なる次数での共通素因数の計数](research/strategies/shared-harmonic-digits.md)"
+    },
+    "shared-digit-cut": {
+      "title": "固定した奇数 b ≥ 3、X ≤ q < 2X の素数で b² 側と補集合の次数以下の共通素因数の対数和が X/log X 以上となる例外を X^(1/3+o(1)) 個に制限",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "shared-digit-weight",
+        "orbit-pointwise"
+      ],
+      "linked": [],
+      "evidence": "[異なる次数での共通素因数の計数](research/strategies/shared-harmonic-digits.md)"
+    },
+    "shared-digit-gaps": {
+      "title": "固定 b で調和和の消滅する桁の間隔から共通素因数の対数和の総計を X^(13/7+o(1)) で抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "shared-digit-weight"
+      ],
+      "linked": [],
+      "evidence": "[異なる次数での共通素因数の計数](research/strategies/shared-harmonic-digits.md)"
+    },
+    "shared-digit-tests": {
+      "title": "符号付き非平方数の高さ 3^⌊cm⌋ までの第1・第2帯域の二検査を仮定",
+      "issue": 871,
+      "state": "hypothesis",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[異なる次数での共通素因数の計数](research/strategies/shared-harmonic-digits.md)"
+    },
+    "shared-digit-above": {
+      "title": "二検査の下、平方判別式なら例外集合の外で次数を超える共通奇付値素数の対数和は m の定数倍以上",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "shared-digit-cut",
+        "shared-digit-tests"
+      ],
+      "linked": [],
+      "evidence": "[異なる次数での共通素因数の計数](research/strategies/shared-harmonic-digits.md)"
     }
   }
 }

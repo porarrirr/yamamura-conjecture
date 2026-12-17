@@ -122,6 +122,76 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "omitted-forced": {
+      "title": "同じ位数の減少を生む全ての欠落集合に共通する素数の積で減少率を抑える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OmittedOrders",
+      "declaration": "Yamamura.Research.OmittedOrders.forced_bound"
+    },
+    "omitted-harmonic": {
+      "title": "局所位数の減少率を欠落素数の積で割った総和を、約数の個数と調和和で抑える",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "omitted-forced"
+      ],
+      "linked": [
+        "omitted-forced"
+      ],
+      "module": "Yamamura.Research.OmittedOrders",
+      "declaration": "Yamamura.Research.OmittedOrders.harmonic_loss"
+    },
+    "omitted-divisor": {
+      "title": "位数の減少率が小さい素数の局所位数積と全体の最小公倍数の最大公約数を割る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "omitted-forced"
+      ],
+      "linked": [
+        "omitted-forced"
+      ],
+      "module": "Yamamura.Research.OmittedOrders",
+      "declaration": "Yamamura.Research.OmittedOrders.loss_dvd_budget"
+    },
+    "omitted-budget": {
+      "title": "欠落させる素数の積の上限だけで位数の減少率の重み付き総和を評価する",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "omitted-harmonic",
+        "omitted-divisor"
+      ],
+      "linked": [
+        "omitted-harmonic",
+        "omitted-divisor"
+      ],
+      "module": "Yamamura.Research.OmittedOrders",
+      "declaration": "Yamamura.Research.OmittedOrders.harmonic_budget"
+    },
+    "omitted-support": {
+      "title": "全ての十分大きな奇数根で余因子 B ≤ log m の上層の次数以下の奇付値素数の対数和を m B (log m)⁻¹⁺ᵒ⁽¹⁾ 以下に抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "omitted-budget"
+      ],
+      "linked": [],
+      "evidence": "[欠落素数と局所位数 §1–5](research/strategies/omitted-orders.md)"
+    },
+    "omitted-retention": {
+      "title": "RH と二次 Dirichlet GRH の下で B ≤ (log m)^(1−ε) の上層の平方類の関係を次数超で保存する",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "omitted-support"
+      ],
+      "linked": [],
+      "evidence": "[平方類の関係 §6](research/strategies/omitted-orders.md)"
     }
   }
 }

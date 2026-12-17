@@ -59,6 +59,110 @@
       "module": "Yamamura.Research.OddSquareReduction",
       "declaration": "Yamamura.Research.OddSquare.symmetric_prefix"
     },
+    "rc-correlation": {
+      "title": "二次指標の平行移動の内積を有限体上で決定",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[全素因数集合の相殺条件](research/strategies/radical-collision.md)"
+    },
+    "rc-energy": {
+      "title": "互いに交わらない集合とその負集合で一定になる指標和の二乗上界",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "rc-correlation"
+      ],
+      "linked": [],
+      "evidence": "[全素因数集合の相殺条件](research/strategies/radical-collision.md)"
+    },
+    "rc-ratios": {
+      "title": "全ての異なる二元の比とその二乗で負符号を仮定し剰余体の大きさを制限",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "rc-energy"
+      ],
+      "linked": [],
+      "evidence": "[全素因数集合の相殺条件](research/strategies/radical-collision.md)"
+    },
+    "rc-field": {
+      "title": "位数 r と体の大きさの合同条件と負符号から 4r(r−2)+1 を下界に取る",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "rc-ratios"
+      ],
+      "linked": [],
+      "evidence": "[全素因数集合の相殺条件](research/strategies/radical-collision.md)"
+    },
+    "rc-pair": {
+      "title": "異なる二組に一か所ずつ残るときの二つの重みの積を評価",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[全素因数集合の相殺条件](research/strategies/radical-collision.md)"
+    },
+    "rc-higher": {
+      "title": "剰余次数 2 以上の一か所から余次元を一つ引いた重みの評価",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[全素因数集合の相殺条件](research/strategies/radical-collision.md)"
+    },
+    "rc-mixed": {
+      "title": "一か所と複数箇所の組が共有する一次の素点を評価",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[全素因数集合の相殺条件](research/strategies/radical-collision.md)"
+    },
+    "rc-local": {
+      "title": "各素数で次数と重みの条件から一つ少ない次元で全ての重みを吸収",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[全素因数集合の相殺条件](research/strategies/radical-collision.md)"
+    },
+    "rc-total": {
+      "title": "同じ素数の全寄与をまとめて余次元による積の上界を証明",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "rc-local"
+      ],
+      "linked": [],
+      "evidence": "[全素因数集合の相殺条件](research/strategies/radical-collision.md)"
+    },
+    "rc-radicals": {
+      "title": "全平方自由部分と符号が負の素数冪で奇付値の同時相殺に必要な小行列式の下限",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "rc-field",
+        "rc-pair",
+        "rc-higher",
+        "rc-mixed",
+        "rc-total"
+      ],
+      "linked": [],
+      "evidence": "[全素因数集合の相殺条件](research/strategies/radical-collision.md)"
+    },
+    "rc-prime": {
+      "title": "上層の符号が負で非平方なら二層相殺に必要な小行列式の下限を 4q⁴+1 に強化",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "rc-radicals"
+      ],
+      "linked": [],
+      "evidence": "[全素因数集合の相殺条件](research/strategies/radical-collision.md)"
+    },
     "odd-residual-iff": {
       "title": "全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値",
       "issue": 1,

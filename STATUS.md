@@ -30,6 +30,11 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 各導手の局所付値表を仮定し、二つの位数とその最小公倍数の指示関数の和に偶数を加えて全積の付値を表す (`triple-value`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [三つの位数と全導手積の奇付値](research/strategies/odd-triple-digits.md) | — |
+| 局所付値表の下で二つの位数の一方でも次数を割れば奇平方次数の判別式は非平方 (`triple-discr`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [三つの位数と全導手積の奇付値](research/strategies/odd-triple-digits.md) | `triple-value` (予定), `conductor-odd` (予定) |
+| 331 または 439 での二桁と整除条件から、分岐する導手を含め全積の付値を p^vₚ(n) またはその3倍に決定 (`triple-table`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [三つの位数と全導手積の奇付値](research/strategies/odd-triple-digits.md) | `triple-discr` (予定) |
+| m = 396825·331^a で全積に奇付値を与え、第3四分位で増大する範囲の第2帯域検査を全て回避する部分列を構成 (`triple-family`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [三つの位数と全導手積の奇付値](research/strategies/odd-triple-digits.md) | `triple-table` (予定) |
+| m = 12045^k で正の下密度の指数 k が第3四分位かつ全積の 331 と 439 の付値はともに3 (`triple-pair`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [三つの位数と全導手積の奇付値](research/strategies/odd-triple-digits.md) | `triple-table` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

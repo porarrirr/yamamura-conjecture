@@ -122,6 +122,55 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "triple-value": {
+      "title": "各導手の局所付値表を仮定し、二つの位数とその最小公倍数の指示関数の和に偶数を加えて全積の付値を表す",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [],
+      "linked": [],
+      "evidence": "[三つの位数と全導手積の奇付値](research/strategies/odd-triple-digits.md)"
+    },
+    "triple-discr": {
+      "title": "局所付値表の下で二つの位数の一方でも次数を割れば奇平方次数の判別式は非平方",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "triple-value",
+        "conductor-odd"
+      ],
+      "linked": [],
+      "evidence": "[三つの位数と全導手積の奇付値](research/strategies/odd-triple-digits.md)"
+    },
+    "triple-table": {
+      "title": "331 または 439 での二桁と整除条件から、分岐する導手を含め全積の付値を p^vₚ(n) またはその3倍に決定",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "triple-discr"
+      ],
+      "linked": [],
+      "evidence": "[三つの位数と全導手積の奇付値](research/strategies/odd-triple-digits.md)"
+    },
+    "triple-family": {
+      "title": "m = 396825·331^a で全積に奇付値を与え、第3四分位で増大する範囲の第2帯域検査を全て回避する部分列を構成",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "triple-table"
+      ],
+      "linked": [],
+      "evidence": "[三つの位数と全導手積の奇付値](research/strategies/odd-triple-digits.md)"
+    },
+    "triple-pair": {
+      "title": "m = 12045^k で正の下密度の指数 k が第3四分位かつ全積の 331 と 439 の付値はともに3",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "triple-table"
+      ],
+      "linked": [],
+      "evidence": "[三つの位数と全導手積の奇付値](research/strategies/odd-triple-digits.md)"
     }
   }
 }

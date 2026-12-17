@@ -9,6 +9,45 @@
       "depends_on": [],
       "linked": []
     },
+    "paired-unremoved": {
+      "title": "分解した第4帯域の非自明根上の積を三つの幾何和で評価",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.PairedFourth",
+      "declaration": "Yamamura.Research.PairedFourth.unremoved"
+    },
+    "paired-removed": {
+      "title": "第4帯域で零を与える2点を単数に置き換えた積を明示的な平方因子まで計算",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.PairedFourth",
+      "declaration": "Yamamura.Research.PairedFourth.removed"
+    },
+    "paired-character": {
+      "title": "p=86,093,443 の第4帯域で奇平方の全導手積の付値と平方類を先頭3桁以内で分類",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "paired-unremoved",
+        "paired-removed"
+      ],
+      "linked": [],
+      "evidence": "[証明案と再現手順](research/strategies/paired-fourth-band.md)"
+    },
+    "paired-count": {
+      "title": "第4帯域で全剰余と全第2桁を検算し、唯一の例外で全第3桁の奇付値を確認",
+      "issue": 871,
+      "state": "experiment",
+      "depends_on": [
+        "paired-character"
+      ],
+      "linked": [],
+      "evidence": "[証明案と再現手順](research/strategies/paired-fourth-band.md)"
+    },
     "degree-route-reduction": {
       "title": "別案（#223・#250）で n ≥ 8 の十分条件を二つの解析的評価と奇平方次数の残余命題に整理",
       "issue": 872,

@@ -71,32 +71,41 @@
     "rc-energy": {
       "title": "互いに交わらない集合とその負集合で一定になる指標和の二乗上界",
       "issue": 871,
-      "state": "candidate",
+      "state": "formal",
       "depends_on": [
         "rc-correlation"
       ],
-      "linked": [],
-      "evidence": "[全素因数集合の相殺条件](research/strategies/radical-collision.md)"
+      "linked": [
+        "rc-correlation"
+      ],
+      "module": "Yamamura.Research.RadicalCollision",
+      "declaration": "Yamamura.Research.RadicalCollision.doubled_bound"
     },
     "rc-ratios": {
       "title": "全ての異なる二元の比とその二乗で一定符号を仮定し剰余体の大きさを制限",
       "issue": 871,
-      "state": "candidate",
+      "state": "formal",
       "depends_on": [
         "rc-energy"
       ],
-      "linked": [],
-      "evidence": "[全素因数集合の相殺条件](research/strategies/radical-collision.md)"
+      "linked": [
+        "rc-energy"
+      ],
+      "module": "Yamamura.Research.RadicalCollision",
+      "declaration": "Yamamura.Research.RadicalCollision.singleton_bound"
     },
     "rc-field": {
       "title": "位数 r と体の大きさの合同条件と一定符号から 4r(r−2)+1 を下界に取る",
       "issue": 871,
-      "state": "candidate",
+      "state": "formal",
       "depends_on": [
         "rc-ratios"
       ],
-      "linked": [],
-      "evidence": "[全素因数集合の相殺条件](research/strategies/radical-collision.md)"
+      "linked": [
+        "rc-ratios"
+      ],
+      "module": "Yamamura.Research.RadicalCollision",
+      "declaration": "Yamamura.Research.RadicalCollision.single_place"
     },
     "rc-pair": {
       "title": "異なる二組に一か所ずつ残るときの二つの重みの積を評価",
@@ -148,7 +157,7 @@
       "declaration": "Yamamura.Research.RadicalCollision.global_cost"
     },
     "rc-radicals": {
-      "title": "全平方自由部分と符号が負の素数冪で奇付値の同時相殺に必要な小行列式の下限",
+      "title": "3M/2 < m² < 2M で全平方自由部分と負符号の素数冪の同時相殺に必要な小行列式の下限",
       "issue": 871,
       "state": "candidate",
       "depends_on": [
@@ -162,7 +171,7 @@
       "evidence": "[全素因数集合の相殺条件](research/strategies/radical-collision.md)"
     },
     "rc-prime": {
-      "title": "素数根 q≥7 で上層が非平方かつ全積が平方なら奇付値の対の積が (4q²+1)(12q²+1) 以上",
+      "title": "素数 q≥7、3M/2 < q² < 2M で上層が非平方かつ全積が平方なら奇付値の対の積が (4q²+1)(16q²+1) 以上",
       "issue": 870,
       "state": "candidate",
       "depends_on": [

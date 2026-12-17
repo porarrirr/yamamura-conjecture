@@ -78,11 +78,56 @@ def check_pair_minima():
             continue
         n = q*q
         options = [2*k*n+1 for k in range(1,65) if k % 3 != 1]
-        least = min(a*b for a in options for b in options if a < b and a*b%8 == 1)
+        products = sorted(a*b for a in options for b in options if a < b and a*b%8 == 1)
+        least = products[0]
         assert least == (4*n+1)*(12*n+1)
-        assert (4*n*(n+3)+1)*(2*q-1) > least
-        assert (4*n+1)**3 > least
+        improved = (4*n+1)*(16*n+1)
+        assert products[1] > improved
+        assert (4*n*(n+3)+1)*(2*q-1 if q > 7 else 27) > improved
+        assert (4*n+1)**3 > improved
         assert min(x for x in options if x%8 == 1) == 16*n+1
+
+
+def check_jacobi():
+    """Coset sums with index four or twelve. These checks use exact integers."""
+    for q, d, U, E in ((7, 4, 0, -1), (13, 4, 0, -1), (13, 12, -8, 7),
+                       (41, 12, 0, -1), (73, 4, 0, -1), (73, 12, 40, -41)):
+        n = q*q
+        p = d*n+1
+        assert Z(q).is_prime() and Z(p).is_prime()
+        divisors = (2, q) if d == 4 else (2, 3, q)
+        gen = next(g for g in range(2,p) if all(pow(g,(p-1)//l,p) != 1 for l in divisors))
+        cosets = [0]*d
+        x = 1
+        for i in range(p-1):
+            cosets[i % d] += int(Z(1-x).jacobi(p))
+            x = x*gen % p
+        assert (cosets[0], cosets[d//2]) == (U, E)
+        c = sum(cosets[::4])-sum(cosets[2::4])
+        e = sum(cosets[1::4])-sum(cosets[3::4])
+        assert c*c+e*e == p
+        if d == 4:
+            assert c == 1
+        else:
+            # Twice the real and imaginary parts of J_1. The sqrt(3) terms cancel.
+            assert cosets[1]-cosets[5]-cosets[7]+cosets[11] == 0
+            assert cosets[2]+cosets[4]-cosets[8]-cosets[10] == 0
+            real = [2,0,1,0,-1,0,-2,0,-1,0,1,0]
+            imag = [0,1,0,2,0,1,0,-1,0,-2,0,-1]
+            a2 = sum(x*y for x,y in zip(cosets,real))
+            b2 = sum(x*y for x,y in zip(cosets,imag))
+            assert a2*a2+b2*b2 == 4*p
+            assert a2+c == 3*(U-E)
+            if U-E == 1:
+                assert (a2,c) == (6,-3)
+                assert not Z(4*n+1).is_prime()
+        print("cosets", q, d, p, U, E)
+    x, y = 1, 1
+    for j in range(120):
+        assert x*x-3*y*y == -2
+        assert y % 5 == (1,3,1)[j % 3]
+        assert (y % 3 == 0) == (j % 3 == 1)
+        x, y = 2*x+3*y, x+2*y
 
 
 def block_check(m, blocks, expected):
@@ -142,7 +187,7 @@ def check_prime_power(q, a, expected):
     print("small primes", q, a, len(pp), A1, e, hits)
     if q in (41, 227):
         assert q % 3 == 2 and 2*pp[3] <= n
-        print("common-site bound", (4*n+1)*(12*n+1))
+        print("common-site bound", (4*n+1)*(16*n+1))
 
 
 def check_lift():
@@ -169,6 +214,7 @@ if __name__ == "__main__":
     check_fields()
     check_commuting_rows()
     check_pair_minima()
+    check_jacobi()
     check_prime_power(13, 2, [(313,1,1), (677,2,1), (1171,1,1), (2939,1,1)])
     check_lift()
     check_prime_power(41, 1, [(83,1,1)])

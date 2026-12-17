@@ -285,6 +285,18 @@
       ],
       "module": "Yamamura.Research.CarmichaelClosure",
       "declaration": "Yamamura.Research.CarmichaelClosure.four_mul_le"
+    },
+    "carmichael-u64": {
+      "title": "3 ≤ m < 2^64、λ(m²) ∣ 4m の奇数根 16,910,643 個で残余条件を検査する",
+      "issue": 871,
+      "state": "experiment",
+      "depends_on": [
+        "carmichael-covers",
+        "odd-prefix",
+        "odd-residual-iff"
+      ],
+      "linked": [],
+      "evidence": "[素因数個数の制限を外した検算](research/strategies/carmichael-exception-list.md)"
     }
   }
 }

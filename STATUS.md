@@ -44,6 +44,7 @@
 | v の素因数が全て法 11739 で 1 なら λ(m²) ∣ 2vm を満たす奇数 m は 903 を割る (`carmichael-residue`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CarmichaelClosure.dvd_903_of_factors` | `carmichael-closure` (参照確認済み) |
 | λ(m²) ∣ 2m を満たす奇数 m は 903 を割る (`carmichael-two`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CarmichaelClosure.dvd_903` | `carmichael-residue` (参照確認済み) |
 | 奇数 m > 903 なら λ(m²) ≥ 4m (`carmichael-lower`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.CarmichaelClosure.four_mul_le` | `carmichael-integral` (参照確認済み), `carmichael-two` (参照確認済み) |
+| 3 ≤ m < 2^64、λ(m²) ∣ 4m の奇数根 16,910,643 個で残余条件を検査する (`carmichael-u64`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 実験済み | [素因数個数の制限を外した検算](research/strategies/carmichael-exception-list.md) | `carmichael-covers` (予定), `odd-prefix` (予定), `odd-residual-iff` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

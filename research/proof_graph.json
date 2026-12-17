@@ -17,6 +17,97 @@
       "linked": [],
       "evidence": "[仮定と適用範囲](research/strategies/route-audit.md)"
     },
+    "qcut-odd": {
+      "title": "ヤコビ記号が負なら、負の符号を持ち指数が奇数の素因数がある",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.QuadraticParityCuts",
+      "declaration": "Yamamura.Research.QuadraticParityCuts.negative_odd"
+    },
+    "qcut-dual": {
+      "title": "二次ノルム上の一次式のヤコビ記号を双対二次形式へ移す",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.QuadraticParityCuts",
+      "declaration": "Yamamura.Research.QuadraticParityCuts.reciprocity"
+    },
+    "qcut-screen": {
+      "title": "指定した素数の寄与を全深度で除いた後、負の符号から奇付値を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "qcut-odd"
+      ],
+      "linked": [
+        "qcut-odd"
+      ],
+      "module": "Yamamura.Research.QuadraticParityCuts",
+      "declaration": "Yamamura.Research.QuadraticParityCuts.screened"
+    },
+    "qcut-unique": {
+      "title": "互いに素な組への分解条件の下、全積の奇付値とちょうど一つの組に残る奇付値が同値",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.QuadraticParityCuts",
+      "declaration": "Yamamura.Research.QuadraticParityCuts.unique_cut"
+    },
+    "qcut-full": {
+      "title": "二次ノルム表示と補正符号を仮定し、全導手積での奇付値を得る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "qcut-dual",
+        "qcut-screen"
+      ],
+      "linked": [
+        "qcut-dual",
+        "qcut-screen"
+      ],
+      "module": "Yamamura.Research.QuadraticParityCuts",
+      "declaration": "Yamamura.Research.QuadraticParityCuts.full_odd"
+    },
+    "qcut-symmetric": {
+      "title": "奇数根で同じ条件から対称群を導く",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "qcut-full",
+        "conductor-odd"
+      ],
+      "linked": [
+        "qcut-full",
+        "conductor-odd"
+      ],
+      "module": "Yamamura.Research.QuadraticParityCuts",
+      "declaration": "Yamamura.Research.QuadraticParityCuts.symmetric"
+    },
+    "qcut-assignment": {
+      "title": "第3四分位で各導手を二次体へ写し、共有素数を含む奇付値を一意に割り当てる",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "qcut-unique"
+      ],
+      "linked": [],
+      "evidence": "[証明案・検算・依存する評価](research/strategies/quadratic-parity-cuts.md)"
+    },
+    "qcut-shifts": {
+      "title": "指定した素数を除いた後の各組の符号を一つの整数で同時に動かし、可能な符号を特徴付ける",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "qcut-assignment",
+        "qcut-symmetric"
+      ],
+      "linked": [],
+      "evidence": "[証明案・検算・依存する評価](research/strategies/quadratic-parity-cuts.md)"
+    },
     "residual-parity": {
       "title": "正整数 a,b,r,s で a²r b²s が非平方 ⇔ r,s を最大公約数で割った少なくとも一方に奇付値がある",
       "issue": 1,

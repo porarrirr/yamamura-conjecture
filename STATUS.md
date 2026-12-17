@@ -19,6 +19,14 @@
 | 証明義務 | 根拠の段階 | Lean宣言・証拠 | 依存先 |
 | --- | --- | --- | --- |
 | 別案（#223・#250）で n ≥ 8 の十分条件を二つの解析的評価と奇平方次数の残余命題に整理 (`degree-route-reduction`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 数学的証明候補 | [仮定と適用範囲](research/strategies/route-audit.md) | — |
+| ヤコビ記号が負なら、負の符号を持ち指数が奇数の素因数がある (`qcut-odd`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.QuadraticParityCuts.negative_odd` | — |
+| 二次ノルム上の一次式のヤコビ記号を双対二次形式へ移す (`qcut-dual`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.QuadraticParityCuts.reciprocity` | — |
+| 指定した素数の寄与を全深度で除いた後、負の符号から奇付値を得る (`qcut-screen`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.QuadraticParityCuts.screened` | `qcut-odd` (参照確認済み) |
+| 互いに素な組への分解条件の下、全積の奇付値とちょうど一つの組に残る奇付値が同値 (`qcut-unique`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.QuadraticParityCuts.unique_cut` | — |
+| 二次ノルム表示と補正符号を仮定し、全導手積での奇付値を得る (`qcut-full`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.QuadraticParityCuts.full_odd` | `qcut-dual` (参照確認済み), `qcut-screen` (参照確認済み) |
+| 奇数根で同じ条件から対称群を導く (`qcut-symmetric`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 形式検証済み | `Yamamura.Research.QuadraticParityCuts.symmetric` | `qcut-full` (参照確認済み), `conductor-odd` (参照確認済み) |
+| 第3四分位で各導手を二次体へ写し、共有素数を含む奇付値を一意に割り当てる (`qcut-assignment`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案・検算・依存する評価](research/strategies/quadratic-parity-cuts.md) | `qcut-unique` (予定) |
+| 指定した素数を除いた後の各組の符号を一つの整数で同時に動かし、可能な符号を特徴付ける (`qcut-shifts`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案・検算・依存する評価](research/strategies/quadratic-parity-cuts.md) | `qcut-assignment` (予定), `qcut-symmetric` (予定) |
 | 正整数 a,b,r,s で a²r b²s が非平方 ⇔ r,s を最大公約数で割った少なくとも一方に奇付値がある (`residual-parity`) [#1](https://github.com/porarrirr/yamamura-conjecture/issues/1) | 形式検証済み | `Yamamura.Research.ResidualParity.residual_criterion` | — |
 | 残余集合の素数 m で全導手積に奇付値の素数を見つける (`odd-prime-witness`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 未解決 | — | — |
 | 残余集合の合成数 m で全導手積に奇付値の素数を見つける (`odd-composite-witness`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 未解決 | — | — |

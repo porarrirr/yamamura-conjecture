@@ -50,6 +50,35 @@
       ],
       "linked": []
     },
+    "short-mixed-roots": {
+      "title": "奇数冪の二つの二項式で反射した根の一致を排除",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ShortMixedLayers",
+      "declaration": "Yamamura.Research.ShortMixedLayers.disjoint_roots"
+    },
+    "short-mixed-reflection": {
+      "title": "置換で不変な符号との積和を反射相関で抑える",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ShortMixedLayers",
+      "declaration": "Yamamura.Research.ShortMixedLayers.mixed_sum_bound"
+    },
+    "short-mixed-layers": {
+      "title": "短い等差数列で例外を除き一次・二次の累積導手積を分離",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "short-mixed-roots",
+        "short-mixed-reflection"
+      ],
+      "linked": [],
+      "evidence": "[証明案と仮定](research/strategies/short-mixed-layers.md)"
+    },
     "odd-prefix": {
       "title": "奇数 3 ≤ m < 1,284,239 で次数 m² の対称群を確認",
       "issue": 1,

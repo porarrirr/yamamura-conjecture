@@ -40,6 +40,9 @@
 | 任意の奇数根で上位導手の奇付値の対数和を B m (log log m)⁴ / log m の定数倍以下に抑える (`row-support-top`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/harmonic-fibre-degree.md) | `row-support-sieve` (予定) |
 | 全導手で重み d / m² を付けた次数以下の奇付値の対数和を o(m) に抑える (`row-support-weight`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/harmonic-fibre-degree.md) | `row-support-sieve` (予定) |
 | RH と二次 Dirichlet GRH の下で上位導手の平方類の関係を次数超で保存 (`row-support-retain`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [証明案と適用範囲](research/strategies/harmonic-fibre-degree.md) | `row-support-top` (予定) |
+| 共通位数に含まれる素数の走査で単元の密度の任意の固定冪を吸収（#1002 §3 の拡張） (`row-support-scan`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [補遺 §7](research/strategies/harmonic-fibre-degree.md) | — |
+| 余因子が m^(1/2−ε) 以下なら重複込みの重み付き対数和を O(m/log m)、全導手なら O(m/√(log m)) に抑える (`row-support-global`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [補遺 §7](research/strategies/harmonic-fibre-degree.md) | `row-support-sieve` (予定), `row-support-scan` (予定) |
+| RH と二次 Dirichlet GRH の下で余因子 κ log m まで上位導手の平方類の関係を次数超で保存 (`row-support-log`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [補遺 §7](research/strategies/harmonic-fibre-degree.md) | `row-support-global` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

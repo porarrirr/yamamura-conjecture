@@ -26,6 +26,25 @@
       "module": "Yamamura.Research.ResidualParity",
       "declaration": "Yamamura.Research.ResidualParity.residual_criterion"
     },
+    "scaled-divisor-pullback": {
+      "title": "第2帯域で倍率の異なる複数の二項式を掛けた四隅の多項式が定数倍の平方にならない条件",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.ScaledDivisorSigns",
+      "declaration": "Yamamura.Research.ScaledDivisorSigns.nonsquare"
+    },
+    "scaled-divisor-signs": {
+      "title": "同一次数で累積導手積の組を分離し、小素数を除いた付値の偶奇の階数を約数個数から評価する",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "scaled-divisor-pullback"
+      ],
+      "linked": [],
+      "evidence": "[倍率ごとの同時判定と未解決の例外](research/strategies/scaled-divisor-signs.md)"
+    },
     "odd-prime-witness": {
       "title": "残余集合の素数 m で全導手積に奇付値の素数を見つける",
       "issue": 870,

@@ -68,6 +68,28 @@
       "module": "Yamamura.Research.OddSquareReduction",
       "declaration": "Yamamura.Research.OddSquare.symmetric_iff_residual"
     },
+    "odd-lift-block777": {
+      "title": "奇数 m で 3·2^777 ≤ m² < 7·2^776 なら第2帯域の検出素数が存在する",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.OddSquareBlock777",
+      "declaration": "Yamamura.Research.OddSquare.Lift.block777"
+    },
+    "odd-dyadic778": {
+      "title": "奇数 m で 2^778 ≤ m² < 2^779 なら判別式は非平方でガロア群は対称群になる",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "odd-lift-block777"
+      ],
+      "linked": [
+        "odd-lift-block777"
+      ],
+      "module": "Yamamura.Research.OddSquareBlock777",
+      "declaration": "Yamamura.Research.OddSquare.Lift.dyadic778"
+    },
     "conductor-odd": {
       "title": "全導手積の奇付値から奇平方次数の判別式非平方性を導く",
       "issue": 1,

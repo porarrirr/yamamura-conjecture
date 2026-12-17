@@ -30,6 +30,11 @@
 | 非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667） (`first-band-finite`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み | `Yamamura.Research.EffectiveGrhNonsquare.finiteRangeBandOneWitness_proved` | — |
 | 既存の解析結果から SchoenfeldPsiBound と GrenieMolteniQuadBound を Lean で供給する (`explicit-estimates`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 未解決 | — | — |
 | 二評価を仮定して非平方合成数 n ≡ 1 mod 4 の第1帯域の証人を得る (`first-band-conditional`) [#872](https://github.com/porarrirr/yamamura-conjecture/issues/872) | 形式検証済み・依存未解消 | `Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds` | `explicit-estimates` (予定), `first-band-finite` (参照確認済み) |
+| 実際の円分終結式を割る p ≤ n、p ∤ d で先頭桁 j の調和多項式から次数 ord_d(p) の既約因子を得る (`orbit-local-factor`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.HarmonicOrbitJets.actual_factor` | — |
+| 指数 bj + ud の間隔と係数数の条件から、補助多項式を構成し D ord_d(p) ≤ A + (B+L)j + Ed を示す (`orbit-separated`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.HarmonicOrbitJets.separated_order` | `orbit-local-factor` (参照確認済み) |
+| n = sd、pᵉ ≤ n < pᵉ⁺¹ で大きな位数から小さい u,v による upᵉ と vs の距離の上限を得る (`orbit-short-residue`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 形式検証済み | `Yamamura.Research.HarmonicOrbitJets.actual_residue` | `orbit-separated` (参照確認済み) |
+| m = bq、d = qe で位数が大きい次数以下の素因数の個数を抑える (`orbit-lower-count`) [#870](https://github.com/porarrirr/yamamura-conjecture/issues/870) | 数学的証明候補 | [位数と合同式の評価](research/strategies/harmonic-orbit-jets.md) | `orbit-short-residue` (予定) |
+| 固定した奇数 b ≥ 3、m = bq で次数以下の共通素因数のうち対数和 o(q) を除き位数を q の 1/2 乗から 2/3 乗付近に制限 (`orbit-common-window`) [#871](https://github.com/porarrirr/yamamura-conjecture/issues/871) | 数学的証明候補 | [位数と合同式の評価](research/strategies/harmonic-orbit-jets.md) | `orbit-lower-count` (予定) |
 
 形式検証済みの宣言と参照確認済みのエッジはCIで照合します。接続済みは、依存義務がすべて解消され、選定経路上のすべての利用先から参照を確認した状態です。
 

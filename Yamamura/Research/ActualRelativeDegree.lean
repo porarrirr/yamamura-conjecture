@@ -315,8 +315,8 @@ theorem descend_factor (hd : 1 < d) (hpd : p.Coprime d)
   apply (associated_of_dvd_of_natDegree_le hu ((expand_ne_zero hw).mpr hi.ne_zero) ?_).dvd'
   rw [natDegree_expand, hmg, hdeg, Nat.mul_comm]
 
-/-- The leading power, not merely its base, multiplies the two orders.
-The auxiliary modulus r may be any divisor retaining every prime of d. -/
+/-- A bound in terms of the leading digit. Multiplication by p^e
+gives p^e Fw ≤ 2n. Any r retaining every prime of d works. -/
 theorem actual_relative_degree (hd : 1 < d) (ho : Odd d) (hpd : p.Coprime d)
     (hr : r ∣ d) (hr1 : 1 < r) (hs : ∀ l : ℕ, l.Prime → l ∣ d → l ∣ r)
     (he : 0 < e) (hl : p ^ e ≤ n) (hu : n < p ^ (e + 1))
@@ -325,7 +325,7 @@ theorem actual_relative_degree (hd : 1 < d) (ho : Odd d) (hpd : p.Coprime d)
       D ∣ p ^ orderOf (ZMod.unitOfCoprime p (hpd.of_dvd_right hr)) - 1 ∧
       orderOf (ZMod.unitOfCoprime p hpd) =
         w * orderOf (ZMod.unitOfCoprime p (hpd.of_dvd_right hr)) ∧
-      p^e * orderOf (ZMod.unitOfCoprime p hpd) * w ≤ 2*n := by
+      orderOf (ZMod.unitOfCoprime p hpd) * w ≤ 2*(n / p^e) := by
   have hp : p.Prime := Fact.out
   have : NeZero r := ⟨by omega⟩
   obtain ⟨w, D, hw, hed, hrD, hwg, hret⟩ := strip_order ho hpd hr hs
@@ -351,9 +351,9 @@ theorem actual_relative_degree (hd : 1 < d) (ho : Odd d) (hpd : p.Coprime d)
     have := actual_order_lt hd hpd he hl hu hres
     rw [hwg] at this
     exact (Nat.le_mul_of_pos_right w (orderOf_pos _)).trans this.le
-  rw [hF]
+  rw [hF, ← one_mul (w * M.natDegree)]
   apply HarmonicFibreDegree.harmonic_degree (P := core p b * X)
-    hw hwb (Nat.mul_div_le n (p^e)) _ hM hsep hx (dvd_mul_of_dvd_left (hdv.trans hf) _)
+    hw hwb (one_mul b).le _ hM hsep hx (dvd_mul_of_dvd_left (hdv.trans hf) _)
   · simp
   · intro l hl'
     cases l with

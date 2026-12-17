@@ -34,6 +34,7 @@ private theorem twice_le {a b : ℕ} (ha : Odd a) (hb : Even b)
 private theorem power_bound {q g : ℕ} (hq : Odd q) (hq1 : 1 < q) (hg : 0 < g)
     (hDo : Odd D) (hD : 1 < D) (hu : D ∣ q-1 ∨ (D ∣ q+1 ∧ 2 ≤ g)) :
     2*D < q*g ∧ 4*D^2 < q^2*g ∧ 3*D < 2*q := by
+  rw [Nat.odd_iff] at hq
   rcases hu with hu|⟨hu, hg2⟩
   · have h := twice_le hDo (even_iff_two_dvd.mpr (by omega)) (by omega) hu
     refine ⟨lt_of_lt_of_le (by omega : 2*D < q) (Nat.le_mul_of_pos_right q hg),
@@ -63,12 +64,23 @@ private theorem plus_side {q : ℕ} (hq : 1 < q) (ho : Odd D)
     set a := q-1
     rw [hqe, show (a+1)^2 = a*(a+1+1)+1 by ring, Nat.add_sub_cancel]
 
-/-- A common sign need only be reached by some power q = p^k up
-to n. If even q² ≤ n, the conductor falls below √(n/2). -/
-theorem conductor_cut {k : ℕ} (hp : p.Prime) (hk : 0 < k) (hn : p^k ≤ n)
+/-- The cutoff depends on p, the signed power q = p^k and one
+leading digit. It is bounded by q²p independently of n. -/
+def cutoff (p k n : ℕ) : ℕ := (p^k)^2 * (n / p ^ Nat.log p n)
+
+theorem cutoff_le {k : ℕ} (hp : p.Prime) (hn : (p^k)^2 ≤ n) : cutoff p k n ≤ n := by
+  rw [← pow_mul] at hn
+  unfold cutoff
+  rw [← pow_mul]
+  exact (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right hp.pos (Nat.le_log_of_pow_le hp.one_lt hn))).trans
+    (Nat.mul_div_le n _)
+
+/-- A common sign need only be reached by some power q = p^k.
+If q ≤ n the top layers disappear. For q² ≤ n use `cutoff_le`. -/
+theorem conductor_cut {k : ℕ} (hp : p.Prime) (hk : 0 < k) (hn : p ≤ n)
     (hd : 1 < d) (ho : Odd d) (hs : UniformSign (p^k) d)
     (hres : (p : ℤ) ∣ (cyclotomic d ℤ).resultant (integralPoly n (denominator n))) :
-    3*d < n ∧ ((p^k)^2 ≤ n → 2*d^2 < n) := by
+    (p^k ≤ n → 3*d < n) ∧ 2*d^2 < cutoff p k n := by
   have : Fact p.Prime := ⟨hp⟩
   have : NeZero d := ⟨by omega⟩
   have hp1 := hp.one_lt
@@ -98,8 +110,7 @@ theorem conductor_cut {k : ℕ} (hp : p.Prime) (hk : 0 < k) (hn : p^k ≤ n)
       rwa [show q-(q-1) = 1 by omega] at this
     · exact (Nat.dvd_add_iff_right hdiv).mpr (hdv.trans hpm)
   let e := Nat.log p n
-  have hke : k ≤ e := Nat.le_log_of_pow_le hp1 hn
-  have he := hk.trans_le hke
+  have he : 0 < e := Nat.log_pos hp1 hn
   have hl : p^e ≤ n := Nat.pow_log_le_self _ (by omega)
   have hu : n < p^(e+1) := Nat.lt_pow_succ_log_self hp1 n
   have hf := actual_order_lt hd hc he hl hu hres
@@ -109,7 +120,7 @@ theorem conductor_cut {k : ℕ} (hp : p.Prime) (hk : 0 < k) (hn : p^k ≤ n)
       rw [Nat.div_lt_iff_lt_mul (Nat.pow_pos hp.pos), mul_comm]
       rwa [pow_succ] at hu
     omega
-  have hqo : Odd q := (hp.eq_two_or_odd.resolve_left (by omega)).pow
+  have hqo : Odd q := (Nat.odd_iff.mpr (hp.eq_two_or_odd.resolve_left (by omega))).pow
   obtain ⟨w, D, hw, hed, hrD, hret, hF, hcap⟩ :=
     actual_relative_degree hd ho hc hr hr1 hsup he hl hu hres
   have hdD : D ∣ d := ⟨w, hed⟩
@@ -142,17 +153,19 @@ theorem conductor_cut {k : ℕ} (hp : p.Prime) (hk : 0 < k) (hn : p^k ≤ n)
     exact hD.ne' (Nat.eq_one_of_dvd_coprimes hc' (dvd_refl _) hdq)
   obtain ⟨hlin, hsq, hthree⟩ := power_bound hqo hq hg hDo hD hside
   rw [hF] at hcap
-  have bound {i : ℕ} (hi : i ≤ e) : p^i * g * w^2 ≤ 2*n := by
+  let b := n / p^e
+  have bound : g*w^2 ≤ 2*b := by
     calc
-      p^i * g * w^2 ≤ p^e * g * w^2 :=
-        Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right hp.pos hi))
-      _ = p^e * (w*g) * w := by ring
-      _ ≤ 2*n := hcap
+      g*w^2 = w*g*w := by ring
+      _ ≤ 2*b := hcap
   constructor
-  · by_cases hw1 : w = 1
+  · intro hqn
+    have hke : k ≤ e := Nat.le_log_of_pow_le hp1 hqn
+    have hq' : q ≤ p^e := Nat.pow_le_pow_right hp.pos hke
+    by_cases hw1 : w = 1
     · rw [hw1, mul_one] at hed
       have ht : 2 * p^e ≤ n := (Nat.le_div_iff_mul_le (Nat.pow_pos hp.pos)).mp (by omega)
-      have hq' : 2*q ≤ n := (Nat.mul_le_mul_left 2 (Nat.pow_le_pow_right hp.pos hke)).trans ht
+      have := (Nat.mul_le_mul_left 2 hq').trans ht
       omega
     have hwo : Odd w := ho.of_dvd_nat (show w ∣ d from ⟨D, hed.trans (Nat.mul_comm ..)⟩)
     have hw3 : 3 ≤ w := by rw [Nat.odd_iff] at hwo; omega
@@ -160,33 +173,35 @@ theorem conductor_cut {k : ℕ} (hp : p.Prime) (hk : 0 < k) (hn : p^k ≤ n)
       2*(3*d) = 2*D*(3*w) := by rw [hed]; ring
       _ ≤ 2*D*w^2 := Nat.mul_le_mul_left _ (by rw [sq]; exact Nat.mul_le_mul_right w hw3)
       _ < q*g*w^2 := Nat.mul_lt_mul_of_pos_right hlin (by positivity)
-      _ ≤ 2*n := bound hke
+      _ = q*(g*w^2) := by ring
+      _ ≤ p^e*(2*b) := Nat.mul_le_mul hq' bound
+      _ = 2*(p^e*b) := by ring
+      _ ≤ 2*n := Nat.mul_le_mul_left _ (Nat.mul_div_le n _)
     omega
-  · intro hpw
-    rw [← pow_mul] at hpw
-    have h := bound (Nat.le_log_of_pow_le hp1 hpw)
-    rw [pow_mul] at h
-    have hl' : 4*d^2 < 2*n := calc
+  · have hl' : 4*d^2 < 2*(q^2*b) := calc
       4*d^2 = 4*D^2*w^2 := by rw [hed, mul_pow, mul_assoc]
       _ < q^2*g*w^2 := Nat.mul_lt_mul_of_pos_right hsq (by positivity)
-      _ ≤ 2*n := h
+      _ = q^2*(g*w^2) := by ring
+      _ ≤ q^2*(2*b) := Nat.mul_le_mul_left _ bound
+      _ = 2*(q^2*b) := by ring
+    change 2*d^2 < q^2*b
     omega
 
 /-- The degree and constant term of the integral polynomial stay fixed. -/
-noncomputable def low (n : ℕ) : ℤ :=
-  ∏ d ∈ (n.divisors.erase 1).filter (fun d => 2*d^2 < n),
+noncomputable def low (n B : ℕ) : ℤ :=
+  ∏ d ∈ (n.divisors.erase 1).filter (fun d => 2*d^2 < B),
     (cyclotomic d ℤ).resultant (integralPoly n (denominator n))
 
-/-- Removing all conductors with 2d² ≥ n leaves the whole valuation,
-including its multiplicity, unchanged at every such prime. -/
-theorem valuation_low {k : ℕ} (hp : p.Prime) (hk : 0 < k) (hn : (p^k)^2 ≤ n)
-    (ho : Odd n) (hs : UniformSign (p^k) n) :
-    (conductorProduct n).natAbs.factorization p = (low n).natAbs.factorization p := by
+/-- For any B at least the cutoff, discarding the conductors
+with 2d² ≥ B leaves the entire valuation unchanged. -/
+theorem valuation_low {k B : ℕ} (hp : p.Prime) (hk : 0 < k) (hn : p ≤ n)
+    (ho : Odd n) (hs : UniformSign (p^k) n) (hB : cutoff p k n ≤ B) :
+    (conductorProduct n).natAbs.factorization p = (low n B).natAbs.factorization p := by
   let S := n.divisors.erase 1
   let R := fun d : ℕ => (cyclotomic d ℤ).resultant (integralPoly n (denominator n))
-  let H := ∏ d ∈ S.filter (fun d => ¬ 2*d^2 < n), R d
-  have hEq : conductorProduct n = low n * H :=
-    (prod_filter_mul_prod_filter_not S (fun d => 2*d^2 < n) R).symm
+  let H := ∏ d ∈ S.filter (fun d => ¬ 2*d^2 < B), R d
+  have hEq : conductorProduct n = low n B * H :=
+    (prod_filter_mul_prod_filter_not S (fun d => 2*d^2 < B) R).symm
   have hH : ¬ p ∣ H.natAbs := by
     rw [← Int.natCast_dvd]
     intro h
@@ -198,10 +213,10 @@ theorem valuation_low {k : ℕ} (hp : p.Prime) (hk : 0 < k) (hn : (p^k)^2 ≤ n)
     have hu : UniformSign (p^k) d := hs.imp
       (fun ha l hl hld => ha l hl (hld.trans hdn))
       (fun ha l hl hld => ha l hl (hld.trans hdn))
-    exact hge ((conductor_cut hp hk ((Nat.le_self_pow (by decide) (p^k)).trans hn)
-      (by omega) (ho.of_dvd_nat hdn) hu hdv).2 hn)
+    exact hge ((conductor_cut hp hk hn
+      (by omega) (ho.of_dvd_nat hdn) hu hdv).2.trans_le hB)
   rw [hEq, Int.natAbs_mul]
-  by_cases hl : (low n).natAbs = 0
+  by_cases hl : (low n B).natAbs = 0
   · simp [hl]
   have h0 : H.natAbs ≠ 0 := by intro h; exact hH (h ▸ dvd_zero _)
   rw [Nat.factorization_mul hl h0, Finsupp.add_apply,
@@ -209,16 +224,16 @@ theorem valuation_low {k : ℕ} (hp : p.Prime) (hk : 0 < k) (hn : (p^k)^2 ≤ n)
 
 /-- One surviving odd valuation in the low product is sufficient,
 including when it occurs in several of those low factors. -/
-theorem symmetric_of_low {k : ℕ} (hm : 3 ≤ m) (ho : Odd m) (hp : p.Prime)
-    (hk : 0 < k) (hle : p^k ≤ m) (hs : UniformSign (p^k) m)
-    (h : Odd ((low (m^2)).natAbs.factorization p)) :
+theorem symmetric_of_low {k B : ℕ} (hm : 3 ≤ m) (ho : Odd m) (hp : p.Prime)
+    (hk : 0 < k) (hle : p ≤ m^2) (hs : UniformSign (p^k) m)
+    (hB : cutoff p k (m^2) ≤ B) (h : Odd ((low (m^2) B).natAbs.factorization p)) :
     Nonempty ((truncatedLog (m^2)).Gal ≃* Equiv.Perm (Fin (m^2))) := by
   have hs' : UniformSign (p^k) (m^2) := hs.imp
     (fun ha l hl hld => ha l hl (hl.dvd_of_dvd_pow hld))
     (fun ha l hl hld => ha l hl (hl.dvd_of_dvd_pow hld))
   apply (OddSquare.galois_iff hm).mpr
   apply discr_not_isSquare_of_odd_conductorProduct (p := p) (pow_two m) ho
-  rwa [valuation_low hp hk (Nat.pow_le_pow_left hle 2) ho.pow hs']
+  rwa [valuation_low hp hk hle ho.pow hs' hB]
 
 private theorem sign_three {a : ℕ} (hp : p.Prime) (hne : p ≠ 3) :
     UniformSign p (3^a) := by
@@ -247,7 +262,8 @@ theorem ternary_cut {a : ℕ} (hp : p.Prime) (hle : p ≤ 3^a)
     (fun h l hl hld => h l hl (hld.trans hdv))
     (fun h l hl hld => h l hl (hld.trans hdv))
   have hodd : Odd (3^a) := (show Odd 3 by decide).pow
-  simpa only [pow_one] using conductor_cut (k := 1) hp (by decide) (by simpa using hle)
+  obtain ⟨ht, hb⟩ := conductor_cut (k := 1) hp (by decide) hle
     hd (hodd.of_dvd_nat hdv) (by simpa using hs) hr
+  exact ⟨ht (by simpa using hle), fun h => hb.trans_le (cutoff_le hp (by simpa using h))⟩
 
 end Yamamura.Research.SmallPrimeConductor

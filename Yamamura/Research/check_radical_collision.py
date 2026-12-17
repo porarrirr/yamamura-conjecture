@@ -130,6 +130,72 @@ def check_jacobi():
         x, y = 2*x+3*y, x+2*y
 
 
+def check_tower():
+    """Local arithmetic for the strengthened prime-power bound, including small bases."""
+    for q,l in ((5,11),(7,13),(11,23)):
+        X = nmod_poly([0,1],l)
+        phi = nmod_poly([1]*q,l)
+        h = nmod_poly([],l)
+        hits = []
+        for t in range(1,l):
+            h += X**t * pow(t,-1,l)
+            d = h.gcd(phi)
+            if d.degree() >= 2:
+                hits.append((t, sorted(int(r) for r,_ in d.roots())))
+                assert d.degree() == 2
+        assert hits == ([(9,[3,9])] if l == 11 else [])
+        print("small pairs", q, l, hits)
+    assert Z((1-3)*(1-9)).jacobi(11) == 1
+    count = 0
+    for q in primes(500):
+        if q == 2:
+            continue
+        m = q
+        for a in range(1,9):
+            n = m*m
+            if m >= 7 and (q != 3 or m > 9):
+                count += 1
+                T = (6*n+1)*(16*n+1)
+                assert T < 97*n*n
+                assert (2*n+1)**3 > T and 25*(2*n-1)**2 > T
+                for i in range(1,2*a):
+                    u = q**i
+                    D = n//u
+                    # Test the two elementary estimates before substituting D.
+                    if u <= 81:
+                        assert 9*(2*D+1)**((u+1)//2) >= 4*n*n
+                        assert (8*D+1)**((u+1)//2)*(19 if q == 3 else 1) > T
+                if q == 3:
+                    assert 19*(2*n+1)*(10*n+1) > T
+                    assert 19*(8*n+1)*(2*n+1) > T
+                else:
+                    assert (4*n+1)*(28*n+1) > T
+                    assert (6*n+1)*(22*n+1) > T
+                    assert (24*n+1)*(4*n+1) > T
+                    if q != 5:
+                        assert (4*n+1)*(16*n+1) % 5 == 0
+                    elif a % 2 == 0:
+                        u = 5**(a//2)
+                        assert (2*m+1-2*u)*(2*m+1+2*u) == 4*n+1
+                    else:
+                        l = 4*n+1
+                        alpha = (1+2*m)*pow(2,-1,l) % l
+                        assert alpha*alpha % l == m and Z(alpha).jacobi(l) == 1
+            m *= q
+    print("tower inequalities", count)
+    for a in (2,3,4):
+        n = 3**(2*a)
+        M = 1 << (n.bit_length()-1)
+        if 3*M < 2*n and 4*n < 7*M:
+            # The normalized polynomial M F_n in (Z/8)[X] with odd denominators inverted.
+            for d in (3,9):
+                coeff = [0]*d
+                for j in range(1,7):
+                    coeff[j*(M//4)%d] += 4//gcd(4,j)*pow(j//gcd(4,j),-1,8)
+                assert Poly.cyclotomic(d).resultant(Poly(coeff)) % 8 == 5
+                print("mod 8", n, d, 5)
+
+
 def block_check(m, blocks, expected):
     """A^{-1} modulo the derivative gives the largest Smith factor and the trace."""
     n = m*m
@@ -187,7 +253,7 @@ def check_prime_power(q, a, expected):
     print("small primes", q, a, len(pp), A1, e, hits)
     if q in (41, 227):
         assert q % 3 == 2 and 2*pp[3] <= n
-        print("common-site bound", (4*n+1)*(16*n+1))
+        print("common-site bound", (6*n+1)*(16*n+1))
 
 
 def check_lift():
@@ -215,6 +281,7 @@ if __name__ == "__main__":
     check_commuting_rows()
     check_pair_minima()
     check_jacobi()
+    check_tower()
     check_prime_power(13, 2, [(313,1,1), (677,2,1), (1171,1,1), (2939,1,1)])
     check_lift()
     check_prime_power(41, 1, [(83,1,1)])

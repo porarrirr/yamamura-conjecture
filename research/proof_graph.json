@@ -180,6 +180,16 @@
       "linked": [],
       "evidence": "[全素因数集合の相殺条件](research/strategies/radical-collision.md)"
     },
+    "rc-tower": {
+      "title": "第3四分位の奇素数冪根 m≥7 で最上層が非平方かつ全積が平方なら対の積が (6m²+1)(16m²+1) 以上",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "rc-ratios"
+      ],
+      "linked": [],
+      "evidence": "[全素因数集合の相殺条件](research/strategies/radical-collision.md)"
+    },
     "odd-residual-iff": {
       "title": "全奇平方（m ≥ 3）の対称群と残余集合での判別式非平方性の同値",
       "issue": 1,

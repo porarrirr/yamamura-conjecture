@@ -40,6 +40,38 @@
       "depends_on": [],
       "linked": []
     },
+    "local-band-select": {
+      "title": "符号の偏りから質量を保ちつつ条件付きエントロピーを下げる行ラベルを選ぶ",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.LocalBandEntropy",
+      "declaration": "Yamamura.Research.LocalBandEntropy.select"
+    },
+    "local-band-exceptions": {
+      "title": "全ての大きな部分集合で衝突と符号の分離を仮定し、例外数を有限回の条件付けで制限",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "local-band-select"
+      ],
+      "linked": [
+        "local-band-select"
+      ],
+      "module": "Yamamura.Research.LocalBandEntropy",
+      "declaration": "Yamamura.Research.LocalBandEntropy.exception_bound"
+    },
+    "local-signed-concentration": {
+      "title": "対数冪長 H の短い多項式列で残余根と各判別式平方類の重複度を H の任意の正冪以下に抑える",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "local-band-exceptions"
+      ],
+      "linked": [],
+      "evidence": "[対数冪の短区間と符号の集中](research/strategies/local-signed-concentration.md)"
+    },
     "odd-residual-witness": {
       "title": "残余集合の各 m で全導手積に奇付値の素数を見つける（十分条件）",
       "issue": 1,

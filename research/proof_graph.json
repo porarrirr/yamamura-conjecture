@@ -122,6 +122,85 @@
       ],
       "module": "Yamamura.Research.EffectiveGrhNonsquare",
       "declaration": "Yamamura.Research.EffectiveGrhNonsquare.all_composite_nonsquare_band_one_witness_of_grh_bounds"
+    },
+    "orbit-local-factor": {
+      "title": "実際の円分終結式を割る p ≤ n、p ∤ d で先頭桁 j の調和多項式から次数 ord_d(p) の既約因子を得る",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.HarmonicOrbitJets",
+      "declaration": "Yamamura.Research.HarmonicOrbitJets.actual_factor"
+    },
+    "orbit-separated": {
+      "title": "指数 bj + ud の間隔と係数数の条件から、補助多項式を構成し D ord_d(p) ≤ A + (B+L)j + Ed を示す",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "orbit-local-factor"
+      ],
+      "linked": [
+        "orbit-local-factor"
+      ],
+      "module": "Yamamura.Research.HarmonicOrbitJets",
+      "declaration": "Yamamura.Research.HarmonicOrbitJets.separated_order"
+    },
+    "orbit-short-residue": {
+      "title": "n = sd、pᵉ ≤ n < pᵉ⁺¹ で大きな位数から小さい u,v による upᵉ と vs の距離の上限を得る",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "orbit-separated"
+      ],
+      "linked": [
+        "orbit-separated"
+      ],
+      "module": "Yamamura.Research.HarmonicOrbitJets",
+      "declaration": "Yamamura.Research.HarmonicOrbitJets.actual_residue"
+    },
+    "orbit-lower-count": {
+      "title": "m = bq、d = qe で位数が大きい次数以下の素因数の個数を抑える",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "orbit-short-residue"
+      ],
+      "linked": [],
+      "evidence": "[位数と合同式の評価](research/strategies/harmonic-orbit-jets.md)"
+    },
+    "orbit-common-window": {
+      "title": "固定した奇数 b ≥ 3、m = bq で次数以下の共通素因数のうち対数和 o(q) を除き位数を q の 1/2 乗から 2/3 乗付近に制限",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "orbit-lower-count"
+      ],
+      "linked": [],
+      "evidence": "[位数と合同式の評価](research/strategies/harmonic-orbit-jets.md)"
+    },
+    "orbit-common-orders": {
+      "title": "素数平方 q² 以下で両層を割る p ≠ q では法 q と q² の位数 f が一致し、2 < f かつ 2f < j",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "orbit-local-factor"
+      ],
+      "linked": [
+        "orbit-local-factor"
+      ],
+      "module": "Yamamura.Research.HarmonicOrbitJets",
+      "declaration": "Yamamura.Research.HarmonicOrbitJets.common_orders"
+    },
+    "orbit-pointwise": {
+      "title": "調和多項式の d 乗根上の零点数 g に g⁴ < 2¹⁶ d²j を示し、素数根 q の下層の位数を 16 q^(3/4) 未満に制限",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "orbit-local-factor",
+        "orbit-common-orders"
+      ],
+      "linked": [],
+      "evidence": "[近接した指数の選別と微分行列](research/strategies/harmonic-orbit-jets.md)"
     }
   }
 }

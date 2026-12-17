@@ -93,6 +93,38 @@
       "module": "Yamamura.Research.OddSquareConductor",
       "declaration": "Yamamura.Research.OddSquare.symmetric_of_conductor_witness"
     },
+    "window-translate": {
+      "title": "F が x と k(Nk+2) を割れば 1+x に Nk を加えても法 NF で平方剰余が保存される",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.PrescribedWindow",
+      "declaration": "Yamamura.Research.OddSquare.PrescribedWindow.translate"
+    },
+    "window-prescribe": {
+      "title": "他の周期の倍数からなる移動量と平方を保つ平行移動により、共通の第2帯域で検出素数を指定する",
+      "issue": 870,
+      "state": "formal",
+      "depends_on": [
+        "window-translate"
+      ],
+      "linked": [
+        "window-translate"
+      ],
+      "module": "Yamamura.Research.PrescribedWindow",
+      "declaration": "Yamamura.Research.OddSquare.PrescribedWindow.exactly"
+    },
+    "window-35-signs": {
+      "title": "同じ短区間の全72個の第2帯域検査で35個の符号を任意に指定し他を正にする。判別式の階数は35以上",
+      "issue": 870,
+      "state": "candidate",
+      "depends_on": [
+        "window-prescribe"
+      ],
+      "linked": [],
+      "evidence": "[周期の分離と区間内の根の配置](research/strategies/prescribed-window.md)"
+    },
     "first-band-finite": {
       "title": "非平方合成数 n ≡ 1 mod 4 の第1帯域の証人（n < 53,667）",
       "issue": 872,

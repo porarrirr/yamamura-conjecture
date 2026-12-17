@@ -77,6 +77,51 @@
       "module": "Yamamura.Research.TruncatedLogConductorProduct",
       "declaration": "Yamamura.Research.TruncatedLogConductorProduct.discr_not_isSquare_of_odd_conductorProduct"
     },
+    "even-base-quotient": {
+      "title": "任意の正の偶数 x と奇数 d ≥ 3 に対し (xᵈ+1)/(x+1) は非平方",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [],
+      "linked": [],
+      "module": "Yamamura.Research.EvenBaseDescent",
+      "declaration": "Yamamura.Research.EvenBaseDescent.quotient"
+    },
+    "even-base-primitive": {
+      "title": "奇素数 q ∤ 2^(2^a)+1 と t=2^a q^(j+1) に対し 2^t+1 に位数 2t の奇付値素因数が存在",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "even-base-quotient"
+      ],
+      "linked": [
+        "even-base-quotient"
+      ],
+      "module": "Yamamura.Research.EvenBaseDescent",
+      "declaration": "Yamamura.Research.EvenBaseDescent.primitive"
+    },
+    "even-base-product": {
+      "title": "他の指数が t の倍数でなければ大きい指数を含む積にも同じ原始素数の奇付値が残る",
+      "issue": 871,
+      "state": "formal",
+      "depends_on": [
+        "even-base-primitive"
+      ],
+      "linked": [
+        "even-base-primitive"
+      ],
+      "module": "Yamamura.Research.EvenBaseDescent",
+      "declaration": "Yamamura.Research.EvenBaseDescent.product"
+    },
+    "large-indices-descent": {
+      "title": "全導手積を含む大きい約数の累積積を同時に分離する奇平方次数の構成",
+      "issue": 871,
+      "state": "candidate",
+      "depends_on": [
+        "even-base-product"
+      ],
+      "linked": [],
+      "evidence": "[降下法と同じ倍率による構成](research/strategies/even-base-descent.md)"
+    },
     "odd-conductor-reduction": {
       "title": "残余集合での全導手積の奇付値を仮定して全奇平方（m ≥ 3）を解く",
       "issue": 1,
